@@ -128,6 +128,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "명령 아이콘 3×3 (칸마다 다시 맞춤)"
+    },
+    {
+      "file": "events/intro.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "사건 삽화: 551년 한강을 향하여 (나제 연합군)"
     }
   ]
 }
