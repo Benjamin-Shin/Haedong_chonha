@@ -112,6 +112,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "능력치 아이콘 3×3 (칸마다 다시 맞춤)"
+    },
+    {
+      "file": "emblems/balhae.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "발해 문장 (석등·연꽃·까마귀)"
     }
   ]
 }
