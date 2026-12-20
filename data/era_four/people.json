@@ -1,0 +1,1584 @@
+{
+ "people": [
+  {
+   "id": "g01",
+   "name": "양원왕",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 68,
+    "war": 52,
+    "int": 66,
+    "pol": 70,
+    "cha": 74
+   },
+   "appear": 520,
+   "death": 559,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "고구려 제24대 왕. 재위 중 한강 유역을 백제·신라 연합군에 내주었다."
+  },
+  {
+   "id": "g02",
+   "name": "고양성",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 64,
+    "war": 48,
+    "int": 72,
+    "pol": 82,
+    "cha": 80
+   },
+   "appear": 540,
+   "death": 590,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "양원왕의 맏아들로 훗날의 평원왕. 559년 즉위해 나라를 안정시켰다."
+  },
+  {
+   "id": "g03",
+   "name": "혜량",
+   "faction": "goguryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 20,
+    "war": 15,
+    "int": 82,
+    "pol": 76,
+    "cha": 70
+   },
+   "appear": 520,
+   "death": 580,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "고구려의 승려. 551년 거칠부를 따라 신라로 가 승통이 되었다."
+  },
+  {
+   "id": "g04",
+   "name": "왕산악",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 84,
+    "pol": 80,
+    "cha": 72
+   },
+   "appear": 520,
+   "death": 570,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "진나라 칠현금을 고쳐 거문고를 만들었다고 전하는 고구려의 재상."
+  },
+  {
+   "id": "g05",
+   "name": "온달",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 82,
+    "war": 92,
+    "int": 45,
+    "pol": 30,
+    "cha": 72
+   },
+   "appear": 565,
+   "death": 605,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 590,
+   "bio": "평원왕 때의 장군. 잃은 땅을 되찾으러 나섰다가 아단성에서 전사했다고 전한다."
+  },
+  {
+   "id": "g06",
+   "name": "고원",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 78,
+    "war": 60,
+    "int": 76,
+    "pol": 74,
+    "cha": 80
+   },
+   "appear": 575,
+   "death": 618,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "평원왕의 맏아들로 훗날의 영양왕. 수나라의 침공을 막아 냈다."
+  },
+  {
+   "id": "g07",
+   "name": "고건무",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 80,
+    "war": 72,
+    "int": 70,
+    "pol": 68,
+    "cha": 70
+   },
+   "appear": 590,
+   "death": 642,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "영양왕의 아우로 훗날의 영류왕. 612년 평양 근처에서 수의 수군을 격파했다."
+  },
+  {
+   "id": "g08",
+   "name": "을지문덕",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 98,
+    "war": 85,
+    "int": 96,
+    "pol": 80,
+    "cha": 85
+   },
+   "appear": 595,
+   "death": 630,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "612년 살수에서 수나라 별동대를 크게 무찌른 명장."
+  },
+  {
+   "id": "g09",
+   "name": "연태조",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 70,
+    "war": 65,
+    "int": 72,
+    "pol": 72,
+    "cha": 64
+   },
+   "appear": 595,
+   "death": 630,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "연개소문의 아버지. 막리지 벼슬을 지냈다."
+  },
+  {
+   "id": "g10",
+   "name": "연개소문",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 96,
+    "war": 94,
+    "int": 85,
+    "pol": 70,
+    "cha": 82
+   },
+   "appear": 630,
+   "death": 665,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "642년 정변으로 권력을 잡은 대막리지. 당의 침공에 맞섰다."
+  },
+  {
+   "id": "g11",
+   "name": "양만춘",
+   "faction": "goguryeo",
+   "home": "ansi",
+   "stats": {
+    "lead": 92,
+    "war": 80,
+    "int": 82,
+    "pol": 68,
+    "cha": 84
+   },
+   "appear": 630,
+   "death": 670,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "645년 안시성에서 당 태종의 공세를 막아 냈다고 전하는 성주."
+  },
+  {
+   "id": "g12",
+   "name": "고장",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 62,
+    "pol": 60,
+    "cha": 64
+   },
+   "appear": 630,
+   "death": 682,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "연개소문이 세운 고구려의 마지막 왕, 보장왕."
+  },
+  {
+   "id": "g13",
+   "name": "연남생",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 70,
+    "war": 68,
+    "int": 66,
+    "pol": 62,
+    "cha": 60
+   },
+   "appear": 650,
+   "death": 679,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "연개소문의 맏아들. 아우들과 다툰 끝에 당에 투항했다."
+  },
+  {
+   "id": "g14",
+   "name": "검모잠",
+   "faction": "goguryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 76,
+    "war": 78,
+    "int": 70,
+    "pol": 60,
+    "cha": 72
+   },
+   "appear": 650,
+   "death": 670,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "고구려가 망한 뒤 부흥 운동을 이끈 장수."
+  },
+  {
+   "id": "g15",
+   "name": "대조영",
+   "faction": "goguryeo",
+   "home": "yodong",
+   "stats": {
+    "lead": 90,
+    "war": 86,
+    "int": 82,
+    "pol": 80,
+    "cha": 90
+   },
+   "appear": 670,
+   "death": 719,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "고구려 유민을 이끌고 발해를 세운 인물."
+  },
+  {
+   "id": "b01",
+   "name": "성왕",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 82,
+    "war": 70,
+    "int": 84,
+    "pol": 86,
+    "cha": 90
+   },
+   "appear": 520,
+   "death": 570,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 554,
+   "bio": "사비로 도읍을 옮기고 한강 하류를 되찾았으나 554년 관산성에서 전사했다."
+  },
+  {
+   "id": "b02",
+   "name": "부여창",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 80,
+    "war": 82,
+    "int": 70,
+    "pol": 70,
+    "cha": 72
+   },
+   "appear": 530,
+   "death": 598,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "성왕의 맏아들로 훗날의 위덕왕. 관산성 전투를 이끌었다."
+  },
+  {
+   "id": "b03",
+   "name": "부여계",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 60,
+    "war": 55,
+    "int": 62,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 530,
+   "death": 599,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "성왕의 둘째 아들로 훗날의 혜왕."
+  },
+  {
+   "id": "b04",
+   "name": "노리사치계",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 20,
+    "war": 15,
+    "int": 70,
+    "pol": 72,
+    "cha": 68
+   },
+   "appear": 520,
+   "death": 575,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "552년 왜에 불상과 경전을 전했다고 전하는 백제의 관리."
+  },
+  {
+   "id": "b05",
+   "name": "부여장",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 80,
+    "war": 75,
+    "int": 76,
+    "pol": 78,
+    "cha": 84
+   },
+   "appear": 595,
+   "death": 641,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "백제의 무왕. 신라를 거듭 공격하고 미륵사를 세웠다."
+  },
+  {
+   "id": "b06",
+   "name": "부여의자",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 82,
+    "war": 80,
+    "int": 78,
+    "pol": 66,
+    "cha": 80
+   },
+   "appear": 620,
+   "death": 660,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "백제의 마지막 왕, 의자왕. 즉위 초 신라의 40여 성을 빼앗았다."
+  },
+  {
+   "id": "b07",
+   "name": "성충",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 92,
+    "pol": 88,
+    "cha": 78
+   },
+   "appear": 630,
+   "death": 656,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "의자왕에게 직언하다 옥에서 죽은 충신."
+  },
+  {
+   "id": "b08",
+   "name": "흥수",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 45,
+    "war": 35,
+    "int": 88,
+    "pol": 84,
+    "cha": 70
+   },
+   "appear": 630,
+   "death": 670,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "탄현과 백강을 지키라고 간언했다고 전하는 좌평."
+  },
+  {
+   "id": "b09",
+   "name": "윤충",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 84,
+    "war": 82,
+    "int": 70,
+    "pol": 50,
+    "cha": 66
+   },
+   "appear": 635,
+   "death": 662,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "642년 신라의 대야성을 함락한 장군."
+  },
+  {
+   "id": "b10",
+   "name": "계백",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 90,
+    "war": 94,
+    "int": 70,
+    "pol": 50,
+    "cha": 82
+   },
+   "appear": 635,
+   "death": 680,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 660,
+   "bio": "660년 황산벌에서 결사대 5천으로 신라군에 맞선 장군."
+  },
+  {
+   "id": "b11",
+   "name": "복신",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 82,
+    "war": 78,
+    "int": 76,
+    "pol": 62,
+    "cha": 72
+   },
+   "appear": 640,
+   "death": 663,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "백제가 망한 뒤 부흥군을 이끈 왕족 장수."
+  },
+  {
+   "id": "b12",
+   "name": "흑치상지",
+   "faction": "baekje",
+   "home": "mujin",
+   "stats": {
+    "lead": 88,
+    "war": 90,
+    "int": 74,
+    "pol": 55,
+    "cha": 78
+   },
+   "appear": 650,
+   "death": 689,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "백제 부흥 운동을 이끌다 당의 장수가 된 인물."
+  },
+  {
+   "id": "b13",
+   "name": "부여풍",
+   "faction": "baekje",
+   "home": "sabi",
+   "stats": {
+    "lead": 64,
+    "war": 55,
+    "int": 62,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 640,
+   "death": 680,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "왜에 머물다 돌아와 부흥군의 왕으로 추대된 의자왕의 아들."
+  },
+  {
+   "id": "s01",
+   "name": "진흥왕",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 86,
+    "war": 72,
+    "int": 82,
+    "pol": 88,
+    "cha": 92
+   },
+   "appear": 534,
+   "death": 576,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "한강 유역과 대가야를 차지하고 순수비를 세운 신라의 왕."
+  },
+  {
+   "id": "s02",
+   "name": "거칠부",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 86,
+    "war": 80,
+    "int": 84,
+    "pol": 82,
+    "cha": 78
+   },
+   "appear": 520,
+   "death": 579,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "국사를 편찬하고 551년 고구려의 10개 군을 빼앗은 장군."
+  },
+  {
+   "id": "s03",
+   "name": "이사부",
+   "faction": "silla",
+   "home": "silchik",
+   "stats": {
+    "lead": 88,
+    "war": 84,
+    "int": 86,
+    "pol": 74,
+    "cha": 76
+   },
+   "appear": 520,
+   "death": 565,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "512년 우산국을 복속시키고 대가야 정벌을 이끈 장군."
+  },
+  {
+   "id": "s04",
+   "name": "김무력",
+   "faction": "silla",
+   "home": "gwansan",
+   "stats": {
+    "lead": 88,
+    "war": 90,
+    "int": 66,
+    "pol": 55,
+    "cha": 70
+   },
+   "appear": 520,
+   "death": 580,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "금관가야 구형왕의 아들. 관산성 전투에서 백제군을 크게 이겼다."
+  },
+  {
+   "id": "s05",
+   "name": "노리부",
+   "faction": "silla",
+   "home": "sabeol",
+   "stats": {
+    "lead": 72,
+    "war": 70,
+    "int": 70,
+    "pol": 74,
+    "cha": 68
+   },
+   "appear": 520,
+   "death": 588,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "진흥왕 때의 장군으로 훗날 상대등에 올랐다."
+  },
+  {
+   "id": "s06",
+   "name": "사다함",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 74,
+    "war": 86,
+    "int": 60,
+    "pol": 40,
+    "cha": 88
+   },
+   "appear": 560,
+   "death": 564,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "대가야 정벌에서 공을 세운 화랑. 젊은 나이에 세상을 떠났다."
+  },
+  {
+   "id": "s07",
+   "name": "김서현",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 76,
+    "war": 74,
+    "int": 70,
+    "pol": 66,
+    "cha": 70
+   },
+   "appear": 590,
+   "death": 640,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "김유신의 아버지. 신라의 장군으로 가야계 김씨 가문을 이었다."
+  },
+  {
+   "id": "s08",
+   "name": "덕만",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 60,
+    "war": 30,
+    "int": 86,
+    "pol": 82,
+    "cha": 90
+   },
+   "appear": 615,
+   "death": 647,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "신라 최초의 여왕, 선덕여왕."
+  },
+  {
+   "id": "s09",
+   "name": "김유신",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 99,
+    "war": 95,
+    "int": 90,
+    "pol": 80,
+    "cha": 90
+   },
+   "appear": 610,
+   "death": 673,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "삼국 통일 전쟁을 이끈 신라의 대장군."
+  },
+  {
+   "id": "s10",
+   "name": "김춘추",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 74,
+    "war": 60,
+    "int": 92,
+    "pol": 94,
+    "cha": 94
+   },
+   "appear": 620,
+   "death": 661,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "당과 동맹을 맺고 즉위한 태종 무열왕."
+  },
+  {
+   "id": "s11",
+   "name": "알천",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 80,
+    "war": 88,
+    "int": 60,
+    "pol": 60,
+    "cha": 70
+   },
+   "appear": 620,
+   "death": 655,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "선덕·진덕여왕 때의 장군이자 상대등."
+  },
+  {
+   "id": "s12",
+   "name": "김품석",
+   "faction": "silla",
+   "home": "sabeol",
+   "stats": {
+    "lead": 55,
+    "war": 55,
+    "int": 50,
+    "pol": 50,
+    "cha": 50
+   },
+   "appear": 630,
+   "death": 670,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 642,
+   "bio": "김춘추의 사위. 대야성 도독으로 있다가 백제군에 성을 잃었다."
+  },
+  {
+   "id": "s13",
+   "name": "김인문",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 72,
+    "war": 66,
+    "int": 84,
+    "pol": 80,
+    "cha": 78
+   },
+   "appear": 645,
+   "death": 694,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "김춘추의 아들. 당을 오가며 외교와 전쟁에서 활약했다."
+  },
+  {
+   "id": "s14",
+   "name": "김법민",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 88,
+    "war": 78,
+    "int": 84,
+    "pol": 84,
+    "cha": 86
+   },
+   "appear": 645,
+   "death": 681,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "김춘추의 맏아들로 삼국 통일을 마무리한 문무왕."
+  },
+  {
+   "id": "s15",
+   "name": "관창",
+   "faction": "silla",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 60,
+    "war": 82,
+    "int": 40,
+    "pol": 30,
+    "cha": 80
+   },
+   "appear": 655,
+   "death": 700,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 660,
+   "bio": "황산벌에서 홀로 적진에 뛰어들었다 전사한 화랑."
+  },
+  {
+   "id": "y01",
+   "name": "도설지왕",
+   "faction": "gaya",
+   "home": "daegaya",
+   "stats": {
+    "lead": 60,
+    "war": 58,
+    "int": 60,
+    "pol": 62,
+    "cha": 66
+   },
+   "appear": 520,
+   "death": 590,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "대가야의 마지막 왕으로 전한다. 562년 신라에 항복했다."
+  },
+  {
+   "id": "y02",
+   "name": "우륵",
+   "faction": "gaya",
+   "home": "daegaya",
+   "stats": {
+    "lead": 20,
+    "war": 15,
+    "int": 80,
+    "pol": 70,
+    "cha": 86
+   },
+   "appear": 520,
+   "death": 590,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "가야금 12곡을 지은 악사. 551년 무렵 신라로 망명했다."
+  },
+  {
+   "id": "y03",
+   "name": "니문",
+   "faction": "gaya",
+   "home": "daegaya",
+   "stats": {
+    "lead": 15,
+    "war": 10,
+    "int": 70,
+    "pol": 60,
+    "cha": 70
+   },
+   "appear": 520,
+   "death": 590,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "우륵의 제자로 함께 신라로 갔다고 전한다."
+  },
+  {
+   "id": "y04",
+   "name": "안라국왕",
+   "faction": "gaya",
+   "home": "ara",
+   "stats": {
+    "lead": 56,
+    "war": 55,
+    "int": 58,
+    "pol": 58,
+    "cha": 60
+   },
+   "appear": 520,
+   "death": 600,
+   "ruler": false,
+   "royal": false,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "bio": "이름이 전하지 않는 안라국(아라가야)의 왕. 왜와 백제 사이에서 외교를 펼쳤다."
+  },
+  {
+   "id": "w01",
+   "name": "긴메이 천황",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 66,
+    "war": 50,
+    "int": 66,
+    "pol": 72,
+    "cha": 78
+   },
+   "appear": 520,
+   "death": 571,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "불교가 처음 전해질 무렵의 야마토 왕."
+  },
+  {
+   "id": "w02",
+   "name": "소가노 이나메",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 60,
+    "war": 45,
+    "int": 80,
+    "pol": 84,
+    "cha": 74
+   },
+   "appear": 520,
+   "death": 570,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "불교 수용을 주장한 대신. 소가 씨 전성의 기틀을 닦았다."
+  },
+  {
+   "id": "w03",
+   "name": "모노노베노 오코시",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 76,
+    "war": 80,
+    "int": 56,
+    "pol": 54,
+    "cha": 62
+   },
+   "appear": 520,
+   "death": 585,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "불교 수용에 반대한 군사 씨족의 수장."
+  },
+  {
+   "id": "w04",
+   "name": "비다쓰",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 50,
+    "war": 42,
+    "int": 60,
+    "pol": 62,
+    "cha": 66
+   },
+   "appear": 560,
+   "death": 585,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "긴메이의 아들로 뒤를 이은 왕."
+  },
+  {
+   "id": "w05",
+   "name": "소가노 우마코",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 70,
+    "war": 55,
+    "int": 88,
+    "pol": 90,
+    "cha": 76
+   },
+   "appear": 570,
+   "death": 626,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "스이코 천황 시대의 실권자."
+  },
+  {
+   "id": "w06",
+   "name": "쇼토쿠 태자",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 60,
+    "war": 40,
+    "int": 95,
+    "pol": 94,
+    "cha": 95
+   },
+   "appear": 590,
+   "death": 622,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "17조 헌법을 정하고 불교를 일으킨 섭정."
+  },
+  {
+   "id": "w07",
+   "name": "소가노 이루카",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 66,
+    "war": 64,
+    "int": 78,
+    "pol": 76,
+    "cha": 54
+   },
+   "appear": 630,
+   "death": 670,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 645,
+   "bio": "소가 씨의 마지막 실권자. 을사의 변으로 살해되었다."
+  },
+  {
+   "id": "w08",
+   "name": "나카노오에",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 82,
+    "pol": 78,
+    "cha": 76
+   },
+   "appear": 640,
+   "death": 671,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "다이카 개신을 이끈 왕자로 훗날 덴지 천황."
+  },
+  {
+   "id": "c01",
+   "name": "고양",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 80,
+    "war": 76,
+    "int": 70,
+    "pol": 50,
+    "cha": 60
+   },
+   "appear": 529,
+   "death": 559,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "북제를 세운 문선제. 초기에는 유능했으나 갈수록 포악해졌다."
+  },
+  {
+   "id": "c02",
+   "name": "곡률금",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 80,
+    "int": 66,
+    "pol": 50,
+    "cha": 70
+   },
+   "appear": 520,
+   "death": 567,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "칙륵가를 불렀다는 북제의 원로 장군."
+  },
+  {
+   "id": "c03",
+   "name": "곡률광",
+   "faction": "china",
+   "home": "yeongju",
+   "stats": {
+    "lead": 96,
+    "war": 92,
+    "int": 80,
+    "pol": 60,
+    "cha": 84
+   },
+   "appear": 520,
+   "death": 572,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "북제 최고의 명장. 모함을 받아 죽임을 당했다."
+  },
+  {
+   "id": "c04",
+   "name": "단소",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 78,
+    "int": 82,
+    "pol": 66,
+    "cha": 76
+   },
+   "appear": 520,
+   "death": 571,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "북주를 여러 차례 물리친 북제의 명장."
+  },
+  {
+   "id": "c05",
+   "name": "양음",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 50,
+    "war": 30,
+    "int": 82,
+    "pol": 88,
+    "cha": 70
+   },
+   "appear": 520,
+   "death": 560,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "문선제 때 나라 살림을 맡은 재상."
+  },
+  {
+   "id": "c06",
+   "name": "고장공",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 90,
+    "war": 94,
+    "int": 72,
+    "pol": 60,
+    "cha": 92
+   },
+   "appear": 555,
+   "death": 573,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "가면을 쓰고 싸웠다는 북제의 난릉왕."
+  },
+  {
+   "id": "c07",
+   "name": "고담",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 50,
+    "pol": 40,
+    "cha": 40
+   },
+   "appear": 555,
+   "death": 569,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "북제의 무성제."
+  },
+  {
+   "id": "c08",
+   "name": "양견",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 88,
+    "war": 70,
+    "int": 88,
+    "pol": 92,
+    "cha": 86
+   },
+   "appear": 581,
+   "death": 604,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "수나라를 세우고 중국을 다시 통일한 문제."
+  },
+  {
+   "id": "c09",
+   "name": "양광",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 82,
+    "pol": 50,
+    "cha": 70
+   },
+   "appear": 581,
+   "death": 618,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "수 양제. 고구려 원정에 거듭 실패했다."
+  },
+  {
+   "id": "c10",
+   "name": "우문술",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 82,
+    "war": 76,
+    "int": 66,
+    "pol": 60,
+    "cha": 60
+   },
+   "appear": 581,
+   "death": 616,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "612년 살수에서 을지문덕에게 크게 패한 수의 장군."
+  },
+  {
+   "id": "c11",
+   "name": "우중문",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 78,
+    "war": 72,
+    "int": 76,
+    "pol": 64,
+    "cha": 62
+   },
+   "appear": 581,
+   "death": 618,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "우문술과 함께 고구려 원정에 나섰던 수의 장군."
+  },
+  {
+   "id": "c12",
+   "name": "내호아",
+   "faction": "china",
+   "home": "deungju",
+   "stats": {
+    "lead": 80,
+    "war": 82,
+    "int": 60,
+    "pol": 50,
+    "cha": 60
+   },
+   "appear": 581,
+   "death": 618,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "수의 수군을 이끌고 평양을 노렸던 장군."
+  },
+  {
+   "id": "c13",
+   "name": "이연",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 82,
+    "war": 70,
+    "int": 80,
+    "pol": 84,
+    "cha": 84
+   },
+   "appear": 618,
+   "death": 635,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "당나라를 세운 고조."
+  },
+  {
+   "id": "c14",
+   "name": "이세민",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 98,
+    "war": 92,
+    "int": 94,
+    "pol": 90,
+    "cha": 96
+   },
+   "appear": 618,
+   "death": 649,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "당 태종. 645년 고구려를 친히 침공했다."
+  },
+  {
+   "id": "c15",
+   "name": "이적",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 94,
+    "war": 82,
+    "int": 88,
+    "pol": 70,
+    "cha": 80
+   },
+   "appear": 618,
+   "death": 669,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "당의 명장. 668년 평양성을 함락했다."
+  },
+  {
+   "id": "c16",
+   "name": "소정방",
+   "faction": "china",
+   "home": "deungju",
+   "stats": {
+    "lead": 90,
+    "war": 88,
+    "int": 76,
+    "pol": 50,
+    "cha": 70
+   },
+   "appear": 640,
+   "death": 667,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "660년 바다를 건너 백제를 공격한 당의 장군."
+  },
+  {
+   "id": "c17",
+   "name": "설인귀",
+   "faction": "china",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 96,
+    "int": 66,
+    "pol": 50,
+    "cha": 76
+   },
+   "appear": 645,
+   "death": 683,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "흰 옷을 입고 싸웠다는 당의 맹장."
+  },
+  {
+   "id": "c18",
+   "name": "유인궤",
+   "faction": "china",
+   "home": "deungju",
+   "stats": {
+    "lead": 70,
+    "war": 50,
+    "int": 84,
+    "pol": 86,
+    "cha": 72
+   },
+   "appear": 650,
+   "death": 685,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "백강 전투에서 왜·백제 연합군을 물리친 당의 장수."
+  },
+  {
+   "id": "t01",
+   "name": "부민가한",
+   "faction": "turk",
+   "home": "songmak",
+   "stats": {
+    "lead": 86,
+    "war": 84,
+    "int": 70,
+    "pol": 50,
+    "cha": 80
+   },
+   "appear": 520,
+   "death": 552,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "유연을 무너뜨리고 돌궐 제국을 세운 가한."
+  },
+  {
+   "id": "t02",
+   "name": "무한가한",
+   "faction": "turk",
+   "home": "songmak",
+   "stats": {
+    "lead": 92,
+    "war": 90,
+    "int": 72,
+    "pol": 56,
+    "cha": 84
+   },
+   "appear": 530,
+   "death": 572,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "돌궐의 전성기를 연 가한."
+  },
+  {
+   "id": "t03",
+   "name": "실점밀",
+   "faction": "turk",
+   "home": "songmak",
+   "stats": {
+    "lead": 88,
+    "war": 86,
+    "int": 70,
+    "pol": 52,
+    "cha": 76
+   },
+   "appear": 520,
+   "death": 576,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "서쪽으로 원정해 영토를 넓힌 돌궐의 야브구."
+  },
+  {
+   "id": "t04",
+   "name": "타발가한",
+   "faction": "turk",
+   "home": "songmak",
+   "stats": {
+    "lead": 76,
+    "war": 72,
+    "int": 60,
+    "pol": 56,
+    "cha": 66
+   },
+   "appear": 560,
+   "death": 581,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "무한가한의 아우로 뒤를 이은 가한."
+  },
+  {
+   "id": "m01",
+   "name": "속말 추장",
+   "faction": "malgal",
+   "home": "sokmal",
+   "stats": {
+    "lead": 60,
+    "war": 70,
+    "int": 40,
+    "pol": 30,
+    "cha": 50
+   },
+   "appear": 520,
+   "death": 640,
+   "ruler": true,
+   "royal": false,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "bio": "이름이 전하지 않는 속말말갈의 우두머리."
+  },
+  {
+   "id": "m02",
+   "name": "돌지계",
+   "faction": "malgal",
+   "home": "sokmal",
+   "stats": {
+    "lead": 70,
+    "war": 76,
+    "int": 50,
+    "pol": 40,
+    "cha": 60
+   },
+   "appear": 590,
+   "death": 625,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "bio": "부족을 이끌고 수나라에 귀부한 속말말갈의 추장."
+  }
+ ]
+}

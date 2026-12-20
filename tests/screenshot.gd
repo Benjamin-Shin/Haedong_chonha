@@ -1,0 +1,30 @@
+extends SceneTree
+## 화면 확인용: 시작 화면과 게임 화면을 PNG로 저장한다.
+## 실행: xvfb-run godot --path . --rendering-driver opengl3 --script res://tests/screenshot.gd
+
+func _initialize() -> void:
+	change_scene_to_file("res://scenes/main.tscn")
+	_run.call_deferred()
+
+func _snap(path: String) -> void:
+	await RenderingServer.frame_post_draw
+	root.get_viewport().get_texture().get_image().save_png(path)
+	print("saved ", path)
+
+func _run() -> void:
+	for i in 10:
+		await process_frame
+	await _snap("user://shot_title.png")
+	var main = current_scene
+	main._start("goguryeo")
+	for i in 10:
+		await process_frame
+	for d in main.ui.get_children():
+		if d is AcceptDialog:
+			d.hide()
+	main.selected = "hanseong"
+	main._refresh()
+	for i in 10:
+		await process_frame
+	await _snap("user://shot_game.png")
+	quit()

@@ -1,0 +1,35 @@
+{
+ "events": [
+  {
+   "id": "dynasty_sui",
+   "year": 581,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "수",
+   "ruler": "c08",
+   "chron": "양견이 수나라를 세우다."
+  },
+  {
+   "id": "dynasty_tang",
+   "year": 618,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "당",
+   "ruler": "c13",
+   "chron": "이연이 당나라를 세우다."
+  },
+  {
+   "id": "sui_campaign_612",
+   "year": 612,
+   "season": 0,
+   "type": "special_phase",
+   "phase": "invasion_waves",
+   "attacker": "china",
+   "target": "goguryeo",
+   "todo": true,
+   "note": "특수 국면 규칙은 다음 단계에서 구현"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "four_kingdoms",
+ "name": "사국시대",
+ "start_year": 551,
+ "end_year": 700,
+ "turns_per_year": 4,
+ "seasons": [
+  "봄",
+  "여름",
+  "가을",
+  "겨울"
+ ],
+ "end_conditions": [
+  "unify_peninsula",
+  "year_limit"
+ ],
+ "next_era": "goryeo"
+}

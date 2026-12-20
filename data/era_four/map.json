@@ -1,0 +1,1481 @@
+{
+ "projection": {
+  "lon0": 116,
+  "lat0": 45,
+  "sx": 50,
+  "sy": 63,
+  "width": 1030,
+  "height": 785
+ },
+ "cities": [
+  {
+   "id": "pyeongyang",
+   "name": "평양",
+   "owner": "goguryeo",
+   "lon": 125.75,
+   "lat": 39.02,
+   "pop": 150000,
+   "agri": 520,
+   "comm": 480,
+   "def": 800,
+   "troops": 28000
+  },
+  {
+   "id": "gungnae",
+   "name": "국내성",
+   "owner": "goguryeo",
+   "lon": 126.19,
+   "lat": 41.13,
+   "pop": 90000,
+   "agri": 380,
+   "comm": 320,
+   "def": 700,
+   "troops": 14000
+  },
+  {
+   "id": "ogol",
+   "name": "오골성",
+   "owner": "goguryeo",
+   "lon": 124.07,
+   "lat": 40.45,
+   "pop": 50000,
+   "agri": 300,
+   "comm": 200,
+   "def": 600,
+   "troops": 9000
+  },
+  {
+   "id": "yodong",
+   "name": "요동성",
+   "owner": "goguryeo",
+   "lon": 123.17,
+   "lat": 41.27,
+   "pop": 110000,
+   "agri": 500,
+   "comm": 400,
+   "def": 850,
+   "troops": 22000
+  },
+  {
+   "id": "ansi",
+   "name": "안시성",
+   "owner": "goguryeo",
+   "lon": 122.6,
+   "lat": 40.75,
+   "pop": 50000,
+   "agri": 300,
+   "comm": 200,
+   "def": 750,
+   "troops": 10000
+  },
+  {
+   "id": "bisa",
+   "name": "비사성",
+   "owner": "goguryeo",
+   "lon": 121.6,
+   "lat": 38.95,
+   "pop": 40000,
+   "agri": 220,
+   "comm": 300,
+   "def": 600,
+   "troops": 8000
+  },
+  {
+   "id": "sinseong",
+   "name": "신성",
+   "owner": "goguryeo",
+   "lon": 123.9,
+   "lat": 41.9,
+   "pop": 60000,
+   "agri": 320,
+   "comm": 220,
+   "def": 700,
+   "troops": 12000
+  },
+  {
+   "id": "buyeo",
+   "name": "부여성",
+   "owner": "goguryeo",
+   "lon": 125.15,
+   "lat": 43.9,
+   "pop": 70000,
+   "agri": 400,
+   "comm": 220,
+   "def": 500,
+   "troops": 10000
+  },
+  {
+   "id": "chaek",
+   "name": "책성",
+   "owner": "goguryeo",
+   "lon": 130.35,
+   "lat": 42.87,
+   "pop": 40000,
+   "agri": 300,
+   "comm": 180,
+   "def": 500,
+   "troops": 7000
+  },
+  {
+   "id": "biyeol",
+   "name": "비열홀",
+   "owner": "goguryeo",
+   "lon": 127.5,
+   "lat": 38.95,
+   "pop": 40000,
+   "agri": 300,
+   "comm": 200,
+   "def": 400,
+   "troops": 7000
+  },
+  {
+   "id": "hanseong",
+   "name": "한성",
+   "owner": "goguryeo",
+   "lon": 127.05,
+   "lat": 37.55,
+   "pop": 90000,
+   "agri": 520,
+   "comm": 380,
+   "def": 500,
+   "troops": 12000
+  },
+  {
+   "id": "gugwon",
+   "name": "국원성",
+   "owner": "goguryeo",
+   "lon": 127.93,
+   "lat": 36.97,
+   "pop": 50000,
+   "agri": 400,
+   "comm": 220,
+   "def": 450,
+   "troops": 8000
+  },
+  {
+   "id": "sabi",
+   "name": "사비",
+   "owner": "baekje",
+   "lon": 126.91,
+   "lat": 36.28,
+   "pop": 130000,
+   "agri": 560,
+   "comm": 520,
+   "def": 750,
+   "troops": 20000
+  },
+  {
+   "id": "dosal",
+   "name": "도살성",
+   "owner": "baekje",
+   "lon": 127.58,
+   "lat": 36.78,
+   "pop": 40000,
+   "agri": 300,
+   "comm": 180,
+   "def": 550,
+   "troops": 10000
+  },
+  {
+   "id": "wansan",
+   "name": "완산",
+   "owner": "baekje",
+   "lon": 127.15,
+   "lat": 35.82,
+   "pop": 80000,
+   "agri": 520,
+   "comm": 300,
+   "def": 450,
+   "troops": 9000
+  },
+  {
+   "id": "goryong",
+   "name": "고룡",
+   "owner": "baekje",
+   "lon": 127.39,
+   "lat": 35.41,
+   "pop": 50000,
+   "agri": 380,
+   "comm": 200,
+   "def": 450,
+   "troops": 7000
+  },
+  {
+   "id": "mujin",
+   "name": "무진",
+   "owner": "baekje",
+   "lon": 126.85,
+   "lat": 35.15,
+   "pop": 70000,
+   "agri": 480,
+   "comm": 260,
+   "def": 400,
+   "troops": 7000
+  },
+  {
+   "id": "tamna",
+   "name": "탐라",
+   "owner": "baekje",
+   "lon": 126.55,
+   "lat": 33.4,
+   "pop": 25000,
+   "agri": 180,
+   "comm": 200,
+   "def": 300,
+   "troops": 3000
+  },
+  {
+   "id": "seorabeol",
+   "name": "서라벌",
+   "owner": "silla",
+   "lon": 129.21,
+   "lat": 35.84,
+   "pop": 140000,
+   "agri": 540,
+   "comm": 500,
+   "def": 800,
+   "troops": 22000
+  },
+  {
+   "id": "geumgwan",
+   "name": "금관",
+   "owner": "silla",
+   "lon": 128.88,
+   "lat": 35.23,
+   "pop": 60000,
+   "agri": 420,
+   "comm": 420,
+   "def": 500,
+   "troops": 9000
+  },
+  {
+   "id": "sabeol",
+   "name": "사벌",
+   "owner": "silla",
+   "lon": 128.16,
+   "lat": 36.41,
+   "pop": 60000,
+   "agri": 440,
+   "comm": 220,
+   "def": 500,
+   "troops": 10000
+  },
+  {
+   "id": "gwansan",
+   "name": "관산성",
+   "owner": "silla",
+   "lon": 127.57,
+   "lat": 36.31,
+   "pop": 30000,
+   "agri": 260,
+   "comm": 150,
+   "def": 650,
+   "troops": 11000
+  },
+  {
+   "id": "silchik",
+   "name": "실직",
+   "owner": "silla",
+   "lon": 129.17,
+   "lat": 37.45,
+   "pop": 40000,
+   "agri": 280,
+   "comm": 200,
+   "def": 450,
+   "troops": 7000
+  },
+  {
+   "id": "haseulla",
+   "name": "하슬라",
+   "owner": "silla",
+   "lon": 128.9,
+   "lat": 37.75,
+   "pop": 45000,
+   "agri": 300,
+   "comm": 200,
+   "def": 450,
+   "troops": 8000
+  },
+  {
+   "id": "usan",
+   "name": "우산국",
+   "owner": "silla",
+   "lon": 130.87,
+   "lat": 37.5,
+   "pop": 8000,
+   "agri": 100,
+   "comm": 150,
+   "def": 250,
+   "troops": 1500
+  },
+  {
+   "id": "daegaya",
+   "name": "대가야",
+   "owner": "gaya",
+   "lon": 128.26,
+   "lat": 35.73,
+   "pop": 70000,
+   "agri": 420,
+   "comm": 360,
+   "def": 600,
+   "troops": 12000
+  },
+  {
+   "id": "ara",
+   "name": "아라가야",
+   "owner": "gaya",
+   "lon": 128.41,
+   "lat": 35.27,
+   "pop": 45000,
+   "agri": 360,
+   "comm": 300,
+   "def": 450,
+   "troops": 7000
+  },
+  {
+   "id": "sogaya",
+   "name": "소가야",
+   "owner": "gaya",
+   "lon": 128.32,
+   "lat": 34.97,
+   "pop": 30000,
+   "agri": 260,
+   "comm": 300,
+   "def": 400,
+   "troops": 5000
+  },
+  {
+   "id": "tsukushi",
+   "name": "쓰쿠시",
+   "owner": "wa",
+   "lon": 130.4,
+   "lat": 33.6,
+   "pop": 60000,
+   "agri": 380,
+   "comm": 300,
+   "def": 450,
+   "troops": 9000
+  },
+  {
+   "id": "izumo",
+   "name": "이즈모",
+   "owner": "wa",
+   "lon": 132.75,
+   "lat": 35.37,
+   "pop": 50000,
+   "agri": 360,
+   "comm": 260,
+   "def": 400,
+   "troops": 7000
+  },
+  {
+   "id": "kibi",
+   "name": "기비",
+   "owner": "wa",
+   "lon": 133.9,
+   "lat": 34.66,
+   "pop": 60000,
+   "agri": 420,
+   "comm": 300,
+   "def": 400,
+   "troops": 8000
+  },
+  {
+   "id": "yamato",
+   "name": "야마토",
+   "owner": "wa",
+   "lon": 135.8,
+   "lat": 34.6,
+   "pop": 120000,
+   "agri": 520,
+   "comm": 420,
+   "def": 650,
+   "troops": 16000
+  },
+  {
+   "id": "youju",
+   "name": "유주",
+   "owner": "china",
+   "lon": 116.4,
+   "lat": 39.9,
+   "pop": 180000,
+   "agri": 600,
+   "comm": 600,
+   "def": 850,
+   "troops": 30000
+  },
+  {
+   "id": "yeongju",
+   "name": "영주",
+   "owner": "china",
+   "lon": 120.45,
+   "lat": 41.57,
+   "pop": 60000,
+   "agri": 300,
+   "comm": 260,
+   "def": 650,
+   "troops": 15000
+  },
+  {
+   "id": "deungju",
+   "name": "등주",
+   "owner": "china",
+   "lon": 120.75,
+   "lat": 37.8,
+   "pop": 90000,
+   "agri": 460,
+   "comm": 420,
+   "def": 550,
+   "troops": 10000
+  },
+  {
+   "id": "songmak",
+   "name": "송막",
+   "owner": "turk",
+   "lon": 119.5,
+   "lat": 43.6,
+   "pop": 60000,
+   "agri": 200,
+   "comm": 260,
+   "def": 300,
+   "troops": 32000
+  },
+  {
+   "id": "sokmal",
+   "name": "속말",
+   "owner": "malgal",
+   "lon": 127,
+   "lat": 44.4,
+   "pop": 35000,
+   "agri": 220,
+   "comm": 120,
+   "def": 300,
+   "troops": 8000
+  },
+  {
+   "id": "heuksu",
+   "name": "흑수",
+   "owner": "malgal",
+   "lon": 131,
+   "lat": 44.6,
+   "pop": 25000,
+   "agri": 180,
+   "comm": 100,
+   "def": 250,
+   "troops": 6000
+  }
+ ],
+ "edges": [
+  {
+   "a": "pyeongyang",
+   "b": "ogol",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "biyeol",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "yodong",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "ansi",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "bisa",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "gungnae",
+   "b": "sinseong",
+   "sea": false
+  },
+  {
+   "a": "gungnae",
+   "b": "chaek",
+   "sea": false
+  },
+  {
+   "a": "yodong",
+   "b": "sinseong",
+   "sea": false
+  },
+  {
+   "a": "yodong",
+   "b": "ansi",
+   "sea": false
+  },
+  {
+   "a": "yodong",
+   "b": "yeongju",
+   "sea": false
+  },
+  {
+   "a": "ansi",
+   "b": "bisa",
+   "sea": false
+  },
+  {
+   "a": "ansi",
+   "b": "yeongju",
+   "sea": false
+  },
+  {
+   "a": "sinseong",
+   "b": "buyeo",
+   "sea": false
+  },
+  {
+   "a": "buyeo",
+   "b": "songmak",
+   "sea": false
+  },
+  {
+   "a": "buyeo",
+   "b": "sokmal",
+   "sea": false
+  },
+  {
+   "a": "chaek",
+   "b": "biyeol",
+   "sea": false
+  },
+  {
+   "a": "chaek",
+   "b": "sokmal",
+   "sea": false
+  },
+  {
+   "a": "chaek",
+   "b": "heuksu",
+   "sea": false
+  },
+  {
+   "a": "sokmal",
+   "b": "heuksu",
+   "sea": false
+  },
+  {
+   "a": "biyeol",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "biyeol",
+   "b": "haseulla",
+   "sea": false
+  },
+  {
+   "a": "hanseong",
+   "b": "gugwon",
+   "sea": false
+  },
+  {
+   "a": "hanseong",
+   "b": "dosal",
+   "sea": false
+  },
+  {
+   "a": "hanseong",
+   "b": "sabi",
+   "sea": false
+  },
+  {
+   "a": "gugwon",
+   "b": "dosal",
+   "sea": false
+  },
+  {
+   "a": "gugwon",
+   "b": "sabeol",
+   "sea": false
+  },
+  {
+   "a": "gugwon",
+   "b": "haseulla",
+   "sea": false
+  },
+  {
+   "a": "dosal",
+   "b": "sabi",
+   "sea": false
+  },
+  {
+   "a": "dosal",
+   "b": "gwansan",
+   "sea": false
+  },
+  {
+   "a": "sabi",
+   "b": "wansan",
+   "sea": false
+  },
+  {
+   "a": "wansan",
+   "b": "goryong",
+   "sea": false
+  },
+  {
+   "a": "wansan",
+   "b": "mujin",
+   "sea": false
+  },
+  {
+   "a": "wansan",
+   "b": "gwansan",
+   "sea": false
+  },
+  {
+   "a": "goryong",
+   "b": "mujin",
+   "sea": false
+  },
+  {
+   "a": "goryong",
+   "b": "daegaya",
+   "sea": false
+  },
+  {
+   "a": "goryong",
+   "b": "sogaya",
+   "sea": false
+  },
+  {
+   "a": "gwansan",
+   "b": "sabeol",
+   "sea": false
+  },
+  {
+   "a": "sabeol",
+   "b": "seorabeol",
+   "sea": false
+  },
+  {
+   "a": "sabeol",
+   "b": "daegaya",
+   "sea": false
+  },
+  {
+   "a": "seorabeol",
+   "b": "geumgwan",
+   "sea": false
+  },
+  {
+   "a": "seorabeol",
+   "b": "silchik",
+   "sea": false
+  },
+  {
+   "a": "seorabeol",
+   "b": "daegaya",
+   "sea": false
+  },
+  {
+   "a": "silchik",
+   "b": "haseulla",
+   "sea": false
+  },
+  {
+   "a": "geumgwan",
+   "b": "ara",
+   "sea": false
+  },
+  {
+   "a": "daegaya",
+   "b": "ara",
+   "sea": false
+  },
+  {
+   "a": "ara",
+   "b": "sogaya",
+   "sea": false
+  },
+  {
+   "a": "youju",
+   "b": "yeongju",
+   "sea": false
+  },
+  {
+   "a": "youju",
+   "b": "deungju",
+   "sea": false
+  },
+  {
+   "a": "yeongju",
+   "b": "songmak",
+   "sea": false
+  },
+  {
+   "a": "izumo",
+   "b": "kibi",
+   "sea": false
+  },
+  {
+   "a": "izumo",
+   "b": "yamato",
+   "sea": false
+  },
+  {
+   "a": "kibi",
+   "b": "yamato",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "izumo",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "kibi",
+   "sea": false
+  },
+  {
+   "a": "bisa",
+   "b": "deungju",
+   "sea": true
+  },
+  {
+   "a": "sabi",
+   "b": "deungju",
+   "sea": true
+  },
+  {
+   "a": "mujin",
+   "b": "tamna",
+   "sea": true
+  },
+  {
+   "a": "tamna",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "geumgwan",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "sogaya",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "silchik",
+   "b": "usan",
+   "sea": true
+  },
+  {
+   "a": "haseulla",
+   "b": "usan",
+   "sea": true
+  }
+ ],
+ "peninsula": [
+  "pyeongyang",
+  "biyeol",
+  "hanseong",
+  "gugwon",
+  "sabi",
+  "dosal",
+  "wansan",
+  "goryong",
+  "mujin",
+  "tamna",
+  "seorabeol",
+  "geumgwan",
+  "sabeol",
+  "gwansan",
+  "silchik",
+  "haseulla",
+  "usan",
+  "daegaya",
+  "ara",
+  "sogaya"
+ ],
+ "land": [
+  [
+   [
+    112,
+    46
+   ],
+   [
+    137,
+    46
+   ],
+   [
+    137,
+    43.5
+   ],
+   [
+    133.2,
+    42.8
+   ],
+   [
+    132,
+    43.2
+   ],
+   [
+    131.2,
+    42.6
+   ],
+   [
+    130.7,
+    42.3
+   ],
+   [
+    129.8,
+    41.8
+   ],
+   [
+    129.7,
+    41
+   ],
+   [
+    129.2,
+    40.7
+   ],
+   [
+    128.3,
+    40
+   ],
+   [
+    127.6,
+    39.8
+   ],
+   [
+    127.4,
+    39.2
+   ],
+   [
+    128.4,
+    38.6
+   ],
+   [
+    128.9,
+    37.8
+   ],
+   [
+    129.4,
+    37
+   ],
+   [
+    129.5,
+    36.2
+   ],
+   [
+    129.6,
+    36
+   ],
+   [
+    129.4,
+    35.5
+   ],
+   [
+    129.1,
+    35.1
+   ],
+   [
+    128.4,
+    34.85
+   ],
+   [
+    127.7,
+    34.6
+   ],
+   [
+    126.9,
+    34.5
+   ],
+   [
+    126.5,
+    34.3
+   ],
+   [
+    126.3,
+    34.75
+   ],
+   [
+    126.4,
+    35.3
+   ],
+   [
+    126.6,
+    36
+   ],
+   [
+    126.2,
+    36.6
+   ],
+   [
+    126.4,
+    37
+   ],
+   [
+    126.6,
+    37.4
+   ],
+   [
+    126.2,
+    37.75
+   ],
+   [
+    125.6,
+    37.75
+   ],
+   [
+    124.8,
+    38
+   ],
+   [
+    125.2,
+    38.7
+   ],
+   [
+    125.4,
+    39.4
+   ],
+   [
+    124.8,
+    39.6
+   ],
+   [
+    124.3,
+    39.9
+   ],
+   [
+    123.5,
+    39.8
+   ],
+   [
+    122.3,
+    39.3
+   ],
+   [
+    121.6,
+    38.85
+   ],
+   [
+    121.2,
+    38.75
+   ],
+   [
+    121.5,
+    39.5
+   ],
+   [
+    122,
+    40.3
+   ],
+   [
+    122.2,
+    40.7
+   ],
+   [
+    121.1,
+    40.9
+   ],
+   [
+    120,
+    40.2
+   ],
+   [
+    119.4,
+    39.6
+   ],
+   [
+    118.4,
+    39.1
+   ],
+   [
+    117.7,
+    38.9
+   ],
+   [
+    117.9,
+    38.2
+   ],
+   [
+    118.9,
+    37.4
+   ],
+   [
+    119.4,
+    37.1
+   ],
+   [
+    120.3,
+    37.6
+   ],
+   [
+    121.4,
+    37.6
+   ],
+   [
+    122.6,
+    37.4
+   ],
+   [
+    122.4,
+    36.9
+   ],
+   [
+    121,
+    36.6
+   ],
+   [
+    120.3,
+    36
+   ],
+   [
+    119.4,
+    35.2
+   ],
+   [
+    119.3,
+    34.6
+   ],
+   [
+    120.3,
+    34.2
+   ],
+   [
+    120.8,
+    33
+   ],
+   [
+    120.9,
+    32
+   ],
+   [
+    112,
+    32
+   ]
+  ],
+  [
+   [
+    129.7,
+    33.4
+   ],
+   [
+    130.4,
+    33.65
+   ],
+   [
+    130.95,
+    33.95
+   ],
+   [
+    131.6,
+    33.35
+   ],
+   [
+    132,
+    32.8
+   ],
+   [
+    131.6,
+    32
+   ],
+   [
+    130,
+    32
+   ],
+   [
+    129.8,
+    32.8
+   ]
+  ],
+  [
+   [
+    130.95,
+    34.05
+   ],
+   [
+    131.8,
+    34.7
+   ],
+   [
+    132.6,
+    35.4
+   ],
+   [
+    133.3,
+    35.55
+   ],
+   [
+    134.2,
+    35.55
+   ],
+   [
+    135,
+    35.65
+   ],
+   [
+    135.5,
+    35.6
+   ],
+   [
+    136.2,
+    35.9
+   ],
+   [
+    137,
+    36.4
+   ],
+   [
+    137,
+    34.5
+   ],
+   [
+    136.6,
+    34.3
+   ],
+   [
+    135.5,
+    34.6
+   ],
+   [
+    134.7,
+    34.75
+   ],
+   [
+    133.9,
+    34.5
+   ],
+   [
+    133,
+    34.35
+   ],
+   [
+    132.4,
+    34.3
+   ],
+   [
+    131.8,
+    34
+   ],
+   [
+    131.2,
+    33.95
+   ]
+  ],
+  [
+   [
+    132.6,
+    34
+   ],
+   [
+    133.5,
+    34.35
+   ],
+   [
+    134.6,
+    34.2
+   ],
+   [
+    134.75,
+    33.8
+   ],
+   [
+    134.2,
+    33.25
+   ],
+   [
+    133,
+    32.75
+   ],
+   [
+    132.5,
+    33.2
+   ]
+  ]
+ ],
+ "isles": [
+  [
+   126.55,
+   33.38,
+   20,
+   9
+  ],
+  [
+   130.87,
+   37.5,
+   6,
+   5
+  ],
+  [
+   129.3,
+   34.4,
+   5,
+   10
+  ]
+ ],
+ "rivers": [
+  [
+   [
+    124.3,
+    39.95
+   ],
+   [
+    124.9,
+    40.45
+   ],
+   [
+    125.6,
+    40.9
+   ],
+   [
+    126.2,
+    41.1
+   ],
+   [
+    126.9,
+    41.6
+   ],
+   [
+    127.6,
+    41.4
+   ],
+   [
+    128.2,
+    41.9
+   ]
+  ],
+  [
+   [
+    125.2,
+    38.7
+   ],
+   [
+    125.75,
+    39.02
+   ],
+   [
+    126.2,
+    39.5
+   ],
+   [
+    126.6,
+    39.9
+   ]
+  ],
+  [
+   [
+    126.6,
+    37.7
+   ],
+   [
+    127.05,
+    37.55
+   ],
+   [
+    127.4,
+    37.5
+   ],
+   [
+    127.7,
+    37.2
+   ],
+   [
+    127.93,
+    36.97
+   ],
+   [
+    128.4,
+    37.2
+   ]
+  ],
+  [
+   [
+    126.7,
+    36
+   ],
+   [
+    126.91,
+    36.28
+   ],
+   [
+    127.12,
+    36.46
+   ],
+   [
+    127.4,
+    36.5
+   ],
+   [
+    127.57,
+    36.31
+   ],
+   [
+    127.6,
+    35.9
+   ]
+  ],
+  [
+   [
+    128.95,
+    35.1
+   ],
+   [
+    128.6,
+    35.4
+   ],
+   [
+    128.4,
+    35.7
+   ],
+   [
+    128.3,
+    36.1
+   ],
+   [
+    128.2,
+    36.5
+   ],
+   [
+    128.6,
+    37
+   ]
+  ],
+  [
+   [
+    122.2,
+    40.7
+   ],
+   [
+    122.6,
+    41.4
+   ],
+   [
+    123.2,
+    42.2
+   ],
+   [
+    123.6,
+    43.2
+   ],
+   [
+    124.4,
+    43.7
+   ]
+  ],
+  [
+   [
+    130.7,
+    42.3
+   ],
+   [
+    129.9,
+    42.5
+   ],
+   [
+    129.2,
+    42.2
+   ],
+   [
+    128.6,
+    41.9
+   ]
+  ],
+  [
+   [
+    124.4,
+    43.7
+   ],
+   [
+    125.6,
+    44.4
+   ],
+   [
+    126.6,
+    45.2
+   ]
+  ]
+ ],
+ "mountains": [
+  [
+   128.08,
+   42,
+   "백두산"
+  ],
+  [
+   128.6,
+   38.9,
+   ""
+  ],
+  [
+   128.3,
+   37.3,
+   ""
+  ],
+  [
+   127.6,
+   40.6,
+   ""
+  ],
+  [
+   128.9,
+   36.8,
+   ""
+  ],
+  [
+   118.6,
+   41.2,
+   ""
+  ],
+  [
+   126.7,
+   42.6,
+   ""
+  ],
+  [
+   131.8,
+   43.8,
+   ""
+  ]
+ ],
+ "sea_labels": [
+  [
+   131.4,
+   39.2,
+   "동해"
+  ],
+  [
+   124,
+   36.6,
+   "황해"
+  ],
+  [
+   119.7,
+   38.5,
+   "발해"
+  ],
+  [
+   127.8,
+   33.9,
+   "남해"
+  ]
+ ]
+}

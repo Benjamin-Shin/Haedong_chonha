@@ -1,0 +1,108 @@
+{
+ "forks": [
+  {
+   "id": "ureuk_exile",
+   "year": 551,
+   "season": 2,
+   "requires": {
+    "faction_alive": [
+     "gaya",
+     "silla"
+    ],
+    "person_in": {
+     "person": "y02",
+     "faction": "gaya"
+    }
+   },
+   "history": {
+    "label": "우륵이 신라로 망명한다",
+    "effects": [
+     {
+      "type": "move_people",
+      "people": [
+       "y02",
+       "y03"
+      ],
+      "to": "silla"
+     }
+    ],
+    "chron": "우륵, 가야금을 안고 신라로 망명하다."
+   },
+   "alts": [
+    {
+     "label": "우륵이 가야에 남는다",
+     "effects": [],
+     "chron": "우륵이 가야에 남다."
+    }
+   ],
+   "chooser": "gaya",
+   "ai_history_chance": 0.6
+  },
+  {
+   "id": "naje_alliance",
+   "year": 553,
+   "season": 0,
+   "requires": {
+    "allied": [
+     "baekje",
+     "silla"
+    ]
+   },
+   "history": {
+    "label": "신라가 동맹을 깨고 한강을 노린다",
+    "effects": [
+     {
+      "type": "break_alliance",
+      "a": "baekje",
+      "b": "silla"
+     },
+     {
+      "type": "relation",
+      "a": "baekje",
+      "b": "silla",
+      "set": -50
+     }
+    ],
+    "chron": "신라, 나제동맹을 깨다."
+   },
+   "alts": [
+    {
+     "label": "동맹을 지킨다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "baekje",
+       "b": "silla",
+       "add": 15
+      }
+     ],
+     "chron": "신라가 나제동맹을 지키다."
+    }
+   ],
+   "chooser": "silla",
+   "ai_history_chance": 0.7
+  }
+ ],
+ "checkpoints": [
+  {
+   "year": 554,
+   "text_if": "owner_not:hanseong:silla",
+   "text": "실제 역사에서 553년 신라가 한강 하류를 차지했다. 이 세계의 한성은 {owner:hanseong}의 땅이다."
+  },
+  {
+   "year": 563,
+   "text_if": "alive:gaya",
+   "text": "실제 역사에서 대가야는 562년 신라에 병합되었다. 이 세계의 가야는 아직 살아 있다."
+  },
+  {
+   "year": 661,
+   "text_if": "alive:baekje",
+   "text": "실제 역사에서 백제는 660년 멸망했다. 이 세계의 백제는 살아 있다."
+  },
+  {
+   "year": 669,
+   "text_if": "alive:goguryeo",
+   "text": "실제 역사에서 고구려는 668년 멸망했다. 이 세계의 고구려는 그 해를 넘겼다."
+  }
+ ]
+}
