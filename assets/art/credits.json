@@ -56,6 +56,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "가야 문장 (철갑기마무사·덩이쇠)"
+    },
+    {
+      "file": "emblems/wa.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "왜 문장 (청동거울·곡옥)"
     }
   ]
 }
