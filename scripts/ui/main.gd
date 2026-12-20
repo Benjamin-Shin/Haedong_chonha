@@ -66,6 +66,22 @@ func _build_ui() -> void:
 	vig.material = vm
 	ui.add_child(vig)
 
+	# 지도 왼쪽 아래 나침반 장식 (assets/art/ui/compass.png가 있을 때만)
+	var ct = Art.tex("ui/compass.png")
+	if ct != null:
+		var comp = TextureRect.new()
+		comp.texture = ct
+		comp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		comp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		comp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		comp.modulate = Color(1, 1, 1, 0.92)
+		comp.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+		comp.offset_left = 20
+		comp.offset_right = 140
+		comp.offset_top = -140
+		comp.offset_bottom = -20
+		ui.add_child(comp)
+
 	hud = Control.new()
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -834,7 +850,21 @@ func _show_battle(res: Dictionary) -> void:
 	for r in res["rounds"]:
 		t += ("[color=#e8b64a]%s[/color]\n" if r["key"] else "%s\n") % r["text"]
 	t += "\n[b]%s[/b]" % (("%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]) if res["win"] else "공격군이 물러났다.")
-	await _message(Game.cities[res["tgt"]]["name"] + " 공방전", t)
+	var body: Control = _text(t)
+	var bg = Art.tex("ui/battle_bg.png")
+	if bg != null:
+		var wrap = VBoxContainer.new()
+		wrap.add_theme_constant_override("separation", 12)
+		var ban = TextureRect.new()
+		ban.texture = bg
+		ban.custom_minimum_size = Vector2(620, 220)
+		ban.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ban.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		wrap.add_child(ban)
+		(body as RichTextLabel).custom_minimum_size = Vector2(620, 0)
+		wrap.add_child(body)
+		body = wrap
+	await _wait(_dialog(Game.cities[res["tgt"]]["name"] + " 공방전", body))
 
 
 # ───────────── 상단 버튼 ─────────────

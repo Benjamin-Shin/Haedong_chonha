@@ -232,6 +232,38 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "사건 삽화: 나라의 멸망 (공용)"
+    },
+    {
+      "file": "ui/battle_bg.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "공성전 결과 화면 배경"
+    },
+    {
+      "file": "ui/compass.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "지도 구석 나침반 장식"
+    },
+    {
+      "file": "events/sui_598_end_repelled.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "사건 삽화: 598년 장마와 풍랑 (수군의 퇴각)"
+    },
+    {
+      "file": "events/sui_598_end_pushed.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "사건 삽화: 598년 요동이 흔들리다 (부교로 요하를 건너는 수군)"
     }
   ]
 }
