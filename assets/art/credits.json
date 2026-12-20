@@ -160,6 +160,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "사건 삽화: 581년 수의 건국 (양견 즉위). sui_598_start용으로 받았으나 장면에 맞춰 배치"
+    },
+    {
+      "file": "events/sui_598_start.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "사건 삽화: 598년 수 문제의 원정 (요하로 향하는 대군)"
     }
   ]
 }
