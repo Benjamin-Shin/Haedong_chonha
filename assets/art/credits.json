@@ -392,6 +392,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "사건 삽화: 630년 초원의 몰락 (눈보라 속 당군의 돌궐 본영 기습)"
+    },
+    {
+      "file": "events/campaign_none.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "사건 삽화: 원정은 없었다 (다섯 원정 공용, 평화로운 국경 성과 추수)"
     }
   ]
 }
