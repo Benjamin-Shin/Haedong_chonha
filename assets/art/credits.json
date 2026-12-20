@@ -1,29 +1,37 @@
 {
- "_doc": "사람이 만든 그림 에셋의 출처 기록. 그림을 넣을 때마다 한 줄씩 추가한다. 규격과 프롬프트는 docs/art_assets.md 참고.",
- "entries": [
-  {
-   "file": "ui/title_bg_01.png",
-   "made_with": "ChatGPT 이미지 생성",
-   "by": "Benjamin",
-   "date": "2026-12-20",
-   "license": "자체 제작",
-   "note": "시작 화면 배경 1 (인물과 기마대, 강가 산성)"
-  },
-  {
-   "file": "ui/title_bg_02.png",
-   "made_with": "ChatGPT 이미지 생성",
-   "by": "Benjamin",
-   "date": "2026-12-20",
-   "license": "자체 제작",
-   "note": "시작 화면 배경 2 (안개 낀 계곡과 산성, 삼족오 깃발)"
-  },
-  {
-   "file": "ui/paper_tile.png",
-   "made_with": "ChatGPT 이미지 생성",
-   "by": "Benjamin",
-   "date": "2026-12-20",
-   "license": "자체 제작",
-   "note": "한지 종이 질감 (사건 장면 본문 바탕)"
-  }
- ]
+  "_doc": "사람이 만든 그림 에셋의 출처 기록. 그림을 넣을 때마다 한 줄씩 추가한다. 규격과 프롬프트는 docs/art_assets.md 참고.",
+  "entries": [
+    {
+      "file": "ui/title_bg_01.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "시작 화면 배경 1 (인물과 기마대, 강가 산성)"
+    },
+    {
+      "file": "ui/title_bg_02.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "시작 화면 배경 2 (안개 낀 계곡과 산성, 삼족오 깃발)"
+    },
+    {
+      "file": "ui/paper_tile.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "한지 종이 질감 (사건 장면 본문 바탕)"
+    },
+    {
+      "file": "emblems/goguryeo.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "고구려 문장 (삼족오)"
+    }
+  ]
 }
