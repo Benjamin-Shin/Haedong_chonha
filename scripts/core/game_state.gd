@@ -28,6 +28,9 @@ var dip_used = false
 var pending_choices: Array = []   # 플레이어가 골라야 하는 분기점
 var reports: Array = []           # AI 턴에 일어난, 플레이어가 볼 전투 결과
 var fired: Dictionary = {}        # 이미 처리한 분기점·사건 id
+var stories: Array = []           # 화면에 보여 줄 사건 설명 장면 (story()가 채운다)
+var outcomes: Dictionary = {}     # 특수 국면 결과: 사건 id -> "repelled" | "pushed" | "conquered" | "none"
+var phases: Array = []            # 진행 중인 특수 국면 (원정 등)
 
 
 # ───────────── 시작 ─────────────
@@ -40,6 +43,7 @@ func new_game(faction_id: String) -> void:
 	unified = ""
 	dip_used = false
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
+	stories.clear(); outcomes.clear(); phases.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear()
 	for f in GameData.factions:
 		facs[f["id"]] = {"id": f["id"], "name": f["name"], "gold": int(f["gold"]), "food": int(f["food"]),
@@ -68,6 +72,7 @@ func new_game(faction_id: String) -> void:
 			ally[key(r["a"], r["b"])] = true
 	add_log("%d년 봄, %s의 역사가 시작되었다." % [start_year, fname(player)], "good")
 	add_chron("%s의 이야기가 시작되다. 군주 %s." % [fname(player), ruler_name(player)], "turn")
+	story("intro")
 	changed.emit()
 
 
@@ -266,7 +271,7 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int) -> Dictionary
 			add_chron("%s, %s의 %s%s을 함락하다." % [fname(af), fname(df), tgt["name"], "(도읍)" if was_cap else ""], "")
 		res["captives"] = _take_captives(tgt, af, df)
 		capital(df)
-		check_dead(df)
+		check_dead(df, af)
 		check_unify()
 	else:
 		tgt["tr"] = roundi(res["dt"]); tgt["def"] = roundi(res["def"])
@@ -353,9 +358,10 @@ func succeed(f: String) -> void:
 		add_log("%s이(가) %s의 새 군주가 되었다." % [n["name"], fname(f)], "good" if f == player else "")
 		add_chron("%s, %s의 군주가 되다." % [n["name"], fname(f)])
 
-func check_dead(f: String) -> void:
+func check_dead(f: String, by: String = "") -> void:
 	if not facs[f]["alive"] or not cities_of(f).is_empty():
 		return
+	story("fall", {"f": f, "name": fname(f), "by": fname(by) if by != "" else "적"})
 	facs[f]["alive"] = false
 	facs[f]["ruler"] = ""
 	for g in gens_of(f):
@@ -384,6 +390,9 @@ func check_unify() -> void:
 func diplomacy(f: String, action: String) -> String:
 	if dip_used:
 		return "이번 계절에는 이미 외교를 했다."
+	for ph in phases:
+		if ph["target"] == player and ph["attacker"] == f:
+			return "%s 중에는 %s와 외교를 할 수 없다." % [ph["name"], fname(f)]
 	var me = player
 	var F: Dictionary = facs[me]
 	var cha: int = people[F["ruler"]]["s"][4] if F["ruler"] != "" else 50
@@ -443,6 +452,7 @@ func end_turn() -> void:
 	order.shuffle()
 	for f in order:
 		AI.run(self, f)
+	_run_phases()
 	if over:
 		changed.emit()
 		return
@@ -581,6 +591,8 @@ func _run_forks() -> void:
 			add_chron("분기점 '%s'의 조건이 사라져 일어나지 않았다." % fk["history"]["label"], "fork")
 			continue
 		if fk["chooser"] == player:
+			if fk.has("script"):
+				story(fk["script"])
 			pending_choices.append(fk)
 		else:
 			var opt = fk["history"] if randf() < float(fk["ai_history_chance"]) else fk["alts"][0]
@@ -624,6 +636,7 @@ func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
 					set_rel(e["a"], e["b"], get_rel(e["a"], e["b"]) + e["add"])
 	add_chron(opt["chron"] + ("" if historical else " 실제 역사와 다른 길."), "" if historical else "fork")
 	add_log(opt["chron"], "info")
+	story(fk["id"] + "_result", {"outcome": "history" if historical else "alt"})
 
 func _run_forced_events() -> void:
 	for ev in GameData.forced_events:
@@ -649,8 +662,13 @@ func _run_forced_events() -> void:
 					facs[f]["ruler"] = ev["ruler"]
 				add_log("%s가 무너지고 %s" % [old, ev["chron"]], "info")
 				add_chron("중원의 %s가 무너지고 %s" % [old, ev["chron"]])
+				if ev.has("script"):
+					story(ev["script"])
+			"story":
+				story(ev["script"])
 			"special_phase":
-				pass  # TODO: 특수 국면(침공 웨이브, 속국 모드)은 다음 단계에서 구현
+				if ev["phase"] == "invasion":
+					start_invasion(ev)
 
 func _spawn_ready(ev: Dictionary) -> bool:
 	var w: Dictionary = ev["when"]
@@ -698,6 +716,191 @@ func spawn_faction(ev: Dictionary) -> void:
 	check_dead(old)
 	add_log("%s 이(가) %s에서 일어났다." % [fname(f), base["name"]], "info")
 	add_chron(ev["chron"] + " (%s)" % base["name"], "turn")
+	if ev.has("script"):
+		story(ev["script"])
+
+
+# ───────────── 특수 국면: 원정 ─────────────
+## 지도 밖에서 온 원정군이 여러 계절에 걸쳐 대상 세력의 국경 성을 친다 (수·당의 고구려 원정 등).
+## 원정군은 공격 세력의 성 병력과 따로 움직이고, 계절마다 보급난·역병으로 줄어든다.
+func start_invasion(ev: Dictionary) -> void:
+	var a: String = ev["attacker"]
+	var d: String = ev["target"]
+	var sc: String = ev["script"]
+	if not facs[a]["alive"] or not facs[d]["alive"] or _invasion_targets(a, d).is_empty():
+		outcomes[ev["id"]] = "none"
+		story(sc + "_none")
+		return
+	var gen = ""
+	for id in ev["generals"]:
+		if people.has(id) and people[id]["st"] == "act" and people[id]["f"] == a:
+			gen = id
+			break
+	if gen == "":
+		var best_lead = -1
+		for g in gens_of(a):
+			if g["s"][0] > best_lead:
+				best_lead = g["s"][0]
+				gen = g["id"]
+	phases.append({"id": ev["id"], "name": ev["name"], "attacker": a, "target": d, "army": int(ev["army"]),
+		"max": int(ev["army"]), "gen": gen, "waves": int(ev["waves"]), "attr": float(ev["attrition"]),
+		"train": int(ev["train"]), "took": [], "script": sc})
+	story(sc + "_start")
+	add_chron("%s이 시작되다. 원정군 %d명." % [ev["name"], int(ev["army"])], "turn")
+	add_log("%s! 원정군 %d명이 국경에 나타났다." % [ev["name"], int(ev["army"])], "bad" if d == player else "info")
+
+## 원정군이 칠 수 있는 성: 공격 세력의 성과 맞닿은 대상 세력의 성.
+func _invasion_targets(a: String, d: String) -> Array:
+	return cities_of(d).filter(func(c): return neighbors(c["id"]).any(func(o): return o["f"] == a))
+
+func _run_phases() -> void:
+	for ph in phases.duplicate():
+		var a: String = ph["attacker"]
+		var d: String = ph["target"]
+		if not facs[d]["alive"]:
+			_end_phase(ph)
+			continue
+		var targets = _invasion_targets(a, d)
+		if targets.is_empty() or not facs[a]["alive"]:
+			_end_phase(ph)
+			continue
+		targets.sort_custom(func(x, y): return x["tr"] * (1000 + x["def"]) < y["tr"] * (1000 + y["def"]))
+		var tgt: Dictionary = targets[0]
+		var src: Dictionary = neighbors(tgt["id"]).filter(func(o): return o["f"] == a)[0]
+		var gen: String = ph["gen"] if ph["gen"] != "" and people[ph["gen"]]["st"] == "act" else ""
+		var A = {"g": gen, "tr": ph["army"], "train": ph["train"]}
+		var D = {"g": best_gen(tgt["id"], d), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"]}
+		var res = Battle.fight(self, A, D)
+		res["src"] = src["id"]; res["tgt"] = tgt["id"]; res["af"] = a; res["df"] = d
+		res["A"] = A; res["D"] = D; res["captives"] = []
+		if res["duel"] != null and res["duel"]["kill"]:
+			kill_gen(res["duel"]["lose"], "일기토에서 전사했다")
+		if res["win"]:
+			var was_cap: bool = facs[d]["cap"] == tgt["id"]
+			tgt["f"] = a; tgt["tr"] = roundi(res["at"] * 0.3); tgt["def"] = roundi(res["def"])
+			tgt["train"] = ph["train"]; tgt["loy"] = maxi(25, tgt["loy"] - 20); tgt["used"] = 9
+			ph["army"] = roundi(res["at"] * 0.7)
+			ph["took"].append(tgt["name"])
+			add_log("%s이 %s을(를) 함락했다." % [ph["name"], tgt["name"]], "bad" if d == player else "")
+			add_chron("%s, %s의 %s%s을 함락하다." % [fname(a), fname(d), tgt["name"], "(도읍)" if was_cap else ""])
+			_take_captives(tgt, a, d)
+			capital(d)
+			check_dead(d, a)
+		else:
+			tgt["tr"] = roundi(res["dt"]); tgt["def"] = roundi(res["def"])
+			ph["army"] = roundi(res["at"])
+			add_log("%s의 원정군이 %s에서 막혔다." % [fname(a), tgt["name"]], "good" if d == player else "")
+		if d == player:
+			reports.append(res)
+		ph["army"] = roundi(ph["army"] * ph["attr"])
+		ph["waves"] -= 1
+		if ph["waves"] <= 0 or ph["army"] < ph["max"] * 0.12 or not facs[d]["alive"]:
+			_end_phase(ph)
+
+func _end_phase(ph: Dictionary) -> void:
+	phases.erase(ph)
+	var a: String = ph["attacker"]
+	var d: String = ph["target"]
+	var took: Array = ph["took"]
+	var outcome = "conquered" if not facs[d]["alive"] else ("pushed" if took.size() >= 2 else "repelled")
+	outcomes[ph["id"]] = outcome
+	if outcome == "repelled" and facs[d]["alive"]:
+		# 원정을 막아 낸 쪽은 버려진 군수품을 거두고 민심이 오른다. 실패한 쪽은 민심이 떨어진다.
+		facs[d]["gold"] += 1000
+		facs[d]["food"] += 8000
+		for c in cities_of(d):
+			c["loy"] = mini(100, c["loy"] + 10)
+		for c in cities_of(a):
+			c["loy"] = maxi(0, c["loy"] - 10)
+		add_chron("%s이 실패로 끝나다." % ph["name"], "turn")
+	else:
+		add_chron("%s이 끝나다. %s을(를) 빼앗기다." % [ph["name"], ", ".join(took)], "turn")
+	story(ph["script"] + "_end", {"outcome": outcome, "took": ", ".join(took) if not took.is_empty() else "성"})
+
+func phase_of(f: String) -> Dictionary:
+	for ph in phases:
+		if ph["target"] == f:
+			return ph
+	return {}
+
+
+# ───────────── 사건 설명 스크립트 ─────────────
+## id에 맞는 스크립트 판본 중 조건이 맞는 첫 판본을 장면 목록으로 만들어 stories에 넣는다.
+## ctx는 스크립트 조건과 본문 자리표시({took} 등)에 쓰는 값이다.
+func story(id: String, ctx: Dictionary = {}) -> void:
+	for v in GameData.scripts.get(id, []):
+		if not _cond(v.get("when", {}), ctx):
+			continue
+		var lines: Array = []
+		for l in v["lines"]:
+			if not _cond(l.get("when", {}), ctx):
+				continue
+			var who: String = l.get("who", "narr")
+			if who.begins_with("ruler:"):
+				who = facs[who.substr(6)]["ruler"]
+			var nm = ""
+			var por = ""
+			if who != "narr" and people.has(who):
+				nm = people[who]["name"]
+				por = portrait(who)
+			lines.append({"name": nm, "portrait": por, "text": fill_text(l["text"], ctx)})
+		if not lines.is_empty():
+			stories.append({"id": id, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines})
+		return
+
+## 스크립트 조건. 키를 여러 개 쓰면 모두 맞아야 한다.
+func _cond(w: Dictionary, ctx: Dictionary) -> bool:
+	for k in w:
+		var v = w[k]
+		match k:
+			"player_is":
+				if not player in v: return false
+			"player_not":
+				if player in v: return false
+			"alive":
+				for f in v:
+					if not facs[f]["alive"]: return false
+			"dead":
+				for f in v:
+					if facs[f]["alive"]: return false
+			"person_in":
+				for pid in v:
+					var g: Dictionary = people.get(pid, {})
+					if g.is_empty() or g["st"] != "act" or g["f"] != v[pid]: return false
+			"person_gone":
+				for pid in v:
+					if people.has(pid) and (people[pid]["st"] == "act" or people[pid]["st"] == "wait"): return false
+			"outcome":
+				for eid in v:
+					var want = v[eid]
+					var got: String = outcomes.get(eid, "none")
+					if (want is Array and not got in want) or (want is String and got != want): return false
+			"ctx":
+				for ck in v:
+					var want = v[ck]
+					var got = ctx.get(ck, "")
+					if (want is Array and not got in want) or (not (want is Array) and got != want): return false
+	return true
+
+## 자리표시 바꾸기: {year} {player} {f:고구려id} {ruler:세력} {city:성} {owner:성} 그리고 ctx의 키.
+func fill_text(text: String, ctx: Dictionary) -> String:
+	var re = RegEx.new()
+	re.compile("\\{(\\w+)(?::(\\w+))?\\}")
+	var out = text
+	for m in re.search_all(text):
+		var k: String = m.get_string(1)
+		var arg: String = m.get_string(2)
+		var val = ""
+		match k:
+			"year": val = str(year())
+			"player": val = fname(player)
+			"f": val = fname(arg)
+			"ruler": val = ruler_name(arg)
+			"city": val = cities[arg]["name"]
+			"owner": val = fname(cities[arg]["f"])
+			_: val = str(ctx.get(k, m.get_string()))
+		out = out.replace(m.get_string(), val)
+	return out
 
 func portrait(gid: String) -> String:
 	var g: Dictionary = people[gid]
@@ -745,7 +948,8 @@ const SAVE_PATH := "user://save_slot1.json"
 
 func save_game() -> bool:
 	var data = {"v": 1, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
-		"rel": rel, "ally": ally, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired}
+		"rel": rel, "ally": ally, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
+		"outcomes": outcomes, "phases": phases}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -763,6 +967,11 @@ func load_game() -> bool:
 	t = int(data["t"]); player = data["player"]; facs = data["facs"]; cities = data["cities"]
 	people = data["people"]; rel = data["rel"]; ally = data["ally"]; log_lines = data["log"]
 	chron = data["chron"]; over = data["over"]; unified = data["unified"]; fired = data["fired"]
+	outcomes = data.get("outcomes", {}); phases = data.get("phases", [])
+	for ph in phases:
+		for k in ["army", "max", "waves", "train"]:
+			ph[k] = int(ph[k])
+	stories.clear()
 	_fix_ints()
 	pending_choices.clear(); reports.clear(); dip_used = false
 	changed.emit()

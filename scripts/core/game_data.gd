@@ -11,6 +11,7 @@ var map: Dictionary = {}
 var people: Array = []
 var forks: Dictionary = {}
 var forced_events: Array = []
+var scripts: Dictionary = {}     # 사건 설명 스크립트: id -> 조건별 판본 목록 (event_scripts.json)
 var clans: Dictionary = {}       # clan id -> {name, desc, sources}
 var portraits: Dictionary = {}   # 초상화 출처 목록 (data/portraits.json)
 
@@ -28,6 +29,12 @@ func load_era(dir: String = DEFAULT_ERA) -> void:
 	people = _read(dir + "/people.json")["people"]
 	forks = _read(dir + "/forks.json")
 	forced_events = _read(dir + "/forced_events.json")["events"]
+	scripts.clear()
+	if FileAccess.file_exists(dir + "/event_scripts.json"):
+		for sc in _read(dir + "/event_scripts.json")["scripts"]:
+			if not scripts.has(sc["id"]):
+				scripts[sc["id"]] = []
+			scripts[sc["id"]].append(sc)
 	clans.clear()
 	for c in _read(dir + "/clans.json")["clans"]:
 		clans[c["id"]] = c

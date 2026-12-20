@@ -19,9 +19,21 @@ func _run() -> void:
 	main._start("goguryeo")
 	for i in 10:
 		await process_frame
+	await _snap("user://shot_story.png")
+	# 사건 설명 화면: 세 번째 장면(인물 대사)으로 넘겨서 찍는다
 	for d in main.ui.get_children():
-		if d is AcceptDialog:
-			d.hide()
+		if d is AcceptDialog and d.visible:
+			d.confirmed.emit()
+			d.confirmed.emit()
+	for i in 5:
+		await process_frame
+	await _snap("user://shot_story_speaker.png")
+	for k in 3:
+		for d in main.ui.get_children():
+			if d is AcceptDialog and d.visible:
+				d.hide()
+		for i in 5:
+			await process_frame
 	main.selected = "pyeongyang"
 	main._refresh()
 	for i in 10:

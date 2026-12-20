@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "id": "gwansan_554",
+   "year": 554,
+   "season": 2,
+   "type": "story",
+   "script": "gwansan_554"
+  },
+  {
    "id": "dynasty_sui",
    "year": 581,
    "season": 0,
@@ -8,7 +15,53 @@
    "faction": "china",
    "name": "수",
    "ruler": "c08",
-   "chron": "양견이 수나라를 세우다."
+   "chron": "양견이 수나라를 세우다.",
+   "script": "dynasty_sui"
+  },
+  {
+   "id": "sui_unify_589",
+   "year": 589,
+   "season": 0,
+   "type": "story",
+   "script": "sui_unify"
+  },
+  {
+   "id": "sui_campaign_598",
+   "year": 598,
+   "season": 1,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "china",
+   "target": "goguryeo",
+   "army": 50000,
+   "waves": 2,
+   "attrition": 0.7,
+   "train": 50,
+   "generals": [
+    "c27"
+   ],
+   "script": "sui_598",
+   "name": "수 문제의 고구려 원정"
+  },
+  {
+   "id": "sui_campaign_612",
+   "year": 612,
+   "season": 0,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "china",
+   "target": "goguryeo",
+   "army": 100000,
+   "waves": 4,
+   "attrition": 0.7,
+   "train": 40,
+   "generals": [
+    "c10",
+    "c11",
+    "c09"
+   ],
+   "script": "sui_612",
+   "name": "수 양제의 고구려 원정"
   },
   {
    "id": "dynasty_tang",
@@ -18,18 +71,71 @@
    "faction": "china",
    "name": "당",
    "ruler": "c13",
-   "chron": "이연이 당나라를 세우다."
+   "chron": "이연이 당나라를 세우다.",
+   "script": "dynasty_tang"
   },
   {
-   "id": "sui_campaign_612",
-   "year": 612,
+   "id": "turk_fall_630",
+   "year": 630,
    "season": 0,
+   "type": "story",
+   "script": "turk_fall_630"
+  },
+  {
+   "id": "tang_campaign_645",
+   "year": 645,
+   "season": 1,
    "type": "special_phase",
-   "phase": "invasion_waves",
+   "phase": "invasion",
    "attacker": "china",
    "target": "goguryeo",
-   "todo": true,
-   "note": "특수 국면 규칙은 다음 단계에서 구현"
+   "army": 90000,
+   "waves": 3,
+   "attrition": 0.8,
+   "train": 70,
+   "generals": [
+    "c14",
+    "c15"
+   ],
+   "script": "tang_645",
+   "name": "당 태종의 고구려 원정"
+  },
+  {
+   "id": "tang_campaign_660",
+   "year": 660,
+   "season": 1,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "china",
+   "target": "baekje",
+   "army": 90000,
+   "waves": 3,
+   "attrition": 0.85,
+   "train": 70,
+   "generals": [
+    "c16"
+   ],
+   "script": "tang_660",
+   "name": "당의 백제 원정"
+  },
+  {
+   "id": "tang_campaign_667",
+   "year": 667,
+   "season": 2,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "china",
+   "target": "goguryeo",
+   "army": 120000,
+   "waves": 4,
+   "attrition": 0.85,
+   "train": 70,
+   "generals": [
+    "c15",
+    "c17"
+   ],
+   "script": "tang_667",
+   "name": "당의 마지막 고구려 원정"
   },
   {
    "id": "balhae_founding",
@@ -50,7 +156,8 @@
    ],
    "troops": 15000,
    "absorb_free_people_of": "goguryeo",
-   "chron": "고구려 유민이 일어나 발해를 세우다."
+   "chron": "고구려 유민이 일어나 발해를 세우다.",
+   "script": "balhae_founding"
   }
  ]
 }

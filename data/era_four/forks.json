@@ -80,7 +80,8 @@
     }
    ],
    "chooser": "silla",
-   "ai_history_chance": 0.7
+   "ai_history_chance": 0.7,
+   "script": "naje_alliance_intro"
   }
  ],
  "checkpoints": [

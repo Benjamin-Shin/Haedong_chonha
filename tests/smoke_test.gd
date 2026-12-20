@@ -47,6 +47,49 @@ func _initialize() -> void:
 		failed = true
 	else:
 		print("발해: %s, 군주 %s" % [Game.cities[Game.facs["balhae"]["cap"]]["name"], Game.ruler_name("balhae")])
+	# 사건 스크립트: 화자 id가 실제 인물인지, 원정마다 시작·없음·끝 스크립트가 있는지
+	for id in GameData.scripts:
+		for v in GameData.scripts[id]:
+			for l in v["lines"]:
+				var who: String = l.get("who", "narr")
+				if who != "narr" and not who.begins_with("ruler:") and not Game.people.has(who):
+					print("스크립트 화자 없음: ", id, " ", who)
+					failed = true
+	for ev in GameData.forced_events:
+		var sc: String = ev.get("script", "")
+		if sc != "" and ev["type"] == "special_phase":
+			for suf in ["_start", "_none", "_end"]:
+				if not GameData.scripts.has(sc + suf):
+					print("원정 스크립트 없음: ", sc + suf)
+					failed = true
+		elif sc != "" and not GameData.scripts.has(sc):
+			print("사건 스크립트 없음: ", sc)
+			failed = true
+	Game.new_game("goguryeo")
+	if Game.stories.is_empty() or Game.stories[0]["id"] != "intro":
+		print("시작 스크립트가 없음")
+		failed = true
+	# 612년 수 원정: 시작 → 계절마다 공격 → 결과와 설명 스크립트
+	Game.t = (612 - Game.start_year) * 4 - 1
+	Game.stories.clear()
+	Game.end_turn()
+	if Game.phases.is_empty():
+		print("612년 원정이 시작되지 않음 (결과 %s)" % Game.outcomes.get("sui_campaign_612", "?"))
+		failed = true
+	else:
+		print("원정 시작: %s, 원정군 %d" % [Game.phases[0]["name"], Game.phases[0]["army"]])
+	for i in 6:
+		Game.end_turn()
+	var oc = Game.outcomes.get("sui_campaign_612", "")
+	var ids = Game.stories.map(func(x): return x["id"])
+	print("612 결과: %s, 스크립트 %s" % [oc, ",".join(ids)])
+	if oc == "" or not "sui_612_start" in ids or not "sui_612_end" in ids:
+		failed = true
+	for st in Game.stories:
+		for l in st["lines"]:
+			if "{" in l["text"]:
+				print("자리표시가 남음: ", l["text"])
+				failed = true
 	# 저장·불러오기 왕복
 	var before: int = Game.t
 	if not Game.save_game() or not Game.load_game() or Game.t != before:

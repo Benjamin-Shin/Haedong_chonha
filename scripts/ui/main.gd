@@ -180,6 +180,7 @@ func _show_title() -> void:
 func _start(fid: String) -> void:
 	Game.new_game(fid)
 	_enter_game()
+	await _show_stories()
 	await _message("%s의 군주가 되었습니다" % Game.fname(fid),
 		"%d년 봄. 도시를 눌러 내정·군사·인사 명령을 내리고, 위쪽 버튼으로 외교와 연표를 봅니다.\n실존 인물은 역사 속 시기에 맞춰 등장하고 세상을 떠납니다. 한반도의 성을 모두 차지하면 통일입니다." % Game.start_year)
 
@@ -202,6 +203,8 @@ func _refresh() -> void:
 	top_info.text = "%s   %s   %s   금 %d   군량 %d   병력 %s   도시 %d" % [
 		F["name"], Game.date_str(), ("%s 통일 시대" % Game.fname(Game.unified)) if Game.unified != "" else "사국시대",
 		F["gold"], F["food"], map_view._fmt(Game.total_troops(Game.player)), Game.cities_of(Game.player).size()]
+	for ph in Game.phases:
+		top_info.text += "   ⚔ %s: 원정군 %s, %d계절 남음" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]]
 	dip_btn.disabled = Game.dip_used or busy
 	end_btn.disabled = busy
 	end_btn.text = "진행 중…" if busy else "턴 종료"
@@ -510,6 +513,7 @@ func _on_end_turn() -> void:
 
 ## 턴이나 전투 뒤에 생긴 일(분기점 선택, 통일, 멸망)을 차례로 보여 준다.
 func _after_events() -> void:
+	await _show_stories()
 	while not Game.pending_choices.is_empty():
 		var fk: Dictionary = Game.pending_choices[0]
 		var opts: Array = [fk["history"]["label"] + " (역사대로)"]
@@ -517,6 +521,7 @@ func _after_events() -> void:
 			opts.append(a["label"])
 		var i = await _choose("역사의 분기점 · %d년" % int(fk["year"]), "실제 역사에서는 이렇게 흘러갔습니다: %s.\n어느 길을 가시겠습니까?" % fk["history"]["label"], opts)
 		Game.resolve_fork(fk, maxi(i, 0))
+		await _show_stories()
 	if Game.unified != "" and not Game.fired.has("_unify_shown"):
 		Game.fired["_unify_shown"] = true
 		await _message("한반도 통일", "%d년, %s가 한반도의 모든 성을 차지했습니다.\n통일 이후의 시대는 다음 단계에서 이어집니다." % [Game.year(), Game.fname(Game.unified)])
@@ -524,6 +529,72 @@ func _after_events() -> void:
 		await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
 		_show_title()
 	_refresh()
+
+
+# ───────────── 사건 설명 화면 ─────────────
+## 쌓인 사건 스크립트를 차례로 보여 준다. 장면마다 초상화·이름·대사, [다음]과 [건너뛰기].
+func _show_stories() -> void:
+	while not Game.stories.is_empty():
+		var st: Dictionary = Game.stories.pop_front()
+		await _story_dialog(st)
+
+
+func _story_dialog(st: Dictionary) -> void:
+	var d = AcceptDialog.new()
+	d.title = "%s · %s" % [st["date"], st["title"]]
+	d.min_size = Vector2i(720, 300)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	var pic = TextureRect.new()
+	pic.custom_minimum_size = Vector2(150, 188)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(pic)
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var who = Label.new()
+	who.add_theme_font_override("font", serif)
+	who.add_theme_font_size_override("font_size", 22)
+	who.add_theme_color_override("font_color", GOLD)
+	col.add_child(who)
+	var body = RichTextLabel.new()
+	body.bbcode_enabled = true
+	body.fit_content = true
+	body.custom_minimum_size = Vector2(520, 150)
+	body.add_theme_font_size_override("normal_font_size", 18)
+	col.add_child(body)
+	var page = Label.new()
+	page.add_theme_color_override("font_color", MUTE)
+	col.add_child(page)
+	row.add_child(col)
+	d.add_child(row)
+	d.ok_button_text = "다음 ▶"
+	d.add_button("건너뛰기", true, "skip")
+	var lines: Array = st["lines"]
+	var idx = [0]
+	var show_line = func():
+		var l: Dictionary = lines[idx[0]]
+		var narr: bool = l["name"] == ""
+		who.text = "" if narr else l["name"]
+		pic.visible = not narr
+		if not narr:
+			pic.texture = load(l["portrait"])
+		body.text = ("[i]%s[/i]" if narr else "“%s”") % l["text"]
+		page.text = "%d / %d" % [idx[0] + 1, lines.size()]
+		d.ok_button_text = "닫기" if idx[0] == lines.size() - 1 else "다음 ▶"
+	show_line.call()
+	d.dialog_hide_on_ok = false
+	d.confirmed.connect(func():
+		idx[0] += 1
+		if idx[0] >= lines.size():
+			d.hide()
+		else:
+			show_line.call())
+	d.custom_action.connect(func(_a): d.hide())
+	ui.add_child(d)
+	d.popup_centered()
+	await d.visibility_changed
+	d.queue_free()
 
 
 func _on_diplomacy() -> void:

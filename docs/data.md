@@ -41,3 +41,25 @@
 - `special_phase`: 원정·속국 같은 특수 국면. 아직 구현 전이다.
 
 발해는 사국시대에서는 AI 세력이고, 발해가 있는 시대의 시나리오에서는 플레이어가 고를 수 있다 (`playable_eras`).
+
+
+## 사건 설명 스크립트 (`event_scripts.json`)
+
+역사 사건이 일어날 때 보여 주는 장면이다. 같은 `id`에 판본을 여러 개 두면 `when` 조건이 맞는 첫 판본을 쓴다. 장면(`lines`)마다 `when`을 따로 둘 수 있어서, 실제 역사대로 흘렀는지 비틀어졌는지에 따라 문장이 바뀐다.
+
+| 필드 | 뜻 |
+|---|---|
+| `who` | `narr`(해설), 인물 id, 또는 `ruler:<세력>`(그 세력의 현재 군주) |
+| `when` | `player_is`, `player_not`, `alive`, `dead`, `person_in`({인물: 세력}), `person_gone`, `outcome`({사건 id: 결과}), `ctx`({키: 값}) |
+| 자리표시 | `{year}` `{player}` `{f:세력}` `{ruler:세력}` `{city:성}` `{owner:성}`, 그리고 ctx 값 (`{took}`, `{by}`, `{name}`) |
+| `sources` | 장면 내용의 근거 문헌 |
+
+부르는 곳: 게임 시작(`intro`), 분기점(`script`는 고르기 전 소개, `<분기점 id>_result`는 결과), 강제 사건의 `script`, 원정(`<script>_start` / `_none` / `_end`), 세력 멸망(`fall`).
+
+## 특수 국면: 원정 (`type: special_phase`, `phase: invasion`)
+
+지도 밖에서 온 원정군(`army`)이 `waves` 계절 동안 대상 세력의 국경 성을 하나씩 친다. 계절마다 `attrition` 비율만큼 남고(보급난·역병), 함락한 성에는 30%를 남긴다. 원정 중 플레이어는 공격 세력과 외교를 할 수 없다.
+
+결과(`outcomes`): 성을 0~1개 잃으면 `repelled`(막은 쪽 금·군량·민심 보상, 친 쪽 민심 하락), 2개 이상이면 `pushed`, 멸망하면 `conquered`, 조건이 안 맞아 일어나지 않으면 `none`. 뒤 사건의 스크립트가 이 결과를 읽는다 (예: 618년 수 멸망 장면).
+
+`tests/invasion_test.gd`로 결과 분포를 잰다. 2026-12 기준, 모두 AI일 때 612년 원정은 일어난 판의 절반 남짓에서 고구려가 막아 낸다.
