@@ -54,3 +54,35 @@ static func emblem(faction: String) -> Texture2D:
 
 static func event(script_id: String) -> Texture2D:
 	return tex("events/%s.png" % script_id)
+
+
+## 폴더 안에서 이름이 prefix로 시작하는 PNG를 모두 찾는다 (예: ui/title_bg_01.png, ui/title_bg_02.png …).
+## 내보낸 게임에서는 .png.import만 남으므로 그것도 센다.
+static func pool(folder: String, prefix: String) -> Array:
+	var out: Array = []
+	var d = DirAccess.open(ROOT + folder)
+	if d == null:
+		return out
+	for f in d.get_files():
+		var name = f.trim_suffix(".import")
+		if name.begins_with(prefix) and name.ends_with(".png") and not out.has(folder + "/" + name):
+			out.append(folder + "/" + name)
+	out.sort()
+	return out
+
+
+## 그림의 한 영역(0~1 비율)의 평균 밝기. 제목 글자를 어두운 먹색으로 쓸지 밝은 색으로 쓸지 고를 때 쓴다.
+static func brightness(t: Texture2D, area: Rect2) -> float:
+	var img = t.get_image()
+	if img == null:
+		return 0.5
+	if img.is_compressed():
+		img.decompress()
+	var sum = 0.0
+	var n = 0
+	for yi in 12:
+		for xi in 20:
+			var px = Vector2(area.position.x + area.size.x * (xi + 0.5) / 20.0, area.position.y + area.size.y * (yi + 0.5) / 12.0)
+			sum += img.get_pixel(int(px.x * (img.get_width() - 1)), int(px.y * (img.get_height() - 1))).get_luminance()
+			n += 1
+	return sum / n

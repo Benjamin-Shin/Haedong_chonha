@@ -204,14 +204,16 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 	return p
 
 
-func _show_title() -> void:
+func _show_title(force_bg: String = "") -> void:
 	hud.visible = false
 	title_screen.visible = true
 	for ch in title_screen.get_children():
 		ch.queue_free()
 	camera.position = Vector2(560, 400)
 	camera.zoom = Vector2(1.05, 1.05)
-	var bg_tex = Art.tex("ui/title_bg.png")
+	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
+	var bgs: Array = Art.pool("ui", "title_bg")
+	var bg_tex: Texture2D = Art.tex(force_bg if force_bg != "" else bgs.pick_random()) if not bgs.is_empty() else null
 	if bg_tex != null:
 		var bg = TextureRect.new()
 		bg.texture = bg_tex
@@ -223,60 +225,88 @@ func _show_title() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var sm = ShaderMaterial.new()
 	sm.shader = load("res://assets/shaders/title_mist.gdshader")
+	sm.set_shader_parameter("art_mode", bg_tex != null)
 	shade.material = sm
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_screen.add_child(shade)
-	var center = CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	title_screen.add_child(center)
 	var v = VBoxContainer.new()
-	v.custom_minimum_size = Vector2(820, 0)
 	v.add_theme_constant_override("separation", 10)
-	center.add_child(v)
+	if bg_tex != null:
+		# 그림이 있으면 위쪽 가운데의 빈 하늘에 제목을, 그 아래 가운데에 메뉴를 놓는다
+		var col = MarginContainer.new()
+		col.set_anchors_preset(Control.PRESET_FULL_RECT)
+		col.add_theme_constant_override("margin_top", 46)
+		title_screen.add_child(col)
+		var hc = HBoxContainer.new()
+		hc.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_child(hc)
+		v.custom_minimum_size = Vector2(520, 0)
+		hc.add_child(v)
+	else:
+		var center = CenterContainer.new()
+		center.set_anchors_preset(Control.PRESET_FULL_RECT)
+		title_screen.add_child(center)
+		v.custom_minimum_size = Vector2(820, 0)
+		center.add_child(v)
+	var narrow: bool = bg_tex != null
+	# 제목 자리(위쪽 가운데)가 밝으면 먹색 글씨, 어두우면 밝은 글씨
+	var ink_title: bool = narrow and Art.brightness(bg_tex, Rect2(0.33, 0.05, 0.34, 0.3)) > 0.55
 	var hanja = Label.new()
 	hanja.text = "海 東 天 下"
 	hanja.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hanja.add_theme_font_override("font", serif)
 	hanja.add_theme_font_size_override("font_size", 20)
-	hanja.add_theme_color_override("font_color", Color(GOLD, 0.8))
+	hanja.add_theme_color_override("font_color", Color("a33a26") if ink_title else Color(GOLD, 0.9))
 	v.add_child(hanja)
 	var t = Label.new()
 	t.text = "해동천하"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_font_override("font", serif)
-	t.add_theme_font_size_override("font_size", 104)
-	t.add_theme_color_override("font_color", Color("f6e7c4"))
-	t.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	t.add_theme_font_size_override("font_size", 84 if narrow else 104)
+	t.add_theme_color_override("font_color", Color("2a1d12") if ink_title else Color("f6e7c4"))
+	t.add_theme_color_override("font_shadow_color", Color(0.95, 0.88, 0.72, 0.5) if ink_title else Color(0, 0, 0, 0.8))
 	t.add_theme_constant_override("shadow_offset_x", 0)
 	t.add_theme_constant_override("shadow_offset_y", 6)
 	t.add_theme_constant_override("shadow_outline_size", 18)
 	v.add_child(t)
 	var rule = ColorRect.new()
-	rule.color = Color(GOLD, 0.6)
+	rule.color = Color("8a6a3a", 0.8) if ink_title else Color(GOLD, 0.6)
 	rule.custom_minimum_size = Vector2(0, 1)
 	v.add_child(rule)
 	var sub = Label.new()
-	sub.text = "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오."
+	sub.text = "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오." if narrow else "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오."
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_color_override("font_color", Color("e9dcc0"))
+	sub.add_theme_color_override("font_color", Color("f1e6cc"))
 	sub.add_theme_font_size_override("font_size", 18)
-	v.add_child(sub)
+	if narrow:
+		# 그림 위에서도 읽히도록 부제는 어두운 띠 위에
+		var sp = PanelContainer.new()
+		sp.add_theme_stylebox_override("panel", UITheme.box(Color(0.08, 0.06, 0.045, 0.78), Color(0, 0, 0, 0), 0, 4, 6))
+		sp.add_child(sub)
+		v.add_child(sp)
+	else:
+		v.add_child(sub)
 	var gap = Control.new()
 	gap.custom_minimum_size = Vector2(0, 14)
 	v.add_child(gap)
 	var grid = GridContainer.new()
-	grid.columns = 2
+	grid.columns = 1 if narrow else 2
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	v.add_child(grid)
 	for f in GameData.factions:
 		if not f["playable"]:
 			continue
-		grid.add_child(_faction_card(f))
+		var card = _faction_card(f)
+		if narrow:
+			card.custom_minimum_size = Vector2(520, 92)
+		grid.add_child(card)
 	var note = Label.new()
 	note.text = "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.add_theme_color_override("font_color", MUTE)
+	note.add_theme_color_override("font_color", Color("d8cab0"))
+	note.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03, 0.9))
+	note.add_theme_constant_override("outline_size", 6 if narrow else 0)
 	note.add_theme_font_size_override("font_size", 14)
 	v.add_child(note)
 	if FileAccess.file_exists(Game.SAVE_PATH):
@@ -885,6 +915,22 @@ func _story_dialog(st: Dictionary) -> void:
 	page.add_theme_color_override("font_color", MUTE)
 	col.add_child(page)
 	row.add_child(col)
+	# 한지 종이(assets/art/ui/paper_tile.png)가 있으면 장면 본문을 종이 위에 먹색 글씨로
+	var paper_tex = Art.tex("ui/paper_tile.png")
+	var holder: Control = row
+	if paper_tex != null:
+		var pp = PanelContainer.new()
+		var ps = StyleBoxTexture.new()
+		ps.texture = paper_tex
+		ps.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+		ps.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+		ps.set_content_margin_all(18)
+		pp.add_theme_stylebox_override("panel", ps)
+		pp.add_child(row)
+		holder = pp
+		who.add_theme_color_override("font_color", Color("8f2c1f"))
+		body.add_theme_color_override("default_color", Color("2a1d12"))
+		page.add_theme_color_override("font_color", Color("6b5536"))
 	var art = Art.event(st["id"])
 	if art != null:
 		var wrap = VBoxContainer.new()
@@ -895,10 +941,10 @@ func _story_dialog(st: Dictionary) -> void:
 		ban.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ban.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		wrap.add_child(ban)
-		wrap.add_child(row)
+		wrap.add_child(holder)
 		d.add_child(wrap)
 	else:
-		d.add_child(row)
+		d.add_child(holder)
 	d.ok_button_text = "다음 ▶"
 	d.add_button("건너뛰기", true, "skip")
 	var lines: Array = st["lines"]
