@@ -186,7 +186,8 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 	if t != null:
 		var tr = TextureRect.new()
 		tr.texture = t
-		tr.custom_minimum_size = Vector2(22, 22)
+		tr.custom_minimum_size = Vector2(30, 30)
+		p.tooltip_text = label
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		h.add_child(tr)
@@ -548,7 +549,7 @@ func _stat(icon_name: String, label: String, value: String, ratio: float, col: C
 	if t != null:
 		var tr = TextureRect.new()
 		tr.texture = t
-		tr.custom_minimum_size = Vector2(20, 20)
+		tr.custom_minimum_size = Vector2(26, 26)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		h.add_child(tr)
