@@ -32,6 +32,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "고구려 문장 (삼족오)"
+    },
+    {
+      "file": "emblems/baekje.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "백제 문장 (연꽃무늬·봉황)"
     }
   ]
 }
