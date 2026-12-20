@@ -1,0 +1,95 @@
+{
+ "note": "성씨·가문 데이터. people.json의 clan과 father로 가계를 잇는다. 족보를 차용할 때는 sources에 문헌을 적는다.",
+ "clans": [
+  {
+   "id": "goguryeo_go",
+   "name": "고구려 고씨",
+   "desc": "고구려 왕실",
+   "sources": []
+  },
+  {
+   "id": "yeon",
+   "name": "연씨",
+   "desc": "연개소문 가문. 일본서기에는 이리(伊梨)씨로 적힌다",
+   "sources": []
+  },
+  {
+   "id": "dae",
+   "name": "대씨",
+   "desc": "발해 왕실",
+   "sources": []
+  },
+  {
+   "id": "buyeo",
+   "name": "부여씨",
+   "desc": "백제 왕실",
+   "sources": []
+  },
+  {
+   "id": "heukchi",
+   "name": "흑치씨",
+   "desc": "백제 귀족 가문",
+   "sources": []
+  },
+  {
+   "id": "silla_kim",
+   "name": "신라 김씨",
+   "desc": "신라 왕실과 진골 김씨",
+   "sources": []
+  },
+  {
+   "id": "gaya_kim",
+   "name": "가야계 김씨",
+   "desc": "금관가야 왕실 후손. 김무력·김서현·김유신으로 이어진다",
+   "sources": []
+  },
+  {
+   "id": "yamato_royal",
+   "name": "야마토 왕실",
+   "desc": "왜 왕가",
+   "sources": []
+  },
+  {
+   "id": "soga",
+   "name": "소가씨",
+   "desc": "야마토의 대신 가문",
+   "sources": []
+  },
+  {
+   "id": "mononobe",
+   "name": "모노노베씨",
+   "desc": "야마토의 군사 씨족",
+   "sources": []
+  },
+  {
+   "id": "bohai_gao",
+   "name": "발해 고씨(북제 황실)",
+   "desc": "북제 황실",
+   "sources": []
+  },
+  {
+   "id": "hulu",
+   "name": "곡률씨",
+   "desc": "북제의 무장 가문",
+   "sources": []
+  },
+  {
+   "id": "yang",
+   "name": "홍농 양씨",
+   "desc": "수 황실",
+   "sources": []
+  },
+  {
+   "id": "li",
+   "name": "농서 이씨",
+   "desc": "당 황실",
+   "sources": []
+  },
+  {
+   "id": "ashina",
+   "name": "아사나씨",
+   "desc": "돌궐 가한 가문",
+   "sources": []
+  }
+ ]
+}

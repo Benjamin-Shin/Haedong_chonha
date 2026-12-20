@@ -11,6 +11,8 @@ var map: Dictionary = {}
 var people: Array = []
 var forks: Dictionary = {}
 var forced_events: Array = []
+var clans: Dictionary = {}       # clan id -> {name, desc, sources}
+var portraits: Dictionary = {}   # 초상화 출처 목록 (data/portraits.json)
 
 var adj: Dictionary = {}        # city id -> Array[String]
 var sea: Dictionary = {}        # "a|b" -> true (바닷길)
@@ -26,6 +28,10 @@ func load_era(dir: String = DEFAULT_ERA) -> void:
 	people = _read(dir + "/people.json")["people"]
 	forks = _read(dir + "/forks.json")
 	forced_events = _read(dir + "/forced_events.json")["events"]
+	clans.clear()
+	for c in _read(dir + "/clans.json")["clans"]:
+		clans[c["id"]] = c
+	portraits = _read("res://data/portraits.json")
 	adj.clear()
 	sea.clear()
 	city_pos.clear()
@@ -61,3 +67,11 @@ func _read(path: String) -> Variant:
 	var data = JSON.parse_string(text)
 	assert(data != null, "JSON을 읽지 못했습니다: " + path)
 	return data
+
+
+## 인물 초상화 경로. 출처 목록에 등록된 그림이 없으면 성별 기본 초상화.
+func portrait_path(person_id: String, gender: String) -> String:
+	for e in portraits["entries"]:
+		if e["person"] == person_id:
+			return e["file"]
+	return portraits["defaults"]["f" if gender == "f" else "m"]

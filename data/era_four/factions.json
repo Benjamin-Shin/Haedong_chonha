@@ -10,7 +10,11 @@
    "food": 22000,
    "playable": true,
    "difficulty": "보통",
-   "desc": "요동과 만주를 아우르는 북방의 대국. 한강을 지켜 낼 수 있을까."
+   "desc": "요동과 만주를 아우르는 북방의 대국. 한강을 지켜 낼 수 있을까.",
+   "spawn_only": false,
+   "playable_eras": [
+    "four_kingdoms"
+   ]
   },
   {
    "id": "baekje",
@@ -22,7 +26,11 @@
    "food": 16000,
    "playable": true,
    "difficulty": "보통",
-   "desc": "사비로 도읍을 옮긴 성왕의 백제. 잃어버린 한강을 노린다."
+   "desc": "사비로 도읍을 옮긴 성왕의 백제. 잃어버린 한강을 노린다.",
+   "spawn_only": false,
+   "playable_eras": [
+    "four_kingdoms"
+   ]
   },
   {
    "id": "silla",
@@ -34,7 +42,11 @@
    "food": 16000,
    "playable": true,
    "difficulty": "보통",
-   "desc": "진흥왕의 신라. 실제 역사의 통일 왕조."
+   "desc": "진흥왕의 신라. 실제 역사의 통일 왕조.",
+   "spawn_only": false,
+   "playable_eras": [
+    "four_kingdoms"
+   ]
   },
   {
    "id": "gaya",
@@ -46,7 +58,11 @@
    "food": 9000,
    "playable": true,
    "difficulty": "어려움",
-   "desc": "대가야와 아라가야. 거대한 이웃 사이에서 살아남아야 한다."
+   "desc": "대가야와 아라가야. 거대한 이웃 사이에서 살아남아야 한다.",
+   "spawn_only": false,
+   "playable_eras": [
+    "four_kingdoms"
+   ]
   },
   {
    "id": "wa",
@@ -58,7 +74,9 @@
    "food": 13000,
    "playable": false,
    "difficulty": "어려움",
-   "desc": "긴메이 천황의 야마토 정권. 바다 건너 한반도를 바라본다."
+   "desc": "긴메이 천황의 야마토 정권. 바다 건너 한반도를 바라본다.",
+   "spawn_only": false,
+   "playable_eras": []
   },
   {
    "id": "china",
@@ -70,7 +88,9 @@
    "food": 26000,
    "playable": false,
    "difficulty": "쉬움",
-   "desc": "화북의 강국. 훗날 수와 당으로 이어지는 중원 왕조."
+   "desc": "화북의 강국. 훗날 수와 당으로 이어지는 중원 왕조.",
+   "spawn_only": false,
+   "playable_eras": []
   },
   {
    "id": "turk",
@@ -82,7 +102,9 @@
    "food": 12000,
    "playable": false,
    "difficulty": "어려움",
-   "desc": "초원에서 막 일어선 유목 제국."
+   "desc": "초원에서 막 일어선 유목 제국.",
+   "spawn_only": false,
+   "playable_eras": []
   },
   {
    "id": "malgal",
@@ -94,7 +116,25 @@
    "food": 5000,
    "playable": false,
    "difficulty": "매우 어려움",
-   "desc": "만주 북쪽의 부족 연합."
+   "desc": "만주 북쪽의 부족 연합.",
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "balhae",
+   "name": "발해",
+   "color": "#2f8f7a",
+   "aggression": 0.45,
+   "capital": "",
+   "gold": 1500,
+   "food": 12000,
+   "playable": false,
+   "difficulty": "어려움",
+   "desc": "고구려가 무너지면 그 유민이 세우는 나라. 발해 시대 시나리오에서는 고를 수 있다.",
+   "spawn_only": true,
+   "playable_eras": [
+    "north_south"
+   ]
   }
  ],
  "relations": [

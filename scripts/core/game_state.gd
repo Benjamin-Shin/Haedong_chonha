@@ -52,11 +52,15 @@ func new_game(faction_id: String) -> void:
 		var g = {"id": p["id"], "name": p["name"], "f": p["faction"], "home": p["home"], "c": p["home"],
 			"s": [int(s["lead"]), int(s["war"]), int(s["int"]), int(s["pol"]), int(s["cha"])],
 			"a": int(p["appear"]), "d": int(p["death"]), "royal": p["royal"], "unnamed": p["unnamed"],
+			"gender": p["gender"], "clan": p["clan"], "father": p["father"],
 			"bd": p["historical_violent_death"], "bio": p["bio"], "loy": 100 if p["royal"] else 85,
 			"st": "act" if int(p["appear"]) <= start_year else "wait"}
 		people[g["id"]] = g
 		if p["ruler"]:
 			facs[g["f"]]["ruler"] = g["id"]
+	for f in facs:
+		if cities_of(f).is_empty():
+			facs[f]["alive"] = false
 	for r in GameData.relations:
 		set_rel(r["a"], r["b"], r["value"])
 		if r["allied"]:
@@ -591,7 +595,14 @@ func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
 
 func _run_forced_events() -> void:
 	for ev in GameData.forced_events:
-		if fired.has(ev["id"]) or int(ev["year"]) != year() or int(ev["season"]) != season():
+		if fired.has(ev["id"]):
+			continue
+		if ev.get("check", "") == "every_spring":
+			if season() == 0 and _spawn_ready(ev):
+				fired[ev["id"]] = true
+				spawn_faction(ev)
+			continue
+		if int(ev["year"]) != year() or int(ev["season"]) != season():
 			continue
 		fired[ev["id"]] = true
 		match ev["type"]:
@@ -608,6 +619,57 @@ func _run_forced_events() -> void:
 				add_chron("중원의 %s가 무너지고 %s" % [old, ev["chron"]])
 			"special_phase":
 				pass  # TODO: 특수 국면(침공 웨이브, 속국 모드)은 다음 단계에서 구현
+
+func _spawn_ready(ev: Dictionary) -> bool:
+	var w: Dictionary = ev["when"]
+	if w.has("year_min") and year() < int(w["year_min"]):
+		return false
+	if w.has("faction_dead") and facs[w["faction_dead"]]["alive"]:
+		return false
+	return true
+
+## 역사를 강제하는 세력 생성 (예: 고구려가 무너지면 발해). 플레이어 도읍은 빼앗지 않는다.
+func spawn_faction(ev: Dictionary) -> void:
+	var f: String = ev["faction"]
+	var base = null
+	for id in ev["cities_pref"]:
+		var c: Dictionary = cities[id]
+		if not (c["f"] == player and facs[player]["cap"] == id):
+			base = c
+			break
+	if base == null:
+		add_chron("%s를 세울 땅이 없어 일어나지 못했다." % fname(f), "fork")
+		return
+	var old: String = base["f"]
+	base["f"] = f
+	base["tr"] = maxi(base["tr"], int(ev["troops"]))
+	base["loy"] = 80
+	facs[f]["alive"] = true
+	facs[f]["cap"] = base["id"]
+	facs[f]["gold"] = int(GameData.faction_def(f)["gold"])
+	facs[f]["food"] = int(GameData.faction_def(f)["food"])
+	for g in people.values():
+		if g["f"] == ev["absorb_free_people_of"] and (g["st"] == "free" or g["st"] == "wait"):
+			g["f"] = f
+			if g["st"] == "free":
+				g["st"] = "act"
+				g["c"] = base["id"]
+	var founder: Dictionary = people.get(ev["founder"], {})
+	if not founder.is_empty() and founder["st"] != "dead":
+		founder["f"] = f
+		founder["st"] = "act"
+		founder["c"] = base["id"]
+		facs[f]["ruler"] = founder["id"]
+	else:
+		succeed(f)
+	capital(old)
+	check_dead(old)
+	add_log("%s 이(가) %s에서 일어났다." % [fname(f), base["name"]], "info")
+	add_chron(ev["chron"] + " (%s)" % base["name"], "turn")
+
+func portrait(gid: String) -> String:
+	var g: Dictionary = people[gid]
+	return GameData.portrait_path(gid, g.get("gender", "m"))
 
 func _random_event() -> void:
 	var c: Dictionary = cities.values().pick_random()

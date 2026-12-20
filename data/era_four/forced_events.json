@@ -30,6 +30,27 @@
    "target": "goguryeo",
    "todo": true,
    "note": "특수 국면 규칙은 다음 단계에서 구현"
+  },
+  {
+   "id": "balhae_founding",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "when": {
+    "faction_dead": "goguryeo",
+    "year_min": 668
+   },
+   "faction": "balhae",
+   "founder": "g15",
+   "cities_pref": [
+    "sokmal",
+    "buyeo",
+    "chaek",
+    "gungnae",
+    "sinseong"
+   ],
+   "troops": 15000,
+   "absorb_free_people_of": "goguryeo",
+   "chron": "고구려 유민이 일어나 발해를 세우다."
   }
  ]
 }

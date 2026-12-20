@@ -237,6 +237,7 @@ func _refresh_side() -> void:
 	var gs = Game.gens_in(selected, c["f"])
 	t += "\n\n[b]장수 %d명[/b]\n" % gs.size()
 	for g in gs:
+		t += "[img=36x45]%s[/img] " % Game.portrait(g["id"])
 		t += "%s%s  [color=#b9aa92]통%d 무%d 지%d 정%d 매%d[/color]\n" % [g["name"], " ★" if Game.facs[g["f"]]["ruler"] == g["id"] else "", g["s"][0], g["s"][1], g["s"][2], g["s"][3], g["s"][4]]
 	var fr = Game.free_in(selected)
 	if not fr.is_empty():

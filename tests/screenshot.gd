@@ -22,7 +22,7 @@ func _run() -> void:
 	for d in main.ui.get_children():
 		if d is AcceptDialog:
 			d.hide()
-	main.selected = "hanseong"
+	main.selected = "pyeongyang"
 	main._refresh()
 	for i in 10:
 		await process_frame
