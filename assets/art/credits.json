@@ -152,6 +152,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "사건 삽화: 554년 관산성 (성왕 피습)"
+    },
+    {
+      "file": "events/dynasty_sui.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "사건 삽화: 581년 수의 건국 (양견 즉위). sui_598_start용으로 받았으나 장면에 맞춰 배치"
     }
   ]
 }
