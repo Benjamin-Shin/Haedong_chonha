@@ -96,6 +96,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "돌궐 문장 (늑대머리 깃발)"
+    },
+    {
+      "file": "emblems/malgal.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "말갈 문장 (해동청·활)"
     }
   ]
 }
