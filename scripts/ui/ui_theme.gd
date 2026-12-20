@@ -62,29 +62,26 @@ static func build() -> Theme:
 	th.set_constant("h_separation", "Button", 8)
 	th.set_constant("icon_max_width", "Button", 28)
 
-	# 대화 상자 (창)
-	var win: StyleBox
+	# 대화 상자 (창): 창 테두리는 옻칠 상자, 본문은 frame.png(단청 테두리)가 있으면 그 그림으로 감싼다
 	var frame = Art.tex("ui/frame.png")
-	if frame != null:
-		var t = StyleBoxTexture.new()
-		t.texture = frame
-		t.set_texture_margin_all(96.0 * frame.get_width() / 512.0)
-		t.set_content_margin_all(34)
-		t.expand_margin_top = 34
-		win = t
-	else:
-		var f = box(LACQUER, GOLD.darkened(0.35), 2, 6, 18)
-		f.expand_margin_top = 34
-		f.shadow_color = Color(0, 0, 0, 0.6)
-		f.shadow_size = 28
-		win = f
-	th.set_stylebox("embedded_border", "Window", win)
-	th.set_stylebox("embedded_unfocused_border", "Window", win)
+	var f = box(LACQUER, GOLD.darkened(0.35), 2, 6, 6 if frame != null else 18)
+	f.expand_margin_top = 34
+	f.shadow_color = Color(0, 0, 0, 0.6)
+	f.shadow_size = 28
+	th.set_stylebox("embedded_border", "Window", f)
+	th.set_stylebox("embedded_unfocused_border", "Window", f)
 	th.set_font("title_font", "Window", serif)
 	th.set_font_size("title_font_size", "Window", 19)
 	th.set_color("title_color", "Window", GOLD)
 	th.set_constant("title_height", "Window", 34)
-	th.set_stylebox("panel", "AcceptDialog", box(LACQUER, Color(0, 0, 0, 0), 0, 0, 16))
+	if frame != null:
+		var t = StyleBoxTexture.new()
+		t.texture = frame
+		t.set_texture_margin_all(round(frame.get_width() * 0.235))
+		t.set_content_margin_all(round(frame.get_width() * 0.15))
+		th.set_stylebox("panel", "AcceptDialog", t)
+	else:
+		th.set_stylebox("panel", "AcceptDialog", box(LACQUER, Color(0, 0, 0, 0), 0, 0, 16))
 	th.set_constant("buttons_separation", "AcceptDialog", 14)
 
 	# 막대
