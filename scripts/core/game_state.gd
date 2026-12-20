@@ -849,8 +849,15 @@ func story(id: String, ctx: Dictionary = {}) -> void:
 			var art: Array = []
 			if v.has("art"):
 				art.append(v["art"])
-			if ctx.has("outcome"):
-				art.append("%s_%s" % [id, ctx["outcome"]])
+			for key in ["outcome", "f"]:
+				if ctx.has(key):
+					art.append("%s_%s" % [id, ctx[key]])
+			# 여러 결말이 한 장면을 같이 쓰면(예: pushed·conquered) 첫 결말 이름의 그림도 쓴다
+			var vo = v.get("when", {}).get("ctx", {}).get("outcome", null)
+			if vo is Array and not vo.is_empty():
+				art.append("%s_%s" % [id, vo[0]])
+			if id.ends_with("_none"):
+				art.append("campaign_none")
 			art.append(id)
 			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines})
 		return
