@@ -1,0 +1,22 @@
+# 그림 에셋 자리
+
+사람이 만든 그림은 `assets/art/` 아래에 넣는다. 파일이 없으면 게임은 코드로 그린 기본 그림을 쓴다
+(`scripts/ui/art.gd`). 프롬프트·스타일 기준·초상화 가이드 전문은 프로젝트 문서
+"해동천하 아트 에셋 제작 가이드"에 있다.
+
+| 순위 | 파일 | 크기(px) | 배경 |
+|---|---|---|---|
+| P0 | `ui/title_bg.png` | 1920×1080 | 불투명 |
+| P0 | `ui/paper_tile.png` | 1024×1024, 이음매 없음 | 불투명 |
+| P0 | `ui/frame.png` | 512×512, 테두리 96 (9분할) | 투명 |
+| P0 | `emblems/<세력 id>.png` ×9 | 512×512 | 투명 |
+| P0 | `icons/sheet_stats.png` | 1024×1024, 3×3: 금 군량 병력 / 인구 농업 상업 / 성벽 민심 훈련 | 투명 |
+| P0 | `icons/sheet_commands.png` | 1024×1024, 3×3: 구휼 징병 출진 / 이동 등용 외교 / 연표 저장 턴종료 | 투명 |
+| P1 | `events/<스크립트 id>.png` | 1536×640 | 불투명 |
+| P1 | `ui/battle_bg.png` | 1536×640 | 불투명 |
+| P2 | `ui/compass.png` | 512×512 | 투명 |
+
+초상화는 `assets/portraits/<인물 id>.png` (512×640)에 넣고 `data/portraits.json`에 출처·라이선스를 적는다.
+그 밖의 그림은 `assets/art/credits.json`에 한 줄씩 기록한다.
+
+지도 해안선과 강 일부는 Natural Earth(퍼블릭 도메인) 자료를 쓴다 (`data/era_four/map.json`의 `_sources`).

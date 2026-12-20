@@ -15,7 +15,12 @@ var ui: Control
 var title_screen: Control
 var hud: Control
 var top_info: Label
+var top_res: HBoxContainer
+var top_emblem: Emblem
+var top_name: Label
 var info: RichTextLabel
+var side_box: VBoxContainer
+var side_low: VBoxContainer
 var cmd_grid: GridContainer
 var log_box: RichTextLabel
 var end_btn: Button
@@ -49,45 +54,82 @@ func _build_ui() -> void:
 	ui = Control.new()
 	ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.theme = UITheme.build()
 	layer.add_child(ui)
+
+	# 지도 위 분위기: 가장자리 어둡게, 종이 낟알
+	var vig = ColorRect.new()
+	vig.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vm = ShaderMaterial.new()
+	vm.shader = load("res://assets/shaders/vignette.gdshader")
+	vig.material = vm
+	ui.add_child(vig)
 
 	hud = Control.new()
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(hud)
 
+	# 상단 바: 문장, 나라 이름, 자원, 버튼
 	var top = PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_bottom = 52
-	top.add_theme_stylebox_override("panel", _box(Color("221b14")))
+	top.offset_bottom = 58
+	var tb = UITheme.box(Color("15100c"), UITheme.LINE, 0, 0, 8)
+	tb.border_width_bottom = 2
+	tb.border_color = UITheme.GOLD.darkened(0.45)
+	tb.shadow_color = Color(0, 0, 0, 0.5)
+	tb.shadow_size = 12
+	top.add_theme_stylebox_override("panel", tb)
 	hud.add_child(top)
 	var bar = HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 10)
 	top.add_child(bar)
+	top_emblem = Emblem.new("", 40)
+	bar.add_child(top_emblem)
+	top_name = Label.new()
+	top_name.add_theme_font_override("font", serif)
+	top_name.add_theme_font_size_override("font_size", 24)
+	top_name.add_theme_color_override("font_color", Color("f6e7c4"))
+	bar.add_child(top_name)
 	top_info = Label.new()
-	top_info.add_theme_font_size_override("font_size", 17)
-	top_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top_info.add_theme_color_override("font_color", GOLD)
+	top_info.add_theme_font_size_override("font_size", 15)
 	bar.add_child(top_info)
-	for b in [["자동 내정", _on_auto], ["외교", _on_diplomacy], ["연표", _on_chronicle], ["저장", _on_save], ["턴 종료", _on_end_turn]]:
+	top_res = HBoxContainer.new()
+	top_res.add_theme_constant_override("separation", 6)
+	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(top_res)
+	for b in [["자동 내정", _on_auto, ""], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
-		btn.custom_minimum_size = Vector2(84, 40)
+		btn.icon = Art.icon(b[2]) if b[2] != "" else null
+		btn.custom_minimum_size = Vector2(92, 42)
 		btn.pressed.connect(b[1])
 		bar.add_child(btn)
 		if b[0] == "턴 종료":
 			end_btn = btn
-			btn.add_theme_color_override("font_color", Color.WHITE)
-			btn.add_theme_stylebox_override("normal", _box(ACC, 6))
+			btn.custom_minimum_size = Vector2(120, 42)
+			btn.add_theme_font_override("font", serif)
+			btn.add_theme_font_size_override("font_size", 18)
+			UITheme.accent(btn)
 		if b[0] == "외교":
 			dip_btn = btn
 
+	# 오른쪽 패널
 	var side = PanelContainer.new()
 	side.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	side.offset_left = -PANEL_W
-	side.offset_top = 52
-	side.add_theme_stylebox_override("panel", _box(Color("221b14")))
+	side.offset_top = 58
+	var sb = UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.LINE, 0, 0, 14)
+	sb.border_width_left = 2
+	sb.border_color = UITheme.GOLD.darkened(0.5)
+	sb.shadow_color = Color(0, 0, 0, 0.5)
+	sb.shadow_size = 16
+	side.add_theme_stylebox_override("panel", sb)
 	hud.add_child(side)
 	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
 	side.add_child(col)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -95,34 +137,71 @@ func _build_ui() -> void:
 	col.add_child(scroll)
 	var inner = VBoxContainer.new()
 	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inner.add_theme_constant_override("separation", 10)
 	scroll.add_child(inner)
+	side_box = VBoxContainer.new()
+	side_box.add_theme_constant_override("separation", 8)
+	inner.add_child(side_box)
 	info = RichTextLabel.new()
 	info.bbcode_enabled = true
 	info.fit_content = true
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_font_override("bold_font", serif)
+	info.visible = false
 	inner.add_child(info)
 	cmd_grid = GridContainer.new()
 	cmd_grid.columns = 3
+	cmd_grid.add_theme_constant_override("h_separation", 6)
+	cmd_grid.add_theme_constant_override("v_separation", 6)
 	inner.add_child(cmd_grid)
+	side_low = VBoxContainer.new()
+	side_low.add_theme_constant_override("separation", 8)
+	inner.add_child(side_low)
+	var log_panel = PanelContainer.new()
+	log_panel.size_flags_vertical = Control.SIZE_SHRINK_END
+	log_panel.add_theme_stylebox_override("panel", UITheme.box(Color("100c09"), Color("3a2f22"), 1, 3, 8))
+	col.add_child(log_panel)
 	log_box = RichTextLabel.new()
 	log_box.bbcode_enabled = true
-	log_box.custom_minimum_size = Vector2(0, 180)
+	log_box.custom_minimum_size = Vector2(0, 104)
 	log_box.scroll_following = true
-	col.add_child(log_box)
+	log_box.add_theme_font_size_override("normal_font_size", 14)
+	log_panel.add_child(log_box)
 
-	title_screen = PanelContainer.new()
+	title_screen = Control.new()
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
-	title_screen.add_theme_stylebox_override("panel", _box(Color(0.08, 0.066, 0.05, 0.9)))
 	ui.add_child(title_screen)
 
 
 func _box(c: Color, radius: int = 0) -> StyleBoxFlat:
-	var s = StyleBoxFlat.new()
-	s.bg_color = c
-	s.set_corner_radius_all(radius)
-	s.set_content_margin_all(10)
-	return s
+	return UITheme.box(c, Color(0, 0, 0, 0), 0, radius, 10)
+
+
+## 자원 칩: 아이콘(있으면)과 값.
+func _chip(icon_name: String, label: String, value: String, col: Color = UITheme.INK) -> Control:
+	var p = PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("0f0b08"), Color("3a2f22"), 1, 10, 4))
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 5)
+	p.add_child(h)
+	var t = Art.icon(icon_name)
+	if t != null:
+		var tr = TextureRect.new()
+		tr.texture = t
+		tr.custom_minimum_size = Vector2(22, 22)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		h.add_child(tr)
+	else:
+		var l0 = Label.new()
+		l0.text = label
+		l0.add_theme_color_override("font_color", MUTE)
+		l0.add_theme_font_size_override("font_size", 13)
+		h.add_child(l0)
+	var l = Label.new()
+	l.text = value
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_font_size_override("font_size", 15)
+	h.add_child(l)
+	return p
 
 
 func _show_title() -> void:
@@ -130,51 +209,138 @@ func _show_title() -> void:
 	title_screen.visible = true
 	for ch in title_screen.get_children():
 		ch.queue_free()
+	camera.position = Vector2(560, 400)
+	camera.zoom = Vector2(1.05, 1.05)
+	var bg_tex = Art.tex("ui/title_bg.png")
+	if bg_tex != null:
+		var bg = TextureRect.new()
+		bg.texture = bg_tex
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		title_screen.add_child(bg)
+	var shade = ColorRect.new()
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var sm = ShaderMaterial.new()
+	sm.shader = load("res://assets/shaders/title_mist.gdshader")
+	shade.material = sm
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_screen.add_child(shade)
 	var center = CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	title_screen.add_child(center)
 	var v = VBoxContainer.new()
-	v.custom_minimum_size = Vector2(760, 0)
-	v.add_theme_constant_override("separation", 14)
+	v.custom_minimum_size = Vector2(820, 0)
+	v.add_theme_constant_override("separation", 10)
 	center.add_child(v)
+	var hanja = Label.new()
+	hanja.text = "海 東 天 下"
+	hanja.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hanja.add_theme_font_override("font", serif)
+	hanja.add_theme_font_size_override("font_size", 20)
+	hanja.add_theme_color_override("font_color", Color(GOLD, 0.8))
+	v.add_child(hanja)
 	var t = Label.new()
 	t.text = "해동천하"
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_font_override("font", serif)
-	t.add_theme_font_size_override("font_size", 64)
+	t.add_theme_font_size_override("font_size", 104)
+	t.add_theme_color_override("font_color", Color("f6e7c4"))
+	t.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	t.add_theme_constant_override("shadow_offset_x", 0)
+	t.add_theme_constant_override("shadow_offset_y", 6)
+	t.add_theme_constant_override("shadow_outline_size", 18)
 	v.add_child(t)
+	var rule = ColorRect.new()
+	rule.color = Color(GOLD, 0.6)
+	rule.custom_minimum_size = Vector2(0, 1)
+	v.add_child(rule)
 	var sub = Label.new()
-	sub.text = "551년 · 한강을 둘러싼 사국. 한반도 세력 하나를 골라 역사를 다시 쓰세요."
-	sub.add_theme_color_override("font_color", GOLD)
+	sub.text = "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오."
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_color_override("font_color", Color("e9dcc0"))
+	sub.add_theme_font_size_override("font_size", 18)
 	v.add_child(sub)
+	var gap = Control.new()
+	gap.custom_minimum_size = Vector2(0, 14)
+	v.add_child(gap)
 	var grid = GridContainer.new()
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
 	v.add_child(grid)
 	for f in GameData.factions:
 		if not f["playable"]:
 			continue
-		var b = Button.new()
-		b.text = "%s  (난이도 %s)\n%s" % [f["name"], f["difficulty"], f["desc"]]
-		b.custom_minimum_size = Vector2(370, 84)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var st = _box(Color("221b14"), 8)
-		st.border_width_left = 6
-		st.border_color = Color(f["color"])
-		b.add_theme_stylebox_override("normal", st)
-		b.pressed.connect(_start.bind(f["id"]))
-		grid.add_child(b)
+		grid.add_child(_faction_card(f))
 	var note = Label.new()
-	note.text = "중국·일본·북방 세력은 컴퓨터가 맡습니다."
+	note.text = "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.add_theme_color_override("font_color", MUTE)
+	note.add_theme_font_size_override("font_size", 14)
 	v.add_child(note)
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"
+		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
 			if Game.load_game():
 				_enter_game())
 		v.add_child(lb)
+
+
+## 시작 화면의 세력 카드: 문장, 이름, 난이도, 소개.
+func _faction_card(f: Dictionary) -> Button:
+	var col = Color(f["color"])
+	var b = Button.new()
+	b.custom_minimum_size = Vector2(403, 108)
+	var n = UITheme.box(Color(0.08, 0.06, 0.045, 0.88), Color("4a3a28"), 1, 4, 12)
+	n.border_width_left = 5
+	n.border_color = col.darkened(0.1)
+	var h = UITheme.box(Color(0.13, 0.09, 0.06, 0.95), GOLD, 1, 4, 12)
+	h.border_width_left = 5
+	h.shadow_color = Color(col, 0.45)
+	h.shadow_size = 14
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.pressed.connect(_start.bind(f["id"]))
+	var row = HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 14; row.offset_right = -12; row.offset_top = 10; row.offset_bottom = -10
+	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var em = Emblem.new(f["id"], 64)
+	em.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(em)
+	var tv = VBoxContainer.new()
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tv.add_theme_constant_override("separation", 2)
+	row.add_child(tv)
+	var hr = HBoxContainer.new()
+	hr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tv.add_child(hr)
+	var nm = Label.new()
+	nm.text = f["name"]
+	nm.add_theme_font_override("font", serif)
+	nm.add_theme_font_size_override("font_size", 26)
+	nm.add_theme_color_override("font_color", Color("f6e7c4"))
+	hr.add_child(nm)
+	var dl = Label.new()
+	dl.text = "  난이도 " + f["difficulty"]
+	dl.add_theme_color_override("font_color", {"쉬움": Color("9fd08a"), "보통": GOLD, "어려움": Color("f0a48f")}.get(f["difficulty"], MUTE))
+	dl.add_theme_font_size_override("font_size", 14)
+	dl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hr.add_child(dl)
+	var ds = Label.new()
+	ds.text = f["desc"]
+	ds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ds.add_theme_color_override("font_color", Color("d8cab0"))
+	ds.add_theme_font_size_override("font_size", 15)
+	tv.add_child(ds)
+	return b
 
 
 func _start(fid: String) -> void:
@@ -200,11 +366,17 @@ func _refresh() -> void:
 	if Game.facs.is_empty():
 		return
 	var F: Dictionary = Game.facs[Game.player]
-	top_info.text = "%s   %s   %s   금 %d   군량 %d   병력 %s   도시 %d" % [
-		F["name"], Game.date_str(), ("%s 통일 시대" % Game.fname(Game.unified)) if Game.unified != "" else "사국시대",
-		F["gold"], F["food"], map_view._fmt(Game.total_troops(Game.player)), Game.cities_of(Game.player).size()]
+	top_emblem.set_faction(Game.player)
+	top_name.text = F["name"]
+	top_info.text = "%s · %s" % [Game.date_str(), ("%s 통일 시대" % Game.fname(Game.unified)) if Game.unified != "" else "사국시대"]
+	for ch in top_res.get_children():
+		ch.queue_free()
+	top_res.add_child(_chip("gold", "금", str(F["gold"]), Color("f3d98a")))
+	top_res.add_child(_chip("food", "군량", str(F["food"]), Color("e9dcc0")))
+	top_res.add_child(_chip("troops", "병력", map_view._fmt(Game.total_troops(Game.player)), Color("f0b8a0")))
+	top_res.add_child(_chip("def", "성", str(Game.cities_of(Game.player).size())))
 	for ph in Game.phases:
-		top_info.text += "   ⚔ %s: 원정군 %s, %d계절 남음" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]]
+		top_res.add_child(_chip("attack", "⚔", "%s · 원정군 %s · %d계절" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]], Color("ff9c84")))
 	dip_btn.disabled = Game.dip_used or busy
 	end_btn.disabled = busy
 	end_btn.text = "진행 중…" if busy else "턴 종료"
@@ -222,51 +394,197 @@ func _refresh() -> void:
 func _refresh_side() -> void:
 	for ch in cmd_grid.get_children():
 		ch.queue_free()
+	for ch in side_box.get_children():
+		ch.queue_free()
+	for ch in side_low.get_children():
+		ch.queue_free()
 	if selected == "":
-		var t = "[font_size=24][b]%s[/b][/font_size]\n군주 %s\n\n[color=#b9aa92]지도에서 도시를 누르세요. 도시마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다.[/color]\n\n" % [Game.fname(Game.player), Game.ruler_name(Game.player)]
+		_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
+		side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
+		side_box.add_child(_section("우리 성"))
 		for c in Game.cities_of(Game.player):
-			t += "%s  병력 %s  민심 %d  명령 %d/%d\n" % [c["name"], map_view._fmt(c["tr"]), c["loy"], maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)]
-		info.text = t
+			var b = Button.new()
+			b.text = "%s   병력 %s   민심 %d   명령 %d/%d" % [c["name"], map_view._fmt(c["tr"]), c["loy"], maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)]
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.custom_minimum_size = Vector2(0, 34)
+			b.add_theme_font_size_override("font_size", 14)
+			b.pressed.connect(func():
+				selected = c["id"]
+				map_view.focus(c["id"])
+				_refresh())
+			side_box.add_child(b)
 		return
 	var c: Dictionary = Game.cities[selected]
 	var mine: bool = c["f"] == Game.player
-	var t = "[font_size=24][b]%s[/b][/font_size]  [color=%s]%s[/color]\n" % [c["name"], Game.color_of(c["f"]).to_html(false), Game.fname(c["f"])]
-	t += "병력 %s · 훈련 %d · 민심 %d\n농업 %d · 상업 %d · 성벽 %d · 인구 %s\n" % [map_view._fmt(c["tr"]), c["train"], c["loy"], c["agri"], c["comm"], c["def"], map_view._fmt(c["pop"])]
-	t += "[color=#b9aa92]인접: %s[/color]\n" % ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))
+	var sub = Game.fname(c["f"])
+	if not mine:
+		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), " (동맹)" if Game.allied(Game.player, c["f"]) else ""]
+	_side_header(c["f"], c["name"], sub)
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 6)
+	side_box.add_child(grid)
+	grid.add_child(_stat("troops", "병력", map_view._fmt(c["tr"]), -1, Color("f0b8a0")))
+	grid.add_child(_stat("pop", "인구", map_view._fmt(c["pop"]), -1, Color("e9dcc0")))
+	grid.add_child(_stat("agri", "농업", str(c["agri"]), c["agri"] / 999.0, Color("9cc27a")))
+	grid.add_child(_stat("comm", "상업", str(c["comm"]), c["comm"] / 999.0, Color("e2c06a")))
+	grid.add_child(_stat("def", "성벽", str(c["def"]), c["def"] / 999.0, Color("b9b2a2")))
+	grid.add_child(_stat("loy", "민심", str(c["loy"]), c["loy"] / 100.0, Color("e58a6e")))
+	grid.add_child(_stat("train", "훈련", str(c["train"]), c["train"] / 100.0, Color("8fb4d8")))
 	if mine:
-		t += "\n[color=#e8b64a]명령 %d/%d[/color]" % [maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)]
-	else:
-		t += "\n관계 %d%s" % [Game.get_rel(Game.player, c["f"]), " (동맹)" if Game.allied(Game.player, c["f"]) else ""]
+		grid.add_child(_stat("", "명령", "%d / %d" % [maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)], -1, GOLD))
+	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))))
 	var gs = Game.gens_in(selected, c["f"])
-	t += "\n\n[b]장수 %d명[/b]\n" % gs.size()
+	side_low.add_child(_section("장수 %d명" % gs.size()))
 	for g in gs:
-		t += "[img=36x45]%s[/img] " % Game.portrait(g["id"])
-		t += "%s%s  [color=#b9aa92]통%d 무%d 지%d 정%d 매%d[/color]\n" % [g["name"], " ★" if Game.facs[g["f"]]["ruler"] == g["id"] else "", g["s"][0], g["s"][1], g["s"][2], g["s"][3], g["s"][4]]
+		side_low.add_child(_gen_card(g))
 	var fr = Game.free_in(selected)
 	if not fr.is_empty():
-		t += "\n[b]재야[/b]\n" + "\n".join(fr.map(func(g): return g["name"]))
-	info.text = t
+		side_low.add_child(_section("재야"))
+		for g in fr:
+			side_low.add_child(_gen_card(g))
 	if not mine:
 		return
 	var can: bool = c["used"] < Game.max_act(c) and not busy
 	var F: Dictionary = Game.facs[Game.player]
 	var foes: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] != Game.player)
 	var friends: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] == Game.player)
-	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri")))
-	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm")))
-	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def")))
-	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c)))
-	_cmd("징병\n천 명당 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit)
-	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c)))
-	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"))
-	_cmd("이동", can and friends, func(): _set_mode("move"))
-	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire)
+	side_box.add_child(_section("명령"))
+	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri")), "agri")
+	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm")), "comm")
+	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def")), "def")
+	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c)), "relief")
+	_cmd("징병\n천 명당 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
+	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c)), "train")
+	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
+	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
+	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
 
 
-func _cmd(label: String, enabled: bool, cb: Callable) -> void:
+## 패널 머리: 문장, 큰 이름, 작은 설명.
+func _side_header(f: String, title: String, sub: String) -> void:
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.add_child(Emblem.new(f, 56))
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	h.add_child(v)
+	var t = Label.new()
+	t.text = title
+	t.add_theme_font_override("font", serif)
+	t.add_theme_font_size_override("font_size", 28)
+	t.add_theme_color_override("font_color", Color("f6e7c4"))
+	v.add_child(t)
+	var s2 = Label.new()
+	s2.text = sub
+	s2.add_theme_color_override("font_color", Game.color_of(f).lightened(0.35))
+	s2.add_theme_font_size_override("font_size", 14)
+	v.add_child(s2)
+	side_box.add_child(h)
+	var rule = ColorRect.new()
+	rule.color = Color(GOLD, 0.35)
+	rule.custom_minimum_size = Vector2(0, 1)
+	side_box.add_child(rule)
+
+
+func _section(text: String) -> Control:
+	var l = Label.new()
+	l.text = text
+	l.add_theme_font_override("font", serif)
+	l.add_theme_font_size_override("font_size", 17)
+	l.add_theme_color_override("font_color", GOLD)
+	return l
+
+
+func _hint(text: String) -> Label:
+	var l = Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_color_override("font_color", MUTE)
+	l.add_theme_font_size_override("font_size", 13)
+	return l
+
+
+## 능력치 한 칸: 아이콘·이름·값, 그리고 0~1 막대(-1이면 막대 없음).
+func _stat(icon_name: String, label: String, value: String, ratio: float, col: Color) -> Control:
+	var v = VBoxContainer.new()
+	v.custom_minimum_size = Vector2(160, 0)
+	v.add_theme_constant_override("separation", 2)
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	v.add_child(h)
+	var t = Art.icon(icon_name) if icon_name != "" else null
+	if t != null:
+		var tr = TextureRect.new()
+		tr.texture = t
+		tr.custom_minimum_size = Vector2(20, 20)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		h.add_child(tr)
+	var l = Label.new()
+	l.text = label
+	l.add_theme_color_override("font_color", MUTE)
+	l.add_theme_font_size_override("font_size", 14)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	var val = Label.new()
+	val.text = value
+	val.add_theme_color_override("font_color", col)
+	val.add_theme_font_size_override("font_size", 15)
+	h.add_child(val)
+	if ratio >= 0:
+		var bar = ProgressBar.new()
+		bar.custom_minimum_size = Vector2(0, 6)
+		bar.max_value = 1.0
+		bar.value = clampf(ratio, 0, 1)
+		bar.show_percentage = false
+		bar.add_theme_stylebox_override("fill", UITheme.box(col.darkened(0.15), Color(0, 0, 0, 0), 0, 2, 0))
+		v.add_child(bar)
+	return v
+
+
+## 장수 카드: 초상화, 이름(군주는 ★), 능력치 다섯.
+func _gen_card(g: Dictionary) -> Control:
+	var p = PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("140f0b"), Color("3a2f22"), 1, 3, 6))
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	p.add_child(h)
+	var col: Color = Game.color_of(g["f"]) if Game.facs.has(g["f"]) else MUTE
+	h.add_child(PortraitFrame.new(Game.portrait(g["id"]), Vector2(44, 55), col))
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
+	var nm = Label.new()
+	nm.text = g["name"] + ("  ★" if Game.facs.has(g["f"]) and Game.facs[g["f"]]["ruler"] == g["id"] else "")
+	nm.add_theme_font_override("font", serif)
+	nm.add_theme_font_size_override("font_size", 17)
+	nm.add_theme_color_override("font_color", Color("f6e7c4"))
+	v.add_child(nm)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	var names = ["통", "무", "지", "정", "매"]
+	for i in 5:
+		var val: int = g["s"][i]
+		var l = Label.new()
+		l.text = "%s %d" % [names[i], val]
+		l.add_theme_font_size_override("font_size", 13)
+		l.add_theme_color_override("font_color", GOLD if val >= 85 else (Color("e9dcc0") if val >= 65 else MUTE))
+		row.add_child(l)
+	p.tooltip_text = g.get("bio", "")
+	return p
+
+
+func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "") -> void:
 	var b = Button.new()
 	b.text = label
-	b.custom_minimum_size = Vector2(112, 52)
+	b.icon = Art.icon(icon_name) if icon_name != "" else null
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(110, 54)
+	b.add_theme_font_size_override("font_size", 14)
 	b.disabled = not enabled
 	b.pressed.connect(cb)
 	cmd_grid.add_child(b)
@@ -542,7 +860,7 @@ func _show_stories() -> void:
 func _story_dialog(st: Dictionary) -> void:
 	var d = AcceptDialog.new()
 	d.title = "%s · %s" % [st["date"], st["title"]]
-	d.min_size = Vector2i(720, 300)
+	d.min_size = Vector2i(820, 320)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
 	var pic = TextureRect.new()
@@ -560,14 +878,27 @@ func _story_dialog(st: Dictionary) -> void:
 	var body = RichTextLabel.new()
 	body.bbcode_enabled = true
 	body.fit_content = true
-	body.custom_minimum_size = Vector2(520, 150)
+	body.custom_minimum_size = Vector2(580, 150)
 	body.add_theme_font_size_override("normal_font_size", 18)
 	col.add_child(body)
 	var page = Label.new()
 	page.add_theme_color_override("font_color", MUTE)
 	col.add_child(page)
 	row.add_child(col)
-	d.add_child(row)
+	var art = Art.event(st["id"])
+	if art != null:
+		var wrap = VBoxContainer.new()
+		wrap.add_theme_constant_override("separation", 14)
+		var ban = TextureRect.new()
+		ban.texture = art
+		ban.custom_minimum_size = Vector2(780, 325)
+		ban.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ban.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		wrap.add_child(ban)
+		wrap.add_child(row)
+		d.add_child(wrap)
+	else:
+		d.add_child(row)
 	d.ok_button_text = "다음 ▶"
 	d.add_button("건너뛰기", true, "skip")
 	var lines: Array = st["lines"]

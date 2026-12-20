@@ -1,24 +1,38 @@
 extends Node2D
-## 동아시아 지도: 바다, 육지, 세력 영역(보로노이 셀을 육지로 자른 것), 강, 길, 도시.
+## 동아시아 지도: 바다, 육지, 세력 영역(보로노이 셀을 육지로 자른 것), 강, 산, 길, 도시.
 
 signal city_clicked(id: String)
 signal empty_clicked
 
-const SEA := Color("24485b")
-const LAND := Color("cdbd92")
-const COAST := Color("2a2016")
-const RIVER := Color("5e93ad")
-const ROAD := Color(0.24, 0.18, 0.12, 0.55)
-const SEA_ROUTE := Color(0.66, 0.82, 0.88, 0.7)
+## 바탕(바다·육지·영역)은 셰이더(assets/shaders/map_terrain.gdshader)가 그리고,
+## 이 노드의 _draw는 그 위에 강·길·산·성·글자를 그린다.
+
+const MASK_SCALE := 2.0
+const INK := Color("2a1d12")
+const RIVER := Color("3d6f86")
+const ROAD := Color(0.30, 0.20, 0.11, 0.42)
+const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
+const PLATE := Color(0.10, 0.07, 0.05, 0.78)
+const PAPER_HI := Color("fbf3e0")
+const GOLD := Color("e8b64a")
 
 var font: Font = preload("res://assets/fonts/NanumGothic-Bold.ttf")
 var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
 var camera: Camera2D
 var land_polys: Array = []      # Array[PackedVector2Array]
 var cells: Dictionary = {}      # city id -> Array[PackedVector2Array]
-var rivers: Array = []
+var rivers: Array = []          # 부드럽게 다듬은 강 줄기
+var peaks: Array = []           # 산 기호: [위치, 크기, 기울기]
 var selected = ""
 var targets: Array = []
+
+var _bounds: Rect2
+var _land_vp: SubViewport
+var _terr_vp: SubViewport
+var _terr_polys: Dictionary = {}   # city id -> Array[Polygon2D]
+var _terrain: Sprite2D
+var _owner_sig = ""
+var _pulse = 0.0
 
 var _drag = false
 var _moved = false
@@ -30,10 +44,12 @@ func setup(cam: Camera2D) -> void:
 	land_polys.clear()
 	for poly in GameData.map["land"]:
 		land_polys.append(_proj(poly))
-	for isle in GameData.map["isles"]:
+	for isle in GameData.map.get("isles", []):
 		land_polys.append(_ellipse(GameData.project(isle[0], isle[1]), isle[2] / 2.0, isle[3] / 2.0))
-	rivers = GameData.map["rivers"].map(func(r): return _proj(r))
+	rivers = GameData.map["rivers"].map(func(r): return _smooth(_proj(r), 4))
 	_build_cells()
+	_build_peaks()
+	_build_layers()
 	queue_redraw()
 
 
@@ -46,9 +62,28 @@ func _proj(points: Array) -> PackedVector2Array:
 
 func _ellipse(c: Vector2, rx: float, ry: float) -> PackedVector2Array:
 	var out = PackedVector2Array()
-	for i in 16:
-		var a = TAU * i / 16.0
+	for i in 24:
+		var a = TAU * i / 24.0
 		out.append(c + Vector2(cos(a) * rx, sin(a) * ry))
+	return out
+
+
+## Catmull-Rom 곡선으로 꺾인 선을 부드럽게 만든다.
+func _smooth(pts: PackedVector2Array, steps: int) -> PackedVector2Array:
+	if pts.size() < 3:
+		return pts
+	var out = PackedVector2Array()
+	for i in pts.size() - 1:
+		var p0 = pts[maxi(i - 1, 0)]
+		var p1 = pts[i]
+		var p2 = pts[i + 1]
+		var p3 = pts[mini(i + 2, pts.size() - 1)]
+		for k in steps:
+			var t = k / float(steps)
+			var t2 = t * t
+			var t3 = t2 * t
+			out.append(0.5 * ((2.0 * p1) + (-p0 + p2) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3))
+	out.append(pts[pts.size() - 1])
 	return out
 
 
@@ -60,7 +95,7 @@ func _build_cells() -> void:
 	var h: float = GameData.map["projection"]["height"]
 	for i in ids:
 		var pi: Vector2 = GameData.city_pos[i]
-		var poly = PackedVector2Array([Vector2(-200, -200), Vector2(w + 200, -200), Vector2(w + 200, h + 200), Vector2(-200, h + 200)])
+		var poly = PackedVector2Array([Vector2(-400, -400), Vector2(w + 400, -400), Vector2(w + 400, h + 400), Vector2(-400, h + 400)])
 		for j in ids:
 			if i == j:
 				continue
@@ -85,63 +120,282 @@ func _build_cells() -> void:
 		cells[i] = parts
 
 
+## 산맥 선을 따라 산 기호를 흩뿌린다 (같은 지도면 늘 같은 모양).
+func _build_peaks() -> void:
+	peaks.clear()
+	var rng = RandomNumberGenerator.new()
+	rng.seed = 20261220
+	for rg in GameData.map.get("ranges", []):
+		var pts = _smooth(_proj(rg["pts"]), 6)
+		for i in pts.size() - 1:
+			var a: Vector2 = pts[i]
+			var b: Vector2 = pts[i + 1]
+			var seg = a.distance_to(b)
+			var dir = (b - a).normalized()
+			var nrm = Vector2(-dir.y, dir.x)
+			var d = 0.0
+			while d < seg:
+				var pos = a + dir * d + nrm * rng.randf_range(-9.0, 9.0)
+				peaks.append([pos, rng.randf_range(6.0, 9.5), rng.randf_range(-0.15, 0.15)])
+				if rng.randf() < 0.3:
+					peaks.append([pos + nrm * rng.randf_range(8.0, 14.0) * (1 if rng.randf() < 0.5 else -1), rng.randf_range(4.5, 6.5), rng.randf_range(-0.2, 0.2)])
+				d += rng.randf_range(12.0, 17.0)
+	peaks.sort_custom(func(x, y): return x[0].y < y[0].y)
+
+
+## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.
+func _build_layers() -> void:
+	var w: float = GameData.map["projection"]["width"]
+	var h: float = GameData.map["projection"]["height"]
+	_bounds = Rect2(-260, -260, w + 520, h + 520)
+	var size = Vector2i(int(_bounds.size.x * MASK_SCALE), int(_bounds.size.y * MASK_SCALE))
+	for ch in get_children():
+		ch.queue_free()
+	var bg = ColorRect.new()
+	bg.color = Color("16303d")
+	bg.position = Vector2(-3000, -3000)
+	bg.size = Vector2(8000, 8000)
+	bg.show_behind_parent = true
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	_land_vp = _make_vp(size)
+	var root = Node2D.new()
+	root.scale = Vector2(MASK_SCALE, MASK_SCALE)
+	root.position = -_bounds.position * MASK_SCALE
+	_land_vp.add_child(root)
+	for p in land_polys:
+		var poly = Polygon2D.new()
+		poly.polygon = p
+		poly.color = Color.WHITE
+		poly.antialiased = true
+		root.add_child(poly)
+	_terr_vp = _make_vp(size)
+	var troot = Node2D.new()
+	troot.scale = root.scale
+	troot.position = root.position
+	_terr_vp.add_child(troot)
+	_terr_polys.clear()
+	for id in cells:
+		_terr_polys[id] = []
+		for piece in cells[id]:
+			var poly = Polygon2D.new()
+			poly.polygon = piece
+			poly.color = Color(0, 0, 0, 0)
+			troot.add_child(poly)
+			_terr_polys[id].append(poly)
+	_terrain = Sprite2D.new()
+	_terrain.centered = false
+	_terrain.texture = _land_vp.get_texture()
+	_terrain.position = _bounds.position
+	_terrain.scale = Vector2(1.0 / MASK_SCALE, 1.0 / MASK_SCALE)
+	_terrain.show_behind_parent = true
+	_terrain.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var mat = ShaderMaterial.new()
+	mat.shader = load("res://assets/shaders/map_terrain.gdshader")
+	mat.set_shader_parameter("territory", _terr_vp.get_texture())
+	mat.set_shader_parameter("texel", Vector2(1.0 / size.x, 1.0 / size.y))
+	_terrain.material = mat
+	add_child(_terrain)
+	_owner_sig = ""
+
+
+func _make_vp(size: Vector2i) -> SubViewport:
+	var vp = SubViewport.new()
+	vp.size = size
+	vp.transparent_bg = true
+	vp.disable_3d = true
+	vp.msaa_2d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(vp)
+	return vp
+
+
+## 성 주인이 바뀌었으면 영역 텍스처를 다시 그린다.
+func _sync_territory() -> void:
+	if Game.cities.is_empty() or _terr_vp == null:
+		return
+	var sig = ",".join(Game.cities.values().map(func(c): return c["f"]))
+	if sig == _owner_sig:
+		return
+	_owner_sig = sig
+	for id in _terr_polys:
+		var col: Color = Game.color_of(Game.cities[id]["f"])
+		for poly in _terr_polys[id]:
+			poly.color = col
+	_terr_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _process(delta: float) -> void:
+	if selected != "" or not targets.is_empty():
+		_pulse += delta
+		queue_redraw()
+
+
 func _draw() -> void:
+	_sync_territory()
 	var z = camera.zoom.x if camera else 1.0
-	draw_rect(Rect2(-2000, -2000, 5000, 5000), SEA)
-	for p in land_polys:
-		draw_colored_polygon(p, LAND)
-	if Game.cities.size() > 0:
-		for id in cells:
-			var col: Color = Game.color_of(Game.cities[id]["f"])
-			col.a = 0.5
-			for piece in cells[id]:
-				draw_colored_polygon(piece, col)
-				draw_polyline(_closed(piece), Color(0.16, 0.11, 0.06, 0.35), 0.8 / z)
-	for p in land_polys:
-		draw_polyline(_closed(p), COAST, 2.0 / z)
+	# 강: 넓은 물빛 위에 가는 먹선
 	for r in rivers:
-		draw_polyline(r, RIVER, 1.6 / z)
+		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), 3.2 / sqrt(z) + 0.6, true)
+		draw_polyline(r, RIVER, 1.4 / sqrt(z) + 0.3, true)
+	# 산
+	for pk in peaks:
+		_draw_peak(pk[0], pk[1], pk[2])
+	# 길과 바닷길
 	for e in GameData.map["edges"]:
 		var a: Vector2 = GameData.city_pos[e["a"]]
 		var b: Vector2 = GameData.city_pos[e["b"]]
 		if e["sea"]:
-			draw_dashed_line(a, b, SEA_ROUTE, 1.3 / z, 5.0 / z)
+			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
-			draw_line(a, b, ROAD, 1.5 / z)
+			_dotted(a, b, ROAD, 1.0 / sqrt(z) + 0.4)
 	for s in GameData.map["sea_labels"]:
 		var p = GameData.project(s[0], s[1])
-		draw_string(serif, p + Vector2(-40, 0), s[2], HORIZONTAL_ALIGNMENT_CENTER, 80, int(16), Color("8fb4c6"))
+		_spaced(p, s[2], 18, Color(0.82, 0.90, 0.92, 0.55))
 	if Game.cities.is_empty():
 		return
-	var fs = clampi(int(13.0 / sqrt(z)), 7, 14)
+	var k = 1.0 / sqrt(z)
+	var fs = clampi(int(14.0 * k + 3), 8, 16)
+	# 도시: 기호를 먼저 다 그리고, 이름표는 겹치지 않게 중요한 것부터 놓는다
+	var order: Array = Game.cities.keys()
+	order.sort_custom(func(a, b): return _label_rank(a) > _label_rank(b))
+	var placed: Array = []
+	var show_troops = z >= 1.5
 	for id in Game.cities:
 		var c: Dictionary = Game.cities[id]
 		var pos: Vector2 = GameData.city_pos[id]
 		var is_cap: bool = Game.facs[c["f"]]["cap"] == id
-		var r = (8.0 if is_cap else 6.0) / sqrt(z) + 1.0
+		var s = (11.0 if is_cap else 8.0) * k + 1.5
 		if id in targets:
-			draw_arc(pos, r + 6.0 / z, 0, TAU, 24, Color("e8b64a"), 3.0 / z)
-		draw_circle(pos, r + 1.5 / z, Color("1a140e"))
-		draw_circle(pos, r, Game.color_of(c["f"]))
-		if is_cap:
-			draw_circle(pos, r * 0.4, Color("fff8ea"))
+			var t = fmod(_pulse * 1.4, 1.0)
+			draw_arc(pos, s * (1.4 + t * 0.9), 0, TAU, 40, Color(GOLD, 1.0 - t), 2.4 / z + 0.4, true)
+			draw_arc(pos, s * 1.4, 0, TAU, 40, GOLD, 1.6 / z + 0.4, true)
 		if id == selected:
-			draw_arc(pos, r + 2.5 / z, 0, TAU, 24, Color.WHITE, 2.5 / z)
-		_label(pos + Vector2(0, -r - 4), c["name"], fs, Color("fff8ea"))
-		_label(pos + Vector2(0, r + fs * 0.95), _fmt(c["tr"]), int(fs * 0.8), Color("ffe1a0"))
+			var t2 = 0.5 + 0.5 * sin(_pulse * 4.0)
+			draw_circle(pos, s * 2.2, Color(1, 0.95, 0.8, 0.10 + 0.08 * t2))
+			draw_arc(pos, s * 1.75, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 2.0 / z + 0.5, true)
+		_draw_castle(pos, s, Game.color_of(c["f"]), is_cap)
+	for id in order:
+		var c: Dictionary = Game.cities[id]
+		var pos: Vector2 = GameData.city_pos[id]
+		var is_cap: bool = Game.facs[c["f"]]["cap"] == id
+		var s = (11.0 if is_cap else 8.0) * k + 1.5
+		var name_r = _plate_rect(Vector2(pos.x, pos.y - s * 1.35 - 3.0 * k), c["name"], fs, serif)
+		var force = id == selected or id in targets
+		if not force and placed.any(func(r): return r.intersects(name_r)):
+			continue
+		placed.append(name_r)
+		_plate(name_r, c["name"], fs, PAPER_HI, serif, PLATE)
+		if show_troops or force:
+			var tr_r = _plate_rect(Vector2(pos.x, pos.y + s * 1.05 + fs * 0.75), _fmt(c["tr"]), int(fs * 0.78), font)
+			if force or not placed.any(func(r): return r.intersects(tr_r)):
+				placed.append(tr_r)
+				_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
 
 
-func _label(pos: Vector2, text: String, size: int, col: Color) -> void:
-	var w = 120.0
-	draw_string_outline(font, pos - Vector2(w / 2, 0), text, HORIZONTAL_ALIGNMENT_CENTER, w, size, 4, Color("1a140e"))
-	draw_string(font, pos - Vector2(w / 2, 0), text, HORIZONTAL_ALIGNMENT_CENTER, w, size, col)
+func _label_rank(id: String) -> float:
+	var c: Dictionary = Game.cities[id]
+	var r = 0.0
+	if id == selected: r += 100
+	if id in targets: r += 50
+	if Game.facs[c["f"]]["cap"] == id: r += 20
+	if c["f"] == Game.player: r += 5
+	return r + c["pop"] / 100000.0
 
 
-func _closed(p: PackedVector2Array) -> PackedVector2Array:
-	var out = p.duplicate()
-	if out.size() > 0:
-		out.append(out[0])
-	return out
+## 먹으로 그린 산 하나: 둥근 봉우리, 그늘진 오른쪽 사면, 엷은 능선 먹선.
+func _draw_peak(p: Vector2, h: float, tilt: float) -> void:
+	var w = h * 1.3
+	var pts = PackedVector2Array()
+	for i in 13:
+		var t = i / 12.0
+		var x = lerpf(-w * 0.6, w * 0.6, t)
+		var y = -h * pow(sin(PI * t), 1.6) * (1.0 + tilt * (t - 0.5) * 2.0)
+		pts.append(p + Vector2(x, y))
+	var lit = PackedVector2Array(pts.slice(0, 7))
+	lit.append(p + Vector2(w * 0.05, 0))
+	var shade = PackedVector2Array(pts.slice(6))
+	shade.append(p + Vector2(w * 0.05, 0))
+	draw_colored_polygon(lit, Color(0.98, 0.95, 0.86, 0.30))
+	draw_colored_polygon(shade, Color(0.30, 0.22, 0.14, 0.28))
+	draw_polyline(pts, Color(0.22, 0.15, 0.09, 0.55), 0.9, true)
+
+
+## 성 기호: 성벽과 여장(성가퀴), 도읍은 기와지붕 누각을 얹는다. 깃발은 세력 색.
+func _draw_castle(p: Vector2, s: float, col: Color, cap: bool) -> void:
+	var stone = Color("d9ccb0")
+	var dark = Color("2a1d12")
+	draw_circle(p + Vector2(0, s * 0.35), s * 1.05, Color(0, 0, 0, 0.28))
+	var w = s * 1.5
+	var h = s * 0.75
+	var base = Rect2(p.x - w / 2, p.y - h * 0.3, w, h)
+	draw_rect(base.grow(1.2), dark)
+	draw_rect(base, stone)
+	draw_rect(Rect2(base.position.x, base.position.y + h * 0.62, w, h * 0.38), col.darkened(0.15))
+	var n = 4
+	for i in n:
+		var cx = base.position.x + (i + 0.5) * w / n
+		var cr = Rect2(cx - w / (n * 3.2), base.position.y - h * 0.32, w / (n * 1.6), h * 0.34)
+		draw_rect(cr.grow(0.8), dark)
+		draw_rect(cr, stone)
+	draw_rect(Rect2(p.x - w * 0.11, base.position.y + h * 0.35, w * 0.22, h * 0.65), dark)
+	if cap:
+		var ry = base.position.y - h * 0.35
+		var roof = PackedVector2Array([
+			Vector2(p.x - w * 0.62, ry + h * 0.05), Vector2(p.x - w * 0.42, ry - h * 0.32),
+			Vector2(p.x + w * 0.42, ry - h * 0.32), Vector2(p.x + w * 0.62, ry + h * 0.05),
+			Vector2(p.x + w * 0.4, ry - h * 0.1), Vector2(p.x - w * 0.4, ry - h * 0.1)])
+		draw_rect(Rect2(p.x - w * 0.3, ry - h * 0.1, w * 0.6, h * 0.4), col)
+		draw_colored_polygon(roof, Color("3a2a1c"))
+		draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[3]]), dark, 1.0, true)
+	# 깃발
+	var pole = Vector2(p.x + w * 0.42, base.position.y - h * (0.9 if cap else 0.55))
+	draw_line(pole, pole + Vector2(0, h * 0.9), dark, 1.0, true)
+	draw_colored_polygon(PackedVector2Array([pole, pole + Vector2(s * 0.75, s * 0.18), pole + Vector2(0, s * 0.4)]), col.lightened(0.1))
+
+
+func _plate_rect(center: Vector2, text: String, size: int, f: Font) -> Rect2:
+	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return Rect2(center.x - tw / 2 - size * 0.35, center.y - size * 0.95, tw + size * 0.7, size * 1.25)
+
+
+func _plate(r: Rect2, text: String, size: int, col: Color, f: Font, bg: Color) -> void:
+	draw_rect(r, bg)
+	draw_rect(Rect2(r.position.x, r.end.y - 1.0, r.size.x, 1.0), Color(GOLD, 0.35))
+	draw_string(f, Vector2(r.position.x + size * 0.35, r.position.y + size * 0.95), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+
+
+func _spaced(center: Vector2, text: String, size: int, col: Color) -> void:
+	var chars = text.split("")
+	var gap = size * 0.55
+	var total = 0.0
+	for ch in chars:
+		total += serif.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + gap
+	var x = center.x - (total - gap) / 2
+	for ch in chars:
+		draw_string(serif, Vector2(x, center.y), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+		x += serif.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + gap
+
+
+func _dotted(a: Vector2, b: Vector2, col: Color, r: float) -> void:
+	var d = a.distance_to(b)
+	var n = int(d / 6.0)
+	for i in range(1, n):
+		draw_circle(a.lerp(b, i / float(n)), r, col)
+
+
+## 바닷길: 살짝 휘어진 점선.
+func _dashed_curve(a: Vector2, b: Vector2, col: Color, width: float, dash: float) -> void:
+	var mid = (a + b) / 2 + (b - a).orthogonal().normalized() * a.distance_to(b) * 0.12
+	var pts = PackedVector2Array()
+	for i in 33:
+		var t = i / 32.0
+		pts.append(a.lerp(mid, t).lerp(mid.lerp(b, t), t))
+	var acc = 0.0
+	for i in pts.size() - 1:
+		if int(acc / dash) % 2 == 0:
+			draw_line(pts[i], pts[i + 1], col, width, true)
+		acc += pts[i].distance_to(pts[i + 1])
 
 
 static func _fmt(n: int) -> String:
