@@ -23,6 +23,8 @@ Godot 4.3 이상에서 이 폴더를 프로젝트로 열고 실행(F5)합니다.
 ```
 # 헤드리스 스모크 테스트: 플레이 가능한 세력마다 60턴 자동 진행
 godot --headless --path . --script res://tests/smoke_test.gd -- 60
+# 밸런스 측정: 세력마다 6판씩 100년(400턴), 플레이어 자리도 AI가 둔다 (auto면 자동 내정만)
+godot --headless --path . --script res://tests/balance_test.gd -- 6 400 ai
 ```
 
 ## 구조
@@ -36,7 +38,7 @@ godot --headless --path . --script res://tests/smoke_test.gd -- 60
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/main.gd` | 화면 구성과 대화 상자 |
-| `tests/` | 스모크 테스트, 화면 캡처 스크립트 |
+| `tests/` | 스모크 테스트, 밸런스 측정, 화면 캡처 스크립트 |
 
 규칙은 화면과 분리되어 있어서 새 시대를 더할 때는 `data/<시대>/` 폴더를 만들고 엔진 코드는 최소한으로 고칩니다.
 

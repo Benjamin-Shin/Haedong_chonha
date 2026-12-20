@@ -2,7 +2,7 @@ class_name AI
 extends RefCounted
 ## 컴퓨터 세력의 한 계절 행동. 플레이어 외의 모든 세력은 이 규칙으로 움직인다.
 
-const GRACE_TURNS := 4   # 시작 후 1년은 플레이어를 공격하지 않는다
+const GRACE_TURNS := 8   # 시작 후 2년은 플레이어를 공격하지 않는다
 
 
 static func run(game, f: String) -> void:
@@ -10,7 +10,12 @@ static func run(game, f: String) -> void:
 	if not F["alive"]:
 		return
 	var agg: float = GameData.faction_def(f)["aggression"]
+	# 군주의 통솔이 높을수록 공세적으로 나온다 (통솔 60 기준 ±)
+	var r: String = F["ruler"]
+	if r != "" and game.people.has(r):
+		agg = clampf(agg + (game.people[r]["s"][0] - 60) / 200.0, 0.1, 0.9)
 	var attacks = 0
+	var max_attacks = 1
 	# 재야 인물 등용
 	for c in game.cities_of(f):
 		for g in game.free_in(c["id"]):
@@ -24,18 +29,22 @@ static func run(game, f: String) -> void:
 		while c["f"] == f and c["used"] < game.max_act(c) and guard < 5:
 			guard += 1
 			var foes: Array = game.neighbors(c["id"]).filter(func(o): return o["f"] != f)
-			if not foes.is_empty() and attacks < 1 and randf() < agg:
-				var pick = _choose_target(game, f, c, foes)
+			if not foes.is_empty() and attacks < max_attacks and randf() < agg:
+				var pick = _choose_target(game, f, c, foes, agg)
 				if not pick.is_empty():
 					game.attack(c, pick["city"], pick["gen"], pick["n"])
 					attacks += 1
 					continue
-			_develop(game, F, c, foes)
+			develop(game, F, c, foes)
 	_reinforce_front(game, f)
+	if randf() < agg:
+		_stage(game, f)
 
 
-static func _choose_target(game, f: String, c: Dictionary, foes: Array) -> Dictionary:
+## 공격 대상 고르기. 호전적인 세력일수록 낮은 승산에도 출진한다 (공격성 0.5 → 승산 72% 이상).
+static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
 	var n = int(c["tr"] * 0.7)
+	var need = 0.80 - agg * 0.16
 	if n < 3000:
 		return {}
 	var best = {}
@@ -47,25 +56,29 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array) -> Dicti
 		var g: String = game.best_gen(c["id"], f)
 		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"]},
 			{"g": game.best_gen(o["id"], o["f"]), "tr": o["tr"], "train": o["train"], "def": o["def"]}, 16)
-		if p > 0.72 and (best.is_empty() or p > best["p"]):
+		if p > need and (best.is_empty() or p > best["p"]):
 			best = {"city": o, "gen": g, "n": n, "p": p}
 	return best
 
 
-static func _develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
+## 도시 하나의 명령 하나를 내정에 쓴다. 플레이어의 자동 내정(위임)도 이 규칙을 쓴다.
+static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 	var threat = 0
 	for o in foes:
 		if not game.allied(c["f"], o["f"]):
 			threat += o["tr"]
 	var r = ""
-	if c["tr"] < maxi(6000, int(threat * 0.8)) and F["gold"] >= 300 and c["pop"] > 20000:
+	# 군량: 지금 병력을 6계절 이상 먹일 수 있을 때만 징병한다. 모자라면 농업부터.
+	var upkeep: float = game.total_troops(c["f"]) / game.UPKEEP_DIV
+	var fed: bool = F["food"] > upkeep * 6
+	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and F["gold"] >= 300 and c["pop"] > 20000:
 		r = game.cmd_recruit(c, mini(5000, game.recruit_max(c)))
 	if r == "" and c["train"] < 70:
 		r = game.cmd_train(c)
 	if r == "" and c["loy"] < 50:
 		r = game.cmd_relief(c)
 	if r == "":
-		var k = "def" if not foes.is_empty() and c["def"] < 700 else ("agri" if c["agri"] <= c["comm"] else "comm")
+		var k = "def" if not foes.is_empty() and c["def"] < 700 else ("agri" if c["agri"] <= c["comm"] or not fed else "comm")
 		r = game.cmd_dev(c, k)
 	if r == "":
 		r = game.cmd_train(c)
@@ -86,3 +99,33 @@ static func _reinforce_front(game, f: String) -> void:
 		var n = int((c["tr"] - 2000) * 0.6)
 		c["tr"] -= n
 		front[0]["tr"] += n
+
+
+## 공세 준비: 가장 약한 적 성과 맞닿은 우리 성으로 이웃 성들의 남는 병력을 모은다.
+## 이게 없으면 국경 성마다 병력이 고르게 쌓여 수십 년씩 아무 일도 일어나지 않는다.
+static func _stage(game, f: String) -> void:
+	var best = {}
+	for c in game.cities_of(f):
+		for o in game.neighbors(c["id"]):
+			if o["f"] == f or game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35:
+				continue
+			if o["f"] == game.player and game.t < GRACE_TURNS:
+				continue
+			var ratio: float = float(o["tr"]) * (1.0 + o["def"] / 1000.0) / maxf(1.0, c["tr"])
+			if best.is_empty() or ratio < best["ratio"]:
+				best = {"c": c, "ratio": ratio}
+	if best.is_empty():
+		return
+	var hub: Dictionary = best["c"]
+	for o in game.neighbors(hub["id"]):
+		if o["f"] != f:
+			continue
+		var threat = 0
+		for x in game.neighbors(o["id"]):
+			if x["f"] != f and not game.allied(f, x["f"]):
+				threat += x["tr"]
+		var keep = maxi(5000, int(threat * 0.45))
+		if o["tr"] > keep + 2000:
+			var n = int((o["tr"] - keep) * 0.5)
+			o["tr"] -= n
+			hub["tr"] += n

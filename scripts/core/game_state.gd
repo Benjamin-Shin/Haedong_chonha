@@ -5,6 +5,7 @@ signal changed
 signal log_added(text: String, kind: String)
 
 const SEASONS := ["봄", "여름", "가을", "겨울"]
+const UPKEEP_DIV := 60.0   # 병사 60명이 한 계절에 군량 1을 먹는다
 const DEV := {
 	"agri": {"label": "농업", "cost": 80, "stat": 3},
 	"comm": {"label": "상업", "cost": 80, "stat": 3},
@@ -466,7 +467,7 @@ func _economy() -> void:
 		F["gold"] += roundi(c["comm"] * 0.22 * lf)
 		if season() == 2:
 			F["food"] += roundi(c["agri"] * 5 * lf)
-		F["food"] -= roundi(c["tr"] / 60.0)
+		F["food"] -= roundi(c["tr"] / UPKEEP_DIV)
 		c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
 		c["used"] = 0
 		if c["loy"] < 50: c["loy"] += 1
@@ -523,6 +524,37 @@ func _yearly() -> void:
 	for f in facs:
 		if facs[f]["alive"] and facs[f]["ruler"] == "":
 			succeed(f)
+	_hinterland()
+
+
+## 지도 밖 본국을 둔 세력(중원 왕조, 돌궐)은 해마다 본국에서 병력과 물자가 온다.
+## 지도에 보이는 성은 국경 일부일 뿐이라서, 이게 없으면 몇 년 만에 허무하게 사라진다.
+func _hinterland() -> void:
+	for f in facs:
+		if not facs[f]["alive"] or f == player:
+			continue
+		var steps: Array = GameData.faction_def(f).get("hinterland", [])
+		var cur = {}
+		for h in steps:
+			if year() >= int(h["from"]):
+				cur = h
+		if cur.is_empty() or int(cur["troops"]) <= 0:
+			continue
+		# 본국 지원은 국경 방어용이다. 지도 위 영토가 시작 때보다 3성 넘게 늘면 끊긴다.
+		var start_n = GameData.map["cities"].filter(func(c): return c["owner"] == f).size()
+		if cities_of(f).size() > start_n + 3:
+			continue
+		facs[f]["gold"] += int(cur["gold"])
+		facs[f]["food"] += int(cur["food"])
+		var mine: Array = cities_of(f)
+		var front: Array = mine.filter(func(c): return neighbors(c["id"]).any(func(o): return o["f"] != f))
+		if front.is_empty():
+			front = mine
+		front.sort_custom(func(a, b): return a["tr"] < b["tr"])
+		# 본국 병력은 국경을 지킬 만큼만 채워 준다 (cap까지). 원정군은 따로 특수 국면에서 다룬다.
+		var room = int(cur.get("cap", 20000)) - int(front[0]["tr"])
+		if room > 0:
+			front[0]["tr"] += mini(room, int(cur["troops"]))
 
 func _checkpoints() -> void:
 	for cp in GameData.forks.get("checkpoints", []):
@@ -688,21 +720,20 @@ func _random_event() -> void:
 		c["comm"] = mini(999, c["comm"] + 25)
 		add_log("%s에 먼 곳의 상인들이 모여들었다." % c["name"], "good" if mine else "")
 
-## 플레이어 도시의 남은 명령을 자동 내정으로 채운다.
+## 플레이어 도시의 남은 명령을 자동 내정으로 채운다. 컴퓨터 세력과 같은 규칙(징병·훈련·개발)을 쓰고, 출진은 하지 않는다.
 func auto_develop() -> int:
 	var n = 0
+	var F: Dictionary = facs[player]
 	for c in cities_of(player):
 		var guard = 0
 		while c["used"] < max_act(c) and guard < 4:
 			guard += 1
-			var r = ""
-			if c["train"] < 60: r = cmd_train(c)
-			if r == "" and c["loy"] < 55 and facs[player]["food"] > 3000: r = cmd_relief(c)
-			if r == "":
-				var front: bool = GameData.adj[c["id"]].any(func(id): return cities[id]["f"] != player)
-				r = cmd_dev(c, "def" if front and c["def"] < 650 else ("agri" if c["agri"] <= c["comm"] else "comm"))
-			if r == "": r = cmd_train(c)
-			if r == "": break
+			var before: int = c["used"]
+			var foes: Array = neighbors(c["id"]).filter(func(o): return o["f"] != player)
+			AI.develop(self, F, c, foes)
+			if c["used"] >= 9:
+				c["used"] = before
+				break
 			n += 1
 	add_log("자동 내정: %d건의 명령을 실행했다." % n, "good")
 	changed.emit()

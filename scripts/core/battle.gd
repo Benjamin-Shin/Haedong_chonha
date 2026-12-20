@@ -4,6 +4,7 @@ extends RefCounted
 ## side = { "g": 장수 id 또는 "", "tr": 병력, "train": 훈련, "def": 성벽(수비만) }
 
 const BASE_STATS := [40, 40, 40, 40, 40]
+const WALL_DIV := 1000.0   # 성벽 999면 수비력 2배
 
 
 static func stats_of(game, gid: String) -> Array:
@@ -13,7 +14,7 @@ static func stats_of(game, gid: String) -> Array:
 
 
 static func power(tr: float, s: Array, train: float, def: float = 0.0) -> float:
-	return tr * (0.7 + s[0] / 200.0 + s[1] / 400.0) * (0.6 + train / 250.0) * (1.0 + def / 1000.0)
+	return tr * (0.7 + s[0] / 200.0 + s[1] / 400.0) * (0.6 + train / 250.0) * (1.0 + def / WALL_DIV)
 
 
 static func fight(game, a: Dictionary, d: Dictionary) -> Dictionary:
