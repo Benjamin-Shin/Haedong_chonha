@@ -104,6 +104,7 @@ func _build_ui() -> void:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
+		btn.add_theme_constant_override("icon_max_width", 26)
 		btn.custom_minimum_size = Vector2(92, 42)
 		btn.pressed.connect(b[1])
 		bar.add_child(btn)
@@ -486,7 +487,7 @@ func _refresh_side() -> void:
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm")), "comm")
 	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def")), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c)), "relief")
-	_cmd("징병\n천 명당 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
+	_cmd("징병\n천 명 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
 	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c)), "train")
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
@@ -614,8 +615,11 @@ func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "") ->
 	b.text = label
 	b.icon = Art.icon(icon_name) if icon_name != "" else null
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(110, 54)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_constant_override("icon_max_width", 26)
+	b.add_theme_constant_override("h_separation", 2)
+	b.custom_minimum_size = Vector2(100, 54)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size", 13)
 	b.disabled = not enabled
 	b.pressed.connect(cb)
 	cmd_grid.add_child(b)
