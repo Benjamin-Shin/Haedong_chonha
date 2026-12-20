@@ -936,7 +936,11 @@ func _story_dialog(st: Dictionary) -> void:
 		who.add_theme_color_override("font_color", Color("8f2c1f"))
 		body.add_theme_color_override("default_color", Color("2a1d12"))
 		page.add_theme_color_override("font_color", Color("6b5536"))
-	var art = Art.event(st["id"])
+	var art: Texture2D = null
+	for k in st.get("art", [st["id"]]):
+		art = Art.event(k)
+		if art != null:
+			break
 	if art != null:
 		var wrap = VBoxContainer.new()
 		wrap.add_theme_constant_override("separation", 14)

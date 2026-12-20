@@ -24,3 +24,5 @@
 
 
 중국 세력은 왕조 이름(북제·수·당)에 맞는 `emblems/china_<qi|sui|tang>.png`를 먼저 쓰고, 없으면 `emblems/china.png`, 그것도 없으면 글자 도장을 그린다.
+
+사건 삽화는 결말마다 따로 둘 수 있다. 원정 결과처럼 결말이 갈리는 사건은 `events/<id>_<결말>.png`(결말: repelled 막아 냄, pushed 밀림, conquered 멸망, none 원정 없음)를 먼저 찾고, 없으면 `events/<id>.png`를 쓴다.

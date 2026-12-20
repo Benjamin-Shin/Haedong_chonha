@@ -845,7 +845,14 @@ func story(id: String, ctx: Dictionary = {}) -> void:
 				por = portrait(who)
 			lines.append({"name": nm, "portrait": por, "text": fill_text(l["text"], ctx)})
 		if not lines.is_empty():
-			stories.append({"id": id, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines})
+			# 삽화: 결말마다 다른 그림(events/<id>_<결말>.png)을 먼저 찾고, 없으면 events/<id>.png
+			var art: Array = []
+			if v.has("art"):
+				art.append(v["art"])
+			if ctx.has("outcome"):
+				art.append("%s_%s" % [id, ctx["outcome"]])
+			art.append(id)
+			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines})
 		return
 
 ## 스크립트 조건. 키를 여러 개 쓰면 모두 맞아야 한다.
