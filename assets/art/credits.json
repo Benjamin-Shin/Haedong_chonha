@@ -40,6 +40,14 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "백제 문장 (연꽃무늬·봉황)"
+    },
+    {
+      "file": "emblems/silla.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-20",
+      "license": "자체 제작",
+      "note": "신라 문장 (금관)"
     }
   ]
 }
