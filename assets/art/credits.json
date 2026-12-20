@@ -64,6 +64,30 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "왜 문장 (청동거울·곡옥)"
+    },
+    {
+      "file": "emblems/china_qi.png",
+      "made_with": "ChatGPT 이미지 생성 (틀) + tools/china_emblem.py (글자)",
+      "by": "Benjamin, Claude",
+      "date": "2026-12-20",
+      "license": "자체 제작, 글자는 Noto Serif TC Black (SIL OFL 1.1)",
+      "note": "중국 왕조 문장 (齊)"
+    },
+    {
+      "file": "emblems/china_sui.png",
+      "made_with": "ChatGPT 이미지 생성 (틀) + tools/china_emblem.py (글자)",
+      "by": "Benjamin, Claude",
+      "date": "2026-12-20",
+      "license": "자체 제작, 글자는 Noto Serif TC Black (SIL OFL 1.1)",
+      "note": "중국 왕조 문장 (隋)"
+    },
+    {
+      "file": "emblems/china_tang.png",
+      "made_with": "ChatGPT 이미지 생성 (틀) + tools/china_emblem.py (글자)",
+      "by": "Benjamin, Claude",
+      "date": "2026-12-20",
+      "license": "자체 제작, 글자는 Noto Serif TC Black (SIL OFL 1.1)",
+      "note": "중국 왕조 문장 (唐)"
     }
   ]
 }
