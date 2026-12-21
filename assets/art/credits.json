@@ -401,5 +401,23 @@
       "license": "자체 제작",
       "note": "사건 삽화: 원정은 없었다 (다섯 원정 공용, 평화로운 국경 성과 추수)"
     }
+  ],
+  "assets": [
+    {
+      "file": "portraits/default_m.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-21",
+      "license": "자체 제작",
+      "note": "남성 기본 초상 (얼굴 없는 실루엣, 투명 배경)"
+    },
+    {
+      "file": "portraits/default_f.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-21",
+      "license": "자체 제작",
+      "note": "여성 기본 초상 (얼굴 없는 실루엣, 투명 배경)"
+    }
   ]
 }
