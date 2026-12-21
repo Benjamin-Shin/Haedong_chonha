@@ -30,6 +30,7 @@ var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
+var sel_mode = "nation"               # 시작 방식: nation | clan | person
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
 var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
 
@@ -126,7 +127,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, ""], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, ""], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, ""], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -324,6 +325,25 @@ func _show_title(force_bg: String = "") -> void:
 				_show_title(force_bg if force_bg != "" else bg_path))
 		era_row.add_child(eb)
 	v.add_child(era_row)
+	# 시작 방식: 국가 / 가문 / 인물
+	var mode_row = HBoxContainer.new()
+	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	mode_row.add_theme_constant_override("separation", 6)
+	for m in [["nation", "국가로 시작", "나라를 맡습니다. 나라가 망하면 끝납니다."],
+			["clan", "가문으로 시작", "한 가문을 고릅니다. 가문의 수장이 섬기는 나라를 맡고, 가문이 끊기면 끝납니다."],
+			["person", "인물로 시작", "한 사람을 고릅니다. 그가 죽으면 자녀가 잇고, 혈통이 끊기면 끝납니다."]]:
+		var mb = Button.new()
+		mb.text = m[1]
+		mb.tooltip_text = m[2]
+		mb.toggle_mode = true
+		mb.button_pressed = m[0] == sel_mode
+		mb.add_theme_font_size_override("font_size", 14)
+		mb.pressed.connect(func():
+			if m[0] != sel_mode:
+				sel_mode = m[0]
+				_show_title(force_bg if force_bg != "" else bg_path))
+		mode_row.add_child(mb)
+	v.add_child(mode_row)
 	var sub = Label.new()
 	sub.text = GameData.era_def(sel_era).get("tagline", "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -427,13 +447,78 @@ func _faction_card(f: Dictionary) -> Button:
 
 
 func _start(fid: String) -> void:
-	Game.new_game(fid, sel_era)
+	var lead_id = ""
+	if sel_mode != "nation":
+		lead_id = await _pick_lead(fid)
+		if lead_id == "":
+			return
+	Game.new_game(fid, sel_era, sel_mode, lead_id)
 	_ensure_map()
 	_enter_game()
 	await _show_stories()
 	await _message("%s의 군주가 되었습니다" % Game.fname(fid),
 		"%d년 봄. 도시를 눌러 내정·군사·인사 명령을 내리고, 위쪽 버튼으로 외교와 연표를 봅니다.\n실존 인물은 역사 속 시기에 맞춰 등장하고 세상을 떠납니다. %s\n%s은(는) %d년까지이고, 그때의 판도가 다음 시대의 출발점이 됩니다." % [
 			Game.start_year, GameData.era.get("goal_text", ""), GameData.era["name"], int(GameData.era["end_year"])])
+
+
+## 가문·인물 모드의 시작 고르기: 그 나라에서 시작할 때 활동 중인 가문, 또는 가문이 있는 인물.
+func _pick_lead(fid: String) -> String:
+	var y: int = int(GameData.era["start_year"])
+	var act: Array = GameData.people.filter(func(p): return p["faction"] == fid and p["clan"] != null and int(p["appear"]) <= y and int(p["death"]) > y)
+	var ids: Array = []
+	var labels: Array = []
+	if sel_mode == "clan":
+		var seen = {}
+		for p in act:
+			if seen.has(p["clan"]):
+				continue
+			seen[p["clan"]] = true
+			var c: Dictionary = GameData.clans.get(p["clan"], {})
+			var n: int = act.filter(func(q): return q["clan"] == p["clan"]).size()
+			ids.append(p["clan"])
+			labels.append("%s · %d명 · %s" % [c.get("name", p["clan"]), n, c.get("desc", "")])
+	else:
+		act.sort_custom(func(a, b): return (1 if a["ruler"] else 0) > (1 if b["ruler"] else 0) or (a["ruler"] == b["ruler"] and _ssum(a) > _ssum(b)))
+		for p in act.slice(0, 14):
+			var s: Dictionary = p["stats"]
+			ids.append(p["id"])
+			labels.append("%s%s · 통%d 무%d 지%d 정%d 매%d · %s" % [p["name"], " (군주)" if p["ruler"] else "", s["lead"], s["war"], s["int"], s["pol"], s["cha"],
+				GameData.clans.get(p["clan"], {}).get("name", "")])
+	if ids.is_empty():
+		await _message("고를 수 없음", "%s에는 %d년에 활동하는 가문 있는 인물이 없습니다." % [GameData.faction_def(fid)["name"], y])
+		return ""
+	var title = "가문 고르기" if sel_mode == "clan" else "인물 고르기"
+	var i = await _pick_list(title, "%s에서 시작합니다. 누구의 이야기를 따라갈까요?" % GameData.faction_def(fid)["name"], labels)
+	return ids[i] if i >= 0 else ""
+
+func _ssum(p: Dictionary) -> int:
+	var s: Dictionary = p["stats"]
+	return int(s["lead"]) + int(s["war"]) + int(s["int"]) + int(s["pol"]) + int(s["cha"])
+
+## 세로 목록에서 하나 고르기. 고른 번호, 닫으면 -1.
+func _pick_list(title: String, text: String, options: Array) -> int:
+	var box = VBoxContainer.new()
+	box.add_child(_text(text))
+	var scroll = ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(620, mini(420, options.size() * 44))
+	box.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var d = _dialog(title, box, "닫기")
+	var picked = [-1]
+	for i in options.size():
+		var b = Button.new()
+		b.text = options[i]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(0, 38)
+		b.pressed.connect(func():
+			picked[0] = i
+			d.hide())
+		list.add_child(b)
+	await d.visibility_changed
+	d.queue_free()
+	return picked[0]
 
 
 func _enter_game() -> void:
@@ -453,7 +538,8 @@ func _refresh() -> void:
 	var F: Dictionary = Game.facs[Game.player]
 	top_emblem.set_faction(Game.player)
 	top_name.text = F["name"]
-	top_info.text = "%s · %s" % [Game.date_str(), GameData.era["name"] + ((" · %s 통일" % Game.fname(Game.unified)) if Game.unified != "" else "")]
+	top_info.text = "%s · %s" % [Game.date_str(), GameData.era["name"] + ((" · %s 통일" % Game.fname(Game.unified)) if Game.unified != "" else "")
+		+ ("" if Game.mode == "nation" else " · " + Game.mode_label())]
 	for ch in top_res.get_children():
 		ch.queue_free()
 	top_res.add_child(_chip("gold", "금", str(F["gold"]), Color("f3d98a")))
@@ -946,7 +1032,10 @@ func _after_events() -> void:
 		Game.fired["_era_prompt_" + Game.era_end] = true
 		await _era_end_dialog()
 	if Game.over:
-		await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
+		if Game.over_reason == "line":
+			await _message("대가 끊겼다", "%s, %s의 이야기가 여기서 끝납니다. 뒤를 이을 사람이 남지 않았습니다." % [Game.date_str(), Game.mode_label()])
+		else:
+			await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
 		_show_title()
 	_refresh()
 
@@ -1100,6 +1189,36 @@ func _on_diplomacy() -> void:
 		var msg = Game.diplomacy(others[fo.selected], acts[ao.selected][0])
 		await _message("외교 결과", msg)
 		await _after_events()
+
+
+## 족보: 우리 세력을 섬기는 가문마다 뿌리부터 자녀를 따라 내려간 가계도. 가상 후손은 흐리게, 고인은 †.
+func _on_family() -> void:
+	var clans = {}
+	for g in Game.gens_of(Game.player):
+		if g["clan"] != null and str(g["clan"]) != "":
+			clans[g["clan"]] = true
+	if clans.is_empty():
+		await _message("족보", "우리 세력에 가문이 기록된 인물이 없습니다.")
+		return
+	var t = "[color=#b9aa92]가문이 있는 인물이 죽으면 자녀가 뒤를 잇습니다. ★ 군주, † 고인, 흐린 이름은 이 세계에서 태어난 가상의 후손입니다.[/color]\n"
+	for clan in clans:
+		var c: Dictionary = GameData.clans.get(clan, {})
+		t += "\n[font_size=19][color=#e8b64a]%s[/color][/font_size]  [color=#b9aa92]%s[/color]\n" % [c.get("name", clan), c.get("desc", "")]
+		for row in Game.family_tree(clan):
+			var g: Dictionary = row[0]
+			var mark = ""
+			if g["st"] == "dead":
+				mark = " †"
+			elif Game.facs.has(g["f"]) and Game.facs[g["f"]]["ruler"] == g["id"]:
+				mark = " ★"
+			var col = "8f8576" if g.get("fic", false) else ("b9aa92" if g["st"] == "dead" else "f1e8d8")
+			var where = Game.fname(g["f"]) if Game.facs.has(g["f"]) and g["st"] != "dead" else ""
+			t += "%s[color=#%s]%s%s[/color] [color=#7d7262]%d–%s %s[/color]\n" % ["　".repeat(row[1]) + ("└ " if row[1] > 0 else ""), col, g["name"], mark,
+				g["a"], str(g.get("dy", g["d"])) if g["st"] == "dead" else "", where]
+	var r = _text(t)
+	r.fit_content = false
+	r.custom_minimum_size = Vector2(620, 520)
+	await _wait(_dialog("족보 · %s" % Game.fname(Game.player), r))
 
 
 func _on_chronicle() -> void:

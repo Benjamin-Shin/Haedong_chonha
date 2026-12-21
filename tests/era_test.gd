@@ -83,6 +83,10 @@ func _initialize() -> void:
 	for st in Game.stories:
 		for l in st["lines"]:
 			_check(not "{" in l["text"], "자리표시가 남음: " + l["text"])
+	if Game.over:
+		# 원정으로 발해(플레이어)가 무너졌으면 남은 사건을 보려고 자리만 옮긴다
+		Game.over = false
+		Game.player = "wa"
 	# 935년 신라 귀순 (신라가 플레이어가 아니고 고려가 있으면)
 	Game.t = (935 - Game.start_year) * 4 + 2
 	Game.end_turn()
@@ -137,6 +141,43 @@ func _initialize() -> void:
 	_check(Game.facs["khitan"]["alive"], "돌궐 자리를 거란이 잇지 않음")
 	print("이어하기(신라): %s, 신라 %d성, 발해 %d성, 당 %d성" % [Game.date_str(), Game.cities_of("silla").size(), Game.cities_of("balhae").size(), Game.cities_of("china").size()])
 	_play(Game, 12)
+
+	# 6. 대물림: 사국시대 고구려로 100년. 가문 인물이 죽으면 가상 후손이 잇고, 족보가 이어지며, 고구려 고씨 왕실이 끊기지 않는다
+	Game.new_game("goguryeo")
+	_play(Game, 400)
+	var fic: Array = Game.people.values().filter(func(g): return g.get("fic", false))
+	_check(fic.size() > 20, "가상 후손이 너무 적음: %d" % fic.size())
+	for g in fic:
+		_check(Game.people.has(g["father"]) and Game.people[g["father"]]["clan"] == g["clan"], "후손의 아버지·가문이 맞지 않음: " + g["id"])
+	var tree: Array = Game.family_tree("goguryeo_go")
+	var deepest = 0
+	for row in tree:
+		deepest = maxi(deepest, row[1])
+	print("대물림: %s, 가상 후손 %d명, 고구려 고씨 족보 %d명 %d대, 고구려 군주 %s" % [Game.date_str(), fic.size(), tree.size(), deepest + 1,
+		Game.ruler_name("goguryeo") if Game.facs["goguryeo"]["alive"] else "(멸망)"])
+	if Game.facs["goguryeo"]["alive"]:
+		_check(Game.people[Game.facs["goguryeo"]["ruler"]]["clan"] == "goguryeo_go", "고구려 왕위가 고씨에게서 벗어남")
+	_check(Game.save_game() and Game.load_game() and Game.people.has(fic[0]["id"]), "가상 후손 저장/불러오기 실패")
+
+	# 7. 인물로 시작: 고양성(훗날 평원왕)을 맡아 100년. 죽으면 자손이 잇는다
+	Game.new_game("goguryeo", "", "person", "g02")
+	_play(Game, 400)
+	var h: Dictionary = Game.people.get(Game.hero, {})
+	_check(Game.over or (Game.hero != "g02" and h["st"] != "dead"), "인물 모드: 주인공이 이어지지 않음")
+	print("인물 모드: %s, 맡은 인물 %s (%s), 맡은 나라 %s, 끝남 %s" % [Game.date_str(), h.get("name", "?"), Game.mode_label(), Game.fname(Game.player), Game.over_reason])
+	# 나라가 망하면 혈통은 다른 나라에서 이어진다
+	Game.new_game("baekje", "", "person", "b01")
+	for c in Game.cities_of("baekje"):
+		c["f"] = "silla"
+	Game.check_dead("baekje", "silla")
+	_check(not Game.over and Game.player != "baekje", "인물 모드: 나라가 망했는데 다른 나라로 옮겨 가지 않음 (%s, %s)" % [Game.player, Game.over_reason])
+	print("인물 모드 망국: 성왕이 %s에 의탁" % Game.fname(Game.player))
+	# 8. 가문으로 시작: 신라 김씨로 남북국시대 끝까지
+	Game.new_game("silla", "north_south", "clan", "silla_kim")
+	_play(Game, 952)
+	print("가문 모드: %s, %s, 맡은 나라 %s, 끝남 %s, 수장 %s" % [Game.date_str(), Game.mode_label(), Game.fname(Game.player), Game.over_reason,
+		Game.people[Game.line_head()]["name"] if Game.line_head() != "" else "-"])
+	_check(Game.over or Game.line_head() != "", "가문 모드: 수장이 없음")
 
 	print("ERA_TEST " + ("FAIL" if failed else "OK"))
 	quit(1 if failed else 0)
