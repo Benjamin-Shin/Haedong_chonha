@@ -2037,6 +2037,912 @@
     "고려사 지리지 탐라현"
    ],
    "note": "설화"
+  },
+  {
+   "id": "goryeo.wang",
+   "surname": "왕",
+   "hanja": "王",
+   "bon": "개성",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "왕성",
+   "clans": {},
+   "pick": false,
+   "desc": "고려 왕실. 송악 호족 왕륭·왕건의 가문",
+   "examples": [
+    "태조 왕건",
+    "광종",
+    "현종",
+    "공민왕"
+   ],
+   "sources": [
+    "고려사 세가"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongwon_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경원(인주)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "문종부터 인종까지 왕비를 잇달아 낸 외척 가문. 이자겸의 난. 재상지종",
+   "examples": [
+    "이자연",
+    "이자겸",
+    "이자의"
+   ],
+   "sources": [
+    "고려사 열전 이자연·이자겸",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.haeju_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "해주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "해동공자 최충의 가문. 재상지종",
+   "examples": [
+    "최충",
+    "최유선"
+   ],
+   "sources": [
+    "고려사 열전 최충",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongju_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "신라 왕실의 후손. 김부식 형제. 재상지종의 '신라 왕손 김혼 일가'",
+   "examples": [
+    "김부식",
+    "김부일",
+    "김부철",
+    "김돈중"
+   ],
+   "sources": [
+    "고려사 열전 김부식",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.papyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "파평",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "여진 정벌의 윤관 가문. 재상지종",
+   "examples": [
+    "윤관",
+    "윤언이",
+    "윤소종"
+   ],
+   "sources": [
+    "고려사 열전 윤관",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.ansan_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안산",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "현종의 장인 김은부의 가문. 세 딸이 현종의 왕비가 되었다. 재상지종",
+   "examples": [
+    "김은부"
+   ],
+   "sources": [
+    "고려사 열전 김은부",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.icheon_seo",
+   "surname": "서",
+   "hanja": "徐",
+   "bon": "이천",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "거란과 담판한 서희의 가문",
+   "examples": [
+    "서필",
+    "서희",
+    "서눌"
+   ],
+   "sources": [
+    "고려사 열전 서필·서희"
+   ]
+  },
+  {
+   "id": "goryeo.jeongan_im",
+   "surname": "임",
+   "hanja": "任",
+   "bon": "정안",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "인종의 왕비 공예태후 임씨의 가문. 재상지종",
+   "examples": [
+    "임원후",
+    "공예태후"
+   ],
+   "sources": [
+    "고려사 후비전 공예태후",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.cheorwon_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "철원(동주)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종. 여말 최영의 가문",
+   "examples": [
+    "최영"
+   ],
+   "sources": [
+    "고려사 열전 최영",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.eonyang_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "언양",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "거란 유종을 막은 김취려의 가문. 재상지종",
+   "examples": [
+    "김취려"
+   ],
+   "sources": [
+    "고려사 열전 김취려",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.gongam_heo",
+   "surname": "허",
+   "hanja": "許",
+   "bon": "공암",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [
+    "허공"
+   ],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.pyeonggang_chae",
+   "surname": "채",
+   "hanja": "蔡",
+   "bon": "평강",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [
+    "채홍철"
+   ],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.cheongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "청주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.dangseong_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "당성(남양)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ],
+   "note": "원에 붙은 홍복원 가문(당성 홍씨)과 같은 갈래인지는 학설이 갈린다"
+  },
+  {
+   "id": "goryeo.hwangryeo_min",
+   "surname": "민",
+   "hanja": "閔",
+   "bon": "황려(여흥)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.hoengcheon_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "횡천",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.pyeongyang_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "평양",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "몽골어 통역으로 출세한 조인규의 가문. 재상지종",
+   "examples": [
+    "조인규"
+   ],
+   "sources": [
+    "고려사 열전 조인규",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.ubong_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "우봉",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신정권",
+   "clans": {},
+   "pick": true,
+   "desc": "최충헌부터 최의까지 4대 60년 집권",
+   "examples": [
+    "최충헌",
+    "최우",
+    "최항",
+    "최의"
+   ],
+   "sources": [
+    "고려사 열전 반역 최충헌"
+   ]
+  },
+  {
+   "id": "goryeo.haeju_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "해주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신",
+   "clans": {},
+   "pick": true,
+   "desc": "무신정변을 일으킨 정중부",
+   "examples": [
+    "정중부",
+    "정균"
+   ],
+   "sources": [
+    "고려사 열전 반역 정중부"
+   ],
+   "note": "본관은 후대 족보 기준"
+  },
+  {
+   "id": "goryeo.cheongju_gyeong",
+   "surname": "경",
+   "hanja": "慶",
+   "bon": "청주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신",
+   "clans": {},
+   "pick": true,
+   "desc": "정중부를 제거한 경대승",
+   "examples": [
+    "경대승",
+    "경진"
+   ],
+   "sources": [
+    "고려사 열전 경대승"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongju_lee_uimin",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신",
+   "clans": {},
+   "pick": false,
+   "desc": "천민 출신으로 집권한 이의민",
+   "examples": [
+    "이의민"
+   ],
+   "sources": [
+    "고려사 열전 반역 이의민"
+   ],
+   "note": "본관은 출신지 기준"
+  },
+  {
+   "id": "goryeo.jeonju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "전주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신→왕실",
+   "clans": {},
+   "pick": true,
+   "desc": "이의방의 집안. 이성계의 고조 이안사가 삼척·의주로 옮겨 갔다. 조선 왕실",
+   "examples": [
+    "이의방",
+    "이자춘",
+    "이성계"
+   ],
+   "sources": [
+    "고려사 열전 반역 이의방",
+    "태조실록 총서"
+   ]
+  },
+  {
+   "id": "goryeo.andong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안동",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "삼별초 진압과 일본 원정의 김방경",
+   "examples": [
+    "김방경"
+   ],
+   "sources": [
+    "고려사 열전 김방경"
+   ]
+  },
+  {
+   "id": "goryeo.andong_kwon",
+   "surname": "권",
+   "hanja": "權",
+   "bon": "안동",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족·사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "권부, 권근",
+   "examples": [
+    "권부",
+    "권근"
+   ],
+   "sources": [
+    "고려사 열전 권부·권근"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "이제현의 가문",
+   "examples": [
+    "이제현"
+   ],
+   "sources": [
+    "고려사 열전 이제현"
+   ]
+  },
+  {
+   "id": "goryeo.hansan_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "한산",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "이곡·이색 부자",
+   "examples": [
+    "이곡",
+    "이색"
+   ],
+   "sources": [
+    "고려사 열전 이곡·이색"
+   ]
+  },
+  {
+   "id": "goryeo.seongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "성주(경산)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "이조년, 이인임",
+   "examples": [
+    "이조년",
+    "이인임"
+   ],
+   "sources": [
+    "고려사 열전 이조년·이인임"
+   ]
+  },
+  {
+   "id": "goryeo.yeonil_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "영일(연일)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "정몽주",
+   "examples": [
+    "정몽주"
+   ],
+   "sources": [
+    "고려사 열전 정몽주"
+   ]
+  },
+  {
+   "id": "goryeo.bonghwa_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "봉화",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "정도전",
+   "examples": [
+    "정도전"
+   ],
+   "sources": [
+    "태조실록",
+    "삼봉집"
+   ],
+   "note": "고려사에는 열전이 없고 조선왕조실록에 행적이 전한다"
+  },
+  {
+   "id": "goryeo.sunheung_an",
+   "surname": "안",
+   "hanja": "安",
+   "bon": "순흥",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "성리학을 들여온 안향",
+   "examples": [
+    "안향"
+   ],
+   "sources": [
+    "고려사 열전 안향"
+   ]
+  },
+  {
+   "id": "goryeo.nampyeong_mun",
+   "surname": "문",
+   "hanja": "文",
+   "bon": "남평",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문신·사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "문극겸, 목화를 들여온 문익점",
+   "examples": [
+    "문극겸",
+    "문익점"
+   ],
+   "sources": [
+    "고려사 열전 문극겸·문익점"
+   ]
+  },
+  {
+   "id": "goryeo.pyeongsan_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌",
+   "clans": {},
+   "pick": true,
+   "desc": "신숭겸의 후손",
+   "examples": [
+    "신숭겸"
+   ],
+   "sources": [
+    "고려사 열전 신숭겸"
+   ]
+  },
+  {
+   "id": "goryeo.yeongcheon_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "영천",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무관",
+   "clans": {},
+   "pick": true,
+   "desc": "화약을 만든 최무선",
+   "examples": [
+    "최무선"
+   ],
+   "sources": [
+    "고려사 열전 최무선"
+   ]
+  },
+  {
+   "id": "goryeo.haengju_gi",
+   "surname": "기",
+   "hanja": "奇",
+   "bon": "행주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "원 순제의 황후가 된 기황후와 그 오빠 기철",
+   "examples": [
+    "기철",
+    "기황후"
+   ],
+   "sources": [
+    "고려사 열전 기철"
+   ]
+  },
+  {
+   "id": "goryeo.gangneung_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "강릉",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "김주원의 후손. 김인존 등",
+   "examples": [
+    "김인존"
+   ],
+   "sources": [
+    "고려사 열전 김인존"
+   ],
+   "note": "김인존의 본관은 족보 기준"
+  },
+  {
+   "id": "goryeo.gyeongju_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "시무 28조의 최승로. 신라 6두품 출신",
+   "examples": [
+    "최승로"
+   ],
+   "sources": [
+    "고려사 열전 최승로"
+   ]
+  },
+  {
+   "id": "goryeo.gangjin_gang",
+   "surname": "강",
+   "hanja": "姜",
+   "bon": "금주(衿州)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "귀주대첩의 강감찬",
+   "examples": [
+    "강감찬"
+   ],
+   "sources": [
+    "고려사 열전 강감찬"
+   ]
+  },
+  {
+   "id": "goryeo.tamna",
+   "surname": "고",
+   "hanja": "高",
+   "bon": "제주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "탐라 성주",
+   "clans": {},
+   "pick": false,
+   "desc": "탐라의 고씨 성주. 고려에 복속",
+   "examples": [],
+   "sources": [
+    "고려사 지리지 탐라현"
+   ]
   }
  ]
 }

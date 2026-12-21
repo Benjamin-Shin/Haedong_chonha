@@ -1,0 +1,2153 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "goryeo_001",
+   "name": "태조",
+   "hanja": "太祖",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 918,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 태조"
+   ],
+   "alias": "왕건(王建)",
+   "people": [
+    "north_south:t02"
+   ]
+  },
+  {
+   "id": "goryeo_002",
+   "name": "혜종",
+   "hanja": "惠宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 943,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 혜종"
+   ],
+   "alias": "무(武)"
+  },
+  {
+   "id": "goryeo_003",
+   "name": "정종(定宗)",
+   "hanja": "定宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 945,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 정종"
+   ],
+   "alias": "요(堯)"
+  },
+  {
+   "id": "goryeo_004",
+   "name": "광종",
+   "hanja": "光宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 949,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 광종"
+   ],
+   "alias": "소(昭)"
+  },
+  {
+   "id": "goryeo_005",
+   "name": "경종",
+   "hanja": "景宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 975,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 경종"
+   ],
+   "alias": "주(伷)"
+  },
+  {
+   "id": "goryeo_006",
+   "name": "성종",
+   "hanja": "成宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 981,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 성종"
+   ],
+   "alias": "치(治)"
+  },
+  {
+   "id": "goryeo_007",
+   "name": "목종",
+   "hanja": "穆宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 997,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 목종"
+   ],
+   "alias": "송(誦)"
+  },
+  {
+   "id": "goryeo_008",
+   "name": "현종",
+   "hanja": "顯宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1009,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 현종"
+   ],
+   "alias": "순(詢)"
+  },
+  {
+   "id": "goryeo_009",
+   "name": "덕종",
+   "hanja": "德宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1031,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 덕종"
+   ],
+   "alias": "흠(欽)"
+  },
+  {
+   "id": "goryeo_010",
+   "name": "정종(靖宗)",
+   "hanja": "靖宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1034,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 정종"
+   ],
+   "alias": "형(亨)"
+  },
+  {
+   "id": "goryeo_011",
+   "name": "문종",
+   "hanja": "文宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1046,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 문종"
+   ],
+   "alias": "휘(徽)"
+  },
+  {
+   "id": "goryeo_012",
+   "name": "순종",
+   "hanja": "順宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1083,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 순종"
+   ]
+  },
+  {
+   "id": "goryeo_013",
+   "name": "선종",
+   "hanja": "宣宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1083,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 선종"
+   ]
+  },
+  {
+   "id": "goryeo_014",
+   "name": "헌종",
+   "hanja": "獻宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1094,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 헌종"
+   ]
+  },
+  {
+   "id": "goryeo_015",
+   "name": "숙종",
+   "hanja": "肅宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1095,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 숙종"
+   ]
+  },
+  {
+   "id": "goryeo_016",
+   "name": "예종",
+   "hanja": "睿宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1105,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 예종"
+   ]
+  },
+  {
+   "id": "goryeo_017",
+   "name": "인종",
+   "hanja": "仁宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1122,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 인종"
+   ]
+  },
+  {
+   "id": "goryeo_018",
+   "name": "의종",
+   "hanja": "毅宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1146,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 의종"
+   ]
+  },
+  {
+   "id": "goryeo_019",
+   "name": "명종",
+   "hanja": "明宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1170,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 명종"
+   ]
+  },
+  {
+   "id": "goryeo_020",
+   "name": "신종",
+   "hanja": "神宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1197,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 신종"
+   ]
+  },
+  {
+   "id": "goryeo_021",
+   "name": "희종",
+   "hanja": "熙宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1204,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 희종"
+   ]
+  },
+  {
+   "id": "goryeo_022",
+   "name": "강종",
+   "hanja": "康宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1211,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 강종"
+   ]
+  },
+  {
+   "id": "goryeo_023",
+   "name": "고종",
+   "hanja": "高宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1213,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 고종"
+   ]
+  },
+  {
+   "id": "goryeo_024",
+   "name": "원종",
+   "hanja": "元宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1259,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 원종"
+   ]
+  },
+  {
+   "id": "goryeo_025",
+   "name": "충렬왕",
+   "hanja": "忠烈王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1274,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 충렬왕"
+   ]
+  },
+  {
+   "id": "goryeo_026",
+   "name": "충선왕",
+   "hanja": "忠宣王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1298,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 충선왕"
+   ]
+  },
+  {
+   "id": "goryeo_027",
+   "name": "충숙왕",
+   "hanja": "忠肅王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1313,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 충숙왕"
+   ]
+  },
+  {
+   "id": "goryeo_028",
+   "name": "충혜왕",
+   "hanja": "忠惠王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1330,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 충혜왕"
+   ]
+  },
+  {
+   "id": "goryeo_029",
+   "name": "충목왕",
+   "hanja": "忠穆王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1344,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 충목왕"
+   ]
+  },
+  {
+   "id": "goryeo_030",
+   "name": "충정왕",
+   "hanja": "忠定王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1348,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 충정왕"
+   ]
+  },
+  {
+   "id": "goryeo_031",
+   "name": "공민왕",
+   "hanja": "恭愍王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1351,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 공민왕"
+   ]
+  },
+  {
+   "id": "goryeo_032",
+   "name": "우왕",
+   "hanja": "禑王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1374,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 우왕"
+   ],
+   "note": "고려사는 신우·신창으로 세가 아닌 열전 반역에 실었다"
+  },
+  {
+   "id": "goryeo_033",
+   "name": "창왕",
+   "hanja": "昌王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1388,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 창왕"
+   ],
+   "note": "고려사는 신우·신창으로 세가 아닌 열전 반역에 실었다"
+  },
+  {
+   "id": "goryeo_034",
+   "name": "공양왕",
+   "hanja": "恭讓王",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1389,
+   "role": "왕",
+   "sources": [
+    "고려사 세가 공양왕"
+   ]
+  },
+  {
+   "id": "goryeo_035",
+   "name": "최승로",
+   "hanja": "崔承老",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongju_choi",
+   "year": 982,
+   "role": "시무 28조를 올린 재상",
+   "sources": [
+    "고려사 열전 최승로"
+   ]
+  },
+  {
+   "id": "goryeo_036",
+   "name": "쌍기",
+   "hanja": "雙冀",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 958,
+   "role": "후주에서 귀화해 과거제를 건의",
+   "sources": [
+    "고려사 열전 쌍기"
+   ]
+  },
+  {
+   "id": "goryeo_037",
+   "name": "균여",
+   "hanja": "均如",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 960,
+   "role": "보현십원가를 지은 화엄종 승려",
+   "sources": [
+    "균여전"
+   ]
+  },
+  {
+   "id": "goryeo_038",
+   "name": "서필",
+   "hanja": "徐弼",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.icheon_seo",
+   "year": 960,
+   "role": "광종 때 내의령",
+   "sources": [
+    "고려사 열전 서필"
+   ]
+  },
+  {
+   "id": "goryeo_039",
+   "name": "서희",
+   "hanja": "徐熙",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.icheon_seo",
+   "year": 993,
+   "role": "소손녕과 담판해 강동 6주를 얻음",
+   "sources": [
+    "고려사 열전 서희"
+   ]
+  },
+  {
+   "id": "goryeo_040",
+   "name": "이지백",
+   "hanja": "李知白",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 993,
+   "role": "거란에 땅을 떼어 주자는 논의에 반대",
+   "sources": [
+    "고려사 열전 서희"
+   ]
+  },
+  {
+   "id": "goryeo_041",
+   "name": "천추태후",
+   "hanja": "千秋太后",
+   "gender": "f",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1000,
+   "role": "목종의 어머니. 섭정",
+   "sources": [
+    "고려사 후비전 헌애왕태후"
+   ],
+   "alias": "헌애왕태후"
+  },
+  {
+   "id": "goryeo_042",
+   "name": "김치양",
+   "hanja": "金致陽",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1009,
+   "role": "천추태후의 측근. 강조에게 죽음",
+   "sources": [
+    "고려사 열전 반역 김치양"
+   ]
+  },
+  {
+   "id": "goryeo_043",
+   "name": "강조",
+   "hanja": "康兆",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1009,
+   "role": "목종을 폐하고 현종을 세움. 거란에 사로잡혀 죽음",
+   "sources": [
+    "고려사 열전 강조"
+   ]
+  },
+  {
+   "id": "goryeo_044",
+   "name": "양규",
+   "hanja": "楊規",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1010,
+   "role": "흥화진을 지키고 거란군을 추격하다 전사",
+   "sources": [
+    "고려사 열전 양규"
+   ]
+  },
+  {
+   "id": "goryeo_045",
+   "name": "하공진",
+   "hanja": "河拱辰",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1010,
+   "role": "거란에 볼모로 가서 죽음",
+   "sources": [
+    "고려사 열전 하공진"
+   ]
+  },
+  {
+   "id": "goryeo_046",
+   "name": "지채문",
+   "hanja": "智蔡文",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1010,
+   "role": "현종의 몽진을 호위",
+   "sources": [
+    "고려사 열전 지채문"
+   ]
+  },
+  {
+   "id": "goryeo_047",
+   "name": "김은부",
+   "hanja": "金殷傅",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.ansan_kim",
+   "year": 1011,
+   "role": "공주 절도사. 현종을 맞아들임",
+   "sources": [
+    "고려사 열전 김은부"
+   ]
+  },
+  {
+   "id": "goryeo_048",
+   "name": "강감찬",
+   "hanja": "姜邯贊",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gangjin_gang",
+   "year": 1018,
+   "role": "귀주에서 거란군을 크게 깨뜨림",
+   "sources": [
+    "고려사 열전 강감찬"
+   ]
+  },
+  {
+   "id": "goryeo_049",
+   "name": "강민첨",
+   "hanja": "姜民瞻",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1018,
+   "role": "강감찬의 부장",
+   "sources": [
+    "고려사 열전 강민첨"
+   ]
+  },
+  {
+   "id": "goryeo_050",
+   "name": "유소",
+   "hanja": "柳韶",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1033,
+   "role": "천리장성을 쌓음",
+   "sources": [
+    "고려사 열전 유소"
+   ]
+  },
+  {
+   "id": "goryeo_051",
+   "name": "최충",
+   "hanja": "崔沖",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.haeju_choi",
+   "year": 1055,
+   "role": "문헌공도를 연 해동공자",
+   "sources": [
+    "고려사 열전 최충"
+   ]
+  },
+  {
+   "id": "goryeo_052",
+   "name": "이자연",
+   "hanja": "李子淵",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongwon_lee",
+   "year": 1050,
+   "role": "세 딸을 문종의 비로 들인 재상",
+   "sources": [
+    "고려사 열전 이자연"
+   ]
+  },
+  {
+   "id": "goryeo_053",
+   "name": "의천",
+   "hanja": "義天",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.wang",
+   "year": 1086,
+   "role": "문종의 아들. 천태종을 엶",
+   "sources": [
+    "대각국사문집",
+    "고려사 열전 종실"
+   ],
+   "alias": "대각국사"
+  },
+  {
+   "id": "goryeo_054",
+   "name": "제관",
+   "hanja": "諦觀",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 960,
+   "role": "천태사교의를 지은 승려",
+   "sources": [
+    "천태사교의"
+   ]
+  },
+  {
+   "id": "goryeo_055",
+   "name": "윤관",
+   "hanja": "尹瓘",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.papyeong_yun",
+   "year": 1107,
+   "role": "별무반으로 여진을 쳐 9성을 쌓음",
+   "sources": [
+    "고려사 열전 윤관"
+   ]
+  },
+  {
+   "id": "goryeo_056",
+   "name": "오연총",
+   "hanja": "吳延寵",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1107,
+   "role": "윤관의 부원수",
+   "sources": [
+    "고려사 열전 오연총"
+   ]
+  },
+  {
+   "id": "goryeo_057",
+   "name": "척준경",
+   "hanja": "拓俊京",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1126,
+   "role": "이자겸의 난을 진압한 무장",
+   "sources": [
+    "고려사 열전 척준경"
+   ]
+  },
+  {
+   "id": "goryeo_058",
+   "name": "이자겸",
+   "hanja": "李資謙",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongwon_lee",
+   "year": 1126,
+   "role": "인종의 외조부이자 장인. 반란",
+   "sources": [
+    "고려사 열전 반역 이자겸"
+   ]
+  },
+  {
+   "id": "goryeo_059",
+   "name": "한안인",
+   "hanja": "韓安仁",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1122,
+   "role": "이자겸과 맞선 신진 관료",
+   "sources": [
+    "고려사 열전 한안인"
+   ]
+  },
+  {
+   "id": "goryeo_060",
+   "name": "김인존",
+   "hanja": "金仁存",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gangneung_kim",
+   "year": 1120,
+   "role": "예종·인종 대 재상",
+   "sources": [
+    "고려사 열전 김인존"
+   ]
+  },
+  {
+   "id": "goryeo_061",
+   "name": "묘청",
+   "hanja": "妙淸",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1135,
+   "role": "서경 천도를 주장하다 반란",
+   "sources": [
+    "고려사 열전 반역 묘청"
+   ]
+  },
+  {
+   "id": "goryeo_062",
+   "name": "백수한",
+   "hanja": "白壽翰",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1135,
+   "role": "묘청의 무리",
+   "sources": [
+    "고려사 열전 반역 묘청"
+   ]
+  },
+  {
+   "id": "goryeo_063",
+   "name": "조광",
+   "hanja": "趙匡",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1135,
+   "role": "서경에서 반란을 이끈 분사시랑",
+   "sources": [
+    "고려사 열전 반역 묘청"
+   ]
+  },
+  {
+   "id": "goryeo_064",
+   "name": "정지상",
+   "hanja": "鄭知常",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1135,
+   "role": "시인. 서경파로 죽음",
+   "sources": [
+    "고려사 열전 반역 묘청"
+   ]
+  },
+  {
+   "id": "goryeo_065",
+   "name": "김부식",
+   "hanja": "金富軾",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongju_kim",
+   "year": 1145,
+   "role": "서경의 난을 진압하고 삼국사기를 지음",
+   "sources": [
+    "고려사 열전 김부식"
+   ]
+  },
+  {
+   "id": "goryeo_066",
+   "name": "김부일",
+   "hanja": "金富佾",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongju_kim",
+   "year": 1120,
+   "role": "김부식의 형",
+   "sources": [
+    "고려사 열전 김부일"
+   ]
+  },
+  {
+   "id": "goryeo_067",
+   "name": "윤언이",
+   "hanja": "尹彦頤",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.papyeong_yun",
+   "year": 1135,
+   "role": "윤관의 아들",
+   "sources": [
+    "고려사 열전 윤관 부 윤언이"
+   ]
+  },
+  {
+   "id": "goryeo_068",
+   "name": "공예태후",
+   "hanja": "恭睿太后",
+   "gender": "f",
+   "country": "goryeo",
+   "surname": "goryeo.jeongan_im",
+   "year": 1130,
+   "role": "인종의 왕비. 의종·명종·신종의 어머니",
+   "sources": [
+    "고려사 후비전 공예태후"
+   ]
+  },
+  {
+   "id": "goryeo_069",
+   "name": "임원후",
+   "hanja": "任元厚",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.jeongan_im",
+   "year": 1130,
+   "role": "공예태후의 아버지",
+   "sources": [
+    "고려사 열전 임원후"
+   ]
+  },
+  {
+   "id": "goryeo_070",
+   "name": "정습명",
+   "hanja": "鄭襲明",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1150,
+   "role": "의종에게 간하다 물러난 문신",
+   "sources": [
+    "고려사 열전 정습명"
+   ]
+  },
+  {
+   "id": "goryeo_071",
+   "name": "정서",
+   "hanja": "鄭敍",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1151,
+   "role": "정과정곡을 지음",
+   "sources": [
+    "고려사 열전 정항 부 정서",
+    "고려사 악지"
+   ]
+  },
+  {
+   "id": "goryeo_072",
+   "name": "김돈중",
+   "hanja": "金敦中",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongju_kim",
+   "year": 1170,
+   "role": "김부식의 아들. 무신정변 때 죽음",
+   "sources": [
+    "고려사 열전 김부식 부 김돈중"
+   ]
+  },
+  {
+   "id": "goryeo_073",
+   "name": "한뢰",
+   "hanja": "韓賴",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1170,
+   "role": "이소응의 뺨을 쳐 정변의 빌미를 줌",
+   "sources": [
+    "고려사 열전 반역 정중부"
+   ]
+  },
+  {
+   "id": "goryeo_074",
+   "name": "이소응",
+   "hanja": "李紹膺",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1170,
+   "role": "오병수박희에서 맞은 대장군",
+   "sources": [
+    "고려사 열전 반역 정중부"
+   ]
+  },
+  {
+   "id": "goryeo_075",
+   "name": "정중부",
+   "hanja": "鄭仲夫",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.haeju_jeong",
+   "year": 1170,
+   "role": "무신정변의 주도자",
+   "sources": [
+    "고려사 열전 반역 정중부"
+   ]
+  },
+  {
+   "id": "goryeo_076",
+   "name": "이의방",
+   "hanja": "李義方",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.jeonju_lee",
+   "year": 1170,
+   "role": "무신정변의 주도자",
+   "sources": [
+    "고려사 열전 반역 이의방"
+   ]
+  },
+  {
+   "id": "goryeo_077",
+   "name": "이고",
+   "hanja": "李高",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1170,
+   "role": "무신정변의 주도자",
+   "sources": [
+    "고려사 열전 반역 이의방 부 이고"
+   ]
+  },
+  {
+   "id": "goryeo_078",
+   "name": "김보당",
+   "hanja": "金甫當",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1173,
+   "role": "의종 복위를 꾀함",
+   "sources": [
+    "고려사 열전 김보당"
+   ]
+  },
+  {
+   "id": "goryeo_079",
+   "name": "조위총",
+   "hanja": "趙位寵",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1174,
+   "role": "서경 유수. 무신정권에 맞서 봉기",
+   "sources": [
+    "고려사 열전 반역 조위총"
+   ]
+  },
+  {
+   "id": "goryeo_080",
+   "name": "망이",
+   "hanja": "亡伊",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1176,
+   "role": "공주 명학소에서 봉기",
+   "sources": [
+    "고려사 세가 명종 6년"
+   ]
+  },
+  {
+   "id": "goryeo_081",
+   "name": "망소이",
+   "hanja": "亡所伊",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1176,
+   "role": "망이와 함께 봉기",
+   "sources": [
+    "고려사 세가 명종 6년"
+   ]
+  },
+  {
+   "id": "goryeo_082",
+   "name": "경대승",
+   "hanja": "慶大升",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.cheongju_gyeong",
+   "year": 1179,
+   "role": "정중부를 죽이고 도방을 둠",
+   "sources": [
+    "고려사 열전 경대승"
+   ]
+  },
+  {
+   "id": "goryeo_083",
+   "name": "이의민",
+   "hanja": "李義旼",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongju_lee_uimin",
+   "year": 1183,
+   "role": "천민 출신 집권자",
+   "sources": [
+    "고려사 열전 반역 이의민"
+   ]
+  },
+  {
+   "id": "goryeo_084",
+   "name": "두경승",
+   "hanja": "杜景升",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1183,
+   "role": "무신 재상",
+   "sources": [
+    "고려사 열전 두경승"
+   ]
+  },
+  {
+   "id": "goryeo_085",
+   "name": "문극겸",
+   "hanja": "文克謙",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.nampyeong_mun",
+   "year": 1170,
+   "role": "의종에게 간하고 무신정권에서 재상",
+   "sources": [
+    "고려사 열전 문극겸"
+   ]
+  },
+  {
+   "id": "goryeo_086",
+   "name": "김사미",
+   "hanja": "金沙彌",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1193,
+   "role": "운문에서 봉기",
+   "sources": [
+    "고려사 세가 명종 23년"
+   ]
+  },
+  {
+   "id": "goryeo_087",
+   "name": "효심",
+   "hanja": "孝心",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1193,
+   "role": "초전에서 봉기",
+   "sources": [
+    "고려사 세가 명종 23년"
+   ]
+  },
+  {
+   "id": "goryeo_088",
+   "name": "최충헌",
+   "hanja": "崔忠獻",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.ubong_choi",
+   "year": 1196,
+   "role": "이의민을 죽이고 최씨 정권을 엶",
+   "sources": [
+    "고려사 열전 반역 최충헌"
+   ]
+  },
+  {
+   "id": "goryeo_089",
+   "name": "최충수",
+   "hanja": "崔忠粹",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.ubong_choi",
+   "year": 1197,
+   "role": "최충헌의 아우. 형에게 죽음",
+   "sources": [
+    "고려사 열전 반역 최충헌"
+   ]
+  },
+  {
+   "id": "goryeo_090",
+   "name": "만적",
+   "hanja": "萬積",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1198,
+   "role": "최충헌의 사노비. 봉기를 꾀함",
+   "sources": [
+    "고려사 세가 신종 원년"
+   ]
+  },
+  {
+   "id": "goryeo_091",
+   "name": "최우",
+   "hanja": "崔瑀",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.ubong_choi",
+   "year": 1219,
+   "role": "최충헌의 아들. 강화 천도",
+   "sources": [
+    "고려사 열전 반역 최충헌 부 최이"
+   ],
+   "alias": "최이(崔怡)"
+  },
+  {
+   "id": "goryeo_092",
+   "name": "최항",
+   "hanja": "崔沆",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.ubong_choi",
+   "year": 1249,
+   "role": "최우의 아들",
+   "sources": [
+    "고려사 열전 반역 최충헌 부 최항"
+   ]
+  },
+  {
+   "id": "goryeo_093",
+   "name": "최의",
+   "hanja": "崔竩",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.ubong_choi",
+   "year": 1257,
+   "role": "최씨 정권의 마지막",
+   "sources": [
+    "고려사 열전 반역 최충헌 부 최의"
+   ]
+  },
+  {
+   "id": "goryeo_094",
+   "name": "김준",
+   "hanja": "金俊",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1258,
+   "role": "최의를 죽이고 집권",
+   "sources": [
+    "고려사 열전 반역 김준"
+   ],
+   "alias": "김인준(金仁俊)"
+  },
+  {
+   "id": "goryeo_095",
+   "name": "임연",
+   "hanja": "林衍",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1268,
+   "role": "김준을 죽이고 원종을 폐위",
+   "sources": [
+    "고려사 열전 반역 임연"
+   ]
+  },
+  {
+   "id": "goryeo_096",
+   "name": "임유무",
+   "hanja": "林惟茂",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1270,
+   "role": "임연의 아들. 무신정권의 끝",
+   "sources": [
+    "고려사 열전 반역 임연 부 임유무"
+   ]
+  },
+  {
+   "id": "goryeo_097",
+   "name": "이규보",
+   "hanja": "李奎報",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1220,
+   "role": "동명왕편·동국이상국집",
+   "sources": [
+    "고려사 열전 이규보"
+   ]
+  },
+  {
+   "id": "goryeo_098",
+   "name": "이인로",
+   "hanja": "李仁老",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1200,
+   "role": "파한집",
+   "sources": [
+    "고려사 열전 이인로"
+   ]
+  },
+  {
+   "id": "goryeo_099",
+   "name": "임춘",
+   "hanja": "林椿",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1180,
+   "role": "국순전",
+   "sources": [
+    "서하집"
+   ]
+  },
+  {
+   "id": "goryeo_100",
+   "name": "지눌",
+   "hanja": "知訥",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1190,
+   "role": "정혜결사를 연 승려",
+   "sources": [
+    "보조국사비명"
+   ]
+  },
+  {
+   "id": "goryeo_101",
+   "name": "혜심",
+   "hanja": "慧諶",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1210,
+   "role": "지눌의 제자. 선문염송",
+   "sources": [
+    "진각국사비명"
+   ]
+  },
+  {
+   "id": "goryeo_102",
+   "name": "김취려",
+   "hanja": "金就礪",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.eonyang_kim",
+   "year": 1218,
+   "role": "거란 유종을 강동성에서 깨뜨림",
+   "sources": [
+    "고려사 열전 김취려"
+   ]
+  },
+  {
+   "id": "goryeo_103",
+   "name": "조충",
+   "hanja": "趙冲",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1218,
+   "role": "강동성 전투의 원수",
+   "sources": [
+    "고려사 열전 조충"
+   ]
+  },
+  {
+   "id": "goryeo_104",
+   "name": "박서",
+   "hanja": "朴犀",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1231,
+   "role": "귀주성에서 몽골군을 막음",
+   "sources": [
+    "고려사 열전 박서"
+   ]
+  },
+  {
+   "id": "goryeo_105",
+   "name": "김경손",
+   "hanja": "金慶孫",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1231,
+   "role": "귀주성 전투. 뒤에 나주에서 초적을 막음",
+   "sources": [
+    "고려사 열전 김경손"
+   ]
+  },
+  {
+   "id": "goryeo_106",
+   "name": "김윤후",
+   "hanja": "金允侯",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1232,
+   "role": "처인성에서 살리타를 쏘아 죽인 승려",
+   "sources": [
+    "고려사 열전 김윤후"
+   ]
+  },
+  {
+   "id": "goryeo_107",
+   "name": "홍복원",
+   "hanja": "洪福源",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.dangseong_hong",
+   "year": 1231,
+   "role": "몽골에 투항해 고려를 공격",
+   "sources": [
+    "고려사 열전 반역 홍복원"
+   ]
+  },
+  {
+   "id": "goryeo_108",
+   "name": "이장용",
+   "hanja": "李藏用",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1260,
+   "role": "원과의 외교를 맡은 재상",
+   "sources": [
+    "고려사 열전 이장용"
+   ]
+  },
+  {
+   "id": "goryeo_109",
+   "name": "유경",
+   "hanja": "柳璥",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1258,
+   "role": "최의를 제거한 문신",
+   "sources": [
+    "고려사 열전 유경"
+   ]
+  },
+  {
+   "id": "goryeo_110",
+   "name": "배중손",
+   "hanja": "裵仲孫",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1270,
+   "role": "삼별초를 이끌고 진도에서 항전",
+   "sources": [
+    "고려사 열전 반역 배중손"
+   ]
+  },
+  {
+   "id": "goryeo_111",
+   "name": "김통정",
+   "hanja": "金通精",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1271,
+   "role": "제주에서 삼별초 항전",
+   "sources": [
+    "고려사 열전 반역 배중손"
+   ]
+  },
+  {
+   "id": "goryeo_112",
+   "name": "김방경",
+   "hanja": "金方慶",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.andong_kim",
+   "year": 1273,
+   "role": "삼별초 진압, 일본 원정의 장수",
+   "sources": [
+    "고려사 열전 김방경"
+   ]
+  },
+  {
+   "id": "goryeo_113",
+   "name": "일연",
+   "hanja": "一然",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1281,
+   "role": "삼국유사를 지은 승려",
+   "sources": [
+    "보각국존비명"
+   ]
+  },
+  {
+   "id": "goryeo_114",
+   "name": "이승휴",
+   "hanja": "李承休",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1287,
+   "role": "제왕운기",
+   "sources": [
+    "고려사 열전 이승휴"
+   ]
+  },
+  {
+   "id": "goryeo_115",
+   "name": "제국대장공주",
+   "hanja": "齊國大長公主",
+   "gender": "f",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1274,
+   "role": "쿠빌라이의 딸. 충렬왕의 왕비",
+   "sources": [
+    "고려사 후비전 제국대장공주"
+   ]
+  },
+  {
+   "id": "goryeo_116",
+   "name": "조인규",
+   "hanja": "趙仁規",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongyang_jo",
+   "year": 1280,
+   "role": "몽골어 통역으로 재상에 오름",
+   "sources": [
+    "고려사 열전 조인규"
+   ]
+  },
+  {
+   "id": "goryeo_117",
+   "name": "안향",
+   "hanja": "安珦",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.sunheung_an",
+   "year": 1290,
+   "role": "성리학을 들여옴",
+   "sources": [
+    "고려사 열전 안향"
+   ]
+  },
+  {
+   "id": "goryeo_118",
+   "name": "백이정",
+   "hanja": "白頤正",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1310,
+   "role": "원에서 성리학을 배워 옴",
+   "sources": [
+    "고려사 열전 백이정"
+   ]
+  },
+  {
+   "id": "goryeo_119",
+   "name": "우탁",
+   "hanja": "禹倬",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1308,
+   "role": "충선왕에게 도끼를 메고 간함",
+   "sources": [
+    "고려사 열전 우탁"
+   ]
+  },
+  {
+   "id": "goryeo_120",
+   "name": "권부",
+   "hanja": "權溥",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.andong_kwon",
+   "year": 1320,
+   "role": "주자집주 간행을 건의",
+   "sources": [
+    "고려사 열전 권부"
+   ]
+  },
+  {
+   "id": "goryeo_121",
+   "name": "이조년",
+   "hanja": "李兆年",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.seongju_lee",
+   "year": 1330,
+   "role": "충혜왕에게 간한 문신. 다정가",
+   "sources": [
+    "고려사 열전 이조년"
+   ]
+  },
+  {
+   "id": "goryeo_122",
+   "name": "이제현",
+   "hanja": "李齊賢",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.gyeongju_lee",
+   "year": 1340,
+   "role": "역옹패설. 만권당에서 원 학자와 교유",
+   "sources": [
+    "고려사 열전 이제현"
+   ]
+  },
+  {
+   "id": "goryeo_123",
+   "name": "이곡",
+   "hanja": "李穀",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.hansan_lee",
+   "year": 1340,
+   "role": "원 제과에 급제. 죽부인전",
+   "sources": [
+    "고려사 열전 이곡"
+   ]
+  },
+  {
+   "id": "goryeo_124",
+   "name": "기황후",
+   "hanja": "奇皇后",
+   "gender": "f",
+   "country": "goryeo",
+   "surname": "goryeo.haengju_gi",
+   "year": 1340,
+   "role": "원 순제의 황후",
+   "sources": [
+    "원사 후비전",
+    "고려사 열전 기철"
+   ]
+  },
+  {
+   "id": "goryeo_125",
+   "name": "기철",
+   "hanja": "奇轍",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.haengju_gi",
+   "year": 1356,
+   "role": "기황후의 오빠. 공민왕에게 죽음",
+   "sources": [
+    "고려사 열전 반역 기철"
+   ]
+  },
+  {
+   "id": "goryeo_126",
+   "name": "노국대장공주",
+   "hanja": "魯國大長公主",
+   "gender": "f",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1351,
+   "role": "공민왕의 왕비",
+   "sources": [
+    "고려사 후비전 휘의노국대장공주"
+   ]
+  },
+  {
+   "id": "goryeo_127",
+   "name": "신돈",
+   "hanja": "辛旽",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1365,
+   "role": "공민왕의 신임을 얻어 개혁을 이끈 승려",
+   "sources": [
+    "고려사 열전 반역 신돈"
+   ],
+   "alias": "편조(遍照)"
+  },
+  {
+   "id": "goryeo_128",
+   "name": "보우",
+   "hanja": "普愚",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1356,
+   "role": "공민왕의 왕사",
+   "sources": [
+    "태고화상어록"
+   ]
+  },
+  {
+   "id": "goryeo_129",
+   "name": "혜근",
+   "hanja": "惠勤",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1371,
+   "role": "나옹화상. 공민왕의 왕사",
+   "sources": [
+    "보제존자 사리석종비"
+   ],
+   "alias": "나옹(懶翁)"
+  },
+  {
+   "id": "goryeo_130",
+   "name": "경한",
+   "hanja": "景閑",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1372,
+   "role": "직지심체요절을 엮은 승려",
+   "sources": [
+    "백운화상어록"
+   ],
+   "alias": "백운(白雲)"
+  },
+  {
+   "id": "goryeo_131",
+   "name": "정세운",
+   "hanja": "鄭世雲",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1362,
+   "role": "홍건적을 몰아낸 총병관",
+   "sources": [
+    "고려사 열전 정세운"
+   ]
+  },
+  {
+   "id": "goryeo_132",
+   "name": "안우",
+   "hanja": "安祐",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1362,
+   "role": "홍건적을 물리친 장수",
+   "sources": [
+    "고려사 열전 안우"
+   ]
+  },
+  {
+   "id": "goryeo_133",
+   "name": "김득배",
+   "hanja": "金得培",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1362,
+   "role": "홍건적을 물리친 장수",
+   "sources": [
+    "고려사 열전 김득배"
+   ]
+  },
+  {
+   "id": "goryeo_134",
+   "name": "이방실",
+   "hanja": "李芳實",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1362,
+   "role": "홍건적을 물리친 장수",
+   "sources": [
+    "고려사 열전 이방실"
+   ]
+  },
+  {
+   "id": "goryeo_135",
+   "name": "김용",
+   "hanja": "金鏞",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1363,
+   "role": "흥왕사의 변을 일으킴",
+   "sources": [
+    "고려사 열전 반역 김용"
+   ]
+  },
+  {
+   "id": "goryeo_136",
+   "name": "최유",
+   "hanja": "崔濡",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1364,
+   "role": "덕흥군을 앞세워 고려를 침",
+   "sources": [
+    "고려사 열전 반역 최유"
+   ]
+  },
+  {
+   "id": "goryeo_137",
+   "name": "이자춘",
+   "hanja": "李子春",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.jeonju_lee",
+   "year": 1356,
+   "role": "쌍성총관부 수복에 공을 세움. 이성계의 아버지",
+   "sources": [
+    "조선왕조실록 태조실록 총서"
+   ]
+  },
+  {
+   "id": "goryeo_138",
+   "name": "이성계",
+   "hanja": "李成桂",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.jeonju_lee",
+   "year": 1380,
+   "role": "황산에서 왜구를 깨뜨림. 위화도 회군 뒤 조선을 세움",
+   "sources": [
+    "조선왕조실록 태조실록",
+    "고려사 세가 우왕"
+   ]
+  },
+  {
+   "id": "goryeo_139",
+   "name": "이지란",
+   "hanja": "李之蘭",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1380,
+   "role": "여진 출신 장수. 이성계의 의형제",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ],
+   "alias": "퉁두란"
+  },
+  {
+   "id": "goryeo_140",
+   "name": "최영",
+   "hanja": "崔瑩",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.cheorwon_choi",
+   "year": 1376,
+   "role": "홍산에서 왜구를 깨뜨림. 요동 정벌을 추진",
+   "sources": [
+    "고려사 열전 최영"
+   ]
+  },
+  {
+   "id": "goryeo_141",
+   "name": "최무선",
+   "hanja": "崔茂宣",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.yeongcheon_choi",
+   "year": 1380,
+   "role": "화통도감에서 화약을 만들어 진포에서 왜선을 불태움",
+   "sources": [
+    "고려사 열전 최무선"
+   ]
+  },
+  {
+   "id": "goryeo_142",
+   "name": "정지",
+   "hanja": "鄭地",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1383,
+   "role": "관음포에서 왜구를 깨뜨린 수군 장수",
+   "sources": [
+    "고려사 열전 정지"
+   ]
+  },
+  {
+   "id": "goryeo_143",
+   "name": "박위",
+   "hanja": "朴葳",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1389,
+   "role": "쓰시마를 친 장수",
+   "sources": [
+    "고려사 열전 박위"
+   ]
+  },
+  {
+   "id": "goryeo_144",
+   "name": "변안열",
+   "hanja": "邊安烈",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1388,
+   "role": "위화도 회군 뒤 우왕 복위를 꾀하다 죽음",
+   "sources": [
+    "고려사 열전 변안열"
+   ]
+  },
+  {
+   "id": "goryeo_145",
+   "name": "조민수",
+   "hanja": "曺敏修",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1388,
+   "role": "위화도 회군의 좌군도통사",
+   "sources": [
+    "고려사 열전 반역 조민수"
+   ]
+  },
+  {
+   "id": "goryeo_146",
+   "name": "이인임",
+   "hanja": "李仁任",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.seongju_lee",
+   "year": 1374,
+   "role": "우왕을 세운 권신",
+   "sources": [
+    "고려사 열전 반역 이인임"
+   ]
+  },
+  {
+   "id": "goryeo_147",
+   "name": "임견미",
+   "hanja": "林堅味",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1388,
+   "role": "우왕 때 권신",
+   "sources": [
+    "고려사 열전 반역 임견미"
+   ]
+  },
+  {
+   "id": "goryeo_148",
+   "name": "염흥방",
+   "hanja": "廉興邦",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1388,
+   "role": "우왕 때 권신",
+   "sources": [
+    "고려사 열전 반역 염흥방"
+   ]
+  },
+  {
+   "id": "goryeo_149",
+   "name": "문익점",
+   "hanja": "文益漸",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.nampyeong_mun",
+   "year": 1363,
+   "role": "원에서 목화씨를 들여옴",
+   "sources": [
+    "고려사 열전 문익점"
+   ]
+  },
+  {
+   "id": "goryeo_150",
+   "name": "이색",
+   "hanja": "李穡",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.hansan_lee",
+   "year": 1377,
+   "role": "성균관 대사성. 신진사대부의 스승",
+   "sources": [
+    "고려사 열전 이색"
+   ]
+  },
+  {
+   "id": "goryeo_151",
+   "name": "정몽주",
+   "hanja": "鄭夢周",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.yeonil_jeong",
+   "year": 1392,
+   "role": "선죽교에서 죽은 충신",
+   "sources": [
+    "고려사 열전 정몽주"
+   ]
+  },
+  {
+   "id": "goryeo_152",
+   "name": "정도전",
+   "hanja": "鄭道傳",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.bonghwa_jeong",
+   "year": 1392,
+   "role": "조선 개국의 설계자",
+   "sources": [
+    "조선왕조실록 태조실록",
+    "삼봉집"
+   ]
+  },
+  {
+   "id": "goryeo_153",
+   "name": "이숭인",
+   "hanja": "李崇仁",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1390,
+   "role": "도은. 고려 말 삼은의 한 사람",
+   "sources": [
+    "고려사 열전 이숭인"
+   ]
+  },
+  {
+   "id": "goryeo_154",
+   "name": "길재",
+   "hanja": "吉再",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1390,
+   "role": "야은. 조선에 벼슬하지 않음",
+   "sources": [
+    "야은집"
+   ]
+  },
+  {
+   "id": "goryeo_155",
+   "name": "권근",
+   "hanja": "權近",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.andong_kwon",
+   "year": 1390,
+   "role": "입학도설",
+   "sources": [
+    "고려사 열전 권근"
+   ]
+  },
+  {
+   "id": "goryeo_156",
+   "name": "조준",
+   "hanja": "趙浚",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1391,
+   "role": "과전법을 주도",
+   "sources": [
+    "고려사 열전 조준"
+   ]
+  },
+  {
+   "id": "goryeo_157",
+   "name": "윤소종",
+   "hanja": "尹紹宗",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.papyeong_yun",
+   "year": 1391,
+   "role": "이성계 편의 사대부",
+   "sources": [
+    "고려사 열전 윤소종"
+   ]
+  },
+  {
+   "id": "goryeo_158",
+   "name": "이존오",
+   "hanja": "李存吾",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1366,
+   "role": "신돈을 탄핵",
+   "sources": [
+    "고려사 열전 이존오"
+   ]
+  },
+  {
+   "id": "goryeo_159",
+   "name": "원천석",
+   "hanja": "元天錫",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1392,
+   "role": "운곡. 조선에 벼슬하지 않음",
+   "sources": [
+    "운곡시사"
+   ]
+  },
+  {
+   "id": "goryeo_160",
+   "name": "우현보",
+   "hanja": "禹玄寶",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1392,
+   "role": "정몽주 편에 섰다가 유배",
+   "sources": [
+    "고려사 열전 우현보"
+   ]
+  },
+  {
+   "id": "goryeo_161",
+   "name": "이방원",
+   "hanja": "李芳遠",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.jeonju_lee",
+   "year": 1392,
+   "role": "정몽주를 죽인 이성계의 아들",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "goryeo_162",
+   "name": "하륜",
+   "hanja": "河崙",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1392,
+   "role": "훗날 조선 태종의 책사",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "goryeo_163",
+   "name": "남은",
+   "hanja": "南誾",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": null,
+   "year": 1388,
+   "role": "위화도 회군에 가담",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  }
+ ]
+}
