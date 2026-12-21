@@ -159,25 +159,63 @@ func _initialize() -> void:
 		_check(Game.people[Game.facs["goguryeo"]["ruler"]]["clan"] == "goguryeo_go", "고구려 왕위가 고씨에게서 벗어남")
 	_check(Game.save_game() and Game.load_game() and Game.people.has(fic[0]["id"]), "가상 후손 저장/불러오기 실패")
 
-	# 7. 인물로 시작: 고양성(훗날 평원왕)을 맡아 100년. 죽으면 자손이 잇는다
-	Game.new_game("goguryeo", "", "person", "g02")
-	_play(Game, 400)
-	var h: Dictionary = Game.people.get(Game.hero, {})
-	_check(Game.over or (Game.hero != "g02" and h["st"] != "dead"), "인물 모드: 주인공이 이어지지 않음")
-	print("인물 모드: %s, 맡은 인물 %s (%s), 맡은 나라 %s, 끝남 %s" % [Game.date_str(), h.get("name", "?"), Game.mode_label(), Game.fname(Game.player), Game.over_reason])
-	# 나라가 망하면 혈통은 다른 나라에서 이어진다
-	Game.new_game("baekje", "", "person", "b01")
+	# 7. 가문 모드: 주인공이 계절마다 개인 행동을 하며 오래 살아남기
+	for spec in [["silla", "north_south", "silla_kim", "s102", ""], ["silla", "north_south", "", "", "merchant"],
+			["balhae", "north_south", "", "", "slave"], ["goguryeo", "", "yeon", "g24", ""], ["silla", "north_south", "", "", "commoner"]]:
+		Game.new_game(spec[0], spec[1])
+		var hid: String = spec[3]
+		var clan: String = spec[2]
+		if spec[4] != "":
+			hid = Game.found_clan("장", spec[4], Game.cities_of(spec[0])[0]["id"])
+			clan = Game.people[hid]["clan"]
+		Game.start_clan(clan, hid)
+		var roles = {}
+		for i in 600:
+			if Game.over:
+				break
+			var guard = 0
+			while Game.hero_ap > 0 and guard < 4:
+				guard += 1
+				var acts: Array = Game.hero_actions().filter(func(a): return a[3] and a[0] != "leave" and a[0] != "usurp")
+				if acts.is_empty():
+					break
+				Game.hero_act(acts.pick_random()[0])
+				Game.follow_line()
+			if Game.people.has(Game.hero):
+				roles[Game.role(Game.people[Game.hero])] = true
+			for c in Game.controlled_cities():
+				pass
+			Game.auto_develop()
+			Game.end_turn()
+			for fk in Game.pending_choices.duplicate():
+				Game.resolve_fork(fk, 0)
+		_check(Game.over or Game.line_head() != "", "가문 모드: 주인공이 없음")
+		print("가문 모드 %s: %s, %s, 이어 온 해 %d, 위세 %d(최고 %d), 거친 신분 %s%s" % [GameData.clans.get(clan, {}).get("name", clan), Game.date_str(), Game.mode_label(),
+			Game.survived_years(), Game.prestige(clan), Game.best_prestige, ",".join(roles.keys()), " · 대가 끊김" if Game.over_reason == "line" else ""])
+	_check(Game.save_game() and Game.load_game() and Game.mode == "clan" and GameData.clans.has(Game.lead), "가문 모드 저장/불러오기 실패")
+	# 가문 모드로 시대 넘기기: 주인공과 가문이 남북국시대로 이어진다
+	Game.new_game("silla")
+	Game.start_clan("silla_kim", Game.facs["silla"]["ruler"])
+	Game.t = (699 - Game.start_year) * 4 + 3
+	Game.end_turn()
+	var cl_before: String = Game.lead
+	_check(Game.can_advance() and Game.advance_era(), "가문 모드: 시대를 넘기지 못함")
+	_check(Game.mode == "clan" and Game.lead == cl_before and Game.line_head() != "", "가문 모드: 시대를 넘기며 가문·주인공이 끊김")
+	print("가문 모드 시대 넘기기: %s, %s" % [Game.date_str(), Game.mode_label()])
+	# 나라가 망해도 가문은 다른 나라에서 이어진다
+	Game.new_game("baekje")
+	Game.start_clan("buyeo", "b01")
 	for c in Game.cities_of("baekje"):
 		c["f"] = "silla"
 	Game.check_dead("baekje", "silla")
-	_check(not Game.over and Game.player != "baekje", "인물 모드: 나라가 망했는데 다른 나라로 옮겨 가지 않음 (%s, %s)" % [Game.player, Game.over_reason])
-	print("인물 모드 망국: 성왕이 %s에 의탁" % Game.fname(Game.player))
-	# 8. 가문으로 시작: 신라 김씨로 남북국시대 끝까지
-	Game.new_game("silla", "north_south", "clan", "silla_kim")
-	_play(Game, 952)
-	print("가문 모드: %s, %s, 맡은 나라 %s, 끝남 %s, 수장 %s" % [Game.date_str(), Game.mode_label(), Game.fname(Game.player), Game.over_reason,
-		Game.people[Game.line_head()]["name"] if Game.line_head() != "" else "-"])
-	_check(Game.over or Game.line_head() != "", "가문 모드: 수장이 없음")
+	_check(not Game.over and Game.player != "baekje", "가문 모드: 나라가 망했는데 이어지지 않음 (%s, %s)" % [Game.player, Game.over_reason])
+	# 찬탈: 영향력이 크면 왕위를 노릴 수 있고, 결과는 성공(왕) 또는 처형(뒤를 잇는 사람)
+	Game.new_game("goguryeo")
+	Game.start_clan("yeon", "g24")
+	var yg: Dictionary = Game.pv(Game.people["g24"])
+	yg["off"] = 4; yg["infl"] = 95
+	_check(Game.hero_actions().any(func(a): return a[0] == "usurp" and a[3]), "찬탈 행동이 없음")
+	print("찬탈: " + Game.hero_act("usurp") + " → " + Game.mode_label())
 
 	print("ERA_TEST " + ("FAIL" if failed else "OK"))
 	quit(1 if failed else 0)

@@ -30,7 +30,7 @@ var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
-var sel_mode = "nation"               # 시작 방식: nation | clan | person
+var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
 var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
 
@@ -329,9 +329,8 @@ func _show_title(force_bg: String = "") -> void:
 	var mode_row = HBoxContainer.new()
 	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	mode_row.add_theme_constant_override("separation", 6)
-	for m in [["nation", "국가로 시작", "나라를 맡습니다. 나라가 망하면 끝납니다."],
-			["clan", "가문으로 시작", "한 가문을 고릅니다. 가문의 수장이 섬기는 나라를 맡고, 가문이 끊기면 끝납니다."],
-			["person", "인물로 시작", "한 사람을 고릅니다. 그가 죽으면 자녀가 잇고, 혈통이 끊기면 끝납니다."]]:
+	for m in [["clan", "가문으로 시작", "가문을 고르고 그 가문의 한 사람을 주인공으로 움직입니다. 왕·대신·장수·성주·상인·기술자·하인·노예 무엇이든 될 수 있습니다. 가문을 일으켜 오래 살아남는 것이 목표입니다."],
+			["nation", "나라로 시작 (자유)", "나라 하나를 통째로 맡습니다. 나라가 망하면 끝납니다."]]:
 		var mb = Button.new()
 		mb.text = m[1]
 		mb.tooltip_text = m[2]
@@ -447,49 +446,70 @@ func _faction_card(f: Dictionary) -> Button:
 
 
 func _start(fid: String) -> void:
-	var lead_id = ""
-	if sel_mode != "nation":
-		lead_id = await _pick_lead(fid)
-		if lead_id == "":
+	var pick: Array = []
+	if sel_mode == "clan":
+		pick = await _pick_clan(fid)
+		if pick.is_empty():
 			return
-	Game.new_game(fid, sel_era, sel_mode, lead_id)
+	Game.new_game(fid, sel_era)
+	if sel_mode == "clan":
+		var hero_id: String = pick[1]
+		if pick[0] == "":
+			hero_id = Game.found_clan(pick[2], pick[3], pick[4])
+			pick[0] = Game.people[hero_id]["clan"]
+		Game.start_clan(pick[0], hero_id)
 	_ensure_map()
 	_enter_game()
 	await _show_stories()
+	if sel_mode == "clan":
+		var g: Dictionary = Game.people[Game.hero]
+		await _message("%s의 이야기" % GameData.clans[Game.lead]["name"],
+			"%d년. 주인공은 %s, 지금은 %s입니다.\n나라들은 저마다 움직이고, 주인공은 계절마다 두 가지 일을 합니다. 왕이 되면 나라 전체를, 성주가 되면 자기 성을 명령할 수 있습니다.\n공을 쌓아 벼슬에 오르고, 재산을 모으고, 자녀를 얻어 가문을 일으키십시오. 주인공이 죽으면 자녀가, 자녀가 없으면 가문의 다른 사람이 뒤를 잇습니다. 가문이 끊기면 끝입니다." % [
+				Game.start_year, g["name"], Game.role(g)])
+		return
 	await _message("%s의 군주가 되었습니다" % Game.fname(fid),
 		"%d년 봄. 도시를 눌러 내정·군사·인사 명령을 내리고, 위쪽 버튼으로 외교와 연표를 봅니다.\n실존 인물은 역사 속 시기에 맞춰 등장하고 세상을 떠납니다. %s\n%s은(는) %d년까지이고, 그때의 판도가 다음 시대의 출발점이 됩니다." % [
 			Game.start_year, GameData.era.get("goal_text", ""), GameData.era["name"], int(GameData.era["end_year"])])
 
 
-## 가문·인물 모드의 시작 고르기: 그 나라에서 시작할 때 활동 중인 가문, 또는 가문이 있는 인물.
-func _pick_lead(fid: String) -> String:
+## 가문 고르기: [가문 id, 주인공 id] 또는 새 가문이면 ["", "", 성씨, 신분, 고향 성]. 취소하면 [].
+func _pick_clan(fid: String) -> Array:
 	var y: int = int(GameData.era["start_year"])
 	var act: Array = GameData.people.filter(func(p): return p["faction"] == fid and p["clan"] != null and int(p["appear"]) <= y and int(p["death"]) > y)
-	var ids: Array = []
+	var clans: Array = []
 	var labels: Array = []
-	if sel_mode == "clan":
-		var seen = {}
-		for p in act:
-			if seen.has(p["clan"]):
-				continue
-			seen[p["clan"]] = true
-			var c: Dictionary = GameData.clans.get(p["clan"], {})
-			var n: int = act.filter(func(q): return q["clan"] == p["clan"]).size()
-			ids.append(p["clan"])
-			labels.append("%s · %d명 · %s" % [c.get("name", p["clan"]), n, c.get("desc", "")])
-	else:
-		act.sort_custom(func(a, b): return (1 if a["ruler"] else 0) > (1 if b["ruler"] else 0) or (a["ruler"] == b["ruler"] and _ssum(a) > _ssum(b)))
-		for p in act.slice(0, 14):
-			var s: Dictionary = p["stats"]
-			ids.append(p["id"])
-			labels.append("%s%s · 통%d 무%d 지%d 정%d 매%d · %s" % [p["name"], " (군주)" if p["ruler"] else "", s["lead"], s["war"], s["int"], s["pol"], s["cha"],
-				GameData.clans.get(p["clan"], {}).get("name", "")])
-	if ids.is_empty():
-		await _message("고를 수 없음", "%s에는 %d년에 활동하는 가문 있는 인물이 없습니다." % [GameData.faction_def(fid)["name"], y])
-		return ""
-	var title = "가문 고르기" if sel_mode == "clan" else "인물 고르기"
-	var i = await _pick_list(title, "%s에서 시작합니다. 누구의 이야기를 따라갈까요?" % GameData.faction_def(fid)["name"], labels)
-	return ids[i] if i >= 0 else ""
+	for p in act:
+		if p["clan"] in clans:
+			continue
+		clans.append(p["clan"])
+		var c: Dictionary = GameData.clans.get(p["clan"], {})
+		labels.append("%s · %d명 · %s" % [c.get("name", p["clan"]), act.filter(func(q): return q["clan"] == p["clan"]).size(), c.get("desc", "")])
+	labels.append("새 가문을 세운다 · 귀족·평민·상인·기술자·하인·노예 가운데 하나로 시작")
+	var i = await _pick_list("가문 고르기", "%s 땅에서 시작합니다. 어느 가문의 이야기를 쓸까요?" % GameData.faction_def(fid)["name"], labels)
+	if i < 0:
+		return []
+	if i < clans.size():
+		var members: Array = act.filter(func(q): return q["clan"] == clans[i])
+		members.sort_custom(func(a, b): return (1 if a["ruler"] else 0) > (1 if b["ruler"] else 0) or (a["ruler"] == b["ruler"] and _ssum(a) > _ssum(b)))
+		var ml: Array = members.map(func(p): return "%s%s · 통%d 무%d 지%d 정%d 매%d" % [p["name"], " (왕)" if p["ruler"] else "",
+			p["stats"]["lead"], p["stats"]["war"], p["stats"]["int"], p["stats"]["pol"], p["stats"]["cha"]])
+		var j = await _pick_list("주인공 고르기", "%s에서 누구를 주인공으로 삼을까요?" % GameData.clans[clans[i]]["name"], ml)
+		return [] if j < 0 else [clans[i], members[j]["id"]]
+	var cls_ids = ["noble", "commoner", "merchant", "artisan", "servant", "slave"]
+	var cls_lab = ["몰락한 귀족 · 하급 관리로 시작", "평민 · 농사, 입대", "상인 · 장사로 재산을 모아 벼슬을 산다", "기술자 · 물건을 만든다", "하인 · 면천을 꿈꾼다", "노예 · 도망치거나 속량한다"]
+	var k = await _pick_list("신분 고르기", "새 가문의 시조는 어떤 신분입니까?", cls_lab)
+	if k < 0:
+		return []
+	var own: Array = GameData.map["cities"].filter(func(c): return c["owner"] == fid)
+	var ci = await _pick_list("고향 고르기", "어느 성에서 시작합니까?", own.map(func(c): return c["name"]))
+	if ci < 0:
+		return []
+	var surnames = ["김", "이", "박", "최", "정", "장", "윤", "한", "신", "오", "조", "임", "강", "송"]
+	var si = await _pick_list("성씨 고르기", "가문의 성씨를 고르십시오.", surnames)
+	if si < 0:
+		return []
+	return ["", "", surnames[si], cls_ids[k], own[ci]["id"]]
+
 
 func _ssum(p: Dictionary) -> int:
 	var s: Dictionary = p["stats"]
@@ -542,13 +562,20 @@ func _refresh() -> void:
 		+ ("" if Game.mode == "nation" else " · " + Game.mode_label())]
 	for ch in top_res.get_children():
 		ch.queue_free()
-	top_res.add_child(_chip("gold", "금", str(F["gold"]), Color("f3d98a")))
-	top_res.add_child(_chip("food", "군량", str(F["food"]), Color("e9dcc0")))
-	top_res.add_child(_chip("troops", "병력", map_view._fmt(Game.total_troops(Game.player)), Color("f0b8a0")))
-	top_res.add_child(_chip("def", "성", str(Game.cities_of(Game.player).size())))
+	if Game.mode == "clan" and Game.people.has(Game.hero):
+		var hg: Dictionary = Game.pv(Game.people[Game.hero])
+		top_res.add_child(_chip("gold", "재산", str(hg["gold"]), Color("f3d98a")))
+		top_res.add_child(_chip("", "명성", str(hg["fame"]), Color("e9dcc0")))
+		top_res.add_child(_chip("", "가문 위세", str(Game.prestige(Game.lead)), GOLD))
+		top_res.add_child(_chip("", "이어 온 해", str(Game.survived_years()), Color("e9dcc0")))
+	if Game.commands_nation():
+		top_res.add_child(_chip("gold", "금", str(F["gold"]), Color("f3d98a")))
+		top_res.add_child(_chip("food", "군량", str(F["food"]), Color("e9dcc0")))
+		top_res.add_child(_chip("troops", "병력", map_view._fmt(Game.total_troops(Game.player)), Color("f0b8a0")))
+		top_res.add_child(_chip("def", "성", str(Game.cities_of(Game.player).size())))
 	for ph in Game.phases:
 		top_res.add_child(_chip("attack", "⚔", "%s · 원정군 %s · %d계절" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]], Color("ff9c84")))
-	dip_btn.disabled = Game.dip_used or busy
+	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
 	end_btn.disabled = busy
 	end_btn.text = "진행 중…" if busy else "턴 종료"
 	map_view.selected = selected
@@ -570,10 +597,15 @@ func _refresh_side() -> void:
 	for ch in side_low.get_children():
 		ch.queue_free()
 	if selected == "":
-		_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
-		side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
-		side_box.add_child(_section("우리 성"))
-		for c in Game.cities_of(Game.player):
+		if Game.mode == "clan":
+			_hero_panel()
+		else:
+			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
+			side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
+		var ctl: Array = Game.controlled_cities()
+		if not ctl.is_empty():
+			side_box.add_child(_section("명령할 수 있는 성"))
+		for c in ctl:
 			var b = Button.new()
 			b.text = "%s   병력 %s   민심 %d   명령 %d/%d" % [c["name"], map_view._fmt(c["tr"]), c["loy"], maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)]
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -586,7 +618,7 @@ func _refresh_side() -> void:
 			side_box.add_child(b)
 		return
 	var c: Dictionary = Game.cities[selected]
-	var mine: bool = c["f"] == Game.player
+	var mine: bool = Game.controlled_cities().any(func(x): return x["id"] == c["id"])
 	var sub = Game.fname(c["f"])
 	if not mine:
 		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), " (동맹)" if Game.allied(Game.player, c["f"]) else ""]
@@ -631,6 +663,38 @@ func _refresh_side() -> void:
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
+
+
+## 가문 모드의 주인공 패널: 신분, 능력, 개인 자원, 이번 계절의 행동.
+func _hero_panel() -> void:
+	if not Game.people.has(Game.hero):
+		return
+	var g: Dictionary = Game.pv(Game.people[Game.hero])
+	var where: String = Game.cities[g["c"]]["name"] if Game.cities.has(g["c"]) else ""
+	_side_header(Game.player, g["name"], "%s · %s · %s" % [Game.role(g), GameData.clans.get(Game.lead, {}).get("name", ""), where])
+	side_box.add_child(_gen_card(g))
+	var info_l = "관직 %s · 공적 %d/%d · 영향력 %d · 충성 %d\n%d년생쯤, %d세 무렵까지 산다고 전한다" % [Game.OFFICES[g["off"]], g["merit"], Game.MERIT_UP[mini(g["off"], 4)], g["infl"], g["loy"],
+		g["a"] - 20, g["d"] - g["a"] + 20]
+	side_box.add_child(_hint(info_l))
+	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
+	for a in Game.hero_actions():
+		var b = Button.new()
+		b.text = a[1]
+		b.tooltip_text = a[2]
+		b.disabled = not a[3] or busy
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(0, 32)
+		b.add_theme_font_size_override("font_size", 14)
+		var aid: String = a[0]
+		b.pressed.connect(func():
+			var msg: String = Game.hero_act(aid)
+			if aid == "usurp" or aid == "child":
+				await _message("주인공의 선택", msg)
+			Game.follow_line()
+			if Game.over:
+				await _after_events()
+			_refresh())
+		side_box.add_child(b)
 
 
 ## 패널 머리: 문장, 큰 이름, 작은 설명.
@@ -1033,7 +1097,8 @@ func _after_events() -> void:
 		await _era_end_dialog()
 	if Game.over:
 		if Game.over_reason == "line":
-			await _message("대가 끊겼다", "%s, %s의 이야기가 여기서 끝납니다. 뒤를 이을 사람이 남지 않았습니다." % [Game.date_str(), Game.mode_label()])
+			await _message("대가 끊겼다", "%s, %s의 이야기가 여기서 끝납니다. 뒤를 이을 사람이 남지 않았습니다.\n이어 온 해 %d년, 가장 컸던 가문 위세 %d." % [Game.date_str(),
+				GameData.clans.get(Game.lead, {}).get("name", ""), Game.survived_years(), Game.best_prestige])
 		else:
 			await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
 		_show_title()
