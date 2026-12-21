@@ -16,7 +16,8 @@
    "name": "수",
    "ruler": "c08",
    "chron": "양견이 수나라를 세우다.",
-   "script": "dynasty_sui"
+   "script": "dynasty_sui",
+   "region": "중원"
   },
   {
    "id": "sui_unify_589",
@@ -72,7 +73,8 @@
    "name": "당",
    "ruler": "c13",
    "chron": "이연이 당나라를 세우다.",
-   "script": "dynasty_tang"
+   "script": "dynasty_tang",
+   "region": "중원"
   },
   {
    "id": "turk_fall_630",

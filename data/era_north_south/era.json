@@ -1,0 +1,69 @@
+{
+ "id": "north_south",
+ "name": "남북국시대",
+ "start_year": 698,
+ "end_year": 936,
+ "turns_per_year": 4,
+ "seasons": [
+  "봄",
+  "여름",
+  "가을",
+  "겨울"
+ ],
+ "end_conditions": [
+  "unify_peninsula",
+  "year_limit"
+ ],
+ "next_era": "goryeo",
+ "unify_label": "해동 통일",
+ "goal_text": "신라 땅과 발해의 옛 고구려 땅(평양·국내성·동모산·상경 일대)을 모두 차지하면 해동 통일입니다.",
+ "rules": {
+  "sea_trade": {
+   "_doc": "바닷길이 닿는 성은 상업 수입 +bonus, 무역항(hubs)은 그만큼 더",
+   "from": 698,
+   "bonus": 0.15,
+   "hubs": {
+    "cheonghae": 0.8,
+    "deungju": 0.3,
+    "tsukushi": 0.3
+   }
+  },
+  "unrest": {
+   "_doc": "신라 하대: 780년부터 지방 성의 민심이 해마다 decay씩 깎이고, threshold 미만이면 chance 확률로 호족(to)에게 떨어져 나간다",
+   "from": 780,
+   "factions": [
+    "silla"
+   ],
+   "decay": 7,
+   "threshold": 30,
+   "chance": 0.07,
+   "desertion": 0.1,
+   "to": "hojok"
+  },
+  "peace": [
+   {
+    "_doc": "실제 역사에서 신라와 발해는 733년 한 번을 빼면 큰 전쟁이 없었다",
+    "a": "silla",
+    "b": "balhae",
+    "until": 900
+   },
+   {
+    "_doc": "b가 *이면 a는 누구에게도 먼저 싸움을 걸지 않는다. 당·오대와 일본은 한반도에 군사를 내지 않았다",
+    "a": "china",
+    "b": "*",
+    "until": 936
+   },
+   {
+    "a": "wa",
+    "b": "*",
+    "until": 936
+   }
+  ]
+ },
+ "carryover": {
+  "_doc": "앞 시대(사국시대) 세력 -> 이 시대 세력. 적지 않은 세력은 같은 id로 잇는다. 이 시대 팩에 없는 세력(고구려·백제·가야)은 앞 시대 정의를 가져온다.",
+  "faction_map": {
+   "turk": "khitan"
+  }
+ }
+}

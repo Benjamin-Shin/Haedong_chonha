@@ -29,12 +29,14 @@ var selected = ""
 var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
+var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
+var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
 var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
 
 
 func _ready() -> void:
 	GameData.load_era()
-	map_view.setup(camera)
+	_ensure_map()
 	map_view.city_clicked.connect(_on_city)
 	map_view.empty_clicked.connect(func():
 		if mode == "":
@@ -45,6 +47,14 @@ func _ready() -> void:
 	camera.position = Vector2(560, 380)
 	camera.zoom = Vector2(1.2, 1.2)
 	_show_title()
+
+
+## 지금 시대의 지도를 그린다. 시대가 바뀌어 도시가 달라졌을 때만 다시 만든다.
+func _ensure_map() -> void:
+	if map_era == GameData.era_id:
+		return
+	map_era = GameData.era_id
+	map_view.setup(camera)
 
 
 # ───────────── 화면 구성 ─────────────
@@ -231,7 +241,8 @@ func _show_title(force_bg: String = "") -> void:
 	camera.zoom = Vector2(1.05, 1.05)
 	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
 	var bgs: Array = Art.pool("ui", "title_bg")
-	var bg_tex: Texture2D = Art.tex(force_bg if force_bg != "" else bgs.pick_random()) if not bgs.is_empty() else null
+	var bg_path: String = (force_bg if force_bg != "" else bgs.pick_random()) if not bgs.is_empty() else ""
+	var bg_tex: Texture2D = Art.tex(bg_path) if bg_path != "" else null
 	if bg_tex != null:
 		var bg = TextureRect.new()
 		bg.texture = bg_tex
@@ -291,8 +302,30 @@ func _show_title(force_bg: String = "") -> void:
 	rule.color = Color("8a6a3a", 0.8) if ink_title else Color(GOLD, 0.6)
 	rule.custom_minimum_size = Vector2(0, 1)
 	v.add_child(rule)
+	if GameData.era_id != sel_era:
+		GameData.load_era(sel_era)
+		_ensure_map()
+	# 시대 고르기: 준비된 시대만 누를 수 있다
+	var era_row = HBoxContainer.new()
+	era_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	era_row.add_theme_constant_override("separation", 6)
+	for e in GameData.eras:
+		var eb = Button.new()
+		var ready: bool = e["status"] == "ready"
+		eb.text = e["name"] if ready else e["name"] + " · 준비 중"
+		eb.tooltip_text = "%s (%s)\n%s" % [e["name"], e["years"], e["tagline"]]
+		eb.disabled = not ready
+		eb.toggle_mode = true
+		eb.button_pressed = e["id"] == sel_era
+		eb.add_theme_font_size_override("font_size", 14)
+		eb.pressed.connect(func():
+			if e["id"] != sel_era:
+				sel_era = e["id"]
+				_show_title(force_bg if force_bg != "" else bg_path))
+		era_row.add_child(eb)
+	v.add_child(era_row)
 	var sub = Label.new()
-	sub.text = "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오." if narrow else "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오."
+	sub.text = GameData.era_def(sel_era).get("tagline", "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_color_override("font_color", Color("f1e6cc"))
 	sub.add_theme_font_size_override("font_size", 18)
@@ -333,6 +366,8 @@ func _show_title(force_bg: String = "") -> void:
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
 			if Game.load_game():
+				sel_era = Game.era_id
+				_ensure_map()
 				_enter_game())
 		v.add_child(lb)
 
@@ -392,11 +427,13 @@ func _faction_card(f: Dictionary) -> Button:
 
 
 func _start(fid: String) -> void:
-	Game.new_game(fid)
+	Game.new_game(fid, sel_era)
+	_ensure_map()
 	_enter_game()
 	await _show_stories()
 	await _message("%s의 군주가 되었습니다" % Game.fname(fid),
-		"%d년 봄. 도시를 눌러 내정·군사·인사 명령을 내리고, 위쪽 버튼으로 외교와 연표를 봅니다.\n실존 인물은 역사 속 시기에 맞춰 등장하고 세상을 떠납니다. 한반도의 성을 모두 차지하면 통일입니다." % Game.start_year)
+		"%d년 봄. 도시를 눌러 내정·군사·인사 명령을 내리고, 위쪽 버튼으로 외교와 연표를 봅니다.\n실존 인물은 역사 속 시기에 맞춰 등장하고 세상을 떠납니다. %s\n%s은(는) %d년까지이고, 그때의 판도가 다음 시대의 출발점이 됩니다." % [
+			Game.start_year, GameData.era.get("goal_text", ""), GameData.era["name"], int(GameData.era["end_year"])])
 
 
 func _enter_game() -> void:
@@ -416,7 +453,7 @@ func _refresh() -> void:
 	var F: Dictionary = Game.facs[Game.player]
 	top_emblem.set_faction(Game.player)
 	top_name.text = F["name"]
-	top_info.text = "%s · %s" % [Game.date_str(), ("%s 통일 시대" % Game.fname(Game.unified)) if Game.unified != "" else "사국시대"]
+	top_info.text = "%s · %s" % [Game.date_str(), GameData.era["name"] + ((" · %s 통일" % Game.fname(Game.unified)) if Game.unified != "" else "")]
 	for ch in top_res.get_children():
 		ch.queue_free()
 	top_res.add_child(_chip("gold", "금", str(F["gold"]), Color("f3d98a")))
@@ -905,13 +942,41 @@ func _after_events() -> void:
 		var i = await _choose("역사의 분기점 · %d년" % int(fk["year"]), "실제 역사에서는 이렇게 흘러갔습니다: %s.\n어느 길을 가시겠습니까?" % fk["history"]["label"], opts)
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
-	if Game.unified != "" and not Game.fired.has("_unify_shown"):
-		Game.fired["_unify_shown"] = true
-		await _message("한반도 통일", "%d년, %s가 한반도의 모든 성을 차지했습니다.\n통일 이후의 시대는 다음 단계에서 이어집니다." % [Game.year(), Game.fname(Game.unified)])
+	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
+		Game.fired["_era_prompt_" + Game.era_end] = true
+		await _era_end_dialog()
 	if Game.over:
 		await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
 		_show_title()
 	_refresh()
+
+
+## 시대 결산: 통일했거나 시대가 저물면 판도를 보여 주고, 다음 시대로 넘어갈지 묻는다.
+func _era_end_dialog() -> void:
+	var era_name: String = GameData.era["name"]
+	var head = ""
+	if Game.era_end == "unified":
+		head = "%d년, %s가 %s을(를) 이루었습니다." % [Game.year(), Game.fname(Game.unified), GameData.era.get("unify_label", "통일")]
+	else:
+		head = "%d년, %s이(가) 저물었습니다." % [Game.year(), era_name]
+	var alive: Array = GameData.faction_ids().filter(func(f): return Game.facs[f]["alive"])
+	alive.sort_custom(func(a, b): return Game.cities_of(a).size() > Game.cities_of(b).size())
+	var board: Array = alive.slice(0, 6).map(func(f): return "%s %d성" % [Game.fname(f), Game.cities_of(f).size()])
+	var forks: int = Game.chron.filter(func(c): return c.get("k", "") == "fork").size()
+	var text = "%s\n\n판도: %s\n실제 역사와 갈라진 순간: %d번" % [head, ", ".join(board), forks]
+	var nxt: Dictionary = GameData.era_def(GameData.era.get("next_era", ""))
+	if Game.can_advance():
+		text += "\n\n지금의 판도와 살아 있는 인물을 그대로 안고 %s(%s)로 넘어갈 수 있습니다." % [nxt["name"], nxt["years"]]
+		var i = await _choose("시대 결산 · %s" % era_name, text, ["%s로 넘어간다" % nxt["name"], "이 시대를 계속한다"])
+		if i == 0:
+			Game.advance_era()
+			_ensure_map()
+			_enter_game()
+			await _show_stories()
+	else:
+		if not nxt.is_empty():
+			text += "\n\n다음 시대(%s)는 아직 준비 중입니다. 이 시대를 계속 이어 갈 수 있습니다." % nxt["name"]
+		await _message("시대 결산 · %s" % era_name, text)
 
 
 # ───────────── 사건 설명 화면 ─────────────

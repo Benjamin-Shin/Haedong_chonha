@@ -14,5 +14,8 @@
   "unify_peninsula",
   "year_limit"
  ],
- "next_era": "goryeo"
+ "next_era": "north_south",
+ "unify_label": "한반도 통일",
+ "goal_text": "한반도의 성을 모두 차지하면 통일입니다.",
+ "carryover": {}
 }

@@ -1,0 +1,83 @@
+{
+ "note": "남북국시대 가문. 사국시대와 같은 가문은 같은 id를 쓴다.",
+ "clans": [
+  {
+   "id": "silla_kim",
+   "name": "신라 김씨",
+   "desc": "신라 왕실과 진골 김씨",
+   "sources": []
+  },
+  {
+   "id": "silla_park",
+   "name": "신라 박씨",
+   "desc": "신덕왕·경명왕·경애왕의 박씨 왕통",
+   "sources": []
+  },
+  {
+   "id": "gaya_kim",
+   "name": "가야계 김씨",
+   "desc": "김유신의 후손",
+   "sources": []
+  },
+  {
+   "id": "gangneung_kim",
+   "name": "강릉 김씨",
+   "desc": "명주군왕 김주원의 후손 (김주원은 신라 김씨로 둔다)",
+   "sources": []
+  },
+  {
+   "id": "gyeongju_choi",
+   "name": "경주 최씨",
+   "desc": "최치원·최언위 등 6두품 문사 가문",
+   "sources": []
+  },
+  {
+   "id": "gyeon",
+   "name": "견씨",
+   "desc": "견훤과 그 아들들. 견훤의 본래 성은 이씨라고도 한다",
+   "sources": []
+  },
+  {
+   "id": "kaesong_wang",
+   "name": "개성 왕씨",
+   "desc": "송악 호족 왕륭·왕건의 가문. 고려 왕실",
+   "sources": []
+  },
+  {
+   "id": "dae",
+   "name": "대씨",
+   "desc": "발해 왕실",
+   "sources": []
+  },
+  {
+   "id": "li",
+   "name": "농서 이씨",
+   "desc": "당 황실",
+   "sources": []
+  },
+  {
+   "id": "yamato_royal",
+   "name": "야마토 왕실",
+   "desc": "일본 천황가",
+   "sources": []
+  },
+  {
+   "id": "fujiwara",
+   "name": "후지와라씨",
+   "desc": "일본의 섭관 가문",
+   "sources": []
+  },
+  {
+   "id": "yelu",
+   "name": "야율씨",
+   "desc": "거란 질라부. 요 황실",
+   "sources": []
+  },
+  {
+   "id": "shulu",
+   "name": "술률씨",
+   "desc": "거란 황후 가문",
+   "sources": []
+  }
+ ]
+}

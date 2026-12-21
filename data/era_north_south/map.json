@@ -1,0 +1,962 @@
+{
+ "_note": "남북국시대 도시와 길. 지형은 data/world/geo.json. 같은 자리의 성은 사국시대와 같은 id를 써서 판도를 잇는다.",
+ "cities": [
+  {
+   "id": "seorabeol",
+   "name": "금성",
+   "owner": "silla",
+   "lon": 129.21,
+   "lat": 35.84,
+   "pop": 170000,
+   "agri": 560,
+   "comm": 560,
+   "def": 800,
+   "troops": 24000,
+   "region": "peninsula"
+  },
+  {
+   "id": "geumgwan",
+   "name": "금관경",
+   "owner": "silla",
+   "lon": 128.88,
+   "lat": 35.23,
+   "pop": 60000,
+   "agri": 420,
+   "comm": 440,
+   "def": 500,
+   "troops": 8000,
+   "region": "peninsula"
+  },
+  {
+   "id": "dalgubeol",
+   "name": "달구벌",
+   "owner": "silla",
+   "lon": 128.6,
+   "lat": 35.87,
+   "pop": 60000,
+   "agri": 440,
+   "comm": 260,
+   "def": 450,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "gangju",
+   "name": "강주",
+   "owner": "silla",
+   "lon": 128.08,
+   "lat": 35.18,
+   "pop": 55000,
+   "agri": 420,
+   "comm": 260,
+   "def": 450,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "sabeol",
+   "name": "상주",
+   "owner": "silla",
+   "lon": 128.16,
+   "lat": 36.41,
+   "pop": 60000,
+   "agri": 460,
+   "comm": 220,
+   "def": 450,
+   "troops": 8000,
+   "region": "peninsula"
+  },
+  {
+   "id": "seowon",
+   "name": "서원경",
+   "owner": "silla",
+   "lon": 127.49,
+   "lat": 36.64,
+   "pop": 50000,
+   "agri": 420,
+   "comm": 220,
+   "def": 500,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "ungju",
+   "name": "웅주",
+   "owner": "silla",
+   "lon": 127.12,
+   "lat": 36.46,
+   "pop": 70000,
+   "agri": 480,
+   "comm": 300,
+   "def": 550,
+   "troops": 9000,
+   "region": "peninsula"
+  },
+  {
+   "id": "wansan",
+   "name": "전주",
+   "owner": "silla",
+   "lon": 127.15,
+   "lat": 35.82,
+   "pop": 70000,
+   "agri": 520,
+   "comm": 280,
+   "def": 450,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "goryong",
+   "name": "남원경",
+   "owner": "silla",
+   "lon": 127.39,
+   "lat": 35.41,
+   "pop": 45000,
+   "agri": 380,
+   "comm": 200,
+   "def": 450,
+   "troops": 6000,
+   "region": "peninsula"
+  },
+  {
+   "id": "mujin",
+   "name": "무주",
+   "owner": "silla",
+   "lon": 126.85,
+   "lat": 35.15,
+   "pop": 65000,
+   "agri": 500,
+   "comm": 260,
+   "def": 400,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "cheonghae",
+   "name": "청해진",
+   "owner": "silla",
+   "lon": 126.75,
+   "lat": 34.32,
+   "pop": 15000,
+   "agri": 120,
+   "comm": 320,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "tamna",
+   "name": "탐라",
+   "owner": "silla",
+   "lon": 126.55,
+   "lat": 33.4,
+   "pop": 25000,
+   "agri": 180,
+   "comm": 200,
+   "def": 300,
+   "troops": 2000,
+   "region": "peninsula"
+  },
+  {
+   "id": "gugwon",
+   "name": "중원경",
+   "owner": "silla",
+   "lon": 127.93,
+   "lat": 36.97,
+   "pop": 55000,
+   "agri": 420,
+   "comm": 240,
+   "def": 500,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "bugwon",
+   "name": "북원경",
+   "owner": "silla",
+   "lon": 127.95,
+   "lat": 37.34,
+   "pop": 40000,
+   "agri": 340,
+   "comm": 180,
+   "def": 450,
+   "troops": 6000,
+   "region": "peninsula"
+  },
+  {
+   "id": "hanseong",
+   "name": "한주",
+   "owner": "silla",
+   "lon": 127.05,
+   "lat": 37.55,
+   "pop": 80000,
+   "agri": 520,
+   "comm": 360,
+   "def": 550,
+   "troops": 10000,
+   "region": "peninsula"
+  },
+  {
+   "id": "songak",
+   "name": "송악",
+   "owner": "silla",
+   "lon": 126.55,
+   "lat": 37.97,
+   "pop": 40000,
+   "agri": 360,
+   "comm": 300,
+   "def": 400,
+   "troops": 5000,
+   "region": "peninsula"
+  },
+  {
+   "id": "cheorwon",
+   "name": "철원",
+   "owner": "silla",
+   "lon": 127.31,
+   "lat": 38.15,
+   "pop": 30000,
+   "agri": 320,
+   "comm": 160,
+   "def": 400,
+   "troops": 5000,
+   "region": "peninsula"
+  },
+  {
+   "id": "haseulla",
+   "name": "명주",
+   "owner": "silla",
+   "lon": 128.9,
+   "lat": 37.75,
+   "pop": 50000,
+   "agri": 320,
+   "comm": 220,
+   "def": 450,
+   "troops": 7000,
+   "region": "peninsula"
+  },
+  {
+   "id": "usan",
+   "name": "우산국",
+   "owner": "silla",
+   "lon": 130.87,
+   "lat": 37.5,
+   "pop": 8000,
+   "agri": 100,
+   "comm": 150,
+   "def": 250,
+   "troops": 1000,
+   "region": "peninsula"
+  },
+  {
+   "id": "biyeol",
+   "name": "정천",
+   "owner": "silla",
+   "lon": 127.5,
+   "lat": 38.95,
+   "pop": 25000,
+   "agri": 260,
+   "comm": 140,
+   "def": 550,
+   "troops": 8000,
+   "region": "peninsula"
+  },
+  {
+   "id": "pyeongyang",
+   "name": "평양",
+   "owner": "china",
+   "lon": 125.75,
+   "lat": 39.02,
+   "pop": 40000,
+   "agri": 380,
+   "comm": 160,
+   "def": 500,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "ogol",
+   "name": "오골성",
+   "owner": "china",
+   "lon": 124.07,
+   "lat": 40.45,
+   "pop": 30000,
+   "agri": 260,
+   "comm": 140,
+   "def": 550,
+   "troops": 4000,
+   "region": "manchuria"
+  },
+  {
+   "id": "yodong",
+   "name": "요동성",
+   "owner": "china",
+   "lon": 123.17,
+   "lat": 41.27,
+   "pop": 60000,
+   "agri": 420,
+   "comm": 300,
+   "def": 750,
+   "troops": 9000,
+   "region": "manchuria"
+  },
+  {
+   "id": "ansi",
+   "name": "안시성",
+   "owner": "china",
+   "lon": 122.6,
+   "lat": 40.75,
+   "pop": 30000,
+   "agri": 260,
+   "comm": 160,
+   "def": 650,
+   "troops": 6000,
+   "region": "manchuria"
+  },
+  {
+   "id": "bisa",
+   "name": "비사성",
+   "owner": "china",
+   "lon": 121.6,
+   "lat": 38.95,
+   "pop": 30000,
+   "agri": 200,
+   "comm": 260,
+   "def": 550,
+   "troops": 5000,
+   "region": "manchuria"
+  },
+  {
+   "id": "sinseong",
+   "name": "신성",
+   "owner": "china",
+   "lon": 123.9,
+   "lat": 41.9,
+   "pop": 40000,
+   "agri": 280,
+   "comm": 180,
+   "def": 600,
+   "troops": 6000,
+   "region": "manchuria"
+  },
+  {
+   "id": "youju",
+   "name": "유주",
+   "owner": "china",
+   "lon": 116.4,
+   "lat": 39.9,
+   "pop": 200000,
+   "agri": 620,
+   "comm": 640,
+   "def": 850,
+   "troops": 34000,
+   "region": "china"
+  },
+  {
+   "id": "yeongju",
+   "name": "영주",
+   "owner": "china",
+   "lon": 120.45,
+   "lat": 41.57,
+   "pop": 60000,
+   "agri": 300,
+   "comm": 260,
+   "def": 650,
+   "troops": 15000,
+   "region": "china"
+  },
+  {
+   "id": "deungju",
+   "name": "등주",
+   "owner": "china",
+   "lon": 120.75,
+   "lat": 37.8,
+   "pop": 90000,
+   "agri": 460,
+   "comm": 460,
+   "def": 550,
+   "troops": 10000,
+   "region": "china"
+  },
+  {
+   "id": "dongmo",
+   "name": "동모산",
+   "owner": "balhae",
+   "lon": 128.23,
+   "lat": 43.37,
+   "pop": 45000,
+   "agri": 340,
+   "comm": 160,
+   "def": 650,
+   "troops": 16000,
+   "region": "manchuria"
+  },
+  {
+   "id": "sanggyeong",
+   "name": "상경",
+   "owner": "balhae",
+   "lon": 129.6,
+   "lat": 44.0,
+   "pop": 50000,
+   "agri": 400,
+   "comm": 200,
+   "def": 550,
+   "troops": 10000,
+   "region": "manchuria"
+  },
+  {
+   "id": "sokmal",
+   "name": "속말",
+   "owner": "balhae",
+   "lon": 127.0,
+   "lat": 44.4,
+   "pop": 35000,
+   "agri": 280,
+   "comm": 120,
+   "def": 400,
+   "troops": 7000,
+   "region": "manchuria"
+  },
+  {
+   "id": "buyeo",
+   "name": "부여부",
+   "owner": "balhae",
+   "lon": 125.15,
+   "lat": 43.9,
+   "pop": 40000,
+   "agri": 340,
+   "comm": 160,
+   "def": 550,
+   "troops": 9000,
+   "region": "manchuria"
+  },
+  {
+   "id": "chaek",
+   "name": "책성",
+   "owner": "balhae",
+   "lon": 130.35,
+   "lat": 42.87,
+   "pop": 35000,
+   "agri": 280,
+   "comm": 180,
+   "def": 450,
+   "troops": 6000,
+   "region": "manchuria"
+  },
+  {
+   "id": "gungnae",
+   "name": "국내성",
+   "owner": "balhae",
+   "lon": 126.19,
+   "lat": 41.13,
+   "pop": 40000,
+   "agri": 300,
+   "comm": 160,
+   "def": 650,
+   "troops": 9000,
+   "region": "manchuria"
+  },
+  {
+   "id": "namgyeong",
+   "name": "남해",
+   "owner": "malgal",
+   "lon": 128.4,
+   "lat": 40.05,
+   "pop": 25000,
+   "agri": 240,
+   "comm": 140,
+   "def": 350,
+   "troops": 5000,
+   "region": "peninsula"
+  },
+  {
+   "id": "heuksu",
+   "name": "흑수",
+   "owner": "malgal",
+   "lon": 131.0,
+   "lat": 44.6,
+   "pop": 25000,
+   "agri": 180,
+   "comm": 100,
+   "def": 250,
+   "troops": 7000,
+   "region": "manchuria"
+  },
+  {
+   "id": "songmak",
+   "name": "송막",
+   "owner": "khitan",
+   "lon": 119.5,
+   "lat": 43.6,
+   "pop": 60000,
+   "agri": 200,
+   "comm": 260,
+   "def": 300,
+   "troops": 20000,
+   "region": "steppe"
+  },
+  {
+   "id": "tsukushi",
+   "name": "다자이후",
+   "owner": "wa",
+   "lon": 130.52,
+   "lat": 33.51,
+   "pop": 60000,
+   "agri": 400,
+   "comm": 340,
+   "def": 500,
+   "troops": 7000,
+   "region": "japan"
+  },
+  {
+   "id": "izumo",
+   "name": "이즈모",
+   "owner": "wa",
+   "lon": 132.75,
+   "lat": 35.37,
+   "pop": 50000,
+   "agri": 360,
+   "comm": 260,
+   "def": 400,
+   "troops": 7000,
+   "region": "japan"
+  },
+  {
+   "id": "kibi",
+   "name": "기비",
+   "owner": "wa",
+   "lon": 133.9,
+   "lat": 34.66,
+   "pop": 60000,
+   "agri": 420,
+   "comm": 300,
+   "def": 400,
+   "troops": 8000,
+   "region": "japan"
+  },
+  {
+   "id": "yamato",
+   "name": "야마토",
+   "owner": "wa",
+   "lon": 135.8,
+   "lat": 34.6,
+   "pop": 140000,
+   "agri": 560,
+   "comm": 460,
+   "def": 650,
+   "troops": 16000,
+   "region": "japan"
+  }
+ ],
+ "edges": [
+  {
+   "a": "seorabeol",
+   "b": "dalgubeol",
+   "sea": false
+  },
+  {
+   "a": "seorabeol",
+   "b": "geumgwan",
+   "sea": false
+  },
+  {
+   "a": "seorabeol",
+   "b": "sabeol",
+   "sea": false
+  },
+  {
+   "a": "seorabeol",
+   "b": "haseulla",
+   "sea": false
+  },
+  {
+   "a": "dalgubeol",
+   "b": "sabeol",
+   "sea": false
+  },
+  {
+   "a": "dalgubeol",
+   "b": "gangju",
+   "sea": false
+  },
+  {
+   "a": "dalgubeol",
+   "b": "geumgwan",
+   "sea": false
+  },
+  {
+   "a": "dalgubeol",
+   "b": "goryong",
+   "sea": false
+  },
+  {
+   "a": "geumgwan",
+   "b": "gangju",
+   "sea": false
+  },
+  {
+   "a": "gangju",
+   "b": "goryong",
+   "sea": false
+  },
+  {
+   "a": "sabeol",
+   "b": "seowon",
+   "sea": false
+  },
+  {
+   "a": "sabeol",
+   "b": "gugwon",
+   "sea": false
+  },
+  {
+   "a": "seowon",
+   "b": "ungju",
+   "sea": false
+  },
+  {
+   "a": "seowon",
+   "b": "gugwon",
+   "sea": false
+  },
+  {
+   "a": "seowon",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "ungju",
+   "b": "wansan",
+   "sea": false
+  },
+  {
+   "a": "ungju",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "wansan",
+   "b": "goryong",
+   "sea": false
+  },
+  {
+   "a": "wansan",
+   "b": "mujin",
+   "sea": false
+  },
+  {
+   "a": "goryong",
+   "b": "mujin",
+   "sea": false
+  },
+  {
+   "a": "mujin",
+   "b": "cheonghae",
+   "sea": false
+  },
+  {
+   "a": "gugwon",
+   "b": "bugwon",
+   "sea": false
+  },
+  {
+   "a": "gugwon",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "bugwon",
+   "b": "haseulla",
+   "sea": false
+  },
+  {
+   "a": "bugwon",
+   "b": "cheorwon",
+   "sea": false
+  },
+  {
+   "a": "bugwon",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "hanseong",
+   "b": "songak",
+   "sea": false
+  },
+  {
+   "a": "hanseong",
+   "b": "cheorwon",
+   "sea": false
+  },
+  {
+   "a": "songak",
+   "b": "cheorwon",
+   "sea": false
+  },
+  {
+   "a": "songak",
+   "b": "pyeongyang",
+   "sea": false
+  },
+  {
+   "a": "cheorwon",
+   "b": "biyeol",
+   "sea": false
+  },
+  {
+   "a": "haseulla",
+   "b": "biyeol",
+   "sea": false
+  },
+  {
+   "a": "biyeol",
+   "b": "namgyeong",
+   "sea": false
+  },
+  {
+   "a": "biyeol",
+   "b": "pyeongyang",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "ogol",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "namgyeong",
+   "b": "chaek",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "yodong",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "ansi",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "bisa",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "yodong",
+   "b": "sinseong",
+   "sea": false
+  },
+  {
+   "a": "yodong",
+   "b": "ansi",
+   "sea": false
+  },
+  {
+   "a": "yodong",
+   "b": "yeongju",
+   "sea": false
+  },
+  {
+   "a": "ansi",
+   "b": "bisa",
+   "sea": false
+  },
+  {
+   "a": "ansi",
+   "b": "yeongju",
+   "sea": false
+  },
+  {
+   "a": "sinseong",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "sinseong",
+   "b": "buyeo",
+   "sea": false
+  },
+  {
+   "a": "gungnae",
+   "b": "dongmo",
+   "sea": false
+  },
+  {
+   "a": "dongmo",
+   "b": "sanggyeong",
+   "sea": false
+  },
+  {
+   "a": "dongmo",
+   "b": "sokmal",
+   "sea": false
+  },
+  {
+   "a": "dongmo",
+   "b": "chaek",
+   "sea": false
+  },
+  {
+   "a": "sanggyeong",
+   "b": "heuksu",
+   "sea": false
+  },
+  {
+   "a": "sanggyeong",
+   "b": "chaek",
+   "sea": false
+  },
+  {
+   "a": "sanggyeong",
+   "b": "sokmal",
+   "sea": false
+  },
+  {
+   "a": "chaek",
+   "b": "heuksu",
+   "sea": false
+  },
+  {
+   "a": "sokmal",
+   "b": "buyeo",
+   "sea": false
+  },
+  {
+   "a": "sokmal",
+   "b": "heuksu",
+   "sea": false
+  },
+  {
+   "a": "buyeo",
+   "b": "songmak",
+   "sea": false
+  },
+  {
+   "a": "yeongju",
+   "b": "youju",
+   "sea": false
+  },
+  {
+   "a": "yeongju",
+   "b": "songmak",
+   "sea": false
+  },
+  {
+   "a": "youju",
+   "b": "deungju",
+   "sea": false
+  },
+  {
+   "a": "izumo",
+   "b": "kibi",
+   "sea": false
+  },
+  {
+   "a": "izumo",
+   "b": "yamato",
+   "sea": false
+  },
+  {
+   "a": "kibi",
+   "b": "yamato",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "izumo",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "kibi",
+   "sea": false
+  },
+  {
+   "a": "bisa",
+   "b": "deungju",
+   "sea": true
+  },
+  {
+   "a": "hanseong",
+   "b": "deungju",
+   "sea": true
+  },
+  {
+   "a": "cheonghae",
+   "b": "deungju",
+   "sea": true
+  },
+  {
+   "a": "mujin",
+   "b": "tamna",
+   "sea": true
+  },
+  {
+   "a": "cheonghae",
+   "b": "tamna",
+   "sea": true
+  },
+  {
+   "a": "cheonghae",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "geumgwan",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "haseulla",
+   "b": "usan",
+   "sea": true
+  },
+  {
+   "a": "chaek",
+   "b": "izumo",
+   "sea": true
+  }
+ ],
+ "peninsula": [
+  "seorabeol",
+  "geumgwan",
+  "dalgubeol",
+  "gangju",
+  "sabeol",
+  "seowon",
+  "ungju",
+  "wansan",
+  "goryong",
+  "mujin",
+  "cheonghae",
+  "tamna",
+  "gugwon",
+  "bugwon",
+  "hanseong",
+  "songak",
+  "cheorwon",
+  "haseulla",
+  "biyeol",
+  "pyeongyang",
+  "namgyeong",
+  "dongmo",
+  "sanggyeong",
+  "sokmal",
+  "buyeo",
+  "chaek",
+  "gungnae"
+ ]
+}

@@ -59,7 +59,16 @@ static func emblem(faction: String) -> Texture2D:
 			var t = tex("emblems/%s_%s.png" % [faction, key])
 			if t != null:
 				return t
-	return tex("emblems/%s.png" % faction)
+	var t2 = tex("emblems/%s.png" % faction)
+	if t2 != null:
+		return t2
+	# 그림이 없는 세력은 세력 정의의 emblem(이어받은 나라의 문장)을 쓴다. 예: 후백제 → 백제
+	var gd = Engine.get_main_loop().root.get_node_or_null("/root/GameData")
+	if gd != null:
+		var alias: String = gd.faction_def(faction).get("emblem", "")
+		if alias != "":
+			return tex("emblems/%s.png" % alias)
+	return null
 
 
 static func event(script_id: String) -> Texture2D:

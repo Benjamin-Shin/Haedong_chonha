@@ -1,0 +1,208 @@
+{
+ "events": [
+  {
+   "id": "dynasty_tang_705",
+   "year": 705,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "당",
+   "ruler": "c101",
+   "region": "중원",
+   "keep_dynasty": true,
+   "chron": "정변으로 측천무후가 물러나고 중종이 국호를 당으로 되돌리다.",
+   "script": "dynasty_tang_705"
+  },
+  {
+   "id": "anshi_755",
+   "year": 755,
+   "season": 3,
+   "type": "story",
+   "script": "anshi_755"
+  },
+  {
+   "id": "jangan_822",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "jangan",
+   "when": {
+    "year_min": 822,
+    "year_max": 823,
+    "faction_alive": "silla",
+    "max_loyalty": 75
+   },
+   "cities_pref": [
+    "ungju"
+   ],
+   "take": [
+    "wansan",
+    "seowon"
+   ],
+   "troops": 9000,
+   "founder": "s110",
+   "chron": "김헌창이 웅천주에서 나라 이름을 장안이라 하고 일어나다.",
+   "script": "jangan_822"
+  },
+  {
+   "id": "cheonghae_828",
+   "year": 828,
+   "season": 1,
+   "type": "story",
+   "script": "cheonghae_828"
+  },
+  {
+   "id": "wonjong_889",
+   "year": 889,
+   "season": 1,
+   "type": "story",
+   "script": "wonjong_889"
+  },
+  {
+   "id": "hubaekje_892",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "hubaekje",
+   "when": {
+    "year_min": 892,
+    "year_max": 930,
+    "max_loyalty": 60
+   },
+   "cities_pref": [
+    "mujin",
+    "wansan",
+    "goryong",
+    "gangju"
+   ],
+   "take": [
+    "wansan",
+    "goryong",
+    "cheonghae",
+    "gangju"
+   ],
+   "troops": 18000,
+   "founder": "hb01",
+   "chron": "견훤이 무진주에서 일어나 후백제를 세우다.",
+   "script": "hubaekje_892"
+  },
+  {
+   "id": "taebong_901",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "taebong",
+   "when": {
+    "year_min": 901,
+    "year_max": 930,
+    "max_loyalty": 65
+   },
+   "cities_pref": [
+    "songak",
+    "cheorwon",
+    "bugwon",
+    "hanseong"
+   ],
+   "take": [
+    "cheorwon",
+    "bugwon",
+    "hanseong",
+    "biyeol"
+   ],
+   "troops": 18000,
+   "founder": "t01",
+   "absorb_free_people_of": "hojok",
+   "chron": "궁예가 송악에서 후고구려를 세우다.",
+   "script": "taebong_901"
+  },
+  {
+   "id": "dynasty_liang_907",
+   "year": 907,
+   "season": 1,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "후량",
+   "ruler": "c128",
+   "region": "중원",
+   "depose": true,
+   "chron": "주온이 당을 무너뜨리고 후량을 세우다.",
+   "script": "dynasty_liang_907"
+  },
+  {
+   "id": "taebong_911",
+   "year": 911,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "taebong",
+   "name": "태봉",
+   "ruler": "t01",
+   "keep_dynasty": true,
+   "chron": "궁예가 나라 이름을 태봉으로 고치다."
+  },
+  {
+   "id": "liao_916",
+   "year": 916,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "khitan",
+   "name": "요",
+   "ruler": "k03",
+   "keep_dynasty": true,
+   "chron": "야율아보기가 황제를 칭하고 요를 세우다.",
+   "script": "liao_916"
+  },
+  {
+   "id": "goryeo_918",
+   "year": 918,
+   "season": 2,
+   "type": "rename_faction",
+   "faction": "taebong",
+   "name": "고려",
+   "ruler": "t02",
+   "requires_ruler": true,
+   "depose": true,
+   "chron": "왕건이 궁예를 몰아내고 고려를 세우다.",
+   "script": "goryeo_918"
+  },
+  {
+   "id": "dynasty_later_tang_923",
+   "year": 923,
+   "season": 2,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "후당",
+   "ruler": "c130",
+   "region": "중원",
+   "depose": true,
+   "chron": "이존욱이 후량을 무너뜨리고 후당을 세우다."
+  },
+  {
+   "id": "khitan_926",
+   "year": 925,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "khitan",
+   "target": "balhae",
+   "army": 90000,
+   "waves": 4,
+   "attrition": 0.75,
+   "train": 60,
+   "generals": [
+    "k03",
+    "k07",
+    "k06"
+   ],
+   "script": "khitan_926",
+   "name": "거란의 발해 원정"
+  },
+  {
+   "id": "silla_annex_935",
+   "year": 935,
+   "season": 3,
+   "type": "annex",
+   "faction": "silla",
+   "to": "taebong",
+   "chron": "신라 경순왕 김부가 천 년 사직을 고려에 넘기다.",
+   "script": "silla_annex_935",
+   "requires_name": "고려"
+  }
+ ]
+}
