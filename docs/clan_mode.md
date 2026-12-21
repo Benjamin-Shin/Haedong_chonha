@@ -53,3 +53,17 @@
 - 주인공이 아닌 가문 사람에게 일 맡기기 (가문 회의).
 - 신분별 사건: 상인의 해상 무역 사건, 노비 반란, 과거 시험(고려·조선).
 - 권신이 실제로 조정을 움직이는 영향(왕의 명령을 막거나 바꿈).
+
+## 생애 사건과 갈림길 (시험판)
+
+실존 인물의 일생을 사건 몇 개로 적어 두고, 그 사람이 주인공이면 플레이어가, 아니면 컴퓨터가 역사대로 갈지 비틀지를 고른다. 데이터는 `data/<시대>/life_events.json`에 있고, 지금은 남북국시대에만 있다.
+
+- **사건**(`events`): `person`(인물 id, 또는 `ruler:세력`), `year`/`season`, `requires`, `history`, `alts`, `lost`, `ai_history_chance`.
+  - `requires`에는 `facts`, `no_facts`, `alive`, `in`(인물→세력), `ruler`(인물→세력), `not_ruler`, `faction_alive`를 쓸 수 있다.
+  - 선택지의 `effects`는 분기점과 같은 것에 더해 `make_ruler`, `gain`, `loyalty`, `city_loyalty`, `fact`를 쓸 수 있다. `facts`에는 세계에 남길 사실을 적는다.
+- **사실**: 고른 결과는 `Game.facts`에 남는다. 분기점과 생애 사건은 모두 `fork:<id>:history` 또는 `fork:<id>:alt`도 남긴다. 다른 사건은 이 사실을 조건으로 본다. 강제 사건은 `requires_facts`/`blocked_by_facts`로 사실을 기다리거나 막힌다(예: 왕건이 추대되어야 고려가 선다).
+- **사라진 역사**: 때가 왔는데 조건이 깨졌으면 일어나지 않고, 연표에 "사라진 역사: …"(`lost`)가 남는다.
+- **역사 고정도**(`Game.fixity`): 실록이면 컴퓨터가 늘 역사대로, 연의면 사건의 `ai_history_chance`대로, 천하면 반반으로 고른다. 주인공의 사건은 늘 플레이어가 고른다.
+- **인물의 일생으로 시작**(`scenarios`): 시작 화면에서 고르면 그 해까지 모든 나라를 컴퓨터가 움직여 역사를 흘려보낸 뒤(`Game.skip_to`) 그 인물을 주인공으로 시작한다.
+- 남북국시대 규칙 `passive`: 889년부터 컴퓨터가 움직이는 신라는 지방에서 일어난 세력에게 먼저 군사를 내지 않는다. 후백제·후고구려가 일어날 때는 신라의 군세가 절반으로 흩어진다(`weaken`).
+- 시험: `godot --headless --path . --script res://tests/life_test.gd -- 6`

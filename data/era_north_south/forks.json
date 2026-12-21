@@ -289,20 +289,15 @@
     "person_in": {
      "person": "s121",
      "faction": "silla"
-    }
+    },
+    "facts": [
+     "jbg_kingmaker"
+    ]
    },
    "history": {
     "label": "장보고의 딸을 왕비로 맞지 않는다",
-    "effects": [
-     {
-      "type": "kill_people",
-      "people": [
-       "s121"
-      ],
-      "why": "염장에게 암살되었다"
-     }
-    ],
-    "chron": "귀족들의 반대로 장보고의 딸이 왕비가 되지 못하다. 이듬해 장보고가 염장에게 암살되다."
+    "effects": [],
+    "chron": "진골 귀족들의 반대로 장보고의 딸이 왕비가 되지 못하다."
    },
    "alts": [
     {
@@ -319,7 +314,8 @@
    ],
    "chooser": "silla",
    "ai_history_chance": 0.7,
-   "script": "jangbogo_845_intro"
+   "script": "jangbogo_845_intro",
+   "lost": "장보고가 왕을 세우지 않아, 그의 딸을 왕비로 들이자는 말은 나오지 않았다."
   },
   {
    "id": "poseokjeong_927",
@@ -356,6 +352,11 @@
       "a": "silla",
       "b": "taebong",
       "add": 30
+     },
+     {
+      "type": "make_ruler",
+      "person": "s132",
+      "faction": "silla"
      }
     ],
     "chron": "견훤, 금성을 기습해 경애왕을 죽이고 김부를 왕으로 세우다."

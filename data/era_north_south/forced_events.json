@@ -41,14 +41,21 @@
    "troops": 9000,
    "founder": "s110",
    "chron": "김헌창이 웅천주에서 나라 이름을 장안이라 하고 일어나다.",
-   "script": "jangan_822"
+   "script": "jangan_822",
+   "requires_facts": [
+    "hc_revolt"
+   ]
   },
   {
    "id": "cheonghae_828",
    "year": 828,
-   "season": 1,
+   "season": 2,
    "type": "story",
-   "script": "cheonghae_828"
+   "script": "cheonghae_828",
+   "requires_facts": [
+    "jbg_cheonghae"
+   ],
+   "lost": "장보고가 청해진을 세우지 않았다."
   },
   {
    "id": "wonjong_889",
@@ -82,7 +89,11 @@
    "troops": 18000,
    "founder": "hb01",
    "chron": "견훤이 무진주에서 일어나 후백제를 세우다.",
-   "script": "hubaekje_892"
+   "script": "hubaekje_892",
+   "weaken": 0.5,
+   "requires_facts": [
+    "gh_rise"
+   ]
   },
   {
    "id": "taebong_901",
@@ -110,7 +121,8 @@
    "founder": "t01",
    "absorb_free_people_of": "hojok",
    "chron": "궁예가 송악에서 후고구려를 세우다.",
-   "script": "taebong_901"
+   "script": "taebong_901",
+   "weaken": 0.5
   },
   {
    "id": "dynasty_liang_907",
@@ -159,7 +171,11 @@
    "requires_ruler": true,
    "depose": true,
    "chron": "왕건이 궁예를 몰아내고 고려를 세우다.",
-   "script": "goryeo_918"
+   "script": "goryeo_918",
+   "requires_facts": [
+    "wg_coup"
+   ],
+   "lost": "왕건이 추대되지 않아 고려는 세워지지 않았다."
   },
   {
    "id": "dynasty_later_tang_923",
@@ -202,7 +218,10 @@
    "to": "taebong",
    "chron": "신라 경순왕 김부가 천 년 사직을 고려에 넘기다.",
    "script": "silla_annex_935",
-   "requires_name": "고려"
+   "requires_name": "고려",
+   "requires_facts": [
+    "kb_submit"
+   ]
   }
  ]
 }

@@ -63,6 +63,9 @@ func _initialize() -> void:
 	for c in Game.cities_of("silla"):
 		c["loy"] = 20
 	Game.t = (901 - Game.start_year) * 4 - 1
+	# 시간을 건너뛰므로, 생애 사건이 남겼을 사실(견훤이 일어남·왕건 추대·신라 귀순 결정)을 미리 놓는다
+	for n in ["gh_rise", "wg_coup", "kb_submit"]:
+		Game.facts[n] = 900
 	Game.stories.clear()
 	Game.end_turn()
 	_check(Game.facs["hubaekje"]["alive"], "후백제가 서지 않음")

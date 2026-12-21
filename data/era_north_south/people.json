@@ -566,7 +566,7 @@
    "id": "s121",
    "name": "장보고",
    "gender": "m",
-   "clan": null,
+   "clan": "jang_bogo",
    "father": null,
    "faction": "silla",
    "home": "cheonghae",

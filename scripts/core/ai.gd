@@ -49,7 +49,7 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		return {}
 	var best = {}
 	for o in foes:
-		if game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+		if game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]) or game.passive(f, o["f"]):
 			continue
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
