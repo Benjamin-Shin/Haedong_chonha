@@ -406,7 +406,8 @@
    "role": "일본에 간 사신",
    "sources": [
     "일본후기"
-   ]
+   ],
+   "note": "大昌台로 적은 곳도 있다"
   },
   {
    "id": "balhae_026",
@@ -510,13 +511,13 @@
   },
   {
    "id": "balhae_033",
-   "name": "기진몽",
-   "hanja": "己珍蒙",
+   "name": "이진몽",
+   "hanja": "已珍蒙",
    "gender": "m",
    "country": "balhae",
    "surname": null,
    "year": 739,
-   "role": "일본 사신",
+   "role": "일본 사신. 기진몽(己珍蒙)으로 읽기도 한다",
    "sources": [
     "속일본기"
    ]

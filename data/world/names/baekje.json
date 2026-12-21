@@ -1322,8 +1322,8 @@
   },
   {
    "id": "baekje_095",
-   "name": "조미곤",
-   "hanja": "租未坤",
+   "name": "조미압",
+   "hanja": "租未押",
    "gender": "m",
    "country": "silla",
    "surname": null,
@@ -1331,7 +1331,8 @@
    "role": "부산 현령. 백제에 잡혀 임자의 종이 됨",
    "sources": [
     "삼국사기 열전 김유신"
-   ]
+   ],
+   "note": "조미곤(租未坤)으로 적은 판본도 있다"
   },
   {
    "id": "baekje_096",
