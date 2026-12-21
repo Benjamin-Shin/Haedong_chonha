@@ -7,6 +7,7 @@ extends Node
 
 const ERAS_PATH := "res://data/eras.json"
 const GEO_PATH := "res://data/world/geo.json"
+const SURNAMES_PATH := "res://data/world/surnames.json"
 const DEFAULT_ERA := "four_kingdoms"
 
 var eras: Array = []             # 시대 목록 (eras.json): 순서대로
@@ -22,6 +23,7 @@ var scripts: Dictionary = {}     # 사건 설명 스크립트: id -> 조건별 �
 var clans: Dictionary = {}       # clan id -> {name, desc, sources}
 var portraits: Dictionary = {}   # 초상화 출처 목록 (data/portraits.json)
 var extra_factions: Array = []   # 이전 시대에서 이어져 온 세력 정의 (이 시대 팩에는 없는 세력)
+var surnames: Array = []         # 나라별 성씨·본관 (data/world/surnames.json). 모든 시대가 함께 쓴다
 
 var adj: Dictionary = {}        # city id -> Array[String]
 var sea: Dictionary = {}        # "a|b" -> true (바닷길)
@@ -32,6 +34,7 @@ var _geo: Dictionary = {}
 
 func _init() -> void:
 	eras = _read(ERAS_PATH)["eras"]
+	surnames = _read(SURNAMES_PATH)["surnames"]
 
 
 ## 시대 팩을 읽는다. id를 비우면 첫 시대(사국시대).
@@ -104,6 +107,22 @@ func add_faction(def: Dictionary) -> void:
 		return
 	factions.append(def)
 	extra_factions.append(def)
+
+
+## 새 가문이 고를 수 있는 성씨: 이 세력·이 시대에 기록된 성씨 (pick이 true인 것). [{surname, label}] 목록.
+## 같은 성(한자까지 같은)이 여러 갈래로 있으면 하나로 묶는다.
+func surnames_for(fid: String) -> Array:
+	var out: Array = []
+	var seen := {}
+	for s in surnames:
+		if not s.get("pick", true) or not fid in s["factions"] or not era_id in s["eras"]:
+			continue
+		var hj: String = s.get("hanja", "")
+		if seen.has(s["surname"] + hj):
+			continue
+		seen[s["surname"] + hj] = true
+		out.append({"surname": s["surname"], "label": "%s%s · %s" % [s["surname"], "(%s)" % hj if hj != "" else "", s["rank"]]})
+	return out
 
 
 func project(lon: float, lat: float) -> Vector2:

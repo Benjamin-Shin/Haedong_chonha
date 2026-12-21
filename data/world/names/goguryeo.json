@@ -1,0 +1,1723 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "goguryeo_001",
+   "name": "동명성왕",
+   "hanja": "東明聖王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": -37,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ],
+   "alias": "주몽(朱蒙)"
+  },
+  {
+   "id": "goguryeo_002",
+   "name": "유리명왕",
+   "hanja": "琉璃明王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": -19,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 유리명왕"
+   ],
+   "alias": "유리(類利)"
+  },
+  {
+   "id": "goguryeo_003",
+   "name": "대무신왕",
+   "hanja": "大武神王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 18,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 대무신왕"
+   ],
+   "alias": "무휼(無恤)"
+  },
+  {
+   "id": "goguryeo_004",
+   "name": "민중왕",
+   "hanja": "閔中王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 44,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 민중왕"
+   ],
+   "alias": "해색주(解色朱)"
+  },
+  {
+   "id": "goguryeo_005",
+   "name": "모본왕",
+   "hanja": "慕本王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 48,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 모본왕"
+   ],
+   "alias": "해우(解憂)"
+  },
+  {
+   "id": "goguryeo_006",
+   "name": "태조대왕",
+   "hanja": "太祖大王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 53,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 태조대왕"
+   ],
+   "alias": "궁(宮)"
+  },
+  {
+   "id": "goguryeo_007",
+   "name": "차대왕",
+   "hanja": "次大王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 146,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 차대왕"
+   ],
+   "alias": "수성(遂成)"
+  },
+  {
+   "id": "goguryeo_008",
+   "name": "신대왕",
+   "hanja": "新大王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 165,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 신대왕"
+   ],
+   "alias": "백고(伯固)"
+  },
+  {
+   "id": "goguryeo_009",
+   "name": "고국천왕",
+   "hanja": "故國川王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 179,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 고국천왕"
+   ],
+   "alias": "남무(男武)"
+  },
+  {
+   "id": "goguryeo_010",
+   "name": "산상왕",
+   "hanja": "山上王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 197,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 산상왕"
+   ],
+   "alias": "연우(延優)"
+  },
+  {
+   "id": "goguryeo_011",
+   "name": "동천왕",
+   "hanja": "東川王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 227,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 동천왕"
+   ],
+   "alias": "우위거(憂位居)"
+  },
+  {
+   "id": "goguryeo_012",
+   "name": "중천왕",
+   "hanja": "中川王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 248,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 중천왕"
+   ],
+   "alias": "연불(然弗)"
+  },
+  {
+   "id": "goguryeo_013",
+   "name": "서천왕",
+   "hanja": "西川王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 270,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 서천왕"
+   ],
+   "alias": "약로(藥盧)"
+  },
+  {
+   "id": "goguryeo_014",
+   "name": "봉상왕",
+   "hanja": "烽上王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 292,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 봉상왕"
+   ],
+   "alias": "상부(相夫)"
+  },
+  {
+   "id": "goguryeo_015",
+   "name": "미천왕",
+   "hanja": "美川王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 300,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 미천왕"
+   ],
+   "alias": "을불(乙弗)"
+  },
+  {
+   "id": "goguryeo_016",
+   "name": "고국원왕",
+   "hanja": "故國原王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 331,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 고국원왕"
+   ],
+   "alias": "사유(斯由)"
+  },
+  {
+   "id": "goguryeo_017",
+   "name": "소수림왕",
+   "hanja": "小獸林王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 371,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 소수림왕"
+   ],
+   "alias": "구부(丘夫)"
+  },
+  {
+   "id": "goguryeo_018",
+   "name": "고국양왕",
+   "hanja": "故國壤王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 384,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 고국양왕"
+   ],
+   "alias": "이련(伊連)"
+  },
+  {
+   "id": "goguryeo_019",
+   "name": "광개토왕",
+   "hanja": "廣開土王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 391,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 광개토왕"
+   ],
+   "alias": "담덕(談德)"
+  },
+  {
+   "id": "goguryeo_020",
+   "name": "장수왕",
+   "hanja": "長壽王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 413,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 장수왕"
+   ],
+   "alias": "거련(巨連)"
+  },
+  {
+   "id": "goguryeo_021",
+   "name": "문자명왕",
+   "hanja": "文咨明王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 491,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 문자명왕"
+   ],
+   "alias": "나운(羅雲)"
+  },
+  {
+   "id": "goguryeo_022",
+   "name": "안장왕",
+   "hanja": "安臧王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 519,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 안장왕"
+   ],
+   "alias": "흥안(興安)"
+  },
+  {
+   "id": "goguryeo_023",
+   "name": "안원왕",
+   "hanja": "安原王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 531,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 안원왕"
+   ],
+   "alias": "보연(寶延)"
+  },
+  {
+   "id": "goguryeo_024",
+   "name": "양원왕",
+   "hanja": "陽原王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 545,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 양원왕"
+   ],
+   "alias": "평성(平成)",
+   "people": [
+    "four_kingdoms:g01"
+   ]
+  },
+  {
+   "id": "goguryeo_025",
+   "name": "평원왕",
+   "hanja": "平原王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 559,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 평원왕"
+   ],
+   "alias": "양성(陽成)"
+  },
+  {
+   "id": "goguryeo_026",
+   "name": "영양왕",
+   "hanja": "嬰陽王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 590,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 영양왕"
+   ],
+   "alias": "원(元)"
+  },
+  {
+   "id": "goguryeo_027",
+   "name": "영류왕",
+   "hanja": "榮留王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 618,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 영류왕"
+   ],
+   "alias": "건무(建武)"
+  },
+  {
+   "id": "goguryeo_028",
+   "name": "보장왕",
+   "hanja": "寶臧王",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 642,
+   "role": "왕",
+   "sources": [
+    "삼국사기 고구려본기 보장왕"
+   ],
+   "alias": "장(臧)"
+  },
+  {
+   "id": "goguryeo_029",
+   "name": "유화",
+   "hanja": "柳花",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -40,
+   "role": "하백의 딸. 주몽의 어머니",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_030",
+   "name": "예씨",
+   "hanja": "禮氏",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -20,
+   "role": "주몽의 부인. 유리의 어머니",
+   "sources": [
+    "삼국사기 고구려본기 유리명왕"
+   ]
+  },
+  {
+   "id": "goguryeo_031",
+   "name": "소서노",
+   "hanja": "召西奴",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -37,
+   "role": "주몽의 부인. 비류·온조의 어머니",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ],
+   "note": "백제본기 온조왕 조의 일설"
+  },
+  {
+   "id": "goguryeo_032",
+   "name": "오이",
+   "hanja": "烏伊",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -37,
+   "role": "주몽과 함께 부여를 떠난 벗",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_033",
+   "name": "마리",
+   "hanja": "摩離",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -37,
+   "role": "주몽과 함께 부여를 떠난 벗",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_034",
+   "name": "협보",
+   "hanja": "陜父",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -37,
+   "role": "주몽과 함께 부여를 떠난 벗",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_035",
+   "name": "재사",
+   "hanja": "再思",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.geuk",
+   "year": -37,
+   "role": "모둔곡에서 주몽을 따름. 극씨를 받음",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_036",
+   "name": "무골",
+   "hanja": "武骨",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.jungsil",
+   "year": -37,
+   "role": "모둔곡에서 주몽을 따름. 중실씨를 받음",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_037",
+   "name": "묵거",
+   "hanja": "默居",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.sosil",
+   "year": -37,
+   "role": "모둔곡에서 주몽을 따름. 소실씨를 받음",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_038",
+   "name": "송양",
+   "hanja": "松讓",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.song",
+   "year": -36,
+   "role": "비류국왕. 다물후",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_039",
+   "name": "부분노",
+   "hanja": "扶芬奴",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -9,
+   "role": "선비를 쳐서 항복받은 장수",
+   "sources": [
+    "삼국사기 고구려본기 유리명왕"
+   ]
+  },
+  {
+   "id": "goguryeo_040",
+   "name": "화희",
+   "hanja": "禾姬",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -17,
+   "role": "유리왕의 계비. 골천 사람",
+   "sources": [
+    "삼국사기 고구려본기 유리명왕"
+   ]
+  },
+  {
+   "id": "goguryeo_041",
+   "name": "치희",
+   "hanja": "雉姬",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": -17,
+   "role": "유리왕의 계비. 한나라 사람. 황조가의 사연",
+   "sources": [
+    "삼국사기 고구려본기 유리명왕"
+   ]
+  },
+  {
+   "id": "goguryeo_042",
+   "name": "해명",
+   "hanja": "解明",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.hae",
+   "year": 1,
+   "role": "유리왕의 태자",
+   "sources": [
+    "삼국사기 고구려본기 유리명왕"
+   ]
+  },
+  {
+   "id": "goguryeo_043",
+   "name": "호동",
+   "hanja": "好童",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 32,
+   "role": "대무신왕의 아들. 낙랑을 무너뜨렸다",
+   "sources": [
+    "삼국사기 고구려본기 대무신왕"
+   ]
+  },
+  {
+   "id": "goguryeo_044",
+   "name": "괴유",
+   "hanja": "怪由",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 22,
+   "role": "부여 원정에서 대소왕을 벤 장수",
+   "sources": [
+    "삼국사기 고구려본기 대무신왕"
+   ]
+  },
+  {
+   "id": "goguryeo_045",
+   "name": "을두지",
+   "hanja": "乙豆智",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.eul",
+   "year": 21,
+   "role": "대무신왕 때 우보",
+   "sources": [
+    "삼국사기 고구려본기 대무신왕"
+   ]
+  },
+  {
+   "id": "goguryeo_046",
+   "name": "송옥구",
+   "hanja": "松屋句",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.song",
+   "year": 21,
+   "role": "대무신왕 때 좌보",
+   "sources": [
+    "삼국사기 고구려본기 대무신왕"
+   ]
+  },
+  {
+   "id": "goguryeo_047",
+   "name": "두로",
+   "hanja": "杜魯",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 53,
+   "role": "모본왕을 시해한 근신",
+   "sources": [
+    "삼국사기 고구려본기 모본왕"
+   ]
+  },
+  {
+   "id": "goguryeo_048",
+   "name": "목도루",
+   "hanja": "穆度婁",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 55,
+   "role": "태조대왕 때 대신",
+   "sources": [
+    "삼국사기 고구려본기 태조대왕"
+   ]
+  },
+  {
+   "id": "goguryeo_049",
+   "name": "고복장",
+   "hanja": "高福章",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 146,
+   "role": "차대왕에게 죽임을 당한 우보",
+   "sources": [
+    "삼국사기 고구려본기 차대왕"
+   ]
+  },
+  {
+   "id": "goguryeo_050",
+   "name": "명림답부",
+   "hanja": "明臨答夫",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.myeongnim",
+   "year": 172,
+   "role": "국상. 좌원에서 한군을 크게 깨뜨림",
+   "sources": [
+    "삼국사기 고구려본기 신대왕",
+    "삼국사기 열전 명림답부"
+   ]
+  },
+  {
+   "id": "goguryeo_051",
+   "name": "어비류",
+   "hanja": "於畀留",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 190,
+   "role": "왕후의 친척. 좌가려와 반란",
+   "sources": [
+    "삼국사기 고구려본기 고국천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_052",
+   "name": "좌가려",
+   "hanja": "左可慮",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 190,
+   "role": "연나부 출신 권신. 반란",
+   "sources": [
+    "삼국사기 고구려본기 고국천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_053",
+   "name": "안류",
+   "hanja": "晏留",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 191,
+   "role": "을파소를 천거한 동부 사람",
+   "sources": [
+    "삼국사기 고구려본기 고국천왕",
+    "삼국사기 열전 을파소"
+   ]
+  },
+  {
+   "id": "goguryeo_054",
+   "name": "을파소",
+   "hanja": "乙巴素",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.eul",
+   "year": 191,
+   "role": "국상. 진대법을 시행",
+   "sources": [
+    "삼국사기 고구려본기 고국천왕",
+    "삼국사기 열전 을파소"
+   ]
+  },
+  {
+   "id": "goguryeo_055",
+   "name": "우씨",
+   "hanja": "于氏",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": "goguryeo.u",
+   "year": 197,
+   "role": "고국천왕·산상왕의 왕후",
+   "sources": [
+    "삼국사기 고구려본기 고국천왕",
+    "삼국사기 고구려본기 산상왕"
+   ]
+  },
+  {
+   "id": "goguryeo_056",
+   "name": "발기",
+   "hanja": "發歧",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 197,
+   "role": "고국천왕의 아우. 왕위를 다투다 공손씨에게 의탁",
+   "sources": [
+    "삼국사기 고구려본기 산상왕"
+   ]
+  },
+  {
+   "id": "goguryeo_057",
+   "name": "득래",
+   "hanja": "得來",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 244,
+   "role": "동천왕에게 간한 비류 패자",
+   "sources": [
+    "삼국사기 고구려본기 동천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_058",
+   "name": "밀우",
+   "hanja": "密友",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 246,
+   "role": "관구검의 군대를 막아 왕을 구한 동부 사람",
+   "sources": [
+    "삼국사기 고구려본기 동천왕",
+    "삼국사기 열전 밀우 유유"
+   ]
+  },
+  {
+   "id": "goguryeo_059",
+   "name": "유유",
+   "hanja": "紐由",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 246,
+   "role": "거짓 항복으로 위의 장수를 죽인 동부 사람",
+   "sources": [
+    "삼국사기 고구려본기 동천왕",
+    "삼국사기 열전 밀우 유유"
+   ]
+  },
+  {
+   "id": "goguryeo_060",
+   "name": "유옥구",
+   "hanja": "劉屋句",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 246,
+   "role": "밀우를 구한 장수",
+   "sources": [
+    "삼국사기 고구려본기 동천왕",
+    "삼국사기 열전 밀우 유유"
+   ]
+  },
+  {
+   "id": "goguryeo_061",
+   "name": "명림어수",
+   "hanja": "明臨於漱",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.myeongnim",
+   "year": 254,
+   "role": "국상",
+   "sources": [
+    "삼국사기 고구려본기 중천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_062",
+   "name": "연씨",
+   "hanja": "椽氏",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon_na",
+   "year": 248,
+   "role": "중천왕의 왕후",
+   "sources": [
+    "삼국사기 고구려본기 중천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_063",
+   "name": "관나부인",
+   "hanja": "貫那夫人",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 251,
+   "role": "중천왕의 소후",
+   "sources": [
+    "삼국사기 고구려본기 중천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_064",
+   "name": "우수",
+   "hanja": "于漱",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.u",
+   "year": 270,
+   "role": "서부 대사자. 서천왕의 장인",
+   "sources": [
+    "삼국사기 고구려본기 서천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_065",
+   "name": "달가",
+   "hanja": "達賈",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 280,
+   "role": "서천왕의 아우. 숙신을 쳤다",
+   "sources": [
+    "삼국사기 고구려본기 서천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_066",
+   "name": "고노자",
+   "hanja": "高奴子",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 296,
+   "role": "신성 태수. 모용외를 막음",
+   "sources": [
+    "삼국사기 고구려본기 봉상왕"
+   ]
+  },
+  {
+   "id": "goguryeo_067",
+   "name": "창조리",
+   "hanja": "倉助利",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 300,
+   "role": "국상. 봉상왕을 폐함",
+   "sources": [
+    "삼국사기 고구려본기 봉상왕",
+    "삼국사기 열전 창조리"
+   ]
+  },
+  {
+   "id": "goguryeo_068",
+   "name": "조불",
+   "hanja": "祖弗",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 300,
+   "role": "을불을 찾아 모셔 온 신하",
+   "sources": [
+    "삼국사기 고구려본기 미천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_069",
+   "name": "소우",
+   "hanja": "蕭友",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 300,
+   "role": "을불을 찾아 모셔 온 신하",
+   "sources": [
+    "삼국사기 고구려본기 미천왕"
+   ]
+  },
+  {
+   "id": "goguryeo_070",
+   "name": "주씨",
+   "hanja": "周氏",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 342,
+   "role": "미천왕의 왕후. 전연에 볼모로 잡혀감",
+   "sources": [
+    "삼국사기 고구려본기 고국원왕"
+   ]
+  },
+  {
+   "id": "goguryeo_071",
+   "name": "동수",
+   "hanja": "冬壽",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 357,
+   "role": "전연에서 망명한 장수",
+   "sources": [
+    "안악3호분 묵서명"
+   ],
+   "note": "고분 주인공이 동수인지는 학설이 갈린다"
+  },
+  {
+   "id": "goguryeo_072",
+   "name": "순도",
+   "hanja": "順道",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 372,
+   "role": "전진에서 불교를 전한 승려",
+   "sources": [
+    "삼국사기 고구려본기 소수림왕"
+   ]
+  },
+  {
+   "id": "goguryeo_073",
+   "name": "아도",
+   "hanja": "阿道",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 374,
+   "role": "불교를 전한 승려",
+   "sources": [
+    "삼국사기 고구려본기 소수림왕"
+   ]
+  },
+  {
+   "id": "goguryeo_074",
+   "name": "진",
+   "hanja": "鎭",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 408,
+   "role": "유주자사. 덕흥리 고분의 주인",
+   "sources": [
+    "덕흥리 고분 묵서명"
+   ]
+  },
+  {
+   "id": "goguryeo_075",
+   "name": "모두루",
+   "hanja": "牟頭婁",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 420,
+   "role": "북부여 수사. 모두루 묘지의 주인",
+   "sources": [
+    "모두루 묘지 묵서명"
+   ]
+  },
+  {
+   "id": "goguryeo_076",
+   "name": "염모",
+   "hanja": "冉牟",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 380,
+   "role": "모두루의 조상. 북부여를 지킨 공",
+   "sources": [
+    "모두루 묘지 묵서명"
+   ]
+  },
+  {
+   "id": "goguryeo_077",
+   "name": "도림",
+   "hanja": "道琳",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 470,
+   "role": "백제에 간첩으로 들어간 승려",
+   "sources": [
+    "삼국사기 백제본기 개로왕"
+   ]
+  },
+  {
+   "id": "goguryeo_078",
+   "name": "승랑",
+   "hanja": "僧朗",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 490,
+   "role": "삼론학을 일으킨 승려",
+   "sources": [
+    "고승전"
+   ]
+  },
+  {
+   "id": "goguryeo_079",
+   "name": "혜량",
+   "hanja": "惠亮",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 551,
+   "role": "신라로 간 승려. 승통이 됨",
+   "sources": [
+    "삼국사기 열전 거칠부"
+   ],
+   "people": [
+    "four_kingdoms:g03"
+   ]
+  },
+  {
+   "id": "goguryeo_080",
+   "name": "왕산악",
+   "hanja": "王山岳",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 550,
+   "role": "거문고를 만든 재상",
+   "sources": [
+    "삼국사기 잡지 악"
+   ],
+   "people": [
+    "four_kingdoms:g04"
+   ]
+  },
+  {
+   "id": "goguryeo_081",
+   "name": "온달",
+   "hanja": "溫達",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 590,
+   "role": "평원왕의 사위. 아단성에서 전사",
+   "sources": [
+    "삼국사기 열전 온달"
+   ],
+   "people": [
+    "four_kingdoms:g05"
+   ]
+  },
+  {
+   "id": "goguryeo_082",
+   "name": "평강공주",
+   "hanja": "平岡公主",
+   "gender": "f",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 590,
+   "role": "평원왕의 딸. 온달의 아내",
+   "sources": [
+    "삼국사기 열전 온달"
+   ],
+   "note": "이름은 '평강왕의 딸'에서 붙은 후대 호칭",
+   "people": [
+    "four_kingdoms:g16"
+   ]
+  },
+  {
+   "id": "goguryeo_083",
+   "name": "혜자",
+   "hanja": "慧慈",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 595,
+   "role": "쇼토쿠 태자의 스승",
+   "sources": [
+    "일본서기 스이코기"
+   ],
+   "people": [
+    "four_kingdoms:g36"
+   ]
+  },
+  {
+   "id": "goguryeo_084",
+   "name": "담징",
+   "hanja": "曇徵",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 610,
+   "role": "일본에 종이·먹 만드는 법을 전한 승려",
+   "sources": [
+    "일본서기 스이코기"
+   ],
+   "people": [
+    "four_kingdoms:g35"
+   ]
+  },
+  {
+   "id": "goguryeo_085",
+   "name": "혜관",
+   "hanja": "慧灌",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 625,
+   "role": "일본에 삼론종을 전한 승려",
+   "sources": [
+    "원형석서"
+   ],
+   "people": [
+    "four_kingdoms:g37"
+   ]
+  },
+  {
+   "id": "goguryeo_086",
+   "name": "을지문덕",
+   "hanja": "乙支文德",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.eulji",
+   "year": 612,
+   "role": "살수에서 수군을 깨뜨린 장군",
+   "sources": [
+    "삼국사기 열전 을지문덕",
+    "삼국사기 고구려본기 영양왕"
+   ],
+   "people": [
+    "four_kingdoms:g08"
+   ]
+  },
+  {
+   "id": "goguryeo_087",
+   "name": "건무",
+   "hanja": "建武",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 612,
+   "role": "영양왕의 아우. 평양성에서 수 수군을 깨뜨림",
+   "sources": [
+    "삼국사기 고구려본기 영양왕"
+   ],
+   "note": "훗날의 영류왕"
+  },
+  {
+   "id": "goguryeo_088",
+   "name": "강이식",
+   "hanja": "姜以式",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 598,
+   "role": "수 침입을 막았다는 장군",
+   "sources": [
+    "진주 강씨 족보",
+    "서곽잡록"
+   ],
+   "note": "삼국사기에는 없고 후대 기록에만 전한다"
+  },
+  {
+   "id": "goguryeo_089",
+   "name": "연자유",
+   "hanja": "淵子遊",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 590,
+   "role": "연개소문의 할아버지",
+   "sources": [
+    "천남생 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:g24"
+   ]
+  },
+  {
+   "id": "goguryeo_090",
+   "name": "연태조",
+   "hanja": "淵太祚",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 610,
+   "role": "연개소문의 아버지. 막리지",
+   "sources": [
+    "천남생 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:g09"
+   ]
+  },
+  {
+   "id": "goguryeo_091",
+   "name": "연개소문",
+   "hanja": "淵蓋蘇文",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 642,
+   "role": "대막리지",
+   "sources": [
+    "삼국사기 열전 개소문",
+    "삼국사기 고구려본기 보장왕"
+   ],
+   "people": [
+    "four_kingdoms:g10"
+   ]
+  },
+  {
+   "id": "goguryeo_092",
+   "name": "연남생",
+   "hanja": "淵男生",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 666,
+   "role": "연개소문의 맏아들. 당에 투항",
+   "sources": [
+    "삼국사기 열전 개소문",
+    "천남생 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:g13"
+   ]
+  },
+  {
+   "id": "goguryeo_093",
+   "name": "연남건",
+   "hanja": "淵男建",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 666,
+   "role": "연개소문의 둘째 아들",
+   "sources": [
+    "삼국사기 열전 개소문"
+   ],
+   "people": [
+    "four_kingdoms:g20"
+   ]
+  },
+  {
+   "id": "goguryeo_094",
+   "name": "연남산",
+   "hanja": "淵男産",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 666,
+   "role": "연개소문의 셋째 아들",
+   "sources": [
+    "삼국사기 열전 개소문",
+    "천남산 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:g21"
+   ]
+  },
+  {
+   "id": "goguryeo_095",
+   "name": "연정토",
+   "hanja": "淵淨土",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 666,
+   "role": "연개소문의 아우. 신라에 투항",
+   "sources": [
+    "삼국사기 신라본기 문무왕 6년"
+   ],
+   "people": [
+    "four_kingdoms:g22"
+   ]
+  },
+  {
+   "id": "goguryeo_096",
+   "name": "천헌성",
+   "hanja": "泉獻誠",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 666,
+   "role": "연남생의 아들",
+   "sources": [
+    "천헌성 묘지명"
+   ]
+  },
+  {
+   "id": "goguryeo_097",
+   "name": "천비",
+   "hanja": "泉毖",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.yeon",
+   "year": 720,
+   "role": "연남생의 증손",
+   "sources": [
+    "천비 묘지명"
+   ]
+  },
+  {
+   "id": "goguryeo_098",
+   "name": "고연수",
+   "hanja": "高延壽",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 645,
+   "role": "북부 욕살. 주필산에서 당에 항복",
+   "sources": [
+    "삼국사기 고구려본기 보장왕"
+   ],
+   "people": [
+    "four_kingdoms:g17"
+   ]
+  },
+  {
+   "id": "goguryeo_099",
+   "name": "고혜진",
+   "hanja": "高惠眞",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 645,
+   "role": "남부 욕살. 고연수와 함께 항복",
+   "sources": [
+    "삼국사기 고구려본기 보장왕"
+   ],
+   "people": [
+    "four_kingdoms:g18"
+   ]
+  },
+  {
+   "id": "goguryeo_100",
+   "name": "고정의",
+   "hanja": "高正義",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 645,
+   "role": "대로. 고연수에게 지구전을 권함",
+   "sources": [
+    "삼국사기 고구려본기 보장왕"
+   ],
+   "people": [
+    "four_kingdoms:g19"
+   ]
+  },
+  {
+   "id": "goguryeo_101",
+   "name": "손대음",
+   "hanja": "孫代音",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.son",
+   "year": 645,
+   "role": "백암성주. 당에 항복",
+   "sources": [
+    "삼국사기 고구려본기 보장왕"
+   ],
+   "people": [
+    "four_kingdoms:g29"
+   ]
+  },
+  {
+   "id": "goguryeo_102",
+   "name": "양만춘",
+   "hanja": "楊萬春",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 645,
+   "role": "안시성주",
+   "sources": [
+    "동춘당선생별집",
+    "열하일기"
+   ],
+   "note": "이름은 조선 후기 문헌에만 전한다. 삼국사기는 '안시성주'라고만 적는다",
+   "people": [
+    "four_kingdoms:g11"
+   ]
+  },
+  {
+   "id": "goguryeo_103",
+   "name": "보덕",
+   "hanja": "普德",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 650,
+   "role": "백제로 옮겨 간 승려",
+   "sources": [
+    "삼국사기 고구려본기 보장왕 9년",
+    "삼국유사 흥법 보장봉로 보덕이암"
+   ],
+   "people": [
+    "four_kingdoms:g38"
+   ]
+  },
+  {
+   "id": "goguryeo_104",
+   "name": "검모잠",
+   "hanja": "劍牟岑",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 670,
+   "role": "고구려 부흥군을 일으킨 대형",
+   "sources": [
+    "삼국사기 신라본기 문무왕 10년"
+   ],
+   "people": [
+    "four_kingdoms:g14"
+   ]
+  },
+  {
+   "id": "goguryeo_105",
+   "name": "안승",
+   "hanja": "安勝",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 670,
+   "role": "보장왕의 서자 또는 외손. 보덕국왕",
+   "sources": [
+    "삼국사기 신라본기 문무왕 10년"
+   ],
+   "note": "연정토의 아들이라는 기록도 있다",
+   "people": [
+    "four_kingdoms:g25"
+   ]
+  },
+  {
+   "id": "goguryeo_106",
+   "name": "고연무",
+   "hanja": "高延武",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 670,
+   "role": "태대형. 설오유와 함께 압록강을 건너 싸움",
+   "sources": [
+    "삼국사기 신라본기 문무왕 10년"
+   ],
+   "people": [
+    "four_kingdoms:g27"
+   ]
+  },
+  {
+   "id": "goguryeo_107",
+   "name": "고자",
+   "hanja": "高慈",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 697,
+   "role": "고구려 유민. 당의 장수",
+   "sources": [
+    "고자 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:g31"
+   ]
+  },
+  {
+   "id": "goguryeo_108",
+   "name": "고질",
+   "hanja": "高質",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 697,
+   "role": "고자의 아버지. 당의 장수",
+   "sources": [
+    "고질 묘지명"
+   ]
+  },
+  {
+   "id": "goguryeo_109",
+   "name": "고족유",
+   "hanja": "高足酉",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 695,
+   "role": "고구려 유민. 당의 장수",
+   "sources": [
+    "고족유 묘지명"
+   ]
+  },
+  {
+   "id": "goguryeo_110",
+   "name": "고을덕",
+   "hanja": "高乙德",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 668,
+   "role": "고구려 귀족. 당에 들어감",
+   "sources": [
+    "고을덕 묘지명"
+   ]
+  },
+  {
+   "id": "goguryeo_111",
+   "name": "이타인",
+   "hanja": "李他仁",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.i",
+   "year": 667,
+   "role": "책성 욕살. 당에 항복",
+   "sources": [
+    "이타인 묘지명"
+   ]
+  },
+  {
+   "id": "goguryeo_112",
+   "name": "고사계",
+   "hanja": "高舍鷄",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 720,
+   "role": "고선지의 아버지. 당의 장수",
+   "sources": [
+    "구당서 고선지전"
+   ]
+  },
+  {
+   "id": "goguryeo_113",
+   "name": "고선지",
+   "hanja": "高仙芝",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.go",
+   "year": 747,
+   "role": "당의 장수. 파미르를 넘어 소발률을 침",
+   "sources": [
+    "구당서 고선지전",
+    "신당서 고선지전"
+   ],
+   "people": [
+    "north_south:c117"
+   ]
+  },
+  {
+   "id": "goguryeo_114",
+   "name": "왕사례",
+   "hanja": "王思禮",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 755,
+   "role": "당의 장수. 고구려 사람",
+   "sources": [
+    "구당서 왕사례전"
+   ],
+   "people": [
+    "north_south:c118"
+   ]
+  },
+  {
+   "id": "goguryeo_115",
+   "name": "이정기",
+   "hanja": "李正己",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.i",
+   "year": 765,
+   "role": "평로치청 절도사. 고구려 유민",
+   "sources": [
+    "구당서 이정기전",
+    "신당서 이정기전"
+   ],
+   "people": [
+    "north_south:c119"
+   ]
+  },
+  {
+   "id": "goguryeo_116",
+   "name": "이납",
+   "hanja": "李納",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": "goguryeo.i",
+   "year": 781,
+   "role": "이정기의 아들. 제나라를 칭함",
+   "sources": [
+    "구당서 이정기전"
+   ],
+   "people": [
+    "north_south:c120"
+   ]
+  },
+  {
+   "id": "goguryeo_117",
+   "name": "해부루",
+   "hanja": "解夫婁",
+   "gender": "m",
+   "country": "buyeo",
+   "surname": null,
+   "year": -60,
+   "role": "부여왕. 동부여로 옮김",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "goguryeo_118",
+   "name": "금와",
+   "hanja": "金蛙",
+   "gender": "m",
+   "country": "buyeo",
+   "surname": null,
+   "year": -50,
+   "role": "동부여왕. 유화를 거둠",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "goguryeo_119",
+   "name": "대소",
+   "hanja": "帶素",
+   "gender": "m",
+   "country": "buyeo",
+   "surname": null,
+   "year": 20,
+   "role": "동부여왕. 대무신왕에게 죽음",
+   "sources": [
+    "삼국사기 고구려본기 대무신왕"
+   ]
+  },
+  {
+   "id": "goguryeo_120",
+   "name": "해모수",
+   "hanja": "解慕漱",
+   "gender": "m",
+   "country": "buyeo",
+   "surname": null,
+   "year": -60,
+   "role": "천제의 아들. 주몽의 아버지",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "goguryeo_121",
+   "name": "아란불",
+   "hanja": "阿蘭弗",
+   "gender": "m",
+   "country": "buyeo",
+   "surname": null,
+   "year": -60,
+   "role": "해부루의 재상",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕"
+   ]
+  }
+ ]
+}

@@ -45,6 +45,13 @@ func _initialize() -> void:
 					_check(GameData.scripts.has(sc + suf), "%s: 스크립트 없음 %s" % [e["id"], sc + suf])
 			elif sc != "":
 				_check(GameData.scripts.has(sc), "%s: 스크립트 없음 %s" % [e["id"], sc])
+		# 성씨 목록: 이 시대에 쓰는 성씨의 가문 id가 시대 팩에 있어야 하고, 한반도의 고를 수 있는 세력은 성씨 후보가 있어야 한다
+		for s in GameData.surnames:
+			var cid = s.get("clans", {}).get(e["id"], "")
+			if cid != "":
+				_check(GameData.clans.has(cid), "%s: 성씨 %s의 가문 %s 없음" % [e["id"], s["id"], cid])
+		for f in GameData.factions.filter(func(x): return x["playable"] and x["id"] in ["goguryeo", "baekje", "silla", "gaya", "balhae"]):
+			_check(GameData.surnames_for(f["id"]).size() > 0, "%s: %s의 성씨 후보 없음" % [e["id"], f["id"]])
 		print("%s: 세력 %d, 성 %d, 인물 %d, 분기점 %d, 사건 %d" % [e["name"], fids.size(), GameData.map["cities"].size(),
 			GameData.people.size(), GameData.forks["forks"].size(), GameData.forced_events.size()])
 

@@ -1,0 +1,61 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "tamna_001",
+   "name": "고을나",
+   "hanja": "高乙那",
+   "gender": "m",
+   "country": "tamna",
+   "surname": "tamna.go",
+   "year": null,
+   "role": "탐라를 연 세 신인",
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "땅에서 솟았다는 삼성혈 설화"
+  },
+  {
+   "id": "tamna_002",
+   "name": "양을나",
+   "hanja": "良乙那",
+   "gender": "m",
+   "country": "tamna",
+   "surname": "tamna.yang",
+   "year": null,
+   "role": "탐라를 연 세 신인",
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "땅에서 솟았다는 삼성혈 설화"
+  },
+  {
+   "id": "tamna_003",
+   "name": "부을나",
+   "hanja": "夫乙那",
+   "gender": "m",
+   "country": "tamna",
+   "surname": "tamna.bu",
+   "year": null,
+   "role": "탐라를 연 세 신인",
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "땅에서 솟았다는 삼성혈 설화"
+  },
+  {
+   "id": "tamna_004",
+   "name": "고후",
+   "hanja": "高厚",
+   "gender": "m",
+   "country": "tamna",
+   "surname": "tamna.go",
+   "year": null,
+   "role": "신라에 입조해 성주 칭호를 받았다는 고을나의 후손",
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "설화"
+  }
+ ]
+}

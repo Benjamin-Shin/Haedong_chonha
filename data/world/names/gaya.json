@@ -1,0 +1,578 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "gaya_001",
+   "name": "수로왕",
+   "hanja": "首露王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 42,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "alias": "김수로",
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_002",
+   "name": "거등왕",
+   "hanja": "居登王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 199,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_003",
+   "name": "마품왕",
+   "hanja": "麻品王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 253,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_004",
+   "name": "거질미왕",
+   "hanja": "居叱彌王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 291,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_005",
+   "name": "이시품왕",
+   "hanja": "伊尸品王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 346,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_006",
+   "name": "좌지왕",
+   "hanja": "坐知王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 407,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_007",
+   "name": "취희왕",
+   "hanja": "吹希王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 421,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_008",
+   "name": "질지왕",
+   "hanja": "銍知王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 451,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_009",
+   "name": "겸지왕",
+   "hanja": "鉗知王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 492,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "재위 연대는 가락국기를 따름"
+  },
+  {
+   "id": "gaya_010",
+   "name": "구형왕",
+   "hanja": "仇衡王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 521,
+   "role": "금관가야 왕",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "alias": "구해(仇亥)",
+   "note": "재위 연대는 가락국기를 따름",
+   "people": [
+    "four_kingdoms:s73"
+   ]
+  },
+  {
+   "id": "gaya_011",
+   "name": "허황옥",
+   "hanja": "許黃玉",
+   "gender": "f",
+   "country": "gaya",
+   "surname": "gaya.heo",
+   "year": 48,
+   "role": "수로왕비. 아유타국 공주라 전함",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ]
+  },
+  {
+   "id": "gaya_012",
+   "name": "아도간",
+   "hanja": "我刀干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_013",
+   "name": "여도간",
+   "hanja": "汝刀干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_014",
+   "name": "피도간",
+   "hanja": "彼刀干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_015",
+   "name": "오도간",
+   "hanja": "五刀干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_016",
+   "name": "유수간",
+   "hanja": "留水干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_017",
+   "name": "유천간",
+   "hanja": "留天干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_018",
+   "name": "신천간",
+   "hanja": "神天干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_019",
+   "name": "오천간",
+   "hanja": "五天干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_020",
+   "name": "신귀간",
+   "hanja": "神鬼干",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "구간. 가락의 아홉 우두머리",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_021",
+   "name": "신보",
+   "hanja": "申輔",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 48,
+   "role": "허황옥을 따라온 신하",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ]
+  },
+  {
+   "id": "gaya_022",
+   "name": "조광",
+   "hanja": "趙匡",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 48,
+   "role": "허황옥을 따라온 신하",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ]
+  },
+  {
+   "id": "gaya_023",
+   "name": "모정",
+   "hanja": "慕貞",
+   "gender": "f",
+   "country": "gaya",
+   "surname": null,
+   "year": 48,
+   "role": "신보의 아내",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ]
+  },
+  {
+   "id": "gaya_024",
+   "name": "모량",
+   "hanja": "慕良",
+   "gender": "f",
+   "country": "gaya",
+   "surname": null,
+   "year": 48,
+   "role": "조광의 아내",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ]
+  },
+  {
+   "id": "gaya_025",
+   "name": "계화",
+   "hanja": "桂花",
+   "gender": "f",
+   "country": "gaya",
+   "surname": null,
+   "year": 521,
+   "role": "구형왕의 왕비",
+   "sources": [
+    "삼국유사 기이 가락국기"
+   ]
+  },
+  {
+   "id": "gaya_026",
+   "name": "김노종",
+   "hanja": "金奴宗",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 532,
+   "role": "구형왕의 맏아들. 신라에 투항",
+   "sources": [
+    "삼국사기 신라본기 법흥왕 19년"
+   ],
+   "people": [
+    "four_kingdoms:s75"
+   ]
+  },
+  {
+   "id": "gaya_027",
+   "name": "김무덕",
+   "hanja": "金武德",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.kim",
+   "year": 532,
+   "role": "구형왕의 둘째 아들",
+   "sources": [
+    "삼국사기 신라본기 법흥왕 19년"
+   ],
+   "people": [
+    "four_kingdoms:s74"
+   ]
+  },
+  {
+   "id": "gaya_028",
+   "name": "김무력",
+   "hanja": "金武力",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 553,
+   "role": "구형왕의 셋째 아들. 관산성 전투의 신라 장수",
+   "sources": [
+    "삼국사기 신라본기 법흥왕 19년",
+    "삼국사기 신라본기 진흥왕 15년",
+    "단양 신라 적성비"
+   ],
+   "people": [
+    "four_kingdoms:s04"
+   ]
+  },
+  {
+   "id": "gaya_029",
+   "name": "정견모주",
+   "hanja": "正見母主",
+   "gender": "f",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "가야산 산신. 대가야·금관가야 시조의 어머니",
+   "sources": [
+    "신증동국여지승람 고령현"
+   ],
+   "note": "최치원 석이정전 인용 설화"
+  },
+  {
+   "id": "gaya_030",
+   "name": "뇌질주일",
+   "hanja": "惱窒朱日",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.daegaya",
+   "year": 42,
+   "role": "대가야 시조 이진아시왕의 다른 이름",
+   "sources": [
+    "신증동국여지승람 고령현"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_031",
+   "name": "뇌질청예",
+   "hanja": "惱窒靑裔",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 42,
+   "role": "금관가야 시조 수로왕의 다른 이름",
+   "sources": [
+    "신증동국여지승람 고령현"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "gaya_032",
+   "name": "이진아시왕",
+   "hanja": "伊珍阿豉王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.daegaya",
+   "year": 42,
+   "role": "대가야 시조",
+   "sources": [
+    "신증동국여지승람 고령현"
+   ]
+  },
+  {
+   "id": "gaya_033",
+   "name": "하지",
+   "hanja": "荷知",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.daegaya",
+   "year": 479,
+   "role": "가라국왕. 남제에 사신을 보냄",
+   "sources": [
+    "남제서 동남이전 가라국"
+   ]
+  },
+  {
+   "id": "gaya_034",
+   "name": "가실왕",
+   "hanja": "嘉實王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 540,
+   "role": "가야금을 만들게 한 가야 왕",
+   "sources": [
+    "삼국사기 잡지 악"
+   ],
+   "note": "하지왕과 같은 사람으로 보는 설이 있다"
+  },
+  {
+   "id": "gaya_035",
+   "name": "이뇌왕",
+   "hanja": "異腦王",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.daegaya",
+   "year": 522,
+   "role": "대가야 왕. 신라 왕족과 혼인",
+   "sources": [
+    "삼국사기 신라본기 법흥왕 9년"
+   ],
+   "note": "신증동국여지승람에서는 이뇌왕",
+   "people": [
+    "four_kingdoms:y05"
+   ]
+  },
+  {
+   "id": "gaya_036",
+   "name": "월광태자",
+   "hanja": "月光太子",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.daegaya",
+   "year": 540,
+   "role": "이뇌왕과 신라 왕녀의 아들",
+   "sources": [
+    "신증동국여지승람 고령현"
+   ],
+   "note": "도설지와 같은 사람으로 보는 설이 있다",
+   "people": [
+    "four_kingdoms:y06"
+   ]
+  },
+  {
+   "id": "gaya_037",
+   "name": "도설지",
+   "hanja": "道設智",
+   "gender": "m",
+   "country": "gaya",
+   "surname": "gaya.daegaya",
+   "year": 562,
+   "role": "대가야 마지막 왕",
+   "sources": [
+    "삼국사기 신라본기 진흥왕 23년",
+    "단양 신라 적성비"
+   ],
+   "note": "적성비의 도설지와 같은 사람인지는 학설이 갈린다"
+  },
+  {
+   "id": "gaya_038",
+   "name": "우륵",
+   "hanja": "于勒",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 551,
+   "role": "가야금 12곡을 지은 악사. 신라로 귀화",
+   "sources": [
+    "삼국사기 잡지 악",
+    "삼국사기 신라본기 진흥왕 12년"
+   ],
+   "people": [
+    "four_kingdoms:y02"
+   ]
+  },
+  {
+   "id": "gaya_039",
+   "name": "이문",
+   "hanja": "尼文",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 551,
+   "role": "우륵의 제자. 가야금 곡을 지음",
+   "sources": [
+    "삼국사기 잡지 악"
+   ]
+  },
+  {
+   "id": "gaya_040",
+   "name": "석체",
+   "hanja": "昔諦",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 630,
+   "role": "임나가량 출신. 강수의 아버지",
+   "sources": [
+    "삼국사기 열전 강수"
+   ]
+  }
+ ]
+}

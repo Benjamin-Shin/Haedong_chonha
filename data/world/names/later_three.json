@@ -1,0 +1,761 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "later_three_001",
+   "name": "견훤",
+   "hanja": "甄萱",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "hubaekje.gyeon",
+   "year": 892,
+   "role": "후백제 왕",
+   "sources": [
+    "삼국사기 열전 견훤",
+    "삼국유사 기이 후백제 견훤"
+   ],
+   "note": "본래 이씨라 한다",
+   "people": [
+    "north_south:hb01"
+   ]
+  },
+  {
+   "id": "later_three_002",
+   "name": "아자개",
+   "hanja": "阿慈介",
+   "gender": "m",
+   "country": "hojok",
+   "surname": "hojok.a",
+   "year": 900,
+   "role": "상주 가은현 장군. 견훤의 아버지. 고려에 귀부",
+   "sources": [
+    "삼국사기 열전 견훤",
+    "고려사 세가 태조 원년"
+   ],
+   "people": [
+    "north_south:s159"
+   ]
+  },
+  {
+   "id": "later_three_003",
+   "name": "신검",
+   "hanja": "神劍",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "hubaekje.gyeon",
+   "year": 935,
+   "role": "견훤의 맏아들. 아버지를 가두고 즉위",
+   "sources": [
+    "삼국사기 열전 견훤",
+    "고려사 세가 태조 19년"
+   ],
+   "people": [
+    "north_south:hb02"
+   ]
+  },
+  {
+   "id": "later_three_004",
+   "name": "양검",
+   "hanja": "良劍",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "hubaekje.gyeon",
+   "year": 935,
+   "role": "견훤의 아들. 강주 도독",
+   "sources": [
+    "삼국사기 열전 견훤"
+   ],
+   "people": [
+    "north_south:hb03"
+   ]
+  },
+  {
+   "id": "later_three_005",
+   "name": "용검",
+   "hanja": "龍劍",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "hubaekje.gyeon",
+   "year": 935,
+   "role": "견훤의 아들. 무주 도독",
+   "sources": [
+    "삼국사기 열전 견훤"
+   ],
+   "people": [
+    "north_south:hb04"
+   ]
+  },
+  {
+   "id": "later_three_006",
+   "name": "금강",
+   "hanja": "金剛",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "hubaekje.gyeon",
+   "year": 935,
+   "role": "견훤의 넷째 아들. 형들에게 죽음",
+   "sources": [
+    "삼국사기 열전 견훤"
+   ],
+   "people": [
+    "north_south:hb05"
+   ]
+  },
+  {
+   "id": "later_three_007",
+   "name": "능환",
+   "hanja": "能奐",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 935,
+   "role": "신검을 부추긴 이찬",
+   "sources": [
+    "삼국사기 열전 견훤",
+    "고려사 세가 태조 19년"
+   ],
+   "people": [
+    "north_south:hb06"
+   ]
+  },
+  {
+   "id": "later_three_008",
+   "name": "박영규",
+   "hanja": "朴英規",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "hubaekje.park",
+   "year": 936,
+   "role": "견훤의 사위. 승주 장군. 고려에 내응",
+   "sources": [
+    "고려사 열전 박영규",
+    "삼국사기 열전 견훤"
+   ],
+   "people": [
+    "north_south:hb07"
+   ]
+  },
+  {
+   "id": "later_three_009",
+   "name": "지훤",
+   "hanja": "池萱",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 905,
+   "role": "무주 성주. 견훤의 사위",
+   "sources": [
+    "삼국사기 열전 견훤"
+   ]
+  },
+  {
+   "id": "later_three_010",
+   "name": "공직",
+   "hanja": "龔直",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 932,
+   "role": "매곡성주. 후백제에서 고려로 귀부",
+   "sources": [
+    "고려사 열전 공직"
+   ],
+   "people": [
+    "north_south:hb08"
+   ]
+  },
+  {
+   "id": "later_three_011",
+   "name": "효봉",
+   "hanja": "孝奉",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 936,
+   "role": "일리천 전투에서 항복한 장군",
+   "sources": [
+    "고려사 세가 태조 19년"
+   ]
+  },
+  {
+   "id": "later_three_012",
+   "name": "덕술",
+   "hanja": "德述",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 936,
+   "role": "일리천 전투에서 항복한 장군",
+   "sources": [
+    "고려사 세가 태조 19년"
+   ]
+  },
+  {
+   "id": "later_three_013",
+   "name": "애술",
+   "hanja": "哀述",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 936,
+   "role": "일리천 전투에서 항복한 장군",
+   "sources": [
+    "고려사 세가 태조 19년"
+   ]
+  },
+  {
+   "id": "later_three_014",
+   "name": "명길",
+   "hanja": "明吉",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": null,
+   "year": 936,
+   "role": "일리천 전투에서 항복한 장군",
+   "sources": [
+    "고려사 세가 태조 19년"
+   ]
+  },
+  {
+   "id": "later_three_015",
+   "name": "궁예",
+   "hanja": "弓裔",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.gung",
+   "year": 901,
+   "role": "후고구려(태봉)의 왕",
+   "sources": [
+    "삼국사기 열전 궁예"
+   ],
+   "people": [
+    "north_south:t01"
+   ]
+  },
+  {
+   "id": "later_three_016",
+   "name": "강씨",
+   "hanja": "康氏",
+   "gender": "f",
+   "country": "taebong",
+   "surname": null,
+   "year": 911,
+   "role": "궁예의 부인. 간언하다 죽음",
+   "sources": [
+    "삼국사기 열전 궁예"
+   ]
+  },
+  {
+   "id": "later_three_017",
+   "name": "청광",
+   "hanja": "靑光",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.gung",
+   "year": 911,
+   "role": "궁예의 아들",
+   "sources": [
+    "삼국사기 열전 궁예"
+   ]
+  },
+  {
+   "id": "later_three_018",
+   "name": "신광",
+   "hanja": "神光",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.gung",
+   "year": 911,
+   "role": "궁예의 아들",
+   "sources": [
+    "삼국사기 열전 궁예"
+   ]
+  },
+  {
+   "id": "later_three_019",
+   "name": "종간",
+   "hanja": "宗侃",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 913,
+   "role": "궁예의 측근 승려",
+   "sources": [
+    "고려사 세가 태조 원년"
+   ]
+  },
+  {
+   "id": "later_three_020",
+   "name": "아지태",
+   "hanja": "阿志泰",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 913,
+   "role": "청주 사람. 참소로 죄를 받음",
+   "sources": [
+    "고려사 세가 태조 총서"
+   ]
+  },
+  {
+   "id": "later_three_021",
+   "name": "왕륭",
+   "hanja": "王隆",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.wang",
+   "year": 896,
+   "role": "송악 호족. 왕건의 아버지",
+   "sources": [
+    "고려사 세가 태조 총서",
+    "고려사 고려세계"
+   ],
+   "people": [
+    "north_south:t03"
+   ]
+  },
+  {
+   "id": "later_three_022",
+   "name": "작제건",
+   "hanja": "作帝建",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.wang",
+   "year": 850,
+   "role": "왕건의 할아버지",
+   "sources": [
+    "고려사 고려세계"
+   ],
+   "note": "고려세계의 설화적 계보"
+  },
+  {
+   "id": "later_three_023",
+   "name": "왕건",
+   "hanja": "王建",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.wang",
+   "year": 918,
+   "role": "태봉의 시중. 고려 태조",
+   "sources": [
+    "고려사 세가 태조"
+   ],
+   "people": [
+    "north_south:t02"
+   ]
+  },
+  {
+   "id": "later_three_024",
+   "name": "홍유",
+   "hanja": "洪儒",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.hong",
+   "year": 918,
+   "role": "기장. 왕건을 추대한 개국공신",
+   "sources": [
+    "고려사 열전 홍유"
+   ],
+   "alias": "홍술(弘述)",
+   "people": [
+    "north_south:t04"
+   ]
+  },
+  {
+   "id": "later_three_025",
+   "name": "배현경",
+   "hanja": "裴玄慶",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.bae",
+   "year": 918,
+   "role": "기장. 왕건을 추대한 개국공신",
+   "sources": [
+    "고려사 열전 배현경"
+   ],
+   "alias": "백옥삼(白玉衫)",
+   "people": [
+    "north_south:t05"
+   ]
+  },
+  {
+   "id": "later_three_026",
+   "name": "신숭겸",
+   "hanja": "申崇謙",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.sin",
+   "year": 918,
+   "role": "기장. 공산 전투에서 왕건 대신 전사",
+   "sources": [
+    "고려사 열전 신숭겸"
+   ],
+   "alias": "능산(能山)",
+   "people": [
+    "north_south:t06"
+   ]
+  },
+  {
+   "id": "later_three_027",
+   "name": "복지겸",
+   "hanja": "卜智謙",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.bok",
+   "year": 918,
+   "role": "기장. 왕건을 추대한 개국공신",
+   "sources": [
+    "고려사 열전 복지겸"
+   ],
+   "alias": "복사귀(卜砂瑰)",
+   "people": [
+    "north_south:t07"
+   ]
+  },
+  {
+   "id": "later_three_028",
+   "name": "환선길",
+   "hanja": "桓宣吉",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 918,
+   "role": "마군장군. 반역을 꾀하다 죽음",
+   "sources": [
+    "고려사 열전 환선길"
+   ],
+   "people": [
+    "north_south:t13"
+   ]
+  },
+  {
+   "id": "later_three_029",
+   "name": "이흔암",
+   "hanja": "伊昕巖",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 918,
+   "role": "웅주 장군. 반역으로 죽음",
+   "sources": [
+    "고려사 열전 이흔암"
+   ],
+   "people": [
+    "north_south:t14"
+   ]
+  },
+  {
+   "id": "later_three_030",
+   "name": "임춘길",
+   "hanja": "林春吉",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 918,
+   "role": "순군리. 반역을 꾀함",
+   "sources": [
+    "고려사 세가 태조 원년"
+   ]
+  },
+  {
+   "id": "later_three_031",
+   "name": "최응",
+   "hanja": "崔凝",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.choi",
+   "year": 918,
+   "role": "궁예의 한림랑. 왕건을 지킨 문신",
+   "sources": [
+    "고려사 열전 최응"
+   ],
+   "people": [
+    "north_south:t10"
+   ]
+  },
+  {
+   "id": "later_three_032",
+   "name": "유금필",
+   "hanja": "庾黔弼",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.yu",
+   "year": 920,
+   "role": "평주 사람. 후백제와의 싸움에서 활약",
+   "sources": [
+    "고려사 열전 유금필"
+   ],
+   "people": [
+    "north_south:t08"
+   ]
+  },
+  {
+   "id": "later_three_033",
+   "name": "박술희",
+   "hanja": "朴述熙",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.park",
+   "year": 920,
+   "role": "혜성군 사람. 혜종을 보호한 대광",
+   "sources": [
+    "고려사 열전 박술희"
+   ],
+   "people": [
+    "north_south:t09"
+   ]
+  },
+  {
+   "id": "later_three_034",
+   "name": "김락",
+   "hanja": "金樂",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 927,
+   "role": "공산 전투에서 신숭겸과 함께 전사",
+   "sources": [
+    "고려사 세가 태조 10년"
+   ],
+   "people": [
+    "north_south:t11"
+   ]
+  },
+  {
+   "id": "later_three_035",
+   "name": "견권",
+   "hanja": "堅權",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 920,
+   "role": "마군장군",
+   "sources": [
+    "고려사 열전 견권"
+   ]
+  },
+  {
+   "id": "later_three_036",
+   "name": "왕식렴",
+   "hanja": "王式廉",
+   "gender": "m",
+   "country": "taebong",
+   "surname": "taebong.wang",
+   "year": 945,
+   "role": "왕건의 사촌 아우. 서경을 지킴",
+   "sources": [
+    "고려사 열전 왕식렴"
+   ],
+   "people": [
+    "north_south:t12"
+   ]
+  },
+  {
+   "id": "later_three_037",
+   "name": "왕규",
+   "hanja": "王規",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 945,
+   "role": "광주 호족. 왕위를 노리다 죽음",
+   "sources": [
+    "고려사 열전 왕규"
+   ]
+  },
+  {
+   "id": "later_three_038",
+   "name": "최지몽",
+   "hanja": "崔知夢",
+   "gender": "m",
+   "country": "taebong",
+   "surname": null,
+   "year": 920,
+   "role": "영암 사람. 꿈을 풀어 왕건을 섬김",
+   "sources": [
+    "고려사 열전 최지몽"
+   ]
+  },
+  {
+   "id": "later_three_039",
+   "name": "유천궁",
+   "hanja": "柳天弓",
+   "gender": "m",
+   "country": "hojok",
+   "surname": "taebong.ryu",
+   "year": 900,
+   "role": "정주 호족. 신혜왕후의 아버지",
+   "sources": [
+    "고려사 후비전 신혜왕후"
+   ]
+  },
+  {
+   "id": "later_three_040",
+   "name": "유긍달",
+   "hanja": "劉兢達",
+   "gender": "m",
+   "country": "hojok",
+   "surname": "hojok.yu_chungju",
+   "year": 920,
+   "role": "충주 호족. 신명순성왕태후의 아버지",
+   "sources": [
+    "고려사 후비전 신명순성왕태후"
+   ],
+   "people": [
+    "north_south:s161"
+   ]
+  },
+  {
+   "id": "later_three_041",
+   "name": "오다련",
+   "hanja": "吳多憐",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 900,
+   "role": "나주 호족. 장화왕후의 아버지",
+   "sources": [
+    "고려사 후비전 장화왕후"
+   ],
+   "note": "고려사는 오다련군(吳多憐君)"
+  },
+  {
+   "id": "later_three_042",
+   "name": "황보제공",
+   "hanja": "皇甫悌恭",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 920,
+   "role": "황주 호족. 신정왕태후의 아버지",
+   "sources": [
+    "고려사 후비전 신정왕태후"
+   ]
+  },
+  {
+   "id": "later_three_043",
+   "name": "박수경",
+   "hanja": "朴守卿",
+   "gender": "m",
+   "country": "hojok",
+   "surname": "taebong.park",
+   "year": 925,
+   "role": "평주 호족. 개국공신",
+   "sources": [
+    "고려사 열전 박수경"
+   ],
+   "people": [
+    "north_south:t18"
+   ]
+  },
+  {
+   "id": "later_three_044",
+   "name": "박지윤",
+   "hanja": "朴遲胤",
+   "gender": "m",
+   "country": "hojok",
+   "surname": "taebong.park",
+   "year": 900,
+   "role": "평주 호족. 박수경의 아버지",
+   "sources": [
+    "고려사 열전 박수경"
+   ]
+  },
+  {
+   "id": "later_three_045",
+   "name": "김순식",
+   "hanja": "金順式",
+   "gender": "m",
+   "country": "hojok",
+   "surname": "hojok.kim_myeongju",
+   "year": 922,
+   "role": "명주 장군. 고려에 귀부해 왕씨 성을 받음",
+   "sources": [
+    "고려사 열전 왕순식"
+   ],
+   "alias": "왕순식(王順式)",
+   "people": [
+    "north_south:s160"
+   ]
+  },
+  {
+   "id": "later_three_046",
+   "name": "이총언",
+   "hanja": "李悤言",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 920,
+   "role": "벽진 장군. 왕건과 손잡음",
+   "sources": [
+    "고려사 열전 이총언"
+   ]
+  },
+  {
+   "id": "later_three_047",
+   "name": "홍술",
+   "hanja": "洪術",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 922,
+   "role": "진보성 장군. 고려에 귀부",
+   "sources": [
+    "고려사 세가 태조 5년"
+   ]
+  },
+  {
+   "id": "later_three_048",
+   "name": "선필",
+   "hanja": "善弼",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 930,
+   "role": "재암성 장군. 고려와 신라를 이어 줌",
+   "sources": [
+    "고려사 세가 태조 13년"
+   ]
+  },
+  {
+   "id": "later_three_049",
+   "name": "김선평",
+   "hanja": "金宣平",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 930,
+   "role": "고창군 성주. 병산 전투에서 왕건을 도움",
+   "sources": [
+    "고려사 세가 태조 13년"
+   ]
+  },
+  {
+   "id": "later_three_050",
+   "name": "권행",
+   "hanja": "權幸",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 930,
+   "role": "고창군 호족. 병산 전투에서 왕건을 도움",
+   "sources": [
+    "고려사 세가 태조 13년"
+   ],
+   "note": "본래 김씨였다가 권씨를 받았다는 안동 권씨 족보 전승"
+  },
+  {
+   "id": "later_three_051",
+   "name": "장길",
+   "hanja": "張吉",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 930,
+   "role": "고창군 호족. 병산 전투에서 왕건을 도움",
+   "sources": [
+    "고려사 세가 태조 13년"
+   ]
+  }
+ ]
+}

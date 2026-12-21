@@ -1,0 +1,1556 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "baekje_001",
+   "name": "온조왕",
+   "hanja": "溫祚王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": -18,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ]
+  },
+  {
+   "id": "baekje_002",
+   "name": "다루왕",
+   "hanja": "多婁王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 28,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 다루왕"
+   ]
+  },
+  {
+   "id": "baekje_003",
+   "name": "기루왕",
+   "hanja": "己婁王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 77,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 기루왕"
+   ]
+  },
+  {
+   "id": "baekje_004",
+   "name": "개루왕",
+   "hanja": "蓋婁王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 128,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 개루왕"
+   ]
+  },
+  {
+   "id": "baekje_005",
+   "name": "초고왕",
+   "hanja": "肖古王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 166,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 초고왕"
+   ]
+  },
+  {
+   "id": "baekje_006",
+   "name": "구수왕",
+   "hanja": "仇首王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 214,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 구수왕"
+   ]
+  },
+  {
+   "id": "baekje_007",
+   "name": "사반왕",
+   "hanja": "沙伴王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 234,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 사반왕"
+   ]
+  },
+  {
+   "id": "baekje_008",
+   "name": "고이왕",
+   "hanja": "古尒王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 234,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 고이왕"
+   ]
+  },
+  {
+   "id": "baekje_009",
+   "name": "책계왕",
+   "hanja": "責稽王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 286,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 책계왕"
+   ]
+  },
+  {
+   "id": "baekje_010",
+   "name": "분서왕",
+   "hanja": "汾西王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 298,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 분서왕"
+   ]
+  },
+  {
+   "id": "baekje_011",
+   "name": "비류왕",
+   "hanja": "比流王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 304,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 비류왕"
+   ]
+  },
+  {
+   "id": "baekje_012",
+   "name": "계왕",
+   "hanja": "契王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 344,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 계왕"
+   ]
+  },
+  {
+   "id": "baekje_013",
+   "name": "근초고왕",
+   "hanja": "近肖古王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 346,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 근초고왕"
+   ]
+  },
+  {
+   "id": "baekje_014",
+   "name": "근구수왕",
+   "hanja": "近仇首王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 375,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 근구수왕"
+   ],
+   "alias": "수(須)"
+  },
+  {
+   "id": "baekje_015",
+   "name": "침류왕",
+   "hanja": "枕流王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 384,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 침류왕"
+   ]
+  },
+  {
+   "id": "baekje_016",
+   "name": "진사왕",
+   "hanja": "辰斯王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 385,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 진사왕"
+   ]
+  },
+  {
+   "id": "baekje_017",
+   "name": "아신왕",
+   "hanja": "阿莘王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 392,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 아신왕"
+   ]
+  },
+  {
+   "id": "baekje_018",
+   "name": "전지왕",
+   "hanja": "腆支王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 405,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 전지왕"
+   ],
+   "alias": "여영(餘映)"
+  },
+  {
+   "id": "baekje_019",
+   "name": "구이신왕",
+   "hanja": "久尒辛王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 420,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 구이신왕"
+   ]
+  },
+  {
+   "id": "baekje_020",
+   "name": "비유왕",
+   "hanja": "毗有王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 427,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 비유왕"
+   ],
+   "alias": "여비(餘毗)"
+  },
+  {
+   "id": "baekje_021",
+   "name": "개로왕",
+   "hanja": "蓋鹵王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 455,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 개로왕"
+   ],
+   "alias": "경사(慶司)·여경(餘慶)"
+  },
+  {
+   "id": "baekje_022",
+   "name": "문주왕",
+   "hanja": "文周王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 475,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 문주왕"
+   ]
+  },
+  {
+   "id": "baekje_023",
+   "name": "삼근왕",
+   "hanja": "三斤王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 477,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 삼근왕"
+   ]
+  },
+  {
+   "id": "baekje_024",
+   "name": "동성왕",
+   "hanja": "東城王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 479,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 동성왕"
+   ],
+   "alias": "모대(牟大)"
+  },
+  {
+   "id": "baekje_025",
+   "name": "무령왕",
+   "hanja": "武寧王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 501,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 무령왕"
+   ],
+   "alias": "사마(斯麻)·여융(餘隆)"
+  },
+  {
+   "id": "baekje_026",
+   "name": "성왕",
+   "hanja": "聖王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 523,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 성왕"
+   ],
+   "alias": "명농(明襛)",
+   "people": [
+    "four_kingdoms:b01"
+   ]
+  },
+  {
+   "id": "baekje_027",
+   "name": "위덕왕",
+   "hanja": "威德王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 554,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 위덕왕"
+   ],
+   "alias": "창(昌)"
+  },
+  {
+   "id": "baekje_028",
+   "name": "혜왕",
+   "hanja": "惠王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 598,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 혜왕"
+   ],
+   "alias": "계(季)"
+  },
+  {
+   "id": "baekje_029",
+   "name": "법왕",
+   "hanja": "法王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 599,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 법왕"
+   ],
+   "alias": "선(宣)"
+  },
+  {
+   "id": "baekje_030",
+   "name": "무왕",
+   "hanja": "武王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 600,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 무왕"
+   ],
+   "alias": "장(璋)·서동"
+  },
+  {
+   "id": "baekje_031",
+   "name": "의자왕",
+   "hanja": "義慈王",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 641,
+   "role": "왕",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ]
+  },
+  {
+   "id": "baekje_032",
+   "name": "비류",
+   "hanja": "沸流",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": -18,
+   "role": "온조의 형. 미추홀에 자리 잡음",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ]
+  },
+  {
+   "id": "baekje_033",
+   "name": "오간",
+   "hanja": "烏干",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": -18,
+   "role": "온조와 함께 남하한 신하",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ]
+  },
+  {
+   "id": "baekje_034",
+   "name": "마려",
+   "hanja": "馬黎",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": -18,
+   "role": "온조와 함께 남하한 신하",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ]
+  },
+  {
+   "id": "baekje_035",
+   "name": "을음",
+   "hanja": "乙音",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": -10,
+   "role": "온조왕 때 우보. 왕의 족부",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ]
+  },
+  {
+   "id": "baekje_036",
+   "name": "해루",
+   "hanja": "解婁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.hae",
+   "year": 10,
+   "role": "온조왕 때 우보. 부여 사람",
+   "sources": [
+    "삼국사기 백제본기 온조왕"
+   ]
+  },
+  {
+   "id": "baekje_037",
+   "name": "흘우",
+   "hanja": "屹于",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 33,
+   "role": "다루왕 때 우보·좌보",
+   "sources": [
+    "삼국사기 백제본기 다루왕"
+   ]
+  },
+  {
+   "id": "baekje_038",
+   "name": "도미",
+   "hanja": "都彌",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 130,
+   "role": "아내의 절개로 이름난 평민",
+   "sources": [
+    "삼국사기 열전 도미"
+   ]
+  },
+  {
+   "id": "baekje_039",
+   "name": "도미의 아내",
+   "hanja": null,
+   "gender": "f",
+   "country": "baekje",
+   "surname": null,
+   "year": 130,
+   "role": "개루왕의 겁박을 피한 여인",
+   "sources": [
+    "삼국사기 열전 도미"
+   ],
+   "note": "이름이 전하지 않는다"
+  },
+  {
+   "id": "baekje_040",
+   "name": "막고해",
+   "hanja": "莫古解",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 369,
+   "role": "태자 근구수에게 멈출 때를 간한 장군",
+   "sources": [
+    "삼국사기 백제본기 근구수왕"
+   ]
+  },
+  {
+   "id": "baekje_041",
+   "name": "고흥",
+   "hanja": "高興",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.go",
+   "year": 375,
+   "role": "박사. 서기를 지음",
+   "sources": [
+    "삼국사기 백제본기 근초고왕 30년"
+   ]
+  },
+  {
+   "id": "baekje_042",
+   "name": "아직기",
+   "hanja": "阿直岐",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 404,
+   "role": "왜에 말을 가져가고 왕인을 천거",
+   "sources": [
+    "일본서기 오진기"
+   ],
+   "note": "고사기는 아지길사(阿知吉師)"
+  },
+  {
+   "id": "baekje_043",
+   "name": "왕인",
+   "hanja": "王仁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.wang",
+   "year": 405,
+   "role": "왜에 논어·천자문을 전한 박사",
+   "sources": [
+    "일본서기 오진기",
+    "고사기"
+   ],
+   "note": "고사기는 화이길사(和邇吉師)"
+  },
+  {
+   "id": "baekje_044",
+   "name": "마라난타",
+   "hanja": "摩羅難陁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 384,
+   "role": "동진에서 불교를 전한 승려",
+   "sources": [
+    "삼국사기 백제본기 침류왕"
+   ]
+  },
+  {
+   "id": "baekje_045",
+   "name": "진정",
+   "hanja": "眞淨",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jin",
+   "year": 346,
+   "role": "근초고왕 때 조정좌평",
+   "sources": [
+    "삼국사기 백제본기 근초고왕"
+   ]
+  },
+  {
+   "id": "baekje_046",
+   "name": "진고도",
+   "hanja": "眞高道",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jin",
+   "year": 385,
+   "role": "내신좌평. 진사왕의 외척",
+   "sources": [
+    "삼국사기 백제본기 진사왕"
+   ]
+  },
+  {
+   "id": "baekje_047",
+   "name": "진가모",
+   "hanja": "眞嘉謨",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jin",
+   "year": 389,
+   "role": "달솔. 고구려를 침",
+   "sources": [
+    "삼국사기 백제본기 진사왕"
+   ]
+  },
+  {
+   "id": "baekje_048",
+   "name": "진무",
+   "hanja": "眞武",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jin",
+   "year": 393,
+   "role": "좌장. 아신왕의 외삼촌",
+   "sources": [
+    "삼국사기 백제본기 아신왕"
+   ]
+  },
+  {
+   "id": "baekje_049",
+   "name": "해충",
+   "hanja": "解忠",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.hae",
+   "year": 405,
+   "role": "달솔. 전지왕을 맞아들임",
+   "sources": [
+    "삼국사기 백제본기 전지왕"
+   ]
+  },
+  {
+   "id": "baekje_050",
+   "name": "해수",
+   "hanja": "解須",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.hae",
+   "year": 407,
+   "role": "내법좌평",
+   "sources": [
+    "삼국사기 백제본기 전지왕"
+   ],
+   "people": [
+    "four_kingdoms:b32"
+   ]
+  },
+  {
+   "id": "baekje_051",
+   "name": "여신",
+   "hanja": "餘信",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 408,
+   "role": "상좌평",
+   "sources": [
+    "삼국사기 백제본기 전지왕"
+   ]
+  },
+  {
+   "id": "baekje_052",
+   "name": "곤지",
+   "hanja": "昆支",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 461,
+   "role": "개로왕의 아우. 왜에 머묾",
+   "sources": [
+    "삼국사기 백제본기 개로왕",
+    "일본서기 유랴쿠기"
+   ]
+  },
+  {
+   "id": "baekje_053",
+   "name": "조미걸취",
+   "hanja": "祖彌桀取",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jemi",
+   "year": 475,
+   "role": "문주와 함께 남쪽으로 간 신하",
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ]
+  },
+  {
+   "id": "baekje_054",
+   "name": "문주",
+   "hanja": "文周",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 475,
+   "role": "상좌평. 훗날 문주왕",
+   "sources": [
+    "삼국사기 백제본기 개로왕"
+   ]
+  },
+  {
+   "id": "baekje_055",
+   "name": "재증걸루",
+   "hanja": "再曾桀婁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jaejeung",
+   "year": 475,
+   "role": "고구려로 망명해 한성 함락에 앞장섬",
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ]
+  },
+  {
+   "id": "baekje_056",
+   "name": "고이만년",
+   "hanja": "古尒萬年",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.goi",
+   "year": 475,
+   "role": "고구려로 망명해 한성 함락에 앞장섬",
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ]
+  },
+  {
+   "id": "baekje_057",
+   "name": "해구",
+   "hanja": "解仇",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.hae",
+   "year": 476,
+   "role": "병관좌평. 문주왕을 시해",
+   "sources": [
+    "삼국사기 백제본기 문주왕",
+    "삼국사기 백제본기 삼근왕"
+   ]
+  },
+  {
+   "id": "baekje_058",
+   "name": "연신",
+   "hanja": "燕信",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.yeon",
+   "year": 478,
+   "role": "은솔. 해구와 반란 후 고구려로 달아남",
+   "sources": [
+    "삼국사기 백제본기 삼근왕"
+   ]
+  },
+  {
+   "id": "baekje_059",
+   "name": "진로",
+   "hanja": "眞老",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.jin",
+   "year": 478,
+   "role": "덕솔. 해구를 토벌. 동성왕 때 병관좌평",
+   "sources": [
+    "삼국사기 백제본기 삼근왕",
+    "삼국사기 백제본기 동성왕"
+   ]
+  },
+  {
+   "id": "baekje_060",
+   "name": "연돌",
+   "hanja": "燕突",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.yeon",
+   "year": 497,
+   "role": "달솔. 병관좌평",
+   "sources": [
+    "삼국사기 백제본기 동성왕"
+   ]
+  },
+  {
+   "id": "baekje_061",
+   "name": "백가",
+   "hanja": "苩加",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.baek",
+   "year": 501,
+   "role": "위사좌평. 동성왕을 시해",
+   "sources": [
+    "삼국사기 백제본기 동성왕",
+    "삼국사기 백제본기 무령왕"
+   ]
+  },
+  {
+   "id": "baekje_062",
+   "name": "연모",
+   "hanja": "燕謨",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.yeon",
+   "year": 529,
+   "role": "좌평. 고구려와 싸움",
+   "sources": [
+    "삼국사기 백제본기 성왕"
+   ]
+  },
+  {
+   "id": "baekje_063",
+   "name": "단양이",
+   "hanja": "段楊爾",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 513,
+   "role": "왜에 간 오경박사",
+   "sources": [
+    "일본서기 게이타이기"
+   ]
+  },
+  {
+   "id": "baekje_064",
+   "name": "고안무",
+   "hanja": "高安茂",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.go",
+   "year": 516,
+   "role": "왜에 간 오경박사",
+   "sources": [
+    "일본서기 게이타이기"
+   ]
+  },
+  {
+   "id": "baekje_065",
+   "name": "겸익",
+   "hanja": "謙益",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 526,
+   "role": "인도에서 율장을 가져온 승려",
+   "sources": [
+    "미륵불광사사적"
+   ],
+   "note": "조선 후기 기록에만 전한다",
+   "people": [
+    "four_kingdoms:b45"
+   ]
+  },
+  {
+   "id": "baekje_066",
+   "name": "노리사치계",
+   "hanja": "怒唎斯致契",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 552,
+   "role": "왜에 불상과 경론을 전한 달솔",
+   "sources": [
+    "일본서기 긴메이기"
+   ],
+   "people": [
+    "four_kingdoms:b04"
+   ]
+  },
+  {
+   "id": "baekje_067",
+   "name": "왕유귀",
+   "hanja": "王柳貴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.wang",
+   "year": 554,
+   "role": "오경박사",
+   "sources": [
+    "일본서기 긴메이기"
+   ]
+  },
+  {
+   "id": "baekje_068",
+   "name": "왕보손",
+   "hanja": "王保孫",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.wang",
+   "year": 554,
+   "role": "역박사",
+   "sources": [
+    "일본서기 긴메이기"
+   ]
+  },
+  {
+   "id": "baekje_069",
+   "name": "목라근자",
+   "hanja": "木羅斤資",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.mok",
+   "year": 369,
+   "role": "장군",
+   "sources": [
+    "일본서기 진구기"
+   ],
+   "note": "일본서기 기년은 120년 끌어내려 읽는 것이 보통"
+  },
+  {
+   "id": "baekje_070",
+   "name": "목만치",
+   "hanja": "木滿致",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.mok",
+   "year": 420,
+   "role": "목라근자의 아들. 국정을 잡음",
+   "sources": [
+    "일본서기 오진기"
+   ]
+  },
+  {
+   "id": "baekje_071",
+   "name": "목협만치",
+   "hanja": "木刕滿致",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.mok",
+   "year": 475,
+   "role": "문주와 함께 남쪽으로 간 신하",
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ],
+   "note": "목만치와 같은 사람으로 보는 설이 있다"
+  },
+  {
+   "id": "baekje_072",
+   "name": "목협문차",
+   "hanja": "木刕文次",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.mok",
+   "year": 544,
+   "role": "왜에 간 사신",
+   "sources": [
+    "일본서기 긴메이기"
+   ]
+  },
+  {
+   "id": "baekje_073",
+   "name": "아좌태자",
+   "hanja": "阿佐太子",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 597,
+   "role": "왜에 간 위덕왕의 아들",
+   "sources": [
+    "일본서기 스이코기"
+   ],
+   "people": [
+    "four_kingdoms:b33"
+   ]
+  },
+  {
+   "id": "baekje_074",
+   "name": "관륵",
+   "hanja": "觀勒",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 602,
+   "role": "왜에 역법·천문을 전한 승려",
+   "sources": [
+    "일본서기 스이코기"
+   ],
+   "people": [
+    "four_kingdoms:b35"
+   ]
+  },
+  {
+   "id": "baekje_075",
+   "name": "미마지",
+   "hanja": "味摩之",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 612,
+   "role": "왜에 기악을 전한 사람",
+   "sources": [
+    "일본서기 스이코기"
+   ]
+  },
+  {
+   "id": "baekje_076",
+   "name": "혜총",
+   "hanja": "惠聰",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 595,
+   "role": "왜에 간 승려",
+   "sources": [
+    "일본서기 스이코기"
+   ],
+   "people": [
+    "four_kingdoms:b34"
+   ]
+  },
+  {
+   "id": "baekje_077",
+   "name": "사택왕후",
+   "hanja": "沙乇王后",
+   "gender": "f",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 639,
+   "role": "무왕의 왕후. 사택적덕의 딸",
+   "sources": [
+    "미륵사지 서탑 사리봉영기"
+   ]
+  },
+  {
+   "id": "baekje_078",
+   "name": "사택적덕",
+   "hanja": "沙乇積德",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 630,
+   "role": "좌평",
+   "sources": [
+    "미륵사지 서탑 사리봉영기"
+   ],
+   "people": [
+    "four_kingdoms:b20"
+   ]
+  },
+  {
+   "id": "baekje_079",
+   "name": "사택지적",
+   "hanja": "砂宅智積",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 654,
+   "role": "대좌평. 사택지적비를 세움",
+   "sources": [
+    "사택지적비",
+    "일본서기 고교쿠기"
+   ],
+   "people": [
+    "four_kingdoms:b19"
+   ]
+  },
+  {
+   "id": "baekje_080",
+   "name": "사택천복",
+   "hanja": "沙宅千福",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 660,
+   "role": "대좌평. 당으로 끌려감",
+   "sources": [
+    "대당평백제국비명"
+   ],
+   "people": [
+    "four_kingdoms:b21"
+   ]
+  },
+  {
+   "id": "baekje_081",
+   "name": "교기",
+   "hanja": "翹岐",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 642,
+   "role": "의자왕의 조카 또는 아들. 왜에 머묾",
+   "sources": [
+    "일본서기 고교쿠기"
+   ]
+  },
+  {
+   "id": "baekje_082",
+   "name": "부여풍",
+   "hanja": "扶餘豊",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 661,
+   "role": "의자왕의 아들. 부흥군의 왕",
+   "sources": [
+    "일본서기 사이메이기",
+    "삼국사기 백제본기 의자왕"
+   ],
+   "alias": "풍장(豊璋)",
+   "people": [
+    "four_kingdoms:b13"
+   ]
+  },
+  {
+   "id": "baekje_083",
+   "name": "부여융",
+   "hanja": "扶餘隆",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 660,
+   "role": "의자왕의 태자",
+   "sources": [
+    "삼국사기 백제본기 의자왕",
+    "부여융 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:b14"
+   ]
+  },
+  {
+   "id": "baekje_084",
+   "name": "부여효",
+   "hanja": "扶餘孝",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 660,
+   "role": "의자왕의 아들",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b15"
+   ]
+  },
+  {
+   "id": "baekje_085",
+   "name": "부여태",
+   "hanja": "扶餘泰",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.buyeo",
+   "year": 660,
+   "role": "의자왕의 둘째 아들. 사비성에서 왕을 칭함",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b16"
+   ]
+  },
+  {
+   "id": "baekje_086",
+   "name": "은고",
+   "hanja": "恩古",
+   "gender": "f",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "의자왕의 왕비",
+   "sources": [
+    "일본서기 사이메이기"
+   ],
+   "people": [
+    "four_kingdoms:b39"
+   ]
+  },
+  {
+   "id": "baekje_087",
+   "name": "윤충",
+   "hanja": "允忠",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 642,
+   "role": "장군. 대야성을 함락",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b09"
+   ]
+  },
+  {
+   "id": "baekje_088",
+   "name": "의직",
+   "hanja": "義直",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 648,
+   "role": "좌평. 신라를 침",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b30"
+   ]
+  },
+  {
+   "id": "baekje_089",
+   "name": "성충",
+   "hanja": "成忠",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 656,
+   "role": "좌평. 옥에서 간언을 남기고 죽음",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b07"
+   ]
+  },
+  {
+   "id": "baekje_090",
+   "name": "흥수",
+   "hanja": "興首",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "좌평. 고마미지현에 귀양 중 계책을 올림",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b08"
+   ]
+  },
+  {
+   "id": "baekje_091",
+   "name": "계백",
+   "hanja": "階伯",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "달솔. 황산벌에서 전사",
+   "sources": [
+    "삼국사기 열전 계백"
+   ],
+   "people": [
+    "four_kingdoms:b10"
+   ]
+  },
+  {
+   "id": "baekje_092",
+   "name": "상영",
+   "hanja": "常永",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "좌평. 황산벌에서 사로잡힘",
+   "sources": [
+    "삼국사기 백제본기 의자왕",
+    "삼국사기 신라본기 무열왕 7년"
+   ],
+   "people": [
+    "four_kingdoms:b28"
+   ]
+  },
+  {
+   "id": "baekje_093",
+   "name": "충상",
+   "hanja": "忠常",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "좌평. 황산벌에서 사로잡힘",
+   "sources": [
+    "삼국사기 백제본기 의자왕",
+    "삼국사기 신라본기 무열왕 7년"
+   ],
+   "people": [
+    "four_kingdoms:b29"
+   ]
+  },
+  {
+   "id": "baekje_094",
+   "name": "임자",
+   "hanja": "任子",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 650,
+   "role": "좌평. 김유신과 몰래 통함",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:b36"
+   ]
+  },
+  {
+   "id": "baekje_095",
+   "name": "조미곤",
+   "hanja": "租未坤",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 650,
+   "role": "부산 현령. 백제에 잡혀 임자의 종이 됨",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ]
+  },
+  {
+   "id": "baekje_096",
+   "name": "흑치상지",
+   "hanja": "黑齒常之",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.heukchi",
+   "year": 660,
+   "role": "달솔. 임존성에서 부흥군을 일으킴. 훗날 당의 장수",
+   "sources": [
+    "삼국사기 열전 흑치상지",
+    "흑치상지 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:b12"
+   ]
+  },
+  {
+   "id": "baekje_097",
+   "name": "흑치준",
+   "hanja": "黑齒俊",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.heukchi",
+   "year": 690,
+   "role": "흑치상지의 아들",
+   "sources": [
+    "흑치준 묘지명"
+   ]
+  },
+  {
+   "id": "baekje_098",
+   "name": "사타상여",
+   "hanja": "沙吒相如",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 660,
+   "role": "흑치상지와 함께 부흥군을 일으킨 장수",
+   "sources": [
+    "삼국사기 열전 흑치상지"
+   ],
+   "note": "사타(沙吒)를 사택과 같은 성으로 보는 견해에 따름",
+   "people": [
+    "four_kingdoms:b25"
+   ]
+  },
+  {
+   "id": "baekje_099",
+   "name": "지수신",
+   "hanja": "遲受信",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 663,
+   "role": "임존성을 끝까지 지킨 장수",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b24"
+   ]
+  },
+  {
+   "id": "baekje_100",
+   "name": "도침",
+   "hanja": "道琛",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 661,
+   "role": "부흥군을 이끈 승려",
+   "sources": [
+    "삼국사기 백제본기 의자왕"
+   ],
+   "people": [
+    "four_kingdoms:b23"
+   ]
+  },
+  {
+   "id": "baekje_101",
+   "name": "귀실복신",
+   "hanja": "鬼室福信",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.gwisil",
+   "year": 661,
+   "role": "부흥군의 지도자",
+   "sources": [
+    "일본서기 사이메이기",
+    "삼국사기 백제본기 의자왕"
+   ],
+   "alias": "복신",
+   "people": [
+    "four_kingdoms:b11"
+   ]
+  },
+  {
+   "id": "baekje_102",
+   "name": "귀실집사",
+   "hanja": "鬼室集斯",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.gwisil",
+   "year": 665,
+   "role": "왜로 건너간 유민",
+   "sources": [
+    "일본서기 덴지기"
+   ],
+   "people": [
+    "four_kingdoms:b42"
+   ]
+  },
+  {
+   "id": "baekje_103",
+   "name": "예식진",
+   "hanja": "禰寔進",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.ye",
+   "year": 660,
+   "role": "웅진방령. 의자왕을 사로잡아 당에 항복",
+   "sources": [
+    "예식진 묘지명",
+    "삼국사기 백제본기 의자왕"
+   ],
+   "note": "삼국사기·당서의 '대장 예식'과 같은 사람으로 본다",
+   "people": [
+    "four_kingdoms:b26"
+   ]
+  },
+  {
+   "id": "baekje_104",
+   "name": "예군",
+   "hanja": "禰軍",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.ye",
+   "year": 660,
+   "role": "예식진의 형. 당의 사신으로 일본에 감",
+   "sources": [
+    "예군 묘지명",
+    "일본서기 덴지기"
+   ],
+   "people": [
+    "four_kingdoms:b27"
+   ]
+  },
+  {
+   "id": "baekje_105",
+   "name": "예소사",
+   "hanja": "禰素士",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.ye",
+   "year": 700,
+   "role": "예식진의 아들. 당의 장수",
+   "sources": [
+    "예소사 묘지명"
+   ]
+  },
+  {
+   "id": "baekje_106",
+   "name": "예인수",
+   "hanja": "禰仁秀",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.ye",
+   "year": 730,
+   "role": "예소사의 아들",
+   "sources": [
+    "예인수 묘지명"
+   ]
+  },
+  {
+   "id": "baekje_107",
+   "name": "난원경",
+   "hanja": "難元慶",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.nan",
+   "year": 700,
+   "role": "백제 유민. 당의 장수",
+   "sources": [
+    "난원경 묘지명"
+   ]
+  },
+  {
+   "id": "baekje_108",
+   "name": "답발춘초",
+   "hanja": "答㶱春初",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 665,
+   "role": "왜에 산성을 쌓은 병법가",
+   "sources": [
+    "일본서기 덴지기"
+   ],
+   "people": [
+    "four_kingdoms:b43"
+   ]
+  },
+  {
+   "id": "baekje_109",
+   "name": "억례복류",
+   "hanja": "憶禮福留",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 665,
+   "role": "왜에 산성을 쌓은 병법가",
+   "sources": [
+    "일본서기 덴지기"
+   ],
+   "people": [
+    "four_kingdoms:b44"
+   ]
+  }
+ ]
+}

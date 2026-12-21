@@ -1,0 +1,2941 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "silla_001",
+   "name": "혁거세거서간",
+   "hanja": "赫居世居西干",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": -57,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 혁거세"
+   ],
+   "alias": "박혁거세"
+  },
+  {
+   "id": "silla_002",
+   "name": "남해차차웅",
+   "hanja": "南解次次雄",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 4,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 남해"
+   ]
+  },
+  {
+   "id": "silla_003",
+   "name": "유리이사금",
+   "hanja": "儒理尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 24,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 유리 이사금"
+   ]
+  },
+  {
+   "id": "silla_004",
+   "name": "탈해이사금",
+   "hanja": "脫解尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 57,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 탈해 이사금"
+   ],
+   "alias": "석탈해"
+  },
+  {
+   "id": "silla_005",
+   "name": "파사이사금",
+   "hanja": "婆娑尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 80,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 파사 이사금"
+   ]
+  },
+  {
+   "id": "silla_006",
+   "name": "지마이사금",
+   "hanja": "祗摩尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 112,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 지마 이사금"
+   ]
+  },
+  {
+   "id": "silla_007",
+   "name": "일성이사금",
+   "hanja": "逸聖尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 134,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 일성 이사금"
+   ]
+  },
+  {
+   "id": "silla_008",
+   "name": "아달라이사금",
+   "hanja": "阿達羅尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 154,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 아달라 이사금"
+   ]
+  },
+  {
+   "id": "silla_009",
+   "name": "벌휴이사금",
+   "hanja": "伐休尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 184,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 벌휴 이사금"
+   ]
+  },
+  {
+   "id": "silla_010",
+   "name": "내해이사금",
+   "hanja": "奈解尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 196,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 내해 이사금"
+   ]
+  },
+  {
+   "id": "silla_011",
+   "name": "조분이사금",
+   "hanja": "助賁尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 230,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 조분 이사금"
+   ]
+  },
+  {
+   "id": "silla_012",
+   "name": "첨해이사금",
+   "hanja": "沾解尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 247,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 첨해 이사금"
+   ]
+  },
+  {
+   "id": "silla_013",
+   "name": "미추이사금",
+   "hanja": "味鄒尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 262,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 미추 이사금"
+   ]
+  },
+  {
+   "id": "silla_014",
+   "name": "유례이사금",
+   "hanja": "儒禮尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 284,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 유례 이사금"
+   ]
+  },
+  {
+   "id": "silla_015",
+   "name": "기림이사금",
+   "hanja": "基臨尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 298,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 기림 이사금"
+   ]
+  },
+  {
+   "id": "silla_016",
+   "name": "흘해이사금",
+   "hanja": "訖解尼師今",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 310,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 흘해 이사금"
+   ]
+  },
+  {
+   "id": "silla_017",
+   "name": "내물마립간",
+   "hanja": "奈勿麻立干",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 356,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 내물 마립간"
+   ]
+  },
+  {
+   "id": "silla_018",
+   "name": "실성마립간",
+   "hanja": "實聖麻立干",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 402,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 실성 마립간"
+   ]
+  },
+  {
+   "id": "silla_019",
+   "name": "눌지마립간",
+   "hanja": "訥祇麻立干",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 417,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 눌지 마립간"
+   ]
+  },
+  {
+   "id": "silla_020",
+   "name": "자비마립간",
+   "hanja": "慈悲麻立干",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 458,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 자비 마립간"
+   ]
+  },
+  {
+   "id": "silla_021",
+   "name": "소지마립간",
+   "hanja": "炤知麻立干",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 479,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 소지 마립간"
+   ]
+  },
+  {
+   "id": "silla_022",
+   "name": "지증왕",
+   "hanja": "智證王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 500,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 지증왕"
+   ]
+  },
+  {
+   "id": "silla_023",
+   "name": "법흥왕",
+   "hanja": "法興王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 514,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 법흥왕"
+   ],
+   "alias": "원종(原宗)"
+  },
+  {
+   "id": "silla_024",
+   "name": "진흥왕",
+   "hanja": "眞興王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 540,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 진흥왕"
+   ],
+   "alias": "삼맥종(彡麥宗)",
+   "people": [
+    "four_kingdoms:s01"
+   ]
+  },
+  {
+   "id": "silla_025",
+   "name": "진지왕",
+   "hanja": "眞智王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 576,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 진지왕"
+   ],
+   "alias": "사륜(舍輪)",
+   "people": [
+    "four_kingdoms:s16"
+   ]
+  },
+  {
+   "id": "silla_026",
+   "name": "진평왕",
+   "hanja": "眞平王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 579,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 진평왕"
+   ],
+   "alias": "백정(白淨)",
+   "people": [
+    "four_kingdoms:s17"
+   ]
+  },
+  {
+   "id": "silla_027",
+   "name": "선덕여왕",
+   "hanja": "善德女王",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 632,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 선덕여왕"
+   ],
+   "alias": "덕만(德曼)",
+   "people": [
+    "four_kingdoms:s08"
+   ]
+  },
+  {
+   "id": "silla_028",
+   "name": "진덕여왕",
+   "hanja": "眞德女王",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 647,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 진덕여왕"
+   ],
+   "alias": "승만(勝曼)",
+   "people": [
+    "four_kingdoms:s19"
+   ]
+  },
+  {
+   "id": "silla_029",
+   "name": "태종무열왕",
+   "hanja": "太宗武烈王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 654,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 태종무열왕"
+   ],
+   "alias": "김춘추(金春秋)",
+   "people": [
+    "four_kingdoms:s10"
+   ]
+  },
+  {
+   "id": "silla_030",
+   "name": "문무왕",
+   "hanja": "文武王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 661,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 문무왕"
+   ],
+   "alias": "법민(法敏)"
+  },
+  {
+   "id": "silla_031",
+   "name": "신문왕",
+   "hanja": "神文王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 681,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 신문왕"
+   ],
+   "alias": "정명(政明)"
+  },
+  {
+   "id": "silla_032",
+   "name": "효소왕",
+   "hanja": "孝昭王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 692,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 효소왕"
+   ],
+   "people": [
+    "north_south:s101"
+   ]
+  },
+  {
+   "id": "silla_033",
+   "name": "성덕왕",
+   "hanja": "聖德王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 702,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 성덕왕"
+   ],
+   "people": [
+    "north_south:s102"
+   ]
+  },
+  {
+   "id": "silla_034",
+   "name": "효성왕",
+   "hanja": "孝成王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 737,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 효성왕"
+   ],
+   "people": [
+    "north_south:s103"
+   ]
+  },
+  {
+   "id": "silla_035",
+   "name": "경덕왕",
+   "hanja": "景德王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 742,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 경덕왕"
+   ],
+   "people": [
+    "north_south:s104"
+   ]
+  },
+  {
+   "id": "silla_036",
+   "name": "혜공왕",
+   "hanja": "惠恭王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 765,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 혜공왕"
+   ],
+   "people": [
+    "north_south:s105"
+   ]
+  },
+  {
+   "id": "silla_037",
+   "name": "선덕왕",
+   "hanja": "宣德王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 780,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 선덕왕"
+   ],
+   "alias": "김양상(金良相)",
+   "people": [
+    "north_south:s107"
+   ]
+  },
+  {
+   "id": "silla_038",
+   "name": "원성왕",
+   "hanja": "元聖王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 785,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 원성왕"
+   ],
+   "alias": "김경신(金敬信)",
+   "people": [
+    "north_south:s108"
+   ]
+  },
+  {
+   "id": "silla_039",
+   "name": "소성왕",
+   "hanja": "昭聖王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 799,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 소성왕"
+   ]
+  },
+  {
+   "id": "silla_040",
+   "name": "애장왕",
+   "hanja": "哀莊王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 800,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 애장왕"
+   ],
+   "people": [
+    "north_south:s112"
+   ]
+  },
+  {
+   "id": "silla_041",
+   "name": "헌덕왕",
+   "hanja": "憲德王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 809,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 헌덕왕"
+   ],
+   "alias": "김언승(金彦昇)",
+   "people": [
+    "north_south:s113"
+   ]
+  },
+  {
+   "id": "silla_042",
+   "name": "흥덕왕",
+   "hanja": "興德王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 826,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 흥덕왕"
+   ]
+  },
+  {
+   "id": "silla_043",
+   "name": "희강왕",
+   "hanja": "僖康王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 836,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 희강왕"
+   ],
+   "alias": "김제륭(金悌隆)",
+   "people": [
+    "north_south:s119"
+   ]
+  },
+  {
+   "id": "silla_044",
+   "name": "민애왕",
+   "hanja": "閔哀王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 838,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 민애왕"
+   ],
+   "alias": "김명(金明)",
+   "people": [
+    "north_south:s118"
+   ]
+  },
+  {
+   "id": "silla_045",
+   "name": "신무왕",
+   "hanja": "神武王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 839,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 신무왕"
+   ],
+   "alias": "김우징(金祐徵)",
+   "people": [
+    "north_south:s116"
+   ]
+  },
+  {
+   "id": "silla_046",
+   "name": "문성왕",
+   "hanja": "文聖王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 839,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 문성왕"
+   ]
+  },
+  {
+   "id": "silla_047",
+   "name": "헌안왕",
+   "hanja": "憲安王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 857,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 헌안왕"
+   ]
+  },
+  {
+   "id": "silla_048",
+   "name": "경문왕",
+   "hanja": "景文王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 861,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 경문왕"
+   ],
+   "alias": "김응렴(金膺廉)",
+   "people": [
+    "north_south:s124"
+   ]
+  },
+  {
+   "id": "silla_049",
+   "name": "헌강왕",
+   "hanja": "憲康王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 875,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 헌강왕"
+   ],
+   "people": [
+    "north_south:s125"
+   ]
+  },
+  {
+   "id": "silla_050",
+   "name": "정강왕",
+   "hanja": "定康王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 886,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 정강왕"
+   ]
+  },
+  {
+   "id": "silla_051",
+   "name": "진성여왕",
+   "hanja": "眞聖女王",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 887,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 진성여왕"
+   ],
+   "alias": "만(曼)",
+   "people": [
+    "north_south:s126"
+   ]
+  },
+  {
+   "id": "silla_052",
+   "name": "효공왕",
+   "hanja": "孝恭王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 897,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 효공왕"
+   ],
+   "people": [
+    "north_south:s128"
+   ]
+  },
+  {
+   "id": "silla_053",
+   "name": "신덕왕",
+   "hanja": "神德王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 912,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 신덕왕"
+   ],
+   "alias": "박경휘(朴景暉)",
+   "people": [
+    "north_south:s129"
+   ]
+  },
+  {
+   "id": "silla_054",
+   "name": "경명왕",
+   "hanja": "景明王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 917,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 경명왕"
+   ]
+  },
+  {
+   "id": "silla_055",
+   "name": "경애왕",
+   "hanja": "景哀王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 924,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 경애왕"
+   ]
+  },
+  {
+   "id": "silla_056",
+   "name": "경순왕",
+   "hanja": "敬順王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 927,
+   "role": "왕",
+   "sources": [
+    "삼국사기 신라본기 경순왕"
+   ],
+   "alias": "김부(金傅)",
+   "people": [
+    "north_south:s132"
+   ]
+  },
+  {
+   "id": "silla_057",
+   "name": "알영",
+   "hanja": "閼英",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": -53,
+   "role": "혁거세의 왕비",
+   "sources": [
+    "삼국사기 신라본기 혁거세거서간",
+    "삼국유사 기이 신라시조 혁거세왕"
+   ]
+  },
+  {
+   "id": "silla_058",
+   "name": "호공",
+   "hanja": "瓠公",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": -20,
+   "role": "왜에서 왔다는 대보",
+   "sources": [
+    "삼국사기 신라본기 혁거세거서간",
+    "삼국사기 신라본기 탈해이사금"
+   ]
+  },
+  {
+   "id": "silla_059",
+   "name": "알평",
+   "hanja": "謁平",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.i",
+   "year": -69,
+   "role": "6촌장. 알천 양산촌",
+   "sources": [
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_060",
+   "name": "소벌도리",
+   "hanja": "蘇伐都利",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.choi",
+   "year": -69,
+   "role": "6촌장. 돌산 고허촌",
+   "sources": [
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_061",
+   "name": "구례마",
+   "hanja": "俱禮馬",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.son",
+   "year": -69,
+   "role": "6촌장. 무산 대수촌",
+   "sources": [
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_062",
+   "name": "지백호",
+   "hanja": "智伯虎",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.jeong",
+   "year": -69,
+   "role": "6촌장. 취산 진지촌",
+   "sources": [
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_063",
+   "name": "지타",
+   "hanja": "祗沱",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.bae",
+   "year": -69,
+   "role": "6촌장. 금산 가리촌",
+   "sources": [
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_064",
+   "name": "호진",
+   "hanja": "虎珍",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": -69,
+   "role": "6촌장. 명활산 고야촌",
+   "sources": [
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_065",
+   "name": "김알지",
+   "hanja": "金閼智",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 65,
+   "role": "계림에서 나온 김씨의 시조",
+   "sources": [
+    "삼국사기 신라본기 탈해이사금 9년",
+    "삼국유사 기이 김알지 탈해왕대"
+   ]
+  },
+  {
+   "id": "silla_066",
+   "name": "석우로",
+   "hanja": "昔于老",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seok",
+   "year": 249,
+   "role": "내해이사금의 아들. 왜 사신에게 죽음",
+   "sources": [
+    "삼국사기 열전 석우로"
+   ]
+  },
+  {
+   "id": "silla_067",
+   "name": "박제상",
+   "hanja": "朴堤上",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 418,
+   "role": "왕제를 구하고 왜에서 죽음",
+   "sources": [
+    "삼국사기 열전 박제상",
+    "삼국유사 기이 내물왕 김제상"
+   ],
+   "note": "삼국유사는 김제상"
+  },
+  {
+   "id": "silla_068",
+   "name": "미사흔",
+   "hanja": "未斯欣",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 402,
+   "role": "내물왕의 아들. 왜에 볼모",
+   "sources": [
+    "삼국사기 신라본기 실성 마립간",
+    "삼국사기 열전 박제상"
+   ]
+  },
+  {
+   "id": "silla_069",
+   "name": "복호",
+   "hanja": "卜好",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 412,
+   "role": "내물왕의 아들. 고구려에 볼모",
+   "sources": [
+    "삼국사기 신라본기 실성 마립간",
+    "삼국사기 열전 박제상"
+   ],
+   "alias": "보해(寶海)"
+  },
+  {
+   "id": "silla_070",
+   "name": "백결선생",
+   "hanja": "百結先生",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 460,
+   "role": "가난 속에 방아타령을 지은 사람",
+   "sources": [
+    "삼국사기 열전 백결선생"
+   ]
+  },
+  {
+   "id": "silla_071",
+   "name": "이사부",
+   "hanja": "異斯夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 512,
+   "role": "우산국을 정복하고 가야를 친 장군",
+   "sources": [
+    "삼국사기 열전 이사부",
+    "삼국사기 신라본기 지증왕"
+   ],
+   "alias": "태종(苔宗)",
+   "people": [
+    "four_kingdoms:s03"
+   ]
+  },
+  {
+   "id": "silla_072",
+   "name": "철부",
+   "hanja": "哲夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 531,
+   "role": "첫 상대등",
+   "sources": [
+    "삼국사기 신라본기 법흥왕 18년"
+   ]
+  },
+  {
+   "id": "silla_073",
+   "name": "이차돈",
+   "hanja": "異次頓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 527,
+   "role": "불교 공인을 위해 순교",
+   "sources": [
+    "삼국사기 신라본기 법흥왕 15년",
+    "삼국유사 흥법 원종흥법 염촉멸신"
+   ],
+   "alias": "염촉(厭髑)"
+  },
+  {
+   "id": "silla_074",
+   "name": "지소부인",
+   "hanja": "只召夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 540,
+   "role": "법흥왕의 딸. 진흥왕의 어머니로 섭정",
+   "sources": [
+    "삼국사기 신라본기 진흥왕"
+   ]
+  },
+  {
+   "id": "silla_075",
+   "name": "거칠부",
+   "hanja": "居柒夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 545,
+   "role": "국사를 편찬하고 고구려 땅을 빼앗은 재상",
+   "sources": [
+    "삼국사기 열전 거칠부"
+   ],
+   "people": [
+    "four_kingdoms:s02"
+   ]
+  },
+  {
+   "id": "silla_076",
+   "name": "사다함",
+   "hanja": "斯多含",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 562,
+   "role": "대가야 정벌에 공을 세운 화랑",
+   "sources": [
+    "삼국사기 열전 사다함"
+   ],
+   "people": [
+    "four_kingdoms:s06"
+   ]
+  },
+  {
+   "id": "silla_077",
+   "name": "무관랑",
+   "hanja": "武官郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 562,
+   "role": "사다함의 벗",
+   "sources": [
+    "삼국사기 열전 사다함"
+   ]
+  },
+  {
+   "id": "silla_078",
+   "name": "노리부",
+   "hanja": "弩里夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 579,
+   "role": "상대등",
+   "sources": [
+    "삼국사기 신라본기 진평왕"
+   ],
+   "people": [
+    "four_kingdoms:s05"
+   ]
+  },
+  {
+   "id": "silla_079",
+   "name": "김후직",
+   "hanja": "金后稷",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 590,
+   "role": "사냥에 빠진 진평왕에게 무덤에서까지 간함",
+   "sources": [
+    "삼국사기 열전 김후직"
+   ],
+   "people": [
+    "four_kingdoms:s54"
+   ]
+  },
+  {
+   "id": "silla_080",
+   "name": "원광",
+   "hanja": "圓光",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "세속오계를 준 승려",
+   "sources": [
+    "삼국사기 열전 귀산",
+    "삼국유사 의해 원광서학"
+   ],
+   "people": [
+    "four_kingdoms:s48"
+   ]
+  },
+  {
+   "id": "silla_081",
+   "name": "귀산",
+   "hanja": "貴山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "아막성 전투에서 전사한 사량부 사람",
+   "sources": [
+    "삼국사기 열전 귀산"
+   ],
+   "people": [
+    "four_kingdoms:s46"
+   ]
+  },
+  {
+   "id": "silla_082",
+   "name": "추항",
+   "hanja": "箒項",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "귀산과 함께 전사",
+   "sources": [
+    "삼국사기 열전 귀산"
+   ],
+   "people": [
+    "four_kingdoms:s47"
+   ]
+  },
+  {
+   "id": "silla_083",
+   "name": "천명부인",
+   "hanja": "天明夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 600,
+   "role": "진평왕의 딸. 김춘추의 어머니",
+   "sources": [
+    "삼국사기 신라본기 태종무열왕"
+   ]
+  },
+  {
+   "id": "silla_084",
+   "name": "김용춘",
+   "hanja": "金龍春",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 600,
+   "role": "진지왕의 아들. 김춘추의 아버지",
+   "sources": [
+    "삼국사기 신라본기 태종무열왕"
+   ],
+   "people": [
+    "four_kingdoms:s20"
+   ]
+  },
+  {
+   "id": "silla_085",
+   "name": "마야부인",
+   "hanja": "摩耶夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 580,
+   "role": "진평왕의 왕비",
+   "sources": [
+    "삼국사기 신라본기 진평왕"
+   ]
+  },
+  {
+   "id": "silla_086",
+   "name": "선화공주",
+   "hanja": "善花公主",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "진평왕의 딸. 서동과 혼인",
+   "sources": [
+    "삼국유사 기이 무왕"
+   ],
+   "note": "삼국유사 설화. 사리봉영기의 왕후는 사택씨"
+  },
+  {
+   "id": "silla_087",
+   "name": "찬덕",
+   "hanja": "讚德",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 611,
+   "role": "가잠성에서 백제군을 막다 죽은 현령",
+   "sources": [
+    "삼국사기 열전 해론"
+   ],
+   "people": [
+    "four_kingdoms:s44"
+   ]
+  },
+  {
+   "id": "silla_088",
+   "name": "해론",
+   "hanja": "奚論",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 618,
+   "role": "찬덕의 아들. 가잠성에서 전사",
+   "sources": [
+    "삼국사기 열전 해론"
+   ],
+   "people": [
+    "four_kingdoms:s45"
+   ]
+  },
+  {
+   "id": "silla_089",
+   "name": "눌최",
+   "hanja": "訥催",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 624,
+   "role": "앵잠성에서 전사",
+   "sources": [
+    "삼국사기 열전 눌최"
+   ],
+   "people": [
+    "four_kingdoms:s43"
+   ]
+  },
+  {
+   "id": "silla_090",
+   "name": "설계두",
+   "hanja": "薛罽頭",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 645,
+   "role": "당에 건너가 고구려 원정에서 전사",
+   "sources": [
+    "삼국사기 열전 설계두"
+   ]
+  },
+  {
+   "id": "silla_091",
+   "name": "을제",
+   "hanja": "乙祭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 632,
+   "role": "선덕여왕 즉위 때 국정을 맡은 대신",
+   "sources": [
+    "삼국사기 신라본기 선덕왕"
+   ],
+   "people": [
+    "four_kingdoms:s59"
+   ]
+  },
+  {
+   "id": "silla_092",
+   "name": "수품",
+   "hanja": "水品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 636,
+   "role": "상대등",
+   "sources": [
+    "삼국사기 신라본기 선덕왕"
+   ],
+   "people": [
+    "four_kingdoms:s60"
+   ]
+  },
+  {
+   "id": "silla_093",
+   "name": "자장",
+   "hanja": "慈藏",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 643,
+   "role": "황룡사 구층탑을 세우게 한 승려",
+   "sources": [
+    "삼국유사 의해 자장정율"
+   ],
+   "people": [
+    "four_kingdoms:s49"
+   ]
+  },
+  {
+   "id": "silla_094",
+   "name": "김품석",
+   "hanja": "金品釋",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 642,
+   "role": "대야성 도독. 백제에 죽음",
+   "sources": [
+    "삼국사기 신라본기 선덕왕 11년",
+    "삼국사기 열전 죽죽"
+   ],
+   "people": [
+    "four_kingdoms:s12"
+   ]
+  },
+  {
+   "id": "silla_095",
+   "name": "고타소",
+   "hanja": "古陀炤",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 642,
+   "role": "김춘추의 딸. 김품석의 아내",
+   "sources": [
+    "삼국사기 신라본기 선덕왕 11년"
+   ],
+   "people": [
+    "four_kingdoms:s34"
+   ]
+  },
+  {
+   "id": "silla_096",
+   "name": "죽죽",
+   "hanja": "竹竹",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 642,
+   "role": "대야성에서 끝까지 싸워 죽음",
+   "sources": [
+    "삼국사기 열전 죽죽"
+   ],
+   "people": [
+    "four_kingdoms:s65"
+   ]
+  },
+  {
+   "id": "silla_097",
+   "name": "비담",
+   "hanja": "毗曇",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "상대등. 반란",
+   "sources": [
+    "삼국사기 신라본기 선덕왕 16년",
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:s55"
+   ]
+  },
+  {
+   "id": "silla_098",
+   "name": "염종",
+   "hanja": "廉宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "비담과 함께 반란",
+   "sources": [
+    "삼국사기 신라본기 선덕왕 16년"
+   ],
+   "people": [
+    "four_kingdoms:s56"
+   ]
+  },
+  {
+   "id": "silla_099",
+   "name": "알천",
+   "hanja": "閼川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "상대등. 김춘추에게 왕위를 양보",
+   "sources": [
+    "삼국사기 신라본기 진덕왕"
+   ],
+   "people": [
+    "four_kingdoms:s11"
+   ]
+  },
+  {
+   "id": "silla_100",
+   "name": "김서현",
+   "hanja": "金舒玄",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 629,
+   "role": "가야계. 김유신의 아버지",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:s07"
+   ]
+  },
+  {
+   "id": "silla_101",
+   "name": "만명부인",
+   "hanja": "萬明夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 595,
+   "role": "김서현의 아내. 김유신의 어머니",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:s28"
+   ]
+  },
+  {
+   "id": "silla_102",
+   "name": "김유신",
+   "hanja": "金庾信",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 629,
+   "role": "태대각간. 삼국통일의 장수",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:s09"
+   ]
+  },
+  {
+   "id": "silla_103",
+   "name": "김흠순",
+   "hanja": "金欽純",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 660,
+   "role": "김유신의 아우. 황산벌 전투",
+   "sources": [
+    "삼국사기 열전 김유신",
+    "삼국사기 신라본기 태종무열왕 7년"
+   ],
+   "alias": "흠춘(欽春)",
+   "people": [
+    "four_kingdoms:s23"
+   ]
+  },
+  {
+   "id": "silla_104",
+   "name": "보희",
+   "hanja": "寶姬",
+   "gender": "f",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 620,
+   "role": "김유신의 누이",
+   "sources": [
+    "삼국유사 기이 태종춘추공"
+   ]
+  },
+  {
+   "id": "silla_105",
+   "name": "문희",
+   "hanja": "文姬",
+   "gender": "f",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 625,
+   "role": "김유신의 누이. 김춘추의 왕비 문명왕후",
+   "sources": [
+    "삼국유사 기이 태종춘추공",
+    "삼국사기 신라본기 태종무열왕"
+   ]
+  },
+  {
+   "id": "silla_106",
+   "name": "지소",
+   "hanja": "智炤",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 655,
+   "role": "무열왕의 딸. 김유신의 아내",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "note": "법흥왕의 딸 지소부인과 다른 사람"
+  },
+  {
+   "id": "silla_107",
+   "name": "반굴",
+   "hanja": "盤屈",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 660,
+   "role": "김흠순의 아들. 황산벌에서 전사",
+   "sources": [
+    "삼국사기 열전 김영윤",
+    "삼국사기 신라본기 태종무열왕 7년"
+   ]
+  },
+  {
+   "id": "silla_108",
+   "name": "김영윤",
+   "hanja": "金令胤",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 684,
+   "role": "반굴의 아들. 보덕국 반란 진압 중 전사",
+   "sources": [
+    "삼국사기 열전 김영윤"
+   ],
+   "people": [
+    "four_kingdoms:s25"
+   ]
+  },
+  {
+   "id": "silla_109",
+   "name": "품일",
+   "hanja": "品日",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "장군. 관창의 아버지",
+   "sources": [
+    "삼국사기 신라본기 태종무열왕 7년",
+    "삼국사기 열전 관창"
+   ],
+   "people": [
+    "four_kingdoms:s36"
+   ]
+  },
+  {
+   "id": "silla_110",
+   "name": "관창",
+   "hanja": "官昌",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "황산벌에서 전사한 화랑",
+   "sources": [
+    "삼국사기 열전 관창"
+   ],
+   "people": [
+    "four_kingdoms:s15"
+   ]
+  },
+  {
+   "id": "silla_111",
+   "name": "김삼광",
+   "hanja": "金三光",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 665,
+   "role": "김유신의 맏아들",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:s29"
+   ]
+  },
+  {
+   "id": "silla_112",
+   "name": "김원술",
+   "hanja": "金元述",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 672,
+   "role": "김유신의 아들. 석문 전투 뒤 버림받음",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "four_kingdoms:s30"
+   ]
+  },
+  {
+   "id": "silla_113",
+   "name": "김윤중",
+   "hanja": "金允中",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 735,
+   "role": "김유신의 적손",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "north_south:s136"
+   ]
+  },
+  {
+   "id": "silla_114",
+   "name": "김암",
+   "hanja": "金巖",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 770,
+   "role": "김유신의 현손. 병법과 둔갑술",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ],
+   "people": [
+    "north_south:s137"
+   ]
+  },
+  {
+   "id": "silla_115",
+   "name": "김장청",
+   "hanja": "金長淸",
+   "gender": "m",
+   "country": "silla",
+   "surname": "gaya.kim",
+   "year": 770,
+   "role": "김유신의 현손. 김유신 행록을 지음",
+   "sources": [
+    "삼국사기 열전 김유신"
+   ]
+  },
+  {
+   "id": "silla_116",
+   "name": "김인문",
+   "hanja": "金仁問",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 651,
+   "role": "무열왕의 아들. 당에서 오래 머문 외교관",
+   "sources": [
+    "삼국사기 열전 김인문"
+   ],
+   "people": [
+    "four_kingdoms:s13"
+   ]
+  },
+  {
+   "id": "silla_117",
+   "name": "김문왕",
+   "hanja": "金文王",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 648,
+   "role": "무열왕의 아들",
+   "sources": [
+    "삼국사기 신라본기 진덕왕",
+    "삼국사기 신라본기 태종무열왕"
+   ],
+   "people": [
+    "four_kingdoms:s31"
+   ]
+  },
+  {
+   "id": "silla_118",
+   "name": "김양도",
+   "hanja": "金良圖",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 668,
+   "role": "대아찬. 당에 갇혀 죽음",
+   "sources": [
+    "삼국사기 열전 김양도",
+    "삼국사기 신라본기 문무왕"
+   ],
+   "people": [
+    "four_kingdoms:s62"
+   ]
+  },
+  {
+   "id": "silla_119",
+   "name": "김흠운",
+   "hanja": "金歆運",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 655,
+   "role": "양산 아래에서 백제와 싸워 전사",
+   "sources": [
+    "삼국사기 열전 김흠운"
+   ],
+   "people": [
+    "four_kingdoms:s41"
+   ]
+  },
+  {
+   "id": "silla_120",
+   "name": "비령자",
+   "hanja": "丕寧子",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "무산성 아래에서 전사",
+   "sources": [
+    "삼국사기 열전 비령자"
+   ]
+  },
+  {
+   "id": "silla_121",
+   "name": "거진",
+   "hanja": "擧眞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "비령자의 아들. 아버지를 따라 전사",
+   "sources": [
+    "삼국사기 열전 비령자"
+   ]
+  },
+  {
+   "id": "silla_122",
+   "name": "합절",
+   "hanja": "合節",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "비령자의 종. 함께 전사",
+   "sources": [
+    "삼국사기 열전 비령자"
+   ]
+  },
+  {
+   "id": "silla_123",
+   "name": "필부",
+   "hanja": "匹夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "칠중성을 지키다 전사",
+   "sources": [
+    "삼국사기 열전 필부"
+   ],
+   "people": [
+    "four_kingdoms:s42"
+   ]
+  },
+  {
+   "id": "silla_124",
+   "name": "소나",
+   "hanja": "素那",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 675,
+   "role": "아달성에서 전사",
+   "sources": [
+    "삼국사기 열전 소나"
+   ],
+   "people": [
+    "four_kingdoms:s68"
+   ]
+  },
+  {
+   "id": "silla_125",
+   "name": "심나",
+   "hanja": "沈那",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "소나의 아버지. 용맹으로 이름남",
+   "sources": [
+    "삼국사기 열전 소나"
+   ],
+   "people": [
+    "four_kingdoms:s67"
+   ]
+  },
+  {
+   "id": "silla_126",
+   "name": "김천존",
+   "hanja": "金天存",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 660,
+   "role": "장군",
+   "sources": [
+    "삼국사기 신라본기 태종무열왕",
+    "삼국사기 신라본기 문무왕"
+   ],
+   "people": [
+    "four_kingdoms:s38"
+   ]
+  },
+  {
+   "id": "silla_127",
+   "name": "죽지",
+   "hanja": "竹旨",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 650,
+   "role": "화랑. 대각간",
+   "sources": [
+    "삼국사기 신라본기 진덕왕",
+    "삼국유사 기이 효소왕대 죽지랑"
+   ],
+   "alias": "죽만(竹曼)"
+  },
+  {
+   "id": "silla_128",
+   "name": "득오",
+   "hanja": "得烏",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 692,
+   "role": "죽지랑의 낭도. 모죽지랑가",
+   "sources": [
+    "삼국유사 기이 효소왕대 죽지랑"
+   ]
+  },
+  {
+   "id": "silla_129",
+   "name": "김군관",
+   "hanja": "金軍官",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 681,
+   "role": "병부령. 김흠돌 난에 연루되어 죽음",
+   "sources": [
+    "삼국사기 신라본기 신문왕"
+   ],
+   "people": [
+    "four_kingdoms:s63"
+   ]
+  },
+  {
+   "id": "silla_130",
+   "name": "김흠돌",
+   "hanja": "金欽突",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 681,
+   "role": "신문왕의 장인. 반란",
+   "sources": [
+    "삼국사기 신라본기 신문왕"
+   ]
+  },
+  {
+   "id": "silla_131",
+   "name": "설오유",
+   "hanja": "薛烏儒",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 670,
+   "role": "사찬. 고연무와 압록강을 건너 싸움",
+   "sources": [
+    "삼국사기 신라본기 문무왕 10년"
+   ]
+  },
+  {
+   "id": "silla_132",
+   "name": "강수",
+   "hanja": "强首",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.gang",
+   "year": 660,
+   "role": "외교 문서를 맡은 문장가",
+   "sources": [
+    "삼국사기 열전 강수"
+   ],
+   "alias": "자두(字頭)",
+   "people": [
+    "four_kingdoms:s52"
+   ]
+  },
+  {
+   "id": "silla_133",
+   "name": "설총",
+   "hanja": "薛聰",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 690,
+   "role": "원효의 아들. 이두를 정리한 학자",
+   "sources": [
+    "삼국사기 열전 설총"
+   ],
+   "people": [
+    "four_kingdoms:s53",
+    "north_south:s53"
+   ]
+  },
+  {
+   "id": "silla_134",
+   "name": "원효",
+   "hanja": "元曉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "화쟁 사상의 승려",
+   "sources": [
+    "삼국유사 의해 원효불기",
+    "서당화상비"
+   ],
+   "people": [
+    "four_kingdoms:s50"
+   ]
+  },
+  {
+   "id": "silla_135",
+   "name": "의상",
+   "hanja": "義湘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "화엄종을 연 승려",
+   "sources": [
+    "삼국유사 의해 의상전교"
+   ],
+   "people": [
+    "four_kingdoms:s51",
+    "north_south:s51"
+   ]
+  },
+  {
+   "id": "silla_136",
+   "name": "요석공주",
+   "hanja": "瑤石公主",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "원효와 혼인한 공주",
+   "sources": [
+    "삼국유사 의해 원효불기"
+   ]
+  },
+  {
+   "id": "silla_137",
+   "name": "명랑",
+   "hanja": "明朗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "문두루비법으로 당 수군을 막았다는 승려",
+   "sources": [
+    "삼국유사 기이 문무왕 법민"
+   ]
+  },
+  {
+   "id": "silla_138",
+   "name": "원측",
+   "hanja": "圓測",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "당에서 활동한 유식학 승려",
+   "sources": [
+    "송고승전"
+   ]
+  },
+  {
+   "id": "silla_139",
+   "name": "검군",
+   "hanja": "劍君",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 627,
+   "role": "뇌물을 거부하다 죽은 사지",
+   "sources": [
+    "삼국사기 열전 검군"
+   ]
+  },
+  {
+   "id": "silla_140",
+   "name": "실혜",
+   "hanja": "實兮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 630,
+   "role": "모함으로 귀양 간 대사",
+   "sources": [
+    "삼국사기 열전 실혜"
+   ]
+  },
+  {
+   "id": "silla_141",
+   "name": "물계자",
+   "hanja": "勿稽子",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 210,
+   "role": "포상팔국 전쟁의 공을 인정받지 못한 사람",
+   "sources": [
+    "삼국사기 열전 물계자"
+   ]
+  },
+  {
+   "id": "silla_142",
+   "name": "부례랑",
+   "hanja": "夫禮郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 693,
+   "role": "말갈에 잡혀갔다 돌아온 국선",
+   "sources": [
+    "삼국유사 탑상 백률사"
+   ]
+  },
+  {
+   "id": "silla_143",
+   "name": "김대문",
+   "hanja": "金大問",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 704,
+   "role": "화랑세기·고승전을 지은 학자",
+   "sources": [
+    "삼국사기 열전 설총 부 김대문"
+   ],
+   "people": [
+    "north_south:s134"
+   ]
+  },
+  {
+   "id": "silla_144",
+   "name": "김순원",
+   "hanja": "金順元",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 700,
+   "role": "성덕왕·효성왕의 장인",
+   "sources": [
+    "삼국사기 신라본기 성덕왕",
+    "삼국사기 신라본기 효성왕"
+   ],
+   "people": [
+    "north_south:s149"
+   ]
+  },
+  {
+   "id": "silla_145",
+   "name": "김사인",
+   "hanja": "金思仁",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 745,
+   "role": "상대등",
+   "sources": [
+    "삼국사기 신라본기 경덕왕"
+   ]
+  },
+  {
+   "id": "silla_146",
+   "name": "김지성",
+   "hanja": "金志誠",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 719,
+   "role": "감산사를 지은 중아찬",
+   "sources": [
+    "감산사 미륵보살 조상기"
+   ]
+  },
+  {
+   "id": "silla_147",
+   "name": "김대성",
+   "hanja": "金大城",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 751,
+   "role": "불국사·석굴암을 지은 재상",
+   "sources": [
+    "삼국유사 효선 대성효이세부모"
+   ],
+   "people": [
+    "north_south:s133"
+   ]
+  },
+  {
+   "id": "silla_148",
+   "name": "신충",
+   "hanja": "信忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 757,
+   "role": "원가의 주인공. 상대등",
+   "sources": [
+    "삼국유사 피은 신충괘관",
+    "삼국사기 신라본기 경덕왕"
+   ]
+  },
+  {
+   "id": "silla_149",
+   "name": "충담사",
+   "hanja": "忠談師",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 765,
+   "role": "찬기파랑가·안민가를 지은 승려",
+   "sources": [
+    "삼국유사 기이 경덕왕 충담사 표훈대덕"
+   ],
+   "people": [
+    "north_south:s140"
+   ]
+  },
+  {
+   "id": "silla_150",
+   "name": "월명사",
+   "hanja": "月明師",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 760,
+   "role": "도솔가·제망매가를 지은 승려",
+   "sources": [
+    "삼국유사 감통 월명사 도솔가"
+   ],
+   "people": [
+    "north_south:s141"
+   ]
+  },
+  {
+   "id": "silla_151",
+   "name": "융천사",
+   "hanja": "融天師",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 594,
+   "role": "혜성가를 지은 승려",
+   "sources": [
+    "삼국유사 감통 융천사 혜성가 진평왕대"
+   ]
+  },
+  {
+   "id": "silla_152",
+   "name": "표훈",
+   "hanja": "表訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 760,
+   "role": "경덕왕 때 대덕",
+   "sources": [
+    "삼국유사 기이 경덕왕 충담사 표훈대덕"
+   ]
+  },
+  {
+   "id": "silla_153",
+   "name": "진표",
+   "hanja": "眞表",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 760,
+   "role": "점찰법을 편 승려",
+   "sources": [
+    "삼국유사 의해 진표전간"
+   ]
+  },
+  {
+   "id": "silla_154",
+   "name": "혜초",
+   "hanja": "慧超",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 727,
+   "role": "왕오천축국전을 지은 승려",
+   "sources": [
+    "왕오천축국전"
+   ],
+   "people": [
+    "north_south:s138"
+   ]
+  },
+  {
+   "id": "silla_155",
+   "name": "김생",
+   "hanja": "金生",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 711,
+   "role": "글씨로 이름난 서예가",
+   "sources": [
+    "삼국사기 열전 김생"
+   ],
+   "people": [
+    "north_south:s139"
+   ]
+  },
+  {
+   "id": "silla_156",
+   "name": "솔거",
+   "hanja": "率居",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 750,
+   "role": "황룡사 벽에 노송을 그린 화가",
+   "sources": [
+    "삼국사기 열전 솔거"
+   ]
+  },
+  {
+   "id": "silla_157",
+   "name": "향덕",
+   "hanja": "向德",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 755,
+   "role": "허벅지 살을 베어 부모를 봉양한 효자",
+   "sources": [
+    "삼국사기 열전 향덕"
+   ]
+  },
+  {
+   "id": "silla_158",
+   "name": "성각",
+   "hanja": "聖覺",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 780,
+   "role": "부모를 봉양한 효자",
+   "sources": [
+    "삼국사기 열전 성각"
+   ]
+  },
+  {
+   "id": "silla_159",
+   "name": "지은",
+   "hanja": "知恩",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 880,
+   "role": "몸을 팔아 어머니를 봉양한 효녀",
+   "sources": [
+    "삼국사기 열전 효녀지은"
+   ],
+   "people": [
+    "north_south:s154"
+   ]
+  },
+  {
+   "id": "silla_160",
+   "name": "손순",
+   "hanja": "孫順",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.son",
+   "year": 830,
+   "role": "아이를 묻으려다 돌종을 얻은 효자",
+   "sources": [
+    "삼국유사 효선 손순매아"
+   ]
+  },
+  {
+   "id": "silla_161",
+   "name": "설씨녀",
+   "hanja": null,
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 590,
+   "role": "가실과의 약속을 지킨 여인",
+   "sources": [
+    "삼국사기 열전 설씨"
+   ],
+   "note": "이름이 전하지 않는다"
+  },
+  {
+   "id": "silla_162",
+   "name": "가실",
+   "hanja": "嘉實",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 590,
+   "role": "설씨녀의 약혼자",
+   "sources": [
+    "삼국사기 열전 설씨"
+   ]
+  },
+  {
+   "id": "silla_163",
+   "name": "도화녀",
+   "hanja": "桃花女",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 580,
+   "role": "진지왕의 혼령과 비형을 낳은 여인",
+   "sources": [
+    "삼국유사 기이 도화녀 비형랑"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_164",
+   "name": "비형랑",
+   "hanja": "鼻荊郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "귀신을 부렸다는 사람",
+   "sources": [
+    "삼국유사 기이 도화녀 비형랑"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "silla_165",
+   "name": "수로부인",
+   "hanja": "水路夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 705,
+   "role": "헌화가의 주인공",
+   "sources": [
+    "삼국유사 기이 수로부인"
+   ]
+  },
+  {
+   "id": "silla_166",
+   "name": "순정공",
+   "hanja": "純貞公",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 705,
+   "role": "수로부인의 남편. 강릉 태수",
+   "sources": [
+    "삼국유사 기이 수로부인"
+   ]
+  },
+  {
+   "id": "silla_167",
+   "name": "처용",
+   "hanja": "處容",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 879,
+   "role": "동해 용의 아들. 처용가",
+   "sources": [
+    "삼국유사 기이 처용랑 망해사"
+   ],
+   "note": "설화",
+   "people": [
+    "north_south:s148"
+   ]
+  },
+  {
+   "id": "silla_168",
+   "name": "대공",
+   "hanja": "大恭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 768,
+   "role": "일길찬. 반란",
+   "sources": [
+    "삼국사기 신라본기 혜공왕 4년"
+   ]
+  },
+  {
+   "id": "silla_169",
+   "name": "김지정",
+   "hanja": "金志貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 780,
+   "role": "이찬. 반란, 혜공왕이 이때 죽음",
+   "sources": [
+    "삼국사기 신라본기 혜공왕 16년"
+   ],
+   "people": [
+    "north_south:s151"
+   ]
+  },
+  {
+   "id": "silla_170",
+   "name": "김주원",
+   "hanja": "金周元",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.gangneung_kim",
+   "year": 785,
+   "role": "왕위 계승에서 밀려 명주로 감",
+   "sources": [
+    "삼국사기 신라본기 원성왕 원년"
+   ],
+   "people": [
+    "north_south:s109"
+   ]
+  },
+  {
+   "id": "silla_171",
+   "name": "김헌창",
+   "hanja": "金憲昌",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.gangneung_kim",
+   "year": 822,
+   "role": "김주원의 아들. 장안국을 세움",
+   "sources": [
+    "삼국사기 신라본기 헌덕왕 14년"
+   ],
+   "people": [
+    "north_south:s110"
+   ]
+  },
+  {
+   "id": "silla_172",
+   "name": "김범문",
+   "hanja": "金梵文",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.gangneung_kim",
+   "year": 825,
+   "role": "김헌창의 아들. 고달산 도적과 반란",
+   "sources": [
+    "삼국사기 신라본기 헌덕왕 17년"
+   ],
+   "people": [
+    "north_south:s111"
+   ]
+  },
+  {
+   "id": "silla_173",
+   "name": "녹진",
+   "hanja": "祿眞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "인사를 바로잡자고 간한 집사시랑",
+   "sources": [
+    "삼국사기 열전 녹진"
+   ],
+   "people": [
+    "north_south:s153"
+   ]
+  },
+  {
+   "id": "silla_174",
+   "name": "김균정",
+   "hanja": "金均貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 836,
+   "role": "왕위 다툼에서 죽음",
+   "sources": [
+    "삼국사기 신라본기 희강왕"
+   ],
+   "people": [
+    "north_south:s115"
+   ]
+  },
+  {
+   "id": "silla_175",
+   "name": "김양",
+   "hanja": "金陽",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 839,
+   "role": "김우징을 도와 민애왕을 친 장수",
+   "sources": [
+    "삼국사기 열전 김양"
+   ],
+   "people": [
+    "north_south:s120"
+   ]
+  },
+  {
+   "id": "silla_176",
+   "name": "김흔",
+   "hanja": "金昕",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 839,
+   "role": "민애왕 편에서 싸운 장군",
+   "sources": [
+    "삼국사기 열전 김양 부 김흔"
+   ]
+  },
+  {
+   "id": "silla_177",
+   "name": "장보고",
+   "hanja": "張保皐",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.jang",
+   "year": 828,
+   "role": "청해진 대사",
+   "sources": [
+    "삼국사기 열전 장보고",
+    "삼국사기 신라본기 흥덕왕·문성왕"
+   ],
+   "alias": "궁복(弓福)",
+   "people": [
+    "north_south:s121"
+   ]
+  },
+  {
+   "id": "silla_178",
+   "name": "정년",
+   "hanja": "鄭年",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.jeong",
+   "year": 839,
+   "role": "장보고의 벗. 김양과 함께 싸움",
+   "sources": [
+    "삼국사기 열전 장보고 정년"
+   ],
+   "people": [
+    "north_south:s122"
+   ]
+  },
+  {
+   "id": "silla_179",
+   "name": "염장",
+   "hanja": "閻長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 846,
+   "role": "장보고를 죽인 무주 사람",
+   "sources": [
+    "삼국사기 신라본기 문성왕 8년"
+   ],
+   "people": [
+    "north_south:s123"
+   ]
+  },
+  {
+   "id": "silla_180",
+   "name": "김운경",
+   "hanja": "金雲卿",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 821,
+   "role": "당 빈공과에 급제한 문사",
+   "sources": [
+    "삼국사기 열전 설총"
+   ],
+   "note": "열전 설총 끝에 '글만 전하고 행적은 잃었다'는 문사로 이름만 보인다"
+  },
+  {
+   "id": "silla_181",
+   "name": "박인범",
+   "hanja": "朴仁範",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 880,
+   "role": "당 빈공과에 급제한 문사",
+   "sources": [
+    "삼국사기 열전 설총"
+   ],
+   "note": "이름만 전하는 문사"
+  },
+  {
+   "id": "silla_182",
+   "name": "원걸",
+   "hanja": "元傑",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 880,
+   "role": "문사",
+   "sources": [
+    "삼국사기 열전 설총"
+   ],
+   "note": "이름만 전하는 문사"
+  },
+  {
+   "id": "silla_183",
+   "name": "김수훈",
+   "hanja": "金垂訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 880,
+   "role": "문사",
+   "sources": [
+    "삼국사기 열전 설총"
+   ],
+   "note": "이름만 전하는 문사"
+  },
+  {
+   "id": "silla_184",
+   "name": "최치원",
+   "hanja": "崔致遠",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.choi",
+   "year": 885,
+   "role": "당 빈공과 급제. 시무 10여 조를 올림",
+   "sources": [
+    "삼국사기 열전 최치원"
+   ],
+   "people": [
+    "north_south:s142"
+   ]
+  },
+  {
+   "id": "silla_185",
+   "name": "최승우",
+   "hanja": "崔承祐",
+   "gender": "m",
+   "country": "hubaekje",
+   "surname": "silla.choi",
+   "year": 893,
+   "role": "당 빈공과 급제. 훗날 견훤을 섬김",
+   "sources": [
+    "삼국사기 열전 설총 부 최승우"
+   ],
+   "people": [
+    "north_south:s143"
+   ]
+  },
+  {
+   "id": "silla_186",
+   "name": "최언위",
+   "hanja": "崔彦撝",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.choi",
+   "year": 909,
+   "role": "당 빈공과 급제. 고려에서 벼슬",
+   "sources": [
+    "삼국사기 열전 설총 부 최언위",
+    "고려사 열전 최언위"
+   ],
+   "alias": "최신지(崔愼之)",
+   "people": [
+    "north_south:s144"
+   ]
+  },
+  {
+   "id": "silla_187",
+   "name": "김위홍",
+   "hanja": "金魏弘",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 888,
+   "role": "각간. 대구화상과 삼대목을 엮음",
+   "sources": [
+    "삼국사기 신라본기 진성왕 2년"
+   ],
+   "people": [
+    "north_south:s127"
+   ]
+  },
+  {
+   "id": "silla_188",
+   "name": "대구화상",
+   "hanja": "大矩和尙",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 888,
+   "role": "향가집 삼대목을 엮은 승려",
+   "sources": [
+    "삼국사기 신라본기 진성왕 2년"
+   ]
+  },
+  {
+   "id": "silla_189",
+   "name": "왕거인",
+   "hanja": "王巨仁",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 888,
+   "role": "억울하게 갇혀 원망의 시를 쓴 사람",
+   "sources": [
+    "삼국사기 신라본기 진성왕 2년"
+   ]
+  },
+  {
+   "id": "silla_190",
+   "name": "원종",
+   "hanja": "元宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 889,
+   "role": "사벌주에서 봉기",
+   "sources": [
+    "삼국사기 신라본기 진성왕 3년"
+   ],
+   "people": [
+    "north_south:s155"
+   ]
+  },
+  {
+   "id": "silla_191",
+   "name": "애노",
+   "hanja": "哀奴",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 889,
+   "role": "원종과 함께 봉기",
+   "sources": [
+    "삼국사기 신라본기 진성왕 3년"
+   ],
+   "people": [
+    "north_south:s156"
+   ]
+  },
+  {
+   "id": "silla_192",
+   "name": "양길",
+   "hanja": "梁吉",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 891,
+   "role": "북원(원주)의 도적 우두머리. 궁예를 거둠",
+   "sources": [
+    "삼국사기 열전 궁예"
+   ],
+   "people": [
+    "north_south:s157"
+   ]
+  },
+  {
+   "id": "silla_193",
+   "name": "기훤",
+   "hanja": "箕萱",
+   "gender": "m",
+   "country": "hojok",
+   "surname": null,
+   "year": 891,
+   "role": "죽주의 도적 우두머리",
+   "sources": [
+    "삼국사기 열전 궁예"
+   ],
+   "people": [
+    "north_south:s158"
+   ]
+  },
+  {
+   "id": "silla_194",
+   "name": "김억렴",
+   "hanja": "金億廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 930,
+   "role": "경순왕의 큰아버지. 딸이 왕건의 왕비가 됨",
+   "sources": [
+    "고려사 후비전 신성왕태후"
+   ]
+  },
+  {
+   "id": "silla_195",
+   "name": "김봉휴",
+   "hanja": "金封休",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 935,
+   "role": "시랑. 고려에 항복하는 국서를 전함",
+   "sources": [
+    "삼국사기 신라본기 경순왕 9년"
+   ]
+  },
+  {
+   "id": "silla_196",
+   "name": "마의태자",
+   "hanja": "麻衣太子",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 935,
+   "role": "경순왕의 태자. 항복을 반대하고 개골산으로 들어감",
+   "sources": [
+    "삼국사기 신라본기 경순왕 9년"
+   ],
+   "note": "이름은 전하지 않는다. '김일'이라는 이름은 후대 전승"
+  },
+  {
+   "id": "silla_197",
+   "name": "범공",
+   "hanja": "梵空",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 935,
+   "role": "경순왕의 막내아들. 화엄사에서 승려가 됨",
+   "sources": [
+    "삼국사기 신라본기 경순왕 9년"
+   ]
+  },
+  {
+   "id": "silla_198",
+   "name": "미실",
+   "hanja": "美室",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 570,
+   "role": "진흥왕~진평왕 대 궁중 실력자",
+   "sources": [
+    "화랑세기(필사본)"
+   ],
+   "note": "필사본 화랑세기에만 나오며 위작 논란이 있다"
+  }
+ ]
+}

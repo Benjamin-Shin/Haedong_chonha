@@ -504,11 +504,16 @@ func _pick_clan(fid: String) -> Array:
 	var ci = await _pick_list("고향 고르기", "어느 성에서 시작합니까?", own.map(func(c): return c["name"]))
 	if ci < 0:
 		return []
-	var surnames = ["김", "이", "박", "최", "정", "장", "윤", "한", "신", "오", "조", "임", "강", "송"]
-	var si = await _pick_list("성씨 고르기", "가문의 성씨를 고르십시오.", surnames)
+	# 그 나라·시대에 기록된 성씨 (data/world/surnames.json). 기록이 없는 세력은 흔한 성씨에서 고른다.
+	var opts: Array = GameData.surnames_for(fid)
+	var note: String = "%s에 기록된 성씨입니다." % Game.fname(fid)
+	if opts.is_empty():
+		note = ""
+		opts = ["김", "이", "박", "최", "정", "장", "윤", "한", "신", "오", "조", "임", "강", "송"].map(func(x): return {"surname": x, "label": x})
+	var si = await _pick_list("성씨 고르기", "가문의 성씨를 고르십시오. " + note, opts.map(func(o): return o["label"]))
 	if si < 0:
 		return []
-	return ["", "", surnames[si], cls_ids[k], own[ci]["id"]]
+	return ["", "", opts[si]["surname"], cls_ids[k], own[ci]["id"]]
 
 
 func _ssum(p: Dictionary) -> int:
