@@ -2943,6 +2943,1092 @@
    "sources": [
     "고려사 지리지 탐라현"
    ]
+  },
+  {
+   "id": "joseon.jeonju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "전주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "왕성",
+   "clans": {},
+   "pick": false,
+   "desc": "조선 왕실. 태조 이성계의 가문",
+   "examples": [
+    "이성계",
+    "이방원",
+    "이도(세종)",
+    "이하응"
+   ],
+   "sources": [
+    "조선왕조실록",
+    "선원계보기략"
+   ]
+  },
+  {
+   "id": "joseon.cheongju_han",
+   "surname": "한",
+   "hanja": "韓",
+   "bon": "청주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "훈구·외척",
+   "clans": {},
+   "pick": true,
+   "desc": "계유정난의 한명회, 왕비를 여럿 낸 외척",
+   "examples": [
+    "한명회",
+    "한확",
+    "소혜왕후"
+   ],
+   "sources": [
+    "조선왕조실록 세조실록·성종실록"
+   ]
+  },
+  {
+   "id": "joseon.papyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "파평",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "정희왕후·문정왕후의 가문. 대윤·소윤",
+   "examples": [
+    "윤임",
+    "윤원형",
+    "정희왕후",
+    "문정왕후",
+    "윤증"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록·명종실록"
+   ]
+  },
+  {
+   "id": "joseon.andong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "노론·세도",
+   "clans": {},
+   "pick": true,
+   "desc": "김상헌의 후손(신안동 김씨). 순조 이후 세도정치",
+   "examples": [
+    "김상헌",
+    "김수항",
+    "김창협",
+    "김조순",
+    "김좌근",
+    "김옥균"
+   ],
+   "sources": [
+    "조선왕조실록 인조실록·순조실록"
+   ]
+  },
+  {
+   "id": "joseon.andong_kwon",
+   "surname": "권",
+   "hanja": "權",
+   "bon": "안동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "권근, 행주대첩의 권율",
+   "examples": [
+    "권근",
+    "권람",
+    "권율"
+   ],
+   "sources": [
+    "조선왕조실록"
+   ]
+  },
+  {
+   "id": "joseon.yeoheung_min",
+   "surname": "민",
+   "hanja": "閔",
+   "bon": "여흥",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "원경왕후·인현왕후·명성황후의 가문",
+   "examples": [
+    "원경왕후",
+    "민무구",
+    "인현왕후",
+    "명성황후",
+    "민영환"
+   ],
+   "sources": [
+    "조선왕조실록 태종실록·숙종실록·고종실록"
+   ]
+  },
+  {
+   "id": "joseon.pungyang_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "풍양",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "세도",
+   "clans": {},
+   "pick": true,
+   "desc": "헌종 때 세도. 신정왕후의 가문",
+   "examples": [
+    "조만영",
+    "조인영",
+    "신정왕후"
+   ],
+   "sources": [
+    "조선왕조실록 헌종실록"
+   ]
+  },
+  {
+   "id": "joseon.bannam_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "반남",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "박세당, 박지원, 박규수, 박영효",
+   "examples": [
+    "박세당",
+    "박지원",
+    "박규수",
+    "박영효"
+   ],
+   "sources": [
+    "조선왕조실록",
+    "연암집"
+   ]
+  },
+  {
+   "id": "joseon.gwangsan_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "광산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인·노론",
+   "clans": {},
+   "pick": true,
+   "desc": "예학의 김장생·김집, 구운몽의 김만중",
+   "examples": [
+    "김장생",
+    "김집",
+    "김만중"
+   ],
+   "sources": [
+    "조선왕조실록 숙종실록",
+    "사계전서"
+   ]
+  },
+  {
+   "id": "joseon.eunjin_song",
+   "surname": "송",
+   "hanja": "宋",
+   "bon": "은진",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인·노론",
+   "clans": {},
+   "pick": true,
+   "desc": "송시열·송준길",
+   "examples": [
+    "송시열",
+    "송준길"
+   ],
+   "sources": [
+    "조선왕조실록 숙종실록",
+    "송자대전"
+   ]
+  },
+  {
+   "id": "joseon.deoksu_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "덕수",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "이이와 이순신",
+   "examples": [
+    "이이",
+    "이순신"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "율곡전서",
+    "난중일기"
+   ]
+  },
+  {
+   "id": "joseon.jinseong_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "진성",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림·남인",
+   "clans": {},
+   "pick": true,
+   "desc": "퇴계 이황",
+   "examples": [
+    "이황"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "퇴계집"
+   ]
+  },
+  {
+   "id": "joseon.gyeongju_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "경주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "노론·외척",
+   "clans": {},
+   "pick": true,
+   "desc": "영조의 계비 정순왕후, 추사 김정희, 김홍집",
+   "examples": [
+    "정순왕후",
+    "김정희",
+    "김홍집"
+   ],
+   "sources": [
+    "조선왕조실록 영조실록·순조실록"
+   ]
+  },
+  {
+   "id": "joseon.gyeongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "이항복",
+   "examples": [
+    "이항복"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.pungsan_ryu",
+   "surname": "류",
+   "hanja": "柳",
+   "bon": "풍산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인",
+   "clans": {},
+   "pick": true,
+   "desc": "징비록의 류성룡",
+   "examples": [
+    "류성룡",
+    "류운룡"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "징비록"
+   ]
+  },
+  {
+   "id": "joseon.pungsan_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "풍산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "혜경궁 홍씨와 홍봉한, 홍국영",
+   "examples": [
+    "홍봉한",
+    "혜경궁 홍씨",
+    "홍인한",
+    "홍국영"
+   ],
+   "sources": [
+    "조선왕조실록 영조실록·정조실록",
+    "한중록"
+   ]
+  },
+  {
+   "id": "joseon.namyang_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "남양",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "홍언필·홍섬 부자, 개화파 홍영식",
+   "examples": [
+    "홍언필",
+    "홍섬",
+    "홍영식"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록·명종실록"
+   ]
+  },
+  {
+   "id": "joseon.haepyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "해평",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인",
+   "clans": {},
+   "pick": true,
+   "desc": "윤두수·윤근수 형제",
+   "examples": [
+    "윤두수",
+    "윤근수"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.dongnae_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "동래",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "정광필, 정태화",
+   "examples": [
+    "정광필",
+    "정태화"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록·현종실록"
+   ]
+  },
+  {
+   "id": "joseon.jinju_gang",
+   "surname": "강",
+   "hanja": "姜",
+   "bon": "진주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "강희안·강희맹 형제",
+   "examples": [
+    "강희안",
+    "강희맹"
+   ],
+   "sources": [
+    "조선왕조실록 세조실록·성종실록"
+   ]
+  },
+  {
+   "id": "joseon.changnyeong_jo",
+   "surname": "조",
+   "hanja": "曺",
+   "bon": "창녕",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림",
+   "clans": {},
+   "pick": true,
+   "desc": "남명 조식",
+   "examples": [
+    "조식"
+   ],
+   "sources": [
+    "조선왕조실록 명종실록",
+    "남명집"
+   ]
+  },
+  {
+   "id": "joseon.hanyang_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "한양",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림",
+   "clans": {},
+   "pick": true,
+   "desc": "기묘사화의 조광조",
+   "examples": [
+    "조광조"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon.jinju_ha",
+   "surname": "하",
+   "hanja": "河",
+   "bon": "진주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "하륜",
+   "examples": [
+    "하륜"
+   ],
+   "sources": [
+    "조선왕조실록 태종실록"
+   ]
+  },
+  {
+   "id": "joseon.bonghwa_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "봉화",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "정도전",
+   "examples": [
+    "정도전"
+   ],
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "joseon.uiryeong_nam",
+   "surname": "남",
+   "hanja": "南",
+   "bon": "의령",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "공신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "남은, 남이",
+   "examples": [
+    "남은",
+    "남이"
+   ],
+   "sources": [
+    "조선왕조실록 태조실록·예종실록"
+   ]
+  },
+  {
+   "id": "joseon.goryeong_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "고령",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "훈구",
+   "clans": {},
+   "pick": true,
+   "desc": "신숙주",
+   "examples": [
+    "신숙주"
+   ],
+   "sources": [
+    "조선왕조실록 세조실록·성종실록"
+   ]
+  },
+  {
+   "id": "joseon.yeonil_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "연일",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인",
+   "clans": {},
+   "pick": true,
+   "desc": "관동별곡의 정철",
+   "examples": [
+    "정철"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "송강가사"
+   ]
+  },
+  {
+   "id": "joseon.haenam_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "해남",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인",
+   "clans": {},
+   "pick": true,
+   "desc": "윤선도, 윤두서",
+   "examples": [
+    "윤선도",
+    "윤두서"
+   ],
+   "sources": [
+    "조선왕조실록 효종실록",
+    "고산유고"
+   ]
+  },
+  {
+   "id": "joseon.naju_jeong",
+   "surname": "정",
+   "hanja": "丁",
+   "bon": "나주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인·실학",
+   "clans": {},
+   "pick": true,
+   "desc": "정약용 형제",
+   "examples": [
+    "정약용",
+    "정약전",
+    "정약종"
+   ],
+   "sources": [
+    "조선왕조실록 정조실록·순조실록",
+    "여유당전서"
+   ]
+  },
+  {
+   "id": "joseon.yeoju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "여주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인·실학",
+   "clans": {},
+   "pick": true,
+   "desc": "성호 이익",
+   "examples": [
+    "이익",
+    "이가환"
+   ],
+   "sources": [
+    "성호사설",
+    "조선왕조실록 정조실록"
+   ]
+  },
+  {
+   "id": "joseon.indong_jang",
+   "surname": "장",
+   "hanja": "張",
+   "bon": "인동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "희빈 장씨와 그 집안",
+   "examples": [
+    "희빈 장씨",
+    "장희재"
+   ],
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon.jangsu_hwang",
+   "surname": "황",
+   "hanja": "黃",
+   "bon": "장수",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "황희",
+   "examples": [
+    "황희"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록"
+   ]
+  },
+  {
+   "id": "joseon.cheongsong_sim",
+   "surname": "심",
+   "hanja": "沈",
+   "bon": "청송",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "소헌왕후의 아버지 심온, 동서 분당의 심의겸",
+   "examples": [
+    "심온",
+    "소헌왕후",
+    "심의겸"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록·선조실록"
+   ]
+  },
+  {
+   "id": "joseon.daegu_seo",
+   "surname": "서",
+   "hanja": "徐",
+   "bon": "대구",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "서거정, 서유구, 서재필",
+   "examples": [
+    "서거정",
+    "서유구",
+    "서재필"
+   ],
+   "sources": [
+    "조선왕조실록 성종실록",
+    "임원경제지"
+   ]
+  },
+  {
+   "id": "joseon.seonsan_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "선산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림",
+   "clans": {},
+   "pick": true,
+   "desc": "김종직",
+   "examples": [
+    "김종직"
+   ],
+   "sources": [
+    "조선왕조실록 성종실록·연산군일기"
+   ]
+  },
+  {
+   "id": "joseon.hadong_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "하동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·사림",
+   "clans": {},
+   "pick": true,
+   "desc": "정인지, 정여창",
+   "examples": [
+    "정인지",
+    "정여창"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록·연산군일기"
+   ]
+  },
+  {
+   "id": "joseon.suncheon_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "순천",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "김종서",
+   "examples": [
+    "김종서"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록·단종실록"
+   ]
+  },
+  {
+   "id": "joseon.pyeongsan_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "무신·문신",
+   "clans": {},
+   "pick": true,
+   "desc": "신립, 신흠",
+   "examples": [
+    "신립",
+    "신흠"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.uiseong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "의성",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인",
+   "clans": {},
+   "pick": true,
+   "desc": "김성일",
+   "examples": [
+    "김성일"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.yangcheon_heo",
+   "surname": "허",
+   "hanja": "許",
+   "bon": "양천",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·의관",
+   "clans": {},
+   "pick": true,
+   "desc": "허준, 허균, 허난설헌, 허목",
+   "examples": [
+    "허준",
+    "허균",
+    "허난설헌",
+    "허목"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록·광해군일기",
+    "동의보감"
+   ]
+  },
+  {
+   "id": "joseon.gyeongju_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "경주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "동학",
+   "clans": {},
+   "pick": true,
+   "desc": "동학을 세운 최제우, 최시형",
+   "examples": [
+    "최제우",
+    "최시형"
+   ],
+   "sources": [
+    "조선왕조실록 철종실록·고종실록"
+   ]
+  },
+  {
+   "id": "joseon.goryeong_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "고령",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "암행어사 박문수",
+   "examples": [
+    "박문수"
+   ],
+   "sources": [
+    "조선왕조실록 영조실록"
+   ]
+  },
+  {
+   "id": "joseon.gigye_yu",
+   "surname": "유",
+   "hanja": "兪",
+   "bon": "기계",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "개화파",
+   "clans": {},
+   "pick": true,
+   "desc": "서유견문의 유길준",
+   "examples": [
+    "유길준"
+   ],
+   "sources": [
+    "서유견문",
+    "조선왕조실록 고종실록"
+   ]
+  },
+  {
+   "id": "joseon.cheonan_jeon",
+   "surname": "전",
+   "hanja": "全",
+   "bon": "천안",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "동학 농민군",
+   "clans": {},
+   "pick": true,
+   "desc": "전봉준",
+   "examples": [
+    "전봉준"
+   ],
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "note": "본관은 통설"
   }
  ]
 }
