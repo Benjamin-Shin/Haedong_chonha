@@ -6,13 +6,6 @@
  },
  "entries": [
   {
-   "person": "g01",
-   "file": "res://assets/portraits/g01.png",
-   "source_url": "자체 제작 (ChatGPT 이미지 생성, Benjamin 제공)",
-   "license": "자체 제작",
-   "note": "양원왕. 조우관·점무늬 포, 고구려 고분벽화 복식 참고"
-  },
-  {
    "person": "g02",
    "file": "res://assets/portraits/g02.png",
    "source_url": "자체 제작 (ChatGPT 이미지 생성, Benjamin 제공)",
@@ -39,6 +32,13 @@
    "source_url": "자체 제작 (ChatGPT 이미지 생성, Benjamin 제공)",
    "license": "자체 제작",
    "note": "영류왕 초상 (조우관, 점무늬 망토, 턱을 괸 사색하는 자세)"
+  },
+  {
+   "person": "g01",
+   "file": "res://assets/portraits/g01.png",
+   "source_url": "자체 제작 (ChatGPT 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "양원왕 초상 (금장식 관, 점무늬 붉은 포, 모피 망토; 교체본)"
   }
  ]
 }
