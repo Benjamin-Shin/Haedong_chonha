@@ -227,7 +227,7 @@ static func obey_chance(game, id: String) -> int:
 	var g: Dictionary = game.pv(game.people[id])
 	var h: Dictionary = game.pv(game.people[my])
 	var rank: int = 5 if game.commands_nation() else int(h["off"])
-	return clampi(roundi(60 + bond(game, id, my) * 0.5 + (int(g["loy"]) - 70) * 0.3 + (rank - int(g["off"])) * 5), 15, 98)
+	return clampi(roundi(60 + bond(game, id, my) * 0.5 + (int(g["loy"]) - 70) * 0.3 + (rank - int(g["off"])) * 5 + (10 if Party.leader_of(game, id) == my else 0)), 15, 98)
 
 
 static func order_ok(game, id: String, kind: String) -> bool:

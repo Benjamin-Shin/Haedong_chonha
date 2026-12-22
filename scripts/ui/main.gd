@@ -779,6 +779,7 @@ func _refresh_side() -> void:
 		else:
 			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
 			side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
+			side_box.add_child(_party_button())
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
 			side_box.add_child(_section("명령할 수 있는 성"))
@@ -903,7 +904,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 	var row = HBoxContainer.new()
 	left.add_child(row)
 	var kind = OptionButton.new()
-	for k in ["모두", "벼슬아치", "재야·백성", "우리 가문", "아직 안 만난 사람"]:
+	for k in ["모두", "벼슬아치", "재야·백성", "우리 가문", "아직 안 만난 사람", "우리 계파"]:
 		kind.add_item(k)
 	kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(kind)
@@ -931,6 +932,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 	var fn = {}
 	fn["list"] = func():
 		var q: String = search.text.strip_edges()
+		var ours := Party.leader_of(Game, my) if my != "" else ""
 		shown.assign(Bonds.people_in(Game, cid).filter(func(g):
 			if q != "" and not g["name"].contains(q):
 				return false
@@ -939,6 +941,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 				2: return g["st"] != "act"
 				3: return my != "" and g["clan"] != null and g["clan"] == Game.people[my]["clan"]
 				4: return not Bonds.met_now(Game, g["id"])
+				5: return ours != "" and Party.leader_of(Game, g["id"]) == ours
 			return true))
 		var score = func(g):
 			match order.selected:
@@ -952,7 +955,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 		shown.sort_custom(func(a, b): return a["name"] < b["name"] if sc[a["id"]] == sc[b["id"]] else sc[a["id"]] > sc[b["id"]])
 		list.clear()
 		for g in shown:
-			var i: int = list.add_item("%s · %s · %d%s" % [g["name"], Game.role(g), Bonds.bond(Game, g["id"], my), "  ✓" if Bonds.met_now(Game, g["id"]) else ""])
+			var i: int = list.add_item("%s · %s · %d%s%s" % [g["name"], Game.role(g), Bonds.bond(Game, g["id"], my), "  ◆" if ours != "" and Party.leader_of(Game, g["id"]) == ours else "", "  ✓" if Bonds.met_now(Game, g["id"]) else ""])
 			if g["id"] == st["id"]:
 				list.select(i)
 				list.ensure_current_is_visible()
@@ -1000,6 +1003,9 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	var b: int = Bonds.bond(Game, id, my)
 	right.add_child(_gen_card(g))
 	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"], g.get("bio", "")]))
+	var pl := Party.leader_of(Game, id)
+	if pl != "" and Party.members(Game, pl).size() >= 2:
+		right.add_child(_wide_hint("%s%s" % [Party.title(Game, pl), "의 우두머리" if pl == id else "에 든 사람"] + (" ◆ 우리 계파" if pl == Party.leader_of(Game, my) else "")))
 	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
 	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
 	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String):
@@ -1034,6 +1040,10 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 				act.call(g1, "가르침 청하기 · %s" % Bonds.STATS[k], Bonds.can_learn(Game, id), func(): return Bonds.learn(Game, id), "내 %s +1. 친밀도 %d부터" % [Bonds.STATS[k], Bonds.LEARN_BOND])
 			if Bonds.recommender(Game, id):
 				act.call(g1, "추천 부탁", Bonds.can_recommend(Game, id), func(): return Bonds.recommend(Game, id), "벼슬길을 열거나 공적을 얻는다. 친밀도 %d부터" % Bonds.RECOMMEND_BOND)
+			if Party.can_lead(Game) and Party.target(Game, id):
+				act.call(g1, "계파에 들이기 · %d%%" % Party.invite_chance(Game, id) if b >= Party.JOIN_BOND else "계파에 들이기", Party.can_invite(Game, id), func(): return Party.invite(Game, id), "내 계파에 들기를 권한다. 친밀도 %d부터" % Party.JOIN_BOND)
+			elif Party.joinable(Game, id):
+				act.call(g1, "이 계파에 들기", Party.can_join(Game, id), func(): return Party.join(Game, id), "이 사람을 우두머리로 따른다. 해마다 공적이 조금 오른다. 친밀도 %d부터" % Party.ASK_BOND)
 		right.add_child(_section("금일봉" if cmd else "선물"))
 		var g2: GridContainer = make.call()
 		for n in Bonds.GIFTS:
@@ -1078,6 +1088,8 @@ func _hero_panel() -> void:
 	side_box.add_child(_hint(info_l))
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
 		side_box.add_child(_people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP]))
+	if g["st"] == "act":
+		side_box.add_child(_party_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	var tb = Button.new()
@@ -1105,6 +1117,86 @@ func _hero_panel() -> void:
 				await _after_events()
 			_refresh())
 		side_box.add_child(b)
+
+
+func _party_button() -> Button:
+	var my := Bonds.me(Game)
+	var l := Party.leader_of(Game, my) if my != "" else ""
+	var n := Party.members(Game, l).size()
+	var b = Button.new()
+	b.text = "조정의 계파 살펴보기"
+	if n >= 2:
+		b.text = "%s · %d명 · 조정의 %d%%" % ["우리 계파" if l == my else Party.title(Game, l), n, roundi(Party.share(Game, l) * 100)]
+	b.tooltip_text = "친한 벼슬아치를 모아 계파를 이룬다. 건의, 왕의 부름, 왕위를 노릴 때 힘이 된다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(_on_party)
+	return b
+
+
+## 조정의 계파: 나라 안 계파의 우두머리, 세력, 사람들.
+func _on_party() -> void:
+	var my := Bonds.me(Game)
+	var mine := Party.leader_of(Game, my) if my != "" else ""
+	var ps: Array = Party.parties(Game, Game.player)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	var how := "친밀도 %d이 넘는 벼슬아치에게 「성 안 사람들」에서 계파에 들기를 권할 수 있습니다." % Party.JOIN_BOND
+	if Game.commands_nation():
+		how = "신하들이 이룬 계파입니다. 한 계파가 너무 커지면 왕위도 안심할 수 없습니다."
+	elif mine != "" and mine != my:
+		how = "%s에 들어 있습니다. 해마다 우두머리가 뒤를 봐줍니다. 자기 계파를 세우려면 먼저 나와야 합니다." % Party.title(Game, mine)
+	elif not Party.can_lead(Game):
+		how = "중급 관리나 성주가 되면 자기 계파를 이룰 수 있습니다. 그 전에는 친밀도 %d부터 다른 우두머리의 계파에 들 수 있습니다." % Party.ASK_BOND
+	box.add_child(_wide_hint(how))
+	var scroll = ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(620, mini(440, maxi(60, ps.size() * 128)))
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 14)
+	scroll.add_child(list)
+	if ps.is_empty():
+		list.add_child(_hint("아직 이 나라에는 계파라 할 만한 무리가 없습니다."))
+	for p in ps:
+		var h: Dictionary = Game.people[p["lead"]]
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		row.add_child(PortraitFrame.new(Game.portrait(h["id"]), Vector2(56, 70), GOLD if p["lead"] == mine else Game.color_of(h["f"])))
+		var v = VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(v)
+		v.add_child(_section(Party.title(Game, p["lead"]) + ("  ◆ 우리 계파" if p["lead"] == mine else "")))
+		v.add_child(_stat("", "%s · %d명" % [Offices.label(Game, h), p["men"].size()], "조정의 %d%%" % roundi(p["share"] * 100), p["share"], GOLD))
+		var men: Array = p["men"].filter(func(g): return g["id"] != p["lead"])
+		men.sort_custom(func(a, b): return Party.weight(Game, a) > Party.weight(Game, b))
+		var names: Array = men.slice(0, 12).map(func(g):
+			var bond := " · 친밀도 %d" % Bonds.bond(Game, g["id"], my) if p["lead"] == my else ""
+			return "%s(%s%s)" % [g["name"], Game.cities[g["c"]]["name"] if Game.cities.has(g["c"]) else "", bond])
+		var l := _hint(", ".join(names) + (" 외 %d명" % (men.size() - 12) if men.size() > 12 else ""))
+		l.custom_minimum_size = Vector2(520, 0)
+		v.add_child(l)
+		list.add_child(row)
+	var out = [false]
+	var d: AcceptDialog
+	if mine != "" and Party.members(Game, mine).size() >= 2:
+		var b = Button.new()
+		b.text = "계파를 흩는다" if mine == my else "계파에서 나온다"
+		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		b.pressed.connect(func():
+			out[0] = true
+			d.hide())
+		box.add_child(b)
+		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	else:
+		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	await _wait(d)
+	if out[0]:
+		var ask := "따르던 사람들과 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
+		if await _choose("계파", ask + " 그렇게 하시겠습니까?", ["그만둔다", "그렇게 한다"]) == 1:
+			await _message("계파", Party.leave(Game))
+	_refresh()
 
 
 ## 왕에게 올리는 건의와 재상의 정책. 계절의 할 일 횟수와는 따로 센다.
