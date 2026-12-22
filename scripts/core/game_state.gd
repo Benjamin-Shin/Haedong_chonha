@@ -374,10 +374,13 @@ func cmd_hire(c: Dictionary, gid: String) -> String:
 	var g: Dictionary = people[gid]
 	meet(gid, "출사를 권함")
 	c["used"] += 1
-	if randf() * 100 < recruit_chance(c["f"], g):
+	var yes: bool = randf() * 100 < recruit_chance(c["f"], g)
+	var line := Speech.say(self, gid, Bonds.me(self), "hire_yes" if yes else "hire_no")   # 아직 재야일 때의 말투로
+	var said := "" if line == "" else "%s: \"%s\" " % [g["name"], line]
+	if yes:
 		g["st"] = "act"; g["f"] = c["f"]; g["loy"] = 75
-		return "%s이(가) 출사했다!" % g["name"]
-	return "%s이(가) 거절했다." % g["name"]
+		return Offices.josa(said + "%s이(가) 출사했다!" % g["name"])
+	return Offices.josa(said + "%s이(가) 거절했다." % g["name"])
 
 
 # ───────────── 전쟁 ─────────────

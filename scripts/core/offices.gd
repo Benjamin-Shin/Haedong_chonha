@@ -119,7 +119,7 @@ static func label(game, g: Dictionary) -> String:
 
 ## "사벌을(를)", "거칠부이(가)", "도읍(으)로" 같은 글에서 앞말의 받침에 맞는 조사를 고른다
 static func josa(text: String) -> String:
-	for p in [["을(를)", "을", "를"], ["은(는)", "은", "는"], ["이(가)", "이", "가"], ["(으)로", "으로", "로"]]:
+	for p in [["을(를)", "을", "를"], ["은(는)", "은", "는"], ["이(가)", "이", "가"], ["(으)로", "으로", "로"], ["과(와)", "과", "와"]]:
 		var i := text.find(p[0])
 		while i > 0:
 			var code := text.unicode_at(i - 1)

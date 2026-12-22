@@ -81,4 +81,17 @@ func _run() -> void:
 		e.global_position = at
 		root.push_input(e)
 	await _snap("user://shot_bonds_many.png")
+	# 왕과 이야기한다
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
+	Game.people[Game.facs["joseon"]["ruler"]]["c"] = cap
+	main._on_people(cap, Game.facs["joseon"]["ruler"])
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			for b in c.find_children("*", "Button", true, false):
+				if b.text == "대화" or b.text.begins_with("금 30"):
+					b.pressed.emit()
+					break
+	await _snap("user://shot_bonds_king.png")
 	quit()
