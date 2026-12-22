@@ -36,6 +36,10 @@ func _text(s: Dictionary) -> String:
 func _outcome(label: String) -> String:
 	var res: Array = G.stories.filter(func(s): return s["id"] == "gwansan_554_result")
 	if res.is_empty():
+		# 맡은 나라가 554년 가을 전에 망하면 판이 거기서 끝난다 (예: 1성으로 시작하는 가야)
+		if G.over and not G.fired.has("gwansan_554"):
+			print("  (%s: %s에 판이 끝남)" % [label, G.date_str()])
+			return "없음"
 		_check(G.facts.has("lost:gwansan_554"), label + ": 결과 글도 사라진 역사도 없음")
 		return "없음"
 	var t := _text(res[0])

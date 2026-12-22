@@ -31,6 +31,7 @@ var selected = ""
 var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
+var auto_battles = false  # 이번 계절의 싸움은 묻지 않고 자동으로 처리한다
 const MAP_ZOOM = 2.6                  # 게임을 시작할 때 도읍을 비추는 배율 (예전 1.8)
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
@@ -48,8 +49,9 @@ func _ready() -> void:
 			selected = ""
 			_refresh())
 	Game.changed.connect(_refresh)
+	Game.battle_ui = _on_battle
 	_build_ui()
-	camera.position = Vector2(560, 380)
+	camera.position = GameData.project(127.2, 39.0)
 	camera.zoom = Vector2(1.2, 1.2)
 	_show_title()
 
@@ -277,7 +279,7 @@ func _show_title(force_bg: String = "") -> void:
 	title_screen.visible = true
 	for ch in title_screen.get_children():
 		ch.queue_free()
-	camera.position = Vector2(560, 400)
+	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
 	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
 	var bgs: Array = Art.pool("ui", "title_bg")
@@ -304,11 +306,16 @@ func _show_title(force_bg: String = "") -> void:
 		# 그림이 있으면 위쪽 가운데의 빈 하늘에 제목을, 그 아래 가운데에 메뉴를 놓는다
 		var col = MarginContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
-		col.add_theme_constant_override("margin_top", 46)
+		col.add_theme_constant_override("margin_top", 28)
 		title_screen.add_child(col)
 		var hc = HBoxContainer.new()
 		hc.alignment = BoxContainer.ALIGNMENT_CENTER
-		col.add_child(hc)
+		hc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# 줄이 늘어 화면보다 길어지면 아래 단추까지 굴려서 볼 수 있게
+		var ts = ScrollContainer.new()
+		ts.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		ts.add_child(hc)
+		col.add_child(ts)
 		v.custom_minimum_size = Vector2(520, 0)
 		hc.add_child(v)
 	else:
@@ -440,19 +447,19 @@ func _show_title(force_bg: String = "") -> void:
 	else:
 		v.add_child(sub)
 	var gap = Control.new()
-	gap.custom_minimum_size = Vector2(0, 14)
+	gap.custom_minimum_size = Vector2(0, 4)
 	v.add_child(gap)
 	var grid = GridContainer.new()
 	grid.columns = 1 if narrow else 2
 	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", 14)
+	grid.add_theme_constant_override("v_separation", 8)
 	v.add_child(grid)
 	for f in (GameData.factions if sel_mode != "life" else []):
 		if not f["playable"]:
 			continue
 		var card = _faction_card(f)
 		if narrow:
-			card.custom_minimum_size = Vector2(520, 92)
+			card.custom_minimum_size = Vector2(520, 80)
 		grid.add_child(card)
 	if sel_mode == "life":
 		for sc in GameData.life_scenarios:
@@ -467,9 +474,9 @@ func _show_title(force_bg: String = "") -> void:
 	var note = Label.new()
 	note.text = "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.add_theme_color_override("font_color", Color("d8cab0"))
+	note.add_theme_color_override("font_color", Color("fff4d6"))
 	note.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03, 0.9))
-	note.add_theme_constant_override("outline_size", 6 if narrow else 0)
+	note.add_theme_constant_override("outline_size", 3 if narrow else 0)
 	note.add_theme_font_size_override("font_size", 14)
 	v.add_child(note)
 	var eb = Button.new()
@@ -609,7 +616,7 @@ func _start_life(sc: Dictionary) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var n0: int = Game.chron.size()
-	Game.skip_to(int(sc["year"]))
+	await Game.skip_to(int(sc["year"]))
 	wait.hide()
 	wait.queue_free()
 	var pid: String = sc["person"]
@@ -993,7 +1000,7 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	var b: int = Bonds.bond(Game, id, my)
 	right.add_child(_gen_card(g))
 	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"], g.get("bio", "")]))
-	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), str(b), (b + 100) / 200.0, Color("e58a6e") if b < 0 else GOLD))
+	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
 	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
 	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String):
 		var bt = Button.new()
@@ -1071,6 +1078,8 @@ func _hero_panel() -> void:
 	side_box.add_child(_hint(info_l))
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
 		side_box.add_child(_people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP]))
+	if Petition.eligible(Game):
+		_petition_buttons(g)
 	var tb = Button.new()
 	tb.text = "관직표 보기"
 	tb.add_theme_font_size_override("font_size", 13)
@@ -1096,6 +1105,56 @@ func _hero_panel() -> void:
 				await _after_events()
 			_refresh())
 		side_box.add_child(b)
+
+
+## 왕에게 올리는 건의와 재상의 정책. 계절의 할 일 횟수와는 따로 센다.
+func _petition_buttons(g: Dictionary) -> void:
+	var left: int = Petition.left(Game)
+	var b = Button.new()
+	b.text = "왕에게 건의한다 · 남은 %d/%d" % [left, Petition.limit(g)]
+	b.tooltip_text = "%s에 관한 일을 왕에게 청한다. 받아들여지면 나라 창고의 금으로 이루어지고 공적을 얻는다" % "·".join(Petition.kinds(g).map(func(k): return Petition.KINDS[k][0]))
+	b.disabled = busy or left <= 0
+	b.pressed.connect(_on_petition)
+	side_box.add_child(b)
+	if Petition.is_chief(Game):
+		var p = Button.new()
+		p.text = "나라의 정책을 편다 · 해마다 한 번 · 금 %d" % Petition.policy_cost(Game)
+		p.tooltip_text = "왕에게 묻지 않고 모든 성에 일을 시킨다. 나라 창고에 드는 금의 두 배가 있어야 한다"
+		p.disabled = busy or not Petition.can_policy(Game)
+		p.pressed.connect(_on_policy)
+		side_box.add_child(p)
+
+
+func _on_petition() -> void:
+	var g: Dictionary = Game.people[Game.hero]
+	var ks: Array = Petition.kinds(g)
+	var i = await _pick_list("왕에게 건의한다", "무엇을 건의하시겠습니까? 받아들여지면 나라 창고에서 금 %d이 나갑니다. (나라 창고 금 %d)" % [Petition.COST, Game.facs[g["f"]]["gold"]],
+		ks.map(func(k): return "%s · %s" % [Petition.KINDS[k][0], Petition.KINDS[k][1]]))
+	if i < 0:
+		return
+	var kind: String = ks[i]
+	var key: String = Petition.KINDS[kind][2]
+	var ts: Array = Petition.targets(Game, kind)
+	if ts.is_empty():
+		await _message("왕에게 건의한다", "이미 더할 것이 없습니다.")
+		return
+	var j = await _pick_list("%s 건의 · 어느 성" % Petition.KINDS[kind][0], "뒤처진 성일수록, 왕과 가깝고 공적과 관직이 높을수록 잘 받아들여집니다.",
+		ts.map(func(c): return "%s · %s %d · 받아들일 가망 %d%%" % [c["name"], Petition.VALUE_NAME[key], c[key], Petition.weigh(Game, kind, c["id"])["sum"]]))
+	if j < 0:
+		return
+	Sfx.play("page")
+	await _message("왕의 대답", Petition.submit(Game, kind, ts[j]["id"]))
+	_refresh()
+
+
+func _on_policy() -> void:
+	var ks: Array = Petition.kinds(Game.people[Game.hero])
+	var i = await _pick_list("나라의 정책", "올해 온 나라에 무엇을 시키시겠습니까?", ks.map(func(k): return "%s · 모든 성의 %s" % [Petition.KINDS[k][4], Petition.VALUE_NAME[Petition.KINDS[k][2]]]))
+	if i < 0:
+		return
+	Sfx.play("stamp")
+	await _message("나라의 정책", Petition.policy(Game, ks[i]))
+	_refresh()
 
 
 ## 패널 머리: 문장, 큰 이름, 작은 설명.
@@ -1418,7 +1477,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		tdesc.text = t["desc"] + ("" if tac == "front" else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
 		var p = Battle.odds(Game, {"g": gid_of.call(), "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
 			{"g": dg, "tr": tgt["tr"] + Game.aid_total(aid), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
-		odds_l.text = "예상 승산 %d%%" % roundi(p * 100)
+		odds_l.text = "자동으로 처리할 때의 승산 %d%%" % roundi(p * 100)
 	var fill_tacs = func(_i = 0):
 		var keep: String = tac_of.call()
 		tacs.clear()
@@ -1437,8 +1496,9 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	if not await _wait(_dialog("%s → %s 출진" % [src["name"], tgt["name"]], box, "출진", "취소")):
 		return
 	busy = true
-	var res = Game.attack(src, tgt, gid_of.call(), int(sl[1].value), tac_of.call())
-	await _show_battle(res)
+	var res = await Game.attack(src, tgt, gid_of.call(), int(sl[1].value), tac_of.call())
+	if not res.has("seen"):
+		await _show_battle(res)
 	for gid in res["captives"]:
 		var g: Dictionary = Game.people[gid]
 		var is_ruler: bool = Game.facs[res["df"]]["alive"] and Game.facs[res["df"]]["ruler"] == gid
@@ -1468,6 +1528,41 @@ func _move_dialog(src_id: String, dst_id: String) -> void:
 		var gids: Array = checks.filter(func(cb): return cb.button_pressed).map(func(cb): return cb.get_meta("gid"))
 		if int(sl[1].value) > 0 or not gids.is_empty():
 			_do(Game.cmd_move(src, dst, int(sl[1].value), gids), "march")
+
+
+## 플레이어가 낀 싸움이 벌어졌다 (공격이든 수비든 여기서 멈춰 기다린다).
+## 직접 지휘하면 끝난 Skirmish를, 자동으로 맡기면 null을 돌려준다. ctx = Game._fight가 넘기는 싸움의 사정
+func _on_battle(ctx: Dictionary) -> Variant:
+	if auto_battles and Game.in_turn:
+		return null
+	var A: Dictionary = ctx["A"]
+	var D: Dictionary = ctx["D"]
+	var gname = func(id): return Game.people[id]["name"] if id != "" else "장수 없음"
+	var text = "[b]%s[/b] %s · 병력 %d\n[b]%s[/b] %s · 병력 %d · 성벽 %d\n지형: %s" % [Game.fname(ctx["src"]["f"]), gname.call(A["g"]), A["tr"],
+		Game.fname(ctx["tgt"]["f"]), gname.call(D["g"]), D["tr"], D["def"], Battle.terrain_text(D.get("terrain", {}))]
+	if ctx["role"] == "officer":
+		text += "\n\n%s은(는) 성을 지키는 한 부대를 맡습니다." % Game.people[Game.hero]["name"]
+	var opts = ["직접 싸운다", "자동으로 처리"]
+	if Game.in_turn:
+		opts.append("이번 계절은 모두 자동으로")
+	Sfx.play("horn")
+	var i = await _choose("%s 공방전" % ctx["tgt"]["name"], text, opts)
+	if i != 0:
+		auto_battles = i == 2
+		return null
+	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
+	var scene = SkirmishScene.new(sk)
+	ui.add_child(scene)
+	Bgm.scene("battle")
+	# 가려진 지도는 그리지 않는다
+	map_view.visible = false
+	hud.visible = false
+	await scene.run()
+	map_view.visible = true
+	hud.visible = true
+	Bgm.scene("game")
+	scene.queue_free()
+	return sk
 
 
 func _show_battle(res: Dictionary) -> void:
@@ -1519,6 +1614,8 @@ func _on_sound() -> void:
 
 
 func _on_save() -> void:
+	if busy:      # 턴이 도는 중이나 싸우는 중에는 저장하지 않는다
+		return
 	var ok = Game.save_game()
 	Sfx.play("stamp" if ok else "deny")
 	Game.add_log("게임을 저장했다." if ok else "저장하지 못했다.", "good")
@@ -1529,11 +1626,12 @@ func _on_end_turn() -> void:
 	if busy or Game.over:
 		return
 	busy = true
+	auto_battles = false
 	mode = ""
 	Sfx.play("turn")
 	_refresh()
 	await get_tree().process_frame
-	Game.end_turn()
+	await Game.end_turn()
 	for res in Game.reports:
 		await _show_battle(res)
 	busy = false

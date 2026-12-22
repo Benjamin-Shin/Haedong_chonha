@@ -79,14 +79,24 @@ static func power(tr: float, s: Array, train: float, def: float = 0.0) -> float:
 	return tr * (0.7 + s[0] / 200.0 + s[1] / 400.0) * (0.6 + train / 250.0) * (1.0 + def / WALL_DIV)
 
 
+## 한 번에 끝까지 가는 자동 판정. 컴퓨터끼리의 싸움과 플레이어의 공격이 쓴다.
+## 플레이어가 지키는 싸움은 같은 단계(open → step → result)를 Defence가 국면마다 끊어서 부른다.
 static func fight(game, a: Dictionary, d: Dictionary) -> Dictionary:
-	var sa = stats_of(game, a["g"])
-	var sd = stats_of(game, d["g"])
+	var st := open(game, a, d)
+	if can_duel(game, a, d) and randf() < 0.35:
+		duel(game, st)
+	while not step(st):
+		pass
+	return result(st)
+
+
+## 싸움을 연다: 공격 측 전술과 지형의 이점을 정한 상태를 돌려준다.
+## d["counter"] = 수비 측 대비가 적 전술의 성공 확률을 깎는 만큼 (없으면 0)
+static func open(game, a: Dictionary, d: Dictionary) -> Dictionary:
 	var at: float = a["tr"]
 	var dt: float = d["tr"]
 	var def: float = d["def"]
 	var rounds: Array = []
-	var duel = null
 	# 지형과 전술
 	var ter: Dictionary = d.get("terrain", {})
 	var river: bool = str(ter.get("river", "")) != ""
@@ -95,7 +105,7 @@ static func fight(game, a: Dictionary, d: Dictionary) -> Dictionary:
 	var tac: String = a.get("tactic", "front")
 	var tac_ok := true
 	if tac != "front" and TACTICS.has(tac):
-		tac_ok = randf() < tactic_chance(game, a["g"], d["g"], tac)
+		tac_ok = randf() < tactic_chance(game, a["g"], d["g"], tac) - float(d.get("counter", 0.0))
 		var tn: String = TACTICS[tac]["name"]
 		var tt := ""
 		match tac:
@@ -136,44 +146,76 @@ static func fight(game, a: Dictionary, d: Dictionary) -> Dictionary:
 	if tmul > 1.0:
 		rounds.append({"at": at, "dt": dt, "def": def, "key": true, "text": "지형: 수비군이 %s의 이점을 안고 싸운다." % " · ".join(
 			([str(ter["river"]) + " 강변"] if river else []) + ([str(ter["pass"]) + " 고갯길"] if pass_ else []))})
-	if a["g"] != "" and d["g"] != "" and sa[1] >= 70 and sd[1] >= 70 and randf() < 0.35:
-		var ra: float = sa[1] + randf() * 30.0
-		var rd: float = sd[1] + randf() * 30.0
-		var aw = ra >= rd
-		var win: String = a["g"] if aw else d["g"]
-		var lose: String = d["g"] if aw else a["g"]
-		var kill = absf(ra - rd) > 22.0 and randf() < 0.35
-		duel = {"win": win, "lose": lose, "kill": kill, "attacker_won": aw}
-		if aw:
-			dt *= 0.88
-		else:
-			at *= 0.88
-		var wn: String = game.people[win]["name"]
-		var ln: String = game.people[lose]["name"]
-		rounds.append({"at": at, "dt": dt, "def": def, "key": true,
-			"text": "일기토! %s와 %s가 맞붙었다. %s의 승리%s." % [game.people[a["g"]]["name"], game.people[d["g"]]["name"], wn, (", " + ln + " 전사") if kill else ""]})
-	for r in range(1, 11):
-		var pa = power(at, sa, a["train"])
-		var pd = power(dt, sd, d["train"], def if walls else 0.0) * tmul
-		var da = pd * 0.06 * randf_range(0.8, 1.2)
-		var dd = pa * 0.06 * randf_range(0.8, 1.2)
-		var text = ""
-		if sa[2] > sd[2] + 10 and randf() < 0.2:
-			dd += dt * 0.08
-			text = "계략: 화공이 성안을 덮쳤다."
-		elif sd[2] > sa[2] + 10 and randf() < 0.2:
-			da += at * 0.08
-			text = "계략: 복병이 공격군을 기습했다."
-		at = maxf(0.0, at - da)
-		dt = maxf(0.0, dt - dd)
-		def = maxf(0.0, def - dd * 0.015)
-		rounds.append({"at": at, "dt": dt, "def": def, "key": text != "",
-			"text": text if text != "" else "%d합: 공격군 %d 손실, 수비군 %d 손실" % [r, int(da), int(dd)]})
-		if dt < 1.0:
-			return {"rounds": rounds, "win": true, "at": at, "dt": 0.0, "def": def, "duel": duel, "rout": false, "tactic": tac, "tactic_ok": tac_ok}
-		if at < a["tr"] * 0.3:
-			return {"rounds": rounds, "win": false, "at": at, "dt": dt, "def": def, "duel": duel, "rout": true, "tactic": tac, "tactic_ok": tac_ok}
-	return {"rounds": rounds, "win": false, "at": at, "dt": dt, "def": def, "duel": duel, "rout": false, "tactic": tac, "tactic_ok": tac_ok}
+	return {"a": a, "d": d, "sa": stats_of(game, a["g"]), "sd": stats_of(game, d["g"]), "at": at, "dt": dt, "def": def,
+		"walls": walls, "tmul": tmul, "rounds": rounds, "duel": null, "tactic": tac, "tactic_ok": tac_ok,
+		"r": 0, "deal": 1.0, "take": 1.0, "win": false, "rout": false}
+
+
+static func can_duel(game, a: Dictionary, d: Dictionary) -> bool:
+	return a["g"] != "" and d["g"] != "" and stats_of(game, a["g"])[1] >= 70 and stats_of(game, d["g"])[1] >= 70
+
+
+## 두 장수의 일기토. 진 쪽 군사가 12% 흩어지고, 크게 지면 장수가 죽기도 한다.
+static func duel(game, st: Dictionary) -> void:
+	var a: Dictionary = st["a"]
+	var d: Dictionary = st["d"]
+	var ra: float = st["sa"][1] + randf() * 30.0
+	var rd: float = st["sd"][1] + randf() * 30.0
+	var aw = ra >= rd
+	var win: String = a["g"] if aw else d["g"]
+	var lose: String = d["g"] if aw else a["g"]
+	var kill = absf(ra - rd) > 22.0 and randf() < 0.35
+	st["duel"] = {"win": win, "lose": lose, "kill": kill, "attacker_won": aw}
+	if aw:
+		st["dt"] *= 0.88
+	else:
+		st["at"] *= 0.88
+	var wn: String = game.people[win]["name"]
+	var ln: String = game.people[lose]["name"]
+	add_round(st, "일기토! %s와 %s가 맞붙었다. %s의 승리%s." % [game.people[a["g"]]["name"], game.people[d["g"]]["name"], wn, (", " + ln + " 전사") if kill else ""], true)
+
+
+static func add_round(st: Dictionary, text: String, key: bool) -> void:
+	st["rounds"].append({"at": st["at"], "dt": st["dt"], "def": st["def"], "key": key, "text": text})
+
+
+## 한 합을 싸운다. 승패가 갈렸거나 10합이 끝났으면 true.
+## st["deal"] = 수비군이 주는 피해 배율, st["take"] = 수비군이 받는 피해 배율 (자동 판정은 둘 다 1)
+static func step(st: Dictionary) -> bool:
+	var a: Dictionary = st["a"]
+	var d: Dictionary = st["d"]
+	var sa: Array = st["sa"]
+	var sd: Array = st["sd"]
+	var at: float = st["at"]
+	var dt: float = st["dt"]
+	st["r"] += 1
+	var pa = power(at, sa, a["train"])
+	var pd = power(dt, sd, d["train"], st["def"] if st["walls"] else 0.0) * st["tmul"]
+	var da = pd * 0.06 * randf_range(0.8, 1.2) * st["deal"]
+	var dd = pa * 0.06 * randf_range(0.8, 1.2) * st["take"]
+	var text = ""
+	if sa[2] > sd[2] + 10 and randf() < 0.2:
+		dd += dt * 0.08
+		text = "계략: 화공이 성안을 덮쳤다."
+	elif sd[2] > sa[2] + 10 and randf() < 0.2:
+		da += at * 0.08
+		text = "계략: 복병이 공격군을 기습했다."
+	st["at"] = maxf(0.0, at - da)
+	st["dt"] = maxf(0.0, dt - dd)
+	st["def"] = maxf(0.0, st["def"] - dd * 0.015)
+	add_round(st, text if text != "" else "%d합: 공격군 %d 손실, 수비군 %d 손실" % [st["r"], int(da), int(dd)], text != "")
+	if st["dt"] < 1.0:
+		st["win"] = true
+		return true
+	if st["at"] < a["tr"] * 0.3:
+		st["rout"] = true
+		return true
+	return st["r"] >= 10
+
+
+static func result(st: Dictionary) -> Dictionary:
+	return {"rounds": st["rounds"], "win": st["win"], "at": st["at"], "dt": 0.0 if st["win"] else st["dt"], "def": st["def"],
+		"duel": st["duel"], "rout": st["rout"], "tactic": st["tactic"], "tactic_ok": st["tactic_ok"]}
 
 
 static func odds(game, a: Dictionary, d: Dictionary, n: int = 40) -> float:
