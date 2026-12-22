@@ -717,9 +717,14 @@ func hero_actions() -> Array:
 	var ok: bool = hero_ap > 0 and not over
 	var c: Dictionary = cities.get(g["c"], {})
 	var military: bool = Offices.track(g) == "mil"
-	out.append(["train", "수련", "무예나 학문을 닦는다 (%s +1~2)" % ("무력" if military else "지력"), ok])
-	out.append(["socialize", "교유 · 금 50", "사람을 만나 이름을 알린다 (명성·영향력)", ok and g["gold"] >= 50])
-	out.append(["child", "혼인·자녀 · 금 120", "자녀를 얻는다. 15년 뒤 가문의 일꾼이 된다", ok and g["gold"] >= 120 and not g.get("child_t", -99) > t - 20])
+	var tk: int = 1 if military else 2
+	if g["s"][tk] >= STAT_MAX:
+		out.append(["train", "수련", "%s이 이미 최고치(%d)라 더 오를 수 없습니다" % ["무력" if military else "지력", STAT_MAX], false])
+	else:
+		out.append(["train", "수련", "무예나 학문을 닦는다 (%s +1~2)" % ("무력" if military else "지력"), ok])
+	out.append(["socialize", "교류 · 금 50", "사람을 만나 이름을 알린다 (명성·영향력)", ok and g["gold"] >= 50])
+	if not g.has("spouse"):
+		out.append(["child", "혼인 · 금 120", "배우자를 맞는다. 그 뒤로 봄마다 자녀가 태어날 수 있다", ok and g["gold"] >= 120 and age(g) >= 16])
 	match g["st"]:
 		"act":
 			if r == "왕":
@@ -727,7 +732,10 @@ func hero_actions() -> Array:
 			else:
 				out.append(["duty", "출전·순찰" if military else "정무 보좌", "공을 세운다 (공적, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +)", ok])
 				out.append(["remonstrate", "간언", "왕에게 바른말을 올린다 (충성·명성, 미움을 살 수도 있다)", ok and g["off"] >= 2])
-				out.append(["faction", "세력 모으기 · 금 150", "조정에 내 사람을 심는다 (영향력 +)", ok and g["gold"] >= 150 and g["off"] >= 2])
+				if g["infl"] >= 100:
+					out.append(["faction", "세력 모으기 · 금 150", "영향력이 이미 100이라 더 오를 수 없습니다", false])
+				else:
+					out.append(["faction", "세력 모으기 · 금 150", "조정에 내 사람을 심는다 (영향력 +)", ok and g["gold"] >= 150 and g["off"] >= 2])
 				out.append(["usurp", "왕위를 노린다", "영향력과 병력으로 왕위를 빼앗는다. 실패하면 목숨을 잃는다", ok and (g["off"] >= 3 or g.get("hon", 0) >= 3) and g["infl"] >= 70])
 				if Court.can_ask_city(self, g):
 					out.append(["ask_city", "외직을 청한다", "도읍의 자리를 내놓고 성주로 나간다. 대신·재상이면 명예 관등을 받는다", ok])
@@ -770,19 +778,17 @@ func hero_act(id: String) -> String:
 		"train":
 			var k = 1 if military else 2
 			var up = 1 + (1 if randf() < 0.4 else 0)
-			if g["s"][k] < 99:
-				g["s"][k] = mini(99, g["s"][k] + up)
+			g["s"][k] = mini(STAT_MAX, g["s"][k] + up)
 			msg = "%s을(를) 닦았다. %s %d" % ["무예" if military else "학문", "무력" if military else "지력", g["s"][k]]
 		"socialize":
 			g["gold"] -= 50
 			g["fame"] += 3 + g["s"][4] / 25
 			g["infl"] = mini(100, g["infl"] + 2)
-			msg = "여러 사람과 교유했다. 명성 %d" % g["fame"]
+			msg = "여러 사람과 교류했다. 명성 %d" % g["fame"]
 		"child":
 			g["gold"] -= 120
-			g["child_t"] = t
-			var kid := _make_child(g, year() + 15)
-			msg = "%s이(가) 태어났다. %d년에 장성한다." % [kid["name"], year() + 15]
+			_wed(g)
+			msg = "%s을(를) 배우자로 맞았다. 이제 봄마다 자녀가 태어날 수 있다." % g["spouse"]
 		"feast":
 			facs[g["f"]]["gold"] -= 200
 			for o in gens_of(g["f"]):
@@ -921,7 +927,66 @@ func _usurp(g: Dictionary) -> String:
 	kill_gen(g["id"], "역모가 드러나 처형되었다")
 	return "역모가 드러났다. (성공 확률 %d%%)" % roundi(p * 100)
 
-## 살아 있는 부모에게서 자녀를 얻는다 (가문 모드의 혼인·자녀).
+## ───────────── 혼인과 출생 (가문 모드) ─────────────
+const STAT_MAX := 99  # 능력치 상한 (인물 데이터와 후손 능력치도 10~99)
+const FERTILE_TO := {"m": 60, "f": 45}
+const MAX_KIDS := 6
+const BIRTH_P := 0.3
+
+## 배우자를 맞는다. 배우자는 이름만 남는다 (같은 나라의 다른 가문에서 온다).
+func _wed(g: Dictionary) -> void:
+	var sur := ""
+	var pool: Array = []
+	for o in people.values():
+		if o["f"] == g["f"] and o["clan"] != null and o["clan"] != g["clan"]:
+			var s2: String = GameData.clans.get(o["clan"], {}).get("surname", "")
+			if s2 != "" and not s2 in pool:
+				pool.append(s2)
+	sur = pool.pick_random() if not pool.is_empty() else "박"
+	var female: bool = g.get("gender", "m") == "m"
+	g["spouse"] = sur + GIVEN_A.pick_random() + (GIVEN_F.pick_random() if female else GIVEN_B.pick_random())
+	g["wed_y"] = year()
+
+## 기록에 남은 자녀: 아버지가 이 사람이고 아직 어른이 되지 않은 역사 인물.
+func recorded_kids(g: Dictionary) -> Array:
+	return people.values().filter(func(o): return o["father"] == g["id"] and not o.get("fic", false) and o["st"] == "wait")
+
+## 봄마다 주인공 가문에서 아이가 태어난다. 기록에 남은 자녀는 실제 태어난 무렵(어른이 되기 20년 전)에,
+## 가상 자녀는 혼인한 사람에게서 확률로 태어난다.
+func _births() -> void:
+	var y := year()
+	for g in people.values():
+		if g["clan"] != lead or not g["st"] in ["act", "civ", "free"]:
+			continue
+		var due := false
+		for k in recorded_kids(g):
+			if k.get("born", false) or y < int(k["a"]) - 20:
+				continue
+			k["born"] = true
+			if y - (int(k["a"]) - 20) > 1:
+				continue  # 게임이 시작되기 전에 이미 태어나 있던 아이
+			if not g.has("spouse"):
+				_wed(g)
+			due = true
+			g["born_y"] = y
+			var what = "%s의 %s %s이(가) 태어났다 (기록에 남은 인물, %d년에 장성)." % [g["name"], "딸" if k.get("gender", "m") == "f" else "아들", k["name"], int(k["a"])]
+			add_log(what, "good")
+			add_chron(what, "turn")
+		if due or not g.has("spouse") or y - int(g.get("born_y", -99)) < 2:
+			continue
+		if age(g) < 16 or age(g) > FERTILE_TO.get(g.get("gender", "m"), 60):
+			continue
+		var kids = people.values().filter(func(o): return o["father"] == g["id"]).size()
+		if kids >= MAX_KIDS or randf() >= BIRTH_P:
+			continue
+		var kid := _make_child(g, y + 20)
+		kid["born"] = true
+		g["born_y"] = y
+		var msg = "%s의 %s %s이(가) 태어났다 (가상 인물, %d년에 장성)." % [g["name"], "딸" if kid["gender"] == "f" else "아들", kid["name"], y + 20]
+		add_log(msg, "good")
+		add_chron(msg, "turn")
+
+## 살아 있는 부모에게서 자녀를 얻는다 (가문 모드의 출생).
 func _make_child(g: Dictionary, appear: int) -> Dictionary:
 	heir_n += 1
 	var female: bool = randf() < 0.4
@@ -1125,7 +1190,7 @@ func _heir_name(clan: String, female: bool) -> String:
 ## 한 가문의 족보: 뿌리(아버지가 명단에 없는 사람)부터 자녀를 따라 내려간다. [인물, 세대] 목록.
 func family_tree(clan: String) -> Array:
 	var out: Array = []
-	var members: Array = people.values().filter(func(g): return g["clan"] == clan and g["st"] != "wait")
+	var members: Array = people.values().filter(func(g): return g["clan"] == clan and (g["st"] != "wait" or g.get("born", false)))
 	members.sort_custom(func(a, b): return a["a"] < b["a"])
 	for g in members:
 		if g["father"] == null or not people.has(g["father"]) or people[g["father"]]["clan"] != clan:
@@ -1362,6 +1427,8 @@ func end_turn() -> void:
 	if season() == 0:
 		_yearly()
 		_checkpoints()
+		if mode == "clan":
+			_births()
 	_run_forks()
 	_run_life_events()
 	_run_forced_events()
@@ -2779,7 +2846,7 @@ func _fix_ints() -> void:
 		F["gold"] = int(F["gold"]); F["food"] = int(F["food"])
 	for g in people.values():
 		g["s"] = g["s"].map(func(v): return int(v))
-		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t", "met_t", "gift_t"]:
+		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t", "met_t", "gift_t", "wed_y", "born_y"]:
 			if g.has(k):
 				g[k] = int(g[k])
 		for o in g.get("bond", {}):
