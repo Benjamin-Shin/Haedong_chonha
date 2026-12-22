@@ -29,6 +29,7 @@ var selected = ""
 var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
+const MAP_ZOOM = 2.6                  # 게임을 시작할 때 도읍을 비추는 배율 (예전 1.8)
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
@@ -97,6 +98,31 @@ func _build_ui() -> void:
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(hud)
+
+	# 지도 확대·축소 단추 (휠·핀치가 없는 화면에서도). 나침반 오른쪽 아래
+	var zb = VBoxContainer.new()
+	zb.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	zb.offset_left = 150
+	zb.offset_right = 206
+	zb.offset_top = -196
+	zb.offset_bottom = -20
+	zb.add_theme_constant_override("separation", 6)
+	for z in [["+", "확대", 1.35], ["−", "축소", 1 / 1.35], ["⌂", "도읍으로", 0.0]]:
+		var b = Button.new()
+		b.text = z[0]
+		b.tooltip_text = z[1]
+		b.custom_minimum_size = Vector2(56, 52)
+		b.add_theme_font_size_override("font_size", 26)
+		var f: float = z[2]
+		b.pressed.connect(func():
+			if f > 0.0:
+				map_view.zoom_by(f)
+			else:
+				camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
+				map_view.focus(Game.capital(Game.player))
+				map_view.queue_redraw())
+		zb.add_child(b)
+	hud.add_child(zb)
 
 	# 상단 바: 문장, 나라 이름, 자원, 버튼
 	var top = PanelContainer.new()
@@ -624,7 +650,7 @@ func _enter_game() -> void:
 	hud.visible = true
 	selected = ""
 	var cap: String = Game.capital(Game.player)
-	camera.zoom = Vector2(1.8, 1.8)
+	camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
 	map_view.focus(cap)
 	Game.note_circle()
 	_refresh()

@@ -1,0 +1,155 @@
+{
+ "id": "joseon",
+ "name": "조선",
+ "start_year": 1392,
+ "end_year": 1897,
+ "turns_per_year": 4,
+ "seasons": [
+  "봄",
+  "여름",
+  "가을",
+  "겨울"
+ ],
+ "end_conditions": [
+  "unify_peninsula",
+  "year_limit"
+ ],
+ "next_era": "modern",
+ "unify_label": "북방 고토 회복",
+ "goal_text": "조선 땅에 더해 4군 6진(강계·회령)과 두만강·압록강 너머 훈춘·국내성, 요동(봉황성·요양)까지 차지하면 북방의 옛 땅을 되찾습니다.",
+ "rules": {
+  "sea_trade": {
+   "_doc": "왜관(동래)과 의주의 중강 개시, 개항 뒤에는 더 커진다",
+   "from": 1392,
+   "bonus": 0.08,
+   "hubs": {
+    "geumgwan": 0.3,
+    "heunghwa": 0.3,
+    "tsushima": 0.4
+   }
+  },
+  "unrest": {
+   "_doc": "세도정치: 1800년부터 삼정의 문란으로 지방 민심이 해마다 깎이고, 바닥인 성은 민란으로 떨어져 나간다. 1862년 임술농민봉기부터 더 빠르다",
+   "from": 1800,
+   "factions": [
+    "joseon"
+   ],
+   "decay": 4,
+   "threshold": 25,
+   "chance": 0.025,
+   "desertion": 0.05,
+   "to": "minran",
+   "stages": [
+    {
+     "from": 1862,
+     "decay": 6,
+     "desertion": 0.1,
+     "chance": 0.06
+    }
+   ]
+  },
+  "peace": [
+   {
+    "a": "joseon",
+    "b": "*",
+    "until": 1897,
+    "_doc": "조선은 사대교린을 원칙으로 국경 밖으로 쳐 나가지 않았다. 4군 6진·대마도 정벌·요동은 사건과 갈림길로 일어난다",
+    "except": [
+     "minran",
+     "goryeo",
+     "silla",
+     "hubaekje",
+     "balhae",
+     "goguryeo",
+     "baekje",
+     "gaya",
+     "daewi",
+     "sambyeolcho",
+     "hojok"
+    ]
+   },
+   {
+    "a": "ming",
+    "b": "*",
+    "until": 1617,
+    "_doc": "명은 1618년 누르하치가 무순을 치기 전까지 만주와 몽골에 큰 원정을 하지 않았다"
+   },
+   {
+    "a": "ming",
+    "b": "jurchen",
+    "until": 1617
+   },
+   {
+    "a": "jurchen",
+    "b": "*",
+    "until": 1615,
+    "_doc": "누르하치가 후금을 세우기 전 여진은 부족으로 흩어져 있었다"
+   },
+   {
+    "a": "jurchen",
+    "b": "joseon",
+    "until": 1897,
+    "_doc": "정묘·병자호란은 원정으로 따로 일어난다"
+   },
+   {
+    "a": "jurchen",
+    "b": "mongol",
+    "until": 1634,
+    "_doc": "차하르 복속(1635)은 사건으로 일어난다"
+   },
+   {
+    "a": "mongol",
+    "b": "*",
+    "until": 1897
+   },
+   {
+    "a": "jurchen",
+    "b": "minran",
+    "until": 1897,
+    "_doc": "청·명·일본은 조선 안의 민란을 틈타 성을 빼앗지 않는다"
+   },
+   {
+    "a": "ming",
+    "b": "minran",
+    "until": 1897
+   },
+   {
+    "a": "wa",
+    "b": "*",
+    "until": 1897,
+    "_doc": "임진·정유왜란은 원정으로 따로 일어난다"
+   }
+  ],
+  "tribute": [
+   {
+    "_doc": "사대: 조선은 명에 해마다 사신과 방물을 보냈다",
+    "payer": "joseon",
+    "to": "ming",
+    "gold": 120,
+    "food": 800,
+    "end_facts": [
+     "ming_fall"
+    ]
+   },
+   {
+    "_doc": "병자호란 뒤 청에 세폐를 바쳤다. 청일전쟁(1894)으로 끝난다",
+    "payer": "joseon",
+    "to": "jurchen",
+    "gold": 250,
+    "food": 1500,
+    "from_facts": [
+     "fork:byeongja_1637:history"
+    ],
+    "end_facts": [
+     "sino_japan"
+    ]
+   }
+  ]
+ },
+ "carryover": {
+  "_doc": "앞 시대(고려) 세력 -> 이 시대 세력. 고려(조선)는 조선으로, 원(몽골)은 북원으로 잇는다.",
+  "faction_map": {
+   "goryeo": "joseon"
+  }
+ }
+}

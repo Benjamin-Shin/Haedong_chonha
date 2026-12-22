@@ -1447,6 +1447,14 @@ func apply_effects(effects: Array) -> void:
 				var cf: String = e["faction"]
 				if facs.has(cf) and facs[cf]["alive"] and cities.has(e["city"]) and cities[e["city"]]["f"] == cf:
 					facs[cf]["cap"] = e["city"]
+			"annex":
+				# 한 세력을 통째로 다른 세력에 넘긴다 (예: 민란 평정). 효과로 쓸 때는 연표를 사건이 적는다
+				_annex({"faction": e["faction"], "to": e["to"]})
+			"live_on":
+				# 역사에서 일찍 죽은 인물이 이 세계에서는 더 산다 (예: 소현세자, 단종)
+				var lg: Dictionary = people.get(e["person"], {})
+				if not lg.is_empty() and lg["st"] != "dead":
+					lg["d"] = maxi(int(lg["d"]), int(e["to"]))
 			"break_peace":
 				fired["peace_broken|" + key(e["a"], e["b"])] = true
 
@@ -1655,7 +1663,8 @@ func _annex(ev: Dictionary) -> void:
 		if a in k.split("|"):
 			ally.erase(k)
 	add_log("%s이(가) %s에 귀순했다." % [fname(a), fname(to)], "info")
-	add_chron(ev["chron"], "turn")
+	if ev.has("chron"):
+		add_chron(ev["chron"], "turn")
 	if ev.has("script"):
 		story(ev["script"])
 	check_unify()

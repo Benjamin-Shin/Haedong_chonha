@@ -16,8 +16,14 @@ const PLATE := Color(0.10, 0.07, 0.05, 0.78)
 const PAPER_HI := Color("fbf3e0")
 const GOLD := Color("e8b64a")
 
-var font: Font = preload("res://assets/fonts/NanumGothic-Bold.ttf")
-var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
+# 지도 글씨는 확대해도 번지지 않게 MSDF(거리장)로 그린다. 화면 UI의 글꼴 설정은 그대로 둔다
+var font: Font = _msdf(preload("res://assets/fonts/NanumGothic-Bold.ttf"))
+var serif: Font = _msdf(preload("res://assets/fonts/GowunBatang-Bold.ttf"))
+
+static func _msdf(f: FontFile) -> FontFile:
+	var d: FontFile = f.duplicate()
+	d.multichannel_signed_distance_field = true
+	return d
 var camera: Camera2D
 var land_polys: Array = []      # Array[PackedVector2Array]
 var cells: Dictionary = {}      # city id -> Array[PackedVector2Array]
@@ -37,6 +43,8 @@ var _pulse = 0.0
 var _drag = false
 var _moved = false
 var _press_pos = Vector2.ZERO
+var _touches: Dictionary = {}   # 손가락 index -> 화면 위치 (두 손가락으로 벌리고 오므려 확대·축소)
+var _pinch_d = 0.0
 
 
 func setup(cam: Camera2D) -> void:
@@ -255,7 +263,8 @@ func _draw() -> void:
 	if Game.cities.is_empty():
 		return
 	var k = 1.0 / sqrt(z)
-	var fs = clampi(int(14.0 * k + 3), 8, 16)
+	# 이름표는 확대해도 화면에서 거의 같은 크기로 보인다: 확대하면 성 사이가 벌어져 이름이 덜 겹친다
+	var fs = clampi(roundi(17.0 / z), 3, 16)
 	# 도시: 기호를 먼저 다 그리고, 이름표는 겹치지 않게 중요한 것부터 놓는다
 	var order: Array = Game.cities.keys()
 	order.sort_custom(func(a, b): return _label_rank(a) > _label_rank(b))
@@ -415,6 +424,29 @@ func city_at(world: Vector2) -> String:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# 휴대폰·태블릿: 두 손가락 핀치로 확대·축소. 두 손가락이 닿아 있는 동안은 끌기·누르기를 하지 않는다
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touches[event.index] = event.position
+		else:
+			_touches.erase(event.index)
+		if _touches.size() == 2:
+			var p: Array = _touches.values()
+			_pinch_d = p[0].distance_to(p[1])
+			_drag = false
+			_moved = true
+		return
+	if event is InputEventScreenDrag:
+		_touches[event.index] = event.position
+		if _touches.size() == 2:
+			var p: Array = _touches.values()
+			var d: float = p[0].distance_to(p[1])
+			if _pinch_d > 10.0 and d > 10.0:
+				zoom_by(d / _pinch_d)
+			_pinch_d = d
+		return
+	if _touches.size() >= 2:
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
