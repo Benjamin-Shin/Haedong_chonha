@@ -476,6 +476,8 @@ const CLASSES := {"noble": "귀족", "commoner": "평민", "merchant": "상인",
 var hero_ap = 0
 var start_t = 0                              # 가문 모드를 시작한 해 (이어 온 해 = 지금 해 - 이 값)
 var best_prestige = 0
+var recall: Dictionary = {}                  # 답을 기다리는 왕의 부름 (Court.start가 만든다)
+var recall_t = 0                             # 마지막 부름이 있었던 계절
 
 ## 개인 값(신분·관직·재산·명성·공적·영향력)은 처음 쓸 때 채운다.
 func pv(g: Dictionary) -> Dictionary:
@@ -489,10 +491,13 @@ func pv(g: Dictionary) -> Dictionary:
 		g["infl"] = 30 if g["royal"] else 10
 	return g
 
-## 이 사람이 다스리는 성 (그 성에서 관직이 가장 높은 사람. 군주는 자기가 있는 성).
+## 그 성을 다스리는 사람: 군주가 있으면 군주, 임명된 성주(cities[cid]["lord"]), 없으면 관직이 가장 높은 사람.
 func governor(cid: String) -> String:
 	var gs: Array = gens_in(cid, cities[cid]["f"])
-	var best = ""
+	var best = Court.appointed(self, cid)
+	if best != "" and not gs.any(func(g): return facs[g["f"]]["ruler"] == g["id"]):
+		return best
+	best = ""
 	var key = -1
 	for g in gs:
 		pv(g)
@@ -513,7 +518,10 @@ func role(g: Dictionary) -> String:
 		"free": return "재야"
 	if facs.has(g["f"]) and facs[g["f"]]["ruler"] == g["id"]:
 		return "왕"
-	var military: bool = g["s"][0] + g["s"][1] > g["s"][2] + g["s"][3]
+	var military: bool = Offices.track(g) == "mil"
+	# 도읍 밖의 성을 맡았으면 관직이 높아도 성주다 (대신·재상은 도읍의 자리)
+	if Court.is_lord(self, g):
+		return "성주"
 	if g["off"] >= 3:
 		if g["infl"] >= 60 and g["loy"] < 75:
 			return "권신"
@@ -557,13 +565,7 @@ func _promotions() -> void:
 		if g["st"] != "act" or not g.has("cls"):
 			continue
 		g["fame"] = maxi(0, g["fame"] - 1)
-		if g["off"] < 4 and g["merit"] >= MERIT_UP[g["off"]]:
-			g["merit"] -= MERIT_UP[g["off"]]
-			g["off"] += 1
-			g["infl"] = mini(100, g["infl"] + 5)
-			if g["id"] == hero:
-				add_log("%s, %s에 올랐다." % [g["name"], OFFICES[g["off"]]], "good")
-				add_chron("%s, %s의 %s에 오르다." % [g["name"], fname(g["f"]), OFFICES[g["off"]]], "turn")
+		Court.promote(self, g)
 
 ## 가문의 위세: 살아 있는 가문 사람의 관직·명성·재산, 왕이면 크게 더한다.
 func prestige(clan: String) -> int:
@@ -572,7 +574,7 @@ func prestige(clan: String) -> int:
 		if g["clan"] != clan or g["st"] in ["dead", "wait"]:
 			continue
 		pv(g)
-		p += g["off"] * 12 + g["fame"] / 4 + g["gold"] / 100 + (60 if role(g) == "왕" else 0)
+		p += g["off"] * 12 + g.get("hon", 0) * 6 + g["fame"] / 4 + g["gold"] / 100 + (60 if role(g) == "왕" else 0)
 	return p
 
 func survived_years() -> int:
@@ -588,7 +590,7 @@ func hero_actions() -> Array:
 	var r := role(g)
 	var ok: bool = hero_ap > 0 and not over
 	var c: Dictionary = cities.get(g["c"], {})
-	var military: bool = g["s"][0] + g["s"][1] > g["s"][2] + g["s"][3]
+	var military: bool = Offices.track(g) == "mil"
 	out.append(["train", "수련", "무예나 학문을 닦는다 (%s +1~2)" % ("무력" if military else "지력"), ok])
 	out.append(["socialize", "교유 · 금 50", "사람을 만나 이름을 알린다 (명성·영향력)", ok and g["gold"] >= 50])
 	out.append(["child", "혼인·자녀 · 금 120", "자녀를 얻는다. 15년 뒤 가문의 일꾼이 된다", ok and g["gold"] >= 120 and not g.get("child_t", -99) > t - 20])
@@ -600,7 +602,9 @@ func hero_actions() -> Array:
 				out.append(["duty", "출전·순찰" if military else "정무 보좌", "공을 세운다 (공적, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +)", ok])
 				out.append(["remonstrate", "간언", "왕에게 바른말을 올린다 (충성·명성, 미움을 살 수도 있다)", ok and g["off"] >= 2])
 				out.append(["faction", "세력 모으기 · 금 150", "조정에 내 사람을 심는다 (영향력 +)", ok and g["gold"] >= 150 and g["off"] >= 2])
-				out.append(["usurp", "왕위를 노린다", "영향력과 병력으로 왕위를 빼앗는다. 실패하면 목숨을 잃는다", ok and g["off"] >= 3 and g["infl"] >= 70])
+				out.append(["usurp", "왕위를 노린다", "영향력과 병력으로 왕위를 빼앗는다. 실패하면 목숨을 잃는다", ok and (g["off"] >= 3 or g.get("hon", 0) >= 3) and g["infl"] >= 70])
+				if Court.can_ask_city(self, g):
+					out.append(["ask_city", "외직을 청한다", "도읍의 자리를 내놓고 성주로 나간다. 대신·재상이면 명예 관등을 받는다", ok])
 				out.append(["leave", "벼슬을 버린다", "재야로 물러난다", ok])
 		"free":
 			out.append(["serve", "출사 청원", "%s에 벼슬을 청한다" % fname(c.get("f", "")), ok and not c.is_empty() and facs[c["f"]]["alive"]])
@@ -633,7 +637,7 @@ func hero_act(id: String) -> String:
 		return "이번 계절에는 더 할 수 있는 일이 없다."
 	var g: Dictionary = pv(people[hero])
 	var c: Dictionary = cities.get(g["c"], {})
-	var military: bool = g["s"][0] + g["s"][1] > g["s"][2] + g["s"][3]
+	var military: bool = Offices.track(g) == "mil"
 	var msg = ""
 	hero_ap -= 1
 	match id:
@@ -679,12 +683,14 @@ func hero_act(id: String) -> String:
 			else:
 				g["infl"] = maxi(0, g["infl"] - 10)
 				g["off"] = maxi(1, g["off"] - 1)
-				msg = "왕의 노여움을 사서 %s(으)로 밀려났다." % OFFICES[g["off"]]
+				msg = "왕의 노여움을 사서 %s(으)로 밀려났다." % Offices.court_post(g["f"], Offices.track(g), g["off"], year())
 		"faction":
 			g["gold"] -= 150
 			g["infl"] = mini(100, g["infl"] + 6 + g["s"][4] / 20)
 			g["loy"] = maxi(0, g["loy"] - 3)
 			msg = "조정에 사람을 심었다. 영향력 %d" % g["infl"]
+		"ask_city":
+			msg = Court.ask_city(self, g)
 		"usurp":
 			msg = _usurp(g)
 		"leave":
@@ -720,7 +726,7 @@ func hero_act(id: String) -> String:
 			c["agri"] = mini(999, c["agri"] + 2)
 			msg = "땅을 일구었다."
 		"enlist":
-			g["st"] = "act"; g["f"] = c["f"]; g["cls"] = "noble"; g["off"] = 1; g["loy"] = 80
+			g["st"] = "act"; g["f"] = c["f"]; g["cls"] = "noble"; g["off"] = 1; g["loy"] = 80; g["trk"] = "mil"; g["bone"] = "평민 출신"
 			msg = "%s의 군에 들어가 일개 장수가 되었다." % fname(c["f"])
 		"become_merchant":
 			g["gold"] -= 200
@@ -730,7 +736,7 @@ func hero_act(id: String) -> String:
 			g["gold"] -= 600
 			if facs.has(c["f"]) and facs[c["f"]]["alive"]:
 				facs[c["f"]]["gold"] += 600
-				g["st"] = "act"; g["f"] = c["f"]; g["cls"] = "noble"; g["off"] = 1; g["loy"] = 80; g["fame"] += 10
+				g["st"] = "act"; g["f"] = c["f"]; g["cls"] = "noble"; g["off"] = 1; g["loy"] = 80; g["fame"] += 10; g["trk"] = "civ"; g["bone"] = "평민 출신"
 				msg = "재물을 바치고 %s의 벼슬을 얻었다." % fname(c["f"])
 				add_chron("%s, 재물을 바쳐 %s의 벼슬을 얻다." % [g["name"], fname(c["f"])], "turn")
 		"labor":
@@ -849,6 +855,8 @@ func start_clan(clan: String, hero_id: String) -> void:
 	lead = clan
 	hero = hero_id
 	start_t = year()
+	recall = {}
+	recall_t = t
 	hero_ap = HERO_AP
 	best_prestige = 0
 	pv(people[hero])
@@ -1123,6 +1131,7 @@ func end_turn() -> void:
 	_run_forced_events()
 	if mode != "nation":
 		follow_line()
+		Court.season(self)
 		best_prestige = maxi(best_prestige, prestige(lead))
 	if era_end == "" and year() >= int(GameData.era["end_year"]):
 		era_end = "year"
@@ -1139,7 +1148,7 @@ func salary(g: Dictionary) -> int:
 		return 0
 	var pay: int = SALARY[clampi(int(g["off"]), 0, SALARY.size() - 1)]
 	if cities.has(g["c"]) and governor(g["c"]) == g["id"]:
-		pay += GOVERNOR_PAY
+		pay += GOVERNOR_PAY + (Court.HON_PAY * mini(5, g.get("hon", 0)) if g["off"] <= 2 else 0)
 	return pay
 
 ## 녹봉: 가문 모드에서 주인공 가문의 벼슬아치는 계절마다 나라 창고에서 녹봉을 받는다. 창고가 비면 받지 못한다.
@@ -1846,6 +1855,8 @@ func advance_era() -> bool:
 	era_id = GameData.era_id
 	start_year = maxi(int(GameData.era["start_year"]), int(prev["year"]))
 	_reset()
+	recall = {}
+	recall_t = 0
 	mode = keep[0]; lead = keep[1]; hero = keep[2]
 	var fmap: Dictionary = GameData.era.get("carryover", {}).get("faction_map", {})
 	player = fmap.get(old_player, old_player)
@@ -2338,7 +2349,7 @@ const SAVE_PATH := "user://save_slot1.json"
 
 func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
-		"start_t": start_t, "hero_ap": hero_ap, "best_prestige": best_prestige, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
+		"start_t": start_t, "hero_ap": hero_ap, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
@@ -2364,6 +2375,7 @@ func load_game() -> bool:
 	mode = data.get("mode", "nation"); lead = data.get("lead", ""); hero = data.get("hero", "")
 	over_reason = data.get("over_reason", "")
 	start_t = int(data.get("start_t", 0)); hero_ap = int(data.get("hero_ap", HERO_AP)); best_prestige = int(data.get("best_prestige", 0))
+	recall = data.get("recall", {}); recall_t = int(data.get("recall_t", 0))
 	for c in data.get("custom_clans", []):
 		GameData.clans[c["id"]] = c
 	start_year = int(data.get("start_year", GameData.era["start_year"]))
@@ -2392,7 +2404,7 @@ func _fix_ints() -> void:
 		F["gold"] = int(F["gold"]); F["food"] = int(F["food"])
 	for g in people.values():
 		g["s"] = g["s"].map(func(v): return int(v))
-		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "child_t"]:
+		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t"]:
 			if g.has(k):
 				g[k] = int(g[k])
 	for k in rel:

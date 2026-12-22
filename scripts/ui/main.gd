@@ -805,9 +805,14 @@ func _hero_panel() -> void:
 	_side_header(Game.player, g["name"], "%s · %s · %s · %d세" % [Game.role(g), GameData.clans.get(Game.lead, {}).get("name", ""), where, Game.age(g)])
 	side_box.add_child(_gen_card(g))
 	var pay: int = Game.salary(g)
-	var info_l = "관직 %s · 공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Game.OFFICES[g["off"]], g["merit"], Game.MERIT_UP[mini(g["off"], 4)], g["infl"], g["loy"],
+	var info_l = "%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Offices.track_name(g) + (" · " + Offices.bone(Game, g) if Offices.bone(Game, g) != "" else ""), Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"],
 		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 	side_box.add_child(_hint(info_l))
+	var tb = Button.new()
+	tb.text = "관직표 보기"
+	tb.add_theme_font_size_override("font_size", 13)
+	tb.pressed.connect(func(): await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year())))
+	side_box.add_child(tb)
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
 		var b = Button.new()
@@ -930,6 +935,12 @@ func _gen_card(g: Dictionary) -> Control:
 	nm.add_theme_font_size_override("font_size", 17)
 	nm.add_theme_color_override("font_color", Color("f6e7c4"))
 	v.add_child(nm)
+	if g["st"] == "act" and Game.facs.has(g["f"]):
+		var off_l = Label.new()
+		off_l.text = Offices.label(Game, g)
+		off_l.add_theme_font_size_override("font_size", 12)
+		off_l.add_theme_color_override("font_color", MUTE)
+		v.add_child(off_l)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	v.add_child(row)
@@ -1254,6 +1265,8 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts)
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
+	while not Game.recall.is_empty() and not Game.over:
+		await _recall_dialog()
 	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
 		Game.fired["_era_prompt_" + Game.era_end] = true
 		await _era_end_dialog()
@@ -1265,6 +1278,16 @@ func _after_events() -> void:
 			await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
 		_show_title()
 	_refresh()
+
+
+## 왕의 부름: 까닭을 알아보면 같은 창을 다시 띄우고, 답하면 결과를 보여 준다. 창을 닫으면 사양한 것으로 본다.
+func _recall_dialog() -> void:
+	var l: Array = Court.letter(Game)
+	var opts: Array = Court.options(Game)
+	var i = await _choose(l[0], l[1], opts.map(func(o): return o[1]))
+	var msg: String = Court.answer(Game, opts[i][0] if i >= 0 else "stay")
+	if msg != "":
+		await _message("왕의 부름", msg)
 
 
 ## 시대 결산: 통일했거나 시대가 저물면 판도를 보여 주고, 다음 시대로 넘어갈지 묻는다.
