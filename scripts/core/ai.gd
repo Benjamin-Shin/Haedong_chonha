@@ -58,6 +58,11 @@ static func _pick_tactic(game, g: String, dg: String, ter: Dictionary) -> String
 	return best
 
 
+## 컴퓨터 나라의 성은 바다 건너 군락을 먼저 치지 않는다. 삼국이 일본열도로 쳐들어간 일이 없고, 성벽 낮은 군락이 금세 사라지지 않게.
+static func _far_village(from: String, to: String) -> bool:
+	return GameData.is_village(to) and not GameData.is_village(from) and GameData.sea.has(from + "|" + to)
+
+
 static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
 	var full = int(c["tr"] * 0.7)
 	var need = 0.80 - agg * 0.16
@@ -66,6 +71,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 	var best = {}
 	for o in foes:
 		if game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+			continue
+		if _far_village(c["id"], o["id"]):
 			continue
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
@@ -88,6 +95,18 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 	return best
 
 
+## 나라 병력이 인구에서 차지할 수 있는 몫. 시대 규칙 army_share에 적힌 나라는 그 값을 쓴다 ([[해, 몫], ...]이면 지난 해 가운데 마지막 것).
+static func _army_share(game, f: String) -> float:
+	var v = GameData.rule("army_share").get(f, ARMY_SHARE)
+	if not v is Array:
+		return float(v)
+	var out := ARMY_SHARE
+	for st in v:
+		if game.year() >= int(st[0]):
+			out = float(st[1])
+	return out
+
+
 ## 도시 하나의 명령 하나를 내정에 쓴다. 플레이어의 자동 내정(위임)도 이 규칙을 쓴다.
 static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 	var threat = 0
@@ -99,11 +118,11 @@ static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 	# 군량: 지금 병력을 6계절 이상 먹일 수 있을 때만 징병한다. 모자라면 농업부터.
 	var upkeep: float = game.total_troops(c["f"]) / game.UPKEEP_DIV
 	var fed: bool = F["food"] > upkeep * 6
-	# 나라 전체 병력은 인구의 ARMY_SHARE를 넘지 않는다 (후방에서 뽑아 전선으로 보내고 또 뽑는 펌프를 막는다)
+	# 나라 전체 병력은 인구의 일정한 몫(_army_share)을 넘지 않는다 (후방에서 뽑아 전선으로 보내고 또 뽑는 펌프를 막는다)
 	var pop_total = 0
 	for x in game.cities_of(c["f"]):
 		pop_total += x["pop"]
-	var room: bool = game.total_troops(c["f"]) < pop_total * ARMY_SHARE
+	var room: bool = game.total_troops(c["f"]) < pop_total * _army_share(game, c["f"])
 	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and room and F["gold"] >= 300 and c["pop"] > 20000:
 		r = game.cmd_recruit(c, mini(5000, game.recruit_max(c)))
 	if r == "" and c["train"] < 70:
@@ -140,9 +159,11 @@ static func _stage(game, f: String) -> void:
 	var best = {}
 	for c in game.cities_of(f):
 		for o in game.neighbors(c["id"]):
-			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35:
+			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
 				continue
 			if o["f"] == game.player and game.t < GRACE_TURNS:
+				continue
+			if _far_village(c["id"], o["id"]):
 				continue
 			var ratio: float = float(o["tr"]) * (1.0 + o["def"] / 1000.0) / maxf(1.0, c["tr"])
 			if best.is_empty() or ratio < best["ratio"]:

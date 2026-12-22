@@ -17,6 +17,13 @@ func _run() -> void:
 	await _snap("user://shot_title.png")
 	var main = current_scene
 	main._start("goguryeo")
+	for i in 5:
+		await process_frame
+	# 시작 설정 창은 켜지 않은 채 그대로 시작한다
+	for d in main.ui.get_children():
+		if d is AcceptDialog and d.visible:
+			d.confirmed.emit()
+			d.hide()
 	for i in 10:
 		await process_frame
 	await _snap("user://shot_story.png")
