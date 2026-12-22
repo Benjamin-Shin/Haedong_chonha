@@ -341,7 +341,8 @@
     "고려사 세가 태조"
    ],
    "people": [
-    "north_south:t02"
+    "north_south:t02",
+    "goryeo:t02"
    ]
   },
   {
@@ -486,7 +487,8 @@
     "고려사 열전 유금필"
    ],
    "people": [
-    "north_south:t08"
+    "north_south:t08",
+    "goryeo:t08"
    ]
   },
   {
@@ -502,7 +504,8 @@
     "고려사 열전 박술희"
    ],
    "people": [
-    "north_south:t09"
+    "north_south:t09",
+    "goryeo:t09"
    ]
   },
   {
@@ -547,7 +550,8 @@
     "고려사 열전 왕식렴"
    ],
    "people": [
-    "north_south:t12"
+    "north_south:t12",
+    "goryeo:t12"
    ]
   },
   {
@@ -561,6 +565,9 @@
    "role": "광주 호족. 왕위를 노리다 죽음",
    "sources": [
     "고려사 열전 왕규"
+   ],
+   "people": [
+    "goryeo:gr40"
    ]
   },
   {
@@ -645,7 +652,8 @@
     "고려사 열전 박수경"
    ],
    "people": [
-    "north_south:t18"
+    "north_south:t18",
+    "goryeo:t18"
    ]
   },
   {

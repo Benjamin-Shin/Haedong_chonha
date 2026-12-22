@@ -1,5 +1,5 @@
 extends SceneTree
-## 인물 백과 화면 확인: 게임 인물·신라 검색·조선 목록을 PNG로 저장한다.
+## 인물 백과 화면 확인: 아무도 만나지 않았을 때, 신라로 시작한 뒤, 고려까지 만난 뒤를 PNG로 저장한다.
 ## 실행: xvfb-run godot --path . --rendering-driver opengl3 --script res://tests/encyclopedia_shot.gd
 func _initialize() -> void:
 	change_scene_to_file("res://scenes/main.tscn")
@@ -16,10 +16,7 @@ func _find(n: Node, cls: String) -> Node:
 		if r != null:
 			return r
 	return null
-func _run() -> void:
-	for i in 10:
-		await process_frame
-	var main = current_scene
+func _open(main) -> Node:
 	main._on_encyclopedia()
 	for i in 5:
 		await process_frame
@@ -27,26 +24,38 @@ func _run() -> void:
 	for c in main.ui.get_children():
 		if c is AcceptDialog and c.visible:
 			d = c
+	return d
+func _pick(d: Node, item: String) -> void:
 	var list: ItemList = _find(d, "ItemList")
-	var opt: OptionButton = _find(d, "OptionButton")
-	print("era people items: ", list.item_count)
-	list.select(5); list.item_selected.emit(5)
+	print("items: ", list.item_count)
+	for i in list.item_count:
+		if list.get_item_text(i).contains(item):
+			list.select(i); list.item_selected.emit(i)
+			list.ensure_current_is_visible()
+			break
 	for i in 5:
 		await process_frame
+func _run() -> void:
+	for i in 10:
+		await process_frame
+	var main = current_scene
+	var Game = root.get_node("Game")
+	Game.met_path = ""   # 실제 기록은 건드리지 않는다
+	Game.met.clear()
+	var d = await _open(main)
 	await _snap("user://shot_encyclopedia_1.png")
-	opt.select(3); opt.item_selected.emit(3)
-	var le: LineEdit = _find(d, "LineEdit")
-	le.text = "김유신"; le.text_changed.emit("김유신")
-	print("silla search items: ", list.item_count)
-	list.select(0); list.item_selected.emit(0)
-	for i in 5:
-		await process_frame
+	d.hide(); d.confirmed.emit()
+	Game.new_game("silla", "four_kingdoms")
+	main._ensure_map()
+	main._enter_game()
+	d = await _open(main)
+	await _pick(d, Game.people[Game.facs["silla"]["ruler"]]["name"])
 	await _snap("user://shot_encyclopedia_2.png")
-	opt.select(9); opt.item_selected.emit(9)
-	le.text = ""; le.text_changed.emit("")
-	print("joseon items: ", list.item_count)
-	list.select(80); list.item_selected.emit(80)
-	for i in 5:
-		await process_frame
+	d.hide(); d.confirmed.emit()
+	Game.new_game("goryeo", "goryeo")
+	main._ensure_map()
+	main._enter_game()
+	d = await _open(main)
+	await _pick(d, "왕건")
 	await _snap("user://shot_encyclopedia_3.png")
 	quit()

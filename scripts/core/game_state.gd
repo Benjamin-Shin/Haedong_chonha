@@ -319,6 +319,7 @@ func recruit_chance(f: String, g: Dictionary) -> int:
 
 func cmd_hire(c: Dictionary, gid: String) -> String:
 	var g: Dictionary = people[gid]
+	meet(gid, "출사를 권함")
 	c["used"] += 1
 	if randf() * 100 < recruit_chance(c["f"], g):
 		g["st"] = "act"; g["f"] = c["f"]; g["loy"] = 75
@@ -373,6 +374,7 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int) -> Dictionary
 		tgt["tr"] = roundi(res["dt"]); tgt["def"] = roundi(res["def"])
 		src["tr"] += roundi(res["at"])
 		add_log("%s의 %s 공격이 실패했다." % [fname(af), tgt["name"]], "good" if df == player else ("bad" if af == player else ""))
+	_meet_battle(res)
 	if (af == player or df == player) and af != player:
 		reports.append(res)
 	changed.emit()
@@ -1034,6 +1036,7 @@ func diplomacy(f: String, action: String) -> String:
 	for ph in phases:
 		if ph["target"] == player and ph["attacker"] == f:
 			return "%s 중에는 %s와 외교를 할 수 없다." % [ph["name"], fname(f)]
+	meet(facs[f]["ruler"], "외교로 마주한 군주")
 	var me = player
 	var F: Dictionary = facs[me]
 	var cha: int = people[F["ruler"]]["s"][4] if F["ruler"] != "" else 50
@@ -1117,6 +1120,7 @@ func end_turn() -> void:
 	if randf() < 0.12:
 		_random_event()
 	add_log("── %s ──" % date_str(), "good")
+	note_circle()
 	changed.emit()
 
 func _economy() -> void:
@@ -1973,6 +1977,7 @@ func _run_phases() -> void:
 			tgt["tr"] = roundi(res["dt"]); tgt["def"] = roundi(res["def"])
 			ph["army"] = roundi(res["at"])
 			add_log("%s의 원정군이 %s에서 막혔다." % [fname(a), tgt["name"]], "good" if d == player else "")
+		_meet_battle(res)
 		if d == player:
 			reports.append(res)
 		ph["army"] = roundi(ph["army"] * ph["attr"])
@@ -2050,7 +2055,7 @@ func story(id: String, ctx: Dictionary = {}) -> void:
 			if who != "narr" and people.has(who):
 				nm = people[who]["name"]
 				por = portrait(who)
-			lines.append({"name": nm, "portrait": por, "text": fill_text(l["text"], ctx)})
+			lines.append({"who": who if nm != "" else "", "name": nm, "portrait": por, "text": fill_text(l["text"], ctx)})
 		if not lines.is_empty():
 			# 삽화: 결말마다 다른 그림(events/<id>_<결말>.png)을 먼저 찾고, 없으면 events/<id>.png
 			var art: Array = []
@@ -2162,6 +2167,94 @@ func auto_develop() -> int:
 	add_log("자동 내정: %d건의 명령을 실행했다." % n, "good")
 	changed.emit()
 	return n
+
+
+# ───────────── 백과: 만난 인물 ─────────────
+## 플레이어가 겪거나 엮인 역사 인물만 백과에 실린다. 판이 바뀌어도 쌓이도록 저장 파일과 따로 둔다.
+## 시대마다 같은 id를 다른 사람이 쓰기도 하므로 "id|이름"으로 구별한다.
+var met_path := "" if DisplayServer.get_name() == "headless" else "user://encyclopedia.json"   # 빈 값이면 파일을 쓰지 않는다 (테스트)
+var met: Dictionary = {}          # "id|이름" -> {id, name, era, y(만난 해), how(인연)}
+var _met_dirty := false
+
+
+func _ready() -> void:
+	load_met()
+
+
+func load_met() -> void:
+	met.clear()
+	if met_path == "" or not FileAccess.file_exists(met_path):
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(met_path))
+	if d is Dictionary:
+		met = d
+
+
+func save_met() -> void:
+	if met_path == "" or not _met_dirty:
+		return
+	var f = FileAccess.open(met_path, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(met))
+		_met_dirty = false
+
+
+## 이 인물을 백과에 싣는다. 처음 만난 때와 인연만 남긴다. 가상 인물과 이름이 전하지 않는 인물은 싣지 않는다.
+func meet(pid: String, how: String) -> void:
+	if skipping or not people.has(pid):
+		return
+	var g: Dictionary = people[pid]
+	if g.get("fic", false) or g.get("unnamed", false):
+		return
+	var k: String = pid + "|" + g["name"]
+	if met.has(k):
+		return
+	# 앞 시대에서 넘어온 인물은 정의가 있는 시대를 찾는다
+	var era := ""
+	for e in [era_id] + GameData.eras.map(func(x): return x["id"]):
+		if GameData.pack_def(e, "people", pid).get("name", "") == g["name"]:
+			era = e
+			break
+	if era == "":
+		return
+	met[k] = {"id": pid, "name": g["name"], "era": era, "y": year(), "how": how}
+	_met_dirty = true
+
+
+## 지금 곁에 있는 사람들. 나라를 다스리면 그 나라의 신하 모두, 아니면 주인공의 핏줄·가문·임금과 같은 성 사람.
+func note_circle() -> void:
+	if skipping or player == "" or not facs.has(player):
+		return
+	if mode != "nation" and people.has(hero):
+		meet(hero, "주인공")
+		var dad = people[hero].get("father")
+		if dad != null:
+			meet(dad, "주인공의 아버지")
+		for g in people.values():
+			if g["st"] in ["act", "free"]:
+				if g.get("father") == hero:
+					meet(g["id"], "주인공의 자녀")
+				elif g["clan"] != null and g["clan"] == lead:
+					meet(g["id"], "한 가문 사람")
+		meet(facs[player]["ruler"], "섬긴 나라의 군주")
+		for g in people.values():
+			if g["st"] in ["act", "free"] and g["c"] == people[hero]["c"]:
+				meet(g["id"], "%s에서 함께 지냄" % cities[g["c"]]["name"] if cities.has(g["c"]) else "함께 지냄")
+	if mode == "nation" or commands_nation():
+		for g in gens_of(player):
+			meet(g["id"], "%s의 신하" % fname(player) if facs[player]["ruler"] != g["id"] else "%s의 군주" % fname(player))
+	save_met()
+
+
+## 우리 나라가 치르거나 당한 전투의 두 장수와 포로.
+func _meet_battle(res: Dictionary) -> void:
+	if res["af"] != player and res["df"] != player:
+		return
+	var place: String = cities[res["tgt"]]["name"]
+	for side in ["A", "D"]:
+		meet(res[side]["g"], "%s 전투" % place)
+	for gid in res["captives"]:
+		meet(gid, "%s 전투의 포로" % place)
 
 
 # ───────────── 저장 ─────────────

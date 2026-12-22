@@ -8,9 +8,8 @@ extends Node
 const ERAS_PATH := "res://data/eras.json"
 const GEO_PATH := "res://data/world/geo.json"
 const SURNAMES_PATH := "res://data/world/surnames.json"
-## 인명 목록 파일 (data/world/names/<id>.json)과 백과 화면에 보일 이름. 순서대로 보인다.
-const NAME_BOOKS := [["goguryeo", "고구려·부여"], ["baekje", "백제"], ["silla", "신라"], ["gaya", "가야"], ["balhae", "발해"],
-	["later_three", "후삼국·호족"], ["tamna", "탐라"], ["goryeo", "고려"], ["joseon", "조선"], ["modern", "근대"], ["contemporary", "현대"]]
+## 인명 목록 파일 (data/world/names/<id>.json)
+const NAME_BOOKS := ["goguryeo", "baekje", "silla", "gaya", "balhae", "later_three", "tamna", "goryeo", "joseon", "modern", "contemporary"]
 const DEFAULT_ERA := "four_kingdoms"
 
 var eras: Array = []             # 시대 목록 (eras.json): 순서대로
@@ -136,26 +135,33 @@ func surnames_for(fid: String) -> Array:
 	return out
 
 
-var _books: Dictionary = {}      # 인명 목록 파일 id -> 항목 배열 (처음 열 때 읽는다)
 var _book_links: Dictionary = {}  # "시대:인물 id" -> 인명 목록 항목
+var _packs: Dictionary = {}       # 시대 id -> {people, clans, factions} (백과가 지난 시대 인물을 찾을 때)
 
 
-## 인명 목록 하나 (data/world/names/<id>.json의 names). 처음 부를 때 읽어 둔다.
-func name_book(id: String) -> Array:
-	if not _books.has(id):
-		var path := "res://data/world/names/%s.json" % id
-		_books[id] = _read(path)["names"] if FileAccess.file_exists(path) else []
-		for e in _books[id]:
-			for link in e.get("people", []):
-				_book_links[link] = e
-	return _books[id]
+## 게임 인물과 이어진 인명 목록 항목 (없으면 빈 사전). 인명 목록은 처음 부를 때 한 번 읽는다.
+func name_entry_for(era: String, pid: String) -> Dictionary:
+	if _book_links.is_empty():
+		for b in NAME_BOOKS:
+			for e in _read("res://data/world/names/%s.json" % b)["names"]:
+				for link in e.get("people", []):
+					_book_links[link] = e
+	return _book_links.get(era + ":" + pid, {})
 
 
-## 게임 인물과 이어진 인명 목록 항목 (없으면 빈 사전).
-func name_entry_for(pid: String) -> Dictionary:
-	for b in NAME_BOOKS:
-		name_book(b[0])
-	return _book_links.get(era_id + ":" + pid, {})
+## 어느 시대든 그 시대 팩의 인물·가문·세력 정의를 id로 찾는다. 지금 시대를 바꾸지 않는다.
+func pack_def(era: String, kind: String, id) -> Dictionary:
+	if not _packs.has(era):
+		var def := era_def(era)
+		if def.is_empty() or not era_ready(era):
+			return {}
+		var pack := {}
+		for k in ["people", "clans", "factions"]:
+			pack[k] = {}
+			for x in _read("res://data/%s/%s.json" % [def["dir"], k])[k]:
+				pack[k][x["id"]] = x
+		_packs[era] = pack
+	return _packs[era][kind].get(id, {})
 
 
 func surname_def(id) -> Dictionary:
@@ -164,13 +170,6 @@ func surname_def(id) -> Dictionary:
 	for s in surnames:
 		if s["id"] == id:
 			return s
-	return {}
-
-
-func person_def(id: String) -> Dictionary:
-	for p in people:
-		if p["id"] == id:
-			return p
 	return {}
 
 

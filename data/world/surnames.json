@@ -2051,7 +2051,9 @@
     "goryeo"
    ],
    "rank": "왕성",
-   "clans": {},
+   "clans": {
+    "goryeo": "kaesong_wang"
+   },
    "pick": false,
    "desc": "고려 왕실. 송악 호족 왕륭·왕건의 가문",
    "examples": [
@@ -2077,7 +2079,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "gyeongwon_lee"
+   },
    "pick": true,
    "desc": "문종부터 인종까지 왕비를 잇달아 낸 외척 가문. 이자겸의 난. 재상지종",
    "examples": [
@@ -2103,7 +2107,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "haeju_choi"
+   },
    "pick": true,
    "desc": "해동공자 최충의 가문. 재상지종",
    "examples": [
@@ -2128,7 +2134,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "silla_kim"
+   },
    "pick": true,
    "desc": "신라 왕실의 후손. 김부식 형제. 재상지종의 '신라 왕손 김혼 일가'",
    "examples": [
@@ -2155,7 +2163,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "papyeong_yun"
+   },
    "pick": true,
    "desc": "여진 정벌의 윤관 가문. 재상지종",
    "examples": [
@@ -2205,7 +2215,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "icheon_seo"
+   },
    "pick": true,
    "desc": "거란과 담판한 서희의 가문",
    "examples": [
@@ -2255,7 +2267,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "dongju_choi"
+   },
    "pick": true,
    "desc": "재상지종. 여말 최영의 가문",
    "examples": [
@@ -2458,7 +2472,9 @@
     "goryeo"
    ],
    "rank": "무신정권",
-   "clans": {},
+   "clans": {
+    "goryeo": "ubong_choi"
+   },
    "pick": true,
    "desc": "최충헌부터 최의까지 4대 60년 집권",
    "examples": [
@@ -2484,7 +2500,9 @@
     "goryeo"
    ],
    "rank": "무신",
-   "clans": {},
+   "clans": {
+    "goryeo": "haeju_jeong"
+   },
    "pick": true,
    "desc": "무신정변을 일으킨 정중부",
    "examples": [
@@ -2557,7 +2575,9 @@
     "goryeo"
    ],
    "rank": "무신→왕실",
-   "clans": {},
+   "clans": {
+    "goryeo": "jeonju_lee"
+   },
    "pick": true,
    "desc": "이의방의 집안. 이성계의 고조 이안사가 삼척·의주로 옮겨 갔다. 조선 왕실",
    "examples": [
@@ -2583,7 +2603,9 @@
     "goryeo"
    ],
    "rank": "권문세족",
-   "clans": {},
+   "clans": {
+    "goryeo": "andong_kim"
+   },
    "pick": true,
    "desc": "삼별초 진압과 일본 원정의 김방경",
    "examples": [
@@ -2630,7 +2652,9 @@
     "goryeo"
    ],
    "rank": "사대부",
-   "clans": {},
+   "clans": {
+    "goryeo": "gyeongju_lee"
+   },
    "pick": true,
    "desc": "이제현의 가문",
    "examples": [
@@ -2653,7 +2677,9 @@
     "goryeo"
    ],
    "rank": "사대부",
-   "clans": {},
+   "clans": {
+    "goryeo": "hansan_lee"
+   },
    "pick": true,
    "desc": "이곡·이색 부자",
    "examples": [
@@ -2701,7 +2727,9 @@
     "goryeo"
    ],
    "rank": "사대부",
-   "clans": {},
+   "clans": {
+    "goryeo": "yeongil_jeong"
+   },
    "pick": true,
    "desc": "정몽주",
    "examples": [
@@ -2724,7 +2752,9 @@
     "goryeo"
    ],
    "rank": "사대부",
-   "clans": {},
+   "clans": {
+    "goryeo": "bonghwa_jeong"
+   },
    "pick": true,
    "desc": "정도전",
    "examples": [
@@ -2749,7 +2779,9 @@
     "goryeo"
    ],
    "rank": "사대부",
-   "clans": {},
+   "clans": {
+    "goryeo": "sunheung_an"
+   },
    "pick": true,
    "desc": "성리학을 들여온 안향",
    "examples": [
@@ -2819,7 +2851,9 @@
     "goryeo"
    ],
    "rank": "무관",
-   "clans": {},
+   "clans": {
+    "goryeo": "yeongcheon_choi"
+   },
    "pick": true,
    "desc": "화약을 만든 최무선",
    "examples": [
@@ -2842,7 +2876,9 @@
     "goryeo"
    ],
    "rank": "권문세족",
-   "clans": {},
+   "clans": {
+    "goryeo": "haengju_gi"
+   },
    "pick": true,
    "desc": "원 순제의 황후가 된 기황후와 그 오빠 기철",
    "examples": [
@@ -2866,7 +2902,9 @@
     "goryeo"
    ],
    "rank": "문벌귀족",
-   "clans": {},
+   "clans": {
+    "goryeo": "gangneung_kim"
+   },
    "pick": true,
    "desc": "김주원의 후손. 김인존 등",
    "examples": [
@@ -2890,7 +2928,9 @@
     "goryeo"
    ],
    "rank": "문신",
-   "clans": {},
+   "clans": {
+    "goryeo": "gyeongju_choi"
+   },
    "pick": true,
    "desc": "시무 28조의 최승로. 신라 6두품 출신",
    "examples": [
