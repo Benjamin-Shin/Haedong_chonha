@@ -75,9 +75,9 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | --- | --- |
 | `NotoSansKR-Medium.ttf` | 본문 (본고딕) |
 | `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자 9,944자. Noto Sans TC·JP·SC에서 뽑아 합친 파일 |
-| `HanjaRare-Regular.ttf` | 위 두 글꼴에도 없는 인명 한자. 하나조노 명조에서 뽑은 파일 (`tools/make_rare_hanja.py`) |
 | `GowunBatang-Bold.ttf` | 제목, 나라·성·인물 이름 (고운바탕) |
 | `NanumGothic-Bold.ttf` | 지도 위 병력 숫자 (나눔고딕) |
+| `HanjaRare-Regular.ttf` | 본고딕과 HanjaFallback에도 없는 인명 한자. 하나조노 명조에서 뽑은 파일 (`tools/make_rare_hanja.py`) |
 
 `assets/fonts/`의 글꼴은 모두 SIL Open Font License 1.1을 따릅니다 (같은 폴더의 OFL 파일). 게임에 넣어 팔 수 있지만, 글꼴 파일만 따로 팔 수는 없습니다.
 
