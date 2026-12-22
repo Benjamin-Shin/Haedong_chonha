@@ -80,7 +80,7 @@ static func weigh(game, kind: String, cid: String) -> Dictionary:
 		need += 8
 	var poor: float = -30.0 if F["gold"] < COST * 5 else (-12.0 if F["gold"] < COST * 12 else 0.0)
 	var far: float = Bonds.bond(game, F["ruler"], g["id"]) * 0.3
-	var sum: float = 30 + g["off"] * 7 + g["infl"] * 0.1 + mini(50, g["merit"]) * 0.15 + need + poor + far
+	var sum: float = 30 + g["off"] * 7 + g["infl"] * 0.1 + Party.my_share(game, g["id"]) * 20 + mini(50, g["merit"]) * 0.15 + need + poor + far
 	return {"need": need, "poor": poor, "far": far, "sum": 0 if F["gold"] < COST else clampi(roundi(sum), 5, 95)}
 
 ## 건의를 올린다. 화면에 보일 글을 돌려준다 (왕의 말 + 결과).

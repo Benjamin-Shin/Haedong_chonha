@@ -139,6 +139,7 @@ func _begin() -> void:
 	add_chron("%s의 이야기가 시작되다. 군주 %s." % [fname(player), ruler_name(player)], "turn")
 	if mode != "nation":
 		add_chron("시작: %s." % mode_label(), "turn")
+	Party.setup(self)
 	story("intro")
 	if GameData.variant != "":
 		story("intro_variant")
@@ -892,6 +893,11 @@ func hero_act(id: String) -> String:
 			g["infl"] = mini(100, g["infl"] + 6 + g["s"][4] / 20)
 			g["loy"] = maxi(0, g["loy"] - 3)
 			msg = "조정에 사람을 심었다. 영향력 %d" % g["infl"]
+			var men: Array = Party.members(self, hero).filter(func(o): return o["id"] != hero)
+			for o in men:
+				Bonds.add(self, o["id"], hero, 4)
+			if not men.is_empty():
+				msg += " · 계파 사람 %d명과 친밀도 +4" % men.size()
 		"ask_city":
 			msg = Court.ask_city(self, g)
 		"usurp":
@@ -971,7 +977,9 @@ func _usurp(g: Dictionary) -> String:
 	var cap: Dictionary = cities[capital(f)]
 	var mine: int = cities[g["c"]]["tr"] if cities[g["c"]]["f"] == f else 0
 	var rcha: int = people[r]["s"][4] if r != "" else 40
-	var p = clampf(0.15 + (g["infl"] - 70) / 100.0 + (g["s"][4] - rcha) / 200.0 + (mine - cap["tr"]) / 60000.0, 0.05, 0.85)
+	var p = clampf(0.15 + (g["infl"] - 70) / 100.0 + (g["s"][4] - rcha) / 200.0 + (mine - cap["tr"]) / 60000.0 + Party.my_share(self, g["id"]) * 0.35, 0.05, 0.85)
+	# 계파의 우두머리일 때만 계파가 함께 움직인다
+	var men: Array = Party.members(self, g["id"]).filter(func(o): return o["id"] != g["id"])
 	if randf() < p:
 		var old_name: String = people[r]["name"] if r != "" else ""
 		for o in gens_of(f):
@@ -989,12 +997,16 @@ func _usurp(g: Dictionary) -> String:
 			kill_gen(r, "왕위에서 쫓겨나 죽었다")
 			facs[f]["ruler"] = g["id"]
 		add_chron("%s, %s을(를) 몰아내고 %s의 왕이 되다. 왕조가 바뀌다." % [g["name"], old_name, fname(f)], "fork")
+		Party.usurped(self, men, true)
+		g["party"] = ""
 		return "왕위를 빼앗았다! 이제 %s의 왕이다. (성공 확률 %d%%)" % [fname(f), roundi(p * 100)]
 	add_chron("%s, 왕위를 노리다 실패하다." % g["name"], "fork")
 	for o in people.values():
 		if o["clan"] == g["clan"] and o["st"] == "act" and o["f"] == f:
 			o["loy"] = maxi(0, o["loy"] - 20)
 			pv(o)["off"] = maxi(1, o["off"] - 1)
+	Party.usurped(self, men.filter(func(o): return o["clan"] != g["clan"]), false)
+	g["party"] = ""
 	kill_gen(g["id"], "역모가 드러나 처형되었다")
 	return "역모가 드러났다. (성공 확률 %d%%)" % roundi(p * 100)
 
@@ -1128,6 +1140,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 		player = hf
 	elif cities.has(people[hero]["c"]):
 		player = cities[people[hero]["c"]]["f"]
+	Party.setup(self)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
 	changed.emit()
@@ -1150,6 +1163,7 @@ func line_head() -> String:
 		if h != "":
 			var old: String = people[hero]["name"] if people.has(hero) else ""
 			Bonds.inherit(self, hero, h)
+			Party.inherit(self, hero, h)
 			hero = h
 			pv(people[h])
 			add_chron("%s의 뒤를 %s이(가) 잇다." % [old, people[h]["name"]], "turn")
@@ -1759,6 +1773,7 @@ func _yearly() -> void:
 	_unrest()
 	_promotions()
 	Bonds.yearly(self)
+	Party.yearly(self)
 
 
 ## 지도 밖 본국을 둔 세력(중원 왕조, 돌궐)은 해마다 본국에서 병력과 물자가 온다.
@@ -2456,6 +2471,8 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 					g["loy"] = int(pg["loy"])
 				if pg.has("bond"):
 					g["bond"] = pg["bond"].duplicate()
+				if pg.has("party"):
+					g["party"] = pg["party"]
 		elif pg["st"] == "act" and int(pg["d"]) > start_year and facs.has(pf2) and facs[pf2]["alive"]:
 			# 이 시대 명단에는 없지만 아직 살아 있는 인물은 그대로 데려온다
 			var g2: Dictionary = pg.duplicate(true)

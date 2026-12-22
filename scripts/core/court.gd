@@ -146,6 +146,9 @@ static func scheme_chance(game, g: Dictionary) -> float:
 	var r: String = game.facs[g["f"]]["ruler"]
 	var wise: int = game.people[r]["s"][2] if r != "" else 50
 	var p: float = 0.012 + maxi(0, g["infl"] - 20) * 0.0006 + maxi(0, 80 - g["loy"]) * 0.0008 + g["fame"] / 5000.0
+	# 큰 계파를 이끌면 시샘을 받는다
+	if Party.leader_of(game, g["id"]) == g["id"]:
+		p += Party.my_share(game, g["id"]) * 0.05
 	return minf(0.08, p * (1.4 - wise / 125.0))
 
 static func _rival(game, g: Dictionary) -> String:
@@ -155,6 +158,12 @@ static func _rival(game, g: Dictionary) -> String:
 		if o["id"] == g["id"] or o["clan"] == g["clan"] and str(g["clan"]) != "" or game.facs[g["f"]]["ruler"] == o["id"]:
 			continue
 		var sc: float = o["s"][2] + game.pv(o)["infl"] + randf() * 30
+		# 같은 계파는 모함하지 않고, 다른 계파의 우두머리는 앞장선다
+		var l := Party.leader_of(game, o["id"])
+		if l != "" and l == Party.leader_of(game, g["id"]):
+			continue
+		if l == o["id"]:
+			sc += 25
 		if sc > top:
 			top = sc
 			best = o["id"]
@@ -260,7 +269,7 @@ static func _answer_scheme(game, g: Dictionary, r: Dictionary, id: String) -> St
 				return "도읍에 가 보니 %s의 모함이었다. 왕 앞에서 결백을 밝혔지만 %s은(는) 이미 남의 손에 넘어갔다. 외직을 청하면 다시 성을 맡을 수 있다." % [o["name"], city]
 			return _fall(game, g, "도읍에 가 보니 %s의 모함이었다. 왕은 해명을 듣지 않았고" % o["name"], city)
 		"plead":
-			var p := clampf(0.35 + g["s"][2] / 300.0 + g["infl"] / 400.0 + g["fame"] / 500.0 - o["s"][2] / 400.0, 0.1, 0.9)
+			var p := clampf(0.35 + g["s"][2] / 300.0 + g["infl"] / 400.0 + g["fame"] / 500.0 - o["s"][2] / 400.0 + Party.my_share(game, g["id"]) * 0.3, 0.1, 0.9)
 			if randf() < p:
 				_expose(game, g, o)
 				g["loy"] = mini(100, g["loy"] + 5)
