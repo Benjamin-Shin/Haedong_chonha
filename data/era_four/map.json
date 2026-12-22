@@ -6,11 +6,11 @@
    "owner": "goguryeo",
    "lon": 125.75,
    "lat": 39.02,
-   "pop": 150000,
-   "agri": 520,
-   "comm": 480,
+   "pop": 120000,
+   "agri": 430,
+   "comm": 410,
    "def": 800,
-   "troops": 28000
+   "troops": 22000
   },
   {
    "id": "gungnae",
@@ -18,11 +18,11 @@
    "owner": "goguryeo",
    "lon": 126.19,
    "lat": 41.13,
-   "pop": 90000,
-   "agri": 380,
-   "comm": 320,
+   "pop": 65000,
+   "agri": 290,
+   "comm": 240,
    "def": 700,
-   "troops": 14000
+   "troops": 11000
   },
   {
    "id": "ogol",
@@ -30,11 +30,11 @@
    "owner": "goguryeo",
    "lon": 124.07,
    "lat": 40.45,
-   "pop": 50000,
-   "agri": 300,
-   "comm": 200,
+   "pop": 35000,
+   "agri": 200,
+   "comm": 140,
    "def": 600,
-   "troops": 9000
+   "troops": 6000
   },
   {
    "id": "yodong",
@@ -42,9 +42,9 @@
    "owner": "goguryeo",
    "lon": 123.17,
    "lat": 41.27,
-   "pop": 110000,
-   "agri": 500,
-   "comm": 400,
+   "pop": 95000,
+   "agri": 420,
+   "comm": 340,
    "def": 850,
    "troops": 22000
   },
@@ -54,9 +54,9 @@
    "owner": "goguryeo",
    "lon": 122.6,
    "lat": 40.75,
-   "pop": 50000,
-   "agri": 300,
-   "comm": 200,
+   "pop": 42000,
+   "agri": 240,
+   "comm": 160,
    "def": 750,
    "troops": 10000
   },
@@ -66,9 +66,9 @@
    "owner": "goguryeo",
    "lon": 121.6,
    "lat": 38.95,
-   "pop": 40000,
-   "agri": 220,
-   "comm": 300,
+   "pop": 32000,
+   "agri": 180,
+   "comm": 250,
    "def": 600,
    "troops": 8000
   },
@@ -78,11 +78,11 @@
    "owner": "goguryeo",
    "lon": 123.9,
    "lat": 41.9,
-   "pop": 60000,
-   "agri": 320,
-   "comm": 220,
+   "pop": 50000,
+   "agri": 260,
+   "comm": 180,
    "def": 700,
-   "troops": 12000
+   "troops": 11000
   },
   {
    "id": "buyeo",
@@ -90,11 +90,11 @@
    "owner": "goguryeo",
    "lon": 125.15,
    "lat": 43.9,
-   "pop": 70000,
-   "agri": 400,
-   "comm": 220,
+   "pop": 45000,
+   "agri": 280,
+   "comm": 160,
    "def": 500,
-   "troops": 10000
+   "troops": 7000
   },
   {
    "id": "chaek",
@@ -102,11 +102,11 @@
    "owner": "goguryeo",
    "lon": 130.35,
    "lat": 42.87,
-   "pop": 40000,
-   "agri": 300,
-   "comm": 180,
+   "pop": 35000,
+   "agri": 230,
+   "comm": 140,
    "def": 500,
-   "troops": 7000
+   "troops": 5000
   },
   {
    "id": "biyeol",
@@ -114,9 +114,9 @@
    "owner": "goguryeo",
    "lon": 127.5,
    "lat": 38.95,
-   "pop": 40000,
-   "agri": 300,
-   "comm": 200,
+   "pop": 32000,
+   "agri": 230,
+   "comm": 160,
    "def": 400,
    "troops": 7000
   },
@@ -126,9 +126,9 @@
    "owner": "goguryeo",
    "lon": 127.05,
    "lat": 37.55,
-   "pop": 90000,
-   "agri": 520,
-   "comm": 380,
+   "pop": 80000,
+   "agri": 450,
+   "comm": 330,
    "def": 500,
    "troops": 12000
   },
@@ -143,6 +143,270 @@
    "comm": 220,
    "def": 450,
    "troops": 8000
+  },
+  {
+   "id": "baegam",
+   "name": "백암성",
+   "owner": "goguryeo",
+   "lon": 123.5,
+   "lat": 41.33,
+   "pop": 28000,
+   "agri": 170,
+   "comm": 100,
+   "def": 700,
+   "troops": 7000,
+   "site": "랴오닝성 등탑시 연주성",
+   "site_certainty": "likely",
+   "sources": [
+    "삼국사기 고구려본기 보장왕 4년",
+    "한국민족문화대백과사전 백암성·연주성"
+   ]
+  },
+  {
+   "id": "gaemo",
+   "name": "개모성",
+   "owner": "goguryeo",
+   "lon": 123.5,
+   "lat": 41.62,
+   "pop": 28000,
+   "agri": 210,
+   "comm": 100,
+   "def": 650,
+   "troops": 7000,
+   "site": "랴오닝성 선양시 탑산산성",
+   "site_certainty": "likely",
+   "sources": [
+    "삼국사기 고구려본기 보장왕 4년",
+    "한국민족문화대백과사전 개모성"
+   ]
+  },
+  {
+   "id": "geonan",
+   "name": "건안성",
+   "owner": "goguryeo",
+   "lon": 122.4,
+   "lat": 40.4,
+   "pop": 28000,
+   "agri": 180,
+   "comm": 120,
+   "def": 700,
+   "troops": 7000,
+   "site": "랴오닝성 개주시 고려성자촌 산성",
+   "site_certainty": "likely",
+   "sources": [
+    "삼국사기 고구려본기 보장왕 4년",
+    "한국민족문화대백과사전 건안성"
+   ]
+  },
+  {
+   "id": "nangnang",
+   "name": "낭랑산성",
+   "owner": "goguryeo",
+   "lon": 123.35,
+   "lat": 40.2,
+   "pop": 18000,
+   "agri": 110,
+   "comm": 70,
+   "def": 500,
+   "troops": 2000,
+   "site": "랴오닝성 수암현 낭랑산성",
+   "site_certainty": "site_only",
+   "sources": [
+    "한국민족문화대백과사전 낭랑산성"
+   ]
+  },
+  {
+   "id": "bakjak",
+   "name": "박작성",
+   "owner": "goguryeo",
+   "lon": 124.5,
+   "lat": 40.2,
+   "pop": 24000,
+   "agri": 140,
+   "comm": 130,
+   "def": 600,
+   "troops": 5000,
+   "site": "랴오닝성 단둥시 호산산성",
+   "site_certainty": "likely",
+   "sources": [
+    "삼국사기 고구려본기 보장왕 7년",
+    "한국민족문화대백과사전 박작성"
+   ]
+  },
+  {
+   "id": "mokjeo",
+   "name": "목저성",
+   "owner": "goguryeo",
+   "lon": 124.75,
+   "lat": 41.68,
+   "pop": 20000,
+   "agri": 120,
+   "comm": 60,
+   "def": 500,
+   "troops": 3000,
+   "site": "랴오닝성 신빈현 목기진 일대",
+   "site_certainty": "area",
+   "sources": [
+    "삼국사기 권37 지리지",
+    "한국민족문화대백과사전 목저성"
+   ]
+  },
+  {
+   "id": "jolbon",
+   "name": "졸본",
+   "owner": "goguryeo",
+   "lon": 125.4,
+   "lat": 41.3,
+   "pop": 25000,
+   "agri": 150,
+   "comm": 80,
+   "def": 600,
+   "troops": 3000,
+   "site": "랴오닝성 환런현 오녀산성 일대",
+   "site_certainty": "likely",
+   "sources": [
+    "삼국사기 고구려본기 동명성왕",
+    "한국민족문화대백과사전 졸본·흘승골성"
+   ]
+  },
+  {
+   "id": "natong",
+   "name": "나통산성",
+   "owner": "goguryeo",
+   "lon": 126.0,
+   "lat": 42.35,
+   "pop": 21000,
+   "agri": 140,
+   "comm": 60,
+   "def": 550,
+   "troops": 4000,
+   "site": "지린성 류허현 나통산성",
+   "site_certainty": "site_only",
+   "sources": [
+    "한국민족문화대백과사전 나통산성"
+   ]
+  },
+  {
+   "id": "yongdam",
+   "name": "용담산성",
+   "owner": "goguryeo",
+   "lon": 126.6,
+   "lat": 43.85,
+   "pop": 24000,
+   "agri": 170,
+   "comm": 80,
+   "def": 550,
+   "troops": 6000,
+   "site": "지린성 지린시 용담산성",
+   "site_certainty": "site_only",
+   "sources": [
+    "한국민족문화대백과사전 용담산성"
+   ]
+  },
+  {
+   "id": "anju",
+   "name": "안주성",
+   "owner": "goguryeo",
+   "lon": 125.62,
+   "lat": 39.62,
+   "pop": 24000,
+   "agri": 170,
+   "comm": 90,
+   "def": 550,
+   "troops": 3000,
+   "site": "평안남도 안주 안주성",
+   "site_certainty": "site_only",
+   "sources": [
+    "한국민족문화대백과사전 안주성"
+   ]
+  },
+  {
+   "id": "hanhol",
+   "name": "한홀",
+   "owner": "goguryeo",
+   "lon": 125.7,
+   "lat": 38.3,
+   "pop": 35000,
+   "agri": 240,
+   "comm": 120,
+   "def": 500,
+   "troops": 5000,
+   "site": "황해남도 재령·신원 장수산성 일대",
+   "site_certainty": "area",
+   "sources": [
+    "삼국사기 권37 지리지",
+    "한국민족문화대백과사전 한성(재령)·장수산성"
+   ]
+  },
+  {
+   "id": "ogok",
+   "name": "오곡",
+   "owner": "goguryeo",
+   "lon": 126.2,
+   "lat": 38.42,
+   "pop": 22000,
+   "agri": 150,
+   "comm": 70,
+   "def": 450,
+   "troops": 3000,
+   "site": "황해북도 서흥",
+   "site_certainty": "area",
+   "sources": [
+    "삼국사기 권37 지리지",
+    "한국민족문화대백과사전 한성(재령)"
+   ]
+  },
+  {
+   "id": "songak",
+   "name": "부소갑",
+   "owner": "goguryeo",
+   "lon": 126.55,
+   "lat": 37.97,
+   "pop": 25000,
+   "agri": 170,
+   "comm": 110,
+   "def": 500,
+   "troops": 5000,
+   "site": "개성",
+   "site_certainty": "area",
+   "sources": [
+    "삼국사기 권35 지리지"
+   ]
+  },
+  {
+   "id": "cheorwon",
+   "name": "철원",
+   "owner": "goguryeo",
+   "lon": 127.31,
+   "lat": 38.15,
+   "pop": 23000,
+   "agri": 170,
+   "comm": 60,
+   "def": 500,
+   "troops": 5000,
+   "site": "강원도 철원",
+   "site_certainty": "area",
+   "sources": [
+    "삼국사기 권35 지리지"
+   ]
+  },
+  {
+   "id": "namgyeong",
+   "name": "옥저",
+   "owner": "goguryeo",
+   "lon": 127.53,
+   "lat": 39.92,
+   "pop": 22000,
+   "agri": 150,
+   "comm": 90,
+   "def": 450,
+   "troops": 4000,
+   "site": "함경남도 함흥 일대",
+   "site_certainty": "area",
+   "sources": [
+    "삼국지 위서 동이전",
+    "한국민족문화대백과사전 옥저"
+   ]
   },
   {
    "id": "sabi",
@@ -460,17 +724,7 @@
  "edges": [
   {
    "a": "pyeongyang",
-   "b": "ogol",
-   "sea": false
-  },
-  {
-   "a": "pyeongyang",
    "b": "gungnae",
-   "sea": false
-  },
-  {
-   "a": "pyeongyang",
-   "b": "hanseong",
    "sea": false
   },
   {
@@ -480,37 +734,12 @@
   },
   {
    "a": "ogol",
-   "b": "yodong",
-   "sea": false
-  },
-  {
-   "a": "ogol",
    "b": "ansi",
-   "sea": false
-  },
-  {
-   "a": "ogol",
-   "b": "bisa",
-   "sea": false
-  },
-  {
-   "a": "ogol",
-   "b": "gungnae",
-   "sea": false
-  },
-  {
-   "a": "gungnae",
-   "b": "sinseong",
    "sea": false
   },
   {
    "a": "gungnae",
    "b": "chaek",
-   "sea": false
-  },
-  {
-   "a": "yodong",
-   "b": "sinseong",
    "sea": false
   },
   {
@@ -521,11 +750,6 @@
   {
    "a": "yodong",
    "b": "yeongju",
-   "sea": false
-  },
-  {
-   "a": "ansi",
-   "b": "bisa",
    "sea": false
   },
   {
@@ -550,11 +774,6 @@
   },
   {
    "a": "chaek",
-   "b": "biyeol",
-   "sea": false
-  },
-  {
-   "a": "chaek",
    "b": "sokmal",
    "sea": false
   },
@@ -566,11 +785,6 @@
   {
    "a": "sokmal",
    "b": "heuksu",
-   "sea": false
-  },
-  {
-   "a": "biyeol",
-   "b": "hanseong",
    "sea": false
   },
   {
@@ -782,11 +996,202 @@
    "a": "haseulla",
    "b": "usan",
    "sea": true
+  },
+  {
+   "a": "pyeongyang",
+   "b": "hanhol",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "ogok",
+   "sea": false
+  },
+  {
+   "a": "hanhol",
+   "b": "ogok",
+   "sea": false
+  },
+  {
+   "a": "hanhol",
+   "b": "songak",
+   "sea": false
+  },
+  {
+   "a": "ogok",
+   "b": "songak",
+   "sea": false
+  },
+  {
+   "a": "ogok",
+   "b": "cheorwon",
+   "sea": false
+  },
+  {
+   "a": "songak",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "cheorwon",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "cheorwon",
+   "b": "biyeol",
+   "sea": false
+  },
+  {
+   "a": "namgyeong",
+   "b": "biyeol",
+   "sea": false
+  },
+  {
+   "a": "namgyeong",
+   "b": "chaek",
+   "sea": false
+  },
+  {
+   "a": "pyeongyang",
+   "b": "anju",
+   "sea": false
+  },
+  {
+   "a": "anju",
+   "b": "bakjak",
+   "sea": false
+  },
+  {
+   "a": "anju",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "bakjak",
+   "b": "ogol",
+   "sea": false
+  },
+  {
+   "a": "bakjak",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "jolbon",
+   "sea": false
+  },
+  {
+   "a": "ogol",
+   "b": "baegam",
+   "sea": false
+  },
+  {
+   "a": "jolbon",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "jolbon",
+   "b": "mokjeo",
+   "sea": false
+  },
+  {
+   "a": "mokjeo",
+   "b": "sinseong",
+   "sea": false
+  },
+  {
+   "a": "baegam",
+   "b": "yodong",
+   "sea": false
+  },
+  {
+   "a": "baegam",
+   "b": "gaemo",
+   "sea": false
+  },
+  {
+   "a": "gaemo",
+   "b": "yodong",
+   "sea": false
+  },
+  {
+   "a": "gaemo",
+   "b": "sinseong",
+   "sea": false
+  },
+  {
+   "a": "ansi",
+   "b": "geonan",
+   "sea": false
+  },
+  {
+   "a": "geonan",
+   "b": "bisa",
+   "sea": false
+  },
+  {
+   "a": "geonan",
+   "b": "nangnang",
+   "sea": false
+  },
+  {
+   "a": "nangnang",
+   "b": "ogol",
+   "sea": false
+  },
+  {
+   "a": "nangnang",
+   "b": "bisa",
+   "sea": false
+  },
+  {
+   "a": "natong",
+   "b": "sinseong",
+   "sea": false
+  },
+  {
+   "a": "natong",
+   "b": "gungnae",
+   "sea": false
+  },
+  {
+   "a": "natong",
+   "b": "buyeo",
+   "sea": false
+  },
+  {
+   "a": "natong",
+   "b": "yongdam",
+   "sea": false
+  },
+  {
+   "a": "yongdam",
+   "b": "buyeo",
+   "sea": false
+  },
+  {
+   "a": "yongdam",
+   "b": "sokmal",
+   "sea": false
+  },
+  {
+   "a": "yongdam",
+   "b": "chaek",
+   "sea": false
   }
  ],
  "peninsula": [
   "pyeongyang",
   "biyeol",
+  "anju",
+  "hanhol",
+  "ogok",
+  "songak",
+  "cheorwon",
+  "namgyeong",
   "hanseong",
   "gugwon",
   "sabi",
