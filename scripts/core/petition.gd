@@ -29,8 +29,9 @@ const NO := {
 static func _is_small(key: String) -> bool:
 	return key in ["train", "loy"]
 
-static func _top(key: String) -> int:
-	return 100 if _is_small(key) else 999
+## 이 성에서 올릴 수 있는 끝 (군락은 성보다 낮다)
+static func _top(cid: String, key: String) -> int:
+	return 100 if _is_small(key) else Game.dev_cap(cid, key)
 
 static func kinds(g: Dictionary) -> Array:
 	return BY_TRACK[Offices.track(g)]
@@ -59,7 +60,7 @@ static func targets(game, kind: String) -> Array:
 	var g: Dictionary = game.people[game.hero]
 	var key: String = KINDS[kind][2]
 	var wide: bool = g["off"] >= 2 and g["c"] == game.capital(g["f"])
-	var out: Array = game.cities_of(g["f"]).filter(func(c): return c[key] < _top(key) and (wide or c["id"] == g["c"]))
+	var out: Array = game.cities_of(g["f"]).filter(func(c): return c[key] < _top(c["id"], key) and (wide or c["id"] == g["c"]))
 	out.sort_custom(func(a, b): return a[key] < b[key])
 	return out
 
@@ -118,7 +119,7 @@ static func submit(game, kind: String, cid: String) -> String:
 
 static func _raise(c: Dictionary, key: String, inc: float) -> int:
 	var before: int = c[key]
-	c[key] = mini(_top(key), before + maxi(1, roundi(inc)))
+	c[key] = maxi(before, mini(_top(c["id"], key), before + maxi(1, roundi(inc))))
 	return c[key] - before
 
 static func _done(game, king: String, msg: String, kind: String) -> String:
