@@ -262,3 +262,17 @@ func portrait_path(person_id: String, gender: String) -> String:
 		if e["person"] == person_id:
 			return e["file"]
 	return portraits["defaults"]["f" if gender == "f" else "m"]
+
+
+## 성터가 어디로 알려져 있는지와 얼마나 확실한지 (map.json의 site, site_certainty). 적지 않은 성은 "".
+const SITE_CERTAINTY := {
+	"likely": "학계에서 유력하게 보는 자리",
+	"area": "일대로만 짐작하는 자리",
+	"site_only": "성터는 확인되지만 옛 이름은 몰라 오늘날 이름으로 적음",
+}
+
+func site_text(id: String) -> String:
+	for c in map["cities"]:
+		if c["id"] == id and c.has("site"):
+			return "성터: %s (%s)" % [c["site"], SITE_CERTAINTY[c["site_certainty"]]]
+	return ""

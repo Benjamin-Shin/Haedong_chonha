@@ -84,13 +84,16 @@ func _reset() -> void:
 
 
 ## 시대 팩의 기본 판도(세력·성·인물·관계)를 그대로 놓는다.
+func _city(c: Dictionary) -> Dictionary:
+	return {"id": c["id"], "name": c["name"], "f": c["owner"], "pop": int(c["pop"]),
+		"agri": int(c["agri"]), "comm": int(c["comm"]), "def": int(c["def"]), "tr": int(c["troops"]),
+		"train": 55, "loy": 70, "used": 0}
+
 func _populate() -> void:
 	for f in GameData.factions:
 		_add_fac(f)
 	for c in GameData.map["cities"]:
-		cities[c["id"]] = {"id": c["id"], "name": c["name"], "f": c["owner"], "pop": int(c["pop"]),
-			"agri": int(c["agri"]), "comm": int(c["comm"]), "def": int(c["def"]), "tr": int(c["troops"]),
-			"train": 55, "loy": 70, "used": 0}
+		cities[c["id"]] = _city(c)
 	for p in GameData.people:
 		var g := _person(p)
 		people[g["id"]] = g
@@ -2377,10 +2380,25 @@ func load_game() -> bool:
 		for k in ["army", "max", "waves", "train"]:
 			ph[k] = int(ph[k])
 	stories.clear()
+	_add_new_cities()
 	_fix_ints()
 	pending_choices.clear(); reports.clear(); dip_used = false
 	changed.emit()
 	return true
+
+## 저장한 뒤에 지도에 더해진 성은 가장 가까운 저장된 성의 주인에게 준다. 이게 없으면 옛 저장이 이웃 성을 찾다 멈춘다.
+func _add_new_cities() -> void:
+	var saved: Array = cities.keys()
+	for c in GameData.map["cities"]:
+		if cities.has(c["id"]):
+			continue
+		var pos: Vector2 = GameData.city_pos[c["id"]]
+		var near: String = saved[0]
+		for id in saved:
+			if GameData.city_pos.has(id) and pos.distance_squared_to(GameData.city_pos[id]) < pos.distance_squared_to(GameData.city_pos.get(near, Vector2.INF)):
+				near = id
+		cities[c["id"]] = _city(c)
+		cities[c["id"]]["f"] = cities[near]["f"]
 
 ## JSON은 숫자를 실수로 읽으므로 정수 필드를 되돌린다.
 func _fix_ints() -> void:
