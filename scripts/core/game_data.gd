@@ -28,6 +28,7 @@ var extra_factions: Array = []   # 이전 시대에서 이어져 온 세력 정�
 var adj: Dictionary = {}        # city id -> Array[String]
 var sea: Dictionary = {}        # "a|b" -> true (바닷길)
 var city_pos: Dictionary = {}   # city id -> Vector2 (지도 좌표)
+var edge_terrain: Dictionary = {}   # "a|b" -> {river: 강 이름 또는 "", pass: 산맥 이름 또는 "", at: 지도 좌표(건너는 곳)}
 
 var _geo: Dictionary = {}
 
@@ -86,6 +87,58 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 		if e["sea"]:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
+	_build_terrain()
+
+
+## 길마다 지형을 정한다: 지도의 강 줄기를 가로지르면 강 건너기, 산맥 능선을 넘으면 산길.
+## 모든 시대가 같은 지형(geo.json)을 쓰므로 시대 팩마다 따로 적지 않아도 된다. map.json의 길에 terrain을 적으면 그것을 따른다.
+func _build_terrain() -> void:
+	edge_terrain.clear()
+	var rnames: Array = map.get("river_names", [])
+	for e in map["edges"]:
+		if e["sea"]:
+			continue
+		var ca: Dictionary = city_def(e["a"])
+		var cb: Dictionary = city_def(e["b"])
+		var a := Vector2(ca["lon"], ca["lat"])
+		var b := Vector2(cb["lon"], cb["lat"])
+		var t := {"river": "", "pass": "", "at": (city_pos[e["a"]] + city_pos[e["b"]]) / 2.0}
+		var rivers: Array = map.get("rivers", [])
+		for i in rivers.size():
+			var hit = _crosses(a, b, rivers[i])
+			if hit != null:
+				t["river"] = rnames[i] if i < rnames.size() else "강"
+				t["at"] = project(hit.x, hit.y)
+				break
+		for rg in map.get("ranges", []):
+			var hit2 = _crosses(a, b, rg["pts"])
+			if hit2 != null:
+				t["pass"] = rg["name"]
+				if t["river"] == "":
+					t["at"] = project(hit2.x, hit2.y)
+				break
+		if e.has("terrain"):
+			t["river"] = e["terrain"].get("river", t["river"])
+			t["pass"] = e["terrain"].get("pass", t["pass"])
+		if t["river"] != "" or t["pass"] != "":
+			edge_terrain[e["a"] + "|" + e["b"]] = t
+			edge_terrain[e["b"] + "|" + e["a"]] = t
+
+
+## 선분 a-b가 꺾은선 pts([[경도, 위도], ...])와 만나는 첫 점. 없으면 null
+static func _crosses(a: Vector2, b: Vector2, pts: Array) -> Variant:
+	for i in pts.size() - 1:
+		var p := Vector2(pts[i][0], pts[i][1])
+		var q := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var hit = Geometry2D.segment_intersects_segment(a, b, p, q)
+		if hit != null:
+			return hit
+	return null
+
+
+## 두 성 사이 길의 지형. 지형이 없으면 빈 사전
+func terrain(a: String, b: String) -> Dictionary:
+	return edge_terrain.get(a + "|" + b, {})
 
 
 func era_def(id: String) -> Dictionary:

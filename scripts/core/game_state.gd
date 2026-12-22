@@ -329,7 +329,7 @@ func cmd_hire(c: Dictionary, gid: String) -> String:
 # ───────────── 전쟁 ─────────────
 ## 공격을 처리하고 결과를 돌려준다. 플레이어가 공격한 경우 포로는 result["captives"]에 담겨
 ## 화면에서 처분(resolve_captive)을 고른다.
-func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int) -> Dictionary:
+func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: String = "front") -> Dictionary:
 	var af: String = src["f"]
 	var df: String = tgt["f"]
 	src["used"] += 1
@@ -343,8 +343,9 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int) -> Dictionary
 		add_log("%s가 %s와의 동맹을 깨뜨렸다!" % [fname(af), fname(df)], "bad")
 		add_chron("%s, %s와의 동맹을 깨다." % [fname(af), fname(df)], "fork")
 	set_rel(af, df, get_rel(af, df) - 20)
-	var A = {"g": gid, "tr": n, "train": src["train"]}
-	var D = {"g": best_gen(tgt["id"], df), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"]}
+	var A = {"g": gid, "tr": n, "train": src["train"], "tactic": tactic}
+	var D = {"g": best_gen(tgt["id"], df), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"],
+		"terrain": GameData.terrain(src["id"], tgt["id"])}
 	var res = Battle.fight(self, A, D)
 	res["src"] = src["id"]; res["tgt"] = tgt["id"]; res["af"] = af; res["df"] = df
 	res["A"] = A; res["D"] = D; res["captives"] = []
