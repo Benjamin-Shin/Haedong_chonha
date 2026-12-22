@@ -1,13 +1,6 @@
 {
  "events": [
   {
-   "id": "gwansan_554",
-   "year": 554,
-   "season": 2,
-   "type": "story",
-   "script": "gwansan_554"
-  },
-  {
    "id": "dynasty_sui",
    "year": 581,
    "season": 0,

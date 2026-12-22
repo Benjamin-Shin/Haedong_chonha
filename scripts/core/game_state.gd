@@ -575,7 +575,12 @@ func succeed(f: String, prev: String = "") -> void:
 	var n = null
 	if not royals.is_empty():
 		var rank = func(g): return 0 if not g.get("fic", false) else (1 if g["father"] == prev and prev != "" else 2)
-		royals.sort_custom(func(a, b): return rank.call(a) < rank.call(b) or (rank.call(a) == rank.call(b) and a["a"] < b["a"]))
+		# 형제가 같은 해에 등장하면 명단에 먼저 적힌 쪽(형)이 잇는다 (예: 성왕의 맏아들 부여창과 둘째 부여계)
+		var order: Array = people.keys()
+		var pos := {}
+		for r in royals:
+			pos[r["id"]] = order.find(r["id"])
+		royals.sort_custom(func(a, b): return [rank.call(a), a["a"], pos[a["id"]]] < [rank.call(b), b["a"], pos[b["id"]]])
 		n = royals[0]
 	elif not gs.is_empty():
 		gs.sort_custom(func(a, b): return a["s"][0] + a["s"][3] + a["s"][4] > b["s"][0] + b["s"][3] + b["s"][4])
@@ -1707,11 +1712,19 @@ func _fork_open(fk: Dictionary) -> bool:
 			return false
 	if req.has("allied") and not allied(req["allied"][0], req["allied"][1]):
 		return false
+	if req.has("not_bonded") and bonded(req["not_bonded"][0], req["not_bonded"][1]):
+		return false
+	if req.has("phase") and not _phase_on(req["phase"]):
+		return false
 	if req.has("person_in"):
 		var g: Dictionary = people[req["person_in"]["person"]]
 		if g["st"] != "act" or g["f"] != req["person_in"]["faction"]:
 			return false
 	return true
+
+## 그 원정이 지금 진행 중인가 (예: 병자호란이 이어지고 있어야 삼전도의 갈림길이 온다)
+func _phase_on(id: String) -> bool:
+	return phases.any(func(ph): return ph["id"] == id)
 
 ## 살아서 세상에 나와 있는가 (벼슬·재야·백성)
 func _lives(pid: String) -> bool:
@@ -1764,6 +1777,9 @@ func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	pending_choices.erase(fk)
 	var opt = fk["history"] if option_index == 0 else fk["alts"][option_index - 1]
 	_apply_fork(fk, opt, option_index == 0)
+	# 주인공이 이 갈림길에서 죽었으면 바로 뒤를 잇는다 (예: 관산성의 성왕)
+	if mode != "nation" and people.has(hero) and people[hero]["st"] == "dead":
+		follow_line()
 	changed.emit()
 
 func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
@@ -1965,6 +1981,8 @@ func _facts_allow(ev: Dictionary) -> bool:
 	for n in ev.get("blocked_by_facts", []):
 		if facts.has(n):
 			return false
+	if ev.has("requires_phase") and not _phase_on(ev["requires_phase"]):
+		return false
 	return true
 
 func _spawn_ready(ev: Dictionary) -> bool:
@@ -2531,6 +2549,15 @@ func _cond(w: Dictionary, ctx: Dictionary) -> bool:
 			"person_gone":
 				for pid in v:
 					if people.has(pid) and (people[pid]["st"] == "act" or people[pid]["st"] == "wait"): return false
+			"ruler_is":
+				for f in v:
+					if not (facs.has(f) and facs[f]["alive"] and facs[f]["ruler"] == v[f]): return false
+			"owner":
+				for cid in v:
+					if not (cities.has(cid) and cities[cid]["f"] in (v[cid] if v[cid] is Array else [v[cid]])): return false
+			"owner_not":
+				for cid in v:
+					if cities.has(cid) and cities[cid]["f"] in (v[cid] if v[cid] is Array else [v[cid]]): return false
 			"outcome":
 				for eid in v:
 					var want = v[eid]

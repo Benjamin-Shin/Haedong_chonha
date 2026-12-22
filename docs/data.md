@@ -100,7 +100,7 @@
 - `spawn_faction`: 조건이 맞으면 매년 봄 검사해 새 세력을 세운다. 고구려가 멸망한 뒤 668년 이후 첫 봄에 발해가 일어난다. 플레이어의 도읍은 빼앗지 않는다.
 - `rename_faction`의 선택 필드: `region`(연표에 "중원의" 등), `keep_dynasty`(나라 이름만 바뀜), `requires_ruler`(새 군주가 그 세력에 없으면 일어나지 않음), `depose`(앞 군주가 죽음), `depose_why`(앞 군주가 죽는 까닭).
 - `effects`: 정해진 해에 효과 묶음(`effects`)을 적용하고 `chron`을 연표에 남긴다 (금이 요의 동경을 빼앗다, 최충헌이 왕을 바꾸다, 원의 동녕부).
-- 모든 강제 사건의 선택 필드: `requires_facts`(이 사실이 모두 있어야 일어남), `blocked_by_facts`(이 사실이 하나라도 있으면 안 일어남), `lost`(안 일어났을 때 연표의 "사라진 역사").
+- 모든 강제 사건의 선택 필드: `requires_facts`(이 사실이 모두 있어야 일어남), `blocked_by_facts`(이 사실이 하나라도 있으면 안 일어남), `requires_phase`(이 원정이 진행 중이어야 일어남), `lost`(안 일어났을 때 연표의 "사라진 역사").
 - `spawn_faction`의 선택 필드: `when.year_max`, `when.faction_alive`, `when.max_loyalty`(후보 성의 민심이 이 값 이하일 때만), `take`(같은 주인의 성을 함께 가져감).
 - `annex`: 정해진 해에 한 세력이 다른 세력에 귀순한다 (935년 신라 → 고려). 플레이어 세력은 귀순하지 않는다. `requires_name`이면 받는 세력의 이름이 맞을 때만.
 - `special_phase`: 원정 같은 특수 국면 (아래).
@@ -120,9 +120,16 @@
 | 필드 | 뜻 |
 |---|---|
 | `who` | `narr`(해설), 인물 id, 또는 `ruler:<세력>`(그 세력의 현재 군주) |
-| `when` | `player_is`, `player_not`, `alive`, `dead`, `person_in`({인물: 세력}), `person_gone`, `outcome`({사건 id: 결과}), `ctx`({키: 값}) |
+| `when` | `player_is`, `player_not`, `alive`, `dead`, `person_in`({인물: 세력}), `person_gone`, `ruler_is`({세력: 군주 인물}), `owner`·`owner_not`({성: 세력 또는 세력 목록}), `outcome`({사건 id: 결과}), `ctx`({키: 값}) |
 | 자리표시 | `{year}` `{player}` `{f:세력}` `{ruler:세력}` `{city:성}` `{owner:성}`, 그리고 ctx 값 (`{took}`, `{by}`, `{name}`) |
 | `sources` | 장면 내용의 근거 문헌 |
+
+글과 결과가 어긋나지 않게 (`tests/gwansan_test.gd`가 관산성을 검사한다):
+- 고르기 전 소개나 원정 시작 글은 아직 정해지지 않은 결말(누가 죽었다, 어느 성이 떨어졌다)을 말하지 않는다. 결말은 `_result`·`_end` 글에 `outcome`별로 적는다.
+- 역사에서 죽은 인물의 죽음을 글로 알리려면 `kill_people` 같은 효과가 함께 있어야 한다. `story` 사건은 글만 보여 주고 아무 일도 일으키지 않는다.
+- 판마다 달라질 수 있는 사실은 `person_in`·`owner` 조건을 달거나 "실제 역사에서"라고 밝힌다.
+
+분기점의 `requires`에는 `not_bonded`([세력, 세력]: 동맹도 종주국·속국 사이도 아님), `phase`(이 원정이 진행 중)도 쓸 수 있다.
 
 부르는 곳: 게임 시작(`intro`), 분기점(`script`는 고르기 전 소개, `<분기점 id>_result`는 결과), 강제 사건의 `script`, 원정(`<script>_start` / `_none` / `_end`), 세력 멸망(`fall`).
 

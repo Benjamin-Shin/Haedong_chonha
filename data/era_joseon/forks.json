@@ -70,7 +70,8 @@
     "faction_alive": [
      "joseon",
      "jurchen"
-    ]
+    ],
+    "phase": "byeongja_1636"
    },
    "history": {
     "label": "삼전도에서 청 태종에게 항복한다",
@@ -121,7 +122,8 @@
    ],
    "chooser": "joseon",
    "ai_history_chance": 0.85,
-   "script": "byeongja_1637_intro"
+   "script": "byeongja_1637_intro",
+   "lost": "청군이 이미 물러가거나 오지 않아, 삼전도의 항복은 일어나지 않았다."
   },
   {
    "id": "imo_1762",
