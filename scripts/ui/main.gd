@@ -37,6 +37,7 @@ var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
 
 
 func _ready() -> void:
+	GameData.roster = 2   # 새 판의 기본 인물 규모는 표준
 	GameData.load_era()
 	_ensure_map()
 	map_view.city_clicked.connect(_on_city)
@@ -382,6 +383,26 @@ func _show_title(force_bg: String = "") -> void:
 				_show_title(force_bg if force_bg != "" else bg_path))
 		mode_row.add_child(mb)
 	v.add_child(mode_row)
+	# 인물 규모: 핵심 / 표준 / 전체. 이 시대에 더 넣을 인물이 있을 때만 보인다
+	var counts: Dictionary = GameData.roster_counts()
+	if counts[3] > counts[1]:
+		var roster_row = HBoxContainer.new()
+		roster_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		roster_row.add_theme_constant_override("separation", 6)
+		for k in GameData.ROSTER:
+			var rb = Button.new()
+			rb.text = "인물 %s %d명" % [GameData.ROSTER[k][0], counts[k]]
+			rb.tooltip_text = GameData.ROSTER[k][1]
+			rb.toggle_mode = true
+			rb.button_pressed = k == GameData.roster
+			rb.add_theme_font_size_override("font_size", 14)
+			rb.pressed.connect(func():
+				if k != GameData.roster:
+					GameData.roster = k
+					GameData.load_era(sel_era)
+				_show_title(force_bg if force_bg != "" else bg_path))
+			roster_row.add_child(rb)
+		v.add_child(roster_row)
 	var sub = Label.new()
 	sub.text = GameData.era_def(sel_era).get("tagline", "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1539,6 +1560,19 @@ func _on_encyclopedia() -> void:
 	list.item_selected.connect(func(i):
 		detail.text = _enc_person(shown[i])
 		detail.scroll_to_line(0))
+	# 가족 이름을 누르면 그 사람에게, "족보로 보기"를 누르면 가계도로 간다
+	detail.meta_clicked.connect(func(meta):
+		var a: PackedStringArray = str(meta).split(":", true, 1)
+		if a[0] == "tree":
+			detail.text = _enc_tree(a[1])
+		elif Game.met.has(a[1]):
+			detail.text = _enc_person(Game.met[a[1]])
+			list.deselect_all()
+			for i in shown.size():
+				if shown[i] == Game.met[a[1]]:
+					list.select(i)
+					list.ensure_current_is_visible()
+		detail.scroll_to_line(0))
 	refill.call()
 	await _wait(_dialog("인물 백과", root, "닫기"))
 
@@ -1561,6 +1595,72 @@ func _enc_surname(sid) -> String:
 	if s.has("note"):
 		t += "[color=#b9aa92]※ %s[/color]\n" % s["note"]
 	return t
+
+
+## 가족 마디의 이름. 이미 만난 인물은 눌러서 그 사람에게 갈 수 있고, 만나지 못했으면 이름만 흐리게 보인다.
+func _enc_kin_name(id: String) -> String:
+	var n: Dictionary = GameData.kin_node(id)
+	for link in n.get("p", []):
+		var pid: String = link.get_slice(":", 1)
+		var key: String = pid + "|" + GameData.pack_def(link.get_slice(":", 0), "people", pid).get("name", "")
+		if Game.met.has(key):
+			return "[url=met:%s][color=#e8c987]%s[/color][/url]" % [key, n["n"]]
+	return "[color=#8f8576]%s%s[/color]" % [n["n"], "(%s)" % n["h"] if n.get("h", "") != "" else ""]
+
+
+## 기록에 나오는 아버지·형제·자녀 (data/world/kin.json).
+func _enc_family(m: Dictionary) -> String:
+	var id: String = GameData.kin_id(m["era"], m["id"])
+	if id == "":
+		return ""
+	var n: Dictionary = GameData.kin_node(id)
+	var rows: Array = []
+	var f = n.get("f")
+	var sib: Array = n.get("b", []).duplicate()
+	if f != null:
+		rows.append(["아버지", [f]])
+		for x in GameData.kin_children(f):
+			if x != id and not x in sib:
+				sib.append(x)
+	if not sib.is_empty():
+		rows.append(["형제", sib])
+	var ch: Array = GameData.kin_children(id)
+	if not ch.is_empty():
+		rows.append(["자녀", ch])
+	if rows.is_empty():
+		return ""
+	var t = "\n[color=#e8b64a]가족[/color]  [url=tree:%s][color=#9fc5d8]족보로 보기[/color][/url]\n" % id
+	for r in rows:
+		t += "%s  %s\n" % [r[0], ", ".join(r[1].map(_enc_kin_name))]
+	return t
+
+
+## 가계도: 기록이 닿는 윗대(4대까지)부터 자손을 따라 내려간다.
+func _enc_tree(id: String) -> String:
+	var root: String = id
+	var up := 0
+	while up < 4 and GameData.kin_node(root).get("f") != null:
+		root = GameData.kin_node(root)["f"]
+		up += 1
+	var t = "[font_size=20][color=#f6e7c4]족보[/color][/font_size]\n[color=#b9aa92]역사서와 백과사전에 적힌 부모·자녀 관계만 이었습니다. 만난 인물은 눌러서 볼 수 있고, 흐린 이름은 아직 만나지 못한 사람입니다.[/color]\n\n"
+	var lines: Array = []
+	_enc_branch(root, 0, id, lines)
+	if lines.size() > 200:
+		lines = lines.slice(0, 200) + ["[color=#8f8576]…[/color]"]
+	t += "\n".join(lines) + "\n"
+	var sib: Array = GameData.kin_node(id).get("b", [])
+	if not sib.is_empty() and GameData.kin_node(id).get("f") == null:
+		t += "\n형제  %s\n" % ", ".join(sib.map(_enc_kin_name))
+	return t
+
+
+func _enc_branch(id: String, depth: int, me: String, lines: Array) -> void:
+	if depth > 12 or lines.size() > 200:
+		return
+	var nm: String = _enc_kin_name(id)
+	lines.append("　".repeat(depth) + ("└ " if depth > 0 else "") + ("▶ [b]%s[/b]" % nm if id == me else nm))
+	for c in GameData.kin_children(id):
+		_enc_branch(c, depth + 1, me, lines)
 
 
 ## 만난 인물 한 사람: 인연, 실제 역사(생몰·횡사), 이 판에서의 처지, 가문, 사료.
@@ -1588,6 +1688,9 @@ func _enc_person(m: Dictionary) -> String:
 	var c: Dictionary = GameData.pack_def(m["era"], "clans", p.get("clan"))
 	if not c.is_empty():
 		t += "\n[color=#e8b64a]가문[/color]  %s · %s\n" % [c["name"], c.get("desc", "")]
+	t += _enc_family(m)
+	if e.get("surname") == null and e.get("bon") != null:
+		t += "\n[color=#e8b64a]본관[/color]  %s\n" % e["bon"]
 	t += _enc_surname(e.get("surname"))
 	var src: Array = p.get("sources", []).duplicate()
 	for x in e.get("sources", []):

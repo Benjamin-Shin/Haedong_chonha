@@ -2341,7 +2341,7 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "best_prestige": best_prestige, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity}
+		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -2354,6 +2354,7 @@ func load_game() -> bool:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if data == null or not int(data.get("v", 0)) in [1, 2]:
 		return false
+	GameData.roster = int(data.get("roster", 1))
 	GameData.load_era(data.get("era", GameData.DEFAULT_ERA))
 	for def in data.get("extra_factions", []):
 		GameData.add_faction(def)

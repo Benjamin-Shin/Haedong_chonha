@@ -9,7 +9,12 @@ const ERAS_PATH := "res://data/eras.json"
 const GEO_PATH := "res://data/world/geo.json"
 const SURNAMES_PATH := "res://data/world/surnames.json"
 ## 인명 목록 파일 (data/world/names/<id>.json)
-const NAME_BOOKS := ["goguryeo", "baekje", "silla", "gaya", "balhae", "later_three", "tamna", "goryeo", "joseon", "modern", "contemporary"]
+const NAME_BOOKS := ["goguryeo", "baekje", "silla", "gaya", "balhae", "later_three", "tamna", "goryeo", "joseon", "modern", "contemporary", "encyclopedia"]
+const KIN_PATH := "res://data/world/kin.json"
+## 인물 규모: 핵심 = people.json만, 표준·전체 = people_more.json에서 tier가 2 이하·3 이하인 인물까지 더한다.
+const ROSTER := {1: ["핵심", "이름난 인물 위주. 신하 한 사람 한 사람이 귀하다."],
+	2: ["표준", "장수와 재상까지. 나라마다 인재가 넉넉하다."],
+	3: ["전체", "역사서와 백과사전에서 모은 인물 모두. 성마다 신하가 매우 많다."]}
 const DEFAULT_ERA := "four_kingdoms"
 
 var eras: Array = []             # 시대 목록 (eras.json): 순서대로
@@ -19,6 +24,7 @@ var factions: Array = []
 var relations: Array = []
 var map: Dictionary = {}
 var people: Array = []
+var roster := 1                  # 인물 규모 (ROSTER의 열쇠). load_era가 읽을 인물 수를 정한다
 var forks: Dictionary = {}
 var forced_events: Array = []
 var life_events: Array = []      # 생애 사건 (life_events.json의 events)
@@ -61,7 +67,7 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 	for k in _geo:
 		if not map.has(k):
 			map[k] = _geo[k]
-	people = _read(dir + "/people.json")["people"]
+	people = _read(dir + "/people.json")["people"] + _more_people(dir, roster)
 	forks = _read(dir + "/forks.json")
 	forced_events = _read(dir + "/forced_events.json")["events"]
 	life_events = []
@@ -93,6 +99,21 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
 	_build_terrain()
+
+
+## 시대 팩의 더 많은 인물 (people_more.json). 규모가 핵심이거나 파일이 없으면 빈 배열.
+func _more_people(dir: String, tier: int) -> Array:
+	if tier < 2 or not FileAccess.file_exists(dir + "/people_more.json"):
+		return []
+	return _read(dir + "/people_more.json")["people"].filter(func(p): return int(p["tier"]) <= tier)
+
+
+## 이 시대에서 규모마다 나오는 인물 수: {1: n, 2: n, 3: n}
+func roster_counts() -> Dictionary:
+	var dir: String = "res://data/" + era_def(era_id)["dir"]
+	var base: int = _read(dir + "/people.json")["people"].size()
+	var more: Array = _more_people(dir, 3)
+	return {1: base, 2: base + more.filter(func(p): return int(p["tier"]) <= 2).size(), 3: base + more.size()}
 
 
 ## 길마다 지형을 정한다: 지도의 강 줄기를 가로지르면 강 건너기, 산맥 능선을 넘으면 산길.
@@ -213,8 +234,47 @@ func pack_def(era: String, kind: String, id) -> Dictionary:
 			pack[k] = {}
 			for x in _read("res://data/%s/%s.json" % [def["dir"], k])[k]:
 				pack[k][x["id"]] = x
+		for x in _more_people("res://data/" + def["dir"], 3):
+			pack["people"][x["id"]] = x
 		_packs[era] = pack
 	return _packs[era][kind].get(id, {})
+
+
+var _kin: Dictionary = {}         # 가족 관계 마디 id -> {n, h, y, f, b, p} (data/world/kin.json)
+var _kin_of: Dictionary = {}      # "시대:인물 id" -> 마디 id
+var _kin_sons: Dictionary = {}    # 마디 id -> 자녀 마디 id 목록
+
+func _load_kin() -> void:
+	if not _kin.is_empty() or not FileAccess.file_exists(KIN_PATH):
+		return
+	_kin = _read(KIN_PATH)["nodes"]
+	for id in _kin:
+		for link in _kin[id].get("p", []):
+			_kin_of[link] = id
+		var f = _kin[id].get("f")
+		if f != null:
+			if not _kin_sons.has(f):
+				_kin_sons[f] = []
+			_kin_sons[f].append(id)
+	for f in _kin_sons:
+		_kin_sons[f].sort_custom(func(a, b): return _birth(a) < _birth(b))
+
+
+func _birth(id: String) -> int:
+	var y = _kin[id].get("y", [null, null])[0]
+	return 9999 if y == null else int(y)
+
+
+## 기록에 나오는 가족 관계 마디 (없으면 "").
+func kin_id(era: String, pid: String) -> String:
+	_load_kin()
+	return _kin_of.get(era + ":" + pid, "")
+
+func kin_node(id: String) -> Dictionary:
+	return _kin.get(id, {})
+
+func kin_children(id: String) -> Array:
+	return _kin_sons.get(id, [])
 
 
 func surname_def(id) -> Dictionary:
