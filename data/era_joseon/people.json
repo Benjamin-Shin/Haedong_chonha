@@ -1776,6 +1776,65 @@
    "approx_years": false
   },
   {
+   "id": "js201",
+   "name": "신효창",
+   "gender": "m",
+   "clan": "pyeongsan_sin",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 56,
+    "war": 46,
+    "int": 68,
+    "pol": 76,
+    "cha": 68
+   },
+   "appear": 1392,
+   "death": 1440,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "태종실록",
+    "세종실록",
+    "한국민족문화대백과사전"
+   ],
+   "bio": "고려 어사대부 신군평의 손자. 호조전서와 대사헌을 지냈고, 충청도도관찰사로 선정을 베풀어 칭송받았다. 1418년 탄핵을 받아 무주로 귀양 갔다가 1425년에 돌아왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "js202",
+   "name": "신돌석",
+   "gender": "m",
+   "clan": "pyeongsan_sin",
+   "father": null,
+   "faction": "joseon",
+   "home": "samcheok",
+   "stats": {
+    "lead": 82,
+    "war": 86,
+    "int": 58,
+    "pol": 34,
+    "cha": 88
+   },
+   "appear": 1896,
+   "death": 1908,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1908,
+   "portrait": null,
+   "sources": [
+    "독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ],
+   "bio": "영해 출신의 평민 의병장. 본명은 신태호, 별명은 태백산의 호랑이. 1896년 19세에 의병을 일으켰고 1906년 다시 일어나 경상도와 강원도에서 일본군과 싸웠다.",
+   "approx_years": false
+  },
+  {
    "id": "js69",
    "name": "김시민",
    "gender": "m",

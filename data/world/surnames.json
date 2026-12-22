@@ -3924,12 +3924,14 @@
     "joseon": "pyeongsan_sin"
    },
    "pick": true,
-   "desc": "신립, 신흠",
+   "desc": "신효창, 신립, 신흠",
    "examples": [
+    "신효창",
     "신립",
     "신흠"
    ],
    "sources": [
+    "조선왕조실록 태종실록",
     "조선왕조실록 선조실록"
    ]
   },
@@ -4356,11 +4358,12 @@
     "modern",
     "contemporary"
    ],
-   "rank": "정치",
+   "rank": "의병·정치",
    "clans": {},
    "pick": true,
-   "desc": "신익희",
+   "desc": "의병장 신돌석, 국회의장 신익희",
    "examples": [
+    "신돌석",
     "신익희"
    ],
    "sources": [

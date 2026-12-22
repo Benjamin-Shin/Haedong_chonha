@@ -329,11 +329,15 @@
    "hanja": "申乭石",
    "gender": "m",
    "country": "korea",
-   "surname": null,
+   "surname": "modern.pyeongsan_sin",
    "year": 1906,
-   "role": "평민 의병장",
+   "role": "평민 의병장. 태백산의 호랑이. 1896년 영해에서 처음 봉기",
    "sources": [
     "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "신태호(申泰浩, 본명)",
+   "people": [
+    "joseon:js202"
    ]
   },
   {

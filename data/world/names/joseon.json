@@ -1411,6 +1411,22 @@
   },
   {
    "id": "joseon_107",
+   "name": "신효창",
+   "hanja": "申孝昌",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.pyeongsan_sin",
+   "year": 1394,
+   "role": "호조전서·대사헌·충청도도관찰사. 고려 어사대부 신군평의 손자",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ],
+   "people": [
+    "joseon:js201"
+   ]
+  },
+  {
+   "id": "joseon_108",
    "name": "신립",
    "hanja": "申砬",
    "gender": "m",
@@ -1426,7 +1442,7 @@
    ]
   },
   {
-   "id": "joseon_108",
+   "id": "joseon_109",
    "name": "김시민",
    "hanja": "金時敏",
    "gender": "m",
@@ -1439,7 +1455,7 @@
    ]
   },
   {
-   "id": "joseon_109",
+   "id": "joseon_110",
    "name": "곽재우",
    "hanja": "郭再祐",
    "gender": "m",
@@ -1452,7 +1468,7 @@
    ]
   },
   {
-   "id": "joseon_110",
+   "id": "joseon_111",
    "name": "조헌",
    "hanja": "趙憲",
    "gender": "m",
@@ -1465,7 +1481,7 @@
    ]
   },
   {
-   "id": "joseon_111",
+   "id": "joseon_112",
    "name": "고경명",
    "hanja": "高敬命",
    "gender": "m",
@@ -1478,7 +1494,7 @@
    ]
   },
   {
-   "id": "joseon_112",
+   "id": "joseon_113",
    "name": "김천일",
    "hanja": "金千鎰",
    "gender": "m",
@@ -1491,7 +1507,7 @@
    ]
   },
   {
-   "id": "joseon_113",
+   "id": "joseon_114",
    "name": "휴정",
    "hanja": "休靜",
    "gender": "m",
@@ -1505,7 +1521,7 @@
    "alias": "서산대사"
   },
   {
-   "id": "joseon_114",
+   "id": "joseon_115",
    "name": "유정",
    "hanja": "惟政",
    "gender": "m",
@@ -1519,7 +1535,7 @@
    "alias": "사명대사"
   },
   {
-   "id": "joseon_115",
+   "id": "joseon_116",
    "name": "논개",
    "hanja": "論介",
    "gender": "f",
@@ -1533,7 +1549,7 @@
    "note": "야사에 전한다"
   },
   {
-   "id": "joseon_116",
+   "id": "joseon_117",
    "name": "류성룡",
    "hanja": "柳成龍",
    "gender": "m",
@@ -1547,7 +1563,7 @@
    ]
   },
   {
-   "id": "joseon_117",
+   "id": "joseon_118",
    "name": "이항복",
    "hanja": "李恒福",
    "gender": "m",
@@ -1560,7 +1576,7 @@
    ]
   },
   {
-   "id": "joseon_118",
+   "id": "joseon_119",
    "name": "이덕형",
    "hanja": "李德馨",
    "gender": "m",
@@ -1573,7 +1589,7 @@
    ]
   },
   {
-   "id": "joseon_119",
+   "id": "joseon_120",
    "name": "윤두수",
    "hanja": "尹斗壽",
    "gender": "m",
@@ -1586,7 +1602,7 @@
    ]
   },
   {
-   "id": "joseon_120",
+   "id": "joseon_121",
    "name": "김성일",
    "hanja": "金誠一",
    "gender": "m",
@@ -1599,7 +1615,7 @@
    ]
   },
   {
-   "id": "joseon_121",
+   "id": "joseon_122",
    "name": "황윤길",
    "hanja": "黃允吉",
    "gender": "m",
@@ -1612,7 +1628,7 @@
    ]
   },
   {
-   "id": "joseon_122",
+   "id": "joseon_123",
    "name": "허준",
    "hanja": "許浚",
    "gender": "m",
@@ -1626,7 +1642,7 @@
    ]
   },
   {
-   "id": "joseon_123",
+   "id": "joseon_124",
    "name": "허균",
    "hanja": "許筠",
    "gender": "m",
@@ -1639,7 +1655,7 @@
    ]
   },
   {
-   "id": "joseon_124",
+   "id": "joseon_125",
    "name": "허난설헌",
    "hanja": "許蘭雪軒",
    "gender": "f",
@@ -1653,7 +1669,7 @@
    "alias": "허초희"
   },
   {
-   "id": "joseon_125",
+   "id": "joseon_126",
    "name": "인목대비",
    "hanja": "仁穆大妃",
    "gender": "f",
@@ -1667,7 +1683,7 @@
    "alias": "인목왕후"
   },
   {
-   "id": "joseon_126",
+   "id": "joseon_127",
    "name": "영창대군",
    "hanja": "永昌大君",
    "gender": "m",
@@ -1680,7 +1696,7 @@
    ]
   },
   {
-   "id": "joseon_127",
+   "id": "joseon_128",
    "name": "이이첨",
    "hanja": "李爾瞻",
    "gender": "m",
@@ -1693,7 +1709,7 @@
    ]
   },
   {
-   "id": "joseon_128",
+   "id": "joseon_129",
    "name": "정인홍",
    "hanja": "鄭仁弘",
    "gender": "m",
@@ -1706,7 +1722,7 @@
    ]
   },
   {
-   "id": "joseon_129",
+   "id": "joseon_130",
    "name": "강홍립",
    "hanja": "姜弘立",
    "gender": "m",
@@ -1719,7 +1735,7 @@
    ]
   },
   {
-   "id": "joseon_130",
+   "id": "joseon_131",
    "name": "이귀",
    "hanja": "李貴",
    "gender": "m",
@@ -1732,7 +1748,7 @@
    ]
   },
   {
-   "id": "joseon_131",
+   "id": "joseon_132",
    "name": "김류",
    "hanja": "金瑬",
    "gender": "m",
@@ -1745,7 +1761,7 @@
    ]
   },
   {
-   "id": "joseon_132",
+   "id": "joseon_133",
    "name": "이괄",
    "hanja": "李适",
    "gender": "m",
@@ -1758,7 +1774,7 @@
    ]
   },
   {
-   "id": "joseon_133",
+   "id": "joseon_134",
    "name": "최명길",
    "hanja": "崔鳴吉",
    "gender": "m",
@@ -1771,7 +1787,7 @@
    ]
   },
   {
-   "id": "joseon_134",
+   "id": "joseon_135",
    "name": "김상헌",
    "hanja": "金尙憲",
    "gender": "m",
@@ -1784,7 +1800,7 @@
    ]
   },
   {
-   "id": "joseon_135",
+   "id": "joseon_136",
    "name": "홍익한",
    "hanja": "洪翼漢",
    "gender": "m",
@@ -1797,7 +1813,7 @@
    ]
   },
   {
-   "id": "joseon_136",
+   "id": "joseon_137",
    "name": "윤집",
    "hanja": "尹集",
    "gender": "m",
@@ -1810,7 +1826,7 @@
    ]
   },
   {
-   "id": "joseon_137",
+   "id": "joseon_138",
    "name": "오달제",
    "hanja": "吳達濟",
    "gender": "m",
@@ -1823,7 +1839,7 @@
    ]
   },
   {
-   "id": "joseon_138",
+   "id": "joseon_139",
    "name": "임경업",
    "hanja": "林慶業",
    "gender": "m",
@@ -1836,7 +1852,7 @@
    ]
   },
   {
-   "id": "joseon_139",
+   "id": "joseon_140",
    "name": "김준룡",
    "hanja": "金俊龍",
    "gender": "m",
@@ -1849,7 +1865,7 @@
    ]
   },
   {
-   "id": "joseon_140",
+   "id": "joseon_141",
    "name": "소현세자",
    "hanja": "昭顯世子",
    "gender": "m",
@@ -1862,7 +1878,7 @@
    ]
   },
   {
-   "id": "joseon_141",
+   "id": "joseon_142",
    "name": "강빈",
    "hanja": "姜嬪",
    "gender": "f",
@@ -1876,7 +1892,7 @@
    "alias": "민회빈"
   },
   {
-   "id": "joseon_142",
+   "id": "joseon_143",
    "name": "박연(벨테브레이)",
    "hanja": "朴淵",
    "gender": "m",
@@ -1891,7 +1907,7 @@
    "alias": "얀 얀스 벨테브레이"
   },
   {
-   "id": "joseon_143",
+   "id": "joseon_144",
    "name": "송시열",
    "hanja": "宋時烈",
    "gender": "m",
@@ -1905,7 +1921,7 @@
    ]
   },
   {
-   "id": "joseon_144",
+   "id": "joseon_145",
    "name": "송준길",
    "hanja": "宋浚吉",
    "gender": "m",
@@ -1918,7 +1934,7 @@
    ]
   },
   {
-   "id": "joseon_145",
+   "id": "joseon_146",
    "name": "윤휴",
    "hanja": "尹鑴",
    "gender": "m",
@@ -1931,7 +1947,7 @@
    ]
   },
   {
-   "id": "joseon_146",
+   "id": "joseon_147",
    "name": "허목",
    "hanja": "許穆",
    "gender": "m",
@@ -1944,7 +1960,7 @@
    ]
   },
   {
-   "id": "joseon_147",
+   "id": "joseon_148",
    "name": "윤선도",
    "hanja": "尹善道",
    "gender": "m",
@@ -1957,7 +1973,7 @@
    ]
   },
   {
-   "id": "joseon_148",
+   "id": "joseon_149",
    "name": "김장생",
    "hanja": "金長生",
    "gender": "m",
@@ -1970,7 +1986,7 @@
    ]
   },
   {
-   "id": "joseon_149",
+   "id": "joseon_150",
    "name": "김만중",
    "hanja": "金萬重",
    "gender": "m",
@@ -1983,7 +1999,7 @@
    ]
   },
   {
-   "id": "joseon_150",
+   "id": "joseon_151",
    "name": "윤증",
    "hanja": "尹拯",
    "gender": "m",
@@ -1996,7 +2012,7 @@
    ]
   },
   {
-   "id": "joseon_151",
+   "id": "joseon_152",
    "name": "허적",
    "hanja": "許積",
    "gender": "m",
@@ -2009,7 +2025,7 @@
    ]
   },
   {
-   "id": "joseon_152",
+   "id": "joseon_153",
    "name": "인현왕후",
    "hanja": "仁顯王后",
    "gender": "f",
@@ -2022,7 +2038,7 @@
    ]
   },
   {
-   "id": "joseon_153",
+   "id": "joseon_154",
    "name": "희빈 장씨",
    "hanja": "禧嬪 張氏",
    "gender": "f",
@@ -2036,7 +2052,7 @@
    "alias": "장옥정"
   },
   {
-   "id": "joseon_154",
+   "id": "joseon_155",
    "name": "숙빈 최씨",
    "hanja": "淑嬪 崔氏",
    "gender": "f",
@@ -2049,7 +2065,7 @@
    ]
   },
   {
-   "id": "joseon_155",
+   "id": "joseon_156",
    "name": "안용복",
    "hanja": "安龍福",
    "gender": "m",
@@ -2062,7 +2078,7 @@
    ]
   },
   {
-   "id": "joseon_156",
+   "id": "joseon_157",
    "name": "박세당",
    "hanja": "朴世堂",
    "gender": "m",
@@ -2075,7 +2091,7 @@
    ]
   },
   {
-   "id": "joseon_157",
+   "id": "joseon_158",
    "name": "박문수",
    "hanja": "朴文秀",
    "gender": "m",
@@ -2088,7 +2104,7 @@
    ]
   },
   {
-   "id": "joseon_158",
+   "id": "joseon_159",
    "name": "이인좌",
    "hanja": "李麟佐",
    "gender": "m",
@@ -2101,7 +2117,7 @@
    ]
   },
   {
-   "id": "joseon_159",
+   "id": "joseon_160",
    "name": "사도세자",
    "hanja": "思悼世子",
    "gender": "m",
@@ -2116,7 +2132,7 @@
    "alias": "장헌세자"
   },
   {
-   "id": "joseon_160",
+   "id": "joseon_161",
    "name": "혜경궁 홍씨",
    "hanja": "惠慶宮 洪氏",
    "gender": "f",
@@ -2129,7 +2145,7 @@
    ]
   },
   {
-   "id": "joseon_161",
+   "id": "joseon_162",
    "name": "홍봉한",
    "hanja": "洪鳳漢",
    "gender": "m",
@@ -2142,7 +2158,7 @@
    ]
   },
   {
-   "id": "joseon_162",
+   "id": "joseon_163",
    "name": "정순왕후",
    "hanja": "貞純王后",
    "gender": "f",
@@ -2155,7 +2171,7 @@
    ]
   },
   {
-   "id": "joseon_163",
+   "id": "joseon_164",
    "name": "홍국영",
    "hanja": "洪國榮",
    "gender": "m",
@@ -2168,7 +2184,7 @@
    ]
   },
   {
-   "id": "joseon_164",
+   "id": "joseon_165",
    "name": "채제공",
    "hanja": "蔡濟恭",
    "gender": "m",
@@ -2181,7 +2197,7 @@
    ]
   },
   {
-   "id": "joseon_165",
+   "id": "joseon_166",
    "name": "정약용",
    "hanja": "丁若鏞",
    "gender": "m",
@@ -2195,7 +2211,7 @@
    ]
   },
   {
-   "id": "joseon_166",
+   "id": "joseon_167",
    "name": "정약전",
    "hanja": "丁若銓",
    "gender": "m",
@@ -2208,7 +2224,7 @@
    ]
   },
   {
-   "id": "joseon_167",
+   "id": "joseon_168",
    "name": "정약종",
    "hanja": "丁若鍾",
    "gender": "m",
@@ -2221,7 +2237,7 @@
    ]
   },
   {
-   "id": "joseon_168",
+   "id": "joseon_169",
    "name": "이승훈",
    "hanja": "李承薰",
    "gender": "m",
@@ -2234,7 +2250,7 @@
    ]
   },
   {
-   "id": "joseon_169",
+   "id": "joseon_170",
    "name": "이익",
    "hanja": "李瀷",
    "gender": "m",
@@ -2247,7 +2263,7 @@
    ]
   },
   {
-   "id": "joseon_170",
+   "id": "joseon_171",
    "name": "유형원",
    "hanja": "柳馨遠",
    "gender": "m",
@@ -2260,7 +2276,7 @@
    ]
   },
   {
-   "id": "joseon_171",
+   "id": "joseon_172",
    "name": "박지원",
    "hanja": "朴趾源",
    "gender": "m",
@@ -2273,7 +2289,7 @@
    ]
   },
   {
-   "id": "joseon_172",
+   "id": "joseon_173",
    "name": "박제가",
    "hanja": "朴齊家",
    "gender": "m",
@@ -2286,7 +2302,7 @@
    ]
   },
   {
-   "id": "joseon_173",
+   "id": "joseon_174",
    "name": "홍대용",
    "hanja": "洪大容",
    "gender": "m",
@@ -2299,7 +2315,7 @@
    ]
   },
   {
-   "id": "joseon_174",
+   "id": "joseon_175",
    "name": "이덕무",
    "hanja": "李德懋",
    "gender": "m",
@@ -2312,7 +2328,7 @@
    ]
   },
   {
-   "id": "joseon_175",
+   "id": "joseon_176",
    "name": "유득공",
    "hanja": "柳得恭",
    "gender": "m",
@@ -2325,7 +2341,7 @@
    ]
   },
   {
-   "id": "joseon_176",
+   "id": "joseon_177",
    "name": "김홍도",
    "hanja": "金弘道",
    "gender": "m",
@@ -2338,7 +2354,7 @@
    ]
   },
   {
-   "id": "joseon_177",
+   "id": "joseon_178",
    "name": "신윤복",
    "hanja": "申潤福",
    "gender": "m",
@@ -2351,7 +2367,7 @@
    ]
   },
   {
-   "id": "joseon_178",
+   "id": "joseon_179",
    "name": "정선",
    "hanja": "鄭敾",
    "gender": "m",
@@ -2364,7 +2380,7 @@
    ]
   },
   {
-   "id": "joseon_179",
+   "id": "joseon_180",
    "name": "김만덕",
    "hanja": "金萬德",
    "gender": "f",
@@ -2377,7 +2393,7 @@
    ]
   },
   {
-   "id": "joseon_180",
+   "id": "joseon_181",
    "name": "임상옥",
    "hanja": "林尙沃",
    "gender": "m",
@@ -2390,7 +2406,7 @@
    ]
   },
   {
-   "id": "joseon_181",
+   "id": "joseon_182",
    "name": "김조순",
    "hanja": "金祖淳",
    "gender": "m",
@@ -2403,7 +2419,7 @@
    ]
   },
   {
-   "id": "joseon_182",
+   "id": "joseon_183",
    "name": "홍경래",
    "hanja": "洪景來",
    "gender": "m",
@@ -2416,7 +2432,7 @@
    ]
   },
   {
-   "id": "joseon_183",
+   "id": "joseon_184",
    "name": "김정희",
    "hanja": "金正喜",
    "gender": "m",
@@ -2429,7 +2445,7 @@
    ]
   },
   {
-   "id": "joseon_184",
+   "id": "joseon_185",
    "name": "김정호",
    "hanja": "金正浩",
    "gender": "m",
@@ -2442,7 +2458,7 @@
    ]
   },
   {
-   "id": "joseon_185",
+   "id": "joseon_186",
    "name": "최제우",
    "hanja": "崔濟愚",
    "gender": "m",
@@ -2455,7 +2471,7 @@
    ]
   },
   {
-   "id": "joseon_186",
+   "id": "joseon_187",
    "name": "최시형",
    "hanja": "崔時亨",
    "gender": "m",
@@ -2468,7 +2484,7 @@
    ]
   },
   {
-   "id": "joseon_187",
+   "id": "joseon_188",
    "name": "김대건",
    "hanja": "金大建",
    "gender": "m",
@@ -2481,7 +2497,7 @@
    ]
   },
   {
-   "id": "joseon_188",
+   "id": "joseon_189",
    "name": "흥선대원군",
    "hanja": "興宣大院君",
    "gender": "m",
@@ -2495,7 +2511,7 @@
    "alias": "이하응(李昰應)"
   },
   {
-   "id": "joseon_189",
+   "id": "joseon_190",
    "name": "명성황후",
    "hanja": "明成皇后",
    "gender": "f",
@@ -2508,7 +2524,7 @@
    ]
   },
   {
-   "id": "joseon_190",
+   "id": "joseon_191",
    "name": "박규수",
    "hanja": "朴珪壽",
    "gender": "m",
@@ -2521,7 +2537,7 @@
    ]
   },
   {
-   "id": "joseon_191",
+   "id": "joseon_192",
    "name": "최익현",
    "hanja": "崔益鉉",
    "gender": "m",
@@ -2534,7 +2550,7 @@
    ]
   },
   {
-   "id": "joseon_192",
+   "id": "joseon_193",
    "name": "이항로",
    "hanja": "李恒老",
    "gender": "m",
@@ -2547,7 +2563,7 @@
    ]
   },
   {
-   "id": "joseon_193",
+   "id": "joseon_194",
    "name": "양헌수",
    "hanja": "梁憲洙",
    "gender": "m",
@@ -2560,7 +2576,7 @@
    ]
   },
   {
-   "id": "joseon_194",
+   "id": "joseon_195",
    "name": "어재연",
    "hanja": "魚在淵",
    "gender": "m",
@@ -2573,7 +2589,7 @@
    ]
   },
   {
-   "id": "joseon_195",
+   "id": "joseon_196",
    "name": "김옥균",
    "hanja": "金玉均",
    "gender": "m",
@@ -2586,7 +2602,7 @@
    ]
   },
   {
-   "id": "joseon_196",
+   "id": "joseon_197",
    "name": "박영효",
    "hanja": "朴泳孝",
    "gender": "m",
@@ -2599,7 +2615,7 @@
    ]
   },
   {
-   "id": "joseon_197",
+   "id": "joseon_198",
    "name": "홍영식",
    "hanja": "洪英植",
    "gender": "m",
@@ -2612,7 +2628,7 @@
    ]
   },
   {
-   "id": "joseon_198",
+   "id": "joseon_199",
    "name": "서재필",
    "hanja": "徐載弼",
    "gender": "m",
@@ -2625,7 +2641,7 @@
    ]
   },
   {
-   "id": "joseon_199",
+   "id": "joseon_200",
    "name": "김홍집",
    "hanja": "金弘集",
    "gender": "m",
@@ -2638,7 +2654,7 @@
    ]
   },
   {
-   "id": "joseon_200",
+   "id": "joseon_201",
    "name": "유길준",
    "hanja": "兪吉濬",
    "gender": "m",
@@ -2651,7 +2667,7 @@
    ]
   },
   {
-   "id": "joseon_201",
+   "id": "joseon_202",
    "name": "전봉준",
    "hanja": "全琫準",
    "gender": "m",
@@ -2664,7 +2680,7 @@
    ]
   },
   {
-   "id": "joseon_202",
+   "id": "joseon_203",
    "name": "김개남",
    "hanja": "金開南",
    "gender": "m",
@@ -2677,7 +2693,7 @@
    ]
   },
   {
-   "id": "joseon_203",
+   "id": "joseon_204",
    "name": "손화중",
    "hanja": "孫華仲",
    "gender": "m",
@@ -2690,7 +2706,7 @@
    ]
   },
   {
-   "id": "joseon_204",
+   "id": "joseon_205",
    "name": "민영환",
    "hanja": "閔泳煥",
    "gender": "m",
