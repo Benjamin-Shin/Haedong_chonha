@@ -20,7 +20,9 @@
  "rules": {
   "sea_raid": {
    "_doc": "왜는 이 시기 한반도에 성을 쥔 적이 없다. 바다를 건너온 군사는 노략질하고 물러가거나 백제·가야를 돕는 원군이었다. 컴퓨터가 움직이는 왜가 바닷길로 한반도 성을 치면 이겨도 성을 갖지 않는다.",
-   "faction": "wa",
+   "factions": [
+    "wa"
+   ],
    "troops": 8000,
    "cooldown": 12,
    "gold": 300,
@@ -28,5 +30,13 @@
    "rally": 0.4
   }
  },
+ "variants": [
+  {
+   "id": "japan_vassals",
+   "name": "가상: 일본의 속국",
+   "desc": "쓰쿠시는 신라, 기비는 백제, 이즈모는 고구려의 속국으로 시작합니다. 사료에 없는 가상의 판도입니다.",
+   "file": "variant_japan_vassals.json"
+  }
+ ],
  "carryover": {}
 }

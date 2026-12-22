@@ -1,6 +1,6 @@
 extends SceneTree
 ## 왜의 한반도 진출 측정 (사국시대): 여러 판을 돌려 왜가 한반도 성을 얼마나 자주, 얼마나 오래 쥐는지 센다.
-## 실행: godot --headless --path . --script res://tests/wa_balance.gd -- <판 수> <턴 수> <모드> <플레이어 세력>
+## 실행: godot --headless --path . --script res://tests/wa_balance.gd -- <판 수> <턴 수> <모드> <플레이어 세력> <시작 판도>
 ## 모드: ai (플레이어 자리도 AI가 둔다) / auto (플레이어는 자동 내정만)
 
 func _initialize() -> void:
@@ -11,7 +11,9 @@ func _initialize() -> void:
 	var pf = args[3] if args.size() > 3 else "silla"
 	var Game = root.get_node("Game")
 	var GameData = root.get_node("GameData")
+	GameData.variant = args[4] if args.size() > 4 else ""   # 예: japan_vassals
 	GameData.load_era()
+	var japan: Array = GameData.rule("sea_raid")["factions"]
 	var Ai = load("res://scripts/core/ai.gd")
 	var pen: Array = GameData.map["peninsula"]
 	var ever = {}       # 성 -> 왜가 한 번이라도 쥔 판 수
@@ -43,7 +45,7 @@ func _initialize() -> void:
 				Game.resolve_fork(fk, 0)
 			Game.stories.clear()
 			for id in pen:
-				if Game.cities[id]["f"] == "wa":
+				if Game.cities[id]["f"] in japan:
 					if mine.is_empty():
 						first.append(Game.year())
 					mine[id] = true
