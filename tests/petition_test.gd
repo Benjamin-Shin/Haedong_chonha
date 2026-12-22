@@ -26,6 +26,10 @@ func _run() -> void:
 	var g := _setup(3, "civ")
 	_check(Petition.kinds(g) == ["agri", "comm"] and Petition.left(G) == 2, "문관 대신의 갈래와 횟수")
 	_check(Petition.targets(G, "agri").size() == G.cities_of("silla").size(), "대신은 모든 성에 건의한다")
+	var vil: Dictionary = G.cities["tsukushi"]
+	vil["agri"] = G.VILLAGE_MAX["agri"] - 1
+	Petition._raise(G, vil, "agri", 50)
+	_check(vil["agri"] == G.VILLAGE_MAX["agri"], "군락이 끝을 넘어 자람")
 	_check(Petition.submit(G, "def", "sabeol") == "", "문관이 성벽을 건의함")
 	print(Petition.submit(G, "agri", "sabeol"))
 	print(Petition.submit(G, "comm", "sabeol"))
