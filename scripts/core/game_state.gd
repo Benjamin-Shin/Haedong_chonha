@@ -139,6 +139,9 @@ func set_rel(a: String, b: String, v: float) -> void:
 ## 시대 규칙의 오랜 평화 (era.json rules.peace): 그 기간에는 컴퓨터 세력끼리, 또 컴퓨터가 먼저 상대를 치지 않는다.
 ## 어느 한쪽이 먼저 공격하면 그 평화는 깨진다.
 func at_peace(a: String, b: String) -> bool:
+	# 다물을 내건 나라(a)는 옛 땅을 쥔 상대(b)와의 오랜 평화를 먼저 깬다. 상대가 먼저 쳐들어오지는 않는다.
+	if dammul_on(a) and b in GameData.rule("dammul").get("break_peace_with", []):
+		return false
 	for p in GameData.era.get("rules", {}).get("peace", []):
 		# b가 "*"이면 a는 누구에게도 먼저 싸움을 걸지 않는다 (지도 밖 사정에 바쁜 중원·일본 등)
 		var hit: bool = (p["a"] == a and (p["b"] == b or p["b"] == "*")) or (p["a"] == b and (p["b"] == a or p["b"] == "*"))
@@ -149,6 +152,18 @@ func at_peace(a: String, b: String) -> bool:
 		if not fired.has("peace_broken|" + key(a, b)):
 			return true
 	return false
+
+## 다물(옛 땅 되찾기)을 깃발로 삼은 나라인가
+func dammul_on(f: String) -> bool:
+	var dm: Dictionary = GameData.rule("dammul")
+	return not dm.is_empty() and dm["faction"] == f and facts.has(dm["fact"])
+
+## 다물을 깃발로 삼은 나라가 옛 땅을 칠 때 더 낮은 승산에도 나선다
+func dammul_bonus(f: String, cid: String) -> float:
+	if not dammul_on(f):
+		return 0.0
+	var dm: Dictionary = GameData.rule("dammul")
+	return float(dm.get("bonus", 0.0)) if cid in dm.get("targets", []) else 0.0
 
 func allied(a: String, b: String) -> bool:
 	return ally.has(key(a, b))
@@ -1915,6 +1930,15 @@ func _end_phase(ph: Dictionary) -> void:
 	else:
 		add_chron("%s이 끝나다. %s을(를) 빼앗기다." % [ph["name"], ", ".join(took)], "turn")
 	story(ph["script"] + "_end", {"outcome": outcome, "took": ", ".join(took) if not took.is_empty() else "성"})
+	# 다물: 원정을 버텨 낸 나라가 옛 땅 되찾기를 깃발로 삼는다 (era.json rules.dammul)
+	var dm: Dictionary = GameData.rule("dammul")
+	if not dm.is_empty() and dm["faction"] == d and facs[d]["alive"] and outcome in ["repelled", "pushed"]:
+		facts[dm["fact"]] = year()
+		for c in cities_of(d):
+			c["loy"] = mini(100, c["loy"] + int(dm.get("loyalty", 0)))
+		add_chron(dm["chron"], "fork")
+		if dm.has("script"):
+			story(dm["script"])
 
 func phase_of(f: String) -> Dictionary:
 	for ph in phases:

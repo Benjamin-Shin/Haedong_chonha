@@ -227,6 +227,27 @@
    "script": "dynasty_liang_907"
   },
   {
+   "id": "liaodong_907",
+   "year": 907,
+   "season": 2,
+   "type": "calamity",
+   "faction": "china",
+   "cities": [
+    "ogol",
+    "sinseong",
+    "yodong",
+    "ansi",
+    "bisa",
+    "pyeongyang"
+   ],
+   "troops": 0.2,
+   "loyalty": -15,
+   "chron": "당이 무너지자 요동을 지키던 군사들이 중원의 난리 속으로 빠져나가다. 요동은 주인 없는 땅이 되어 간다.",
+   "sources": [
+    "요사 지리지 동경도"
+   ]
+  },
+  {
    "id": "taebong_911",
    "year": 911,
    "season": 0,

@@ -92,7 +92,27 @@ func _initialize() -> void:
 				print("    (첫 갈림길 %s이 사라진 역사가 됨)" % first)
 			else:
 				_check(not alive0 or not asked.is_empty(), "%s: 주인공에게 갈림길이 한 번도 오지 않았다" % sc["title"])
-	# 4. 저장·불러오기에 사실과 고정도가 남는다
+	# 4. 다물: 거란 원정을 막아 낸 발해는 남쪽이 아니라 옛 고구려 땅으로 간다
+	var south = ["seorabeol", "hanseong", "songak", "cheorwon", "bugwon", "haseulla", "biyeol", "gugwon", "ungju", "sabeol"]
+	var tg = GameData.rule("dammul")["targets"]
+	for r in 2:
+		Game.new_game("silla", "north_south")
+		Game.fixity = "silrok"
+		Game.skip_to(925)
+		var ph = {"id": "khitan_926", "attacker": "khitan", "target": "balhae", "took": [], "name": "거란의 발해 원정", "script": "khitan_926"}
+		Game.phases.clear()
+		Game.fired["khitan_926"] = true
+		Game.phases.append(ph)
+		Game._end_phase(ph)
+		_check(Game.dammul_on("balhae"), "거란을 막았는데 다물이 켜지지 않음")
+		var before = tg.filter(func(id): return Game.cities[id]["f"] == "balhae").size()
+		Game.skip_to(936)
+		var after = tg.filter(func(id): return Game.cities[id]["f"] == "balhae").size()
+		var went_south = south.filter(func(id): return Game.cities[id]["f"] == "balhae")
+		print("다물: 옛 고구려 땅 %d → %d성, 남쪽으로 간 성 %s" % [before, after, str(went_south)])
+		_check(went_south.is_empty(), "다물인데 발해가 남쪽 성을 차지함")
+
+	# 5. 저장·불러오기에 사실과 고정도가 남는다
 	Game.new_game("silla", "north_south")
 	Game.fixity = "cheonha"
 	Game.skip_to(830)
