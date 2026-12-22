@@ -311,22 +311,35 @@ func _draw() -> void:
 			draw_circle(pos, s * 2.2, Color(1, 0.95, 0.8, 0.10 + 0.08 * t2))
 			draw_arc(pos, s * 1.75, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 2.0 / z + 0.5, true)
 		_draw_castle(pos, s, Game.color_of(c["f"]), is_cap)
+	# 이름을 모두 놓은 뒤 남는 자리에 병력을 적는다. 이름은 성 위에, 막히면 성 아래에 놓는다
+	var below = {}
 	for id in order:
 		var c: Dictionary = Game.cities[id]
 		var pos: Vector2 = GameData.city_pos[id]
-		var is_cap: bool = Game.facs[c["f"]]["cap"] == id
-		var s = (11.0 if is_cap else 8.0) * k + 1.5
-		var name_r = _plate_rect(Vector2(pos.x, pos.y - s * 1.35 - 3.0 * k), c["name"], fs, serif)
-		var force = id == selected or id in targets
-		if not force and placed.any(func(r): return r.intersects(name_r)):
-			continue
+		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
+		var up = _plate_rect(Vector2(pos.x, pos.y - s * 1.35 - 3.0 * k), c["name"], fs, serif)
+		var down = _plate_rect(Vector2(pos.x, pos.y + s * 1.05 + fs * 0.95), c["name"], fs, serif)
+		var name_r = up
+		if placed.any(func(r): return r.intersects(up)):
+			if not placed.any(func(r): return r.intersects(down)):
+				name_r = down
+			elif not (id == selected or id in targets):
+				continue
+		below[id] = name_r == down
 		placed.append(name_r)
 		_plate(name_r, c["name"], fs, PAPER_HI, serif, PLATE)
-		if show_troops or force:
-			var tr_r = _plate_rect(Vector2(pos.x, pos.y + s * 1.05 + fs * 0.75), _fmt(c["tr"]), int(fs * 0.78), font)
-			if force or not placed.any(func(r): return r.intersects(tr_r)):
-				placed.append(tr_r)
-				_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+	for id in order:
+		var force = id == selected or id in targets
+		if not below.has(id) or not (show_troops or force):
+			continue
+		var c: Dictionary = Game.cities[id]
+		var pos: Vector2 = GameData.city_pos[id]
+		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
+		var ty = pos.y + s * 1.05 + fs * (1.95 if below[id] else 0.75)
+		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), int(fs * 0.78), font)
+		if force or not placed.any(func(r): return r.intersects(tr_r)):
+			placed.append(tr_r)
+			_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
 
 
 func _label_rank(id: String) -> float:

@@ -59,22 +59,29 @@ static func _pick_tactic(game, g: String, dg: String, ter: Dictionary) -> String
 
 
 static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
-	var n = int(c["tr"] * 0.7)
+	var full = int(c["tr"] * 0.7)
 	var need = 0.80 - agg * 0.16
-	if n < 3000:
+	if full < 3000:
 		return {}
 	var best = {}
 	for o in foes:
-		if game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+		if game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
 			continue
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
+		# 바다 건너 노략질은 배에 실을 만큼만, 몇 해에 한 번 나선다 (era.json rules.sea_raid)
+		var n: int = full
+		var raid: Dictionary = game.sea_raid(f, c["id"], o["id"])
+		if not raid.is_empty():
+			if not game.raid_ready(raid):
+				continue
+			n = mini(full, int(raid["troops"]))
 		var g: String = game.best_gen(c["id"], f)
 		var dg: String = game.best_gen(o["id"], o["f"])
 		var ter: Dictionary = GameData.terrain(c["id"], o["id"])
 		var tac: String = _pick_tactic(game, g, dg, ter)
 		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"], "tactic": tac},
-			{"g": dg, "tr": o["tr"], "train": o["train"], "def": o["def"], "terrain": ter}, 16)
+			{"g": dg, "tr": o["tr"] + game.aid_total(game.aid_for(o, f)), "train": o["train"], "def": o["def"], "terrain": ter}, 16)
 		var bonus: float = game.dammul_bonus(f, o["id"])
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
 			best = {"city": o, "gen": g, "n": n, "p": p + bonus, "tactic": tac}
@@ -85,7 +92,7 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 	var threat = 0
 	for o in foes:
-		if not game.allied(c["f"], o["f"]):
+		if not game.bonded(c["f"], o["f"]):
 			# 오랜 평화로 먼저 쳐들어오지 않는 이웃은 덜 두려워한다 (평화로운 국경에서 끝없이 군비를 늘리지 않게)
 			threat += o["tr"] * (0.3 if game.at_peace(o["f"], c["f"]) else 1.0)
 	var r = ""
@@ -133,7 +140,7 @@ static func _stage(game, f: String) -> void:
 	var best = {}
 	for c in game.cities_of(f):
 		for o in game.neighbors(c["id"]):
-			if o["f"] == f or game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35:
+			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35:
 				continue
 			if o["f"] == game.player and game.t < GRACE_TURNS:
 				continue
@@ -148,7 +155,7 @@ static func _stage(game, f: String) -> void:
 			continue
 		var threat = 0
 		for x in game.neighbors(o["id"]):
-			if x["f"] != f and not game.allied(f, x["f"]):
+			if x["f"] != f and not game.bonded(f, x["f"]):
 				threat += x["tr"]
 		var keep = maxi(5000, int(threat * 0.45))
 		if o["tr"] > keep + 2000:

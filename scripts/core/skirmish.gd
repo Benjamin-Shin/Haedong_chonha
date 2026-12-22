@@ -78,6 +78,7 @@ var relief: Dictionary = {}  # 오고 있는 구원군 {from, tr, at(차례)}
 var relief_total := 0
 var relief_used := false
 var retreated := ""
+var fled_share := 0.0        # 물러날 때 빠져나간 병력이 처음 병력에서 차지하는 몫
 var _st: Dictionary
 var _start := {"a": 0.0, "d": 0.0}
 var _rng := RandomNumberGenerator.new()   # 지형 모양만 정한다: 같은 길이면 늘 같은 전장
@@ -659,7 +660,9 @@ func retreat() -> Array:
 		_end(false, "공격군이 군사를 거두어 물러났다", ev)
 		return ev
 	var to: Dictionary = _friends()[0]
-	var n := roundi(troops("d") * RETREAT_SAVE)
+	# 원군(속국·종주국의 군사)의 몫은 제 성으로 돌아간다
+	fled_share = troops("d") * RETREAT_SAVE / _start["d"]
+	var n := roundi(troops("d") * RETREAT_SAVE * float(D.get("own", D["tr"])) / D["tr"])
 	retreated = to["id"]
 	to["tr"] += n
 	for g in game.gens_in(tgt["id"], tgt["f"]):
@@ -819,9 +822,12 @@ func result() -> Dictionary:
 	var keep_def := 0.0
 	for g in gates:
 		keep_def += gates[g] / gate_max / gates.size()
-	return {"rounds": log_lines.map(func(t): return {"at": 0.0, "dt": 0.0, "def": 0.0, "key": true, "text": t}), "win": win, "at": troops("a"),
+	var out := {"rounds": log_lines.map(func(t): return {"at": 0.0, "dt": 0.0, "def": 0.0, "key": true, "text": t}), "win": win, "at": troops("a"),
 		"dt": 0.0 if win else troops("d"), "def": D["def"] * (0.75 + 0.25 * keep_def), "duel": duel, "rout": not win and turn <= TURNS,
 		"tactic": A.get("tactic", "front"), "tactic_ok": _st["tactic_ok"], "seen": true, "killed": killed, "retreat": retreated}
+	if retreated != "":
+		out["fled_share"] = fled_share
+	return out
 
 
 ## 주인공이 싸움에서 세운 공적: {merit, fame}

@@ -157,6 +157,23 @@ func _actions() -> void:
 	_check(z.done and z.win and to["tr"] == before + roundi(z.D["tr"] * Skirmish.RETREAT_SAVE), "후퇴한 병력이 맞지 않다")
 	_check(Game.gens_in("pyeongyang", "goguryeo").is_empty(), "물러났는데 장수가 성에 남았다")
 
+	# 원군: 물러나면 원군은 제 성으로 돌아가고, 우리 몫만 이웃 성으로 간다
+	Game.cities["aid_probe"] = {"tr": 9000}
+	for fled in [true, false]:
+		Game.cities["aid_probe"]["tr"] = 9000
+		var w = _make(near[0], c, 15000, "front", "d", "command")
+		w.D["own"] = w.D["tr"] - 4000
+		var t0: int = w._friends()[0]["tr"]
+		if fled:
+			w.retreat()
+		else:
+			w._end(false, "시험", [])
+		var r: Dictionary = w.result()
+		Game._settle_aid(r, w.D["own"], [{"c": "aid_probe", "f": "silla", "n": 4000}])
+		_check(Game.cities["aid_probe"]["tr"] == (9000 - 600 if fled else 9000), "원군의 셈이 틀렸다 %d" % Game.cities["aid_probe"]["tr"])
+		_check((w._friends()[0]["tr"] - t0 == roundi(w.D["own"] * 0.85)) if fled else absf(r["dt"] - w.D["own"]) < 1.0, "원군과 우리 군사가 섞였다")
+	Game.cities.erase("aid_probe")
+
 
 func _roles() -> void:
 	Game.new_game("goguryeo")
