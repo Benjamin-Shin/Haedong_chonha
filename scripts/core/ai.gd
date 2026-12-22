@@ -33,7 +33,7 @@ static func run(game, f: String) -> void:
 			if not foes.is_empty() and attacks < max_attacks and randf() < agg:
 				var pick = _choose_target(game, f, c, foes, agg)
 				if not pick.is_empty():
-					game.attack(c, pick["city"], pick["gen"], pick["n"], pick.get("tactic", "front"))
+					await game.attack(c, pick["city"], pick["gen"], pick["n"], pick.get("tactic", "front"))
 					attacks += 1
 					continue
 			develop(game, F, c, foes)

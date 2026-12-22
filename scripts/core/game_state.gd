@@ -43,6 +43,7 @@ var hero = ""                     # 인물 모드에서 지금 플레이어가 �
 var over_reason = ""              # "fall"(나라 멸망) | "line"(가문·혈통이 끊김)
 var facts: Dictionary = {}        # 세계에 남은 사실: 이름 -> 일어난 해 (생애 사건·분기점의 결과)
 var fixity = "silrok"             # 역사 고정도: silrok(실록) | yeonui(연의) | cheonha(천하)
+var defence_ui := Callable()      # 플레이어의 성이 공격받으면 부르는 화면 (Defence를 받아 끝까지 진행한다). 비어 있으면 자동 판정
 var skipping = false              # 인물의 일생 시작 전, 역사를 빨리 흘려보내는 중
 
 
@@ -347,7 +348,7 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	var A = {"g": gid, "tr": n, "train": src["train"], "tactic": tactic}
 	var D = {"g": best_gen(tgt["id"], df), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"],
 		"terrain": GameData.terrain(src["id"], tgt["id"])}
-	var res = Battle.fight(self, A, D)
+	var res: Dictionary = await _fight(A, D, src, tgt)
 	res["src"] = src["id"]; res["tgt"] = tgt["id"]; res["af"] = af; res["df"] = df
 	res["A"] = A; res["D"] = D; res["captives"] = []
 	if res["duel"] != null and res["duel"]["kill"]:
@@ -376,10 +377,32 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		src["tr"] += roundi(res["at"])
 		add_log("%s의 %s 공격이 실패했다." % [fname(af), tgt["name"]], "good" if df == player else ("bad" if af == player else ""))
 	_meet_battle(res)
-	if (af == player or df == player) and af != player:
+	if df == player and not res.has("seen"):
 		reports.append(res)
 	changed.emit()
 	return res
+
+## 싸움 한 판. 플레이어가 지키는 성이면 화면(defence_ui)에서 직접 지휘하고, 아니면 바로 판정한다.
+func _fight(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> Dictionary:
+	var role := defence_role(tgt)
+	if role == "" or not defence_ui.is_valid():
+		return Battle.fight(self, A, D)
+	var df := Defence.new(self, A, D, src, tgt, role)
+	await defence_ui.call(df)
+	return df.result()
+
+## 공격받은 성에서 플레이어가 맡는 몫: "command"(나라를 명령) | "governor"(성주나 싸움을 이끄는 장수) | "officer"(그 성에 있는 장수) | ""(지켜보기만 한다)
+func defence_role(tgt: Dictionary) -> String:
+	if skipping or tgt["f"] != player:
+		return ""
+	if commands_nation():
+		return "command"
+	# 성주이거나, 성주가 아니어도 그 성에서 싸움을 이끌 장수면 지휘한다
+	if controlled_cities().has(tgt) or (hero != "" and best_gen(tgt["id"], player) == hero):
+		return "governor"
+	if hero != "" and people.has(hero) and people[hero]["st"] == "act" and people[hero]["f"] == player and people[hero]["c"] == tgt["id"]:
+		return "officer"
+	return ""
 
 func _take_captives(city: Dictionary, af: String, df: String) -> Array:
 	var caught: Array = []
@@ -820,7 +843,7 @@ func found_clan(surname: String, cls: String, city: String) -> String:
 func skip_to(y: int) -> void:
 	skipping = true
 	while year() < y and not over:
-		end_turn()
+		await end_turn()
 		pending_choices.clear()
 		reports.clear()
 	stories.clear()
@@ -1089,6 +1112,7 @@ func diplomacy(f: String, action: String) -> String:
 # ───────────── 턴 진행 ─────────────
 ## AI 행동 → 계절 진행 → 경제 → 인물 등장·사망 → 분기점·강제 사건.
 ## 플레이어가 골라야 할 분기점은 pending_choices에 쌓인다.
+## defence_ui가 있으면 플레이어의 성이 공격받을 때 멈춰서 기다린다 (await로 부른다). 없으면 한 번에 끝난다.
 func end_turn() -> void:
 	if over:
 		return
@@ -1096,8 +1120,8 @@ func end_turn() -> void:
 	var order = GameData.faction_ids().filter(func(f): return f != player or not commands_nation())
 	order.shuffle()
 	for f in order:
-		AI.run(self, f)
-	_run_phases()
+		await AI.run(self, f)
+	await _run_phases()
 	if over:
 		changed.emit()
 		return
@@ -1966,7 +1990,7 @@ func _run_phases() -> void:
 		var gen: String = ph["gen"] if ph["gen"] != "" and people[ph["gen"]]["st"] == "act" else ""
 		var A = {"g": gen, "tr": ph["army"], "train": ph["train"]}
 		var D = {"g": best_gen(tgt["id"], d), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"]}
-		var res = Battle.fight(self, A, D)
+		var res: Dictionary = await _fight(A, D, src, tgt)
 		res["src"] = src["id"]; res["tgt"] = tgt["id"]; res["af"] = a; res["df"] = d
 		res["A"] = A; res["D"] = D; res["captives"] = []
 		if res["duel"] != null and res["duel"]["kill"]:
@@ -1988,7 +2012,7 @@ func _run_phases() -> void:
 			ph["army"] = roundi(res["at"])
 			add_log("%s의 원정군이 %s에서 막혔다." % [fname(a), tgt["name"]], "good" if d == player else "")
 		_meet_battle(res)
-		if d == player:
+		if d == player and not res.has("seen"):
 			reports.append(res)
 		ph["army"] = roundi(ph["army"] * ph["attr"])
 		ph["waves"] -= 1

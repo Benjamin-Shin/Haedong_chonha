@@ -45,6 +45,7 @@ func _ready() -> void:
 			selected = ""
 			_refresh())
 	Game.changed.connect(_refresh)
+	Game.defence_ui = _on_attacked
 	_build_ui()
 	camera.position = Vector2(560, 380)
 	camera.zoom = Vector2(1.2, 1.2)
@@ -548,7 +549,7 @@ func _start_life(sc: Dictionary) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var n0: int = Game.chron.size()
-	Game.skip_to(int(sc["year"]))
+	await Game.skip_to(int(sc["year"]))
 	wait.hide()
 	wait.queue_free()
 	var pid: String = sc["person"]
@@ -1123,7 +1124,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	if not await _wait(_dialog("%s → %s 출진" % [src["name"], tgt["name"]], box, "출진", "취소")):
 		return
 	busy = true
-	var res = Game.attack(src, tgt, gid_of.call(), int(sl[1].value), tac_of.call())
+	var res = await Game.attack(src, tgt, gid_of.call(), int(sl[1].value), tac_of.call())
 	await _show_battle(res)
 	for gid in res["captives"]:
 		var g: Dictionary = Game.people[gid]
@@ -1154,6 +1155,14 @@ func _move_dialog(src_id: String, dst_id: String) -> void:
 		var gids: Array = checks.filter(func(cb): return cb.button_pressed).map(func(cb): return cb.get_meta("gid"))
 		if int(sl[1].value) > 0 or not gids.is_empty():
 			_do(Game.cmd_move(src, dst, int(sl[1].value), gids))
+
+
+## 컴퓨터 나라가 우리 성을 쳤다 (턴 진행이 여기서 멈춰 기다린다). 전투 장면을 열고 끝나면 닫는다.
+func _on_attacked(d: Defence) -> void:
+	var scene = BattleScene.new(d)
+	ui.add_child(scene)
+	await scene.run()
+	scene.queue_free()
 
 
 func _show_battle(res: Dictionary) -> void:
@@ -1188,6 +1197,8 @@ func _on_auto() -> void:
 
 
 func _on_save() -> void:
+	if busy:      # 턴이 도는 중이나 싸우는 중에는 저장하지 않는다
+		return
 	Game.add_log("게임을 저장했다." if Game.save_game() else "저장하지 못했다.", "good")
 	_refresh()
 
@@ -1199,7 +1210,7 @@ func _on_end_turn() -> void:
 	mode = ""
 	_refresh()
 	await get_tree().process_frame
-	Game.end_turn()
+	await Game.end_turn()
 	for res in Game.reports:
 		await _show_battle(res)
 	busy = false
