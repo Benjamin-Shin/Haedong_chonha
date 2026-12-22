@@ -551,7 +551,9 @@ func _pick_options() -> bool:
 	var checks: Array = []
 	for v in opts:
 		var cb = CheckBox.new()
-		cb.text = v["option"]
+		# 빈 칸 그림이 어두워 잘 안 보이므로 켜고 끈 것을 글로도 적는다
+		cb.text = v["option"] + " · 끔"
+		cb.toggled.connect(func(on): cb.text = v["option"] + (" · 켬" if on else " · 끔"))
 		cb.set_meta("id", v["id"])
 		checks.append(cb)
 		box.add_child(cb)
