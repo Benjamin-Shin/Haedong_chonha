@@ -1,4 +1,13 @@
 {
+ "projection": {
+  "lon0": 105.5,
+  "lat0": 45,
+  "sx": 50,
+  "sy": 63,
+  "width": 1875,
+  "height": 1040,
+  "margin": 190
+ },
  "cities": [
   {
    "id": "pyeongyang",
@@ -607,10 +616,11 @@
    "lon": 130.4,
    "lat": 33.6,
    "pop": 60000,
-   "agri": 380,
+   "agri": 340,
    "comm": 300,
-   "def": 450,
-   "troops": 9000
+   "def": 200,
+   "troops": 4000,
+   "kind": "village"
   },
   {
    "id": "izumo",
@@ -619,10 +629,11 @@
    "lon": 132.75,
    "lat": 35.37,
    "pop": 50000,
-   "agri": 360,
+   "agri": 320,
    "comm": 260,
-   "def": 400,
-   "troops": 7000
+   "def": 180,
+   "troops": 3500,
+   "kind": "village"
   },
   {
    "id": "kibi",
@@ -631,10 +642,11 @@
    "lon": 133.9,
    "lat": 34.66,
    "pop": 60000,
-   "agri": 420,
+   "agri": 350,
    "comm": 300,
-   "def": 400,
-   "troops": 8000
+   "def": 180,
+   "troops": 4000,
+   "kind": "village"
   },
   {
    "id": "yamato",
@@ -643,10 +655,11 @@
    "lon": 135.8,
    "lat": 34.6,
    "pop": 120000,
-   "agri": 520,
+   "agri": 420,
    "comm": 420,
-   "def": 650,
-   "troops": 16000
+   "def": 200,
+   "troops": 7000,
+   "kind": "village"
   },
   {
    "id": "youju",
@@ -719,6 +732,552 @@
    "comm": 100,
    "def": 250,
    "troops": 6000
+  },
+  {
+   "id": "eop",
+   "name": "업",
+   "owner": "china",
+   "lon": 114.4,
+   "lat": 36.3,
+   "pop": 170000,
+   "agri": 560,
+   "comm": 520,
+   "def": 850,
+   "troops": 14000,
+   "site": "허베이성 한단시 린장현",
+   "site_certainty": "likely",
+   "sources": [
+    "북제서",
+    "자치통감"
+   ]
+  },
+  {
+   "id": "jinyang",
+   "name": "진양",
+   "owner": "china",
+   "lon": 112.5,
+   "lat": 37.75,
+   "pop": 120000,
+   "agri": 440,
+   "comm": 380,
+   "def": 800,
+   "troops": 14000,
+   "site": "산시성 타이위안시 진위안구",
+   "site_certainty": "likely",
+   "sources": [
+    "북제서",
+    "자치통감"
+   ]
+  },
+  {
+   "id": "jeongju",
+   "name": "정주",
+   "owner": "china",
+   "lon": 115.0,
+   "lat": 38.5,
+   "pop": 90000,
+   "agri": 420,
+   "comm": 320,
+   "def": 500,
+   "troops": 6000,
+   "site": "허베이성 딩저우시",
+   "site_certainty": "likely",
+   "sources": [
+    "위서 지형지"
+   ]
+  },
+  {
+   "id": "nakyang",
+   "name": "낙양",
+   "owner": "china",
+   "lon": 112.55,
+   "lat": 34.7,
+   "pop": 110000,
+   "agri": 460,
+   "comm": 440,
+   "def": 750,
+   "troops": 10000,
+   "site": "허난성 뤄양시 동쪽 한위낙양성 터",
+   "site_certainty": "likely",
+   "sources": [
+    "북제서",
+    "낙양가람기"
+   ]
+  },
+  {
+   "id": "qingzhou",
+   "name": "청주(산둥)",
+   "owner": "china",
+   "lon": 118.5,
+   "lat": 36.7,
+   "pop": 90000,
+   "agri": 430,
+   "comm": 360,
+   "def": 550,
+   "troops": 6000,
+   "site": "산둥성 칭저우시",
+   "site_certainty": "likely",
+   "sources": [
+    "위서 지형지"
+   ]
+  },
+  {
+   "id": "paengseong",
+   "name": "팽성",
+   "owner": "china",
+   "lon": 117.2,
+   "lat": 34.25,
+   "pop": 80000,
+   "agri": 420,
+   "comm": 320,
+   "def": 650,
+   "troops": 7000,
+   "site": "장쑤성 쉬저우시",
+   "site_certainty": "likely",
+   "sources": [
+    "위서 지형지"
+   ]
+  },
+  {
+   "id": "suchun",
+   "name": "수춘",
+   "owner": "china",
+   "lon": 116.8,
+   "lat": 32.57,
+   "pop": 70000,
+   "agri": 400,
+   "comm": 300,
+   "def": 700,
+   "troops": 8000,
+   "site": "안후이성 화이난시 서우현",
+   "site_certainty": "likely",
+   "sources": [
+    "진서 선제기",
+    "자치통감"
+   ]
+  },
+  {
+   "id": "jangan",
+   "name": "장안",
+   "owner": "zhou",
+   "lon": 108.95,
+   "lat": 34.27,
+   "pop": 150000,
+   "agri": 520,
+   "comm": 460,
+   "def": 850,
+   "troops": 16000,
+   "site": "산시성 시안시",
+   "site_certainty": "likely",
+   "sources": [
+    "주서"
+   ]
+  },
+  {
+   "id": "popan",
+   "name": "포판",
+   "owner": "zhou",
+   "lon": 110.35,
+   "lat": 34.85,
+   "pop": 60000,
+   "agri": 360,
+   "comm": 260,
+   "def": 650,
+   "troops": 8000,
+   "site": "산시성 윈청시 융지시 서쪽",
+   "site_certainty": "likely",
+   "sources": [
+    "주서"
+   ]
+  },
+  {
+   "id": "okbyeok",
+   "name": "옥벽",
+   "owner": "zhou",
+   "lon": 111.0,
+   "lat": 35.6,
+   "pop": 30000,
+   "agri": 240,
+   "comm": 150,
+   "def": 900,
+   "troops": 8000,
+   "site": "산시성 윈청시 지산현 서남쪽 옥벽성 터",
+   "site_certainty": "likely",
+   "sources": [
+    "주서 위효관전"
+   ]
+  },
+  {
+   "id": "tongman",
+   "name": "통만",
+   "owner": "zhou",
+   "lon": 108.85,
+   "lat": 38.0,
+   "pop": 40000,
+   "agri": 200,
+   "comm": 180,
+   "def": 750,
+   "troops": 7000,
+   "site": "산시성 위린시 징볜현 통만성 터",
+   "site_certainty": "likely",
+   "sources": [
+    "위서"
+   ]
+  },
+  {
+   "id": "yangyang",
+   "name": "양양",
+   "owner": "zhou",
+   "lon": 112.15,
+   "lat": 32.05,
+   "pop": 70000,
+   "agri": 400,
+   "comm": 300,
+   "def": 750,
+   "troops": 7000,
+   "site": "후베이성 샹양시",
+   "site_certainty": "likely",
+   "sources": [
+    "주서 소찰전"
+   ]
+  },
+  {
+   "id": "hanjung",
+   "name": "한중",
+   "owner": "liang",
+   "lon": 107.0,
+   "lat": 33.07,
+   "pop": 50000,
+   "agri": 380,
+   "comm": 220,
+   "def": 650,
+   "troops": 6000,
+   "site": "산시성 한중시",
+   "site_certainty": "likely",
+   "sources": [
+    "주서"
+   ]
+  },
+  {
+   "id": "geongang",
+   "name": "건강",
+   "owner": "liang",
+   "lon": 118.8,
+   "lat": 32.05,
+   "pop": 150000,
+   "agri": 520,
+   "comm": 560,
+   "def": 800,
+   "troops": 14000,
+   "site": "장쑤성 난징시",
+   "site_certainty": "likely",
+   "sources": [
+    "양서",
+    "진서"
+   ]
+  },
+  {
+   "id": "ogun",
+   "name": "오군",
+   "owner": "liang",
+   "lon": 120.6,
+   "lat": 31.3,
+   "pop": 100000,
+   "agri": 480,
+   "comm": 440,
+   "def": 450,
+   "troops": 6000,
+   "site": "장쑤성 쑤저우시",
+   "site_certainty": "likely",
+   "sources": [
+    "양서"
+   ]
+  },
+  {
+   "id": "hoegye",
+   "name": "회계",
+   "owner": "liang",
+   "lon": 120.6,
+   "lat": 30.0,
+   "pop": 90000,
+   "agri": 440,
+   "comm": 400,
+   "def": 450,
+   "troops": 6000,
+   "site": "저장성 사오싱시",
+   "site_certainty": "likely",
+   "sources": [
+    "양서"
+   ]
+  },
+  {
+   "id": "gangju",
+   "name": "강주",
+   "owner": "liang",
+   "lon": 116.0,
+   "lat": 29.7,
+   "pop": 60000,
+   "agri": 400,
+   "comm": 320,
+   "def": 600,
+   "troops": 7000,
+   "site": "장시성 주장시",
+   "site_certainty": "likely",
+   "sources": [
+    "양서",
+    "진서"
+   ]
+  },
+  {
+   "id": "gangha",
+   "name": "강하",
+   "owner": "liang",
+   "lon": 114.3,
+   "lat": 30.55,
+   "pop": 60000,
+   "agri": 380,
+   "comm": 320,
+   "def": 650,
+   "troops": 7000,
+   "site": "후베이성 우한시",
+   "site_certainty": "likely",
+   "sources": [
+    "양서"
+   ]
+  },
+  {
+   "id": "gangneung_cn",
+   "name": "강릉(형주)",
+   "owner": "liang",
+   "lon": 112.2,
+   "lat": 30.35,
+   "pop": 90000,
+   "agri": 440,
+   "comm": 380,
+   "def": 700,
+   "troops": 9000,
+   "site": "후베이성 징저우시 장링현",
+   "site_certainty": "likely",
+   "sources": [
+    "양서 원제기",
+    "주서"
+   ]
+  },
+  {
+   "id": "eumsan",
+   "name": "음산",
+   "owner": "turk",
+   "lon": 111.7,
+   "lat": 41.2,
+   "pop": 40000,
+   "agri": 150,
+   "comm": 180,
+   "def": 300,
+   "troops": 16000,
+   "site": "네이멍구자치구 후허하오터시 북쪽 음산 산줄기",
+   "site_certainty": "area",
+   "sources": [
+    "주서 이역전 돌궐"
+   ]
+  },
+  {
+   "id": "hi",
+   "name": "히",
+   "owner": "wa",
+   "lon": 130.7,
+   "lat": 32.8,
+   "pop": 35000,
+   "agri": 300,
+   "comm": 180,
+   "def": 150,
+   "troops": 3000,
+   "site": "구마모토현 구마모토시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 게이코"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "toyo",
+   "name": "도요",
+   "owner": "wa",
+   "lon": 131.5,
+   "lat": 33.4,
+   "pop": 30000,
+   "agri": 270,
+   "comm": 190,
+   "def": 150,
+   "troops": 3000,
+   "site": "오이타현 북부에서 후쿠오카현 동부",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 게이코"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "hyuga",
+   "name": "휴가",
+   "owner": "wa",
+   "lon": 131.4,
+   "lat": 32.0,
+   "pop": 25000,
+   "agri": 240,
+   "comm": 140,
+   "def": 150,
+   "troops": 2000,
+   "site": "미야자키현 사이토시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 게이코"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "iyo",
+   "name": "이요",
+   "owner": "wa",
+   "lon": 132.8,
+   "lat": 33.85,
+   "pop": 30000,
+   "agri": 270,
+   "comm": 180,
+   "def": 150,
+   "troops": 2000,
+   "site": "에히메현 마쓰야마시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "koshi",
+   "name": "고시",
+   "owner": "wa",
+   "lon": 136.2,
+   "lat": 36.05,
+   "pop": 35000,
+   "agri": 300,
+   "comm": 190,
+   "def": 150,
+   "troops": 3000,
+   "site": "후쿠이현 후쿠이시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 게이타이"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "owari",
+   "name": "오와리",
+   "owner": "wa",
+   "lon": 136.95,
+   "lat": 35.2,
+   "pop": 40000,
+   "agri": 340,
+   "comm": 220,
+   "def": 150,
+   "troops": 3000,
+   "site": "아이치현 나고야시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 안칸 2년"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "shinano",
+   "name": "시나노",
+   "owner": "wa",
+   "lon": 138.1,
+   "lat": 36.4,
+   "pop": 25000,
+   "agri": 240,
+   "comm": 130,
+   "def": 150,
+   "troops": 2000,
+   "site": "나가노현 우에다시·나가노시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "suruga",
+   "name": "스루가",
+   "owner": "wa",
+   "lon": 138.4,
+   "lat": 34.97,
+   "pop": 25000,
+   "agri": 250,
+   "comm": 150,
+   "def": 150,
+   "troops": 2000,
+   "site": "시즈오카현 시즈오카시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 안칸 2년"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "keno",
+   "name": "게노",
+   "owner": "wa",
+   "lon": 139.1,
+   "lat": 36.35,
+   "pop": 45000,
+   "agri": 340,
+   "comm": 190,
+   "def": 180,
+   "troops": 3500,
+   "site": "군마현 마에바시시·다카사키시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 안칸 원년"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "musashi",
+   "name": "무사시",
+   "owner": "wa",
+   "lon": 139.5,
+   "lat": 35.85,
+   "pop": 40000,
+   "agri": 320,
+   "comm": 170,
+   "def": 150,
+   "troops": 3000,
+   "site": "사이타마현 교다시에서 도쿄도에 이르는 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 안칸 원년"
+   ],
+   "kind": "village"
+  },
+  {
+   "id": "emishi",
+   "name": "에미시",
+   "owner": "emishi",
+   "lon": 140.95,
+   "lat": 38.3,
+   "pop": 30000,
+   "agri": 160,
+   "comm": 80,
+   "def": 150,
+   "troops": 4000,
+   "site": "미야기현 센다이시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "일본서기 사이메이 4년",
+    "일본서기 사이메이 5년"
+   ],
+   "kind": "village"
   }
  ],
  "edges": [
@@ -1181,6 +1740,271 @@
    "a": "yongdam",
    "b": "chaek",
    "sea": false
+  },
+  {
+   "a": "youju",
+   "b": "jeongju",
+   "sea": false
+  },
+  {
+   "a": "youju",
+   "b": "jinyang",
+   "sea": false
+  },
+  {
+   "a": "deungju",
+   "b": "qingzhou",
+   "sea": false
+  },
+  {
+   "a": "jeongju",
+   "b": "jinyang",
+   "sea": false
+  },
+  {
+   "a": "jeongju",
+   "b": "eop",
+   "sea": false
+  },
+  {
+   "a": "eop",
+   "b": "jinyang",
+   "sea": false
+  },
+  {
+   "a": "eop",
+   "b": "nakyang",
+   "sea": false
+  },
+  {
+   "a": "eop",
+   "b": "qingzhou",
+   "sea": false
+  },
+  {
+   "a": "qingzhou",
+   "b": "paengseong",
+   "sea": false
+  },
+  {
+   "a": "nakyang",
+   "b": "paengseong",
+   "sea": false
+  },
+  {
+   "a": "paengseong",
+   "b": "suchun",
+   "sea": false
+  },
+  {
+   "a": "suchun",
+   "b": "geongang",
+   "sea": false
+  },
+  {
+   "a": "suchun",
+   "b": "gangju",
+   "sea": false
+  },
+  {
+   "a": "nakyang",
+   "b": "yangyang",
+   "sea": false
+  },
+  {
+   "a": "nakyang",
+   "b": "popan",
+   "sea": false
+  },
+  {
+   "a": "jinyang",
+   "b": "okbyeok",
+   "sea": false
+  },
+  {
+   "a": "okbyeok",
+   "b": "popan",
+   "sea": false
+  },
+  {
+   "a": "popan",
+   "b": "jangan",
+   "sea": false
+  },
+  {
+   "a": "jangan",
+   "b": "tongman",
+   "sea": false
+  },
+  {
+   "a": "jangan",
+   "b": "hanjung",
+   "sea": false
+  },
+  {
+   "a": "jangan",
+   "b": "yangyang",
+   "sea": false
+  },
+  {
+   "a": "hanjung",
+   "b": "yangyang",
+   "sea": false
+  },
+  {
+   "a": "yangyang",
+   "b": "gangneung_cn",
+   "sea": false
+  },
+  {
+   "a": "yangyang",
+   "b": "gangha",
+   "sea": false
+  },
+  {
+   "a": "gangneung_cn",
+   "b": "gangha",
+   "sea": false
+  },
+  {
+   "a": "gangha",
+   "b": "gangju",
+   "sea": false
+  },
+  {
+   "a": "gangju",
+   "b": "geongang",
+   "sea": false
+  },
+  {
+   "a": "geongang",
+   "b": "ogun",
+   "sea": false
+  },
+  {
+   "a": "ogun",
+   "b": "hoegye",
+   "sea": false
+  },
+  {
+   "a": "gangju",
+   "b": "hoegye",
+   "sea": false
+  },
+  {
+   "a": "geongang",
+   "b": "paengseong",
+   "sea": false
+  },
+  {
+   "a": "eumsan",
+   "b": "tongman",
+   "sea": false
+  },
+  {
+   "a": "eumsan",
+   "b": "jinyang",
+   "sea": false
+  },
+  {
+   "a": "eumsan",
+   "b": "youju",
+   "sea": false
+  },
+  {
+   "a": "eumsan",
+   "b": "songmak",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "hi",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "toyo",
+   "sea": false
+  },
+  {
+   "a": "hi",
+   "b": "hyuga",
+   "sea": false
+  },
+  {
+   "a": "toyo",
+   "b": "hyuga",
+   "sea": false
+  },
+  {
+   "a": "yamato",
+   "b": "koshi",
+   "sea": false
+  },
+  {
+   "a": "yamato",
+   "b": "owari",
+   "sea": false
+  },
+  {
+   "a": "koshi",
+   "b": "owari",
+   "sea": false
+  },
+  {
+   "a": "koshi",
+   "b": "shinano",
+   "sea": false
+  },
+  {
+   "a": "owari",
+   "b": "shinano",
+   "sea": false
+  },
+  {
+   "a": "owari",
+   "b": "suruga",
+   "sea": false
+  },
+  {
+   "a": "shinano",
+   "b": "keno",
+   "sea": false
+  },
+  {
+   "a": "suruga",
+   "b": "musashi",
+   "sea": false
+  },
+  {
+   "a": "suruga",
+   "b": "shinano",
+   "sea": false
+  },
+  {
+   "a": "musashi",
+   "b": "keno",
+   "sea": false
+  },
+  {
+   "a": "keno",
+   "b": "emishi",
+   "sea": false
+  },
+  {
+   "a": "musashi",
+   "b": "emishi",
+   "sea": false
+  },
+  {
+   "a": "toyo",
+   "b": "iyo",
+   "sea": true
+  },
+  {
+   "a": "iyo",
+   "b": "kibi",
+   "sea": true
   }
  ],
  "peninsula": [

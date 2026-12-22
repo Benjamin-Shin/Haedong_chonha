@@ -51,7 +51,7 @@ func _ready() -> void:
 	Game.changed.connect(_refresh)
 	Game.battle_ui = _on_battle
 	_build_ui()
-	camera.position = Vector2(560, 380)
+	camera.position = GameData.project(127.2, 39.0)
 	camera.zoom = Vector2(1.2, 1.2)
 	_show_title()
 
@@ -279,7 +279,7 @@ func _show_title(force_bg: String = "") -> void:
 	title_screen.visible = true
 	for ch in title_screen.get_children():
 		ch.queue_free()
-	camera.position = Vector2(560, 400)
+	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
 	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
 	var bgs: Array = Art.pool("ui", "title_bg")

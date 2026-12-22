@@ -19,7 +19,8 @@
 ## 시대 목록과 지형
 
 - `data/eras.json`: 시대 순서, 시대 팩 폴더(`dir`), 상태(`ready`면 고를 수 있음).
-- `data/world/geo.json`: 모든 시대가 함께 쓰는 지형. 시대 팩의 `map.json`에 같은 키가 있으면 그 시대만 덮어쓴다.
+- `data/world/geo.json`: 모든 시대가 함께 쓰는 지형. 시대 팩의 `map.json`에 같은 키가 있으면 그 시대만 덮어쓴다. 자료는 동경 99~149도, 북위 24~50도까지 들어 있고, 화면에 보일 범위는 `projection`이 정한다. 사국시대만 `map.json`에 넓은 `projection`을 적었다. `margin`은 범위 밖으로 더 그리는 폭(기본 260)이다.
+- 도시의 `kind`(선택): `village`면 성이 아니라 군락이다 (사국시대의 일본 열도). 적지 않으면 성이다.
 - 도시의 `region`: peninsula, manchuria, china, japan, steppe. 중국·일본 확장팩에서 쓴다.
 
 - 도시의 `site`, `site_certainty`, `sources`(선택): 성터의 오늘날 위치, 확실한 정도, 근거. 성 패널에 보인다. `likely`(학계에서 유력하게 보는 자리), `area`(일대로만 짐작), `site_only`(성터는 확인되지만 옛 이름을 모름).
@@ -38,6 +39,7 @@
 시대 규칙 (`rules`):
 - `sea_trade`: 바닷길이 닿는 성의 상업 수입 `+bonus`, 무역항(`hubs`)은 그만큼 더.
 - `unrest`: `from`년부터 `factions`의 지방 성 민심이 해마다 `decay`씩 깎이고, 민심 40 미만이면 병사가 `desertion` 비율로 흩어지며, `threshold` 미만이면 `chance` 확률로 `to` 세력(호족)에 떨어져 나간다. 세력의 성이 3개 이하이면 떨어져 나가지 않는다.
+- `army_share`: 나라 병력이 인구에서 차지할 수 있는 몫 (기본 0.2). 세력마다 숫자 하나나 `[[해, 몫], ...]`을 적는다. 안쪽 고을이 많은 중원 왕조가 병력을 끝없이 늘리지 않게 한다.
 - `peace`: `{a, b, until}` 기간에는 컴퓨터가 상대를 먼저 치지 않는다. `b: "*"`이면 a는 아무도 먼저 치지 않는다. 한쪽이 먼저 공격하면 그 평화는 깨진다.
   선택 필드: `from`(시작 해), `except`(`"*"` 평화에서 빠지는 상대. 예: 고려는 밖으로 쳐 나가지 않지만 대위·삼별초·민란과는 싸운다),
   `from_facts`(이 사실이 모두 있어야 시작. 예: 몽골과의 강화), `end_facts`(이 사실 중 하나라도 생기면 끝. 예: 공민왕의 반원 개혁).
@@ -78,6 +80,7 @@
 |---|---|
 | `aggression` | AI 공격성. 출진에 필요한 승산 = 0.80 - 공격성 × 0.16 (군주 통솔이 높으면 공격성이 오른다) |
 | `external` | 바깥 세력(중원·일본·북방). 시대를 이을 때 이 세력의 새 성은 그대로 둔다 |
+| `heir` | 옛 저장에 없던 바깥 세력의 성을 대신 받을 세력 (서위·양 → `china`) |
 | `emblem` | 문장 그림이 없을 때 빌려 쓸 문장 (예: 후백제 → baekje) |
 | `spawn_only` | 처음에는 없고 사건으로 생기는 세력 |
 | `hinterland` | 지도 밖 본국에서 해마다 오는 지원. `from` 연도부터 `troops`·`gold`·`food`를 받고, 가장 약한 국경 성의 병력을 `cap`까지만 채운다. 지도 위 영토가 시작보다 3성 넘게 늘면 끊긴다. 중원 왕조(589년 수 통일 뒤 증가)와 돌궐(630년 동돌궐 멸망 뒤 끊김)에 쓴다. |
@@ -98,14 +101,14 @@
 
 - `rename_faction`: 정해진 해에 세력 이름과 군주가 바뀐다 (북제 → 수 → 당).
 - `spawn_faction`: 조건이 맞으면 매년 봄 검사해 새 세력을 세운다. 고구려가 멸망한 뒤 668년 이후 첫 봄에 발해가 일어난다. 플레이어의 도읍은 빼앗지 않는다.
-- `rename_faction`의 선택 필드: `region`(연표에 "중원의" 등), `keep_dynasty`(나라 이름만 바뀜), `requires_ruler`(새 군주가 그 세력에 없으면 일어나지 않음), `depose`(앞 군주가 죽음), `depose_why`(앞 군주가 죽는 까닭).
+- `rename_faction`의 선택 필드: `region`(연표에 "중원의" 등), `keep_dynasty`(나라 이름만 바뀜), `requires_ruler`(새 군주가 그 세력에 없으면 일어나지 않음), `depose`(앞 군주가 죽음), `depose_why`(앞 군주가 죽는 까닭). `capital`(그 성을 가지고 있으면 도읍을 옮김).
 - `effects`: 정해진 해에 효과 묶음(`effects`)을 적용하고 `chron`을 연표에 남긴다 (금이 요의 동경을 빼앗다, 최충헌이 왕을 바꾸다, 원의 동녕부).
 - 모든 강제 사건의 선택 필드: `requires_facts`(이 사실이 모두 있어야 일어남), `blocked_by_facts`(이 사실이 하나라도 있으면 안 일어남), `lost`(안 일어났을 때 연표의 "사라진 역사").
 - `spawn_faction`의 선택 필드: `when.year_max`, `when.faction_alive`, `when.max_loyalty`(후보 성의 민심이 이 값 이하일 때만), `take`(같은 주인의 성을 함께 가져감).
-- `annex`: 정해진 해에 한 세력이 다른 세력에 귀순한다 (935년 신라 → 고려). 플레이어 세력은 귀순하지 않는다. `requires_name`이면 받는 세력의 이름이 맞을 때만.
+- `annex`: 정해진 해에 한 세력이 다른 세력에 귀순한다 (935년 신라 → 고려). 플레이어 세력은 귀순하지 않는다. `requires_name`이면 받는 세력의 이름이 맞을 때만. `conquest`는 귀순이 아닌 정복일 때 기록에 적을 말, `keep_royal`은 넘어온 왕족의 대우를 지킨다 (577년 북주).
 - `special_phase`: 원정 같은 특수 국면 (아래).
 
-분기점·생애 사건·`effects` 사건의 효과: `move_people`, `break_alliance`, `relation`(`add` 또는 `set`), `kill_people`(인물이 죽음), `transfer_city`(`from` 세력의 성이면 `to`로 넘김), `gold`,
+분기점·생애 사건·`effects` 사건의 효과: `move_people`, `break_alliance`, `relation`(`add` 또는 `set`), `kill_people`(인물이 죽음), `transfer_city`(`from` 세력의 성이면 `to`로 넘김), `cede`(`from`이 쥔 성만 `to`로 넘기고 인물은 도읍으로 물러남. 도읍은 넘기지 않음), `gold`,
 `fact`(사실을 남김), `calamity`(재난), `revolt`(성들이 `to` 세력으로 돌아섬), `make_ruler`(인물을 군주로. `kill_prev`면 앞 군주가 죽음), `gain`(인물의 공적·명성·영향력·재산·관직),
 `loyalty`(세력 전체 민심), `city_loyalty`(성 민심 상한), `invasion`(효과 자체가 원정 정의. 서희가 담판 대신 싸우면 거란의 1차 침입),
 `phase_army`(진행 중인 원정 `phase`의 원정군에 `mult`를 곱함. 귀주대첩), `capital`(도읍 옮기기. 강화 천도), `break_peace`(두 세력의 오랜 평화를 깸). `live_on`(`person`의 사망 해를 `to`까지 늦춤. 역사에서 일찍 죽은 인물이 비틀기로 더 산다).

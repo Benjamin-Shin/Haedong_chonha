@@ -83,7 +83,7 @@ func _initialize() -> void:
 	GameData.variant = "japan_vassals"
 	Game.new_game("silla")
 	_check(Game.lord_of("tsukushi_k") == "silla" and Game.lord_of("kibi_k") == "baekje" and Game.lord_of("izumo_k") == "goguryeo", "가상 시작의 속국 셋")
-	_check(Game.fname("wa") == "야마토" and Game.cities_of("wa").size() == 1, "야마토는 한 성")
+	_check(Game.fname("wa") == "야마토" and ["tsukushi", "hi", "kibi", "iyo", "izumo"].all(func(c): return Game.cities[c]["f"] != "wa") and Game.cities["yamato"]["f"] == "wa", "규슈·기비·이즈모는 야마토의 성이 아니다")
 	_check(["tsukushi_k", "kibi_k", "izumo_k"].all(func(f): return Game.facs[f]["ruler"] != "" and Game.gens_of(f).all(func(g): return Game.cities[g["c"]]["f"] == f)), "수장이 자기 성에 있다")
 	_check(Game.people.values().all(func(g): return g["st"] != "act" or Game.cities[g["c"]]["f"] == g["f"]), "남의 성에 있는 사람이 없다")
 	Game.save_game()
