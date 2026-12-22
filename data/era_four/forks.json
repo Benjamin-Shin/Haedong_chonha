@@ -82,6 +82,67 @@
    "chooser": "silla",
    "ai_history_chance": 0.7,
    "script": "naje_alliance_intro"
+  },
+  {
+   "id": "gwansan_554",
+   "year": 554,
+   "season": 2,
+   "requires": {
+    "faction_alive": [
+     "baekje",
+     "silla"
+    ],
+    "ruler": {
+     "b01": "baekje"
+    },
+    "not_bonded": [
+     "baekje",
+     "silla"
+    ]
+   },
+   "history": {
+    "label": "군사 50명만 데리고 밤길을 나선다. 성왕이 전사한다",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "b01"
+      ],
+      "why": "관산성에서 신라 복병에게 사로잡혀 목숨을 잃었다"
+     },
+     {
+      "type": "calamity",
+      "faction": "baekje",
+      "troops": 0.8,
+      "loyalty": -5
+     },
+     {
+      "type": "relation",
+      "a": "baekje",
+      "b": "silla",
+      "set": -70
+     }
+    ],
+    "chron": "백제가 관산성에서 신라에 크게 지다. 성왕과 좌평 넷, 군사 2만 9천여 명을 잃다."
+   },
+   "alts": [
+    {
+     "label": "호위를 크게 늘려 나선다. 성왕이 살아 돌아온다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "baekje",
+       "b": "silla",
+       "set": -70
+      }
+     ],
+     "chron": "성왕이 관산성 가는 밤길에서 신라 복병을 뚫고 살아 돌아오다."
+    }
+   ],
+   "chooser": "baekje",
+   "ai_history_chance": 0.8,
+   "script": "gwansan_554_intro",
+   "lost": "성왕이 백제의 왕이 아니거나 백제와 신라가 화친해, 554년 관산성의 비극은 일어나지 않았다."
   }
  ],
  "checkpoints": [
