@@ -758,6 +758,11 @@ func _refresh_side() -> void:
 	grid.add_child(_stat("train", "훈련", str(c["train"]), c["train"] / 100.0, Color("8fb4d8")))
 	if mine:
 		grid.add_child(_stat("", "명령", "%d / %d" % [maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)], -1, GOLD))
+	# 금과 군량은 나라 창고 하나에 모인다. 이 성이 보태고 먹는 몫과 나라 창고를 함께 보인다
+	var inc: Dictionary = Game.city_income(c)
+	var CF: Dictionary = Game.facs[c["f"]]
+	side_box.add_child(_hint("이 성의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % [
+		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
 	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))))
 	var gs = Game.gens_in(selected, c["f"])
 	side_low.add_child(_section("장수 %d명" % gs.size()))
@@ -792,10 +797,11 @@ func _hero_panel() -> void:
 		return
 	var g: Dictionary = Game.pv(Game.people[Game.hero])
 	var where: String = Game.cities[g["c"]]["name"] if Game.cities.has(g["c"]) else ""
-	_side_header(Game.player, g["name"], "%s · %s · %s" % [Game.role(g), GameData.clans.get(Game.lead, {}).get("name", ""), where])
+	_side_header(Game.player, g["name"], "%s · %s · %s · %d세" % [Game.role(g), GameData.clans.get(Game.lead, {}).get("name", ""), where, Game.age(g)])
 	side_box.add_child(_gen_card(g))
-	var info_l = "관직 %s · 공적 %d/%d · 영향력 %d · 충성 %d\n%d년생쯤, %d세 무렵까지 산다고 전한다" % [Game.OFFICES[g["off"]], g["merit"], Game.MERIT_UP[mini(g["off"], 4)], g["infl"], g["loy"],
-		g["a"] - 20, g["d"] - g["a"] + 20]
+	var pay: int = Game.salary(g)
+	var info_l = "관직 %s · 공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Game.OFFICES[g["off"]], g["merit"], Game.MERIT_UP[mini(g["off"], 4)], g["infl"], g["loy"],
+		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 	side_box.add_child(_hint(info_l))
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
