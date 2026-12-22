@@ -995,7 +995,7 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	var b: int = Bonds.bond(Game, id, my)
 	right.add_child(_gen_card(g))
 	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"], g.get("bio", "")]))
-	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), str(b), (b + 100) / 200.0, Color("e58a6e") if b < 0 else GOLD))
+	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
 	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
 	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String):
 		var bt = Button.new()
