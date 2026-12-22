@@ -33,7 +33,7 @@ static func run(game, f: String) -> void:
 			if not foes.is_empty() and attacks < max_attacks and randf() < agg:
 				var pick = _choose_target(game, f, c, foes, agg)
 				if not pick.is_empty():
-					game.attack(c, pick["city"], pick["gen"], pick["n"])
+					game.attack(c, pick["city"], pick["gen"], pick["n"], pick.get("tactic", "front"))
 					attacks += 1
 					continue
 			develop(game, F, c, foes)
@@ -43,6 +43,19 @@ static func run(game, f: String) -> void:
 
 
 ## 공격 대상 고르기. 호전적인 세력일수록 낮은 승산에도 출진한다 (공격성 0.5 → 승산 72% 이상).
+## 컴퓨터 장수의 전술: 쓸 수 있는 것 중 먹힐 확률이 가장 높은 것. 반반도 안 되면 정면 공격
+static func _pick_tactic(game, g: String, dg: String, ter: Dictionary) -> String:
+	var best := "front"
+	var bp := 0.5
+	for t in Battle.tactics_for(game, g, ter):
+		if t == "front":
+			continue
+		var p: float = Battle.tactic_chance(game, g, dg, t)
+		if p > bp:
+			best = t; bp = p
+	return best
+
+
 static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
 	var n = int(c["tr"] * 0.7)
 	var need = 0.80 - agg * 0.16
@@ -55,11 +68,14 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
 		var g: String = game.best_gen(c["id"], f)
-		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"]},
-			{"g": game.best_gen(o["id"], o["f"]), "tr": o["tr"], "train": o["train"], "def": o["def"]}, 16)
+		var dg: String = game.best_gen(o["id"], o["f"])
+		var ter: Dictionary = GameData.terrain(c["id"], o["id"])
+		var tac: String = _pick_tactic(game, g, dg, ter)
+		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"], "tactic": tac},
+			{"g": dg, "tr": o["tr"], "train": o["train"], "def": o["def"], "terrain": ter}, 16)
 		var bonus: float = game.dammul_bonus(f, o["id"])
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
-			best = {"city": o, "gen": g, "n": n, "p": p + bonus}
+			best = {"city": o, "gen": g, "n": n, "p": p + bonus, "tactic": tac}
 	return best
 
 

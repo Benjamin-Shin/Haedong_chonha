@@ -257,6 +257,33 @@ func _draw() -> void:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
 			_dotted(a, b, ROAD, 1.0 / sqrt(z) + 0.4)
+	# 길 위의 지형: 강을 건너는 곳(물결 두 줄)과 산을 넘는 고갯길(봉우리 꺾쇠). 전투에서 수비 측이 유리하다
+	var seen := {}
+	for k in GameData.edge_terrain:
+		var t: Dictionary = GameData.edge_terrain[k]
+		var pk: String = str(t["at"])
+		if seen.has(pk):
+			continue
+		seen[pk] = true
+		var m: Vector2 = t["at"]
+		var u: float = 9.0 / z + 1.5
+		if t["river"] != "":
+			# 나루: 파란 동그라미 안에 물결 두 줄
+			draw_circle(m, u * 1.25, Color(0.08, 0.22, 0.34, 0.85))
+			draw_arc(m, u * 1.25, 0, TAU, 24, Color(0.75, 0.9, 1.0, 0.9), 1.2 / z + 0.3, true)
+			for dy in [-0.35, 0.35]:
+				var pts := PackedVector2Array()
+				for i in 7:
+					var x: float = -u * 0.8 + i * u * 0.8 / 3.0
+					pts.append(m + Vector2(x, dy * u + sin(i * 1.6) * u * 0.18))
+				draw_polyline(pts, Color(0.8, 0.94, 1.0), 1.6 / z + 0.4, true)
+		if t["pass"] != "":
+			# 고개: 갈색 동그라미 안에 봉우리 꺾쇠
+			var o := Vector2(u * 2.4, 0) if t["river"] != "" else Vector2.ZERO
+			draw_circle(m + o, u * 1.25, Color(0.36, 0.25, 0.15, 0.9))
+			draw_arc(m + o, u * 1.25, 0, TAU, 24, Color(0.95, 0.85, 0.65, 0.9), 1.2 / z + 0.3, true)
+			draw_polyline(PackedVector2Array([m + o + Vector2(-u * 0.75, u * 0.45), m + o + Vector2(0, -u * 0.55), m + o + Vector2(u * 0.75, u * 0.45)]),
+				Color(0.98, 0.92, 0.78), 2.0 / z + 0.5, true)
 	for s in GameData.map["sea_labels"]:
 		var p = GameData.project(s[0], s[1])
 		_spaced(p, s[2], 18, Color(0.82, 0.90, 0.92, 0.55))

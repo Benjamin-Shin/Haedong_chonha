@@ -45,6 +45,24 @@ func _initialize() -> void:
 	var kings = GameData.people.filter(func(p): return p["clan"] == "jeonju_lee" and p["faction"] == "joseon")
 	_check(kings.size() >= 26, "조선 왕실 인물이 모자람: %d" % kings.size())
 
+	# 1-2. 지형과 전술: 의주→봉황성은 압록강을 건너고, 지력 높은 장수는 도하·수공을 고를 수 있다
+	_check(GameData.terrain("heunghwa", "ogol").get("river", "") == "압록강", "의주-봉황성 길에 압록강이 없음")
+	_check(GameData.terrain("sabeol", "seowon").get("pass", "") != "", "상주-청주 길에 고갯길이 없음")
+	Game.new_game("joseon", "joseon")
+	var tacs: Array = Battle.tactics_for(Game, "gr96", GameData.terrain("heunghwa", "ogol"))
+	_check("night_cross" in tacs and "flood" in tacs and not "ambush" in tacs, "강 건너기 전술이 맞지 않음: %s" % [tacs])
+	var A = {"g": "gr96", "tr": 12000, "train": 70}
+	var D = {"g": "", "tr": 8000, "train": 55, "def": 550, "terrain": GameData.terrain("heunghwa", "ogol")}
+	var D0 = D.duplicate(); D0.erase("terrain")
+	var line = []
+	for t in tacs:
+		var a2 = A.duplicate(); a2["tactic"] = t
+		line.append("%s %d%%" % [Battle.TACTICS[t]["name"], roundi(Battle.odds(Game, a2, D, 200) * 100)])
+	var flat = roundi(Battle.odds(Game, A, D0, 200) * 100)
+	var front = roundi(Battle.odds(Game, A, D, 200) * 100)
+	print("지형: 길 %d곳 · 의주→봉황성 평지라면 %d%%, 압록강을 두고 %s" % [GameData.edge_terrain.size() / 2, flat, ", ".join(line)])
+	_check(front < flat, "강을 건너는데 수비 이점이 없음")
+
 	# 2. 새 게임: 1392년 조선과 이성계
 	Game.new_game("joseon", "joseon")
 	_check(Game.ruler_name("joseon") == "이성계", "시작 군주가 이성계가 아님: " + Game.ruler_name("joseon"))

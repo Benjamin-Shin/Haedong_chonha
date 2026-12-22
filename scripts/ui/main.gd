@@ -1080,28 +1080,50 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	var box = VBoxContainer.new()
 	var dg = Game.best_gen(tgt_id, tgt["f"])
 	box.add_child(_text("수비: %s · 병력 %d · 성벽 %d · 훈련 %d%s" % [Game.fname(tgt["f"]), tgt["tr"], tgt["def"], tgt["train"], (" · 장수 " + Game.people[dg]["name"]) if dg != "" else ""]))
+	var ter: Dictionary = GameData.terrain(src_id, tgt_id)
+	box.add_child(_text("지형: " + Battle.terrain_text(ter)))
 	var ob = OptionButton.new()
 	for g in gs:
 		ob.add_item("%s (통%d 무%d 지%d)" % [g["name"], g["s"][0], g["s"][1], g["s"][2]])
 	ob.add_item("장수 없이")
 	box.add_child(ob)
+	# 전술: 장수의 지력과 길의 지형에 따라 고를 수 있는 것이 달라진다
+	var tb = OptionButton.new()
+	box.add_child(tb)
+	var tdesc = _text("")
+	box.add_child(tdesc)
+	var tacs: Array = []
 	var odds_l = Label.new()
 	odds_l.add_theme_color_override("font_color", GOLD)
 	var gid_of = func() -> String: return gs[ob.selected]["id"] if ob.selected < gs.size() else ""
+	var tac_of = func() -> String: return tacs[tb.selected] if tb.selected >= 0 and tb.selected < tacs.size() else "front"
 	var sl = _slider(1000, src["tr"], maxi(1000, int(src["tr"] * 0.8 / 500) * 500), 500, func(v): return "%d명 출진 · 성에 %d명 남음 · 군량 %d" % [v, src["tr"] - v, roundi(v / 20.0)])
 	var upd = func(_v = 0):
-		var p = Battle.odds(Game, {"g": gid_of.call(), "tr": int(sl[1].value), "train": src["train"]},
-			{"g": dg, "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"]}, 60)
+		var tac: String = tac_of.call()
+		var t: Dictionary = Battle.TACTICS[tac]
+		tdesc.text = t["desc"] + ("" if tac == "front" else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
+		var p = Battle.odds(Game, {"g": gid_of.call(), "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
+			{"g": dg, "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
 		odds_l.text = "예상 승산 %d%%" % roundi(p * 100)
+	var fill_tacs = func(_i = 0):
+		var keep: String = tac_of.call()
+		tacs.clear()
+		tacs.append_array(Battle.tactics_for(Game, gid_of.call(), ter))
+		tb.clear()
+		for id in tacs:
+			tb.add_item(Battle.TACTICS[id]["name"])
+		tb.select(maxi(0, tacs.find(keep)))
+		upd.call()
 	sl[1].value_changed.connect(upd)
-	ob.item_selected.connect(upd)
-	upd.call()
+	ob.item_selected.connect(fill_tacs)
+	tb.item_selected.connect(upd)
+	fill_tacs.call()
 	box.add_child(sl[0])
 	box.add_child(odds_l)
 	if not await _wait(_dialog("%s → %s 출진" % [src["name"], tgt["name"]], box, "출진", "취소")):
 		return
 	busy = true
-	var res = Game.attack(src, tgt, gid_of.call(), int(sl[1].value))
+	var res = Game.attack(src, tgt, gid_of.call(), int(sl[1].value), tac_of.call())
 	await _show_battle(res)
 	for gid in res["captives"]:
 		var g: Dictionary = Game.people[gid]
