@@ -1,0 +1,232 @@
+{
+ "_note": "시작 설정 '삼국이 일본을 조공국으로 삼다'. 사료로 입증된 사실이 아닌 가상 판도다. 규슈 군락은 신라, 야마토·세토 내해·도카이 군락은 백제, 이즈모·동해 쪽·동국 군락은 고구려에 조공한다. 실마리: 527년 이와이와 신라(일본서기 게이타이 21년), 백제와 야마토의 오랜 왕래, 570년 고시에 닿은 고구려 사신(일본서기 긴메이 31년). 도호쿠의 에미시는 독립이다. owners에 없는 일본 군락은 야마토(wa)의 것이다.",
+ "owners": {
+  "tsukushi": "tsukushi_k",
+  "hi": "tsukushi_k",
+  "toyo": "tsukushi_k",
+  "hyuga": "tsukushi_k",
+  "izumo": "izumo_k",
+  "koshi": "izumo_k",
+  "shinano": "izumo_k",
+  "keno": "izumo_k",
+  "musashi": "izumo_k"
+ },
+ "factions": [
+  {
+   "id": "wa",
+   "name": "야마토",
+   "desc": "긴메이 천황의 야마토 정권. 백제에 조공한다. (가상)"
+  },
+  {
+   "id": "tsukushi_k",
+   "name": "쓰쿠시",
+   "color": "#e0935a",
+   "aggression": 0.2,
+   "capital": "tsukushi",
+   "gold": 600,
+   "food": 5000,
+   "playable": false,
+   "external": true,
+   "difficulty": "어려움",
+   "desc": "규슈의 군락들을 거느린 호족 세력. 신라에 조공한다. (가상)",
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "izumo_k",
+   "name": "이즈모",
+   "color": "#5aa7b8",
+   "aggression": 0.2,
+   "capital": "izumo",
+   "gold": 600,
+   "food": 5000,
+   "playable": false,
+   "external": true,
+   "difficulty": "어려움",
+   "desc": "이즈모에서 동국까지 동해 쪽 군락들을 묶은 세력. 고구려에 조공한다. (가상)",
+   "spawn_only": false,
+   "playable_eras": []
+  }
+ ],
+ "relations": [
+  {
+   "a": "silla",
+   "b": "tsukushi_k",
+   "value": 50,
+   "allied": false
+  },
+  {
+   "a": "baekje",
+   "b": "wa",
+   "value": 60,
+   "allied": false
+  },
+  {
+   "a": "goguryeo",
+   "b": "izumo_k",
+   "value": 50,
+   "allied": false
+  },
+  {
+   "a": "wa",
+   "b": "tsukushi_k",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "wa",
+   "b": "izumo_k",
+   "value": 0,
+   "allied": false
+  }
+ ],
+ "vassals": [
+  {
+   "vassal": "tsukushi_k",
+   "to": "silla"
+  },
+  {
+   "vassal": "wa",
+   "to": "baekje"
+  },
+  {
+   "vassal": "izumo_k",
+   "to": "goguryeo"
+  }
+ ],
+ "rules": {
+  "sea_raid": {
+   "factions": [
+    "wa",
+    "tsukushi_k",
+    "izumo_k"
+   ],
+   "troops": 8000,
+   "cooldown": 12,
+   "gold": 300,
+   "food": 1500,
+   "rally": 0.4
+  }
+ },
+ "rules_add": {
+  "peace": [
+   {
+    "_doc": "600년까지 일본의 세 세력은 먼저 쳐 나가지 않는다. 시작하자마자 한 세력이 나머지를 삼키지 않게 하는 게임용 규칙",
+    "a": "wa",
+    "b": "*",
+    "until": 600
+   },
+   {
+    "a": "tsukushi_k",
+    "b": "*",
+    "until": 600
+   },
+   {
+    "a": "izumo_k",
+    "b": "*",
+    "until": 600
+   }
+  ]
+ },
+ "clans": [
+  {
+   "id": "tsukushi_kimi",
+   "name": "쓰쿠시노 기미씨",
+   "desc": "규슈 북부의 호족. 527년 난을 일으킨 이와이의 집안",
+   "sources": [
+    "일본서기 게이타이 21년"
+   ],
+   "surname": "쓰쿠시노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "izumo_omi",
+   "name": "이즈모노 오미씨",
+   "desc": "이즈모 지방의 호족",
+   "sources": [],
+   "surname": "이즈모노 ",
+   "name_style": "jp"
+  }
+ ],
+ "people": [
+  {
+   "id": "w34",
+   "faction": "tsukushi_k",
+   "clan": "tsukushi_kimi"
+  },
+  {
+   "id": "v01",
+   "name": "쓰쿠시노 기미 구즈코",
+   "gender": "m",
+   "clan": "tsukushi_kimi",
+   "father": null,
+   "faction": "tsukushi_k",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 60,
+    "war": 56,
+    "int": 64,
+    "pol": 62,
+    "cha": 64
+   },
+   "appear": 520,
+   "death": 575,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "approx_years": true,
+   "portrait": null,
+   "sources": [
+    "일본서기 게이타이 22년"
+   ],
+   "bio": "527년 야마토에 맞섰던 이와이의 아들. 실제 역사에서는 아버지가 죽은 뒤 땅을 바쳐 죄를 면했다. 이 세계에서는 신라의 힘을 빌려 쓰쿠시를 지켰다."
+  },
+  {
+   "id": "v03",
+   "name": "이즈모의 수장",
+   "gender": "m",
+   "clan": "izumo_omi",
+   "father": null,
+   "faction": "izumo_k",
+   "home": "izumo",
+   "stats": {
+    "lead": 58,
+    "war": 54,
+    "int": 62,
+    "pol": 62,
+    "cha": 66
+   },
+   "appear": 520,
+   "death": 580,
+   "ruler": true,
+   "royal": true,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "approx_years": true,
+   "portrait": null,
+   "sources": [],
+   "bio": "이름이 전하지 않는 이즈모의 수장. 이 세계에서는 고구려를 섬긴다."
+  }
+ ],
+ "scripts": [
+  {
+   "id": "intro_variant",
+   "title": "가상 설정: 삼국에 조공하는 일본",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "이 판에서는 바다 건너 군락들이 삼국에 해마다 조공합니다. 규슈의 군락은 신라에, 야마토와 세토 내해의 군락은 백제에, 이즈모와 동해 쪽 군락은 고구려에 공물을 보냅니다."
+    },
+    {
+     "who": "narr",
+     "text": "실제로는 삼국이 일본을 조공국으로 두었다는 확실한 기록이 없습니다. 이 설정은 가상의 역사입니다."
+    }
+   ],
+   "sources": [
+    "일본서기 게이타이 21년",
+    "일본서기 긴메이 31년"
+   ]
+  }
+ ]
+}

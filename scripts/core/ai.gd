@@ -58,6 +58,11 @@ static func _pick_tactic(game, g: String, dg: String, ter: Dictionary) -> String
 	return best
 
 
+## 컴퓨터 나라의 성은 바다 건너 군락을 먼저 치지 않는다. 삼국이 일본열도로 쳐들어간 일이 없고, 성벽 낮은 군락이 금세 사라지지 않게.
+static func _far_village(from: String, to: String) -> bool:
+	return GameData.is_village(to) and not GameData.is_village(from) and GameData.sea.has(from + "|" + to)
+
+
 static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
 	var full = int(c["tr"] * 0.7)
 	var need = 0.80 - agg * 0.16
@@ -66,6 +71,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 	var best = {}
 	for o in foes:
 		if game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+			continue
+		if _far_village(c["id"], o["id"]):
 			continue
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
@@ -155,6 +162,8 @@ static func _stage(game, f: String) -> void:
 			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
 				continue
 			if o["f"] == game.player and game.t < GRACE_TURNS:
+				continue
+			if _far_village(c["id"], o["id"]):
 				continue
 			var ratio: float = float(o["tr"]) * (1.0 + o["def"] / 1000.0) / maxf(1.0, c["tr"])
 			if best.is_empty() or ratio < best["ratio"]:
