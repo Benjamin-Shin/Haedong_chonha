@@ -23,11 +23,26 @@ static func box(bg: Color, border: Color = LINE, bw: int = 1, radius: int = 3, m
 	return s
 
 
+## 본문 글꼴: 본고딕(Noto Sans KR). 여기 없는 드문 한자는 HanjaFallback에서 찾는다.
+## 글꼴을 바꾸려면 이 파일과 project.godot의 theme/custom_font를 함께 고친다.
+static func body_font() -> Font:
+	var base: FontFile = preload("res://assets/fonts/NotoSansKR-Medium.ttf")
+	base.fallbacks = [preload("res://assets/fonts/HanjaFallback-Medium.ttf")]
+	var f = FontVariation.new()
+	f.base_font = base
+	# 본고딕은 줄 높이가 넉넉해서 좁은 패널에 맞게 조금 줄인다
+	f.spacing_top = -1
+	f.spacing_bottom = -2
+	return f
+
+
 static func build() -> Theme:
 	var th = Theme.new()
-	th.default_font = preload("res://assets/fonts/NanumGothic-Regular.ttf")
+	th.default_font = body_font()
 	th.default_font_size = 16
-	var serif = preload("res://assets/fonts/GowunBatang-Bold.ttf")
+	var serif: FontFile = preload("res://assets/fonts/GowunBatang-Bold.ttf")
+	# 고운바탕에는 한자가 없다: 제목 속 한자는 본문 글꼴로 그린다
+	serif.fallbacks = [preload("res://assets/fonts/NotoSansKR-Medium.ttf"), preload("res://assets/fonts/HanjaFallback-Medium.ttf")]
 
 	th.set_color("font_color", "Label", INK)
 	th.set_color("default_color", "RichTextLabel", INK)
@@ -58,7 +73,7 @@ static func build() -> Theme:
 	th.set_color("font_color", "Button", INK)
 	th.set_color("font_hover_color", "Button", Color("fff4d6"))
 	th.set_color("font_pressed_color", "Button", GOLD)
-	th.set_color("font_disabled_color", "Button", Color("6b5f4e"))
+	th.set_color("font_disabled_color", "Button", Color("8a7c67"))
 	th.set_constant("h_separation", "Button", 8)
 	th.set_constant("icon_max_width", "Button", 28)
 
