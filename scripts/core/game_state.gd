@@ -311,14 +311,25 @@ func add_chron(text: String, kind: String = "") -> void:
 func purse(c: Dictionary) -> Dictionary:
 	return c["store"] if c.has("store") else facs[c["f"]]
 
+## 성벽·농업·상업을 올릴 수 있는 끝. 성은 999, 군락은 그보다 낮다.
+const DEV_MAX := 999
+const VILLAGE_MAX := {"def": 250, "agri": 450, "comm": 450}
+
+func dev_cap(cid: String, k: String) -> int:
+	return VILLAGE_MAX.get(k, DEV_MAX) if GameData.is_village(cid) else DEV_MAX
+
+## 끝을 넘지 않게 올린다. 이미 끝을 넘은 값(옛 저장)은 깎지 않는다.
+func raise_dev(c: Dictionary, k: String, n: int) -> void:
+	c[k] = maxi(c[k], mini(dev_cap(c["id"], k), c[k] + n))
+
 func cmd_dev(c: Dictionary, k: String) -> String:
 	var F: Dictionary = purse(c)
 	var d: Dictionary = DEV[k]
-	if F["gold"] < d["cost"] or c[k] >= 999:
+	if F["gold"] < d["cost"] or c[k] >= dev_cap(c["id"], k):
 		return ""
 	F["gold"] -= d["cost"]
 	var inc = roundi(8 + best(c["id"], c["f"], d["stat"]) * 0.22 + randf() * 8)
-	c[k] = mini(999, c[k] + inc)
+	raise_dev(c, k, inc)
 	c["loy"] = mini(100, c["loy"] + 1)
 	c["used"] += 1
 	return "%s %s +%d" % [c["name"], d["label"], inc]
@@ -904,12 +915,12 @@ func hero_act(id: String) -> String:
 		"craft":
 			var earn2 = 50 + g["s"][2] / 2 + randi_range(0, 40)
 			g["gold"] += earn2
-			c["comm"] = mini(999, c["comm"] + 3)
-			c["def"] = mini(999, c["def"] + 3)
+			raise_dev(c, "comm", 3)
+			raise_dev(c, "def", 3)
 			msg = "물건을 만들어 금 %d을(를) 벌었다." % earn2
 		"farm":
 			g["gold"] += 25 + randi_range(0, 15)
-			c["agri"] = mini(999, c["agri"] + 2)
+			raise_dev(c, "agri", 2)
 			msg = "땅을 일구었다."
 		"enlist":
 			g["st"] = "act"; g["f"] = c["f"]; g["cls"] = "noble"; g["off"] = 1; g["loy"] = 80; g["trk"] = "mil"; g["bone"] = "평민 출신"
@@ -2684,7 +2695,7 @@ func _random_event() -> void:
 	var r = randf()
 	var mine: bool = c["f"] == player
 	if r < 0.35:
-		c["agri"] = mini(999, c["agri"] + 20); c["loy"] = mini(100, c["loy"] + 5)
+		raise_dev(c, "agri", 20); c["loy"] = mini(100, c["loy"] + 5)
 		add_log("%s에 풍년이 들었다." % c["name"], "good" if mine else "")
 	elif r < 0.65:
 		c["pop"] = roundi(c["pop"] * 0.93); c["loy"] = maxi(0, c["loy"] - 6)
@@ -2693,7 +2704,7 @@ func _random_event() -> void:
 		c["agri"] = maxi(0, c["agri"] - 25)
 		add_log("%s에 메뚜기 떼가 덮쳤다." % c["name"], "bad" if mine else "")
 	else:
-		c["comm"] = mini(999, c["comm"] + 25)
+		raise_dev(c, "comm", 25)
 		add_log("%s에 먼 곳의 상인들이 모여들었다." % c["name"], "good" if mine else "")
 
 ## 플레이어 도시의 남은 명령을 자동 내정으로 채운다. 컴퓨터 세력과 같은 규칙(징병·훈련·개발)을 쓰고, 출진은 하지 않는다.
