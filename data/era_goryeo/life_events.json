@@ -1,0 +1,949 @@
+{
+ "_doc": "인물의 일생: 실존 인물의 생애 사건과 시작점. docs/clan_mode.md의 '생애 사건' 참고.",
+ "scenarios": [
+  {
+   "person": "gr45",
+   "clan": "icheon_seo",
+   "year": 990,
+   "title": "서희, 세 치 혀",
+   "desc": "993년 거란의 침입. 담판할까, 땅을 떼어 줄까, 싸울까."
+  },
+  {
+   "person": "gr52",
+   "clan": "geumcheon_gang",
+   "year": 1015,
+   "title": "강감찬, 귀주대첩",
+   "desc": "1018년 소배압의 10만 대군. 귀주 들판에서 맞설까."
+  },
+  {
+   "person": "gr57",
+   "clan": "papyeong_yun",
+   "year": 1104,
+   "title": "윤관, 동북 9성",
+   "desc": "별무반 17만으로 여진을 칠까. 쌓은 9성은 지킬 수 있을까."
+  },
+  {
+   "person": "gr60",
+   "clan": "gyeongwon_lee",
+   "year": 1122,
+   "title": "이자겸, 외척의 정점",
+   "desc": "십팔자 도참. 왕을 가둘까, 왕이 될까, 물러날까."
+  },
+  {
+   "person": "gr65",
+   "clan": "haeju_jeong",
+   "year": 1168,
+   "title": "정중부, 무신의 칼",
+   "desc": "1170년 보현원. 칼을 뽑을까, 참을까."
+  },
+  {
+   "person": "gr74",
+   "clan": "ubong_choi",
+   "year": 1194,
+   "title": "최충헌, 60년 최씨 정권",
+   "desc": "1196년 미타산. 이의민을 칠까. 그리고 몽골이 온다."
+  },
+  {
+   "person": "gr95",
+   "clan": "jeonju_lee",
+   "year": 1380,
+   "title": "이성계, 위화도",
+   "desc": "1388년 요동 정벌. 군사를 돌릴까, 압록강을 건널까."
+  },
+  {
+   "person": "gr97",
+   "clan": "yeongil_jeong",
+   "year": 1385,
+   "title": "정몽주, 고려의 마지막 충신",
+   "desc": "1392년 선죽교. 쓰러질까, 먼저 칠까."
+  }
+ ],
+ "events": [
+  {
+   "id": "sh_993",
+   "year": 993,
+   "season": 3,
+   "person": "gr45",
+   "title": "서희, 소손녕의 진영으로",
+   "desc": "거란의 소손녕이 80만 대군이라 큰소리치며 봉산군을 깨뜨렸다. 조정에서는 서경 이북을 떼어 주고 화친하자는 할지론이 힘을 얻는다. 서희는 혼자 적진에 들어가 담판하겠다고 나선다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "khitan"
+    ],
+    "in": {
+     "gr45": "goryeo"
+    }
+   },
+   "history": {
+    "label": "소손녕과 담판해 강동 6주를 얻어 낸다",
+    "chron": "서희가 소손녕과 담판하다. '고려는 고구려를 이은 나라'라 하며 송과 관계를 끊는 대신 압록강 동쪽 여진 땅을 얻어 내다(강동 6주).",
+    "effects": [
+     {
+      "type": "transfer_city",
+      "city": "heunghwa",
+      "from": "jurchen",
+      "to": "goryeo"
+     },
+     {
+      "type": "transfer_city",
+      "city": "guju",
+      "from": "jurchen",
+      "to": "goryeo"
+     },
+     {
+      "type": "relation",
+      "a": "goryeo",
+      "b": "khitan",
+      "add": 30
+     },
+     {
+      "type": "gain",
+      "person": "gr45",
+      "merit": 40,
+      "fame": 40,
+      "infl": 20
+     }
+    ],
+    "facts": [
+     "sh_talks"
+    ]
+   },
+   "alts": [
+    {
+     "label": "조정의 할지론을 따른다",
+     "chron": "고려가 서경 이북을 거란에 떼어 주고 화친하다.",
+     "effects": [
+      {
+       "type": "transfer_city",
+       "city": "pyeongyang",
+       "from": "goryeo",
+       "to": "khitan"
+      },
+      {
+       "type": "relation",
+       "a": "goryeo",
+       "b": "khitan",
+       "add": 20
+      }
+     ],
+     "facts": [
+      "sh_cede"
+     ]
+    },
+    {
+     "label": "담판 대신 끝까지 싸운다",
+     "chron": "서희가 담판을 거두고 안융진에서 거란과 맞서다.",
+     "effects": [
+      {
+       "type": "invasion",
+       "id": "khitan_993",
+       "attacker": "khitan",
+       "target": "goryeo",
+       "army": 60000,
+       "waves": 3,
+       "attrition": 0.75,
+       "train": 70,
+       "generals": [
+        "kt06"
+       ],
+       "script": "khitan_993",
+       "name": "거란의 1차 침입",
+       "withdraw": true
+      }
+     ],
+     "facts": [
+      "sh_fight"
+     ]
+    }
+   ],
+   "lost": "서희가 세상에 없어, 993년 거란의 침입은 담판 없이 지나갔다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "gj_1009",
+   "year": 1009,
+   "season": 0,
+   "person": "gr49",
+   "title": "강조, 서북면에서",
+   "desc": "목종이 병들자 천추태후와 김치양이 자기들의 아들을 왕위에 올리려 한다. 목종이 서북면의 강조를 불러 궁궐을 지키라 했는데, 왕이 이미 죽었다는 헛소문이 돈다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "in": {
+     "gr49": "goryeo"
+    }
+   },
+   "history": {
+    "label": "군사 5천을 이끌고 개경에 들어가 왕을 바꾼다",
+    "chron": "강조가 개경에 들어가 김치양 부자를 죽이고 목종을 폐한 뒤 대량원군을 왕(현종)으로 세우다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "gr48"
+      ],
+      "why": "강조의 정변으로 죽었다"
+     },
+     {
+      "type": "make_ruler",
+      "person": "gr06",
+      "faction": "goryeo",
+      "kill_prev": true,
+      "why": "강조에게 폐위되어 귀양길에 죽었다"
+     },
+     {
+      "type": "gain",
+      "person": "gr49",
+      "infl": 40,
+      "merit": 10
+     }
+    ],
+    "facts": [
+     "gj_coup"
+    ]
+   },
+   "alts": [
+    {
+     "label": "김치양만 베고 목종을 지킨다",
+     "chron": "강조가 김치양을 베고 목종을 지키다.",
+     "effects": [
+      {
+       "type": "kill_people",
+       "people": [
+        "gr48"
+       ],
+       "why": "강조에게 베였다"
+      },
+      {
+       "type": "gain",
+       "person": "gr49",
+       "merit": 20,
+       "fame": 10
+      }
+     ],
+     "facts": [
+      "gj_loyal"
+     ]
+    }
+   ],
+   "lost": "강조가 서북면에 없어, 1009년 개경의 정변은 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "gkc_1019",
+   "year": 1019,
+   "season": 0,
+   "person": "gr52",
+   "title": "강감찬, 귀주 들판",
+   "desc": "소배압의 10만 대군이 개경 코앞까지 왔다가 물러나고 있다. 흥화진에서 쇠가죽으로 강물을 막았다 터뜨려 한 번 크게 이겼다. 이제 지친 적을 귀주에서 기다릴 수 있다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "khitan"
+    ],
+    "in": {
+     "gr52": "goryeo"
+    }
+   },
+   "history": {
+    "label": "귀주 들판에서 맞서 싸운다",
+    "chron": "강감찬이 귀주에서 거란군을 크게 무찌르다(귀주대첩). 살아 돌아간 거란군은 수천에 불과했다.",
+    "effects": [
+     {
+      "type": "phase_army",
+      "phase": "khitan_1018",
+      "mult": 0.1
+     },
+     {
+      "type": "relation",
+      "a": "goryeo",
+      "b": "khitan",
+      "add": 20
+     },
+     {
+      "type": "loyalty",
+      "faction": "goryeo",
+      "add": 10
+     },
+     {
+      "type": "gain",
+      "person": "gr52",
+      "merit": 50,
+      "fame": 50,
+      "infl": 20
+     }
+    ],
+    "facts": [
+     "gkc_guju"
+    ]
+   },
+   "alts": [
+    {
+     "label": "성문을 닫고 물러가기를 기다린다",
+     "chron": "강감찬이 성을 굳게 지키며 거란군이 물러가기를 기다리다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr52",
+       "merit": 10
+      }
+     ],
+     "facts": [
+      "gkc_wait"
+     ]
+    }
+   ],
+   "lost": "강감찬이 세상에 없거나 거란의 3차 침입이 없어, 귀주대첩은 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "yg_1107",
+   "year": 1107,
+   "season": 3,
+   "person": "gr57",
+   "title": "윤관, 별무반 17만",
+   "desc": "1104년 여진에게 지고 돌아와 기병 중심의 별무반을 만들었다. 이제 17만 군사가 동북면에 모였다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "jurchen"
+    ],
+    "in": {
+     "gr57": "goryeo"
+    }
+   },
+   "history": {
+    "label": "여진을 쳐서 동북 9성을 쌓는다",
+    "chron": "윤관과 오연총이 17만 군사로 여진을 치고 동북 9성을 쌓다.",
+    "effects": [
+     {
+      "type": "transfer_city",
+      "city": "namgyeong",
+      "from": "jurchen",
+      "to": "goryeo"
+     },
+     {
+      "type": "transfer_city",
+      "city": "gilju",
+      "from": "jurchen",
+      "to": "goryeo"
+     },
+     {
+      "type": "gain",
+      "person": "gr57",
+      "merit": 50,
+      "fame": 40,
+      "infl": 20
+     }
+    ],
+    "facts": [
+     "yg_nine"
+    ]
+   },
+   "alts": [
+    {
+     "label": "국경을 지키며 여진을 달랜다",
+     "chron": "윤관이 원정을 거두고 국경을 지키다.",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goryeo",
+       "b": "jurchen",
+       "add": 20
+      }
+     ],
+     "facts": [
+      "yg_hold"
+     ]
+    }
+   ],
+   "lost": "윤관이 세상에 없어, 동북 9성은 쌓이지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "ljg_1126",
+   "year": 1126,
+   "season": 1,
+   "person": "gr60",
+   "title": "이자겸, 십팔자 위왕",
+   "desc": "두 딸을 왕비로 들이고 나라를 쥐었다. '십팔자(李)가 왕이 된다'는 도참이 돈다. 인종의 측근들이 이자겸을 치려다 실패했다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "in": {
+     "gr60": "goryeo"
+    },
+    "not_ruler": [
+     "gr60"
+    ]
+   },
+   "history": {
+    "label": "궁궐을 불태우고 왕을 가둔다",
+    "chron": "이자겸과 척준경이 궁궐을 불태우고 인종을 가두다. 그러나 인종이 척준경을 돌려세워 이자겸을 잡아 영광으로 유배하다.",
+    "effects": [
+     {
+      "type": "calamity",
+      "faction": "goryeo",
+      "cities": [
+       "songak"
+      ],
+      "loyalty": -10
+     },
+     {
+      "type": "kill_people",
+      "people": [
+       "gr60"
+      ],
+      "why": "척준경에게 잡혀 유배지 영광에서 죽었다"
+     },
+     {
+      "type": "gain",
+      "person": "gr59",
+      "merit": 30,
+      "infl": 20
+     }
+    ],
+    "facts": [
+     "ljg_revolt"
+    ]
+   },
+   "alts": [
+    {
+     "label": "도참대로 스스로 왕이 된다",
+     "chron": "이자겸이 인종을 몰아내고 스스로 왕위에 오르다. 이씨 왕조가 열리다.",
+     "effects": [
+      {
+       "type": "make_ruler",
+       "person": "gr60",
+       "faction": "goryeo",
+       "kill_prev": false
+      }
+     ],
+     "facts": [
+      "ljg_king"
+     ]
+    },
+    {
+     "label": "권세를 내려놓고 물러난다",
+     "chron": "이자겸이 권세를 내려놓고 물러나다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr60",
+       "infl": -40
+      }
+     ],
+     "facts": [
+      "ljg_retire"
+     ]
+    }
+   ],
+   "lost": "이자겸이 권세를 쥐지 못해, 1126년의 난은 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "mc_1135",
+   "year": 1135,
+   "season": 0,
+   "person": "gr63",
+   "title": "묘청, 서경 천도",
+   "desc": "개경의 땅기운은 다했고 서경에 궁궐을 지으면 금이 항복하고 36나라가 조공한다고 했다. 그러나 개경 귀족들의 반대로 천도는 미뤄지기만 한다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "in": {
+     "gr63": "goryeo"
+    }
+   },
+   "history": {
+    "label": "서경에서 나라 이름을 대위라 하고 일어선다",
+    "chron": "묘청이 서경에서 나라 이름을 대위, 연호를 천개라 하고 일어나다.",
+    "effects": [
+     {
+      "type": "revolt",
+      "cities": [
+       "pyeongyang"
+      ],
+      "from": "goryeo",
+      "to": "daewi"
+     },
+     {
+      "type": "make_ruler",
+      "person": "gr63",
+      "faction": "daewi"
+     },
+     {
+      "type": "kill_people",
+      "people": [
+       "gr62"
+      ],
+      "why": "묘청과 내통했다는 죄로 김부식에게 죽었다"
+     }
+    ],
+    "facts": [
+     "mc_rebel"
+    ]
+   },
+   "alts": [
+    {
+     "label": "천도를 포기하고 개경에 남는다",
+     "chron": "묘청이 서경 천도를 포기하다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr63",
+       "infl": -20
+      }
+     ],
+     "facts": [
+      "mc_quit"
+     ]
+    }
+   ],
+   "lost": "묘청이 서경에 없어, 서경 천도 운동은 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "jjb_1170",
+   "year": 1170,
+   "season": 2,
+   "person": "gr65",
+   "title": "정중부, 보현원",
+   "desc": "왕은 문신들과 시를 지으며 놀고, 무신은 그 곁을 지키며 굶는다. 늙은 대장군 이소응이 젊은 문신 한뢰에게 뺨을 맞았다. 이의방과 이고가 칼을 뽑자고 한다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "in": {
+     "gr65": "goryeo"
+    }
+   },
+   "history": {
+    "label": "보현원에서 문신을 죽이고 왕을 바꾼다",
+    "chron": "정중부·이의방·이고가 보현원에서 문신들을 죽이고 의종을 거제도로 쫓아낸 뒤 명종을 세우다(무신정변).",
+    "effects": [
+     {
+      "type": "make_ruler",
+      "person": "gr17",
+      "faction": "goryeo"
+     },
+     {
+      "type": "loyalty",
+      "faction": "goryeo",
+      "add": -10
+     },
+     {
+      "type": "gain",
+      "person": "gr65",
+      "infl": 50,
+      "off": 5
+     }
+    ],
+    "facts": [
+     "musin"
+    ]
+   },
+   "alts": [
+    {
+     "label": "칼을 거두고 참는다",
+     "chron": "정중부가 이의방과 이고를 말리고 칼을 거두다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr65",
+       "infl": -10
+      }
+     ],
+     "facts": [
+      "no_musin"
+     ]
+    }
+   ],
+   "lost": "정중부가 세상에 없어, 무신정변은 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "cch_1196",
+   "year": 1196,
+   "season": 1,
+   "person": "gr74",
+   "title": "최충헌, 미타산의 비둘기",
+   "desc": "천민 출신 이의민이 13년째 나라를 쥐고 있다. 그 아들이 아우 최충수의 비둘기를 빼앗았다. 최충수가 형에게 이의민을 치자고 한다.",
+   "requires": {
+    "facts": [
+     "musin"
+    ],
+    "in": {
+     "gr74": "goryeo"
+    }
+   },
+   "history": {
+    "label": "미타산 별장에서 이의민을 죽인다",
+    "chron": "최충헌 형제가 미타산 별장에서 이의민을 죽이고 정권을 잡다. 봉사 10조를 올리다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "gr69"
+      ],
+      "why": "최충헌 형제에게 죽었다"
+     },
+     {
+      "type": "gain",
+      "person": "gr74",
+      "infl": 60,
+      "off": 5,
+      "merit": 20
+     }
+    ],
+    "facts": [
+     "choe_regime"
+    ]
+   },
+   "alts": [
+    {
+     "label": "이의민 아래에서 벼슬을 지킨다",
+     "chron": "최충헌이 이의민 아래에서 벼슬을 지키다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr74",
+       "infl": 10
+      }
+     ],
+     "facts": [
+      "cch_wait"
+     ]
+    }
+   ],
+   "lost": "무신정변이 없어, 최씨 정권은 열리지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "cw_1232",
+   "year": 1232,
+   "season": 1,
+   "person": "gr76",
+   "title": "최우, 강화 천도",
+   "desc": "몽골군이 물러가며 다루가치 72명을 남겼다. 다시 쳐들어올 것은 뻔하다. 몽골 기병은 물을 두려워한다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "mongol"
+    ],
+    "in": {
+     "gr76": "goryeo"
+    }
+   },
+   "history": {
+    "label": "도읍을 강화도로 옮긴다",
+    "chron": "최우가 반대를 누르고 도읍을 강화도로 옮기다. 백성에게는 산성과 섬으로 들어가라 하다.",
+    "effects": [
+     {
+      "type": "capital",
+      "faction": "goryeo",
+      "city": "ganghwa"
+     },
+     {
+      "type": "gain",
+      "person": "gr76",
+      "infl": 20
+     }
+    ],
+    "facts": [
+     "ganghwa_capital"
+    ]
+   },
+   "alts": [
+    {
+     "label": "개경을 지키며 싸운다",
+     "chron": "최우가 개경을 지키며 몽골과 맞서기로 하다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr76",
+       "merit": 10
+      }
+     ],
+     "facts": [
+      "cw_stay"
+     ]
+    }
+   ],
+   "lost": "최씨 정권이 없어, 강화 천도는 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "bjs_1270",
+   "year": 1270,
+   "season": 1,
+   "person": "gr86",
+   "title": "배중손, 개경 환도",
+   "desc": "원종이 몽골의 힘을 빌려 개경으로 돌아가며 삼별초를 없애라 했다. 삼별초의 명단은 몽골 손에 넘어갔다.",
+   "requires": {
+    "facts": [
+     "fork:mongol_1259:history"
+    ],
+    "in": {
+     "gr86": "goryeo"
+    }
+   },
+   "history": {
+    "label": "승화후 온을 왕으로 세우고 진도로 내려간다",
+    "chron": "배중손이 삼별초를 이끌고 1천 척의 배로 진도에 들어가 용장성을 쌓다.",
+    "effects": [
+     {
+      "type": "revolt",
+      "cities": [
+       "jindo",
+       "tamna",
+       "cheonghae"
+      ],
+      "from": "goryeo",
+      "to": "sambyeolcho"
+     },
+     {
+      "type": "make_ruler",
+      "person": "gr86",
+      "faction": "sambyeolcho"
+     },
+     {
+      "type": "relation",
+      "a": "sambyeolcho",
+      "b": "mongol",
+      "set": -80
+     }
+    ],
+    "facts": [
+     "bjs_rebel"
+    ]
+   },
+   "alts": [
+    {
+     "label": "명을 따라 삼별초를 해산한다",
+     "chron": "배중손이 명을 따라 삼별초를 해산하다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "gr86",
+       "infl": -20
+      }
+     ],
+     "facts": [
+      "bjs_disband"
+     ]
+    }
+   ],
+   "lost": "몽골과 강화하지 않아, 삼별초가 개경 환도에 맞설 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "cms_1380",
+   "year": 1380,
+   "season": 2,
+   "person": "gr100",
+   "title": "최무선, 진포",
+   "desc": "왜선 500척이 진포(금강 어귀)에 밧줄로 서로 묶어 정박해 있다. 화통도감에서 만든 화포를 배에 싣고 나갈 수 있다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "in": {
+     "gr100": "goryeo"
+    }
+   },
+   "history": {
+    "label": "화포로 왜선을 불사른다",
+    "chron": "최무선이 진포에서 화포로 왜선 500척을 모두 불사르다.",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "goryeo",
+      "add": 8
+     },
+     {
+      "type": "gain",
+      "person": "gr100",
+      "merit": 40,
+      "fame": 40
+     }
+    ],
+    "facts": [
+     "cms_jinpo"
+    ]
+   },
+   "alts": [
+    {
+     "label": "화약을 아껴 두고 육지에서 막는다",
+     "chron": "최무선이 화약을 아끼고 육지에서 왜구를 막다.",
+     "effects": [
+      {
+       "type": "calamity",
+       "faction": "goryeo",
+       "cities": [
+        "ungju",
+        "wansan"
+       ],
+       "loyalty": -10
+      }
+     ],
+     "facts": [
+      "cms_save"
+     ]
+    }
+   ],
+   "lost": "최무선이 세상에 없어, 진포의 화포는 불을 뿜지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "lsg_1388",
+   "year": 1388,
+   "season": 1,
+   "person": "gr95",
+   "title": "이성계, 위화도",
+   "desc": "명이 철령 이북을 내놓으라 했다. 최영과 우왕이 요동 정벌을 밀어붙였다. 장마로 압록강 물이 불고 군사들이 달아난다. 4불가론은 받아들여지지 않았다.",
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "in": {
+     "gr95": "goryeo"
+    }
+   },
+   "history": {
+    "label": "위화도에서 군사를 돌린다",
+    "chron": "이성계가 위화도에서 군사를 돌려 개경을 치다. 최영을 귀양 보내고 우왕을 폐한 뒤 창왕을 세우다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "gr94"
+      ],
+      "why": "위화도 회군 뒤 처형되었다"
+     },
+     {
+      "type": "make_ruler",
+      "person": "gr31",
+      "faction": "goryeo"
+     },
+     {
+      "type": "gain",
+      "person": "gr95",
+      "infl": 60,
+      "off": 5
+     }
+    ],
+    "facts": [
+     "lsg_hoegun"
+    ]
+   },
+   "alts": [
+    {
+     "label": "압록강을 건너 요동을 친다",
+     "chron": "이성계가 장마를 무릅쓰고 압록강을 건너 요동으로 나아가다.",
+     "effects": [
+      {
+       "type": "invasion",
+       "id": "liaodong_1388",
+       "attacker": "goryeo",
+       "target": "ming",
+       "army": 50000,
+       "waves": 3,
+       "attrition": 0.8,
+       "train": 70,
+       "generals": [
+        "gr95",
+        "gr103"
+       ],
+       "script": "liaodong_1388",
+       "name": "고려의 요동 정벌",
+       "withdraw": false
+      },
+      {
+       "type": "relation",
+       "a": "goryeo",
+       "b": "ming",
+       "add": -50
+      },
+      {
+       "type": "gain",
+       "person": "gr95",
+       "merit": 20
+      }
+     ],
+     "facts": [
+      "lsg_liaodong"
+     ]
+    }
+   ],
+   "lost": "이성계가 세상에 없어, 위화도 회군은 일어나지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "jmj_1392",
+   "year": 1392,
+   "season": 0,
+   "person": "gr97",
+   "title": "정몽주, 선죽교",
+   "desc": "이성계가 사냥하다 말에서 떨어져 앓아누웠다. 정몽주는 그 틈에 정도전·조준을 탄핵해 귀양 보냈다. 이방원이 '하여가'를 읊으며 마음을 떠본다.",
+   "requires": {
+    "facts": [
+     "lsg_hoegun"
+    ],
+    "in": {
+     "gr97": "goryeo"
+    }
+   },
+   "history": {
+    "label": "이성계의 병문안을 다녀오다 선죽교에서 죽는다",
+    "chron": "정몽주가 '단심가'로 답하고, 이방원이 보낸 조영규에게 선죽교에서 죽다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "gr97"
+      ],
+      "why": "선죽교에서 이방원의 사람들에게 죽었다"
+     }
+    ],
+    "facts": [
+     "jmj_killed"
+    ]
+   },
+   "alts": [
+    {
+     "label": "먼저 이성계 일파를 친다",
+     "chron": "정몽주가 귀양 간 정도전을 죽이고 이성계 일파를 몰아내다. 고려의 사직이 이어지다.",
+     "effects": [
+      {
+       "type": "kill_people",
+       "people": [
+        "gr98"
+       ],
+       "why": "정몽주의 탄핵으로 귀양 갔다가 죽었다"
+      },
+      {
+       "type": "gain",
+       "person": "gr97",
+       "infl": 40
+      },
+      {
+       "type": "gain",
+       "person": "gr95",
+       "infl": -40
+      }
+     ],
+     "facts": [
+      "jmj_strike"
+     ]
+    }
+   ],
+   "lost": "위화도 회군이 없어, 선죽교의 비극은 일어나지 않았다.",
+   "ai_history_chance": 0.8
+  }
+ ]
+}

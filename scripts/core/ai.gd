@@ -3,6 +3,7 @@ extends RefCounted
 ## 컴퓨터 세력의 한 계절 행동. 플레이어 외의 모든 세력은 이 규칙으로 움직인다.
 
 const GRACE_TURNS := 8   # 시작 후 2년은 플레이어를 공격하지 않는다
+const ARMY_SHARE := 0.2  # 나라 전체 병력이 인구의 이 비율을 넘으면 더 뽑지 않는다
 
 
 static func run(game, f: String) -> void:
@@ -67,12 +68,18 @@ static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 	var threat = 0
 	for o in foes:
 		if not game.allied(c["f"], o["f"]):
-			threat += o["tr"]
+			# 오랜 평화로 먼저 쳐들어오지 않는 이웃은 덜 두려워한다 (평화로운 국경에서 끝없이 군비를 늘리지 않게)
+			threat += o["tr"] * (0.3 if game.at_peace(o["f"], c["f"]) else 1.0)
 	var r = ""
 	# 군량: 지금 병력을 6계절 이상 먹일 수 있을 때만 징병한다. 모자라면 농업부터.
 	var upkeep: float = game.total_troops(c["f"]) / game.UPKEEP_DIV
 	var fed: bool = F["food"] > upkeep * 6
-	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and F["gold"] >= 300 and c["pop"] > 20000:
+	# 나라 전체 병력은 인구의 ARMY_SHARE를 넘지 않는다 (후방에서 뽑아 전선으로 보내고 또 뽑는 펌프를 막는다)
+	var pop_total = 0
+	for x in game.cities_of(c["f"]):
+		pop_total += x["pop"]
+	var room: bool = game.total_troops(c["f"]) < pop_total * ARMY_SHARE
+	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and room and F["gold"] >= 300 and c["pop"] > 20000:
 		r = game.cmd_recruit(c, mini(5000, game.recruit_max(c)))
 	if r == "" and c["train"] < 70:
 		r = game.cmd_train(c)

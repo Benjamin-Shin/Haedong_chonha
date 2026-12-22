@@ -36,6 +36,10 @@
 - `sea_trade`: 바닷길이 닿는 성의 상업 수입 `+bonus`, 무역항(`hubs`)은 그만큼 더.
 - `unrest`: `from`년부터 `factions`의 지방 성 민심이 해마다 `decay`씩 깎이고, 민심 40 미만이면 병사가 `desertion` 비율로 흩어지며, `threshold` 미만이면 `chance` 확률로 `to` 세력(호족)에 떨어져 나간다. 세력의 성이 3개 이하이면 떨어져 나가지 않는다.
 - `peace`: `{a, b, until}` 기간에는 컴퓨터가 상대를 먼저 치지 않는다. `b: "*"`이면 a는 아무도 먼저 치지 않는다. 한쪽이 먼저 공격하면 그 평화는 깨진다.
+  선택 필드: `from`(시작 해), `except`(`"*"` 평화에서 빠지는 상대. 예: 고려는 밖으로 쳐 나가지 않지만 대위·삼별초·민란과는 싸운다),
+  `from_facts`(이 사실이 모두 있어야 시작. 예: 몽골과의 강화), `end_facts`(이 사실 중 하나라도 생기면 끝. 예: 공민왕의 반원 개혁).
+- `tribute`: `[{payer, to, gold, food, from_facts, end_facts}]` 사실이 맞는 동안 해마다 payer가 to에게 금과 군량을 바친다 (원 간섭기).
+- `dammul`: 남북국시대의 가상 특성 (docs/clan_mode.md).
 
 ## 가문 (`clans.json`)
 
@@ -61,17 +65,26 @@
 - 모든 세력을 AI가 둘 때 100년 뒤에도 사국 대부분이 살아 있고, 50년 구간마다 성 몇 개는 주인이 바뀐다 (완전 고착 없음).
 - 플레이어가 자동 내정만 해도 100년 동안 멸망하지 않는다 (영토는 줄 수 있음). 가야는 1성으로 버티는 어려운 시작이다.
 - AI는 군량으로 6계절을 버틸 수 있을 때만 징병한다.
+- 수백 년짜리 시대(고려 456년)에서도 숫자가 폭주하지 않게 (2026-12 고려 팩 때 추가):
+  - 인구는 농업 × `POP_PER_AGRI`(120) + 1만까지만 는다.
+  - AI는 나라 전체 병력이 인구의 `ARMY_SHARE`(20%)를 넘으면 징병하지 않는다. 오랜 평화로 먼저 쳐들어오지 않는 이웃의 병력은 30%만 위협으로 센다.
+  - 컴퓨터가 움직이는 나라의 창고는 금 2만 + 성마다 1500, 군량 10만 + 성마다 8000을 넘지 않는다.
 
 ## 강제 사건 (`forced_events.json`)
 
 - `rename_faction`: 정해진 해에 세력 이름과 군주가 바뀐다 (북제 → 수 → 당).
 - `spawn_faction`: 조건이 맞으면 매년 봄 검사해 새 세력을 세운다. 고구려가 멸망한 뒤 668년 이후 첫 봄에 발해가 일어난다. 플레이어의 도읍은 빼앗지 않는다.
-- `rename_faction`의 선택 필드: `region`(연표에 "중원의" 등), `keep_dynasty`(나라 이름만 바뀜), `requires_ruler`(새 군주가 그 세력에 없으면 일어나지 않음), `depose`(앞 군주가 죽음).
+- `rename_faction`의 선택 필드: `region`(연표에 "중원의" 등), `keep_dynasty`(나라 이름만 바뀜), `requires_ruler`(새 군주가 그 세력에 없으면 일어나지 않음), `depose`(앞 군주가 죽음), `depose_why`(앞 군주가 죽는 까닭).
+- `effects`: 정해진 해에 효과 묶음(`effects`)을 적용하고 `chron`을 연표에 남긴다 (금이 요의 동경을 빼앗다, 최충헌이 왕을 바꾸다, 원의 동녕부).
+- 모든 강제 사건의 선택 필드: `requires_facts`(이 사실이 모두 있어야 일어남), `blocked_by_facts`(이 사실이 하나라도 있으면 안 일어남), `lost`(안 일어났을 때 연표의 "사라진 역사").
 - `spawn_faction`의 선택 필드: `when.year_max`, `when.faction_alive`, `when.max_loyalty`(후보 성의 민심이 이 값 이하일 때만), `take`(같은 주인의 성을 함께 가져감).
 - `annex`: 정해진 해에 한 세력이 다른 세력에 귀순한다 (935년 신라 → 고려). 플레이어 세력은 귀순하지 않는다. `requires_name`이면 받는 세력의 이름이 맞을 때만.
 - `special_phase`: 원정 같은 특수 국면 (아래). 속국은 아직 구현 전이다.
 
-분기점 효과(`effects`): `move_people`, `break_alliance`, `relation`, `kill_people`(인물이 죽음), `transfer_city`(`from` 세력의 성이면 `to`로 넘김), `gold`.
+분기점·생애 사건·`effects` 사건의 효과: `move_people`, `break_alliance`, `relation`(`add` 또는 `set`), `kill_people`(인물이 죽음), `transfer_city`(`from` 세력의 성이면 `to`로 넘김), `gold`,
+`fact`(사실을 남김), `calamity`(재난), `revolt`(성들이 `to` 세력으로 돌아섬), `make_ruler`(인물을 군주로. `kill_prev`면 앞 군주가 죽음), `gain`(인물의 공적·명성·영향력·재산·관직),
+`loyalty`(세력 전체 민심), `city_loyalty`(성 민심 상한), `invasion`(효과 자체가 원정 정의. 서희가 담판 대신 싸우면 거란의 1차 침입),
+`phase_army`(진행 중인 원정 `phase`의 원정군에 `mult`를 곱함. 귀주대첩), `capital`(도읍 옮기기. 강화 천도), `break_peace`(두 세력의 오랜 평화를 깸).
 
 발해는 사국시대에서는 AI 세력이고, 발해가 있는 시대의 시나리오에서는 플레이어가 고를 수 있다 (`playable_eras`).
 

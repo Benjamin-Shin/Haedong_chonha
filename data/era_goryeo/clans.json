@@ -1,0 +1,288 @@
+{
+ "note": "고려 시대 가문. 앞 시대와 같은 가문은 같은 id를 쓴다.",
+ "clans": [
+  {
+   "id": "kaesong_wang",
+   "name": "개성 왕씨",
+   "desc": "송악 호족 왕륭·왕건의 가문. 고려 왕실",
+   "sources": [],
+   "surname": "왕"
+  },
+  {
+   "id": "gyeongwon_lee",
+   "name": "경원 이씨",
+   "desc": "인주(인천) 이씨. 이자연 이후 80년 동안 왕비를 낸 외척 가문",
+   "sources": [],
+   "surname": "이"
+  },
+  {
+   "id": "haeju_choi",
+   "name": "해주 최씨",
+   "desc": "해동공자 최충의 가문",
+   "sources": [],
+   "surname": "최"
+  },
+  {
+   "id": "silla_kim",
+   "name": "경주 김씨",
+   "desc": "신라 왕실의 후손. 경순왕의 자손과 김부식 형제",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "gyeongju_choi",
+   "name": "경주 최씨",
+   "desc": "최치원·최언위·최승로로 이어지는 신라 6두품 문사 가문",
+   "sources": [],
+   "surname": "최"
+  },
+  {
+   "id": "gyeongju_lee",
+   "name": "경주 이씨",
+   "desc": "이제현의 가문",
+   "sources": [],
+   "surname": "이"
+  },
+  {
+   "id": "ubong_choi",
+   "name": "우봉 최씨",
+   "desc": "최충헌부터 4대 60년 동안 무신 정권을 쥔 최씨 가문",
+   "sources": [],
+   "surname": "최"
+  },
+  {
+   "id": "icheon_seo",
+   "name": "이천 서씨",
+   "desc": "서필·서희 부자의 가문",
+   "sources": [],
+   "surname": "서"
+  },
+  {
+   "id": "papyeong_yun",
+   "name": "파평 윤씨",
+   "desc": "별무반을 이끈 윤관의 가문",
+   "sources": [],
+   "surname": "윤"
+  },
+  {
+   "id": "geumcheon_gang",
+   "name": "금천 강씨",
+   "desc": "귀주대첩의 강감찬 가문",
+   "sources": [],
+   "surname": "강"
+  },
+  {
+   "id": "andong_kim",
+   "name": "안동 김씨",
+   "desc": "삼별초를 진압하고 일본 원정을 이끈 김방경의 가문(구 안동 김씨)",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "sunheung_an",
+   "name": "순흥 안씨",
+   "desc": "주자학을 들여온 안향의 가문",
+   "sources": [],
+   "surname": "안"
+  },
+  {
+   "id": "haengju_gi",
+   "name": "행주 기씨",
+   "desc": "원 순제의 황후가 된 기황후와 오라비 기철의 가문",
+   "sources": [],
+   "surname": "기"
+  },
+  {
+   "id": "dongju_choi",
+   "name": "동주 최씨",
+   "desc": "철원 최씨. 최영의 가문",
+   "sources": [],
+   "surname": "최"
+  },
+  {
+   "id": "jeonju_lee",
+   "name": "전주 이씨",
+   "desc": "동북면 쌍성의 무장 이자춘·이성계 가문. 조선 왕실",
+   "sources": [],
+   "surname": "이"
+  },
+  {
+   "id": "yeongil_jeong",
+   "name": "영일 정씨",
+   "desc": "정몽주의 가문",
+   "sources": [],
+   "surname": "정"
+  },
+  {
+   "id": "bonghwa_jeong",
+   "name": "봉화 정씨",
+   "desc": "정도전의 가문",
+   "sources": [],
+   "surname": "정"
+  },
+  {
+   "id": "hansan_lee",
+   "name": "한산 이씨",
+   "desc": "이곡·이색 부자의 가문",
+   "sources": [],
+   "surname": "이"
+  },
+  {
+   "id": "haeju_jeong",
+   "name": "해주 정씨",
+   "desc": "무신정변을 일으킨 정중부의 가문",
+   "sources": [],
+   "surname": "정"
+  },
+  {
+   "id": "yeongcheon_choi",
+   "name": "영천 최씨",
+   "desc": "화약을 만든 최무선의 가문",
+   "sources": [],
+   "surname": "최"
+  },
+  {
+   "id": "gyeon",
+   "name": "견씨",
+   "desc": "견훤과 그 아들들",
+   "sources": [],
+   "surname": "견"
+  },
+  {
+   "id": "silla_park",
+   "name": "신라 박씨",
+   "desc": "신라 박씨 왕통",
+   "sources": [],
+   "surname": "박"
+  },
+  {
+   "id": "gaya_kim",
+   "name": "가야계 김씨",
+   "desc": "김유신의 후손",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "gangneung_kim",
+   "name": "강릉 김씨",
+   "desc": "명주군왕 김주원의 후손",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "dae",
+   "name": "대씨",
+   "desc": "발해 왕실",
+   "sources": [],
+   "surname": "대"
+  },
+  {
+   "id": "jang_bogo",
+   "name": "장보고 집안",
+   "desc": "청해진 대사 장보고와 그 후손",
+   "sources": [],
+   "surname": "장"
+  },
+  {
+   "id": "li",
+   "name": "농서 이씨",
+   "desc": "당 황실",
+   "sources": [],
+   "surname": "이"
+  },
+  {
+   "id": "yelu",
+   "name": "야율씨",
+   "desc": "거란 질라부. 요 황실",
+   "sources": [],
+   "surname": "야율",
+   "name_style": "steppe"
+  },
+  {
+   "id": "shulu",
+   "name": "소씨",
+   "desc": "거란 황후 가문 술률씨. 요에서는 소(蕭)씨라 했다",
+   "sources": [],
+   "surname": "소",
+   "name_style": "steppe"
+  },
+  {
+   "id": "wanyan",
+   "name": "완안씨",
+   "desc": "여진 완안부. 금 황실",
+   "sources": [],
+   "surname": "완안 ",
+   "name_style": "steppe"
+  },
+  {
+   "id": "borjigin",
+   "name": "보르지긴씨",
+   "desc": "칭기즈 칸의 가문. 몽골·원 황실",
+   "sources": [],
+   "surname": "",
+   "name_style": "steppe"
+  },
+  {
+   "id": "zhao",
+   "name": "조씨",
+   "desc": "송 황실",
+   "sources": [],
+   "surname": "조"
+  },
+  {
+   "id": "zhu",
+   "name": "주씨",
+   "desc": "명 황실",
+   "sources": [],
+   "surname": "주"
+  },
+  {
+   "id": "yamato_royal",
+   "name": "야마토 왕실",
+   "desc": "일본 천황가",
+   "sources": [],
+   "surname": "",
+   "name_style": "jp_royal"
+  },
+  {
+   "id": "fujiwara",
+   "name": "후지와라씨",
+   "desc": "일본의 섭관 가문",
+   "sources": [],
+   "surname": "후지와라노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "taira",
+   "name": "다이라씨",
+   "desc": "헤이씨 무사 가문",
+   "sources": [],
+   "surname": "다이라노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "minamoto",
+   "name": "미나모토씨",
+   "desc": "겐지 무사 가문. 가마쿠라 막부",
+   "sources": [],
+   "surname": "미나모토노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "hojo",
+   "name": "호조씨",
+   "desc": "가마쿠라 막부의 집권 가문",
+   "sources": [],
+   "surname": "호조 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "ashikaga",
+   "name": "아시카가씨",
+   "desc": "무로마치 막부의 쇼군 가문",
+   "sources": [],
+   "surname": "아시카가 ",
+   "name_style": "jp"
+  }
+ ]
+}

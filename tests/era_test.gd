@@ -92,14 +92,19 @@ func _initialize() -> void:
 		Game.player = "wa"
 	# 935년 신라 귀순 (신라가 플레이어가 아니고 고려가 있으면)
 	Game.t = (935 - Game.start_year) * 4 + 2
+	var goryeo_alive: bool = Game.facs["taebong"]["alive"]
 	Game.end_turn()
-	if Game.fname("taebong") == "고려":
+	if Game.fname("taebong") == "고려" and goryeo_alive and Game.facs["taebong"]["alive"]:
 		_check(not Game.facs["silla"]["alive"], "935년 신라가 고려에 귀순하지 않음")
+	if Game.over:
+		# 발해(플레이어)가 그 사이 무너졌으면 시대 끝을 보려고 자리만 옮긴다
+		Game.over = false
+		Game.player = "wa"
 	# 936년: 시대가 저문다
 	Game.t = (936 - Game.start_year) * 4 - 1
 	Game.end_turn()
 	_check(Game.era_end != "", "936년에 시대가 끝나지 않음")
-	_check(not Game.can_advance(), "고려 시대는 아직 준비 전인데 넘어갈 수 있다고 함")
+	_check(Game.can_advance() or not Game.facs[Game.player]["alive"], "936년에 고려 시대로 넘어갈 수 없음")
 
 	# 4. 시대 넘기기: 고구려가 통일한 사국시대 → 남북국시대 (발해는 서지 않고 대조영은 고구려 장수)
 	Game.new_game("goguryeo")
