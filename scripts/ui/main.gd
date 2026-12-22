@@ -308,7 +308,12 @@ func _show_title(force_bg: String = "") -> void:
 		title_screen.add_child(col)
 		var hc = HBoxContainer.new()
 		hc.alignment = BoxContainer.ALIGNMENT_CENTER
-		col.add_child(hc)
+		hc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# 줄이 늘어 화면보다 길어지면 아래 단추까지 굴려서 볼 수 있게
+		var ts = ScrollContainer.new()
+		ts.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		ts.add_child(hc)
+		col.add_child(ts)
 		v.custom_minimum_size = Vector2(520, 0)
 		hc.add_child(v)
 	else:
@@ -452,7 +457,7 @@ func _show_title(force_bg: String = "") -> void:
 			continue
 		var card = _faction_card(f)
 		if narrow:
-			card.custom_minimum_size = Vector2(520, 92)
+			card.custom_minimum_size = Vector2(520, 80)
 		grid.add_child(card)
 	if sel_mode == "life":
 		for sc in GameData.life_scenarios:
@@ -467,9 +472,9 @@ func _show_title(force_bg: String = "") -> void:
 	var note = Label.new()
 	note.text = "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.add_theme_color_override("font_color", Color("d8cab0"))
+	note.add_theme_color_override("font_color", Color("fff4d6"))
 	note.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03, 0.9))
-	note.add_theme_constant_override("outline_size", 6 if narrow else 0)
+	note.add_theme_constant_override("outline_size", 3 if narrow else 0)
 	note.add_theme_font_size_override("font_size", 14)
 	v.add_child(note)
 	var eb = Button.new()
