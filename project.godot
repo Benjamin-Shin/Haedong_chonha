@@ -12,6 +12,7 @@ config/features=PackedStringArray("4.3")
 
 GameData="*res://scripts/core/game_data.gd"
 Game="*res://scripts/core/game_state.gd"
+Sfx="*res://scripts/ui/sfx.gd"
 
 [display]
 

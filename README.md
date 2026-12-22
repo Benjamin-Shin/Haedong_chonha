@@ -51,6 +51,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/main.gd` | 화면 구성과 대화 상자 |
+| `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |
 | `tests/` | 스모크 테스트, 밸런스 측정, 화면 캡처 스크립트 |
 
 규칙은 화면과 분리되어 있어서 새 시대를 더할 때는 `data/<시대>/` 폴더를 만들고 엔진 코드는 최소한으로 고칩니다.
