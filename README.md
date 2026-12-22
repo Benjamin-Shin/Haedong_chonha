@@ -71,4 +71,13 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 
 ## 글꼴
 
-`assets/fonts/`의 나눔고딕과 고운바탕은 SIL Open Font License 1.1을 따릅니다 (같은 폴더의 OFL 파일).
+| 파일 | 쓰는 곳 |
+| --- | --- |
+| `NotoSansKR-Medium.ttf` | 본문 (본고딕) |
+| `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자 9,944자. Noto Sans TC·JP·SC에서 뽑아 합친 파일 |
+| `GowunBatang-Bold.ttf` | 제목, 나라·성·인물 이름 (고운바탕) |
+| `NanumGothic-Bold.ttf` | 지도 위 병력 숫자 (나눔고딕) |
+
+`assets/fonts/`의 글꼴은 모두 SIL Open Font License 1.1을 따릅니다 (같은 폴더의 OFL 파일). 게임에 넣어 팔 수 있지만, 글꼴 파일만 따로 팔 수는 없습니다.
+
+본문 글꼴은 `scripts/ui/ui_theme.gd`의 `body_font()`와 `project.godot`의 `theme/custom_font`에서 바꿉니다. 화면은 1600×900 기준으로 그리고 창 크기에 맞춰 글자와 함께 커집니다 (`window/stretch`).
