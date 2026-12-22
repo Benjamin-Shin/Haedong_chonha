@@ -1,0 +1,46 @@
+{
+ "_note": "가상 시작 판도. 삼국이 일본열도에 속국을 두었다는 것은 사료로 입증된 사실이 아니다. 북한 학자 김석형의 분국설(1963)에서 착상했지만 그 설을 그대로 옮긴 것은 아니다. 쓰쿠시와 신라는 527년 이와이의 난이 실마리이고, 기비-백제와 이즈모-고구려는 게임용으로 정한 짝이다.",
+ "owners": {"tsukushi": "tsukushi_k", "kibi": "kibi_k", "izumo": "izumo_k"},
+ "factions": [
+  {"id": "wa", "name": "야마토", "gold": 1200, "food": 9000, "desc": "긴메이 천황의 야마토 정권. 서쪽의 세력들이 바다 건너 나라를 섬겨 홀로 남았다."},
+  {"id": "tsukushi_k", "name": "쓰쿠시", "color": "#e0935a", "aggression": 0.2, "capital": "tsukushi", "gold": 800, "food": 6000, "playable": false, "external": true, "difficulty": "어려움", "desc": "규슈 북부의 호족 세력. 신라에 조공한다. (가상)", "spawn_only": false, "playable_eras": []},
+  {"id": "kibi_k", "name": "기비", "color": "#a9b84a", "aggression": 0.2, "capital": "kibi", "gold": 800, "food": 6000, "playable": false, "external": true, "difficulty": "어려움", "desc": "세토 내해의 호족 세력. 백제에 조공한다. (가상)", "spawn_only": false, "playable_eras": []},
+  {"id": "izumo_k", "name": "이즈모", "color": "#5aa7b8", "aggression": 0.2, "capital": "izumo", "gold": 700, "food": 5500, "playable": false, "external": true, "difficulty": "어려움", "desc": "동해에 접한 호족 세력. 고구려에 조공한다. (가상)", "spawn_only": false, "playable_eras": []}
+ ],
+ "relations": [
+  {"a": "silla", "b": "tsukushi_k", "value": 50, "allied": false},
+  {"a": "baekje", "b": "kibi_k", "value": 50, "allied": false},
+  {"a": "goguryeo", "b": "izumo_k", "value": 50, "allied": false},
+  {"a": "wa", "b": "tsukushi_k", "value": -10, "allied": false},
+  {"a": "wa", "b": "kibi_k", "value": 0, "allied": false},
+  {"a": "wa", "b": "izumo_k", "value": 0, "allied": false}
+ ],
+ "vassals": [
+  {"vassal": "tsukushi_k", "to": "silla"},
+  {"vassal": "kibi_k", "to": "baekje"},
+  {"vassal": "izumo_k", "to": "goguryeo"}
+ ],
+ "rules": {
+  "peace": [
+   {"_doc": "긴메이 재위(571년까지) 동안 야마토는 먼저 쳐 나가지 않는다. 시작하자마자 이웃을 모두 삼키지 않게 하는 게임용 규칙", "a": "wa", "b": "*", "until": 571}
+  ],
+  "sea_raid": {"factions": ["wa", "tsukushi_k", "kibi_k", "izumo_k"], "troops": 8000, "cooldown": 12, "gold": 300, "food": 1500, "rally": 0.4}
+ },
+ "clans": [
+  {"id": "tsukushi_kimi", "name": "쓰쿠시노 기미씨", "desc": "규슈 북부의 호족. 527년 난을 일으킨 이와이의 집안", "sources": ["일본서기 게이타이 21년"], "surname": "쓰쿠시노 ", "name_style": "jp"},
+  {"id": "kibi_omi", "name": "기비노 오미씨", "desc": "기비 지방의 호족", "sources": [], "surname": "기비노 ", "name_style": "jp"},
+  {"id": "izumo_omi", "name": "이즈모노 오미씨", "desc": "이즈모 지방의 호족", "sources": [], "surname": "이즈모노 ", "name_style": "jp"}
+ ],
+ "people": [
+  {"id": "w34", "faction": "tsukushi_k", "clan": "tsukushi_kimi"},
+  {"id": "v01", "name": "쓰쿠시노 기미 구즈코", "gender": "m", "clan": "tsukushi_kimi", "father": null, "faction": "tsukushi_k", "home": "tsukushi", "stats": {"lead": 60, "war": 56, "int": 64, "pol": 62, "cha": 64}, "appear": 520, "death": 575, "ruler": true, "royal": true, "unnamed": false, "historical_violent_death": null, "approx_years": true, "portrait": null, "sources": ["일본서기 게이타이 22년"], "bio": "527년 야마토에 맞섰던 이와이의 아들. 실제 역사에서는 아버지가 죽은 뒤 땅을 바쳐 죄를 면했다. 이 세계에서는 신라의 힘을 빌려 쓰쿠시를 지켰다."},
+  {"id": "v02", "name": "기비의 수장", "gender": "m", "clan": "kibi_omi", "father": null, "faction": "kibi_k", "home": "kibi", "stats": {"lead": 60, "war": 58, "int": 58, "pol": 62, "cha": 60}, "appear": 520, "death": 580, "ruler": true, "royal": true, "unnamed": true, "historical_violent_death": null, "approx_years": true, "portrait": null, "sources": [], "bio": "이름이 전하지 않는 기비의 수장. 이 세계에서는 백제를 섬긴다."},
+  {"id": "v03", "name": "이즈모의 수장", "gender": "m", "clan": "izumo_omi", "father": null, "faction": "izumo_k", "home": "izumo", "stats": {"lead": 58, "war": 54, "int": 62, "pol": 62, "cha": 66}, "appear": 520, "death": 580, "ruler": true, "royal": true, "unnamed": true, "historical_violent_death": null, "approx_years": true, "portrait": null, "sources": [], "bio": "이름이 전하지 않는 이즈모의 수장. 이 세계에서는 고구려를 섬긴다."}
+ ],
+ "scripts": [
+  {"id": "intro_variant", "title": "가상 시작: 바다 건너의 속국", "lines": [
+   {"who": "narr", "text": "이 판은 실제 역사가 아니라 가상의 판도에서 시작합니다. 쓰쿠시는 신라에, 기비는 백제에, 이즈모는 고구려에 해마다 조공하고, 야마토만 홀로 서 있습니다."},
+   {"who": "narr", "text": "실제로는 삼국이 일본열도에 속국을 두었다는 확실한 기록이 없습니다. 다만 527년 규슈의 이와이가 신라와 손잡고 야마토에 맞섰다는 이야기가 일본서기에 전합니다."}
+  ], "sources": ["일본서기 게이타이 21년", "김석형, 삼한 삼국의 일본 렬도 내 분국들에 대하여 (1963)"]}
+ ]
+}
