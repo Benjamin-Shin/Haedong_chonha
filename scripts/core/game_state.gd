@@ -1163,25 +1163,47 @@ func _pay_salaries() -> void:
 func age(g: Dictionary) -> int:
 	return year() - (int(g["a"]) - 20)
 
-## 한 성이 나라 창고에 보태는 몫: 계절마다 금, 가을에 거두는 군량, 계절마다 먹는 군량
+## 한 성이 나라 창고에 보태는 몫. 민심이 높을수록 잘 걷힌다.
+## market: 계절마다 장터 세금 (상업, 무역항이면 더) · tax: 봄에 한꺼번에 걷는 세금 (농토와 인구)
+## harvest: 가을 추수 군량 (농업) · eat: 병사가 계절마다 먹는 군량
+const MARKET_RATE := 0.1
+const TAX_AGRI := 0.25
+const TAX_POP := 0.002
+const HARVEST_RATE := 5.0
+
 func city_income(c: Dictionary) -> Dictionary:
 	var lf: float = 0.5 + c["loy"] / 200.0
-	return {"gold": roundi(c["comm"] * 0.22 * lf * _trade_mult(c)), "harvest": roundi(c["agri"] * 5 * lf), "eat": roundi(c["tr"] / UPKEEP_DIV)}
+	return {"market": roundi(c["comm"] * MARKET_RATE * lf * _trade_mult(c)),
+		"tax": roundi((c["agri"] * TAX_AGRI + c["pop"] * TAX_POP) * lf),
+		"harvest": roundi(c["agri"] * HARVEST_RATE * lf), "eat": roundi(c["tr"] / UPKEEP_DIV)}
 
 func _economy() -> void:
+	var got_tax = 0
+	var got_harvest = 0
 	for c in cities.values():
 		var F: Dictionary = facs[c["f"]]
-		var lf: float = 0.5 + c["loy"] / 200.0
-		F["gold"] += roundi(c["comm"] * 0.22 * lf * _trade_mult(c))
+		# 계절의 살림: 봄에 세금, 가을에 추수, 장터 세금과 군량 소비는 계절마다
+		var inc := city_income(c)
+		F["gold"] += inc["market"]
+		if season() == 0:
+			F["gold"] += inc["tax"]
+			if c["f"] == player:
+				got_tax += inc["tax"]
 		if season() == 2:
-			F["food"] += roundi(c["agri"] * 5 * lf)
-		F["food"] -= roundi(c["tr"] / UPKEEP_DIV)
+			F["food"] += inc["harvest"]
+			if c["f"] == player:
+				got_harvest += inc["harvest"]
+		F["food"] -= inc["eat"]
 		# 인구는 땅(농업)이 먹여 살릴 수 있는 만큼만 는다. 이게 없으면 수백 년 시대에서 인구와 병력이 끝없이 불어난다.
 		if c["pop"] < c["agri"] * POP_PER_AGRI + 10000:
 			c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
 		c["used"] = 0
 		if c["loy"] < 50: c["loy"] += 1
 		if c["loy"] > 80: c["loy"] -= 1
+	if got_tax > 0:
+		add_log("봄 세금으로 금 %d을(를) 거두었다." % got_tax, "good")
+	if got_harvest > 0:
+		add_log("가을 추수로 군량 %d을(를) 거두었다." % got_harvest, "good")
 	for f in facs:
 		var F: Dictionary = facs[f]
 		# 컴퓨터가 움직이는 나라는 쓸 데 없이 창고만 불리지 않는다 (나중에 플레이어가 이어받을 때 수백만 금이 되지 않게)

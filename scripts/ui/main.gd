@@ -745,8 +745,8 @@ func _refresh_side() -> void:
 	# 금과 군량은 나라 창고 하나에 모인다. 이 성이 보태고 먹는 몫과 나라 창고를 함께 보인다
 	var inc: Dictionary = Game.city_income(c)
 	var CF: Dictionary = Game.facs[c["f"]]
-	side_box.add_child(_hint("이 성의 몫: 금 +%d/계절 · 군량 +%d/가을 · 병사가 먹는 군량 -%d/계절\n%s 나라 창고: 금 %d · 군량 %d" % [
-		inc["gold"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
+	side_box.add_child(_hint("이 성의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % [
+		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
 	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))))
 	var gs = Game.gens_in(selected, c["f"])
 	side_low.add_child(_section("장수 %d명" % gs.size()))
