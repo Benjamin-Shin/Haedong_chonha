@@ -4029,6 +4029,517 @@
     "조선왕조실록 고종실록"
    ],
    "note": "본관은 통설"
+  },
+  {
+   "id": "modern.jeonju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "전주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "황실",
+   "clans": {},
+   "pick": false,
+   "desc": "대한제국 황실. 해방 뒤 이승만도 전주 이씨(양녕대군 후손)",
+   "examples": [
+    "고종",
+    "순종",
+    "영친왕 이은",
+    "덕혜옹주",
+    "이승만"
+   ],
+   "sources": [
+    "순종실록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.gyeongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "이회영·이시영 등 6형제가 재산을 팔아 만주로 가 신흥무관학교를 세웠다",
+   "examples": [
+    "이건영",
+    "이석영",
+    "이철영",
+    "이회영",
+    "이시영",
+    "이호영"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.goseong_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "고성",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "안동 임청각의 이상룡. 임시정부 국무령",
+   "examples": [
+    "이상룡"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.haepyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "해평",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "개화·정치 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "윤치호, 윤보선",
+   "examples": [
+    "윤치호",
+    "윤보선"
+   ],
+   "sources": [
+    "윤치호 일기",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.yeoheung_min",
+   "surname": "민",
+   "hanja": "閔",
+   "bon": "여흥",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "척족",
+   "clans": {},
+   "pick": true,
+   "desc": "민영환, 민영익, 민영휘",
+   "examples": [
+    "민영환",
+    "민영익",
+    "민영휘"
+   ],
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.andong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안동",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "김구, 김좌진",
+   "examples": [
+    "김구",
+    "김좌진"
+   ],
+   "sources": [
+    "백범일지",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.sunheung_an",
+   "surname": "안",
+   "hanja": "安",
+   "bon": "순흥",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "안중근, 안창호",
+   "examples": [
+    "안중근",
+    "안창호"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.ubong_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "우봉",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "친일",
+   "clans": {},
+   "pick": false,
+   "desc": "을사오적 이완용",
+   "examples": [
+    "이완용"
+   ],
+   "sources": [
+    "친일인명사전",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.goryeong_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "고령",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "신채호, 신규식",
+   "examples": [
+    "신채호",
+    "신규식"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.namyang_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "남양",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "봉오동 전투의 홍범도",
+   "examples": [
+    "홍범도"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.pyeongsan_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "정치",
+   "clans": {},
+   "pick": true,
+   "desc": "신익희",
+   "examples": [
+    "신익희"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.cheongju_han",
+   "surname": "한",
+   "hanja": "韓",
+   "bon": "청주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "한용운",
+   "examples": [
+    "한용운"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.miryang_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "밀양",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "박은식",
+   "examples": [
+    "박은식"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.papyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "파평",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "윤봉길",
+   "examples": [
+    "윤봉길"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.gimhae_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "김해",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "김원봉",
+   "examples": [
+    "김원봉",
+    "김대중"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "한국에서 가장 큰 본관"
+  },
+  {
+   "id": "modern.goheung_ryu",
+   "surname": "류",
+   "hanja": "柳",
+   "bon": "고흥",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "유관순",
+   "examples": [
+    "유관순"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.bannam_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "반남",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "개화·친일",
+   "clans": {},
+   "pick": true,
+   "desc": "박영효",
+   "examples": [
+    "박영효"
+   ],
+   "sources": [
+    "친일인명사전",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.goryeong_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "고령",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "박정희",
+   "examples": [
+    "박정희"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gimnyeong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "김녕",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "김영삼",
+   "examples": [
+    "김영삼"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.jeonju_kim_il",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "전주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "북한 지도자",
+   "clans": {},
+   "pick": false,
+   "desc": "김일성 일가. 북한 세습 권력",
+   "examples": [
+    "김일성",
+    "김정일"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "본관은 북한 공식 서술 기준"
   }
  ]
 }

@@ -1,0 +1,526 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "contemporary_001",
+   "name": "장덕수",
+   "hanja": "張德秀",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1947,
+   "role": "한국민주당. 암살됨",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_002",
+   "name": "신익희",
+   "hanja": "申翼熙",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.pyeongsan_sin",
+   "year": 1956,
+   "role": "국회의장. 대통령 선거 중 급서",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_003",
+   "name": "조봉암",
+   "hanja": "曺奉岩",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1959,
+   "role": "진보당. 사형",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_004",
+   "name": "이기붕",
+   "hanja": "李起鵬",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "부통령 당선. 4·19 뒤 자살",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_005",
+   "name": "조병옥",
+   "hanja": "趙炳玉",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "민주당 대통령 후보",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_006",
+   "name": "김주열",
+   "hanja": "金朱烈",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "3·15 마산 의거 희생자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_007",
+   "name": "장면",
+   "hanja": "張勉",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "제2공화국 국무총리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_008",
+   "name": "윤보선",
+   "hanja": "尹潽善",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.haepyeong_yun",
+   "year": 1960,
+   "role": "제4대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_009",
+   "name": "박정희",
+   "hanja": "朴正熙",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.goryeong_park",
+   "year": 1961,
+   "role": "5·16 군사정변. 제5–9대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_010",
+   "name": "육영수",
+   "hanja": "陸英修",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1974,
+   "role": "박정희의 아내. 피격되어 죽음",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_011",
+   "name": "김종필",
+   "hanja": "金鍾泌",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1961,
+   "role": "5·16 주도. 국무총리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_012",
+   "name": "장준하",
+   "hanja": "張俊河",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "사상계. 민주화 운동",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_013",
+   "name": "함석헌",
+   "hanja": "咸錫憲",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "씨알의 소리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_014",
+   "name": "전태일",
+   "hanja": "全泰壹",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "근로기준법 준수를 외치며 분신",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_015",
+   "name": "문익환",
+   "hanja": "文益煥",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1989,
+   "role": "목사. 방북",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_016",
+   "name": "최규하",
+   "hanja": "崔圭夏",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1979,
+   "role": "제10대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_017",
+   "name": "전두환",
+   "hanja": "全斗煥",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1980,
+   "role": "12·12 군사반란. 제11–12대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_018",
+   "name": "노태우",
+   "hanja": "盧泰愚",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1988,
+   "role": "제13대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_019",
+   "name": "김영삼",
+   "hanja": "金泳三",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.gimnyeong_kim",
+   "year": 1993,
+   "role": "제14대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_020",
+   "name": "김대중",
+   "hanja": "金大中",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.gimhae_kim",
+   "year": 1998,
+   "role": "제15대 대통령. 노벨 평화상",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_021",
+   "name": "노무현",
+   "hanja": "盧武鉉",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 2003,
+   "role": "제16대 대통령",
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "contemporary_022",
+   "name": "박종철",
+   "hanja": "朴鍾哲",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1987,
+   "role": "고문으로 숨진 대학생",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_023",
+   "name": "이한열",
+   "hanja": "李韓烈",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1987,
+   "role": "최루탄에 맞아 숨진 대학생",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_024",
+   "name": "백선엽",
+   "hanja": "白善燁",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "6·25 전쟁의 장군",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "친일인명사전에 올라 있다"
+  },
+  {
+   "id": "contemporary_025",
+   "name": "김창룡",
+   "hanja": "金昌龍",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "특무대장. 암살됨",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_026",
+   "name": "정주영",
+   "hanja": "鄭周永",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "현대그룹 창업자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_027",
+   "name": "이병철",
+   "hanja": "李秉喆",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "삼성그룹 창업자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_028",
+   "name": "김수환",
+   "hanja": "金壽煥",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1969,
+   "role": "한국 최초의 추기경",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_029",
+   "name": "성철",
+   "hanja": "性徹",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1981,
+   "role": "조계종 종정",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_030",
+   "name": "법정",
+   "hanja": "法頂",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1976,
+   "role": "수필 무소유",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_031",
+   "name": "백남준",
+   "hanja": "白南準",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1984,
+   "role": "비디오 아트",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_032",
+   "name": "박경리",
+   "hanja": "朴景利",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1994,
+   "role": "토지",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_033",
+   "name": "김수영",
+   "hanja": "金洙暎",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "시인. 풀",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_034",
+   "name": "윤이상",
+   "hanja": "尹伊桑",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1967,
+   "role": "작곡가. 동백림 사건",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_035",
+   "name": "우장춘",
+   "hanja": "禹長春",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "육종학자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_036",
+   "name": "이휘소",
+   "hanja": "李輝昭",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "입자물리학자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_037",
+   "name": "김일성",
+   "hanja": "金日成",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": "modern.jeonju_kim_il",
+   "year": 1948,
+   "role": "북한 지도자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_038",
+   "name": "김정일",
+   "hanja": "金正日",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": "modern.jeonju_kim_il",
+   "year": 1994,
+   "role": "북한 지도자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_039",
+   "name": "김두봉",
+   "hanja": "金枓奉",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1948,
+   "role": "조선신민당. 북한 최고인민회의 상임위원장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_040",
+   "name": "허가이",
+   "hanja": "許哥而",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "소련계 북한 정치인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  }
+ ]
+}
