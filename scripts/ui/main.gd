@@ -605,7 +605,7 @@ func _pick_clan(fid: String) -> Array:
 		return []
 	# 그 나라·시대에 기록된 성씨 (data/world/surnames.json). 기록이 없는 세력은 흔한 성씨에서 고른다.
 	var opts: Array = GameData.surnames_for(fid)
-	var note: String = "%s에 기록된 성씨입니다." % Game.fname(fid)
+	var note: String = "%s에 기록된 성씨입니다." % GameData.faction_def(fid)["name"]
 	if opts.is_empty():
 		note = ""
 		opts = ["김", "이", "박", "최", "정", "장", "윤", "한", "신", "오", "조", "임", "강", "송"].map(func(x): return {"surname": x, "label": x})
