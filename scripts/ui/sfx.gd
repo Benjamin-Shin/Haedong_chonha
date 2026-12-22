@@ -7,7 +7,7 @@ const DIR := "res://assets/sfx/"
 const LIST := "res://data/sounds.json"
 const SETTINGS := "user://settings.cfg"
 const BUS := "Effects"
-const BUS_MUSIC := "Music"     # 배경 음악을 넣을 때 쓸 자리. 지금은 비어 있다
+const BUS_MUSIC := "Music"     # 배경 음악 (bgm.gd)
 const VOICES := 12
 const DEFAULT_VOLUME := 0.8
 
@@ -16,7 +16,7 @@ const HERO := {
 	"train": "train", "socialize": "hire", "child": "birth", "feast": "hire", "duty": "march", "remonstrate": "page",
 	"faction": "market", "usurp": "horn", "leave": "page", "serve": "stamp", "wander": "march", "trade": "market",
 	"donate": "market", "craft": "wall", "farm": "farm", "enlist": "recruit", "become_merchant": "market",
-	"labor": "farm", "freedom": "birth", "flee": "march",
+	"labor": "farm", "teach": "page", "freedom": "birth", "flee": "march",
 }
 
 var groups: Array = []
@@ -223,23 +223,23 @@ func save_settings() -> void:
 	cf.load(SETTINGS)
 	cf.set_value("sound", "effects", volume)
 	cf.set_value("sound", "effects_muted", muted)
+	cf.set_value("sound", "music", Bgm.volume)
+	cf.set_value("sound", "music_muted", Bgm.muted)
 	cf.save(SETTINGS)
 
 
-## 소리 설정 창의 내용: 음량, 끄기, 소리마다 듣기 단추.
-func settings_panel() -> Control:
-	var box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
+## 음량 한 줄: 이름, 막대, 퍼센트, 끄기. target은 Sfx나 Bgm.
+func _volume_row(title: String, target: Node) -> HBoxContainer:
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
-	box.add_child(row)
 	var l = Label.new()
-	l.text = "효과음"
+	l.text = title
+	l.custom_minimum_size = Vector2(76, 0)
 	row.add_child(l)
 	var s = HSlider.new()
 	s.max_value = 100
 	s.step = 5
-	s.value = roundi(volume * 100)
+	s.value = roundi(target.volume * 100)
 	s.custom_minimum_size = Vector2(260, 28)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(s)
@@ -248,18 +248,49 @@ func settings_panel() -> Control:
 	pct.custom_minimum_size = Vector2(52, 0)
 	row.add_child(pct)
 	var m = CheckBox.new()
-	m.text = "꺼짐" if muted else "끄기"
-	m.button_pressed = muted
+	m.text = "꺼짐" if target.muted else "끄기"
+	m.button_pressed = target.muted
 	row.add_child(m)
 	s.value_changed.connect(func(v):
 		pct.text = "%d%%" % int(v)
-		set_volume(v / 100.0))
-	s.drag_ended.connect(func(_c): play("city"))
+		target.set_volume(v / 100.0))
+	if target == self:
+		s.drag_ended.connect(func(_c): play("city"))
 	m.toggled.connect(func(on):
 		m.text = "꺼짐" if on else "끄기"
-		set_muted(on))
+		target.set_muted(on))
+	return row
+
+
+## 소리 설정 창의 내용: 효과음과 배경 음악 음량, 지금 나오는 곡, 소리마다 듣기 단추.
+func settings_panel() -> Control:
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	box.add_child(_volume_row("효과음", self))
+	var music = _volume_row("배경 음악", Bgm)
+	box.add_child(music)
+	var st = Label.new()
+	st.text = Bgm.status()
+	st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	st.custom_minimum_size = Vector2(620, 0)
+	st.add_theme_font_size_override("font_size", 14)
+	box.add_child(st)
+	var nx = Button.new()
+	nx.text = "다음 곡"
+	nx.disabled = Bgm.key == ""
+	nx.pressed.connect(func():
+		Bgm.next()
+		st.text = Bgm.status())
+	music.add_child(nx)
+	var tick = Timer.new()     # 창을 열어 둔 사이 곡이 바뀌면 이름도 바꾼다
+	tick.wait_time = 0.5
+	tick.autostart = true
+	tick.timeout.connect(func():
+		st.text = Bgm.status()
+		nx.disabled = Bgm.key == "")
+	box.add_child(tick)
 	var scroll = ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(620, 400)
+	scroll.custom_minimum_size = Vector2(620, 350)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
 	var list = VBoxContainer.new()

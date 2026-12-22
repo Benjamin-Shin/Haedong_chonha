@@ -267,6 +267,7 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 
 
 func _show_title(force_bg: String = "") -> void:
+	Bgm.scene("title")
 	hud.visible = false
 	title_screen.visible = true
 	for ch in title_screen.get_children():
@@ -662,6 +663,7 @@ func _pick_list(title: String, text: String, options: Array) -> int:
 
 
 func _enter_game() -> void:
+	Bgm.scene("game")
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
@@ -1207,8 +1209,10 @@ func _show_battle(res: Dictionary) -> void:
 		wrap.add_child(body)
 		body = wrap
 	Sfx.battle(res, Game.player)
+	Bgm.scene("battle")
 	await _wait(_dialog(Game.cities[res["tgt"]]["name"] + " 공방전", body))
 	Sfx.hush()
+	Bgm.scene("game")
 
 
 # ───────────── 상단 버튼 ─────────────
