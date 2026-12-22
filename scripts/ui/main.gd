@@ -809,6 +809,9 @@ func _refresh_side() -> void:
 			_refresh())
 		side_box.add_child(tb)
 	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))))
+	var site: String = GameData.site_text(selected)
+	if site != "":
+		side_box.add_child(_hint(site))
 	var gs = Game.gens_in(selected, c["f"])
 	side_low.add_child(_section("장수 %d명" % gs.size()))
 	for g in gs:

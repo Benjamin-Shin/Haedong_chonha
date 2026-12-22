@@ -22,6 +22,9 @@
 - `data/world/geo.json`: 모든 시대가 함께 쓰는 지형. 시대 팩의 `map.json`에 같은 키가 있으면 그 시대만 덮어쓴다.
 - 도시의 `region`: peninsula, manchuria, china, japan, steppe. 중국·일본 확장팩에서 쓴다.
 
+- 도시의 `site`, `site_certainty`, `sources`(선택): 성터의 오늘날 위치, 확실한 정도, 근거. 성 패널에 보인다. `likely`(학계에서 유력하게 보는 자리), `area`(일대로만 짐작), `site_only`(성터는 확인되지만 옛 이름을 모름).
+- 저장한 뒤에 지도에 더해진 성은 불러올 때 가장 가까운 성의 주인이 갖는다 (Game._add_new_cities).
+
 ## 시대 (`era.json`)
 
 | 필드 | 뜻 |
