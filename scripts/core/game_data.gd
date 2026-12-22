@@ -43,6 +43,7 @@ var city_pos: Dictionary = {}   # city id -> Vector2 (지도 좌표)
 var edge_terrain: Dictionary = {}   # "a|b" -> {river: 강 이름 또는 "", pass: 산맥 이름 또는 "", at: 지도 좌표(건너는 곳)}
 
 var _geo: Dictionary = {}
+var _villages: Dictionary = {}  # 군락인 도시 id -> true
 
 
 func _init() -> void:
@@ -92,7 +93,10 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 	adj.clear()
 	sea.clear()
 	city_pos.clear()
+	_villages.clear()
 	for c in map["cities"]:
+		if c.get("kind", "") == "village":
+			_villages[c["id"]] = true
 		adj[c["id"]] = []
 		city_pos[c["id"]] = project(c["lon"], c["lat"])
 	for e in map["edges"]:
@@ -127,6 +131,8 @@ func _apply_variant(dir: String) -> void:
 		scripts[sc["id"]] = [sc]
 	var rules: Dictionary = era.get("rules", {})
 	rules.merge(d.get("rules", {}), true)
+	for k in d.get("rules_add", {}):
+		rules[k] = rules.get(k, []) + d["rules_add"][k]
 	era["rules"] = rules
 	start_vassals = d.get("vassals", [])
 
@@ -331,6 +337,11 @@ func surname_def(id) -> Dictionary:
 func project(lon: float, lat: float) -> Vector2:
 	var p: Dictionary = map["projection"]
 	return Vector2((lon - p["lon0"]) * p["sx"], (p["lat0"] - lat) * p["sy"])
+
+
+## 성이 아니라 군락(마을)인 곳인가 (map.json 도시의 kind가 "village")
+func is_village(id: String) -> bool:
+	return _villages.has(id)
 
 
 func faction_def(id: String) -> Dictionary:

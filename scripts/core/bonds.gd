@@ -245,7 +245,7 @@ static func obey_chance(game, id: String) -> int:
 
 
 static func order_ok(game, id: String, kind: String) -> bool:
-	return ORDERS.has(kind) and commands(game, id) and can_meet(game, id) and int(game.cities[game.people[id]["c"]][kind]) < (100 if kind in ["train", "loy"] else 999)
+	return ORDERS.has(kind) and commands(game, id) and can_meet(game, id) and int(game.cities[game.people[id]["c"]][kind]) < (100 if kind in ["train", "loy"] else game.dev_cap(game.people[id]["c"], kind))
 
 
 ## 명령: 성의 명령 횟수와 금을 쓰지 않는 작은 일. 맡은 사람의 능력으로 효과가 정해지고, 그 사람의 공적이 된다.
@@ -264,7 +264,10 @@ static func order(game, id: String, kind: String) -> String:
 	var stat: int = g["s"][o[1]]
 	var small: bool = kind in ["train", "loy"]
 	var inc: int = roundi(1 + stat * 0.05) if small else roundi(3 + stat * 0.11 + randf() * 3)
-	c[kind] = mini(100 if small else 999, c[kind] + inc)
+	if small:
+		c[kind] = mini(100, c[kind] + inc)
+	else:
+		game.raise_dev(c, kind, inc)
 	game._gain(g, 3, 0)
 	# 잘하는 일을 맡기면 알아준다고 여긴다
 	var up: int = 3 if stat >= 70 else 1
