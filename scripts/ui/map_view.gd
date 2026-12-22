@@ -54,11 +54,22 @@ func setup(cam: Camera2D) -> void:
 		land_polys.append(_proj(poly))
 	for isle in GameData.map.get("isles", []):
 		land_polys.append(_ellipse(GameData.project(isle[0], isle[1]), isle[2] / 2.0, isle[3] / 2.0))
-	rivers = GameData.map["rivers"].map(func(r): return _smooth(_proj(r), 4))
+	# 지형 자료는 가장 넓은 시대에 맞춰 있으므로, 이 시대의 지도 범위 밖 강과 산은 그리지 않는다
+	_bounds = _map_bounds()
+	var frame := PackedVector2Array([_bounds.position, Vector2(_bounds.end.x, _bounds.position.y), _bounds.end, Vector2(_bounds.position.x, _bounds.end.y)])
+	rivers.clear()
+	for r in GameData.map["rivers"]:
+		rivers.append_array(Geometry2D.intersect_polyline_with_polygon(_smooth(_proj(r), 4), frame))
 	_build_cells()
 	_build_peaks()
 	_build_layers()
 	queue_redraw()
+
+
+## 그리는 범위: 투영 범위에 margin만큼 둘레를 더한다. 육지 자료는 이 폭 안까지만 있다.
+func _map_bounds() -> Rect2:
+	var p: Dictionary = GameData.map["projection"]
+	return Rect2(0, 0, p["width"], p["height"]).grow(p.get("margin", 260))
 
 
 func _proj(points: Array) -> PackedVector2Array:
@@ -148,14 +159,12 @@ func _build_peaks() -> void:
 				if rng.randf() < 0.3:
 					peaks.append([pos + nrm * rng.randf_range(8.0, 14.0) * (1 if rng.randf() < 0.5 else -1), rng.randf_range(4.5, 6.5), rng.randf_range(-0.2, 0.2)])
 				d += rng.randf_range(12.0, 17.0)
+	peaks = peaks.filter(func(x): return _bounds.has_point(x[0]))
 	peaks.sort_custom(func(x, y): return x[0].y < y[0].y)
 
 
 ## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.
 func _build_layers() -> void:
-	var w: float = GameData.map["projection"]["width"]
-	var h: float = GameData.map["projection"]["height"]
-	_bounds = Rect2(-260, -260, w + 520, h + 520)
 	var size = Vector2i(int(_bounds.size.x * MASK_SCALE), int(_bounds.size.y * MASK_SCALE))
 	for ch in get_children():
 		ch.queue_free()
@@ -286,6 +295,8 @@ func _draw() -> void:
 				Color(0.98, 0.92, 0.78), 2.0 / z + 0.5, true)
 	for s in GameData.map["sea_labels"]:
 		var p = GameData.project(s[0], s[1])
+		if not _bounds.has_point(p):
+			continue
 		_spaced(p, s[2], 18, Color(0.82, 0.90, 0.92, 0.55))
 	if Game.cities.is_empty():
 		return
@@ -310,7 +321,10 @@ func _draw() -> void:
 			var t2 = 0.5 + 0.5 * sin(_pulse * 4.0)
 			draw_circle(pos, s * 2.2, Color(1, 0.95, 0.8, 0.10 + 0.08 * t2))
 			draw_arc(pos, s * 1.75, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 2.0 / z + 0.5, true)
-		_draw_castle(pos, s, Game.color_of(c["f"]), is_cap)
+		if GameData.is_village(id):
+			_draw_village(pos, s, Game.color_of(c["f"]), is_cap)
+		else:
+			_draw_castle(pos, s, Game.color_of(c["f"]), is_cap)
 	# 이름을 모두 놓은 뒤 남는 자리에 병력을 적는다. 이름은 성 위에, 막히면 성 아래에 놓는다
 	var below = {}
 	for id in order:
@@ -401,6 +415,36 @@ func _draw_castle(p: Vector2, s: float, col: Color, cap: bool) -> void:
 	var pole = Vector2(p.x + w * 0.42, base.position.y - h * (0.9 if cap else 0.55))
 	draw_line(pole, pole + Vector2(0, h * 0.9), dark, 1.0, true)
 	draw_colored_polygon(PackedVector2Array([pole, pole + Vector2(s * 0.75, s * 0.18), pole + Vector2(0, s * 0.4)]), col.lightened(0.1))
+
+
+## 군락 기호: 풀로 이은 움집 세 채와 나무 울타리. 우두머리 마을은 가운데 집이 높은 다락집이다. 깃발은 세력 색.
+func _draw_village(p: Vector2, s: float, col: Color, cap: bool) -> void:
+	var dark = Color("2a1d12")
+	draw_circle(p + Vector2(0, s * 0.35), s * 1.0, Color(0, 0, 0, 0.24))
+	_draw_hut(p + Vector2(-s * 0.55, s * 0.18), s * 0.62)
+	_draw_hut(p + Vector2(s * 0.55, s * 0.18), s * 0.62)
+	if cap:
+		for x in [-0.3, 0.3]:
+			draw_line(p + Vector2(s * x, 0), p + Vector2(s * x, s * 0.5), dark, maxf(1.0, s * 0.12))
+		_draw_hut(p + Vector2(0, -s * 0.02), s * 0.9)
+	else:
+		_draw_hut(p + Vector2(0, s * 0.42), s * 0.72)
+	for i in 7:
+		var x = p.x + lerpf(-s * 1.0, s * 1.0, i / 6.0)
+		draw_line(Vector2(x, p.y + s * 0.5), Vector2(x, p.y + s * 0.78), Color("6b4a2a"), maxf(0.8, s * 0.09))
+	draw_line(p + Vector2(-s, s * 0.62), p + Vector2(s, s * 0.62), Color("6b4a2a"), maxf(0.7, s * 0.07))
+	var pole = p + Vector2(s * 0.5, -s * (1.35 if cap else 0.85))
+	draw_line(pole, pole + Vector2(0, s * 0.8), dark, 1.0, true)
+	draw_colored_polygon(PackedVector2Array([pole, pole + Vector2(s * 0.7, s * 0.17), pole + Vector2(0, s * 0.38)]), col.lightened(0.1))
+
+## 움집 하나 (p는 지붕 밑변 가운데)
+func _draw_hut(p: Vector2, s: float) -> void:
+	var dark = Color("2a1d12")
+	var roof = PackedVector2Array([p + Vector2(-s * 0.72, 0), p + Vector2(-s * 0.12, -s * 0.8), p + Vector2(s * 0.12, -s * 0.8), p + Vector2(s * 0.72, 0)])
+	draw_rect(Rect2(p.x - s * 0.5, p.y - 0.5, s, s * 0.32), Color("a98a5c"))
+	draw_colored_polygon(roof, Color("c9a35a"))
+	draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[3], roof[0]]), dark, maxf(0.7, s * 0.08), true)
+	draw_rect(Rect2(p.x - s * 0.13, p.y - s * 0.12, s * 0.26, s * 0.44), dark)
 
 
 func _plate_rect(center: Vector2, text: String, size: int, f: Font) -> Rect2:

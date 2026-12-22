@@ -51,7 +51,7 @@ func _ready() -> void:
 	Game.changed.connect(_refresh)
 	Game.battle_ui = _on_battle
 	_build_ui()
-	camera.position = Vector2(560, 380)
+	camera.position = GameData.project(127.2, 39.0)
 	camera.zoom = Vector2(1.2, 1.2)
 	_show_title()
 
@@ -279,7 +279,7 @@ func _show_title(force_bg: String = "") -> void:
 	title_screen.visible = true
 	for ch in title_screen.get_children():
 		ch.queue_free()
-	camera.position = Vector2(560, 400)
+	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
 	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
 	var bgs: Array = Art.pool("ui", "title_bg")
@@ -414,25 +414,6 @@ func _show_title(force_bg: String = "") -> void:
 				_show_title(force_bg if force_bg != "" else bg_path))
 			roster_row.add_child(rb)
 		v.add_child(roster_row)
-	# 시작 판도: 사료를 따른 기본 / 가상 판도. 가상 판도가 있는 시대에만 보인다
-	if GameData.era.has("variants"):
-		var var_row = HBoxContainer.new()
-		var_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		var_row.add_theme_constant_override("separation", 6)
-		for vd in [{"id": "", "name": "사료를 따른 시작", "desc": "실제 역사의 판도에서 시작합니다."}] + GameData.era["variants"]:
-			var vb = Button.new()
-			vb.text = vd["name"]
-			vb.tooltip_text = vd["desc"]
-			vb.toggle_mode = true
-			vb.button_pressed = vd["id"] == GameData.variant
-			vb.add_theme_font_size_override("font_size", 14)
-			vb.pressed.connect(func():
-				if vd["id"] != GameData.variant:
-					GameData.variant = vd["id"]
-					GameData.load_era(sel_era)
-				_show_title(force_bg if force_bg != "" else bg_path))
-			var_row.add_child(vb)
-		v.add_child(var_row)
 	var sub = Label.new()
 	sub.text = GameData.era_def(sel_era).get("tagline", "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -559,6 +540,37 @@ func _faction_card(f: Dictionary) -> Button:
 	return b
 
 
+## 시작 설정: 이 시대에 고를 수 있는 가상 설정(era.json variants의 option)을 켜고 끈다. 없으면 묻지 않는다. 취소하면 false.
+func _pick_options() -> bool:
+	GameData.variant = ""
+	var opts: Array = GameData.era.get("variants", []).filter(func(v): return v.has("option"))
+	if opts.is_empty():
+		return true
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	var checks: Array = []
+	for v in opts:
+		var cb = CheckBox.new()
+		cb.text = v["option"]
+		cb.set_meta("id", v["id"])
+		checks.append(cb)
+		box.add_child(cb)
+		box.add_child(_text("[color=#b9aa92]%s[/color]" % v["desc"]))
+	for cb in checks:
+		# 판도는 한 번에 하나만 켤 수 있다
+		cb.toggled.connect(func(on):
+			if on:
+				for o in checks:
+					if o != cb:
+						o.button_pressed = false)
+	if not await _wait(_dialog("시작 설정", box, "시작", "취소")):
+		return false
+	for cb in checks:
+		if cb.button_pressed:
+			GameData.variant = cb.get_meta("id")
+	return true
+
+
 func _start(fid: String) -> void:
 	var pick: Array = []
 	var fx = "silrok"
@@ -569,6 +581,8 @@ func _start(fid: String) -> void:
 		fx = await _pick_fixity()
 		if fx == "":
 			return
+	if not await _pick_options():
+		return
 	Game.new_game(fid, sel_era)
 	Game.fixity = fx
 	if sel_mode == "clan":
@@ -781,6 +795,8 @@ func _refresh_side() -> void:
 	var sub = Game.fname(c["f"])
 	if not mine:
 		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), Game.bond_label(c["f"])]
+	if GameData.is_village(c["id"]):
+		sub += "  ·  군락"
 	_side_header(c["f"], c["name"], sub)
 	var grid = GridContainer.new()
 	grid.columns = 2
@@ -789,9 +805,9 @@ func _refresh_side() -> void:
 	side_box.add_child(grid)
 	grid.add_child(_stat("troops", "병력", map_view._fmt(c["tr"]), -1, Color("f0b8a0")))
 	grid.add_child(_stat("pop", "인구", map_view._fmt(c["pop"]), -1, Color("e9dcc0")))
-	grid.add_child(_stat("agri", "농업", str(c["agri"]), c["agri"] / 999.0, Color("9cc27a")))
-	grid.add_child(_stat("comm", "상업", str(c["comm"]), c["comm"] / 999.0, Color("e2c06a")))
-	grid.add_child(_stat("def", "성벽", str(c["def"]), c["def"] / 999.0, Color("b9b2a2")))
+	grid.add_child(_stat("agri", "농업", str(c["agri"]), c["agri"] / float(Game.dev_cap(c["id"], "agri")), Color("9cc27a")))
+	grid.add_child(_stat("comm", "상업", str(c["comm"]), c["comm"] / float(Game.dev_cap(c["id"], "comm")), Color("e2c06a")))
+	grid.add_child(_stat("def", "울타리" if GameData.is_village(c["id"]) else "성벽", str(c["def"]), c["def"] / float(Game.dev_cap(c["id"], "def")), Color("b9b2a2")))
 	grid.add_child(_stat("loy", "민심", str(c["loy"]), c["loy"] / 100.0, Color("e58a6e")))
 	grid.add_child(_stat("train", "훈련", str(c["train"]), c["train"] / 100.0, Color("8fb4d8")))
 	if mine:
@@ -799,7 +815,7 @@ func _refresh_side() -> void:
 	# 금과 군량은 나라 창고 하나에 모인다. 이 성이 보태고 먹는 몫과 나라 창고를 함께 보인다
 	var inc: Dictionary = Game.city_income(c)
 	var CF: Dictionary = Game.facs[c["f"]]
-	side_box.add_child(_hint("이 성의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % [
+	side_box.add_child(_hint("이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % ["군락" if GameData.is_village(c["id"]) else "성",
 		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
 	if c.has("store"):
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
@@ -841,7 +857,7 @@ func _refresh_side() -> void:
 	side_box.add_child(_section("명령"))
 	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri"), "farm"), "agri")
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
-	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
+	_cmd("%s\n금 100" % ("울타리" if GameData.is_village(c["id"]) else "성벽"), can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
 	_cmd("징병\n천 명 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
 	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")

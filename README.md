@@ -7,7 +7,7 @@
 ## 현재 상태 (뼈대)
 
 - 시대 시나리오 둘 (시작 화면에서 고름, 시대 계획은 `docs/eras.md`)
-  - 551년 사국시대: 세력 8개, 도시 53개, 실존 인물 296명 (역사서 출처 표기)
+  - 551년 사국시대: 세력 11개, 도시 84곳(한반도·만주에 중국과 일본까지), 실존 인물 322명 (역사서 출처 표기)
   - 698년 남북국시대: 신라·발해, 도시 42개, 인물 194명, 후삼국과 고려 건국, 거란의 발해 원정
 - 시대가 끝나면(통일 또는 마지막 해) 결산 뒤 그 판도와 살아 있는 인물을 안고 다음 시대로 넘어감 (사국 → 남북국)
 - 가문 모드(기본, `docs/clan_mode.md`): 가문을 고르고 그 가문의 한 사람이 주인공. 왕·권신·충신·대신·성주·장수·상인·기술자·평민·하인·노예 가운데 지금 처지에 맞는 일을 계절마다 두 가지 한다. 나라들은 컴퓨터가 움직이고, 목표는 가문을 일으켜 오래 살아남는 것. "나라로 시작"은 나라 하나를 맡는 자유 모드
@@ -74,7 +74,8 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | 파일 | 쓰는 곳 |
 | --- | --- |
 | `NotoSansKR-Medium.ttf` | 본문 (본고딕) |
-| `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자. Noto Sans TC·JP·SC와 Jigmo(CC0)에서 뽑아 합친 파일로, `tools/make_hanja_fallback.py`로 다시 만든다 |
+| `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자 9,944자. Noto Sans TC·JP·SC에서 뽑아 합친 파일 |
+| `HanjaRare-Regular.ttf` | 위 두 글꼴에도 없는 인명 한자. 하나조노 명조에서 뽑은 파일 (`tools/make_rare_hanja.py`) |
 | `GowunBatang-Bold.ttf` | 제목, 나라·성·인물 이름 (고운바탕) |
 | `NanumGothic-Bold.ttf` | 지도 위 병력 숫자 (나눔고딕) |
 
