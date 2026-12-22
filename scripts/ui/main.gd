@@ -1163,7 +1163,13 @@ func _show_battle(res: Dictionary) -> void:
 		Game.fname(res["df"]), Game.people[D["g"]]["name"] if D["g"] != "" else "장수 없음", D["tr"]]
 	for r in res["rounds"]:
 		t += ("[color=#e8b64a]%s[/color]\n" if r["key"] else "%s\n") % r["text"]
-	t += "\n[b]%s[/b]" % (("%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]) if res["win"] else "공격군이 물러났다.")
+	var end := "공격군이 물러났다."
+	if res["win"] and res.get("raid", false):
+		end = "%s의 군사가 %s을(를) 노략질하고 바다로 물러갔다. 금 %d, 군량 %d을(를) 빼앗겼다. 성은 지켰다." % [
+			Game.fname(res["af"]), Game.cities[res["tgt"]]["name"], res["loot"]["gold"], res["loot"]["food"]]
+	elif res["win"]:
+		end = "%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]
+	t += "\n[b]%s[/b]" % end
 	var body: Control = _text(t)
 	var bg = Art.tex("ui/battle_bg.png")
 	if bg != null:

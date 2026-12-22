@@ -17,5 +17,16 @@
  "next_era": "north_south",
  "unify_label": "한반도 통일",
  "goal_text": "한반도의 성을 모두 차지하면 통일입니다.",
+ "rules": {
+  "sea_raid": {
+   "_doc": "왜는 이 시기 한반도에 성을 쥔 적이 없다. 바다를 건너온 군사는 노략질하고 물러가거나 백제·가야를 돕는 원군이었다. 컴퓨터가 움직이는 왜가 바닷길로 한반도 성을 치면 이겨도 성을 갖지 않는다.",
+   "faction": "wa",
+   "troops": 8000,
+   "cooldown": 12,
+   "gold": 300,
+   "food": 1500,
+   "rally": 0.4
+  }
+ },
  "carryover": {}
 }

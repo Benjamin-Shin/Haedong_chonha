@@ -57,9 +57,9 @@ static func _pick_tactic(game, g: String, dg: String, ter: Dictionary) -> String
 
 
 static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
-	var n = int(c["tr"] * 0.7)
+	var full = int(c["tr"] * 0.7)
 	var need = 0.80 - agg * 0.16
-	if n < 3000:
+	if full < 3000:
 		return {}
 	var best = {}
 	for o in foes:
@@ -67,6 +67,13 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 			continue
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
+		# 바다 건너 노략질은 배에 실을 만큼만, 몇 해에 한 번 나선다 (era.json rules.sea_raid)
+		var n: int = full
+		var raid: Dictionary = game.sea_raid(f, c["id"], o["id"])
+		if not raid.is_empty():
+			if not game.raid_ready(raid):
+				continue
+			n = mini(full, int(raid["troops"]))
 		var g: String = game.best_gen(c["id"], f)
 		var dg: String = game.best_gen(o["id"], o["f"])
 		var ter: Dictionary = GameData.terrain(c["id"], o["id"])

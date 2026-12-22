@@ -174,6 +174,20 @@ func dammul_bonus(f: String, cid: String) -> float:
 	var dm: Dictionary = GameData.rule("dammul")
 	return float(dm.get("bonus", 0.0)) if cid in dm.get("targets", []) else 0.0
 
+## 바다 건너 노략질 (era.json rules.sea_raid): 이 길로 나서는 공격이 노략질이면 그 규칙을, 아니면 빈 사전을 돌려준다.
+## 컴퓨터가 움직이는 faction이 바닷길로 한반도 성을 칠 때만 해당한다. 플레이어가 그 나라를 맡으면 적용하지 않는다.
+func sea_raid(af: String, src_id: String, tgt_id: String) -> Dictionary:
+	var r: Dictionary = GameData.rule("sea_raid")
+	if r.is_empty() or r["faction"] != af or (af == player and commands_nation()):
+		return {}
+	if not GameData.sea.has(src_id + "|" + tgt_id) or not tgt_id in GameData.map["peninsula"]:
+		return {}
+	return r
+
+## 노략질은 cooldown 계절에 한 번만 나선다
+func raid_ready(r: Dictionary) -> bool:
+	return t - int(fired.get("sea_raid_t", -9999)) >= int(r["cooldown"])
+
 func allied(a: String, b: String) -> bool:
 	return ally.has(key(a, b))
 
@@ -352,10 +366,16 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	res["A"] = A; res["D"] = D; res["captives"] = []
 	if res["duel"] != null and res["duel"]["kill"]:
 		kill_gen(res["duel"]["lose"], "일기토에서 전사했다")
+	var raid := sea_raid(af, src["id"], tgt["id"])
+	if not raid.is_empty():
+		fired["sea_raid_t"] = t
+	res["raid"] = not raid.is_empty()
 	var g2 = gid if gid != "" and people[gid]["st"] == "act" else ""
 	if gid != "" and people.has(gid):
 		_gain(people[gid], 12 if res["win"] else 3, 6 if res["win"] else 0)
-	if res["win"]:
+	if res["win"] and res["raid"]:
+		_plunder(src, tgt, res, raid)
+	elif res["win"]:
 		var was_cap: bool = facs[df]["cap"] == tgt["id"]
 		tgt["tr"] = roundi(res["at"]); tgt["def"] = roundi(res["def"]); tgt["f"] = af
 		for cv in people.values():
@@ -380,6 +400,25 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		reports.append(res)
 	changed.emit()
 	return res
+
+## 노략질에 성공한 군사는 성을 쥐지 않고 재물을 실어 돌아간다. 성은 주인이 그대로이고 흩어진 수비군 일부가 돌아온다.
+func _plunder(src: Dictionary, tgt: Dictionary, res: Dictionary, r: Dictionary) -> void:
+	var af: String = src["f"]
+	var df: String = tgt["f"]
+	var g: int = mini(int(r["gold"]), maxi(0, facs[df]["gold"]))
+	var fd: int = mini(int(r["food"]), maxi(0, facs[df]["food"]))
+	facs[df]["gold"] -= g; facs[af]["gold"] += g
+	facs[df]["food"] -= fd; facs[af]["food"] += fd
+	src["tr"] += roundi(res["at"])
+	tgt["tr"] = roundi(res["D"]["tr"] * float(r["rally"]))
+	tgt["def"] = roundi(res["def"])
+	tgt["pop"] = roundi(tgt["pop"] * 0.97)
+	tgt["loy"] = maxi(20, tgt["loy"] - 8)
+	res["loot"] = {"gold": g, "food": fd}
+	add_log("%s의 군사가 %s의 %s을(를) 노략질하고 바다로 물러갔다. 금 %d, 군량 %d을(를) 빼앗겼다." % [fname(af), fname(df), tgt["name"], g, fd], "bad" if df == player else "")
+	if df == player:
+		add_chron("%s, 바다를 건너와 %s을(를) 노략질하고 물러가다." % [fname(af), tgt["name"]])
+
 
 func _take_captives(city: Dictionary, af: String, df: String) -> Array:
 	var caught: Array = []
