@@ -15,7 +15,7 @@
 - 시대마다 다른 규칙: 남북국시대는 해상 무역(청해진), 호족 이반(신라 하대), 오랜 평화
 - 플레이어는 한반도 세력(고구려·백제·신라·가야) 중 하나를 고르고, 나머지 세력은 모두 AI
 - 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·항복 권고)
-- 방어전 전투 장면(`docs/defence.md`): 우리 성이 공격받으면 싸움을 이끌 장수와 대비를 고르고, 세 국면마다 명령을 내린다. 주인공이 성주가 아니면 앞장서거나 계책을 건의한다
+- 직접 지휘하는 싸움(`docs/skirmish.md`): 플레이어가 공격하거나 공격받으면 칸 위에서 부대를 움직여 싸운다 (이동, 공격, 책략, 일기토, 성문, 구원군, 후퇴). 자동으로 처리할 수도 있고, 컴퓨터끼리는 늘 자동이다
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 2개(우륵 망명, 나제동맹), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
@@ -34,8 +34,8 @@ godot --headless --path . --script res://tests/smoke_test.gd -- 60
 godot --headless --path . --script res://tests/balance_test.gd -- 6 400 ai
 # 시대 테스트: 남북국시대 시작, 후삼국·고려·거란 원정, 사국 → 남북국 이어하기, 저장
 godot --headless --path . --script res://tests/era_test.gd -- 80
-# 방어전: 명령 방식별 방어 성공률, 병력이 어긋나지 않는지, 가문 모드에서 맡는 몫
-godot --headless --path . --script res://tests/defence_test.gd -- 3
+# 직접 지휘하는 싸움: 모든 길의 전장, 병력 비율별 승률, 행동, 맡는 몫, 턴 멈춤
+godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```
@@ -50,12 +50,12 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `data/era_north_south/` | 남북국시대 시대 팩 |
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
-| `scripts/core/battle.gd` | 공성전 판정 (컴퓨터끼리의 싸움과 플레이어의 공격) |
-| `scripts/core/defence.gd` | 플레이어가 지키는 싸움: 대비, 국면별 명령 |
+| `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
+| `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/main.gd` | 화면 구성과 대화 상자 |
-| `scripts/ui/battle_scene.gd` | 방어전 전투 장면 (`battle_stage.gd` 전장 그림 효과, `battle_field.gd` 전황도) |
+| `scripts/ui/skirmish_scene.gd` | 직접 지휘하는 싸움의 화면 (`skirmish_board.gd` 격자 전장 그림과 연출) |
 | `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |
 | `scripts/ui/bgm.gd` | 배경 음악 (자동 로드 `Bgm`). 곡 넣는 법은 `docs/music.md` |
 | `tests/` | 스모크 테스트, 밸런스 측정, 화면 캡처 스크립트 |

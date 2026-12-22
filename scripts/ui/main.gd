@@ -29,6 +29,7 @@ var selected = ""
 var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
+var auto_battles = false  # 이번 계절의 싸움은 묻지 않고 자동으로 처리한다
 const MAP_ZOOM = 2.6                  # 게임을 시작할 때 도읍을 비추는 배율 (예전 1.8)
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
@@ -46,7 +47,7 @@ func _ready() -> void:
 			selected = ""
 			_refresh())
 	Game.changed.connect(_refresh)
-	Game.defence_ui = _on_attacked
+	Game.battle_ui = _on_battle
 	_build_ui()
 	camera.position = Vector2(560, 380)
 	camera.zoom = Vector2(1.2, 1.2)
@@ -1156,7 +1157,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		tdesc.text = t["desc"] + ("" if tac == "front" else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
 		var p = Battle.odds(Game, {"g": gid_of.call(), "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
 			{"g": dg, "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
-		odds_l.text = "예상 승산 %d%%" % roundi(p * 100)
+		odds_l.text = "자동으로 처리할 때의 승산 %d%%" % roundi(p * 100)
 	var fill_tacs = func(_i = 0):
 		var keep: String = tac_of.call()
 		tacs.clear()
@@ -1176,7 +1177,8 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		return
 	busy = true
 	var res = await Game.attack(src, tgt, gid_of.call(), int(sl[1].value), tac_of.call())
-	await _show_battle(res)
+	if not res.has("seen"):
+		await _show_battle(res)
 	for gid in res["captives"]:
 		var g: Dictionary = Game.people[gid]
 		var is_ruler: bool = Game.facs[res["df"]]["alive"] and Game.facs[res["df"]]["ruler"] == gid
@@ -1208,12 +1210,39 @@ func _move_dialog(src_id: String, dst_id: String) -> void:
 			_do(Game.cmd_move(src, dst, int(sl[1].value), gids), "march")
 
 
-## 컴퓨터 나라가 우리 성을 쳤다 (턴 진행이 여기서 멈춰 기다린다). 전투 장면을 열고 끝나면 닫는다.
-func _on_attacked(d: Defence) -> void:
-	var scene = BattleScene.new(d)
+## 플레이어가 낀 싸움이 벌어졌다 (공격이든 수비든 여기서 멈춰 기다린다).
+## 직접 지휘하면 끝난 Skirmish를, 자동으로 맡기면 null을 돌려준다. ctx = Game._fight가 넘기는 싸움의 사정
+func _on_battle(ctx: Dictionary) -> Variant:
+	if auto_battles and Game.in_turn:
+		return null
+	var A: Dictionary = ctx["A"]
+	var D: Dictionary = ctx["D"]
+	var gname = func(id): return Game.people[id]["name"] if id != "" else "장수 없음"
+	var text = "[b]%s[/b] %s · 병력 %d\n[b]%s[/b] %s · 병력 %d · 성벽 %d\n지형: %s" % [Game.fname(ctx["src"]["f"]), gname.call(A["g"]), A["tr"],
+		Game.fname(ctx["tgt"]["f"]), gname.call(D["g"]), D["tr"], D["def"], Battle.terrain_text(D.get("terrain", {}))]
+	if ctx["role"] == "officer":
+		text += "\n\n%s은(는) 성을 지키는 한 부대를 맡습니다." % Game.people[Game.hero]["name"]
+	var opts = ["직접 싸운다", "자동으로 처리"]
+	if Game.in_turn:
+		opts.append("이번 계절은 모두 자동으로")
+	Sfx.play("horn")
+	var i = await _choose("%s 공방전" % ctx["tgt"]["name"], text, opts)
+	if i != 0:
+		auto_battles = i == 2
+		return null
+	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
+	var scene = SkirmishScene.new(sk)
 	ui.add_child(scene)
+	Bgm.scene("battle")
+	# 가려진 지도는 그리지 않는다
+	map_view.visible = false
+	hud.visible = false
 	await scene.run()
+	map_view.visible = true
+	hud.visible = true
+	Bgm.scene("game")
 	scene.queue_free()
+	return sk
 
 
 func _show_battle(res: Dictionary) -> void:
@@ -1269,6 +1298,7 @@ func _on_end_turn() -> void:
 	if busy or Game.over:
 		return
 	busy = true
+	auto_battles = false
 	mode = ""
 	Sfx.play("turn")
 	_refresh()
