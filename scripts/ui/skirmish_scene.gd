@@ -389,6 +389,8 @@ func _build() -> void:
 	side.add_child(col)
 	col.add_child(_label("%s 공방전" % sk.tgt["name"], 25, Color("f6e7c4"), true))
 	turn_l = _label("", 15, UITheme.GOLD)
+	turn_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 지형 설명이 길면 옆 판이 화면 밖으로 밀려난다
+	turn_l.custom_minimum_size = Vector2(PANEL_W - 40, 0)
 	col.add_child(turn_l)
 	score_l = RichTextLabel.new()
 	score_l.bbcode_enabled = true
