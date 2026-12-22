@@ -156,10 +156,17 @@ static func _spend(game, id: String) -> void:
 	game.people[id]["met_t"] = game.t
 
 
-static func _done(game, msg: String, kind: String = "good") -> String:
+## 기록에는 일어난 일만 남기고, 화면에는 상대의 말(quote)을 앞에 붙여 돌려준다.
+static func _done(game, msg: String, kind: String = "good", quote: String = "") -> String:
+	msg = Offices.josa(msg)
 	game.add_log(msg, kind)
 	game.changed.emit()
-	return msg
+	return msg if quote == "" else quote + "\n" + msg
+
+
+static func _quote(game, id: String, what: String) -> String:
+	var line := Speech.say(game, id, me(game), what)
+	return "" if line == "" else "%s: \"%s\"" % [game.people[id]["name"], line]
 
 
 ## 대화: 매력이 높을수록 빨리 가까워진다. 상대의 속마음을 한마디 듣는다.
@@ -172,28 +179,7 @@ static func talk(game, id: String) -> String:
 	var up: int = 2 + int(game.people[my]["s"][4]) / 25 + randi_range(0, 2)
 	var v := add(game, id, my, up)
 	game.meet(id, "이야기를 나눔")
-	return _done(game, "%s: \"%s\" (친밀도 +%d, %d)" % [g["name"], _line(game, g, v), up, v])
-
-
-static func _line(game, g: Dictionary, v: int) -> String:
-	if v < -20:
-		return "할 말이 없소. 이만 물러가시오."
-	if v < 20:
-		return ["처음 뵙는 것이나 다름없으니, 앞으로 자주 뵙시다.", "이 성의 일은 차차 알게 되실 겁니다.", "바쁘신 분이 어찌 저를 찾으셨습니까."].pick_random()
-	if g["st"] == "free":
-		return "벼슬에 뜻을 접었으나, 그대 같은 사람이라면 생각해 보겠소." if v >= 50 else "초야에 묻혀 사는 것도 나쁘지 않소."
-	if g["st"] == "civ":
-		return "나리 덕에 고을 살기가 나아졌습니다." if v >= 50 else "올해 농사와 장사가 걱정입니다."
-	if game.facs[g["f"]]["ruler"] == g["id"]:
-		return "그대가 있어 마음이 놓이오." if v >= 50 else "나랏일에 힘써 주시오."
-	if int(g["loy"]) < 60:
-		return "그대에게만 말하지만, 요즘 조정이 하는 일은 마음에 들지 않소."
-	if v >= 80:
-		return "어떤 일이든 말씀만 하십시오. 끝까지 함께하겠습니다."
-	if v >= 50:
-		return "우리 사이에 숨길 것이 무엇이 있겠습니까. 도울 일이 있으면 부르십시오."
-	var military: bool = g["s"][0] + g["s"][1] > g["s"][2] + g["s"][3]
-	return "성벽과 병사는 제게 맡겨 두십시오." if military else "고을 살림을 돌볼 사람이 늘 모자랍니다."
+	return _done(game, "%s: \"%s\" (친밀도 +%d, %d)" % [g["name"], Speech.say(game, id, my, Speech.mood(game, g, v)), up, v])
 
 
 ## 이 금액을 주면 오를 친밀도. 이미 가깝거나 관직이 높으면 덜 오른다.
@@ -208,7 +194,7 @@ static func gift(game, id: String, amount: int) -> String:
 	if amount <= 0 or not can_gift(game, id, amount):
 		return ""
 	var up := _give(game, id, amount)
-	return _done(game, "%s에게 금 %d을(를) 주었다. (친밀도 +%d, %d)" % [game.people[id]["name"], amount, up, bond(game, id, me(game))])
+	return _done(game, "%s에게 금 %d을(를) 주었다. (친밀도 +%d, %d)" % [game.people[id]["name"], amount, up, bond(game, id, me(game))], "good", _quote(game, id, "gift"))
 
 
 static func _give(game, id: String, amount: int) -> int:
@@ -260,7 +246,7 @@ static func order(game, id: String, kind: String) -> String:
 	var o: Array = ORDERS[kind]
 	if randi_range(1, 100) > p:
 		var low := add(game, id, my, -2)
-		return _done(game, "%s이(가) %s을(를) 건성으로 넘겼다. (친밀도 -2, %d)" % [g["name"], o[0], low], "bad")
+		return _done(game, "%s이(가) %s을(를) 건성으로 넘겼다. (친밀도 -2, %d)" % [g["name"], o[0], low], "bad", _quote(game, id, "order_bad"))
 	var stat: int = g["s"][o[1]]
 	var small: bool = kind in ["train", "loy"]
 	var inc: int = roundi(1 + stat * 0.05) if small else roundi(3 + stat * 0.11 + randf() * 3)
@@ -272,7 +258,7 @@ static func order(game, id: String, kind: String) -> String:
 	# 잘하는 일을 맡기면 알아준다고 여긴다
 	var up: int = 3 if stat >= 70 else 1
 	var v := add(game, id, my, up)
-	return _done(game, "%s이(가) %s을(를) 맡아 %s %s +%d. (친밀도 +%d, %d)" % [g["name"], o[0], c["name"], o[2], inc, up, v])
+	return _done(game, "%s이(가) %s을(를) 맡아 %s %s +%d. (친밀도 +%d, %d)" % [g["name"], o[0], c["name"], o[2], inc, up, v], "good", _quote(game, id, "order_ok"))
 
 
 ## 가르침을 청할 능력치: 상대가 나보다 8 이상 나은 것 가운데 차이가 가장 큰 것. 없으면 -1.
@@ -295,10 +281,11 @@ static func learn(game, id: String) -> String:
 		return ""
 	var k := learn_stat(game, id)
 	_spend(game, id)
+	var said := _quote(game, id, "learn")
 	var h: Dictionary = game.people[me(game)]
 	h["s"][k] += 1
 	add(game, id, me(game), -2)
-	return _done(game, "%s에게 가르침을 받았다. %s %d (친밀도 -2)" % [game.people[id]["name"], STATS[k], h["s"][k]])
+	return _done(game, "%s에게 가르침을 받았다. %s %d (친밀도 -2)" % [game.people[id]["name"], STATS[k], h["s"][k]], "good", said)
 
 
 ## 추천을 부탁할 수 있는 상대인가: 나보다 관직이 높은 중급 관리 이상. 재야면 벼슬길, 벼슬아치면 공적을 얻는다.
@@ -324,14 +311,15 @@ static func recommend(game, id: String) -> String:
 	var my := me(game)
 	var h: Dictionary = game.people[my]
 	var g: Dictionary = game.people[id]
+	var said := _quote(game, id, "recommend")   # 벼슬을 얻기 전의 처지로 말한다
 	add(game, id, my, -5)
 	if h["st"] == "free":
 		h["st"] = "act"; h["f"] = g["f"]; h["loy"] = 75; h["off"] = maxi(1, int(h["off"]))
 		game.follow_line()
-		return _done(game, "%s의 추천으로 %s에 출사했다. (친밀도 -5)" % [g["name"], game.fname(g["f"])])
+		return _done(game, "%s의 추천으로 %s에 출사했다. (친밀도 -5)" % [g["name"], game.fname(g["f"])], "good", said)
 	var m := randi_range(5, 9)
 	game._gain(h, m, 1)
-	return _done(game, "%s이(가) 조정에 좋은 말을 해 주었다. 공적 +%d (친밀도 -5)" % [g["name"], m])
+	return _done(game, "%s이(가) 조정에 좋은 말을 해 주었다. 공적 +%d (친밀도 -5)" % [g["name"], m], "good", said)
 
 
 ## 재야를 등용할 때 친밀도가 더해 주는 확률.
