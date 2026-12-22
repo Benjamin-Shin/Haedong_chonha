@@ -3,6 +3,7 @@ extends Node2D
 ## 화면 요소는 코드로 만든다. 디자인을 확정하면 .tscn 씬으로 옮겨도 된다.
 
 const PANEL_W := 380
+const SIDE_CARDS := 8                 # 옆 패널에 바로 보이는 인물 카드 수
 const INK := Color("f1e8d8")
 const MUTE := Color("b9aa92")
 const ACC := Color("e0573a")
@@ -832,14 +833,16 @@ func _refresh_side() -> void:
 	if site != "":
 		side_box.add_child(_hint(site))
 	var gs = Game.gens_in(selected, c["f"])
-	side_low.add_child(_section("장수 %d명" % gs.size()))
-	for g in gs:
-		side_low.add_child(_gen_card(g))
 	var fr = Game.free_in(selected)
+	var cid: String = selected
+	var folk: Array = Bonds.people_in(Game, cid)
+	if folk.any(func(g): return Bonds.near(Game, g["id"]) or Bonds.commands(Game, g["id"])):
+		side_box.add_child(_people_button(cid, "성 안 사람들 %d명 · 만남 %d/%d" % [folk.size(), Game.meet_ap, Bonds.MEET_AP]))
+	side_low.add_child(_section("장수 %d명" % gs.size()))
+	_add_cards(gs, cid)
 	if not fr.is_empty():
-		side_low.add_child(_section("재야"))
-		for g in fr:
-			side_low.add_child(_gen_card(g))
+		side_low.add_child(_section("재야 %d명" % fr.size()))
+		_add_cards(fr, cid)
 	if not mine:
 		return
 	var can: bool = c["used"] < Game.max_act(c) and not busy
@@ -858,6 +861,202 @@ func _refresh_side() -> void:
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
 
 
+## 옆 패널의 인물 카드. 사람이 많으면 앞의 몇 명만 보이고 나머지는 성 안 사람들 화면에서 본다. 카드를 누르면 그 사람을 연다.
+func _add_cards(gs: Array, cid: String) -> void:
+	for g in gs.slice(0, SIDE_CARDS):
+		var card := _gen_card(g)
+		if g["id"] != Bonds.me(Game):
+			var id: String = g["id"]
+			card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			card.gui_input.connect(func(e):
+				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not busy:
+					_on_people(cid, id))
+		side_low.add_child(card)
+	if gs.size() > SIDE_CARDS:
+		side_low.add_child(_people_button(cid, "나머지 %d명도 보기" % (gs.size() - SIDE_CARDS)))
+
+
+func _people_button(cid: String, label: String) -> Button:
+	var b = Button.new()
+	b.text = label
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(func(): _on_people(cid))
+	return b
+
+
+## 성 안 사람들: 왼쪽에서 사람을 찾고, 오른쪽에서 대화·금일봉·명령·부탁을 한다.
+func _on_people(cid: String, pick: String = "") -> void:
+	var my := Bonds.me(Game)
+	var root = HBoxContainer.new()
+	root.add_theme_constant_override("separation", 16)
+	var left = VBoxContainer.new()
+	left.custom_minimum_size = Vector2(330, 0)
+	root.add_child(left)
+	var row = HBoxContainer.new()
+	left.add_child(row)
+	var kind = OptionButton.new()
+	for k in ["모두", "벼슬아치", "재야·백성", "우리 가문", "아직 안 만난 사람"]:
+		kind.add_item(k)
+	kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(kind)
+	var order = OptionButton.new()
+	for k in ["친밀도순", "관직순", "능력순", "이름순"]:
+		order.add_item(k)
+	row.add_child(order)
+	var search = LineEdit.new()
+	search.placeholder_text = "이름 찾기"
+	search.clear_button_enabled = true
+	left.add_child(search)
+	var list = ItemList.new()
+	list.custom_minimum_size = Vector2(330, 380)
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(list)
+	var all_btn = Button.new()
+	all_btn.custom_minimum_size = Vector2(0, 38)
+	left.add_child(all_btn)
+	var right = VBoxContainer.new()
+	right.custom_minimum_size = Vector2(500, 500)
+	right.add_theme_constant_override("separation", 8)
+	root.add_child(right)
+	var st = {"id": pick, "msg": ""}
+	var shown: Array = []
+	var fn = {}
+	fn["list"] = func():
+		var q: String = search.text.strip_edges()
+		shown.assign(Bonds.people_in(Game, cid).filter(func(g):
+			if q != "" and not g["name"].contains(q):
+				return false
+			match kind.selected:
+				1: return g["st"] == "act"
+				2: return g["st"] != "act"
+				3: return my != "" and g["clan"] != null and g["clan"] == Game.people[my]["clan"]
+				4: return not Bonds.met_now(Game, g["id"])
+			return true))
+		var score = func(g):
+			match order.selected:
+				1: return Game.pv(g)["off"]
+				2: return g["s"][0] + g["s"][1] + g["s"][2] + g["s"][3] + g["s"][4]
+				3: return 0
+			return Bonds.bond(Game, g["id"], my)
+		var sc = {}
+		for g in shown:
+			sc[g["id"]] = score.call(g)
+		shown.sort_custom(func(a, b): return a["name"] < b["name"] if sc[a["id"]] == sc[b["id"]] else sc[a["id"]] > sc[b["id"]])
+		list.clear()
+		for g in shown:
+			var i: int = list.add_item("%s · %s · %d%s" % [g["name"], Game.role(g), Bonds.bond(Game, g["id"], my), "  ✓" if Bonds.met_now(Game, g["id"]) else ""])
+			if g["id"] == st["id"]:
+				list.select(i)
+				list.ensure_current_is_visible()
+		var who: Array = Bonds.gift_all_targets(Game, cid)
+		var cost: int = who.size() * Bonds.GIFT_ALL
+		all_btn.visible = Bonds.people_in(Game, cid).any(func(g): return Bonds.commands(Game, g["id"]))
+		all_btn.text = "모두에게 금일봉 · %d명 금 %d" % [who.size(), cost] if not who.is_empty() else "이번 계절 금일봉을 모두 돌렸다"
+		all_btn.disabled = who.is_empty() or Bonds.purse(Game)["gold"] < cost
+	fn["detail"] = func():
+		for ch in right.get_children():
+			right.remove_child(ch)
+			ch.queue_free()
+		_people_detail(right, st, func():
+			fn["list"].call()
+			fn["detail"].call())
+	kind.item_selected.connect(func(_i): fn["list"].call())
+	order.item_selected.connect(func(_i): fn["list"].call())
+	search.text_changed.connect(func(_t): fn["list"].call())
+	list.item_selected.connect(func(i):
+		st["id"] = shown[i]["id"]
+		st["msg"] = ""
+		fn["detail"].call())
+	all_btn.pressed.connect(func():
+		st["msg"] = Bonds.gift_all(Game, cid)
+		fn["list"].call()
+		fn["detail"].call())
+	fn["list"].call()
+	if st["id"] == "" and not shown.is_empty():
+		st["id"] = shown[0]["id"]
+		list.select(0)
+	fn["detail"].call()
+	await _wait(_dialog("%s 사람들" % Game.cities[cid]["name"], root, "닫기"))
+	fn.clear()
+	_refresh()
+
+
+## 성 안 사람들 화면의 오른쪽: 고른 사람과 할 수 있는 일. 일을 하면 again으로 화면을 다시 그린다.
+func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> void:
+	var id: String = st["id"]
+	var my := Bonds.me(Game)
+	if id == "" or not Game.people.has(id) or my == "":
+		right.add_child(_wide_hint("왼쪽에서 사람을 고르십시오."))
+		return
+	var g: Dictionary = Game.pv(Game.people[id])
+	var b: int = Bonds.bond(Game, id, my)
+	right.add_child(_gen_card(g))
+	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Game.OFFICES[g["off"]], Game.age(g), g["loy"], g.get("bio", "")]))
+	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), str(b), (b + 100) / 200.0, Color("e58a6e") if b < 0 else GOLD))
+	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
+	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String):
+		var bt = Button.new()
+		bt.text = text
+		bt.tooltip_text = tip
+		bt.disabled = not ok
+		bt.custom_minimum_size = Vector2(0, 36)
+		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bt.add_theme_font_size_override("font_size", 14)
+		bt.pressed.connect(func():
+			st["msg"] = cb.call()
+			again.call())
+		grid.add_child(bt)
+	var make = func() -> GridContainer:
+		var gr = GridContainer.new()
+		gr.columns = 3
+		gr.add_theme_constant_override("h_separation", 6)
+		gr.add_theme_constant_override("v_separation", 6)
+		right.add_child(gr)
+		return gr
+	var near: bool = Bonds.near(Game, id)
+	var cmd: bool = Bonds.commands(Game, id)
+	if not near and not cmd:
+		right.add_child(_wide_hint("다른 성에 있는 사람입니다. 그 성에 가야 만날 수 있습니다."))
+	else:
+		var g1: GridContainer = make.call()
+		if near:
+			act.call(g1, "대화", Bonds.can_talk(Game, id), func(): return Bonds.talk(Game, id), "이야기를 나누며 가까워진다. 매력이 높을수록 잘 통한다")
+			var k: int = Bonds.learn_stat(Game, id)
+			if k >= 0:
+				act.call(g1, "가르침 청하기 · %s" % Bonds.STATS[k], Bonds.can_learn(Game, id), func(): return Bonds.learn(Game, id), "내 %s +1. 친밀도 %d부터" % [Bonds.STATS[k], Bonds.LEARN_BOND])
+			if Bonds.recommender(Game, id):
+				act.call(g1, "추천 부탁", Bonds.can_recommend(Game, id), func(): return Bonds.recommend(Game, id), "벼슬길을 열거나 공적을 얻는다. 친밀도 %d부터" % Bonds.RECOMMEND_BOND)
+		right.add_child(_section("금일봉" if cmd else "선물"))
+		var g2: GridContainer = make.call()
+		for n in Bonds.GIFTS:
+			act.call(g2, "금 %d · 친밀도 +%d" % [n, Bonds.gift_gain(Game, id, n)], Bonds.can_gift(Game, id, n), func(): return Bonds.gift(Game, id, n), "한 계절에 한 번 줄 수 있다")
+		if cmd:
+			right.add_child(_section("명령 · 잘 따를 확률 %d%%" % Bonds.obey_chance(Game, id)))
+			var g3: GridContainer = make.call()
+			for o in Bonds.ORDERS:
+				act.call(g3, Bonds.ORDERS[o][0], Bonds.order_ok(Game, id, o), func(): return Bonds.order(Game, id, o), "%s을(를) 올린다. 이 사람의 %s %d" % [Bonds.ORDERS[o][2], Bonds.STATS[Bonds.ORDERS[o][1]], g["s"][Bonds.ORDERS[o][1]]])
+		var why := ""
+		if Bonds.met_now(Game, id):
+			why = "이번 계절에 이미 만났습니다. 대화·명령·부탁은 한 사람에게 계절마다 한 번입니다."
+		elif Game.meet_ap <= 0:
+			why = "이번 계절에 만날 수 있는 횟수를 다 썼습니다."
+		if why != "":
+			right.add_child(_wide_hint(why))
+	if st["msg"] != "":
+		var l := _wide_hint(st["msg"])
+		l.add_theme_color_override("font_color", GOLD)
+		l.add_theme_font_size_override("font_size", 15)
+		right.add_child(l)
+
+
+## 대화 상자 안의 작은 글. 폭을 정해 두어야 창 높이가 줄 수에 맞는다.
+func _wide_hint(text: String) -> Label:
+	var l := _hint(text)
+	l.custom_minimum_size = Vector2(500, 0)
+	return l
+
+
 ## 가문 모드의 주인공 패널: 신분, 능력, 개인 자원, 이번 계절의 행동.
 func _hero_panel() -> void:
 	if not Game.people.has(Game.hero):
@@ -870,6 +1069,8 @@ func _hero_panel() -> void:
 	var info_l = "관직 %s · 공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Game.OFFICES[g["off"]], g["merit"], Game.MERIT_UP[mini(g["off"], 4)], g["infl"], g["loy"],
 		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 	side_box.add_child(_hint(info_l))
+	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
+		side_box.add_child(_people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP]))
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
 		var b = Button.new()

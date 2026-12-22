@@ -79,6 +79,7 @@ func _reset() -> void:
 	fixity = "silrok"
 	skipping = false
 	dip_used = false
+	meet_ap = Bonds.MEET_AP
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
@@ -367,7 +368,7 @@ func cmd_move(src: Dictionary, dst: Dictionary, n: int, gids: Array) -> String:
 func recruit_chance(f: String, g: Dictionary) -> int:
 	var r: String = facs[f]["ruler"]
 	var cha: int = people[r]["s"][4] if r != "" else 50
-	return clampi(roundi(35 + (cha - 50) * 0.8 + (100 - g["loy"]) * 0.3), 5, 95)
+	return clampi(roundi(35 + (cha - 50) * 0.8 + (100 - g["loy"]) * 0.3) + Bonds.hire_bonus(self, f, g["id"]), 5, 95)
 
 func cmd_hire(c: Dictionary, gid: String) -> String:
 	var g: Dictionary = people[gid]
@@ -598,6 +599,7 @@ const SALARY := [0, 30, 60, 120, 200, 0]       # 녹봉: 관직마다 계절마�
 const GOVERNOR_PAY := 40                     # 성주가 더 받는 몫
 const CLASSES := {"noble": "귀족", "commoner": "평민", "merchant": "상인", "artisan": "기술자", "servant": "하인", "slave": "노예"}
 var hero_ap = 0
+var meet_ap = Bonds.MEET_AP                  # 이번 계절에 사람을 만날 수 있는 남은 횟수 (bonds.gd)
 var start_t = 0                              # 가문 모드를 시작한 해 (이어 온 해 = 지금 해 - 이 값)
 var best_prestige = 0
 
@@ -1003,6 +1005,7 @@ func line_head() -> String:
 						h = g["id"]
 		if h != "":
 			var old: String = people[hero]["name"] if people.has(hero) else ""
+			Bonds.inherit(self, hero, h)
 			hero = h
 			pv(people[h])
 			add_chron("%s의 뒤를 %s이(가) 잇다." % [old, people[h]["name"]], "turn")
@@ -1343,6 +1346,7 @@ func end_turn() -> void:
 		return
 	t += 1
 	hero_ap = HERO_AP
+	meet_ap = Bonds.MEET_AP
 	_economy()
 	_pay_salaries()
 	_drift_relations()
@@ -1605,6 +1609,7 @@ func _yearly() -> void:
 	_vassals()
 	_unrest()
 	_promotions()
+	Bonds.yearly(self)
 
 
 ## 지도 밖 본국을 둔 세력(중원 왕조, 돌궐)은 해마다 본국에서 병력과 물자가 온다.
@@ -2264,9 +2269,12 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 				g["f"] = pf2; g["royal"] = pg["royal"]
 				if pg["st"] != "wait":
 					g["loy"] = int(pg["loy"])
+				if pg.has("bond"):
+					g["bond"] = pg["bond"].duplicate()
 		elif pg["st"] == "act" and int(pg["d"]) > start_year and facs.has(pf2) and facs[pf2]["alive"]:
 			# 이 시대 명단에는 없지만 아직 살아 있는 인물은 그대로 데려온다
 			var g2: Dictionary = pg.duplicate(true)
+			g2.erase("met_t"); g2.erase("gift_t")
 			g2["f"] = pf2
 			if not cities.has(g2["home"]):
 				g2["home"] = capital(pf2)
@@ -2690,7 +2698,7 @@ const SAVE_PATH := "user://save_slot1.json"
 
 func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
-		"start_t": start_t, "hero_ap": hero_ap, "best_prestige": best_prestige, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
+		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "best_prestige": best_prestige, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
@@ -2716,7 +2724,7 @@ func load_game() -> bool:
 	heir_n = int(data.get("heir_n", 0))
 	mode = data.get("mode", "nation"); lead = data.get("lead", ""); hero = data.get("hero", "")
 	over_reason = data.get("over_reason", "")
-	start_t = int(data.get("start_t", 0)); hero_ap = int(data.get("hero_ap", HERO_AP)); best_prestige = int(data.get("best_prestige", 0))
+	start_t = int(data.get("start_t", 0)); hero_ap = int(data.get("hero_ap", HERO_AP)); meet_ap = int(data.get("meet_ap", Bonds.MEET_AP)); best_prestige = int(data.get("best_prestige", 0))
 	for c in data.get("custom_clans", []):
 		GameData.clans[c["id"]] = c
 	start_year = int(data.get("start_year", GameData.era["start_year"]))
@@ -2760,8 +2768,10 @@ func _fix_ints() -> void:
 		F["gold"] = int(F["gold"]); F["food"] = int(F["food"])
 	for g in people.values():
 		g["s"] = g["s"].map(func(v): return int(v))
-		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "child_t"]:
+		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "child_t", "met_t", "gift_t"]:
 			if g.has(k):
 				g[k] = int(g[k])
+		for o in g.get("bond", {}):
+			g["bond"][o] = int(g["bond"][o])
 	for k in rel:
 		rel[k] = int(rel[k])
