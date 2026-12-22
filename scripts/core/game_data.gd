@@ -25,6 +25,8 @@ var relations: Array = []
 var map: Dictionary = {}
 var people: Array = []
 var roster := 1                  # 인물 규모 (ROSTER의 열쇠). load_era가 읽을 인물 수를 정한다
+var variant := ""                # 시작 판도 (era.json variants의 id). ""이면 사료를 따른 기본 판도
+var start_vassals: Array = []    # 시작할 때의 속국 [{vassal, to}] (시작 판도에서 온다)
 var forks: Dictionary = {}
 var forced_events: Array = []
 var life_events: Array = []      # 생애 사건 (life_events.json의 events)
@@ -85,6 +87,7 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 	clans.clear()
 	for c in _read(dir + "/clans.json")["clans"]:
 		clans[c["id"]] = c
+	_apply_variant(dir)
 	portraits = _read("res://data/portraits.json")
 	adj.clear()
 	sea.clear()
@@ -99,6 +102,45 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
 	_build_terrain()
+
+
+## 시작 판도(variant)를 시대 팩 위에 덮어쓴다. 이 시대에 없는 판도면 기본 판도로 되돌린다.
+## 세력·인물·가문은 같은 id면 적힌 항목만 바꾸고 없으면 더한다. 규칙은 같은 이름을 통째로 바꾼다.
+func _apply_variant(dir: String) -> void:
+	start_vassals = []
+	var def := {}
+	for v in era.get("variants", []):
+		if v["id"] == variant:
+			def = v
+	if def.is_empty():
+		variant = ""
+		return
+	var d: Dictionary = _read(dir + "/" + def["file"])
+	for c in map["cities"]:
+		c["owner"] = d.get("owners", {}).get(c["id"], c["owner"])
+	_merge_by_id(factions, d.get("factions", []))
+	_merge_by_id(people, d.get("people", []))
+	relations.append_array(d.get("relations", []))
+	for c in d.get("clans", []):
+		clans[c["id"]] = c
+	for sc in d.get("scripts", []):
+		scripts[sc["id"]] = [sc]
+	var rules: Dictionary = era.get("rules", {})
+	rules.merge(d.get("rules", {}), true)
+	era["rules"] = rules
+	start_vassals = d.get("vassals", [])
+
+
+static func _merge_by_id(base: Array, extra: Array) -> void:
+	for x in extra:
+		var hit := false
+		for b in base:
+			if b["id"] == x["id"]:
+				b.merge(x, true)
+				hit = true
+				break
+		if not hit:
+			base.append(x)
 
 
 ## 시대 팩의 더 많은 인물 (people_more.json). 규모가 핵심이거나 파일이 없으면 빈 배열.

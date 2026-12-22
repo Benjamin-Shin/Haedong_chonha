@@ -406,6 +406,25 @@ func _show_title(force_bg: String = "") -> void:
 				_show_title(force_bg if force_bg != "" else bg_path))
 			roster_row.add_child(rb)
 		v.add_child(roster_row)
+	# 시작 판도: 사료를 따른 기본 / 가상 판도. 가상 판도가 있는 시대에만 보인다
+	if GameData.era.has("variants"):
+		var var_row = HBoxContainer.new()
+		var_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		var_row.add_theme_constant_override("separation", 6)
+		for vd in [{"id": "", "name": "사료를 따른 시작", "desc": "실제 역사의 판도에서 시작합니다."}] + GameData.era["variants"]:
+			var vb = Button.new()
+			vb.text = vd["name"]
+			vb.tooltip_text = vd["desc"]
+			vb.toggle_mode = true
+			vb.button_pressed = vd["id"] == GameData.variant
+			vb.add_theme_font_size_override("font_size", 14)
+			vb.pressed.connect(func():
+				if vd["id"] != GameData.variant:
+					GameData.variant = vd["id"]
+					GameData.load_era(sel_era)
+				_show_title(force_bg if force_bg != "" else bg_path))
+			var_row.add_child(vb)
+		v.add_child(var_row)
 	var sub = Label.new()
 	sub.text = GameData.era_def(sel_era).get("tagline", "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -771,7 +790,7 @@ func _refresh_side() -> void:
 	var mine: bool = Game.controlled_cities().any(func(x): return x["id"] == c["id"])
 	var sub = Game.fname(c["f"])
 	if not mine:
-		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), " (동맹)" if Game.allied(Game.player, c["f"]) else ""]
+		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), Game.bond_label(c["f"])]
 	_side_header(c["f"], c["name"], sub)
 	var grid = GridContainer.new()
 	grid.columns = 2
@@ -1149,13 +1168,20 @@ func _on_hire() -> void:
 func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	var src: Dictionary = Game.cities[src_id]
 	var tgt: Dictionary = Game.cities[tgt_id]
-	if Game.allied(Game.player, tgt["f"]):
+	var lord_bond: bool = Game.lord_of(tgt["f"]) == Game.player or Game.lord_of(Game.player) == tgt["f"]
+	if lord_bond:
+		if await _choose("속국 관계", "%s%s입니다. 공격하면 속국 관계가 끊어집니다." % [Game.fname(tgt["f"]), Game.bond_label(tgt["f"])], ["그만둔다", "그래도 공격"]) != 1:
+			return
+	elif Game.allied(Game.player, tgt["f"]):
 		if await _choose("동맹국 공격", "%s는 동맹국입니다. 공격하면 동맹이 깨집니다." % Game.fname(tgt["f"]), ["그만둔다", "그래도 공격"]) != 1:
 			return
 	var gs = Game.gens_in(src_id, Game.player)
 	var box = VBoxContainer.new()
 	var dg = Game.best_gen(tgt_id, tgt["f"])
 	box.add_child(_text("수비: %s · 병력 %d · 성벽 %d · 훈련 %d%s" % [Game.fname(tgt["f"]), tgt["tr"], tgt["def"], tgt["train"], (" · 장수 " + Game.people[dg]["name"]) if dg != "" else ""]))
+	var aid: Array = Game.aid_for(tgt, Game.player)
+	if not aid.is_empty():
+		box.add_child(_text("원군: " + ", ".join(aid.map(func(a): return "%s %d명" % [Game.fname(a["f"]), a["n"]]))))
 	var ter: Dictionary = GameData.terrain(src_id, tgt_id)
 	box.add_child(_text("지형: " + Battle.terrain_text(ter)))
 	var ob = OptionButton.new()
@@ -1179,7 +1205,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		var t: Dictionary = Battle.TACTICS[tac]
 		tdesc.text = t["desc"] + ("" if tac == "front" else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
 		var p = Battle.odds(Game, {"g": gid_of.call(), "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
-			{"g": dg, "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
+			{"g": dg, "tr": tgt["tr"] + Game.aid_total(aid), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
 		odds_l.text = "예상 승산 %d%%" % roundi(p * 100)
 	var fill_tacs = func(_i = 0):
 		var keep: String = tac_of.call()
@@ -1237,9 +1263,17 @@ func _show_battle(res: Dictionary) -> void:
 	var D: Dictionary = res["D"]
 	var t = "[b]%s[/b] %s %d명  對  [b]%s[/b] %s %d명\n\n" % [Game.fname(res["af"]), Game.people[A["g"]]["name"] if A["g"] != "" else "장수 없음", A["tr"],
 		Game.fname(res["df"]), Game.people[D["g"]]["name"] if D["g"] != "" else "장수 없음", D["tr"]]
+	for a in res.get("aid", []):
+		t += "[color=#9fd08a]%s의 원군 %d명이 수비를 돕는다.[/color]\n" % [Game.fname(a["f"]), a["n"]]
 	for r in res["rounds"]:
 		t += ("[color=#e8b64a]%s[/color]\n" if r["key"] else "%s\n") % r["text"]
-	t += "\n[b]%s[/b]" % (("%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]) if res["win"] else "공격군이 물러났다.")
+	var end := "공격군이 물러났다."
+	if res["win"] and res.get("raid", false):
+		end = "%s의 군사가 %s을(를) 노략질하고 바다로 물러갔다. 금 %d, 군량 %d을(를) 빼앗겼다. 성은 지켰다." % [
+			Game.fname(res["af"]), Game.cities[res["tgt"]]["name"], res["loot"]["gold"], res["loot"]["food"]]
+	elif res["win"]:
+		end = "%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]
+	t += "\n[b]%s[/b]" % end
 	var body: Control = _text(t)
 	var bg = Art.tex("ui/battle_bg.png")
 	if bg != null:
@@ -1468,15 +1502,35 @@ func _on_diplomacy() -> void:
 	var box = VBoxContainer.new()
 	var t = ""
 	for f in others:
-		t += "%s  관계 %d%s  · %d성 · 병력 %s\n" % [Game.fname(f), Game.get_rel(Game.player, f), " (동맹)" if Game.allied(Game.player, f) else "", Game.cities_of(f).size(), map_view._fmt(Game.total_troops(f))]
+		t += "%s  관계 %d%s  · %d성 · 병력 %s\n" % [Game.fname(f), Game.get_rel(Game.player, f), Game.bond_label(f), Game.cities_of(f).size(), map_view._fmt(Game.total_troops(f))]
 	box.add_child(_text(t))
 	var fo = OptionButton.new()
 	for f in others:
 		fo.add_item(Game.fname(f))
 	var ao = OptionButton.new()
-	var acts = [["gift", "친선 (금 200)"], ["ally", "동맹 제안"], ["break", "동맹 파기"], ["surrender", "항복 권고"]]
-	for a in acts:
-		ao.add_item(a[1])
+	var acts: Array = []
+	# 상대와 맺은 사이에 따라 할 수 있는 일이 달라진다
+	var fill = func(_i = 0):
+		var f: String = others[fo.selected]
+		acts.clear()
+		acts.append(["gift", "친선 (금 200)"])
+		if Game.lord_of(f) == Game.player:
+			acts.append(["release", "속국에서 놓아주기"])
+		elif Game.lord_of(Game.player) == f:
+			acts.append(["independence", "독립 선언"])
+		else:
+			acts.append(["break", "동맹 파기"] if Game.allied(Game.player, f) else ["ally", "동맹 제안"])
+			var p: float = Game.vassal_chance(Game.player, f)
+			if p >= 0:
+				acts.append(["vassal", "속국 요구 (성공 %d%%)" % roundi(p)])
+			if Game.lord_of(Game.player) == "" and Game.lord_of(f) == "" and Game.total_troops(f) > Game.total_troops(Game.player):
+				acts.append(["submit", "속국 되기 (조공을 바치고 보호받기)"])
+		acts.append(["surrender", "항복 권고"])
+		ao.clear()
+		for a in acts:
+			ao.add_item(a[1])
+	fo.item_selected.connect(fill)
+	fill.call()
 	box.add_child(fo)
 	box.add_child(ao)
 	if await _wait(_dialog("외교 (한 계절에 한 번)", box, "실행", "닫기")):
