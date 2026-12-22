@@ -468,6 +468,8 @@ func succeed(f: String, prev: String = "") -> void:
 const HERO_AP := 2                          # 주인공의 계절당 개인 행동 횟수
 const OFFICES := ["벼슬 없음", "하급 관리", "중급 관리", "대신", "재상", "군주"]
 const MERIT_UP := [15, 30, 55, 90, 999]     # 다음 관직에 오르는 데 필요한 공적
+const SALARY := [0, 30, 60, 120, 200, 0]       # 녹봉: 관직마다 계절마다 나라 창고에서 받는 금 (군주는 나라 창고가 곧 제 것)
+const GOVERNOR_PAY := 40                     # 성주가 더 받는 몫
 const CLASSES := {"noble": "귀족", "commoner": "평민", "merchant": "상인", "artisan": "기술자", "servant": "하인", "slave": "노예"}
 var hero_ap = 0
 var start_t = 0                              # 가문 모드를 시작한 해 (이어 온 해 = 지금 해 - 이 값)
@@ -601,6 +603,7 @@ func hero_actions() -> Array:
 		"free":
 			out.append(["serve", "출사 청원", "%s에 벼슬을 청한다" % fname(c.get("f", "")), ok and not c.is_empty() and facs[c["f"]]["alive"]])
 			out.append(["wander", "다른 성으로", "이웃 성으로 옮겨 간다", ok])
+			out.append(["teach", "글 가르치기", "고을 아이들을 가르쳐 사례를 받는다 (재산 +, 명성 조금)", ok])
 		"civ":
 			match g["cls"]:
 				"merchant":
@@ -691,6 +694,11 @@ func hero_act(id: String) -> String:
 				msg = "%s에 출사했다." % fname(c["f"])
 			else:
 				msg = "%s이(가) 받아 주지 않았다." % fname(c["f"])
+		"teach":
+			var fee = 20 + g["s"][2] / 4 + randi_range(0, 15)
+			g["gold"] += fee
+			g["fame"] += 1
+			msg = "고을 아이들을 가르쳐 금 %d을(를) 받았다." % fee
 		"wander":
 			var to: Dictionary = neighbors(g["c"]).pick_random()
 			g["c"] = to["id"]
@@ -804,7 +812,7 @@ func found_clan(surname: String, cls: String, city: String) -> String:
 		"artisan": [35, 40, 65, 45, 45], "servant": [35, 45, 45, 35, 50], "slave": [35, 55, 40, 30, 45]}.get(cls, [45, 45, 45, 45, 45])
 	heir_n += 1
 	var st2: Array = base.map(func(v): return clampi(v + randi_range(-10, 15), 10, 99))
-	var g = {"id": "x%d" % heir_n, "name": "", "f": cities[city]["f"], "home": city, "c": city, "s": st2, "a": start_year - 20, "d": start_year + randi_range(25, 40),
+	var g = {"id": "x%d" % heir_n, "name": "", "f": cities[city]["f"], "home": city, "c": city, "s": st2, "a": start_year - 5, "d": start_year + randi_range(30, 45),
 		"royal": false, "unnamed": false, "gender": "m", "clan": cid, "father": null, "bd": null, "fic": true,
 		"bio": "새 가문을 일으킨 사람. 이 세계의 가상 인물.", "loy": 80, "st": "act" if cls == "noble" else "civ",
 		"cls": cls, "off": 1 if cls == "noble" else 0, "gold": {"merchant": 300, "noble": 150, "artisan": 120}.get(cls, 40),
@@ -1101,6 +1109,7 @@ func end_turn() -> void:
 	t += 1
 	hero_ap = HERO_AP
 	_economy()
+	_pay_salaries()
 	_drift_relations()
 	dip_used = false
 	if season() == 0:
@@ -1119,6 +1128,41 @@ func end_turn() -> void:
 		_random_event()
 	add_log("── %s ──" % date_str(), "good")
 	changed.emit()
+
+## 이 사람이 이번 계절에 받을 녹봉 (벼슬이 있을 때만)
+func salary(g: Dictionary) -> int:
+	if g.get("st", "") != "act" or not g.has("cls") or not facs.has(g["f"]) or facs[g["f"]]["ruler"] == g["id"]:
+		return 0
+	var pay: int = SALARY[clampi(int(g["off"]), 0, SALARY.size() - 1)]
+	if cities.has(g["c"]) and governor(g["c"]) == g["id"]:
+		pay += GOVERNOR_PAY
+	return pay
+
+## 녹봉: 가문 모드에서 주인공 가문의 벼슬아치는 계절마다 나라 창고에서 녹봉을 받는다. 창고가 비면 받지 못한다.
+func _pay_salaries() -> void:
+	if mode == "nation" or lead == "":
+		return
+	for g in people.values():
+		if g["clan"] != lead:
+			continue
+		var pay := salary(g)
+		if pay <= 0:
+			continue
+		var F: Dictionary = facs[g["f"]]
+		if F["gold"] >= pay:
+			F["gold"] -= pay
+			g["gold"] += pay
+		elif g["id"] == hero:
+			add_log("나라 창고가 비어 녹봉을 받지 못했다.", "bad")
+
+## 나이: 출사 해(a)를 스무 살로 친다
+func age(g: Dictionary) -> int:
+	return year() - (int(g["a"]) - 20)
+
+## 한 성이 나라 창고에 보태는 몫: 계절마다 금, 가을에 거두는 군량, 계절마다 먹는 군량
+func city_income(c: Dictionary) -> Dictionary:
+	var lf: float = 0.5 + c["loy"] / 200.0
+	return {"gold": roundi(c["comm"] * 0.22 * lf * _trade_mult(c)), "harvest": roundi(c["agri"] * 5 * lf), "eat": roundi(c["tr"] / UPKEEP_DIV)}
 
 func _economy() -> void:
 	for c in cities.values():
