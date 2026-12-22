@@ -74,7 +74,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | 파일 | 쓰는 곳 |
 | --- | --- |
 | `NotoSansKR-Medium.ttf` | 본문 (본고딕) |
-| `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자 9,944자. Noto Sans TC·JP·SC에서 뽑아 합친 파일 |
+| `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자. Noto Sans TC·JP·SC와 Jigmo(CC0)에서 뽑아 합친 파일로, `tools/make_hanja_fallback.py`로 다시 만든다 |
 | `GowunBatang-Bold.ttf` | 제목, 나라·성·인물 이름 (고운바탕) |
 | `NanumGothic-Bold.ttf` | 지도 위 병력 숫자 (나눔고딕) |
 

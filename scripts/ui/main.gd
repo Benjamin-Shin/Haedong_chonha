@@ -689,28 +689,10 @@ func _ssum(p: Dictionary) -> int:
 
 ## 세로 목록에서 하나 고르기. 고른 번호, 닫으면 -1.
 func _pick_list(title: String, text: String, options: Array) -> int:
-	var box = VBoxContainer.new()
-	box.add_child(_text(text))
-	var scroll = ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(620, mini(420, options.size() * 44))
-	box.add_child(scroll)
-	var list = VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	var d = _dialog(title, box, "닫기")
-	var picked = [-1]
-	for i in options.size():
-		var b = Button.new()
-		b.text = options[i]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(0, 38)
-		b.pressed.connect(func():
-			picked[0] = i
-			d.hide())
-		list.add_child(b)
-	await d.visibility_changed
-	d.queue_free()
-	return picked[0]
+	var d = AcceptDialog.new()
+	d.title = title
+	d.ok_button_text = "닫기"
+	return await _ask(d, text, options)
 
 
 func _enter_game() -> void:
@@ -1384,16 +1366,55 @@ func _message(title: String, text: String) -> void:
 func _choose(title: String, text: String, options: Array) -> int:
 	var d = AcceptDialog.new()
 	d.title = title
-	d.add_child(_text(text))
 	d.get_ok_button().visible = false
+	return await _ask(d, text, options, true)
+
+
+const ASK_W := 620.0   # 선택 창 본문의 너비
+
+## 설명과 선택지를 창에 넣고 고르기를 기다린다. 선택지는 세로로 쌓고, 긴 글은 줄을 바꾸고, 화면보다 길면 굴려서 본다.
+## row_ok면 한 줄에 다 들어가는 짧은 선택지는 창 아래에 나란히 놓는다.
+func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -> int:
+	d.min_size = Vector2i(520, 0)
+	ui.add_child(d)
 	var picked = [-1]
-	for i in options.size():
-		d.add_button(options[i], false, str(i))
 	d.custom_action.connect(func(a):
 		picked[0] = int(str(a))
 		d.hide())
-	d.min_size = Vector2i(520, 0)
-	ui.add_child(d)
+	var font: Font = d.get_theme_font("font", "Button")
+	var fs: int = d.get_theme_font_size("font_size", "Button")
+	var row_w := 0.0
+	for o in options:
+		row_w += font.get_string_size(str(o), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0
+	var in_row: bool = row_ok and row_w <= ASK_W
+	var scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	d.add_child(scroll)
+	var box = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 6)
+	scroll.add_child(box)
+	# 창이 뜨기 전에 높이를 알아야 가운데에 놓을 수 있어서, 정해진 너비로 미리 잰다 (14는 스크롤 막대 자리)
+	var w := ASK_W - 14.0
+	var label = _text(text)
+	box.add_child(label)
+	label.size = Vector2(w, 0)
+	var h: float = label.get_content_height() + 6.0
+	for i in options.size():
+		if in_row:
+			d.add_button(options[i], false, str(i))
+			continue
+		var b = Button.new()
+		b.text = options[i]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var th: float = font.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, w - 20.0, fs, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
+		b.custom_minimum_size = Vector2(0, maxf(38.0, th + 18.0))
+		b.pressed.connect(func(): d.custom_action.emit(str(i)))
+		box.add_child(b)
+		h += b.custom_minimum_size.y + 6.0
+	# 260은 창 제목, 단청 테두리, 아래 단추 줄의 몫
+	scroll.custom_minimum_size = Vector2(ASK_W, minf(h, ui.get_viewport_rect().size.y - 260.0))
 	d.popup_centered()
 	await d.visibility_changed
 	d.queue_free()
@@ -1428,9 +1449,8 @@ func _on_recruit() -> void:
 func _on_hire() -> void:
 	var c: Dictionary = Game.cities[selected]
 	var fr = Game.free_in(selected)
-	var opts: Array = fr.map(func(g): return "%s (%d%%)" % [g["name"], Game.recruit_chance(Game.player, g)])
-	var text = "\n\n".join(fr.map(func(g): return "[b]%s[/b] %s" % [g["name"], g["bio"]]))
-	var i = await _choose("재야 인물 등용", text, opts)
+	var opts: Array = fr.map(func(g): return "%s (%d%%) · %s" % [g["name"], Game.recruit_chance(Game.player, g), g["bio"]])
+	var i = await _choose("재야 인물 등용", "누구를 불러 볼까요? 괄호 안은 부름에 응할 가능성입니다.", opts)
 	if i >= 0:
 		var msg = Game.cmd_hire(c, fr[i]["id"])
 		_do(msg, "hire" if fr[i]["st"] == "act" else "deny")
