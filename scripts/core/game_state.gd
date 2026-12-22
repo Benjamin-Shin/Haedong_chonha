@@ -585,6 +585,10 @@ func succeed(f: String, prev: String = "") -> void:
 	var royals = gs.filter(func(g): return g["royal"])
 	var n = null
 	if not royals.is_empty():
+		# 이 나라에서 난 왕족이 먼저다. 붙잡아 온 남의 나라 왕족이 왕위를 잇지 않게 한다 (예: 북제에 끌려간 백제 왕자)
+		var own = royals.filter(func(g): return g.get("of", f) == f)
+		if not own.is_empty():
+			royals = own
 		var rank = func(g): return 0 if not g.get("fic", false) else (1 if g["father"] == prev and prev != "" else 2)
 		royals.sort_custom(func(a, b): return rank.call(a) < rank.call(b) or (rank.call(a) == rank.call(b) and a["a"] < b["a"]))
 		n = royals[0]
@@ -1940,8 +1944,8 @@ func _run_forced_events() -> void:
 					add_log(ev["chron"], "info")
 					add_chron(ev["chron"])
 				else:
-					add_log("%s가 무너지고 %s" % [old, ev["chron"]], "info")
-					add_chron("%s%s가 무너지고 %s" % [ev["region"] + "의 " if ev.has("region") else "", old, ev["chron"]])
+					add_log("%s이(가) 무너지고 %s" % [old, ev["chron"]], "info")
+					add_chron("%s%s이(가) 무너지고 %s" % [ev["region"] + "의 " if ev.has("region") else "", old, ev["chron"]])
 				if ev.has("script"):
 					story(ev["script"])
 			"story":
