@@ -1257,12 +1257,11 @@ func _pay_tribute(c: Dictionary, tax: int, harvest: int) -> void:
 			add_log("%s의 %s을(를) 왕에게 바치지 않았다." % [c["name"], when], "bad")
 			g["infl"] = maxi(0, g["infl"] - 4)
 			if randf() < 0.4:
-				g["c"] = capital(c["f"])
+				Court.replace_lord(self, c["id"])
 				g["merit"] = maxi(0, g["merit"] - 15)
 				g["loy"] = maxi(0, g["loy"] - 10)
 				add_log("역심을 의심받아 성주 자리에서 밀려나 도읍으로 불려 갔다.", "bad")
 				add_chron("%s, 상납을 끊었다가 %s 성주 자리에서 밀려나다." % [g["name"], c["name"]], "turn")
-				sync_fief()
 
 ## 나이: 출사 해(a)를 스무 살로 친다
 func age(g: Dictionary) -> int:

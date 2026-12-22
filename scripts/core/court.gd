@@ -37,7 +37,8 @@ static func replace_lord(game, cid: String, new_id: String = "") -> String:
 	c["lord"] = new_id
 	if new_id != "":
 		game.people[new_id]["c"] = cid
-		game.add_log("%s이(가) %s의 새 성주가 되었다." % [game.people[new_id]["name"], c["name"]], "info")
+		game.add_log(Offices.josa("%s이(가) %s의 새 성주가 되었다." % [game.people[new_id]["name"], c["name"]]), "info")
+	game.sync_fief()   # 성 창고를 닫거나 연다
 	return new_id
 
 static func _pick_lord(game, cid: String, old: String) -> String:
@@ -96,7 +97,7 @@ static func promote(game, g: Dictionary) -> void:
 			g["c"] = game.capital(g["f"])
 		var post := Offices.post(game, g)
 		game.add_log("%s, %s에 올랐다." % [g["name"], post], "good")
-		game.add_chron("%s, %s의 %s에 오르다." % [g["name"], game.fname(g["f"]), post], "turn")
+		game.add_chron(Offices.josa("%s, %s의 %s에 오르다." % [g["name"], game.fname(g["f"]), post]), "turn")
 
 ## 진골이 아니면 아찬에서 막힌다. 공적이 쌓이면 중위(중아찬~사중아찬)를 받고, 아주 큰 공을 세우면 왕의 특명으로 진골에 든다.
 static func _break_bone(game, g: Dictionary) -> bool:
@@ -111,7 +112,7 @@ static func _break_bone(game, g: Dictionary) -> bool:
 	if hon > g.get("hon", 0):
 		g["hon"] = hon
 		if g["id"] == game.hero:
-			game.add_log("골품에 막혀 대아찬에는 오르지 못하고 %s을(를) 받았다." % Offices.grade(game, g), "info")
+			game.add_log(Offices.josa("골품에 막혀 대아찬에는 오르지 못하고 %s을(를) 받았다." % Offices.grade(game, g)), "info")
 	return false
 
 
@@ -130,7 +131,7 @@ static func season(game) -> void:
 	if not is_lord(game, g):
 		if g["off"] >= 3 and g["c"] != cap:
 			g["c"] = cap
-			game.add_log("%s의 일을 보러 도읍 %s(으)로 갔다." % [Offices.court_post(g["f"], Offices.track(g), g["off"], game.year()), game.cities[cap]["name"]], "info")
+			game.add_log(Offices.josa("%s의 일을 보러 도읍 %s(으)로 갔다." % [Offices.court_post(g["f"], Offices.track(g), g["off"], game.year()), game.cities[cap]["name"]]), "info")
 		return
 	game.cities[g["c"]]["lord"] = g["id"]
 	if g["off"] >= 3:
@@ -192,7 +193,7 @@ static func letter(game) -> Array:
 			"%s이(가) 그대가 딴마음을 품었다고 왕에게 고했다. %s을(를) 노리고 있다." % [game.people[r["by"]]["name"], city])
 	elif r["probed"]:
 		t += "\n\n도읍에 사람을 보냈지만 확실한 것은 알아내지 못했다."
-	return ["왕의 부름 · %s" % game.date_str(), t]
+	return ["왕의 부름 · %s" % game.date_str(), Offices.josa(t)]
 
 ## 고를 수 있는 답: [id, 글]
 static func options(game) -> Array:
@@ -218,6 +219,7 @@ static func answer(game, id: String) -> String:
 	if not is_lord(game, g) or g["c"] != r["city"]:
 		return ""
 	var msg := _answer_merit(game, g, r, id) if r["kind"] == "merit" else _answer_scheme(game, g, r, id)
+	msg = Offices.josa(msg)
 	game.add_log(msg, "info")
 	game.changed.emit()
 	return msg
@@ -233,11 +235,11 @@ static func _answer_merit(game, g: Dictionary, r: Dictionary, id: String) -> Str
 		g["loy"] = mini(100, g["loy"] + 5)
 		var heir := replace_lord(game, r["city"])
 		var title := Offices.post(game, g)
-		game.add_chron("%s, 왕의 부름을 받아 %s의 %s이(가) 되다." % [g["name"], game.fname(g["f"]), title], "turn")
+		game.add_chron(Offices.josa("%s, 왕의 부름을 받아 %s의 %s이(가) 되다." % [g["name"], game.fname(g["f"]), title]), "turn")
 		return "도읍으로 올라가 %s이(가) 되었다. %s" % [title, "%s은(는) %s이(가) 맡는다." % [city, game.people[heir]["name"]] if heir != "" else ""]
 	_to_honor(g)
 	var gr := Offices.grade(game, g)
-	game.add_chron("%s, 도읍의 벼슬을 사양하고 %s에 남아 %s을(를) 받다." % [g["name"], city, gr], "turn")
+	game.add_chron(Offices.josa("%s, 도읍의 벼슬을 사양하고 %s에 남아 %s을(를) 받다." % [g["name"], city, gr]), "turn")
 	return "도읍의 벼슬을 사양했다. 왕은 그대를 %s에 그대로 두고 명예로 %s을(를) 내렸다." % [city, gr]
 
 ## 도읍의 자리를 명예 관등으로 바꾼다 (대신 → 2단계, 재상 → 4단계). 자리가 없었으면 한 단계 올린다.
@@ -310,5 +312,5 @@ static func ask_city(game, g: Dictionary) -> String:
 	if g["off"] >= 3:
 		_to_honor(g)
 	replace_lord(game, best, g["id"])
-	game.add_chron("%s, 외직을 청해 %s이(가) 되다." % [g["name"], Offices.post(game, g)], "turn")
-	return "왕이 허락해 %s이(가) 되었다." % Offices.label(game, g)
+	game.add_chron(Offices.josa("%s, 외직을 청해 %s이(가) 되다." % [g["name"], Offices.post(game, g)]), "turn")
+	return Offices.josa("왕이 허락해 %s이(가) 되었다." % Offices.label(game, g))
