@@ -256,8 +256,12 @@ func add_chron(text: String, kind: String = "") -> void:
 
 
 # ───────────── 내정 명령 ─────────────
+## 명령에 드는 금·군량을 꺼내는 곳: 주인공이 성주로 다스리는 성은 성 창고, 나머지는 나라 창고
+func purse(c: Dictionary) -> Dictionary:
+	return c["store"] if c.has("store") else facs[c["f"]]
+
 func cmd_dev(c: Dictionary, k: String) -> String:
-	var F: Dictionary = facs[c["f"]]
+	var F: Dictionary = purse(c)
 	var d: Dictionary = DEV[k]
 	if F["gold"] < d["cost"] or c[k] >= 999:
 		return ""
@@ -269,7 +273,7 @@ func cmd_dev(c: Dictionary, k: String) -> String:
 	return "%s %s +%d" % [c["name"], d["label"], inc]
 
 func cmd_relief(c: Dictionary) -> String:
-	var F: Dictionary = facs[c["f"]]
+	var F: Dictionary = purse(c)
 	if F["food"] < 500 or c["loy"] >= 100:
 		return ""
 	F["food"] -= 500
@@ -287,13 +291,13 @@ func cmd_train(c: Dictionary) -> String:
 	return "%s 훈련 +%d" % [c["name"], inc]
 
 func recruit_max(c: Dictionary) -> int:
-	return maxi(0, mini(mini(int(c["pop"] * 0.15 / 1000) * 1000, int(facs[c["f"]]["gold"] / 100) * 1000), 10000))
+	return maxi(0, mini(mini(int(c["pop"] * 0.15 / 1000) * 1000, int(purse(c)["gold"] / 100) * 1000), 10000))
 
 func cmd_recruit(c: Dictionary, n: int) -> String:
 	n = mini(n, recruit_max(c))
 	if n < 1000:
 		return ""
-	facs[c["f"]]["gold"] -= n / 10
+	purse(c)["gold"] -= n / 10
 	c["pop"] -= n
 	c["train"] = roundi((c["train"] * c["tr"] + 25 * n) / float(c["tr"] + n))
 	c["tr"] += n
@@ -749,6 +753,7 @@ func hero_act(id: String) -> String:
 				g["s"][1] = maxi(10, g["s"][1] - 2)
 				msg = "붙잡혀 매를 맞았다."
 	add_log(msg, "good")
+	sync_fief()
 	changed.emit()
 	return msg
 
@@ -856,6 +861,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	elif cities.has(people[hero]["c"]):
 		player = cities[people[hero]["c"]]["f"]
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
+	sync_fief()
 	changed.emit()
 
 ## 주인공이 죽었으면 뒤를 이을 사람: 자손 → 가문에서 위세가 가장 큰 사람. 없으면 "".
@@ -1121,6 +1127,7 @@ func end_turn() -> void:
 	if mode != "nation":
 		follow_line()
 		best_prestige = maxi(best_prestige, prestige(lead))
+		sync_fief()
 	if era_end == "" and year() >= int(GameData.era["end_year"]):
 		era_end = "year"
 		add_chron("%s이(가) 저물다." % GameData.era["name"], "turn")
@@ -1148,12 +1155,101 @@ func _pay_salaries() -> void:
 		var pay := salary(g)
 		if pay <= 0:
 			continue
-		var F: Dictionary = facs[g["f"]]
-		if F["gold"] >= pay:
-			F["gold"] -= pay
-			g["gold"] += pay
-		elif g["id"] == hero:
-			add_log("나라 창고가 비어 녹봉을 받지 못했다.", "bad")
+		# 성주 몫은 자기 성 창고가 있으면 거기서, 관직 녹봉은 나라 창고에서
+		var parts: Array = [[pay, facs[g["f"]], "나라 창고"]]
+		var c: Dictionary = cities.get(g["c"], {})
+		if c.has("store") and governor(c["id"]) == g["id"]:
+			parts = [[pay - GOVERNOR_PAY, facs[g["f"]], "나라 창고"], [GOVERNOR_PAY, c["store"], "성 창고"]]
+		for pt in parts:
+			if pt[0] <= 0:
+				continue
+			if pt[1]["gold"] >= pt[0]:
+				pt[1]["gold"] -= pt[0]
+				g["gold"] += pt[0]
+			elif g["id"] == hero:
+				add_log("%s가 비어 녹봉을 받지 못했다." % pt[2], "bad")
+
+# ───────────── 성주의 성 창고와 상납 ─────────────
+## 가문 모드에서 주인공이 (왕이 아닌) 성주로 다스리는 성은 나라 창고와 따로 성 창고(store)를 가진다.
+## 그 성의 세금·장터 세금·추수는 성 창고로 들어오고, 병사 군량과 성주 몫도 성 창고에서 나간다.
+## 봄 세금과 가을 추수 때 정한 몫(tribute)을 왕에게 바친다.
+const TRIBUTE := {"more": [0.7, "더 바친다 (70%)", "왕의 신임을 얻는다 (공적·영향력 +)"],
+	"rule": [0.5, "규정대로 (50%)", "아무 일도 없다"],
+	"less": [0.3, "덜 바친다 (30%)", "들키면 문책을 받는다 (공적·영향력 -)"],
+	"none": [0.0, "바치지 않는다", "역심을 의심받아 성을 빼앗기고 도읍으로 불려 갈 수 있다"]}
+
+func fief() -> Dictionary:
+	for c in cities.values():
+		if c.has("store"):
+			return c
+	return {}
+
+## 주인공이 성주인 성을 찾아 성 창고를 열고, 성주가 아니게 되면 남은 것을 나라 창고로 돌린다.
+func sync_fief() -> void:
+	var want := ""
+	if mode == "clan" and not commands_nation():
+		var ctl := controlled_cities()
+		if not ctl.is_empty():
+			want = ctl[0]["id"]
+	for c in cities.values():
+		if c.has("store") and c["id"] != want:
+			var F: Dictionary = facs[c["f"]]
+			F["gold"] += c["store"]["gold"]; F["food"] += c["store"]["food"]
+			c.erase("store")
+	if want != "" and not cities[want].has("store"):
+		var c: Dictionary = cities[want]
+		var F: Dictionary = facs[c["f"]]
+		# 왕이 성을 맡기며 한 해 먹을 군량과 얼마의 금을 내려 준다
+		var food: int = mini(F["food"], roundi(c["tr"] / UPKEEP_DIV) * 4 + 1000)
+		var gold: int = mini(F["gold"], 200)
+		F["food"] -= food; F["gold"] -= gold
+		c["store"] = {"gold": gold, "food": food}
+		add_log("%s의 성주가 되었다. 이제 이 성의 세금과 추수는 성 창고에 쌓이고, 봄·가을에 왕에게 몫을 바친다." % c["name"], "good")
+
+func tribute_key() -> String:
+	return people[hero].get("tribute", "rule") if people.has(hero) else "rule"
+
+func set_tribute(k: String) -> void:
+	if people.has(hero) and TRIBUTE.has(k):
+		people[hero]["tribute"] = k
+
+## 봄 세금·가을 추수 가운데 왕에게 바칠 몫을 성 창고에서 나라 창고로 옮기고, 그 결과를 따진다.
+func _pay_tribute(c: Dictionary, tax: int, harvest: int) -> void:
+	var k := tribute_key()
+	var r: float = TRIBUTE[k][0]
+	var gold: int = mini(c["store"]["gold"], roundi(tax * r))
+	var food: int = mini(c["store"]["food"], roundi(harvest * r))
+	c["store"]["gold"] -= gold; c["store"]["food"] -= food
+	var F: Dictionary = facs[c["f"]]
+	F["gold"] += gold; F["food"] += food
+	if tax <= 0 and harvest <= 0:
+		return
+	var what := ("금 %d" % gold) if tax > 0 else ("군량 %d" % food)
+	var g: Dictionary = pv(people[hero])
+	var when := "봄 세금" if tax > 0 else "가을 추수"
+	match k:
+		"more":
+			_gain(g, 4, 1)
+			g["infl"] = mini(100, g["infl"] + 2)
+			add_log("%s의 %s 가운데 %s을(를) 바쳤다. 왕이 기뻐했다." % [c["name"], when, what], "good")
+		"rule":
+			add_log("%s의 %s 가운데 %s을(를) 바쳤다." % [c["name"], when, what], "")
+		"less":
+			add_log("%s의 %s 가운데 %s만 바쳤다." % [c["name"], when, what], "")
+			if randf() < 0.25:
+				g["merit"] = maxi(0, g["merit"] - 8)
+				g["infl"] = maxi(0, g["infl"] - 5)
+				add_log("상납을 줄인 것이 드러나 문책을 받았다.", "bad")
+		"none":
+			add_log("%s의 %s을(를) 왕에게 바치지 않았다." % [c["name"], when], "bad")
+			g["infl"] = maxi(0, g["infl"] - 4)
+			if randf() < 0.4:
+				g["c"] = capital(c["f"])
+				g["merit"] = maxi(0, g["merit"] - 15)
+				g["loy"] = maxi(0, g["loy"] - 10)
+				add_log("역심을 의심받아 성주 자리에서 밀려나 도읍으로 불려 갔다.", "bad")
+				add_chron("%s, 상납을 끊었다가 %s 성주 자리에서 밀려나다." % [g["name"], c["name"]], "turn")
+				sync_fief()
 
 ## 나이: 출사 해(a)를 스무 살로 친다
 func age(g: Dictionary) -> int:
@@ -1177,19 +1273,27 @@ func _economy() -> void:
 	var got_tax = 0
 	var got_harvest = 0
 	for c in cities.values():
-		var F: Dictionary = facs[c["f"]]
+		var F: Dictionary = purse(c)
 		# 계절의 살림: 봄에 세금, 가을에 추수, 장터 세금과 군량 소비는 계절마다
 		var inc := city_income(c)
 		F["gold"] += inc["market"]
 		if season() == 0:
 			F["gold"] += inc["tax"]
-			if c["f"] == player:
+			if c["f"] == player and not c.has("store"):
 				got_tax += inc["tax"]
 		if season() == 2:
 			F["food"] += inc["harvest"]
-			if c["f"] == player:
+			if c["f"] == player and not c.has("store"):
 				got_harvest += inc["harvest"]
+		if c.has("store") and season() in [0, 2]:
+			# 군량은 이 성 병사가 한 해 먹을 몫을 남긴 나머지에서만 바친다
+			_pay_tribute(c, inc["tax"] if season() == 0 else 0, maxi(0, inc["harvest"] - inc["eat"] * 4) if season() == 2 else 0)
 		F["food"] -= inc["eat"]
+		if c.has("store") and F["food"] < 0:
+			F["food"] = 0
+			c["tr"] = roundi(c["tr"] * 0.9)
+			c["loy"] = maxi(0, c["loy"] - 5)
+			add_log("%s 성 창고의 군량이 바닥나 병사들이 흩어지고 있다!" % c["name"], "bad")
 		# 인구는 땅(농업)이 먹여 살릴 수 있는 만큼만 는다. 이게 없으면 수백 년 시대에서 인구와 병력이 끝없이 불어난다.
 		if c["pop"] < c["agri"] * POP_PER_AGRI + 10000:
 			c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
@@ -2221,10 +2325,20 @@ func _random_event() -> void:
 		add_log("%s에 먼 곳의 상인들이 모여들었다." % c["name"], "good" if mine else "")
 
 ## 플레이어 도시의 남은 명령을 자동 내정으로 채운다. 컴퓨터 세력과 같은 규칙(징병·훈련·개발)을 쓰고, 출진은 하지 않는다.
+## 이번 계절에 명령이 남은, 플레이어가 명령할 수 있는 성이 있는가
+## 자동 내정은 한 계절에 한 번: 남은 명령을 모두 맡기고 나면 다음 계절까지 다시 누를 수 없다
+var auto_t := -1
+
+func can_auto_develop() -> bool:
+	return not over and auto_t != t and controlled_cities().any(func(c): return c["used"] < max_act(c))
+
 func auto_develop() -> int:
+	if not can_auto_develop():
+		return 0
+	auto_t = t
 	var n = 0
-	var F: Dictionary = facs[player]
 	for c in controlled_cities():
+		var F: Dictionary = purse(c)
 		var guard = 0
 		while c["used"] < max_act(c) and guard < 4:
 			guard += 1
@@ -2235,7 +2349,8 @@ func auto_develop() -> int:
 				c["used"] = before
 				break
 			n += 1
-	add_log("자동 내정: %d건의 명령을 실행했다." % n, "good")
+	if n > 0:
+		add_log("자동 내정: %d건의 명령을 실행했다." % n, "good")
 	changed.emit()
 	return n
 
