@@ -26,6 +26,8 @@ static func run(game, f: String) -> void:
 	var mine: Array = game.cities_of(f)
 	mine.shuffle()
 	for c in mine:
+		if c.has("store"):
+			continue   # 주인공이 성주로 다스리는 성은 주인공이 명령한다
 		var guard = 0
 		while c["f"] == f and c["used"] < game.max_act(c) and guard < 5:
 			guard += 1
@@ -120,7 +122,7 @@ static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 ## 적과 맞닿지 않은 후방 도시의 병력을 전선으로 보낸다.
 static func _reinforce_front(game, f: String) -> void:
 	for c in game.cities_of(f):
-		if c["tr"] < 4000 or game.neighbors(c["id"]).any(func(o): return o["f"] != f):
+		if c.has("store") or c["tr"] < 4000 or game.neighbors(c["id"]).any(func(o): return o["f"] != f):
 			continue
 		var front: Array = game.neighbors(c["id"]).filter(func(o):
 			return o["f"] == f and game.neighbors(o["id"]).any(func(x): return x["f"] != f))
