@@ -150,11 +150,6 @@ func at_peace(a: String, b: String) -> bool:
 			return true
 	return false
 
-## 시대 규칙 passive: 무너져 가는 왕조는 정해진 해부터 그 상대에게 먼저 군사를 내지 못한다 (컴퓨터가 움직일 때만).
-func passive(a: String, b: String) -> bool:
-	var r: Dictionary = GameData.rule("passive").get(a, {})
-	return not r.is_empty() and year() >= int(r.get("from", 0)) and b in r.get("against", [])
-
 func allied(a: String, b: String) -> bool:
 	return ally.has(key(a, b))
 
@@ -1346,6 +1341,12 @@ func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
 				facs[e["faction"]]["gold"] += int(e["add"])
 			"fact":
 				facts[e["name"]] = year()
+			"calamity":
+				calamity(e)
+			"revolt":
+				for cid in e["cities"]:
+					if cities.has(cid) and cities[cid]["f"] == e["from"]:
+						_defect(cities[cid], e["to"])
 			"make_ruler":
 				var g: Dictionary = people.get(e["person"], {})
 				var rf: String = e["faction"]
@@ -1437,11 +1438,35 @@ func _run_forced_events() -> void:
 					story(ev["script"])
 			"story":
 				story(ev["script"])
+			"calamity":
+				calamity(ev)
+				add_chron(ev["chron"], "turn")
+				add_log(ev["chron"], "bad" if ev["faction"] == player else "info")
+				if ev.has("script"):
+					story(ev["script"])
 			"special_phase":
 				if ev["phase"] == "invasion":
 					start_invasion(ev)
 			"annex":
 				_annex(ev)
+
+## 재난과 수탈: 기근·역병·가렴주구가 한 나라의 성들을 깎는다.
+## loyalty(민심 더하기), troops·pop·agri(곱하기), food·gold(나라 창고 곱하기). cities를 주면 그 성만, 아니면 모든 성.
+func calamity(e: Dictionary) -> void:
+	var f: String = e["faction"]
+	if not facs.has(f) or not facs[f]["alive"]:
+		return
+	for c in cities_of(f):
+		if e.has("cities") and not c["id"] in e["cities"]:
+			continue
+		if e.get("spare_capital", false) and c["id"] == facs[f]["cap"]:
+			continue
+		c["loy"] = clampi(c["loy"] + int(e.get("loyalty", 0)), 0, 100)
+		c["tr"] = int(c["tr"] * float(e.get("troops", 1.0)))
+		c["pop"] = int(c["pop"] * float(e.get("pop", 1.0)))
+		c["agri"] = int(c["agri"] * float(e.get("agri", 1.0)))
+	facs[f]["food"] = int(facs[f]["food"] * float(e.get("food", 1.0)))
+	facs[f]["gold"] = int(facs[f]["gold"] * float(e.get("gold", 1.0)))
 
 ## 사건이 기다리는 사실(requires_facts)이 있고, 막는 사실(blocked_by_facts)이 없는가
 func _facts_allow(ev: Dictionary) -> bool:
@@ -1487,11 +1512,6 @@ func spawn_faction(ev: Dictionary) -> void:
 		add_chron("%s를 세울 땅이 없어 일어나지 못했다." % fname(f), "fork")
 		return
 	var old: String = base["f"]
-	# weaken: 나라가 일어날 때 무너져 가는 옛 왕조의 군세가 흩어진다 (예: 신라 하대)
-	if ev.has("weaken") and facs.has(old):
-		for c in cities_of(old):
-			c["tr"] = int(c["tr"] * float(ev["weaken"]))
-			c["loy"] = mini(c["loy"], 60)
 	base["f"] = f
 	base["tr"] = maxi(base["tr"], int(ev["troops"]))
 	base["loy"] = 80
@@ -1502,6 +1522,16 @@ func spawn_faction(ev: Dictionary) -> void:
 			c["f"] = f
 			c["tr"] = maxi(c["tr"], int(ev["troops"]) / 2)
 			c["loy"] = 70
+	# absorb: 주변 호족이 새 나라 아래로 모인다 (예: 양길의 무리를 거둔 궁예). 그 성과 군사, 사람이 넘어온다.
+	var ab: Dictionary = ev.get("absorb", {})
+	for id in ab.get("cities", []):
+		var c: Dictionary = cities.get(id, {})
+		if not c.is_empty() and c["f"] == ab["from"] and not (c["f"] == player and commands_nation()):
+			for g in gens_in(id, ab["from"]):
+				if g["id"] != facs[ab["from"]]["ruler"]:
+					g["f"] = f
+			c["f"] = f
+			c["loy"] = maxi(c["loy"], 70)
 	facs[f]["alive"] = true
 	facs[f]["cap"] = base["id"]
 	facs[f]["gold"] = int(GameData.faction_def(f)["gold"])
@@ -1527,6 +1557,9 @@ func spawn_faction(ev: Dictionary) -> void:
 		succeed(f)
 	capital(old)
 	check_dead(old)
+	if ab.has("from") and facs.has(ab["from"]):
+		capital(ab["from"])
+		check_dead(ab["from"], f)
 	add_log("%s 이(가) %s에서 일어났다." % [fname(f), base["name"]], "info")
 	add_chron(ev["chron"] + " (%s)" % base["name"], "turn")
 	if ev.has("script"):
@@ -1579,31 +1612,53 @@ func _unrest() -> void:
 	for f in r["factions"]:
 		if not facs.has(f) or not facs[f]["alive"]:
 			continue
+		# stages: 해가 갈수록 썩어 간다 (예: 진성여왕 때부터 더 빨리)
+		var decay := int(r["decay"])
+		var desertion := float(r.get("desertion", 0.0))
+		var drain := 1.0
+		for st in r.get("stages", []):
+			if year() >= int(st["from"]):
+				decay = int(st.get("decay", decay))
+				desertion = float(st.get("desertion", desertion))
+				drain = float(st.get("drain", drain))
 		var mine: Array = cities_of(f)
 		for c in mine:
 			if c["id"] == facs[f]["cap"]:
 				continue
-			c["loy"] = maxi(0, c["loy"] - int(r["decay"]))
+			c["loy"] = maxi(0, c["loy"] - decay)
+			# drain: 지방 군사가 진골 귀족과 호족의 사병이 되어 나라 군사에서 빠져나간다
+			c["tr"] = roundi(c["tr"] * drain)
 			# 민심이 낮은 성에서는 병사가 흩어진다
 			if c["loy"] < 40:
-				c["tr"] = roundi(c["tr"] * (1.0 - float(r.get("desertion", 0.0))))
+				c["tr"] = roundi(c["tr"] * (1.0 - desertion))
 			if mine.size() > 3 and c["loy"] < int(r["threshold"]) and randf() < float(r["chance"]):
-				c["f"] = to
-				c["loy"] = 60
-				if not facs[to]["alive"]:
-					facs[to]["alive"] = true
-					facs[to]["cap"] = c["id"]
-					facs[to]["gold"] = int(GameData.faction_def(to)["gold"])
-					facs[to]["food"] = int(GameData.faction_def(to)["food"])
-				for g in gens_in(c["id"], f):
-					if not g["royal"] and g["id"] != facs[f]["ruler"] and g["loy"] < 80:
-						g["f"] = to
-				if facs[to]["ruler"] == "":
-					succeed(to)
-				add_log("%s의 %s 호족이 등을 돌렸다." % [fname(f), c["name"]], "bad" if f == player else "")
+				_defect(c, to)
 				add_chron("%s의 호족이 %s에서 떨어져 나가다." % [c["name"], fname(f)], "fork")
 				mine.erase(c)
-				capital(f)
+
+## 성 하나가 등을 돌려 호족(to) 손에 들어간다. 그 성의 재야 인물(to 소속)도 함께 일어난다.
+func _defect(c: Dictionary, to: String) -> void:
+	var f: String = c["f"]
+	if f == to or (facs.has(f) and facs[f]["cap"] == c["id"]):
+		return
+	c["f"] = to
+	c["loy"] = 60
+	if not facs[to]["alive"]:
+		facs[to]["alive"] = true
+		facs[to]["cap"] = c["id"]
+		facs[to]["gold"] = int(GameData.faction_def(to)["gold"])
+		facs[to]["food"] = int(GameData.faction_def(to)["food"])
+	for g in gens_in(c["id"], f):
+		if not g["royal"] and g["id"] != facs[f]["ruler"] and g["loy"] < 80:
+			g["f"] = to
+	for g in people.values():
+		if g["f"] == to and g["st"] == "free" and g["c"] == c["id"]:
+			g["st"] = "act"
+	if facs[to]["ruler"] == "":
+		succeed(to)
+	add_log("%s의 %s 호족이 등을 돌렸다." % [fname(f), c["name"]], "bad" if f == player else "")
+	capital(f)
+	check_dead(f, to)
 
 
 # ───────────── 시대 넘기기 ─────────────

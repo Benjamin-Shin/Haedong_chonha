@@ -31,7 +31,7 @@ func _initialize() -> void:
 			_check(n in made or n.begins_with("fork:"), "%s: 아무도 만들지 않는 사실 %s" % [ev["id"], n])
 	for ev in GameData.forced_events:
 		for n in ev.get("requires_facts", []):
-			_check(n in made, "%s: 아무도 만들지 않는 사실 %s" % [ev["id"], n])
+			_check(n in made or n.begins_with("fork:"), "%s: 아무도 만들지 않는 사실 %s" % [ev["id"], n])
 	for sc in GameData.life_scenarios:
 		_check(sc["person"] in ids and GameData.clans.has(sc["clan"]), "시작점 %s 잘못됨" % sc["title"])
 

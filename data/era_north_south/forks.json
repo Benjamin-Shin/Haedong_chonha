@@ -318,6 +318,57 @@
    "lost": "장보고가 왕을 세우지 않아, 그의 딸을 왕비로 들이자는 말은 나오지 않았다."
   },
   {
+   "id": "jinseong_889",
+   "year": 889,
+   "season": 0,
+   "requires": {
+    "faction_alive": [
+     "silla"
+    ]
+   },
+   "history": {
+    "label": "사자를 보내 밀린 세금을 독촉한다",
+    "effects": [
+     {
+      "type": "calamity",
+      "faction": "silla",
+      "loyalty": -25,
+      "troops": 0.4,
+      "gold": 0.5
+     },
+     {
+      "type": "revolt",
+      "cities": [
+       "sabeol"
+      ],
+      "from": "silla",
+      "to": "hojok"
+     }
+    ],
+    "chron": "여러 주와 군이 세금을 바치지 않아 창고가 비자, 진성여왕이 사자를 보내 독촉하다. 사벌주에서 원종과 애노가 일어나고 도적이 벌떼처럼 일어나다. 군량이 끊긴 병사들이 흩어지다."
+   },
+   "alts": [
+    {
+     "label": "세금을 덜어 주고 창고를 열어 백성을 구한다",
+     "effects": [
+      {
+       "type": "calamity",
+       "faction": "silla",
+       "loyalty": 10,
+       "troops": 0.5,
+       "food": 0.3,
+       "gold": 0.3
+      }
+     ],
+     "chron": "진성여왕이 밀린 세금을 덜어 주고 창고를 열어 굶주린 백성을 구하다. 나라 창고는 바닥나 군사를 먹이지 못하다."
+    }
+   ],
+   "chooser": "silla",
+   "ai_history_chance": 0.85,
+   "script": "jinseong_889_intro",
+   "lost": "신라가 이미 없어, 세금을 독촉할 일도 없었다."
+  },
+  {
    "id": "poseokjeong_927",
    "year": 927,
    "season": 3,
