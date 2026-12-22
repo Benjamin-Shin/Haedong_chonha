@@ -303,7 +303,7 @@ func _show_title(force_bg: String = "") -> void:
 		# 그림이 있으면 위쪽 가운데의 빈 하늘에 제목을, 그 아래 가운데에 메뉴를 놓는다
 		var col = MarginContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
-		col.add_theme_constant_override("margin_top", 46)
+		col.add_theme_constant_override("margin_top", 28)
 		title_screen.add_child(col)
 		var hc = HBoxContainer.new()
 		hc.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -420,12 +420,12 @@ func _show_title(force_bg: String = "") -> void:
 	else:
 		v.add_child(sub)
 	var gap = Control.new()
-	gap.custom_minimum_size = Vector2(0, 14)
+	gap.custom_minimum_size = Vector2(0, 4)
 	v.add_child(gap)
 	var grid = GridContainer.new()
 	grid.columns = 1 if narrow else 2
 	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", 14)
+	grid.add_theme_constant_override("v_separation", 8)
 	v.add_child(grid)
 	for f in (GameData.factions if sel_mode != "life" else []):
 		if not f["playable"]:
