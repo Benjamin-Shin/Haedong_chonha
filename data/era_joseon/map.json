@@ -379,6 +379,188 @@
    "region": "peninsula"
   },
   {
+   "id": "suwon",
+   "name": "수원",
+   "owner": "joseon",
+   "lon": 127.01,
+   "lat": 37.27,
+   "pop": 40000,
+   "agri": 380,
+   "comm": 240,
+   "def": 500,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "incheon",
+   "name": "인천",
+   "owner": "joseon",
+   "lon": 126.63,
+   "lat": 37.46,
+   "pop": 25000,
+   "agri": 260,
+   "comm": 220,
+   "def": 400,
+   "troops": 3000,
+   "region": "peninsula"
+  },
+  {
+   "id": "haeju",
+   "name": "해주",
+   "owner": "joseon",
+   "lon": 125.72,
+   "lat": 38.04,
+   "pop": 40000,
+   "agri": 400,
+   "comm": 220,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "hwangju",
+   "name": "황주",
+   "owner": "joseon",
+   "lon": 125.75,
+   "lat": 38.67,
+   "pop": 35000,
+   "agri": 380,
+   "comm": 180,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "anju",
+   "name": "안주",
+   "owner": "joseon",
+   "lon": 125.67,
+   "lat": 39.6,
+   "pop": 30000,
+   "agri": 300,
+   "comm": 160,
+   "def": 550,
+   "troops": 5000,
+   "region": "peninsula"
+  },
+  {
+   "id": "hongju",
+   "name": "홍주",
+   "owner": "joseon",
+   "lon": 126.66,
+   "lat": 36.6,
+   "pop": 40000,
+   "agri": 420,
+   "comm": 200,
+   "def": 400,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "andong",
+   "name": "안동",
+   "owner": "joseon",
+   "lon": 128.73,
+   "lat": 36.57,
+   "pop": 45000,
+   "agri": 380,
+   "comm": 200,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "gimhae",
+   "name": "김해",
+   "owner": "joseon",
+   "lon": 128.88,
+   "lat": 35.23,
+   "pop": 35000,
+   "agri": 400,
+   "comm": 240,
+   "def": 400,
+   "troops": 3000,
+   "region": "peninsula"
+  },
+  {
+   "id": "ulsan",
+   "name": "울산",
+   "owner": "joseon",
+   "lon": 129.31,
+   "lat": 35.54,
+   "pop": 30000,
+   "agri": 320,
+   "comm": 220,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "suncheon",
+   "name": "순천",
+   "owner": "joseon",
+   "lon": 127.49,
+   "lat": 34.95,
+   "pop": 35000,
+   "agri": 380,
+   "comm": 220,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "gwangju",
+   "name": "광주",
+   "owner": "joseon",
+   "lon": 126.85,
+   "lat": 35.16,
+   "pop": 45000,
+   "agri": 460,
+   "comm": 220,
+   "def": 400,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "samcheok",
+   "name": "삼척",
+   "owner": "joseon",
+   "lon": 129.17,
+   "lat": 37.45,
+   "pop": 20000,
+   "agri": 220,
+   "comm": 140,
+   "def": 400,
+   "troops": 3000,
+   "region": "peninsula"
+  },
+  {
+   "id": "bukcheong",
+   "name": "북청",
+   "owner": "joseon",
+   "lon": 128.33,
+   "lat": 40.2,
+   "pop": 20000,
+   "agri": 220,
+   "comm": 100,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
+   "id": "gyeongseong",
+   "name": "경성",
+   "owner": "joseon",
+   "lon": 129.6,
+   "lat": 41.6,
+   "pop": 18000,
+   "agri": 180,
+   "comm": 90,
+   "def": 450,
+   "troops": 4000,
+   "region": "peninsula"
+  },
+  {
    "id": "gangye",
    "name": "강계",
    "owner": "jurchen",
@@ -536,7 +718,7 @@
   },
   {
    "id": "ansi",
-   "name": "해주",
+   "name": "해성",
    "owner": "ming",
    "lon": 122.6,
    "lat": 40.75,
@@ -1117,6 +1299,186 @@
    "sea": false
   },
   {
+   "a": "suwon",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "suwon",
+   "b": "incheon",
+   "sea": false
+  },
+  {
+   "a": "suwon",
+   "b": "ungju",
+   "sea": false
+  },
+  {
+   "a": "suwon",
+   "b": "hongju",
+   "sea": false
+  },
+  {
+   "a": "suwon",
+   "b": "seowon",
+   "sea": false
+  },
+  {
+   "a": "incheon",
+   "b": "hanseong",
+   "sea": false
+  },
+  {
+   "a": "hongju",
+   "b": "ungju",
+   "sea": false
+  },
+  {
+   "a": "haeju",
+   "b": "songak",
+   "sea": false
+  },
+  {
+   "a": "haeju",
+   "b": "hwangju",
+   "sea": false
+  },
+  {
+   "a": "hwangju",
+   "b": "pyeongyang",
+   "sea": false
+  },
+  {
+   "a": "hwangju",
+   "b": "songak",
+   "sea": false
+  },
+  {
+   "a": "anju",
+   "b": "pyeongyang",
+   "sea": false
+  },
+  {
+   "a": "anju",
+   "b": "guju",
+   "sea": false
+  },
+  {
+   "a": "anju",
+   "b": "gangye",
+   "sea": false
+  },
+  {
+   "a": "andong",
+   "b": "sabeol",
+   "sea": false
+  },
+  {
+   "a": "andong",
+   "b": "dalgubeol",
+   "sea": false
+  },
+  {
+   "a": "andong",
+   "b": "seorabeol",
+   "sea": false
+  },
+  {
+   "a": "andong",
+   "b": "gugwon",
+   "sea": false
+  },
+  {
+   "a": "andong",
+   "b": "samcheok",
+   "sea": false
+  },
+  {
+   "a": "samcheok",
+   "b": "haseulla",
+   "sea": false
+  },
+  {
+   "a": "gimhae",
+   "b": "geumgwan",
+   "sea": false
+  },
+  {
+   "a": "gimhae",
+   "b": "gangju",
+   "sea": false
+  },
+  {
+   "a": "gimhae",
+   "b": "dalgubeol",
+   "sea": false
+  },
+  {
+   "a": "ulsan",
+   "b": "seorabeol",
+   "sea": false
+  },
+  {
+   "a": "ulsan",
+   "b": "geumgwan",
+   "sea": false
+  },
+  {
+   "a": "suncheon",
+   "b": "gangju",
+   "sea": false
+  },
+  {
+   "a": "suncheon",
+   "b": "goryong",
+   "sea": false
+  },
+  {
+   "a": "suncheon",
+   "b": "gwangju",
+   "sea": false
+  },
+  {
+   "a": "suncheon",
+   "b": "cheonghae",
+   "sea": false
+  },
+  {
+   "a": "gwangju",
+   "b": "mujin",
+   "sea": false
+  },
+  {
+   "a": "gwangju",
+   "b": "wansan",
+   "sea": false
+  },
+  {
+   "a": "gwangju",
+   "b": "goryong",
+   "sea": false
+  },
+  {
+   "a": "bukcheong",
+   "b": "namgyeong",
+   "sea": false
+  },
+  {
+   "a": "bukcheong",
+   "b": "gilju",
+   "sea": false
+  },
+  {
+   "a": "gyeongseong",
+   "b": "gilju",
+   "sea": false
+  },
+  {
+   "a": "gyeongseong",
+   "b": "hoeryeong",
+   "sea": false
+  },
+  {
    "a": "izumo",
    "b": "kibi",
    "sea": false
@@ -1225,6 +1587,16 @@
    "a": "mujin",
    "b": "milju",
    "sea": true
+  },
+  {
+   "a": "incheon",
+   "b": "ganghwa",
+   "sea": true
+  },
+  {
+   "a": "haeju",
+   "b": "ganghwa",
+   "sea": true
   }
  ],
  "peninsula": [
@@ -1256,6 +1628,20 @@
   "gilju",
   "guju",
   "heunghwa",
+  "suwon",
+  "incheon",
+  "haeju",
+  "hwangju",
+  "anju",
+  "hongju",
+  "andong",
+  "gimhae",
+  "ulsan",
+  "suncheon",
+  "gwangju",
+  "samcheok",
+  "bukcheong",
+  "gyeongseong",
   "gangye",
   "hoeryeong",
   "chaek",
