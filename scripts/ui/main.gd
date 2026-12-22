@@ -25,6 +25,7 @@ var cmd_grid: GridContainer
 var log_box: RichTextLabel
 var end_btn: Button
 var dip_btn: Button
+var auto_btn: Button
 var selected = ""
 var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
@@ -179,6 +180,8 @@ func _build_ui() -> void:
 			UITheme.accent(btn)
 		if b[0] == "외교":
 			dip_btn = btn
+		if b[0] == "자동 내정":
+			auto_btn = btn
 
 	# 오른쪽 패널
 	var side = PanelContainer.new()
@@ -722,6 +725,9 @@ func _refresh() -> void:
 	for ph in Game.phases:
 		top_res.add_child(_chip("attack", "⚔", "%s · 원정군 %s · %d계절" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]], Color("ff9c84")))
 	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
+	# 이번 계절에 명령이 남은 성이 없으면 자동 내정을 누를 수 없다
+	auto_btn.disabled = busy or not Game.can_auto_develop()
+	auto_btn.tooltip_text = "명령이 남은 성의 내정을 컴퓨터에게 맡긴다" if not auto_btn.disabled else "이번 계절에 명령이 남은 성이 없다"
 	end_btn.disabled = busy
 	end_btn.text = "진행 중…" if busy else "턴 종료"
 	map_view.selected = selected
@@ -788,6 +794,22 @@ func _refresh_side() -> void:
 	var CF: Dictionary = Game.facs[c["f"]]
 	side_box.add_child(_hint("이 성의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % [
 		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
+	if c.has("store"):
+		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
+		var tk: String = Game.tribute_key()
+		side_box.add_child(_section("성 창고 · 금 %d · 군량 %d" % [c["store"]["gold"], c["store"]["food"]]))
+		side_box.add_child(_hint("이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.TRIBUTE[tk][1]]))
+		var tb = Button.new()
+		tb.text = "상납 몫 바꾸기"
+		tb.disabled = busy
+		tb.pressed.connect(func():
+			var keys: Array = Game.TRIBUTE.keys()
+			var i = await _choose("왕에게 바칠 몫", "봄 세금과 가을 추수 가운데 얼마를 왕에게 바칠까요?",
+				keys.map(func(k): return "%s · %s" % [Game.TRIBUTE[k][1], Game.TRIBUTE[k][2]]))
+			if i >= 0:
+				Game.set_tribute(keys[i])
+			_refresh())
+		side_box.add_child(tb)
 	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))))
 	var gs = Game.gens_in(selected, c["f"])
 	side_low.add_child(_section("장수 %d명" % gs.size()))
@@ -801,7 +823,7 @@ func _refresh_side() -> void:
 	if not mine:
 		return
 	var can: bool = c["used"] < Game.max_act(c) and not busy
-	var F: Dictionary = Game.facs[Game.player]
+	var F: Dictionary = Game.purse(c)
 	var foes: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] != Game.player)
 	var friends: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] == Game.player)
 	side_box.add_child(_section("명령"))
