@@ -1,0 +1,217 @@
+{
+ "factions": [
+  {
+   "id": "joseon",
+   "name": "조선",
+   "color": "#3b6ea5",
+   "aggression": 0.15,
+   "capital": "songak",
+   "gold": 3500,
+   "food": 30000,
+   "playable": true,
+   "difficulty": "보통",
+   "emblem": "goguryeo",
+   "desc": "이성계가 세운 사대부의 나라. 4군 6진으로 두만강·압록강까지 나아가고, 두 번의 왜란과 두 번의 호란을 견뎌야 한다.",
+   "playable_eras": [
+    "joseon"
+   ],
+   "spawn_only": false
+  },
+  {
+   "id": "ming",
+   "name": "명",
+   "color": "#c9a227",
+   "aggression": 0.15,
+   "capital": "youju",
+   "gold": 4000,
+   "food": 30000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "external": true,
+   "emblem": "china_tang",
+   "desc": "원을 몰아낸 한족의 나라. 조선은 해마다 사신을 보내 사대했다.",
+   "hinterland": [
+    {
+     "from": 1392,
+     "troops": 4000,
+     "gold": 600,
+     "food": 4000,
+     "cap": 60000
+    },
+    {
+     "from": 1590,
+     "troops": 2500,
+     "gold": 300,
+     "food": 2500,
+     "cap": 40000
+    },
+    {
+     "from": 1620,
+     "troops": 1000,
+     "gold": 100,
+     "food": 1000,
+     "cap": 20000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "jurchen",
+   "name": "여진",
+   "color": "#66756f",
+   "aggression": 0.2,
+   "capital": "hetuala",
+   "gold": 800,
+   "food": 6000,
+   "playable": false,
+   "difficulty": "매우 어려움",
+   "external": true,
+   "emblem": "malgal",
+   "desc": "압록강·두만강 너머의 여진 부족들. 1616년 누르하치가 후금을 세우고, 1636년 청이 되어 중원을 차지한다.",
+   "hinterland": [
+    {
+     "from": 1392,
+     "troops": 600,
+     "gold": 50,
+     "food": 500,
+     "cap": 8000
+    },
+    {
+     "from": 1600,
+     "troops": 8000,
+     "gold": 800,
+     "food": 6000,
+     "cap": 60000
+    },
+    {
+     "from": 1616,
+     "troops": 14000,
+     "gold": 1500,
+     "food": 10000,
+     "cap": 120000
+    },
+    {
+     "from": 1700,
+     "troops": 5000,
+     "gold": 600,
+     "food": 4000,
+     "cap": 60000
+    },
+    {
+     "from": 1850,
+     "troops": 2000,
+     "gold": 200,
+     "food": 2000,
+     "cap": 30000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "mongol",
+   "name": "북원",
+   "color": "#4a6fa5",
+   "aggression": 0.1,
+   "capital": "mongol",
+   "gold": 800,
+   "food": 6000,
+   "playable": false,
+   "difficulty": "어려움",
+   "external": true,
+   "emblem": "turk",
+   "desc": "명에 쫓겨난 원의 후예. 고원에서 명과 다툰다.",
+   "hinterland": [
+    {
+     "from": 1392,
+     "troops": 1500,
+     "gold": 100,
+     "food": 1000,
+     "cap": 20000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "wa",
+   "name": "일본",
+   "color": "#d8679b",
+   "aggression": 0.05,
+   "capital": "yamato",
+   "gold": 2500,
+   "food": 20000,
+   "playable": false,
+   "difficulty": "어려움",
+   "external": true,
+   "desc": "무로마치 막부에서 전국 시대, 도요토미와 도쿠가와를 거쳐 메이지 유신에 이르는 일본.",
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "minran",
+   "name": "민란",
+   "color": "#8a7f6a",
+   "aggression": 0.4,
+   "capital": "",
+   "gold": 500,
+   "food": 5000,
+   "playable": false,
+   "difficulty": "어려움",
+   "spawn_only": true,
+   "desc": "수탈과 차별에 맞서 일어난 무리. 이시애·이괄·홍경래·동학농민군.",
+   "playable_eras": []
+  }
+ ],
+ "relations": [
+  {
+   "a": "joseon",
+   "b": "ming",
+   "value": 60,
+   "allied": false
+  },
+  {
+   "a": "joseon",
+   "b": "jurchen",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "joseon",
+   "b": "wa",
+   "value": 10,
+   "allied": false
+  },
+  {
+   "a": "joseon",
+   "b": "mongol",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "ming",
+   "b": "mongol",
+   "value": -50,
+   "allied": false
+  },
+  {
+   "a": "ming",
+   "b": "jurchen",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "jurchen",
+   "b": "mongol",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "joseon",
+   "b": "minran",
+   "value": -60,
+   "allied": false
+  }
+ ]
+}

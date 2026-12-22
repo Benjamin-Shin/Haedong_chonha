@@ -84,7 +84,7 @@
 분기점·생애 사건·`effects` 사건의 효과: `move_people`, `break_alliance`, `relation`(`add` 또는 `set`), `kill_people`(인물이 죽음), `transfer_city`(`from` 세력의 성이면 `to`로 넘김), `gold`,
 `fact`(사실을 남김), `calamity`(재난), `revolt`(성들이 `to` 세력으로 돌아섬), `make_ruler`(인물을 군주로. `kill_prev`면 앞 군주가 죽음), `gain`(인물의 공적·명성·영향력·재산·관직),
 `loyalty`(세력 전체 민심), `city_loyalty`(성 민심 상한), `invasion`(효과 자체가 원정 정의. 서희가 담판 대신 싸우면 거란의 1차 침입),
-`phase_army`(진행 중인 원정 `phase`의 원정군에 `mult`를 곱함. 귀주대첩), `capital`(도읍 옮기기. 강화 천도), `break_peace`(두 세력의 오랜 평화를 깸).
+`phase_army`(진행 중인 원정 `phase`의 원정군에 `mult`를 곱함. 귀주대첩), `capital`(도읍 옮기기. 강화 천도), `break_peace`(두 세력의 오랜 평화를 깸). `live_on`(`person`의 사망 해를 `to`까지 늦춤. 역사에서 일찍 죽은 인물이 비틀기로 더 산다).
 
 발해는 사국시대에서는 AI 세력이고, 발해가 있는 시대의 시나리오에서는 플레이어가 고를 수 있다 (`playable_eras`).
 
