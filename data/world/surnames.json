@@ -1728,15 +1728,19 @@
     "north_south"
    ],
    "rank": "개국공신",
-   "clans": {},
+   "clans": {
+    "north_south": "pyeongsan_sin"
+   },
    "pick": true,
    "desc": "신숭겸. 공산 전투에서 왕건을 대신해 죽었다. 평산 신씨의 시조",
    "examples": [
     "신숭겸"
    ],
    "sources": [
-    "고려사 열전 신숭겸"
-   ]
+    "고려사 열전 신숭겸",
+    "신증동국여지승람"
+   ],
+   "note": "신숭겸의 출신은 기록이 갈린다. 고려사 열전은 광해주(춘천) 사람, 신증동국여지승람은 곡성 출신으로 태조가 평산에서 성을 내렸다고 한다"
   },
   {
    "id": "taebong.bok",
@@ -2828,7 +2832,9 @@
     "goryeo"
    ],
    "rank": "문벌",
-   "clans": {},
+   "clans": {
+    "goryeo": "pyeongsan_sin"
+   },
    "pick": true,
    "desc": "신숭겸의 후손",
    "examples": [
@@ -3914,7 +3920,9 @@
     "joseon"
    ],
    "rank": "무신·문신",
-   "clans": {},
+   "clans": {
+    "joseon": "pyeongsan_sin"
+   },
    "pick": true,
    "desc": "신립, 신흠",
    "examples": [

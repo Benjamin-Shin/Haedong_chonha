@@ -1751,7 +1751,7 @@
    "id": "js68",
    "name": "신립",
    "gender": "m",
-   "clan": null,
+   "clan": "pyeongsan_sin",
    "father": null,
    "faction": "joseon",
    "home": "hanseong",

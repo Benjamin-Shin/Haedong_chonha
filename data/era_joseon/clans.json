@@ -379,6 +379,16 @@
    "sources": [],
    "surname": "도쿠가와 ",
    "name_style": "jp"
+  },
+  {
+   "id": "pyeongsan_sin",
+   "name": "평산 신씨",
+   "desc": "고려 개국공신 신숭겸의 후손. 탄금대에서 싸운 신립의 가문",
+   "sources": [
+    "고려사 열전 신숭겸",
+    "조선왕조실록 선조실록"
+   ],
+   "surname": "신"
   }
  ]
 }

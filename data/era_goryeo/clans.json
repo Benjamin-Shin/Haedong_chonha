@@ -283,6 +283,15 @@
    "sources": [],
    "surname": "아시카가 ",
    "name_style": "jp"
+  },
+  {
+   "id": "pyeongsan_sin",
+   "name": "평산 신씨",
+   "desc": "고려 개국공신 신숭겸의 후손",
+   "sources": [
+    "고려사 열전 신숭겸"
+   ],
+   "surname": "신"
   }
  ]
 }
