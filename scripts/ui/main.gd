@@ -106,7 +106,7 @@ func _build_ui() -> void:
 	zb.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	zb.offset_left = 150
 	zb.offset_right = 206
-	zb.offset_top = -196
+	zb.offset_top = -254
 	zb.offset_bottom = -20
 	zb.add_theme_constant_override("separation", 6)
 	for z in [["+", "확대", 1.35], ["−", "축소", 1 / 1.35], ["⌂", "도읍으로", 0.0]]:
@@ -124,6 +124,13 @@ func _build_ui() -> void:
 				map_view.focus(Game.capital(Game.player))
 				map_view.queue_redraw())
 		zb.add_child(b)
+	var snd = Button.new()
+	snd.text = "♪"
+	snd.tooltip_text = "소리 설정"
+	snd.custom_minimum_size = Vector2(56, 52)
+	snd.add_theme_font_size_override("font_size", 24)
+	snd.pressed.connect(_on_sound)
+	zb.add_child(snd)
 	hud.add_child(zb)
 
 	# 상단 바: 문장, 나라 이름, 자원, 버튼
@@ -264,6 +271,7 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 
 
 func _show_title(force_bg: String = "") -> void:
+	Bgm.scene("title")
 	hud.visible = false
 	title_screen.visible = true
 	for ch in title_screen.get_children():
@@ -449,6 +457,15 @@ func _show_title(force_bg: String = "") -> void:
 	eb.custom_minimum_size = Vector2(0, 40)
 	eb.pressed.connect(_on_encyclopedia)
 	v.add_child(eb)
+	var sb2 = Button.new()
+	sb2.text = "♪ 소리 설정"
+	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	sb2.offset_left = -170
+	sb2.offset_right = -20
+	sb2.offset_top = -62
+	sb2.offset_bottom = -20
+	sb2.pressed.connect(_on_sound)
+	title_screen.add_child(sb2)
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"
@@ -670,6 +687,7 @@ func _pick_list(title: String, text: String, options: Array) -> int:
 
 
 func _enter_game() -> void:
+	Bgm.scene("game")
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
@@ -807,12 +825,12 @@ func _refresh_side() -> void:
 	var foes: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] != Game.player)
 	var friends: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] == Game.player)
 	side_box.add_child(_section("명령"))
-	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri")), "agri")
-	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm")), "comm")
-	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def")), "def")
-	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c)), "relief")
+	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri"), "farm"), "agri")
+	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
+	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
+	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
 	_cmd("징병\n천 명 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
-	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c)), "train")
+	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
@@ -842,6 +860,7 @@ func _hero_panel() -> void:
 		var aid: String = a[0]
 		b.pressed.connect(func():
 			var msg: String = Game.hero_act(aid)
+			Sfx.hero(aid)
 			if aid == "usurp" or aid == "child":
 				await _message("주인공의 선택", msg)
 			Game.follow_line()
@@ -982,7 +1001,8 @@ func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "") ->
 	cmd_grid.add_child(b)
 
 
-func _do(result: String) -> void:
+func _do(result: String, sfx: String = "") -> void:
+	Sfx.command(result, sfx)
 	if result != "":
 		Game.add_log(result, "good")
 	_refresh()
@@ -997,6 +1017,8 @@ func _targets() -> Array:
 
 
 func _set_mode(m: String) -> void:
+	if m == "attack":
+		Sfx.play("horn")
 	mode = m
 	mode_src = selected
 	Game.add_log("%s: %s 도시를 지도에서 고르세요. (빈 곳을 누르면 취소)" % [Game.cities[selected]["name"], "공격할" if m == "attack" else "옮겨 갈"], "info")
@@ -1019,6 +1041,7 @@ func _on_city(id: String) -> void:
 		_refresh()
 		return
 	selected = id
+	Sfx.play("city")
 	_refresh()
 
 
@@ -1106,7 +1129,7 @@ func _on_recruit() -> void:
 	var mx = Game.recruit_max(c)
 	var sl = _slider(1000, mx, mini(3000, mx), 1000, func(v): return "%d명 · 금 %d · 민심 -%d" % [v, v / 10, roundi(v / 1000.0 * 1.5)])
 	if await _wait(_dialog("%s 징병" % c["name"], sl[0], "징병", "취소")):
-		_do(Game.cmd_recruit(c, int(sl[1].value)))
+		_do(Game.cmd_recruit(c, int(sl[1].value)), "recruit")
 
 
 func _on_hire() -> void:
@@ -1116,7 +1139,8 @@ func _on_hire() -> void:
 	var text = "\n\n".join(fr.map(func(g): return "[b]%s[/b] %s" % [g["name"], g["bio"]]))
 	var i = await _choose("재야 인물 등용", text, opts)
 	if i >= 0:
-		_do(Game.cmd_hire(c, fr[i]["id"]))
+		var msg = Game.cmd_hire(c, fr[i]["id"])
+		_do(msg, "hire" if fr[i]["st"] == "act" else "deny")
 
 
 func _attack_dialog(src_id: String, tgt_id: String) -> void:
@@ -1202,7 +1226,7 @@ func _move_dialog(src_id: String, dst_id: String) -> void:
 	if await _wait(_dialog("%s → %s 이동" % [src["name"], dst["name"]], box, "이동", "취소")):
 		var gids: Array = checks.filter(func(cb): return cb.button_pressed).map(func(cb): return cb.get_meta("gid"))
 		if int(sl[1].value) > 0 or not gids.is_empty():
-			_do(Game.cmd_move(src, dst, int(sl[1].value), gids))
+			_do(Game.cmd_move(src, dst, int(sl[1].value), gids), "march")
 
 
 func _show_battle(res: Dictionary) -> void:
@@ -1227,7 +1251,11 @@ func _show_battle(res: Dictionary) -> void:
 		(body as RichTextLabel).custom_minimum_size = Vector2(620, 0)
 		wrap.add_child(body)
 		body = wrap
+	Sfx.battle(res, Game.player)
+	Bgm.scene("battle")
 	await _wait(_dialog(Game.cities[res["tgt"]]["name"] + " 공방전", body))
+	Sfx.hush()
+	Bgm.scene("game")
 
 
 # ───────────── 상단 버튼 ─────────────
@@ -1236,8 +1264,15 @@ func _on_auto() -> void:
 		Game.auto_develop()
 
 
+func _on_sound() -> void:
+	await _wait(_dialog("소리 설정", Sfx.settings_panel(), "닫기"))
+	Sfx.save_settings()
+
+
 func _on_save() -> void:
-	Game.add_log("게임을 저장했다." if Game.save_game() else "저장하지 못했다.", "good")
+	var ok = Game.save_game()
+	Sfx.play("stamp" if ok else "deny")
+	Game.add_log("게임을 저장했다." if ok else "저장하지 못했다.", "good")
 	_refresh()
 
 
@@ -1246,6 +1281,7 @@ func _on_end_turn() -> void:
 		return
 	busy = true
 	mode = ""
+	Sfx.play("turn")
 	_refresh()
 	await get_tree().process_frame
 	Game.end_turn()
@@ -1273,6 +1309,7 @@ func _after_events() -> void:
 			var who: Dictionary = Game.people.get(Game.life_person(fk), {})
 			head = "%s · %d년 · %s" % [fk["title"], int(fk["year"]), who.get("name", "")]
 			body = "%s\n\n실제 역사에서는: %s.\n어느 길을 가시겠습니까?" % [fk["desc"], fk["history"]["label"]]
+		Sfx.play("fork")
 		var i = await _choose(head, body, opts)
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
@@ -1308,6 +1345,7 @@ func _era_end_dialog() -> void:
 		var i = await _choose("시대 결산 · %s" % era_name, text, ["%s로 넘어간다" % nxt["name"], "이 시대를 계속한다"])
 		if i == 0:
 			Game.advance_era()
+			Sfx.play("unify")
 			_ensure_map()
 			_enter_game()
 			await _show_stories()
@@ -1390,6 +1428,7 @@ func _story_dialog(st: Dictionary) -> void:
 	else:
 		d.add_child(holder)
 	d.ok_button_text = "다음 ▶"
+	d.get_ok_button().set_meta("sfx", "page")
 	d.add_button("건너뛰기", true, "skip")
 	var lines: Array = st["lines"]
 	var idx = [0]
@@ -1412,6 +1451,7 @@ func _story_dialog(st: Dictionary) -> void:
 		else:
 			show_line.call())
 	d.custom_action.connect(func(_a): d.hide())
+	Sfx.play("story")
 	ui.add_child(d)
 	d.popup_centered()
 	await d.visibility_changed
@@ -1437,6 +1477,7 @@ func _on_diplomacy() -> void:
 	box.add_child(fo)
 	box.add_child(ao)
 	if await _wait(_dialog("외교 (한 계절에 한 번)", box, "실행", "닫기")):
+		Sfx.play("envoy")
 		var msg = Game.diplomacy(others[fo.selected], acts[ao.selected][0])
 		await _message("외교 결과", msg)
 		await _after_events()
