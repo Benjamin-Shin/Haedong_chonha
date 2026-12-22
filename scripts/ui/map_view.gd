@@ -54,11 +54,22 @@ func setup(cam: Camera2D) -> void:
 		land_polys.append(_proj(poly))
 	for isle in GameData.map.get("isles", []):
 		land_polys.append(_ellipse(GameData.project(isle[0], isle[1]), isle[2] / 2.0, isle[3] / 2.0))
-	rivers = GameData.map["rivers"].map(func(r): return _smooth(_proj(r), 4))
+	# 지형 자료는 가장 넓은 시대에 맞춰 있으므로, 이 시대의 지도 범위 밖 강과 산은 그리지 않는다
+	_bounds = _map_bounds()
+	var frame := PackedVector2Array([_bounds.position, Vector2(_bounds.end.x, _bounds.position.y), _bounds.end, Vector2(_bounds.position.x, _bounds.end.y)])
+	rivers.clear()
+	for r in GameData.map["rivers"]:
+		rivers.append_array(Geometry2D.intersect_polyline_with_polygon(_smooth(_proj(r), 4), frame))
 	_build_cells()
 	_build_peaks()
 	_build_layers()
 	queue_redraw()
+
+
+## 그리는 범위: 투영 범위에 margin만큼 둘레를 더한다. 육지 자료는 이 폭 안까지만 있다.
+func _map_bounds() -> Rect2:
+	var p: Dictionary = GameData.map["projection"]
+	return Rect2(0, 0, p["width"], p["height"]).grow(p.get("margin", 260))
 
 
 func _proj(points: Array) -> PackedVector2Array:
@@ -148,14 +159,12 @@ func _build_peaks() -> void:
 				if rng.randf() < 0.3:
 					peaks.append([pos + nrm * rng.randf_range(8.0, 14.0) * (1 if rng.randf() < 0.5 else -1), rng.randf_range(4.5, 6.5), rng.randf_range(-0.2, 0.2)])
 				d += rng.randf_range(12.0, 17.0)
+	peaks = peaks.filter(func(x): return _bounds.has_point(x[0]))
 	peaks.sort_custom(func(x, y): return x[0].y < y[0].y)
 
 
 ## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.
 func _build_layers() -> void:
-	var w: float = GameData.map["projection"]["width"]
-	var h: float = GameData.map["projection"]["height"]
-	_bounds = Rect2(-260, -260, w + 520, h + 520)
 	var size = Vector2i(int(_bounds.size.x * MASK_SCALE), int(_bounds.size.y * MASK_SCALE))
 	for ch in get_children():
 		ch.queue_free()
@@ -286,6 +295,8 @@ func _draw() -> void:
 				Color(0.98, 0.92, 0.78), 2.0 / z + 0.5, true)
 	for s in GameData.map["sea_labels"]:
 		var p = GameData.project(s[0], s[1])
+		if not _bounds.has_point(p):
+			continue
 		_spaced(p, s[2], 18, Color(0.82, 0.90, 0.92, 0.55))
 	if Game.cities.is_empty():
 		return

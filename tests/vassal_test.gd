@@ -86,6 +86,7 @@ func _initialize() -> void:
 	var japan: Array = Game.cities.keys().filter(func(id): return Game.cities[id]["f"] in ["wa", "tsukushi_k", "izumo_k"])
 	print("  신라 쪽 %d, 백제 쪽 %d, 고구려 쪽 %d" % ["tsukushi_k", "wa", "izumo_k"].map(func(f): return Game.cities_of(f).size()))
 	_check(japan.all(func(id): return GameData.is_village(id)), "일본은 모두 군락이다")
+	_check(Game.cities["emishi"]["f"] == "emishi" and Game.lord_of("emishi") == "", "에미시는 독립이다")
 	_check(["wa", "tsukushi_k", "izumo_k"].all(func(f): return Game.facs[f]["ruler"] != ""), "세 세력 모두 우두머리가 있다")
 	_check(Game.people.values().all(func(g): return g["st"] != "act" or Game.cities[g["c"]]["f"] == g["f"]), "남의 땅에 있는 사람이 없다")
 	var v: Dictionary = Game.cities["tsukushi"]
