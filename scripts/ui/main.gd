@@ -1086,7 +1086,7 @@ func _hero_panel() -> void:
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
 		var b = Button.new()
-		b.text = a[1]
+		b.text = a[1] + ("  · 더 오를 수 없음" if "더 오를 수 없습니다" in a[2] else "")
 		b.tooltip_text = a[2]
 		b.disabled = not a[3] or busy
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -1918,6 +1918,12 @@ func _on_family() -> void:
 				mark = " †"
 			elif Game.facs.has(g["f"]) and Game.facs[g["f"]]["ruler"] == g["id"]:
 				mark = " ★"
+			if g.get("fic", false):
+				mark += " (가상)"
+			if g["st"] == "wait":
+				mark += " · 어림"
+			if g.get("spouse"):
+				mark += " · 배우자 " + str(g["spouse"])
 			var col = "8f8576" if g.get("fic", false) else ("b9aa92" if g["st"] == "dead" else "f1e8d8")
 			var where = Game.fname(g["f"]) if Game.facs.has(g["f"]) and g["st"] != "dead" else ""
 			t += "%s[color=#%s]%s%s[/color] [color=#7d7262]%d–%s %s[/color]\n" % ["　".repeat(row[1]) + ("└ " if row[1] > 0 else ""), col, g["name"], mark,
