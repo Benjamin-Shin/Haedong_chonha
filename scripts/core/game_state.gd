@@ -509,6 +509,8 @@ func succeed(f: String, prev: String = "") -> void:
 const HERO_AP := 2                          # 주인공의 계절당 개인 행동 횟수
 const OFFICES := ["벼슬 없음", "하급 관리", "중급 관리", "대신", "재상", "군주"]
 const MERIT_UP := [15, 30, 55, 90, 999]     # 다음 관직에 오르는 데 필요한 공적
+const SALARY := [0, 30, 60, 120, 200, 0]       # 녹봉: 관직마다 계절마다 나라 창고에서 받는 금 (군주는 나라 창고가 곧 제 것)
+const GOVERNOR_PAY := 40                     # 성주가 더 받는 몫
 const CLASSES := {"noble": "귀족", "commoner": "평민", "merchant": "상인", "artisan": "기술자", "servant": "하인", "slave": "노예"}
 var hero_ap = 0
 var start_t = 0                              # 가문 모드를 시작한 해 (이어 온 해 = 지금 해 - 이 값)
@@ -642,6 +644,7 @@ func hero_actions() -> Array:
 		"free":
 			out.append(["serve", "출사 청원", "%s에 벼슬을 청한다" % fname(c.get("f", "")), ok and not c.is_empty() and facs[c["f"]]["alive"]])
 			out.append(["wander", "다른 성으로", "이웃 성으로 옮겨 간다", ok])
+			out.append(["teach", "글 가르치기", "고을 아이들을 가르쳐 사례를 받는다 (재산 +, 명성 조금)", ok])
 		"civ":
 			match g["cls"]:
 				"merchant":
@@ -732,6 +735,11 @@ func hero_act(id: String) -> String:
 				msg = "%s에 출사했다." % fname(c["f"])
 			else:
 				msg = "%s이(가) 받아 주지 않았다." % fname(c["f"])
+		"teach":
+			var fee = 20 + g["s"][2] / 4 + randi_range(0, 15)
+			g["gold"] += fee
+			g["fame"] += 1
+			msg = "고을 아이들을 가르쳐 금 %d을(를) 받았다." % fee
 		"wander":
 			var to: Dictionary = neighbors(g["c"]).pick_random()
 			g["c"] = to["id"]
@@ -845,7 +853,7 @@ func found_clan(surname: String, cls: String, city: String) -> String:
 		"artisan": [35, 40, 65, 45, 45], "servant": [35, 45, 45, 35, 50], "slave": [35, 55, 40, 30, 45]}.get(cls, [45, 45, 45, 45, 45])
 	heir_n += 1
 	var st2: Array = base.map(func(v): return clampi(v + randi_range(-10, 15), 10, 99))
-	var g = {"id": "x%d" % heir_n, "name": "", "f": cities[city]["f"], "home": city, "c": city, "s": st2, "a": start_year - 20, "d": start_year + randi_range(25, 40),
+	var g = {"id": "x%d" % heir_n, "name": "", "f": cities[city]["f"], "home": city, "c": city, "s": st2, "a": start_year - 5, "d": start_year + randi_range(30, 45),
 		"royal": false, "unnamed": false, "gender": "m", "clan": cid, "father": null, "bd": null, "fic": true,
 		"bio": "새 가문을 일으킨 사람. 이 세계의 가상 인물.", "loy": 80, "st": "act" if cls == "noble" else "civ",
 		"cls": cls, "off": 1 if cls == "noble" else 0, "gold": {"merchant": 300, "noble": 150, "artisan": 120}.get(cls, 40),
@@ -1143,6 +1151,7 @@ func end_turn() -> void:
 	t += 1
 	hero_ap = HERO_AP
 	_economy()
+	_pay_salaries()
 	_drift_relations()
 	dip_used = false
 	if season() == 0:
@@ -1163,20 +1172,77 @@ func end_turn() -> void:
 	note_circle()
 	changed.emit()
 
+## 이 사람이 이번 계절에 받을 녹봉 (벼슬이 있을 때만)
+func salary(g: Dictionary) -> int:
+	if g.get("st", "") != "act" or not g.has("cls") or not facs.has(g["f"]) or facs[g["f"]]["ruler"] == g["id"]:
+		return 0
+	var pay: int = SALARY[clampi(int(g["off"]), 0, SALARY.size() - 1)]
+	if cities.has(g["c"]) and governor(g["c"]) == g["id"]:
+		pay += GOVERNOR_PAY
+	return pay
+
+## 녹봉: 가문 모드에서 주인공 가문의 벼슬아치는 계절마다 나라 창고에서 녹봉을 받는다. 창고가 비면 받지 못한다.
+func _pay_salaries() -> void:
+	if mode == "nation" or lead == "":
+		return
+	for g in people.values():
+		if g["clan"] != lead:
+			continue
+		var pay := salary(g)
+		if pay <= 0:
+			continue
+		var F: Dictionary = facs[g["f"]]
+		if F["gold"] >= pay:
+			F["gold"] -= pay
+			g["gold"] += pay
+		elif g["id"] == hero:
+			add_log("나라 창고가 비어 녹봉을 받지 못했다.", "bad")
+
+## 나이: 출사 해(a)를 스무 살로 친다
+func age(g: Dictionary) -> int:
+	return year() - (int(g["a"]) - 20)
+
+## 한 성이 나라 창고에 보태는 몫. 민심이 높을수록 잘 걷힌다.
+## market: 계절마다 장터 세금 (상업, 무역항이면 더) · tax: 봄에 한꺼번에 걷는 세금 (농토와 인구)
+## harvest: 가을 추수 군량 (농업) · eat: 병사가 계절마다 먹는 군량
+const MARKET_RATE := 0.1
+const TAX_AGRI := 0.25
+const TAX_POP := 0.002
+const HARVEST_RATE := 5.0
+
+func city_income(c: Dictionary) -> Dictionary:
+	var lf: float = 0.5 + c["loy"] / 200.0
+	return {"market": roundi(c["comm"] * MARKET_RATE * lf * _trade_mult(c)),
+		"tax": roundi((c["agri"] * TAX_AGRI + c["pop"] * TAX_POP) * lf),
+		"harvest": roundi(c["agri"] * HARVEST_RATE * lf), "eat": roundi(c["tr"] / UPKEEP_DIV)}
+
 func _economy() -> void:
+	var got_tax = 0
+	var got_harvest = 0
 	for c in cities.values():
 		var F: Dictionary = facs[c["f"]]
-		var lf: float = 0.5 + c["loy"] / 200.0
-		F["gold"] += roundi(c["comm"] * 0.22 * lf * _trade_mult(c))
+		# 계절의 살림: 봄에 세금, 가을에 추수, 장터 세금과 군량 소비는 계절마다
+		var inc := city_income(c)
+		F["gold"] += inc["market"]
+		if season() == 0:
+			F["gold"] += inc["tax"]
+			if c["f"] == player:
+				got_tax += inc["tax"]
 		if season() == 2:
-			F["food"] += roundi(c["agri"] * 5 * lf)
-		F["food"] -= roundi(c["tr"] / UPKEEP_DIV)
+			F["food"] += inc["harvest"]
+			if c["f"] == player:
+				got_harvest += inc["harvest"]
+		F["food"] -= inc["eat"]
 		# 인구는 땅(농업)이 먹여 살릴 수 있는 만큼만 는다. 이게 없으면 수백 년 시대에서 인구와 병력이 끝없이 불어난다.
 		if c["pop"] < c["agri"] * POP_PER_AGRI + 10000:
 			c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
 		c["used"] = 0
 		if c["loy"] < 50: c["loy"] += 1
 		if c["loy"] > 80: c["loy"] -= 1
+	if got_tax > 0:
+		add_log("봄 세금으로 금 %d을(를) 거두었다." % got_tax, "good")
+	if got_harvest > 0:
+		add_log("가을 추수로 군량 %d을(를) 거두었다." % got_harvest, "good")
 	for f in facs:
 		var F: Dictionary = facs[f]
 		# 컴퓨터가 움직이는 나라는 쓸 데 없이 창고만 불리지 않는다 (나중에 플레이어가 이어받을 때 수백만 금이 되지 않게)
@@ -2314,7 +2380,7 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "best_prestige": best_prestige, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity}
+		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -2327,6 +2393,7 @@ func load_game() -> bool:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if data == null or not int(data.get("v", 0)) in [1, 2]:
 		return false
+	GameData.roster = int(data.get("roster", 1))
 	GameData.load_era(data.get("era", GameData.DEFAULT_ERA))
 	for def in data.get("extra_factions", []):
 		GameData.add_faction(def)
