@@ -5,6 +5,9 @@ signal changed
 signal log_added(text: String, kind: String)
 
 const SEASONS := ["봄", "여름", "가을", "겨울"]
+const POP_PER_AGRI := 120     # 농업 1이 먹여 살리는 인구 (인구 상한 = 농업 × 이 값 + 1만)
+const AI_GOLD_CAP := 20000    # 컴퓨터 나라 창고 상한 (성 하나마다 1500씩 더)
+const AI_FOOD_CAP := 100000   # 컴퓨터 나라 군량 상한 (성 하나마다 8000씩 더)
 const UPKEEP_DIV := 60.0   # 병사 60명이 한 계절에 군량 1을 먹는다
 const DEV := {
 	"agri": {"label": "농업", "cost": 80, "stat": 3},
@@ -38,6 +41,9 @@ var mode = "nation"               # 시작 방식: "nation"(국가) | "clan"(가
 var lead = ""                     # 가문 모드의 가문 id, 인물 모드의 처음 인물 id
 var hero = ""                     # 인물 모드에서 지금 플레이어가 맡은 인물 (죽으면 자녀가 잇는다)
 var over_reason = ""              # "fall"(나라 멸망) | "line"(가문·혈통이 끊김)
+var facts: Dictionary = {}        # 세계에 남은 사실: 이름 -> 일어난 해 (생애 사건·분기점의 결과)
+var fixity = "silrok"             # 역사 고정도: silrok(실록) | yeonui(연의) | cheonha(천하)
+var skipping = false              # 인물의 일생 시작 전, 역사를 빨리 흘려보내는 중
 
 
 # ───────────── 시작 ─────────────
@@ -68,6 +74,9 @@ func _reset() -> void:
 	lead = ""
 	hero = ""
 	heir_n = 0
+	facts.clear()
+	fixity = "silrok"
+	skipping = false
 	dip_used = false
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
@@ -106,7 +115,7 @@ func _person(p: Dictionary) -> Dictionary:
 	return {"id": p["id"], "name": p["name"], "f": p["faction"], "home": p["home"], "c": p["home"],
 		"s": [int(s["lead"]), int(s["war"]), int(s["int"]), int(s["pol"]), int(s["cha"])],
 		"a": int(p["appear"]), "d": int(p["death"]), "royal": p["royal"], "unnamed": p["unnamed"],
-		"gender": p["gender"], "clan": p["clan"], "father": p["father"],
+		"gender": p["gender"], "clan": p["clan"], "father": p["father"], "of": p["faction"],
 		"bd": p["historical_violent_death"], "bio": p["bio"], "loy": 100 if p["royal"] else 85,
 		"st": "act" if int(p["appear"]) <= start_year else "wait"}
 
@@ -133,16 +142,37 @@ func set_rel(a: String, b: String, v: float) -> void:
 ## 시대 규칙의 오랜 평화 (era.json rules.peace): 그 기간에는 컴퓨터 세력끼리, 또 컴퓨터가 먼저 상대를 치지 않는다.
 ## 어느 한쪽이 먼저 공격하면 그 평화는 깨진다.
 func at_peace(a: String, b: String) -> bool:
+	# 다물을 내건 나라(a)는 옛 땅을 쥔 상대(b)와의 오랜 평화를 먼저 깬다. 상대가 먼저 쳐들어오지는 않는다.
+	if dammul_on(a) and b in GameData.rule("dammul").get("break_peace_with", []):
+		return false
 	for p in GameData.era.get("rules", {}).get("peace", []):
 		# b가 "*"이면 a는 누구에게도 먼저 싸움을 걸지 않는다 (지도 밖 사정에 바쁜 중원·일본 등)
 		var hit: bool = (p["a"] == a and (p["b"] == b or p["b"] == "*")) or (p["a"] == b and (p["b"] == a or p["b"] == "*"))
 		if not hit:
 			continue
+		# except: "*" 평화에서 빠지는 상대 (예: 밖으로 쳐 나가지 않는 고려도 반란 세력과는 싸운다)
+		if p["b"] == "*" and (a if p["a"] == b else b) in p.get("except", []):
+			continue
 		if year() < int(p.get("from", 0)) or year() > int(p["until"]):
+			continue
+		# from_facts: 이 사실들이 있어야 시작되는 평화 (예: 몽골과의 강화). end_facts: 이 사실이 생기면 끝난다 (예: 공민왕의 반원 개혁)
+		if p.get("from_facts", []).any(func(n): return not facts.has(n)) or p.get("end_facts", []).any(func(n): return facts.has(n)):
 			continue
 		if not fired.has("peace_broken|" + key(a, b)):
 			return true
 	return false
+
+## 다물(옛 땅 되찾기)을 깃발로 삼은 나라인가
+func dammul_on(f: String) -> bool:
+	var dm: Dictionary = GameData.rule("dammul")
+	return not dm.is_empty() and dm["faction"] == f and facts.has(dm["fact"])
+
+## 다물을 깃발로 삼은 나라가 옛 땅을 칠 때 더 낮은 승산에도 나선다
+func dammul_bonus(f: String, cid: String) -> float:
+	if not dammul_on(f):
+		return 0.0
+	var dm: Dictionary = GameData.rule("dammul")
+	return float(dm.get("bonus", 0.0)) if cid in dm.get("targets", []) else 0.0
 
 func allied(a: String, b: String) -> bool:
 	return ally.has(key(a, b))
@@ -496,6 +526,8 @@ func hero_is_ruler() -> bool:
 
 ## 플레이어가 나라 전체를 명령하는가 (국가 모드이거나 주인공이 왕일 때).
 func commands_nation() -> bool:
+	if skipping:
+		return false
 	return mode == "nation" or hero_is_ruler()
 
 ## 플레이어가 명령할 수 있는 성: 나라 전체, 또는 주인공이 성주로 다스리는 성.
@@ -780,6 +812,26 @@ func found_clan(surname: String, cls: String, city: String) -> String:
 	people[g["id"]] = g
 	return g["id"]
 
+## 인물의 일생 시작: 그 해가 될 때까지 모든 나라를 컴퓨터가 움직여 역사를 흘려보낸다.
+## 그동안의 분기점과 생애 사건은 역사 고정도대로 정해진다.
+func skip_to(y: int) -> void:
+	skipping = true
+	while year() < y and not over:
+		end_turn()
+		pending_choices.clear()
+		reports.clear()
+	stories.clear()
+	skipping = false
+	if not facs[player]["alive"]:
+		for o in facs:
+			if facs[o]["alive"]:
+				player = o
+				break
+
+const FIXITY := {"silrok": ["실록", "다른 인물들은 역사대로 삽니다. 주인공의 선택만 역사를 바꿉니다."],
+	"yeonui": ["연의", "다른 인물들도 가끔 역사를 비틉니다. 판마다 역사가 조금씩 달라집니다."],
+	"cheonha": ["천하", "누구도 역사에 묶이지 않습니다. 역사는 출발점일 뿐입니다."]}
+
 ## 가문 모드 시작: new_game 뒤에 부른다. 새 가문이면 found_clan으로 만든 사람을 주인공으로.
 func start_clan(clan: String, hero_id: String) -> void:
 	mode = "clan"
@@ -789,8 +841,11 @@ func start_clan(clan: String, hero_id: String) -> void:
 	hero_ap = HERO_AP
 	best_prestige = 0
 	pv(people[hero])
-	if people[hero]["f"] != "" and facs.has(people[hero]["f"]):
-		player = people[hero]["f"]
+	var hf: String = people[hero]["f"]
+	if hf != "" and facs.has(hf) and facs[hf]["alive"]:
+		player = hf
+	elif cities.has(people[hero]["c"]):
+		player = cities[people[hero]["c"]]["f"]
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	changed.emit()
 
@@ -950,7 +1005,9 @@ func check_dead(f: String, by: String = "") -> void:
 	add_log("%s가 멸망했다." % fname(f), "bad")
 	add_chron("%s 멸망." % fname(f), "fork")
 	if f == player:
-		if mode == "nation":
+		if skipping:
+			pass
+		elif mode == "nation":
 			over = true
 			over_reason = "fall"
 		else:
@@ -1049,6 +1106,7 @@ func end_turn() -> void:
 		_yearly()
 		_checkpoints()
 	_run_forks()
+	_run_life_events()
 	_run_forced_events()
 	if mode != "nation":
 		follow_line()
@@ -1069,12 +1127,19 @@ func _economy() -> void:
 		if season() == 2:
 			F["food"] += roundi(c["agri"] * 5 * lf)
 		F["food"] -= roundi(c["tr"] / UPKEEP_DIV)
-		c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
+		# 인구는 땅(농업)이 먹여 살릴 수 있는 만큼만 는다. 이게 없으면 수백 년 시대에서 인구와 병력이 끝없이 불어난다.
+		if c["pop"] < c["agri"] * POP_PER_AGRI + 10000:
+			c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
 		c["used"] = 0
 		if c["loy"] < 50: c["loy"] += 1
 		if c["loy"] > 80: c["loy"] -= 1
 	for f in facs:
 		var F: Dictionary = facs[f]
+		# 컴퓨터가 움직이는 나라는 쓸 데 없이 창고만 불리지 않는다 (나중에 플레이어가 이어받을 때 수백만 금이 되지 않게)
+		if f != player or not commands_nation():
+			var n: int = cities_of(f).size()
+			F["gold"] = mini(F["gold"], AI_GOLD_CAP + 1500 * n)
+			F["food"] = mini(F["food"], AI_FOOD_CAP + 8000 * n)
 		if F["food"] < 0:
 			F["food"] = 0
 			for c in cities_of(f):
@@ -1123,6 +1188,8 @@ func _yearly() -> void:
 				g["st"] = "free"
 				g["c"] = g["home"]
 				add_log("%s이(가) %s에 재야로 나타났다." % [g["name"], cities[g["home"]]["name"]])
+	# 나타날 사람이 모두 나타난 뒤에 죽음을 센다. 그래야 그해 즉위하는 실제 왕이 가상 후손보다 먼저 왕위를 잇는다.
+	for g in people.values():
 		if g["st"] in ["act", "free", "civ"] and y >= g["d"]:
 			kill_gen(g["id"], "세상을 떠났다")
 		if g["st"] == "act" and g["bd"] != null and int(g["bd"]) == y - 1:
@@ -1131,6 +1198,7 @@ func _yearly() -> void:
 		if facs[f]["alive"] and facs[f]["ruler"] == "":
 			succeed(f)
 	_hinterland()
+	_tribute()
 	_unrest()
 	_promotions()
 
@@ -1186,20 +1254,39 @@ func _run_forks() -> void:
 			continue
 		fired[fk["id"]] = true
 		if not _fork_open(fk):
-			add_chron("분기점 '%s'의 조건이 사라져 일어나지 않았다." % fk["history"]["label"], "fork")
+			_lost(fk)
 			continue
 		if fk["chooser"] == player and commands_nation():
 			if fk.has("script"):
 				story(fk["script"])
 			pending_choices.append(fk)
 		else:
-			var opt = fk["history"] if randf() < float(fk["ai_history_chance"]) else fk["alts"][0]
+			var opt = fk["history"] if randf() < history_chance(fk) else fk["alts"][randi() % fk["alts"].size()]
 			_apply_fork(fk, opt, opt == fk["history"])
 
 func _fork_open(fk: Dictionary) -> bool:
 	var req: Dictionary = fk.get("requires", {})
 	for f in req.get("faction_alive", []):
 		if not facs[f]["alive"]:
+			return false
+	for n in req.get("facts", []):
+		if not facts.has(n):
+			return false
+	for n in req.get("no_facts", []):
+		if facts.has(n):
+			return false
+	for pid in req.get("alive", []):
+		if not _lives(pid):
+			return false
+	for pid in req.get("in", {}):
+		if not _lives(pid) or people[pid]["f"] != req["in"][pid]:
+			return false
+	for pid in req.get("ruler", {}):
+		var rf: String = req["ruler"][pid]
+		if not (facs.has(rf) and facs[rf]["alive"] and facs[rf]["ruler"] == pid):
+			return false
+	for pid in req.get("not_ruler", []):
+		if facs.values().any(func(F): return F["alive"] and F["ruler"] == pid):
 			return false
 	if req.has("allied") and not allied(req["allied"][0], req["allied"][1]):
 		return false
@@ -1209,6 +1296,52 @@ func _fork_open(fk: Dictionary) -> bool:
 			return false
 	return true
 
+## 살아서 세상에 나와 있는가 (벼슬·재야·백성)
+func _lives(pid: String) -> bool:
+	return people.has(pid) and people[pid]["st"] in ["act", "free", "civ"]
+
+## 역사대로 갈 확률: 실록이면 반드시, 연의면 사건에 적힌 값, 천하면 반반.
+func history_chance(ev: Dictionary) -> float:
+	match fixity:
+		"silrok": return 1.0
+		"cheonha": return 0.5
+	return float(ev.get("ai_history_chance", 0.8))
+
+## 조건이 깨져 일어나지 못한 사건: 연표에 '사라진 역사'로 남는다.
+func _lost(ev: Dictionary) -> void:
+	var text: String = ev.get("lost", "%s, 이 일은 일어나지 않았다." % ev["history"]["label"])
+	facts["lost:" + ev["id"]] = year()
+	add_chron("사라진 역사: " + text, "lost")
+
+## 생애 사건 (data/<시대>/life_events.json). 그 인물이 주인공이면 플레이어가 고른다.
+func _run_life_events() -> void:
+	for ev in GameData.life_events:
+		if fired.has(ev["id"]) or int(ev["year"]) != year() or int(ev["season"]) != season():
+			continue
+		fired[ev["id"]] = true
+		var pid := life_person(ev)
+		if pid == "" or not _lives(pid) or not _fork_open(ev):
+			_lost(ev)
+			continue
+		if hero_decides(ev):
+			pending_choices.append(ev)
+		else:
+			var opt = ev["history"] if randf() < history_chance(ev) else ev["alts"][randi() % ev["alts"].size()]
+			_apply_fork(ev, opt, opt == ev["history"])
+
+## 생애 사건의 주인: 인물 id, 또는 "ruler:세력"이면 그때의 군주.
+func life_person(ev: Dictionary) -> String:
+	var p: String = ev["person"]
+	if p.begins_with("ruler:"):
+		var f := p.substr(6)
+		return facs[f]["ruler"] if facs.has(f) and facs[f]["alive"] else ""
+	return p
+
+func hero_decides(ev: Dictionary) -> bool:
+	if skipping or mode != "clan" or hero == "" or not ev.has("person"):
+		return false
+	return life_person(ev) == hero
+
 ## 플레이어가 고른 분기점 처리. option_index 0 = 역사대로, 1 이상 = 비틀기.
 func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	pending_choices.erase(fk)
@@ -1217,7 +1350,17 @@ func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	changed.emit()
 
 func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
-	for e in opt["effects"]:
+	apply_effects(opt["effects"])
+	facts[("fork:%s:" % fk["id"]) + ("history" if historical else "alt")] = year()
+	for n in opt.get("facts", []):
+		facts[n] = year()
+	add_chron(opt["chron"] + ("" if historical else " 실제 역사와 다른 길."), "" if historical else "fork")
+	add_log(opt["chron"], "info")
+	story(fk["id"] + "_result", {"outcome": "history" if historical else "alt"})
+
+## 갈림길·생애 사건·강제 사건이 함께 쓰는 효과 목록
+func apply_effects(effects: Array) -> void:
+	for e in effects:
 		match e["type"]:
 			"move_people":
 				for id in e["people"]:
@@ -1240,27 +1383,87 @@ func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
 					check_dead(e["from"], e["to"])
 			"gold":
 				facs[e["faction"]]["gold"] += int(e["add"])
+			"fact":
+				facts[e["name"]] = year()
+			"calamity":
+				calamity(e)
+			"revolt":
+				for cid in e["cities"]:
+					if cities.has(cid) and cities[cid]["f"] == e["from"]:
+						_defect(cities[cid], e["to"])
+			"make_ruler":
+				var g: Dictionary = people.get(e["person"], {})
+				var rf: String = e["faction"]
+				if not g.is_empty() and g["st"] != "dead" and facs[rf]["alive"]:
+					var prev: String = facs[rf]["ruler"]
+					g["f"] = rf; g["st"] = "act"; g["royal"] = true; g["loy"] = 100
+					if not cities.has(g["c"]) or cities[g["c"]]["f"] != rf:
+						g["c"] = capital(rf)
+					facs[rf]["ruler"] = g["id"]
+					pv(g)["off"] = OFFICES.size() - 1
+					if prev != "" and prev != g["id"] and people.has(prev):
+						if e.get("kill_prev", false):
+							kill_gen(prev, e.get("why", "쫓겨나 죽었다"))
+							facs[rf]["ruler"] = g["id"]
+						else:
+							people[prev]["royal"] = false
+			"gain":
+				var g: Dictionary = people.get(e["person"], {})
+				if not g.is_empty() and g["st"] != "dead":
+					var v := pv(g)
+					for k in ["merit", "fame", "infl", "gold"]:
+						v[k] = maxi(0, int(v[k]) + int(e.get(k, 0)))
+					if e.has("off"):
+						v["off"] = maxi(int(v["off"]), int(e["off"]))
+			"loyalty":
+				for c in cities_of(e["faction"]):
+					c["loy"] = clampi(c["loy"] + int(e["add"]), 0, 100)
+			"city_loyalty":
+				if cities.has(e["city"]):
+					cities[e["city"]]["loy"] = mini(cities[e["city"]]["loy"], int(e["max"]))
 			"relation":
-				if e.has("set"):
-					set_rel(e["a"], e["b"], e["set"])
-				else:
-					set_rel(e["a"], e["b"], get_rel(e["a"], e["b"]) + e["add"])
-	add_chron(opt["chron"] + ("" if historical else " 실제 역사와 다른 길."), "" if historical else "fork")
-	add_log(opt["chron"], "info")
-	story(fk["id"] + "_result", {"outcome": "history" if historical else "alt"})
+				if facs.has(e["a"]) and facs.has(e["b"]):
+					if e.has("set"):
+						set_rel(e["a"], e["b"], e["set"])
+					else:
+						set_rel(e["a"], e["b"], get_rel(e["a"], e["b"]) + e["add"])
+			"invasion":
+				# 원정이 시작된다 (예: 서희가 담판 대신 싸우면 거란의 1차 침입). 효과 자체가 원정 정의다.
+				if facs.has(e["attacker"]) and facs.has(e["target"]):
+					start_invasion(e)
+			"phase_army":
+				# 진행 중인 원정군이 크게 꺾인다 (예: 귀주대첩)
+				for ph in phases.duplicate():
+					if ph["id"] == e["phase"]:
+						ph["army"] = roundi(ph["army"] * float(e["mult"]))
+						if ph["army"] < ph["max"] * 0.12:
+							_end_phase(ph)
+			"capital":
+				# 도읍을 옮긴다 (예: 강화 천도). 그 성을 가지고 있을 때만.
+				var cf: String = e["faction"]
+				if facs.has(cf) and facs[cf]["alive"] and cities.has(e["city"]) and cities[e["city"]]["f"] == cf:
+					facs[cf]["cap"] = e["city"]
+			"break_peace":
+				fired["peace_broken|" + key(e["a"], e["b"])] = true
 
 func _run_forced_events() -> void:
 	for ev in GameData.forced_events:
 		if fired.has(ev["id"]):
 			continue
 		if ev.get("check", "") == "every_spring":
-			if season() == 0 and _spawn_ready(ev):
+			if season() == 0 and _facts_allow(ev) and _spawn_ready(ev):
 				fired[ev["id"]] = true
 				spawn_faction(ev)
 			continue
 		if int(ev["year"]) != year() or int(ev["season"]) != season():
 			continue
 		fired[ev["id"]] = true
+		if not _facts_allow(ev):
+			if ev.has("lost"):
+				add_chron("사라진 역사: " + ev["lost"], "lost")
+			if ev["type"] == "annex" and ev.has("script"):
+				story(ev["script"] + "_none")
+			continue
 		match ev["type"]:
 			"rename_faction":
 				var f: String = ev["faction"]
@@ -1279,7 +1482,7 @@ func _run_forced_events() -> void:
 					facs[f]["ruler"] = ev["ruler"]
 					r["royal"] = true
 					if ev.get("depose", false) and prev_ruler != "" and prev_ruler != ev["ruler"]:
-						kill_gen(prev_ruler, "쫓겨나 죽었다")
+						kill_gen(prev_ruler, ev.get("depose_why", "쫓겨나 죽었다"))
 						facs[f]["ruler"] = ev["ruler"]
 				if ev.get("keep_dynasty", false):
 					# 왕조는 그대로이고 나라 이름만 바뀐다 (예: 궁예의 후고구려 → 태봉)
@@ -1292,11 +1495,52 @@ func _run_forced_events() -> void:
 					story(ev["script"])
 			"story":
 				story(ev["script"])
+			"calamity":
+				calamity(ev)
+				add_chron(ev["chron"], "turn")
+				add_log(ev["chron"], "bad" if ev["faction"] == player else "info")
+				if ev.has("script"):
+					story(ev["script"])
 			"special_phase":
 				if ev["phase"] == "invasion":
 					start_invasion(ev)
+			"effects":
+				# 효과 묶음 (예: 금이 요의 동경을 빼앗다, 최충헌이 왕을 바꾸다)
+				apply_effects(ev["effects"])
+				add_chron(ev["chron"], "turn")
+				add_log(ev["chron"], "info")
+				if ev.has("script"):
+					story(ev["script"])
 			"annex":
 				_annex(ev)
+
+## 재난과 수탈: 기근·역병·가렴주구가 한 나라의 성들을 깎는다.
+## loyalty(민심 더하기), troops·pop·agri(곱하기), food·gold(나라 창고 곱하기). cities를 주면 그 성만, 아니면 모든 성.
+func calamity(e: Dictionary) -> void:
+	var f: String = e["faction"]
+	if not facs.has(f) or not facs[f]["alive"]:
+		return
+	for c in cities_of(f):
+		if e.has("cities") and not c["id"] in e["cities"]:
+			continue
+		if e.get("spare_capital", false) and c["id"] == facs[f]["cap"]:
+			continue
+		c["loy"] = clampi(c["loy"] + int(e.get("loyalty", 0)), 0, 100)
+		c["tr"] = int(c["tr"] * float(e.get("troops", 1.0)))
+		c["pop"] = int(c["pop"] * float(e.get("pop", 1.0)))
+		c["agri"] = int(c["agri"] * float(e.get("agri", 1.0)))
+	facs[f]["food"] = int(facs[f]["food"] * float(e.get("food", 1.0)))
+	facs[f]["gold"] = int(facs[f]["gold"] * float(e.get("gold", 1.0)))
+
+## 사건이 기다리는 사실(requires_facts)이 있고, 막는 사실(blocked_by_facts)이 없는가
+func _facts_allow(ev: Dictionary) -> bool:
+	for n in ev.get("requires_facts", []):
+		if not facts.has(n):
+			return false
+	for n in ev.get("blocked_by_facts", []):
+		if facts.has(n):
+			return false
+	return true
 
 func _spawn_ready(ev: Dictionary) -> bool:
 	var w: Dictionary = ev["when"]
@@ -1342,11 +1586,26 @@ func spawn_faction(ev: Dictionary) -> void:
 			c["f"] = f
 			c["tr"] = maxi(c["tr"], int(ev["troops"]) / 2)
 			c["loy"] = 70
+	# absorb: 주변 호족이 새 나라 아래로 모인다 (예: 양길의 무리를 거둔 궁예). 그 성과 군사, 사람이 넘어온다.
+	var ab: Dictionary = ev.get("absorb", {})
+	for id in ab.get("cities", []):
+		var c: Dictionary = cities.get(id, {})
+		if not c.is_empty() and c["f"] == ab["from"] and not (c["f"] == player and commands_nation()):
+			for g in gens_in(id, ab["from"]):
+				if g["id"] != facs[ab["from"]]["ruler"]:
+					g["f"] = f
+			c["f"] = f
+			c["loy"] = maxi(c["loy"], 70)
 	facs[f]["alive"] = true
 	facs[f]["cap"] = base["id"]
 	facs[f]["gold"] = int(GameData.faction_def(f)["gold"])
 	facs[f]["food"] = int(GameData.faction_def(f)["food"])
 	for g in people.values():
+		# 역사에서 이 나라 사람이었던 인물(of)은 다른 나라에 벼슬하고 있어도 따라온다 (예: 신라에 있던 왕건이 궁예에게)
+		if g.get("of", "") == f and g["st"] == "act" and g["f"] != f and not facs.values().any(func(F): return F["ruler"] == g["id"]):
+			g["f"] = f
+			g["c"] = base["id"]
+			g["loy"] = 85
 		if g["f"] in [ev.get("absorb_free_people_of", ""), f] and (g["st"] == "free" or g["st"] == "wait"):
 			g["f"] = f
 			if g["st"] == "free":
@@ -1362,6 +1621,9 @@ func spawn_faction(ev: Dictionary) -> void:
 		succeed(f)
 	capital(old)
 	check_dead(old)
+	if ab.has("from") and facs.has(ab["from"]):
+		capital(ab["from"])
+		check_dead(ab["from"], f)
 	add_log("%s 이(가) %s에서 일어났다." % [fname(f), base["name"]], "info")
 	add_chron(ev["chron"] + " (%s)" % base["name"], "turn")
 	if ev.has("script"):
@@ -1372,7 +1634,10 @@ func spawn_faction(ev: Dictionary) -> void:
 func _annex(ev: Dictionary) -> void:
 	var a: String = ev["faction"]
 	var to: String = ev["to"]
-	if a == player or not facs[a]["alive"] or not facs[to]["alive"] or (ev.has("requires_name") and fname(to) != ev["requires_name"]):
+	if not facs.has(a) or not facs.has(to):
+		# 이 판에 없는 세력 (예: 남북국시대에서 넘어오지 않은 새 고려 판의 후백제)
+		return
+	if (a == player and not ev.has("requires_facts")) or not facs[a]["alive"] or not facs[to]["alive"] or (ev.has("requires_name") and fname(to) != ev["requires_name"]):
 		if ev.has("script"):
 			story(ev["script"] + "_none")
 		return
@@ -1404,6 +1669,22 @@ func _trade_mult(c: Dictionary) -> float:
 	m += float(r.get("hubs", {}).get(c["id"], 0.0))
 	return m
 
+## 조공 (era.json rules.tribute): 정해진 사실이 있는 동안 해마다 payer가 to에게 금과 군량을 바친다 (예: 원 간섭기의 고려).
+func _tribute() -> void:
+	for r in GameData.era.get("rules", {}).get("tribute", []):
+		var a: String = r["payer"]
+		var b: String = r["to"]
+		if not (facs.has(a) and facs.has(b) and facs[a]["alive"] and facs[b]["alive"]):
+			continue
+		if r.get("from_facts", []).any(func(n): return not facts.has(n)) or r.get("end_facts", []).any(func(n): return facts.has(n)):
+			continue
+		var g: int = mini(int(r.get("gold", 0)), maxi(0, facs[a]["gold"]))
+		var fd: int = mini(int(r.get("food", 0)), maxi(0, facs[a]["food"]))
+		facs[a]["gold"] -= g; facs[b]["gold"] += g
+		facs[a]["food"] -= fd; facs[b]["food"] += fd
+		if a == player:
+			add_log("%s에 공물로 금 %d, 군량 %d을(를) 바쳤다." % [fname(b), g, fd], "bad")
+
 ## 호족의 이반 (era.json rules.unrest): 정해진 해부터 해당 세력의 지방 성은 해마다 민심이 깎이고,
 ## 민심이 바닥인 성은 호족 세력(to)으로 떨어져 나간다. 구휼로 민심을 지키면 막을 수 있다.
 func _unrest() -> void:
@@ -1414,31 +1695,53 @@ func _unrest() -> void:
 	for f in r["factions"]:
 		if not facs.has(f) or not facs[f]["alive"]:
 			continue
+		# stages: 해가 갈수록 썩어 간다 (예: 진성여왕 때부터 더 빨리)
+		var decay := int(r["decay"])
+		var desertion := float(r.get("desertion", 0.0))
+		var drain := 1.0
+		for st in r.get("stages", []):
+			if year() >= int(st["from"]):
+				decay = int(st.get("decay", decay))
+				desertion = float(st.get("desertion", desertion))
+				drain = float(st.get("drain", drain))
 		var mine: Array = cities_of(f)
 		for c in mine:
 			if c["id"] == facs[f]["cap"]:
 				continue
-			c["loy"] = maxi(0, c["loy"] - int(r["decay"]))
+			c["loy"] = maxi(0, c["loy"] - decay)
+			# drain: 지방 군사가 진골 귀족과 호족의 사병이 되어 나라 군사에서 빠져나간다
+			c["tr"] = roundi(c["tr"] * drain)
 			# 민심이 낮은 성에서는 병사가 흩어진다
 			if c["loy"] < 40:
-				c["tr"] = roundi(c["tr"] * (1.0 - float(r.get("desertion", 0.0))))
+				c["tr"] = roundi(c["tr"] * (1.0 - desertion))
 			if mine.size() > 3 and c["loy"] < int(r["threshold"]) and randf() < float(r["chance"]):
-				c["f"] = to
-				c["loy"] = 60
-				if not facs[to]["alive"]:
-					facs[to]["alive"] = true
-					facs[to]["cap"] = c["id"]
-					facs[to]["gold"] = int(GameData.faction_def(to)["gold"])
-					facs[to]["food"] = int(GameData.faction_def(to)["food"])
-				for g in gens_in(c["id"], f):
-					if not g["royal"] and g["id"] != facs[f]["ruler"] and g["loy"] < 80:
-						g["f"] = to
-				if facs[to]["ruler"] == "":
-					succeed(to)
-				add_log("%s의 %s 호족이 등을 돌렸다." % [fname(f), c["name"]], "bad" if f == player else "")
+				_defect(c, to)
 				add_chron("%s의 호족이 %s에서 떨어져 나가다." % [c["name"], fname(f)], "fork")
 				mine.erase(c)
-				capital(f)
+
+## 성 하나가 등을 돌려 호족(to) 손에 들어간다. 그 성의 재야 인물(to 소속)도 함께 일어난다.
+func _defect(c: Dictionary, to: String) -> void:
+	var f: String = c["f"]
+	if f == to or (facs.has(f) and facs[f]["cap"] == c["id"]):
+		return
+	c["f"] = to
+	c["loy"] = 60
+	if not facs[to]["alive"]:
+		facs[to]["alive"] = true
+		facs[to]["cap"] = c["id"]
+		facs[to]["gold"] = int(GameData.faction_def(to)["gold"])
+		facs[to]["food"] = int(GameData.faction_def(to)["food"])
+	for g in gens_in(c["id"], f):
+		if not g["royal"] and g["id"] != facs[f]["ruler"] and g["loy"] < 80:
+			g["f"] = to
+	for g in people.values():
+		if g["f"] == to and g["st"] == "free" and g["c"] == c["id"]:
+			g["st"] = "act"
+	if facs[to]["ruler"] == "":
+		succeed(to)
+	add_log("%s의 %s 호족이 등을 돌렸다." % [fname(f), c["name"]], "bad" if f == player else "")
+	capital(f)
+	check_dead(f, to)
 
 
 # ───────────── 시대 넘기기 ─────────────
@@ -1623,7 +1926,7 @@ func start_invasion(ev: Dictionary) -> void:
 				gen = g["id"]
 	phases.append({"id": ev["id"], "name": ev["name"], "attacker": a, "target": d, "army": int(ev["army"]),
 		"max": int(ev["army"]), "gen": gen, "waves": int(ev["waves"]), "attr": float(ev["attrition"]),
-		"train": int(ev["train"]), "took": [], "script": sc})
+		"train": int(ev["train"]), "took": [], "took_ids": [], "withdraw": ev.get("withdraw", false), "script": sc})
 	story(sc + "_start")
 	add_chron("%s이 시작되다. 원정군 %d명." % [ev["name"], int(ev["army"])], "turn")
 	add_log("%s! 원정군 %d명이 국경에 나타났다." % [ev["name"], int(ev["army"])], "bad" if d == player else "info")
@@ -1660,6 +1963,7 @@ func _run_phases() -> void:
 			tgt["train"] = ph["train"]; tgt["loy"] = maxi(25, tgt["loy"] - 20); tgt["used"] = 9
 			ph["army"] = roundi(res["at"] * 0.7)
 			ph["took"].append(tgt["name"])
+			ph.get("took_ids", []).append(tgt["id"])
 			add_log("%s이 %s을(를) 함락했다." % [ph["name"], tgt["name"]], "bad" if d == player else "")
 			add_chron("%s, %s의 %s%s을 함락하다." % [fname(a), fname(d), tgt["name"], "(도읍)" if was_cap else ""])
 			_take_captives(tgt, a, d)
@@ -1683,6 +1987,21 @@ func _end_phase(ph: Dictionary) -> void:
 	var took: Array = ph["took"]
 	var outcome = "conquered" if not facs[d]["alive"] else ("pushed" if took.size() >= 2 else "repelled")
 	outcomes[ph["id"]] = outcome
+	# withdraw: 약탈하러 온 원정군은 성을 쥐지 않고 물러간다 (거란·몽골의 고려 침입). 성은 텅 빈 채로 돌아온다.
+	if ph.get("withdraw", false) and facs[d]["alive"]:
+		var back: Array = []
+		for id in ph.get("took_ids", []):
+			var c: Dictionary = cities[id]
+			if c["f"] == a:
+				c["f"] = d
+				c["tr"] = mini(c["tr"], 2000)
+				c["loy"] = maxi(20, c["loy"] - 10)
+				c["pop"] = roundi(c["pop"] * 0.85)
+				back.append(c["name"])
+		if not back.is_empty():
+			add_chron("%s의 군사가 %s을(를) 짓밟고 물러가다." % [fname(a), ", ".join(back)], "turn")
+		capital(a)
+		check_dead(a)
 	if outcome == "repelled" and facs[d]["alive"]:
 		# 원정을 막아 낸 쪽은 버려진 군수품을 거두고 민심이 오른다. 실패한 쪽은 민심이 떨어진다.
 		facs[d]["gold"] += 1000
@@ -1695,6 +2014,15 @@ func _end_phase(ph: Dictionary) -> void:
 	else:
 		add_chron("%s이 끝나다. %s을(를) 빼앗기다." % [ph["name"], ", ".join(took)], "turn")
 	story(ph["script"] + "_end", {"outcome": outcome, "took": ", ".join(took) if not took.is_empty() else "성"})
+	# 다물: 원정을 버텨 낸 나라가 옛 땅 되찾기를 깃발로 삼는다 (era.json rules.dammul)
+	var dm: Dictionary = GameData.rule("dammul")
+	if not dm.is_empty() and dm["faction"] == d and facs[d]["alive"] and outcome in ["repelled", "pushed"]:
+		facts[dm["fact"]] = year()
+		for c in cities_of(d):
+			c["loy"] = mini(100, c["loy"] + int(dm.get("loyalty", 0)))
+		add_chron(dm["chron"], "fork")
+		if dm.has("script"):
+			story(dm["script"])
 
 func phase_of(f: String) -> Dictionary:
 	for ph in phases:
@@ -1844,7 +2172,7 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "best_prestige": best_prestige, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"outcomes": outcomes, "phases": phases}
+		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -1873,6 +2201,9 @@ func load_game() -> bool:
 	people = data["people"]; rel = data["rel"]; ally = data["ally"]; log_lines = data["log"]
 	chron = data["chron"]; over = data["over"]; unified = data["unified"]; fired = data["fired"]
 	outcomes = data.get("outcomes", {}); phases = data.get("phases", [])
+	facts = data.get("facts", {}); fixity = data.get("fixity", "silrok")
+	for n in facts:
+		facts[n] = int(facts[n])
 	for ph in phases:
 		for k in ["army", "max", "waves", "train"]:
 			ph[k] = int(ph[k])

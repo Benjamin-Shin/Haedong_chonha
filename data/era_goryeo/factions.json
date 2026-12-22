@@ -1,0 +1,340 @@
+{
+ "factions": [
+  {
+   "id": "goryeo",
+   "name": "고려",
+   "color": "#b0413e",
+   "aggression": 0.2,
+   "capital": "songak",
+   "gold": 3500,
+   "food": 30000,
+   "playable": true,
+   "difficulty": "보통",
+   "emblem": "goguryeo",
+   "desc": "후삼국을 하나로 묶은 왕건의 나라. 고구려를 잇는다며 북쪽으로 나아가려 하지만, 거란·여진·몽골이 차례로 밀려온다.",
+   "playable_eras": [
+    "goryeo"
+   ],
+   "spawn_only": false
+  },
+  {
+   "id": "khitan",
+   "name": "요",
+   "color": "#93622f",
+   "aggression": 0.3,
+   "capital": "songmak",
+   "gold": 3000,
+   "food": 24000,
+   "playable": false,
+   "difficulty": "어려움",
+   "external": true,
+   "emblem": "turk",
+   "desc": "발해를 무너뜨린 거란의 나라. 936년 연운 16주를 얻어 중원과 만주를 함께 쥐었다.",
+   "hinterland": [
+    {
+     "from": 936,
+     "troops": 6000,
+     "gold": 500,
+     "food": 4000,
+     "cap": 50000
+    },
+    {
+     "from": 1100,
+     "troops": 2500,
+     "gold": 200,
+     "food": 2000,
+     "cap": 30000
+    },
+    {
+     "from": 1114,
+     "troops": 0,
+     "gold": 0,
+     "food": 0,
+     "cap": 0
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "jurchen",
+   "name": "여진",
+   "color": "#66756f",
+   "aggression": 0.25,
+   "capital": "sokmal",
+   "gold": 800,
+   "food": 6000,
+   "playable": false,
+   "difficulty": "매우 어려움",
+   "external": true,
+   "emblem": "malgal",
+   "desc": "발해가 무너진 뒤 만주 동쪽에 흩어진 부족들. 1115년 완안부의 아골타가 금을 세운다.",
+   "hinterland": [
+    {
+     "from": 1114,
+     "troops": 9000,
+     "gold": 800,
+     "food": 6000,
+     "cap": 60000
+    },
+    {
+     "from": 1200,
+     "troops": 3000,
+     "gold": 300,
+     "food": 3000,
+     "cap": 30000
+    },
+    {
+     "from": 1214,
+     "troops": 0,
+     "gold": 0,
+     "food": 0,
+     "cap": 0
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "mongol",
+   "name": "몽골 부족",
+   "color": "#4a6fa5",
+   "aggression": 0.3,
+   "capital": "mongol",
+   "gold": 600,
+   "food": 5000,
+   "playable": false,
+   "difficulty": "매우 어려움",
+   "external": true,
+   "emblem": "turk",
+   "desc": "고원에 흩어진 유목 부족들. 1206년 테무친이 칭기즈 칸이 되어 하나로 묶는다.",
+   "hinterland": [
+    {
+     "from": 936,
+     "troops": 800,
+     "gold": 50,
+     "food": 500,
+     "cap": 9000
+    },
+    {
+     "from": 1206,
+     "troops": 14000,
+     "gold": 1200,
+     "food": 8000,
+     "cap": 90000
+    },
+    {
+     "from": 1300,
+     "troops": 5000,
+     "gold": 400,
+     "food": 3000,
+     "cap": 40000
+    },
+    {
+     "from": 1355,
+     "troops": 1500,
+     "gold": 100,
+     "food": 1000,
+     "cap": 15000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "china",
+   "name": "후진",
+   "color": "#1f9e8c",
+   "aggression": 0.1,
+   "capital": "milju",
+   "gold": 3000,
+   "food": 24000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "external": true,
+   "emblem": "china_tang",
+   "desc": "오대십국의 혼란 속 중원 왕조. 960년 송이 일어나 고려와 바닷길로 오간다.",
+   "hinterland": [
+    {
+     "from": 936,
+     "troops": 2500,
+     "gold": 400,
+     "food": 3000,
+     "cap": 20000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "wa",
+   "name": "일본",
+   "color": "#d8679b",
+   "aggression": 0.05,
+   "capital": "yamato",
+   "gold": 2000,
+   "food": 16000,
+   "playable": false,
+   "difficulty": "어려움",
+   "external": true,
+   "desc": "섭관 정치에서 무사의 막부로 넘어가는 일본. 14세기에는 왜구가 고려 바닷가를 휩쓴다.",
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "daewi",
+   "name": "대위",
+   "color": "#7a3b8f",
+   "aggression": 0.7,
+   "capital": "",
+   "gold": 800,
+   "food": 8000,
+   "playable": false,
+   "difficulty": "어려움",
+   "spawn_only": true,
+   "emblem": "goguryeo",
+   "desc": "1135년 묘청이 서경에서 세운 나라. 칭제건원과 금 정벌을 내걸었다.",
+   "playable_eras": []
+  },
+  {
+   "id": "sambyeolcho",
+   "name": "삼별초",
+   "color": "#5b5b3a",
+   "aggression": 0.6,
+   "capital": "",
+   "gold": 800,
+   "food": 6000,
+   "playable": false,
+   "difficulty": "어려움",
+   "spawn_only": true,
+   "emblem": "goguryeo",
+   "desc": "1270년 개경 환도에 맞서 진도와 탐라로 내려가 몽골과 싸운 무인들.",
+   "playable_eras": []
+  },
+  {
+   "id": "minran",
+   "name": "민란",
+   "color": "#8a7f6a",
+   "aggression": 0.3,
+   "capital": "",
+   "gold": 400,
+   "food": 4000,
+   "playable": false,
+   "difficulty": "어려움",
+   "spawn_only": true,
+   "desc": "무신 정권의 수탈에 맞서 일어난 농민과 천민의 무리.",
+   "playable_eras": []
+  },
+  {
+   "id": "ming",
+   "name": "명",
+   "color": "#c9a227",
+   "aggression": 0.3,
+   "capital": "",
+   "gold": 3000,
+   "food": 24000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "spawn_only": true,
+   "external": true,
+   "emblem": "china_tang",
+   "desc": "1368년 주원장이 원을 몰아내고 세운 나라.",
+   "hinterland": [
+    {
+     "from": 1368,
+     "troops": 8000,
+     "gold": 800,
+     "food": 6000,
+     "cap": 60000
+    }
+   ],
+   "playable_eras": []
+  }
+ ],
+ "relations": [
+  {
+   "a": "goryeo",
+   "b": "khitan",
+   "value": -20,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "jurchen",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "china",
+   "value": 40,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "wa",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "mongol",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "khitan",
+   "b": "china",
+   "value": -40,
+   "allied": false
+  },
+  {
+   "a": "khitan",
+   "b": "jurchen",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "khitan",
+   "b": "mongol",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "jurchen",
+   "b": "mongol",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "daewi",
+   "value": -60,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "sambyeolcho",
+   "value": -60,
+   "allied": false
+  },
+  {
+   "a": "goryeo",
+   "b": "minran",
+   "value": -50,
+   "allied": false
+  },
+  {
+   "a": "mongol",
+   "b": "sambyeolcho",
+   "value": -60,
+   "allied": false
+  },
+  {
+   "a": "ming",
+   "b": "mongol",
+   "value": -60,
+   "allied": false
+  }
+ ]
+}

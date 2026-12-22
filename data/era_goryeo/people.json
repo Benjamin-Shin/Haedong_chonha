@@ -1,0 +1,5339 @@
+{
+ "people": [
+  {
+   "id": "t02",
+   "name": "왕건",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 92,
+    "war": 84,
+    "int": 86,
+    "pol": 90,
+    "cha": 96
+   },
+   "appear": 895,
+   "death": 943,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 태조"
+   ],
+   "bio": "고려를 세운 태조. 936년 후백제를 무너뜨리고 후삼국을 하나로 묶었다. 북진 정책을 펴고 훈요 10조를 남겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "t17",
+   "name": "왕무",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "t02",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 76,
+    "war": 80,
+    "int": 60,
+    "pol": 56,
+    "cha": 64
+   },
+   "appear": 920,
+   "death": 945,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 혜종"
+   ],
+   "bio": "태조의 맏아들 혜종. 943년 즉위했으나 왕규 등 외척의 다툼 속에 2년 만에 세상을 떠났다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr01",
+   "name": "왕요",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "t02",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 70,
+    "war": 66,
+    "int": 60,
+    "pol": 62,
+    "cha": 58
+   },
+   "appear": 945,
+   "death": 949,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 정종"
+   ],
+   "bio": "태조의 둘째 아들 정종. 왕식렴의 힘을 빌려 왕규를 제거했고 서경 천도를 꾀했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr02",
+   "name": "왕소",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "t02",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 82,
+    "pol": 88,
+    "cha": 66
+   },
+   "appear": 949,
+   "death": 975,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 광종"
+   ],
+   "bio": "정종의 아우 광종. 노비안검법과 과거제로 호족을 누르고 왕권을 세웠다. 황제를 칭하고 연호를 썼다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr03",
+   "name": "왕주",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr02",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 56,
+    "war": 50,
+    "int": 60,
+    "pol": 62,
+    "cha": 64
+   },
+   "appear": 975,
+   "death": 981,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 경종"
+   ],
+   "bio": "광종의 아들 경종. 전시과를 처음 만들었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr04",
+   "name": "왕치",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 66,
+    "war": 50,
+    "int": 84,
+    "pol": 90,
+    "cha": 74
+   },
+   "appear": 981,
+   "death": 997,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 성종"
+   ],
+   "bio": "태조의 손자 성종. 최승로의 시무 28조를 받아들여 12목에 지방관을 보내고 유교 정치의 틀을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr05",
+   "name": "왕송",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr03",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 44,
+    "war": 40,
+    "int": 56,
+    "pol": 52,
+    "cha": 50
+   },
+   "appear": 997,
+   "death": 1010,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1009,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 목종"
+   ],
+   "bio": "경종의 아들 목종. 어머니 천추태후와 김치양이 권세를 부리다 1009년 강조의 정변으로 폐위되어 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr06",
+   "name": "왕순",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 72,
+    "war": 56,
+    "int": 80,
+    "pol": 84,
+    "cha": 82
+   },
+   "appear": 1009,
+   "death": 1031,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 현종"
+   ],
+   "bio": "태조의 손자 현종. 강조가 세운 왕. 거란의 2·3차 침입을 견뎌 냈고 초조대장경을 새기기 시작했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr07",
+   "name": "왕흠",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr06",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 56,
+    "war": 50,
+    "int": 64,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1031,
+   "death": 1034,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 덕종"
+   ],
+   "bio": "현종의 아들 덕종. 천리장성을 쌓기 시작했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr08",
+   "name": "왕형",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr06",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 62,
+    "war": 56,
+    "int": 66,
+    "pol": 70,
+    "cha": 64
+   },
+   "appear": 1034,
+   "death": 1046,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 정종"
+   ],
+   "bio": "현종의 아들 정종(靖宗). 천리장성을 마무리했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr09",
+   "name": "왕휘",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr06",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 74,
+    "war": 56,
+    "int": 86,
+    "pol": 92,
+    "cha": 80
+   },
+   "appear": 1046,
+   "death": 1083,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 문종"
+   ],
+   "bio": "현종의 아들 문종. 37년 재위의 태평성대. 송과 다시 사신을 주고받았다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr10",
+   "name": "왕훈",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr09",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 56,
+    "pol": 50,
+    "cha": 54
+   },
+   "appear": 1083,
+   "death": 1083,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 순종"
+   ],
+   "bio": "문종의 맏아들 순종. 즉위 석 달 만에 세상을 떠났다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr11",
+   "name": "왕운",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr09",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 56,
+    "war": 44,
+    "int": 74,
+    "pol": 72,
+    "cha": 70
+   },
+   "appear": 1083,
+   "death": 1094,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 선종"
+   ],
+   "bio": "문종의 아들 선종. 아우 의천의 교장 간행을 도왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr12",
+   "name": "왕욱",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr11",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 40,
+    "pol": 30,
+    "cha": 40
+   },
+   "appear": 1094,
+   "death": 1097,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 헌종"
+   ],
+   "bio": "선종의 아들 헌종. 11살에 즉위했으나 이자의의 난 뒤 숙부 숙종에게 자리를 넘겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr13",
+   "name": "왕옹",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr09",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 74,
+    "war": 66,
+    "int": 76,
+    "pol": 80,
+    "cha": 68
+   },
+   "appear": 1095,
+   "death": 1105,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 숙종"
+   ],
+   "bio": "문종의 아들 숙종. 조카 헌종을 밀어내고 즉위했다. 주전도감을 두어 해동통보를 만들고 윤관의 별무반을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr14",
+   "name": "왕우",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr13",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 76,
+    "war": 60,
+    "int": 78,
+    "pol": 80,
+    "cha": 74
+   },
+   "appear": 1105,
+   "death": 1122,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 예종"
+   ],
+   "bio": "숙종의 아들 예종. 윤관을 보내 여진을 치고 동북 9성을 쌓았으나 2년 만에 돌려주었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr15",
+   "name": "왕해",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr14",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 56,
+    "war": 40,
+    "int": 72,
+    "pol": 68,
+    "cha": 62
+   },
+   "appear": 1122,
+   "death": 1146,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 인종"
+   ],
+   "bio": "예종의 아들 인종. 외조부이자 장인인 이자겸의 난과 묘청의 난을 겪었다. 김부식에게 삼국사기를 짓게 했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr16",
+   "name": "왕현",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr15",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 36,
+    "int": 66,
+    "pol": 40,
+    "cha": 58
+   },
+   "appear": 1146,
+   "death": 1173,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1173,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 의종"
+   ],
+   "bio": "인종의 아들 의종. 문신과 어울려 놀이에 빠졌다가 1170년 무신정변으로 쫓겨났고 1173년 이의민에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr17",
+   "name": "왕호",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr15",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 54,
+    "pol": 44,
+    "cha": 50
+   },
+   "appear": 1150,
+   "death": 1202,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 명종"
+   ],
+   "bio": "의종의 아우 명종. 무신들이 세운 왕. 1197년 최충헌에게 폐위되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr18",
+   "name": "왕탁",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr15",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 52,
+    "pol": 46,
+    "cha": 52
+   },
+   "appear": 1197,
+   "death": 1204,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 신종"
+   ],
+   "bio": "명종의 아우 신종. 최충헌이 세운 왕.",
+   "approx_years": false
+  },
+  {
+   "id": "gr19",
+   "name": "왕영",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr18",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 46,
+    "war": 36,
+    "int": 58,
+    "pol": 52,
+    "cha": 54
+   },
+   "appear": 1204,
+   "death": 1237,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 희종"
+   ],
+   "bio": "신종의 아들 희종. 1211년 최충헌을 없애려다 실패하고 폐위되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr20",
+   "name": "왕오",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr17",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 52,
+    "pol": 46,
+    "cha": 50
+   },
+   "appear": 1211,
+   "death": 1213,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 강종"
+   ],
+   "bio": "명종의 아들 강종. 최충헌이 세운 왕.",
+   "approx_years": false
+  },
+  {
+   "id": "gr21",
+   "name": "왕철",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr20",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 56,
+    "war": 40,
+    "int": 66,
+    "pol": 62,
+    "cha": 64
+   },
+   "appear": 1213,
+   "death": 1259,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 고종"
+   ],
+   "bio": "강종의 아들 고종. 46년 재위 내내 최씨 정권의 그늘에서 몽골의 침입을 겪었다. 팔만대장경이 이때 새겨졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr22",
+   "name": "왕식",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr21",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 60,
+    "war": 44,
+    "int": 72,
+    "pol": 74,
+    "cha": 66
+   },
+   "appear": 1259,
+   "death": 1274,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 원종"
+   ],
+   "bio": "고종의 아들 원종. 태자 시절 쿠빌라이를 만나 강화를 맺었고 1270년 개경으로 돌아왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr23",
+   "name": "왕거",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr22",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 62,
+    "war": 56,
+    "int": 64,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 1274,
+   "death": 1308,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 충렬왕"
+   ],
+   "bio": "원종의 아들 충렬왕. 쿠빌라이의 딸과 혼인한 첫 부마 국왕. 두 차례 일본 원정에 동원되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr24",
+   "name": "왕장",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr23",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 60,
+    "war": 40,
+    "int": 84,
+    "pol": 78,
+    "cha": 70
+   },
+   "appear": 1308,
+   "death": 1325,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 충선왕"
+   ],
+   "bio": "충렬왕의 아들 충선왕. 원의 연경에 머물며 만권당을 세워 이제현 등과 학문을 나눴다. 1313년 자리를 아들에게 넘겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr25",
+   "name": "왕도",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr24",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 58,
+    "pol": 52,
+    "cha": 54
+   },
+   "appear": 1313,
+   "death": 1339,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 충숙왕"
+   ],
+   "bio": "충선왕의 아들 충숙왕.",
+   "approx_years": false
+  },
+  {
+   "id": "gr26",
+   "name": "왕정",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr25",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 50,
+    "war": 60,
+    "int": 46,
+    "pol": 30,
+    "cha": 44
+   },
+   "appear": 1339,
+   "death": 1344,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1344,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 충혜왕"
+   ],
+   "bio": "충숙왕의 아들 충혜왕. 방탕한 행실로 원에 잡혀가 유배 길에 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr27",
+   "name": "왕흔",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr26",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 10,
+    "war": 10,
+    "int": 30,
+    "pol": 30,
+    "cha": 40
+   },
+   "appear": 1344,
+   "death": 1348,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 충목왕"
+   ],
+   "bio": "충혜왕의 아들 충목왕. 8살에 즉위해 12살에 세상을 떠났다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr28",
+   "name": "왕저",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr26",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 20,
+    "war": 20,
+    "int": 30,
+    "pol": 30,
+    "cha": 36
+   },
+   "appear": 1348,
+   "death": 1352,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1352,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 충정왕"
+   ],
+   "bio": "충혜왕의 아들 충정왕. 1351년 폐위되어 강화도에서 독살되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr29",
+   "name": "왕전",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr25",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 74,
+    "war": 56,
+    "int": 86,
+    "pol": 84,
+    "cha": 78
+   },
+   "appear": 1351,
+   "death": 1374,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1374,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 공민왕"
+   ],
+   "bio": "충숙왕의 아들 공민왕. 기철 일파를 숙청하고 쌍성총관부를 되찾았다. 노국공주가 죽은 뒤 신돈에게 정사를 맡겼고 1374년 시해되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr30",
+   "name": "왕우",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr29",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 50,
+    "int": 40,
+    "pol": 30,
+    "cha": 40
+   },
+   "appear": 1374,
+   "death": 1390,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1389,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 신우"
+   ],
+   "bio": "공민왕의 아들 우왕. 신돈의 아들이라는 말이 돌았다. 최영과 요동 정벌을 꾀하다 위화도 회군으로 쫓겨났다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr31",
+   "name": "왕창",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr30",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 10,
+    "war": 10,
+    "int": 30,
+    "pol": 20,
+    "cha": 30
+   },
+   "appear": 1388,
+   "death": 1390,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1389,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 신창"
+   ],
+   "bio": "우왕의 아들 창왕. 9살에 즉위해 이듬해 폐위되어 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr32",
+   "name": "왕요",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 50,
+    "pol": 46,
+    "cha": 50
+   },
+   "appear": 1389,
+   "death": 1394,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1394,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 공양왕"
+   ],
+   "bio": "신종의 7대손 공양왕. 이성계 일파가 세운 고려의 마지막 왕. 1392년 자리에서 물러났다.",
+   "approx_years": false
+  },
+  {
+   "id": "t08",
+   "name": "유금필",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 88,
+    "war": 90,
+    "int": 70,
+    "pol": 60,
+    "cha": 80
+   },
+   "appear": 910,
+   "death": 941,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 유금필"
+   ],
+   "bio": "태조의 맹장. 936년 일리천 싸움에서 후백제를 무너뜨렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "t09",
+   "name": "박술희",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 74,
+    "war": 80,
+    "int": 62,
+    "pol": 58,
+    "cha": 66
+   },
+   "appear": 910,
+   "death": 945,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 945,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 박술희"
+   ],
+   "bio": "태조의 유언을 받든 대광. 혜종을 지키다 왕요(정종) 쪽에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "t12",
+   "name": "왕식렴",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 76,
+    "war": 74,
+    "int": 64,
+    "pol": 66,
+    "cha": 64
+   },
+   "appear": 915,
+   "death": 949,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 왕식렴"
+   ],
+   "bio": "태조의 사촌 아우. 서경을 다스렸고 945년 군사를 이끌고 개경에 들어와 왕규를 제거했다.",
+   "approx_years": false
+  },
+  {
+   "id": "t18",
+   "name": "박수경",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 74,
+    "war": 78,
+    "int": 60,
+    "pol": 56,
+    "cha": 66
+   },
+   "appear": 900,
+   "death": 964,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 964,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 박수경"
+   ],
+   "bio": "평주 호족. 광종의 호족 숙청 때 옥에 갇혀 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr40",
+   "name": "왕규",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 66,
+    "war": 60,
+    "int": 70,
+    "pol": 64,
+    "cha": 56
+   },
+   "appear": 915,
+   "death": 945,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 945,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 왕규"
+   ],
+   "bio": "광주 호족. 두 딸을 태조에게, 한 딸을 혜종에게 들였다. 945년 반역을 꾀했다는 죄로 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr41",
+   "name": "최언위",
+   "gender": "m",
+   "clan": "gyeongju_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 24,
+    "war": 12,
+    "int": 88,
+    "pol": 82,
+    "cha": 70
+   },
+   "appear": 900,
+   "death": 944,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최언위"
+   ],
+   "bio": "신라의 문장가. 고려에 들어와 태자사부가 되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr42",
+   "name": "쌍기",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 84,
+    "pol": 82,
+    "cha": 64
+   },
+   "appear": 950,
+   "death": 990,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 쌍기"
+   ],
+   "bio": "후주에서 사신을 따라왔다가 남은 귀화인. 958년 광종에게 과거제를 건의하고 지공거가 되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr43",
+   "name": "서필",
+   "gender": "m",
+   "clan": "icheon_seo",
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 80,
+    "pol": 84,
+    "cha": 74
+   },
+   "appear": 935,
+   "death": 965,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 서필"
+   ],
+   "bio": "광종 때의 재상. 귀화인을 우대하는 데 반대하며 바른말을 했다. 서희의 아버지.",
+   "approx_years": false
+  },
+  {
+   "id": "gr44",
+   "name": "최승로",
+   "gender": "m",
+   "clan": "gyeongju_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 90,
+    "pol": 92,
+    "cha": 72
+   },
+   "appear": 940,
+   "death": 989,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최승로"
+   ],
+   "bio": "신라 6두품 출신 유학자. 982년 성종에게 시무 28조를 올려 유교 정치의 틀을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr45",
+   "name": "서희",
+   "gender": "m",
+   "clan": "icheon_seo",
+   "father": "gr43",
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 92,
+    "pol": 90,
+    "cha": 86
+   },
+   "appear": 960,
+   "death": 998,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 서희"
+   ],
+   "bio": "993년 거란 소손녕과 담판해 강동 6주를 얻어 낸 외교가이자 장수.",
+   "approx_years": false
+  },
+  {
+   "id": "gr46",
+   "name": "박양유",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 72,
+    "war": 70,
+    "int": 64,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 960,
+   "death": 1000,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 서희"
+   ],
+   "bio": "993년 거란이 쳐들어오자 상군사로 나섰다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr47",
+   "name": "천추태후",
+   "gender": "f",
+   "clan": "kaesong_wang",
+   "father": "gr03",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 20,
+    "int": 70,
+    "pol": 66,
+    "cha": 70
+   },
+   "appear": 980,
+   "death": 1029,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 후비 헌애왕태후"
+   ],
+   "bio": "경종의 왕비이자 목종의 어머니. 섭정하며 김치양과 아들을 왕위에 올리려다 강조의 정변으로 쫓겨났다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr48",
+   "name": "김치양",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 40,
+    "int": 62,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 990,
+   "death": 1009,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1009,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김치양"
+   ],
+   "bio": "천추태후의 정부. 자기 아들을 왕위에 올리려다 강조에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr49",
+   "name": "강조",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 82,
+    "war": 80,
+    "int": 60,
+    "pol": 50,
+    "cha": 64
+   },
+   "appear": 990,
+   "death": 1010,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1010,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 강조"
+   ],
+   "bio": "서북면 도순검사. 1009년 군사를 이끌고 개경에 들어와 목종을 폐하고 현종을 세웠다. 1010년 통주에서 거란에 사로잡혀 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr50",
+   "name": "양규",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 84,
+    "war": 88,
+    "int": 66,
+    "pol": 50,
+    "cha": 76
+   },
+   "appear": 995,
+   "death": 1011,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1011,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 양규"
+   ],
+   "bio": "1010년 흥화진을 지키고 거란군에 끌려가던 백성 3만을 되찾은 뒤 싸우다 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr51",
+   "name": "하공진",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 60,
+    "war": 62,
+    "int": 76,
+    "pol": 66,
+    "cha": 80
+   },
+   "appear": 990,
+   "death": 1011,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1011,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 하공진"
+   ],
+   "bio": "1011년 거란 진영에 들어가 강화를 이끌고 붙잡혔으나 끝내 거란을 섬기지 않아 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr52",
+   "name": "강감찬",
+   "gender": "m",
+   "clan": "geumcheon_gang",
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 90,
+    "war": 72,
+    "int": 92,
+    "pol": 88,
+    "cha": 82
+   },
+   "appear": 983,
+   "death": 1031,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 강감찬"
+   ],
+   "bio": "1018년 거란 소배압의 10만 대군을 흥화진과 귀주에서 크게 무찔렀다. 살아 돌아간 거란군은 수천에 불과했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr53",
+   "name": "강민첨",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "seowon",
+   "stats": {
+    "lead": 76,
+    "war": 78,
+    "int": 62,
+    "pol": 56,
+    "cha": 64
+   },
+   "appear": 1000,
+   "death": 1021,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 강민첨"
+   ],
+   "bio": "강감찬의 부원수로 귀주대첩에 나섰다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr54",
+   "name": "최충",
+   "gender": "m",
+   "clan": "haeju_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 24,
+    "war": 10,
+    "int": 94,
+    "pol": 86,
+    "cha": 84
+   },
+   "appear": 1005,
+   "death": 1068,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충"
+   ],
+   "bio": "문종 때의 문하시중. 물러나 9재 학당을 열어 해동공자라 불렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr55",
+   "name": "이자연",
+   "gender": "m",
+   "clan": "gyeongwon_lee",
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 76,
+    "pol": 82,
+    "cha": 74
+   },
+   "appear": 1020,
+   "death": 1061,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이자연"
+   ],
+   "bio": "세 딸을 문종의 왕비로 들여 인주(경원) 이씨 외척 가문의 문을 열었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr56",
+   "name": "의천",
+   "gender": "m",
+   "clan": "kaesong_wang",
+   "father": "gr09",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 94,
+    "pol": 70,
+    "cha": 86
+   },
+   "appear": 1070,
+   "death": 1101,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 선종",
+    "대각국사비"
+   ],
+   "bio": "문종의 아들 대각국사. 송에 다녀와 천태종을 열고 교장을 간행했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr57",
+   "name": "윤관",
+   "gender": "m",
+   "clan": "papyeong_yun",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 86,
+    "war": 80,
+    "int": 82,
+    "pol": 80,
+    "cha": 80
+   },
+   "appear": 1080,
+   "death": 1111,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 윤관"
+   ],
+   "bio": "별무반을 만들어 1107년 17만 군으로 여진을 치고 동북 9성을 쌓았다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr58",
+   "name": "오연총",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 78,
+    "war": 76,
+    "int": 66,
+    "pol": 60,
+    "cha": 64
+   },
+   "appear": 1080,
+   "death": 1116,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 오연총"
+   ],
+   "bio": "윤관의 부원수로 동북 9성을 쌓았다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr59",
+   "name": "척준경",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 70,
+    "war": 94,
+    "int": 40,
+    "pol": 30,
+    "cha": 56
+   },
+   "appear": 1090,
+   "death": 1144,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 척준경"
+   ],
+   "bio": "여진 정벌에서 이름을 떨친 용장. 이자겸을 도와 궁궐을 불태웠다가 돌아서서 그를 잡았다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr60",
+   "name": "이자겸",
+   "gender": "m",
+   "clan": "gyeongwon_lee",
+   "father": "gr55",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 74,
+    "pol": 76,
+    "cha": 56
+   },
+   "appear": 1100,
+   "death": 1127,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1126,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이자겸"
+   ],
+   "bio": "예종과 인종의 장인. 권세를 휘두르다 1126년 인종을 가두고 왕위를 넘봤으나 척준경에게 잡혀 유배지에서 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr61",
+   "name": "김부식",
+   "gender": "m",
+   "clan": "silla_kim",
+   "father": null,
+   "faction": "goryeo",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 72,
+    "war": 50,
+    "int": 92,
+    "pol": 86,
+    "cha": 70
+   },
+   "appear": 1100,
+   "death": 1151,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김부식"
+   ],
+   "bio": "신라 왕실의 후손. 1135년 묘청의 난을 진압했고 1145년 삼국사기를 지었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr62",
+   "name": "정지상",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 90,
+    "pol": 66,
+    "cha": 80
+   },
+   "appear": 1110,
+   "death": 1136,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1135,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 정지상"
+   ],
+   "bio": "서경 출신 시인. 서경 천도를 주장하다 묘청의 난이 일어나자 김부식에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr63",
+   "name": "묘청",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 60,
+    "war": 40,
+    "int": 78,
+    "pol": 50,
+    "cha": 84
+   },
+   "appear": 1110,
+   "death": 1136,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1135,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 묘청"
+   ],
+   "bio": "서경의 승려. 서경 천도와 칭제건원을 주장하다 1135년 나라 이름을 대위라 하고 일어났다가 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr64",
+   "name": "조광",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 50,
+    "pol": 40,
+    "cha": 56
+   },
+   "appear": 1110,
+   "death": 1136,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1136,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 조광"
+   ],
+   "bio": "묘청을 죽이고 항복하려다 서경을 1년 넘게 지킨 장수.",
+   "approx_years": true
+  },
+  {
+   "id": "gr65",
+   "name": "정중부",
+   "gender": "m",
+   "clan": "haeju_jeong",
+   "father": null,
+   "faction": "goryeo",
+   "home": "haseulla",
+   "stats": {
+    "lead": 82,
+    "war": 86,
+    "int": 50,
+    "pol": 40,
+    "cha": 60
+   },
+   "appear": 1130,
+   "death": 1179,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1179,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 정중부"
+   ],
+   "bio": "1170년 보현원에서 문신들을 죽이고 의종을 폐한 무신정변의 우두머리. 1179년 경대승에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr66",
+   "name": "이의방",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 70,
+    "war": 80,
+    "int": 44,
+    "pol": 30,
+    "cha": 44
+   },
+   "appear": 1130,
+   "death": 1174,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1174,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이의방"
+   ],
+   "bio": "무신정변을 일으킨 장수. 정권을 쥐었다가 1174년 정중부의 아들에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr67",
+   "name": "이고",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 60,
+    "war": 80,
+    "int": 30,
+    "pol": 20,
+    "cha": 36
+   },
+   "appear": 1130,
+   "death": 1171,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1171,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이고"
+   ],
+   "bio": "무신정변을 일으킨 장수. 1171년 이의방에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr68",
+   "name": "경대승",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "seowon",
+   "stats": {
+    "lead": 76,
+    "war": 84,
+    "int": 66,
+    "pol": 56,
+    "cha": 70
+   },
+   "appear": 1165,
+   "death": 1183,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 경대승"
+   ],
+   "bio": "청주 사람. 1179년 정중부를 죽이고 도방을 두어 정권을 쥐었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr69",
+   "name": "이의민",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 74,
+    "war": 92,
+    "int": 30,
+    "pol": 30,
+    "cha": 50
+   },
+   "appear": 1150,
+   "death": 1197,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1196,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이의민"
+   ],
+   "bio": "경주의 천민 출신 장수. 의종을 죽였고 1184년부터 정권을 쥐었다가 1196년 최충헌 형제에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr70",
+   "name": "김보당",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "bugwon",
+   "stats": {
+    "lead": 60,
+    "war": 56,
+    "int": 66,
+    "pol": 60,
+    "cha": 66
+   },
+   "appear": 1140,
+   "death": 1173,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1173,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김보당"
+   ],
+   "bio": "1173년 의종을 다시 세우겠다며 동북면에서 일어났다가 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr71",
+   "name": "망이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "ungju",
+   "stats": {
+    "lead": 62,
+    "war": 70,
+    "int": 40,
+    "pol": 30,
+    "cha": 70
+   },
+   "appear": 1160,
+   "death": 1177,
+   "ruler": false,
+   "royal": false,
+   "unnamed": true,
+   "historical_violent_death": 1177,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 명종"
+   ],
+   "bio": "1176년 공주 명학소에서 아우 망소이와 함께 일어난 소민. 소의 차별에 맞섰다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr72",
+   "name": "김사미",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "dalgubeol",
+   "stats": {
+    "lead": 58,
+    "war": 66,
+    "int": 40,
+    "pol": 30,
+    "cha": 64
+   },
+   "appear": 1170,
+   "death": 1194,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1194,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 명종"
+   ],
+   "bio": "1193년 운문(청도)에서 일어난 농민군 우두머리.",
+   "approx_years": true
+  },
+  {
+   "id": "gr73",
+   "name": "만적",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 56,
+    "war": 50,
+    "int": 66,
+    "pol": 30,
+    "cha": 80
+   },
+   "appear": 1180,
+   "death": 1198,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1198,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충헌"
+   ],
+   "bio": "최충헌의 사노비. 1198년 '왕후장상의 씨가 따로 있으랴' 하며 노비들을 모았으나 일이 새어 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr74",
+   "name": "최충헌",
+   "gender": "m",
+   "clan": "ubong_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 86,
+    "war": 80,
+    "int": 82,
+    "pol": 86,
+    "cha": 66
+   },
+   "appear": 1165,
+   "death": 1219,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충헌"
+   ],
+   "bio": "1196년 이의민을 죽이고 정권을 잡았다. 교정도감을 두고 왕을 넷이나 바꾸며 60년 최씨 정권을 열었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr75",
+   "name": "최충수",
+   "gender": "m",
+   "clan": "ubong_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 66,
+    "war": 74,
+    "int": 50,
+    "pol": 40,
+    "cha": 50
+   },
+   "appear": 1170,
+   "death": 1197,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1197,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충헌"
+   ],
+   "bio": "최충헌의 아우. 딸을 태자비로 들이려다 형과 다투어 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr76",
+   "name": "최우",
+   "gender": "m",
+   "clan": "ubong_choi",
+   "father": "gr74",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 80,
+    "war": 66,
+    "int": 84,
+    "pol": 84,
+    "cha": 64
+   },
+   "appear": 1195,
+   "death": 1249,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충헌 부 최이"
+   ],
+   "bio": "최충헌의 아들(최이). 정방과 삼별초를 두었고 1232년 강화도로 도읍을 옮겨 몽골에 맞섰다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr77",
+   "name": "최항",
+   "gender": "m",
+   "clan": "ubong_choi",
+   "father": "gr76",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 60,
+    "war": 50,
+    "int": 66,
+    "pol": 60,
+    "cha": 40
+   },
+   "appear": 1230,
+   "death": 1257,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충헌 부 최항"
+   ],
+   "bio": "최우의 서자. 승려였다가 아버지의 뒤를 이었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr78",
+   "name": "최의",
+   "gender": "m",
+   "clan": "ubong_choi",
+   "father": "gr77",
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 40,
+    "war": 40,
+    "int": 40,
+    "pol": 30,
+    "cha": 30
+   },
+   "appear": 1250,
+   "death": 1258,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1258,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최충헌 부 최의"
+   ],
+   "bio": "최항의 아들. 1258년 김준 등에게 죽어 최씨 정권이 끝났다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr79",
+   "name": "김준",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 70,
+    "war": 76,
+    "int": 56,
+    "pol": 56,
+    "cha": 56
+   },
+   "appear": 1240,
+   "death": 1268,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1268,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김준"
+   ],
+   "bio": "최씨 집안의 노비 출신. 최의를 죽이고 정권을 잡았다가 임연에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr80",
+   "name": "임연",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 66,
+    "war": 74,
+    "int": 50,
+    "pol": 40,
+    "cha": 46
+   },
+   "appear": 1240,
+   "death": 1270,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 임연"
+   ],
+   "bio": "김준을 죽이고 정권을 쥐었다. 원종을 폐하려다 원의 압력으로 되돌렸다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr81",
+   "name": "박서",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 82,
+    "war": 80,
+    "int": 70,
+    "pol": 56,
+    "cha": 74
+   },
+   "appear": 1200,
+   "death": 1240,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 박서"
+   ],
+   "bio": "1231년 귀주성에서 몽골 대군을 한 달 넘게 막아 냈다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr82",
+   "name": "김경손",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 74,
+    "war": 86,
+    "int": 60,
+    "pol": 50,
+    "cha": 72
+   },
+   "appear": 1200,
+   "death": 1251,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김경손"
+   ],
+   "bio": "1231년 귀주성에서 결사대 12명을 이끌고 몽골군을 무찔렀다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr83",
+   "name": "김윤후",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "gugwon",
+   "stats": {
+    "lead": 80,
+    "war": 76,
+    "int": 70,
+    "pol": 60,
+    "cha": 86
+   },
+   "appear": 1210,
+   "death": 1270,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김윤후"
+   ],
+   "bio": "승려 출신. 1232년 처인성에서 몽골 장수 살리타를 쏘아 죽였고, 1253년 충주성에서 노비 문서를 불사르며 70일을 버텼다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr84",
+   "name": "이규보",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 92,
+    "pol": 70,
+    "cha": 76
+   },
+   "appear": 1190,
+   "death": 1241,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이규보"
+   ],
+   "bio": "동명왕편을 지은 문장가. 최씨 정권 아래서 벼슬했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr85",
+   "name": "지눌",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "mujin",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 94,
+    "pol": 60,
+    "cha": 88
+   },
+   "appear": 1175,
+   "death": 1210,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송광사 보조국사비"
+   ],
+   "bio": "보조국사. 수선사를 열고 정혜쌍수를 내세워 선과 교를 아울렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr86",
+   "name": "배중손",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "ganghwa",
+   "stats": {
+    "lead": 78,
+    "war": 82,
+    "int": 60,
+    "pol": 50,
+    "cha": 76
+   },
+   "appear": 1240,
+   "death": 1271,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1271,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 배중손"
+   ],
+   "bio": "1270년 개경 환도에 맞서 삼별초를 이끌고 진도로 내려가 항쟁했다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr87",
+   "name": "김통정",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "ganghwa",
+   "stats": {
+    "lead": 72,
+    "war": 80,
+    "int": 56,
+    "pol": 40,
+    "cha": 66
+   },
+   "appear": 1240,
+   "death": 1273,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1273,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 배중손"
+   ],
+   "bio": "진도가 무너진 뒤 삼별초를 이끌고 탐라에서 1273년까지 싸웠다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr88",
+   "name": "김방경",
+   "gender": "m",
+   "clan": "andong_kim",
+   "father": null,
+   "faction": "goryeo",
+   "home": "sabeol",
+   "stats": {
+    "lead": 84,
+    "war": 80,
+    "int": 70,
+    "pol": 66,
+    "cha": 76
+   },
+   "appear": 1230,
+   "death": 1300,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김방경"
+   ],
+   "bio": "삼별초를 진압했고 1274·1281년 여몽 연합군의 일본 원정에서 고려군을 이끌었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr89",
+   "name": "일연",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "dalgubeol",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 92,
+    "pol": 60,
+    "cha": 80
+   },
+   "appear": 1225,
+   "death": 1289,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "인각사 보각국사비"
+   ],
+   "bio": "보각국사. 삼국유사를 지어 단군 신화를 처음 실었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr90",
+   "name": "안향",
+   "gender": "m",
+   "clan": "sunheung_an",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 24,
+    "war": 10,
+    "int": 90,
+    "pol": 76,
+    "cha": 76
+   },
+   "appear": 1260,
+   "death": 1306,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 안향"
+   ],
+   "bio": "원에서 주자학을 처음 들여온 학자.",
+   "approx_years": false
+  },
+  {
+   "id": "gr91",
+   "name": "이제현",
+   "gender": "m",
+   "clan": "gyeongju_lee",
+   "father": null,
+   "faction": "goryeo",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 94,
+    "pol": 88,
+    "cha": 80
+   },
+   "appear": 1300,
+   "death": 1367,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이제현"
+   ],
+   "bio": "만권당에서 원의 학자들과 사귀었다. 원이 고려를 원의 성으로 만들려 하자 막아 냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr92",
+   "name": "기철",
+   "gender": "m",
+   "clan": "haengju_gi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 60,
+    "war": 50,
+    "int": 66,
+    "pol": 60,
+    "cha": 40
+   },
+   "appear": 1320,
+   "death": 1357,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1356,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 기철"
+   ],
+   "bio": "원 순제의 황후가 된 기황후의 오라비. 원의 힘을 믿고 권세를 부리다 1356년 공민왕에게 숙청되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr93",
+   "name": "신돈",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "gangju",
+   "stats": {
+    "lead": 40,
+    "war": 20,
+    "int": 80,
+    "pol": 76,
+    "cha": 80
+   },
+   "appear": 1340,
+   "death": 1371,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1371,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 신돈"
+   ],
+   "bio": "공민왕이 맡긴 승려. 전민변정도감을 두어 빼앗긴 땅과 노비를 돌려주었으나 1371년 처형되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr94",
+   "name": "최영",
+   "gender": "m",
+   "clan": "dongju_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "cheorwon",
+   "stats": {
+    "lead": 88,
+    "war": 90,
+    "int": 66,
+    "pol": 60,
+    "cha": 84
+   },
+   "appear": 1335,
+   "death": 1389,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1388,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 최영"
+   ],
+   "bio": "'황금 보기를 돌같이 하라'는 아버지의 말을 지킨 장수. 홍건적과 왜구를 물리쳤고 요동 정벌을 밀어붙이다 위화도 회군 뒤 처형되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr95",
+   "name": "이성계",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "goryeo",
+   "home": "ssangseong",
+   "stats": {
+    "lead": 94,
+    "war": 94,
+    "int": 76,
+    "pol": 76,
+    "cha": 90
+   },
+   "appear": 1355,
+   "death": 1408,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전",
+    "태조실록 총서"
+   ],
+   "bio": "동북면 쌍성 출신 장수. 홍건적과 왜구(황산대첩)를 물리쳤고 1388년 위화도에서 군사를 돌려 권력을 쥐었다. 1392년 조선을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr96",
+   "name": "이방원",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": "gr95",
+   "faction": "goryeo",
+   "home": "ssangseong",
+   "stats": {
+    "lead": 80,
+    "war": 74,
+    "int": 86,
+    "pol": 86,
+    "cha": 66
+   },
+   "appear": 1383,
+   "death": 1422,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "태종실록 총서"
+   ],
+   "bio": "이성계의 다섯째 아들. 1392년 선죽교에서 정몽주를 죽였다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr97",
+   "name": "정몽주",
+   "gender": "m",
+   "clan": "yeongil_jeong",
+   "father": null,
+   "faction": "goryeo",
+   "home": "sabeol",
+   "stats": {
+    "lead": 60,
+    "war": 40,
+    "int": 94,
+    "pol": 88,
+    "cha": 88
+   },
+   "appear": 1360,
+   "death": 1393,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1392,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 정몽주"
+   ],
+   "bio": "동방 이학의 시조라 불린 유학자이자 외교가. 고려를 지키려다 1392년 선죽교에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr98",
+   "name": "정도전",
+   "gender": "m",
+   "clan": "bonghwa_jeong",
+   "father": null,
+   "faction": "goryeo",
+   "home": "seowon",
+   "stats": {
+    "lead": 60,
+    "war": 30,
+    "int": 96,
+    "pol": 94,
+    "cha": 76
+   },
+   "appear": 1362,
+   "death": 1398,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전",
+    "삼봉집"
+   ],
+   "bio": "이성계를 도와 조선을 설계한 개혁가.",
+   "approx_years": false
+  },
+  {
+   "id": "gr99",
+   "name": "이색",
+   "gender": "m",
+   "clan": "hansan_lee",
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 24,
+    "war": 10,
+    "int": 94,
+    "pol": 80,
+    "cha": 86
+   },
+   "appear": 1350,
+   "death": 1396,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이색"
+   ],
+   "bio": "성균관을 다시 세워 정몽주·정도전을 길러 낸 유학자.",
+   "approx_years": false
+  },
+  {
+   "id": "gr100",
+   "name": "최무선",
+   "gender": "m",
+   "clan": "yeongcheon_choi",
+   "father": null,
+   "faction": "goryeo",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 66,
+    "war": 50,
+    "int": 92,
+    "pol": 60,
+    "cha": 64
+   },
+   "appear": 1350,
+   "death": 1395,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전",
+    "태조실록"
+   ],
+   "bio": "원의 상인에게서 화약 만드는 법을 익혀 화통도감을 두었다. 1380년 진포에서 화포로 왜선 500척을 불살랐다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr101",
+   "name": "문익점",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "gangju",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 82,
+    "pol": 60,
+    "cha": 74
+   },
+   "appear": 1360,
+   "death": 1398,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 문익점",
+    "태조실록"
+   ],
+   "bio": "원에서 목화씨를 가져와 장인 정천익과 함께 길렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr102",
+   "name": "이인임",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "hanseong",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 76,
+    "pol": 80,
+    "cha": 56
+   },
+   "appear": 1345,
+   "death": 1388,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 이인임"
+   ],
+   "bio": "우왕을 세우고 권세를 쥔 권신. 위화도 회군 뒤 유배되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr103",
+   "name": "조민수",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "geumgwan",
+   "stats": {
+    "lead": 78,
+    "war": 80,
+    "int": 56,
+    "pol": 50,
+    "cha": 56
+   },
+   "appear": 1350,
+   "death": 1390,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 조민수"
+   ],
+   "bio": "요동 정벌군의 좌군도통사. 이성계와 함께 회군했다가 밀려났다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr104",
+   "name": "조준",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 88,
+    "pol": 90,
+    "cha": 70
+   },
+   "appear": 1365,
+   "death": 1405,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 조준"
+   ],
+   "bio": "전제 개혁(과전법)을 주장해 이성계의 집권을 도왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "gr105",
+   "name": "안우",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 56,
+    "pol": 50,
+    "cha": 66
+   },
+   "appear": 1330,
+   "death": 1362,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1362,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 안우"
+   ],
+   "bio": "1362년 홍건적에게서 개경을 되찾았으나 김용의 모함으로 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr106",
+   "name": "정세운",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "songak",
+   "stats": {
+    "lead": 76,
+    "war": 70,
+    "int": 66,
+    "pol": 60,
+    "cha": 70
+   },
+   "appear": 1330,
+   "death": 1362,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1362,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 정세운"
+   ],
+   "bio": "홍건적을 몰아낸 총병관. 김용의 모함으로 안우 등에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr107",
+   "name": "박위",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "geumgwan",
+   "stats": {
+    "lead": 74,
+    "war": 76,
+    "int": 60,
+    "pol": 50,
+    "cha": 64
+   },
+   "appear": 1360,
+   "death": 1398,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 박위"
+   ],
+   "bio": "1389년 전함 100척으로 왜구의 소굴 대마도를 쳤다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr108",
+   "name": "길재",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "sabeol",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 86,
+    "pol": 50,
+    "cha": 80
+   },
+   "appear": 1370,
+   "death": 1419,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전",
+    "야은집"
+   ],
+   "bio": "고려가 무너지자 고향으로 돌아가 조선을 섬기지 않은 유학자.",
+   "approx_years": false
+  },
+  {
+   "id": "gr109",
+   "name": "김심언",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 80,
+    "pol": 80,
+    "cha": 66
+   },
+   "appear": 970,
+   "death": 1018,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 김심언"
+   ],
+   "bio": "성종에게 봉사 2조를 올린 문신.",
+   "approx_years": false
+  },
+  {
+   "id": "gr110",
+   "name": "배극렴",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "goryeo",
+   "home": "sabeol",
+   "stats": {
+    "lead": 76,
+    "war": 72,
+    "int": 60,
+    "pol": 66,
+    "cha": 64
+   },
+   "appear": 1345,
+   "death": 1392,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전",
+    "태조실록"
+   ],
+   "bio": "왜구를 막은 장수. 1392년 이성계를 왕으로 추대하는 데 앞장섰다.",
+   "approx_years": false
+  },
+  {
+   "id": "s132",
+   "name": "김부",
+   "gender": "m",
+   "clan": "silla_kim",
+   "father": null,
+   "faction": "goryeo",
+   "home": "seorabeol",
+   "stats": {
+    "lead": 50,
+    "war": 36,
+    "int": 66,
+    "pol": 72,
+    "cha": 76
+   },
+   "appear": 920,
+   "death": 978,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "삼국사기 신라본기 경순왕",
+    "고려사 세가 태조"
+   ],
+   "bio": "신라의 마지막 왕 경순왕. 935년 고려에 나라를 넘기고 경주의 사심관이 되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr08",
+   "name": "여진 추장",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 60,
+    "war": 70,
+    "int": 40,
+    "pol": 30,
+    "cha": 50
+   },
+   "appear": 980,
+   "death": 1040,
+   "ruler": false,
+   "royal": true,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가"
+   ],
+   "bio": "동여진과 서여진의 부족들을 이끄는 추장.",
+   "approx_years": true
+  },
+  {
+   "id": "jr09",
+   "name": "완안 오고내",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 56,
+    "pol": 50,
+    "cha": 64
+   },
+   "appear": 1040,
+   "death": 1074,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 세기"
+   ],
+   "bio": "완안부의 추장. 여진 부족들을 묶기 시작했다.",
+   "approx_years": true
+  },
+  {
+   "id": "jr10",
+   "name": "완안 핵리발",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": "jr09",
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 74,
+    "war": 76,
+    "int": 60,
+    "pol": 56,
+    "cha": 66
+   },
+   "appear": 1074,
+   "death": 1092,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 세기"
+   ],
+   "bio": "오고내의 아들. 아골타의 아버지.",
+   "approx_years": true
+  },
+  {
+   "id": "jr11",
+   "name": "완안 단",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 60,
+    "pol": 50,
+    "cha": 40
+   },
+   "appear": 1135,
+   "death": 1149,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1149,
+   "portrait": null,
+   "sources": [
+    "금사 희종기"
+   ],
+   "bio": "금 희종. 해릉왕에게 시해되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr12",
+   "name": "완안 량",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 76,
+    "war": 76,
+    "int": 76,
+    "pol": 60,
+    "cha": 40
+   },
+   "appear": 1149,
+   "death": 1161,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1161,
+   "portrait": null,
+   "sources": [
+    "금사 해릉왕기"
+   ],
+   "bio": "해릉왕. 남송을 치러 나섰다가 부하들에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr13",
+   "name": "완안 경",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": "jr06",
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 60,
+    "war": 50,
+    "int": 76,
+    "pol": 70,
+    "cha": 64
+   },
+   "appear": 1189,
+   "death": 1208,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 장종기"
+   ],
+   "bio": "금 장종.",
+   "approx_years": false
+  },
+  {
+   "id": "jr14",
+   "name": "완안 윤제",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 40,
+    "war": 40,
+    "int": 40,
+    "pol": 40,
+    "cha": 40
+   },
+   "appear": 1208,
+   "death": 1213,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1213,
+   "portrait": null,
+   "sources": [
+    "금사 위소왕기"
+   ],
+   "bio": "위소왕. 몽골의 침입 속에 시해되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr15",
+   "name": "완안 순",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 56,
+    "pol": 50,
+    "cha": 50
+   },
+   "appear": 1213,
+   "death": 1224,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 선종기"
+   ],
+   "bio": "금 선종. 몽골에 밀려 개봉으로 도읍을 옮겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg12",
+   "name": "몽골 부족장",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 60,
+    "war": 70,
+    "int": 40,
+    "pol": 30,
+    "cha": 50
+   },
+   "appear": 1000,
+   "death": 1080,
+   "ruler": false,
+   "royal": true,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원조비사"
+   ],
+   "bio": "몽골 부족의 우두머리.",
+   "approx_years": true
+  },
+  {
+   "id": "mg13",
+   "name": "카불 칸",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 74,
+    "war": 76,
+    "int": 56,
+    "pol": 50,
+    "cha": 70
+   },
+   "appear": 1080,
+   "death": 1148,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원조비사"
+   ],
+   "bio": "몽골 부족을 처음 하나로 묶은 칸. 칭기즈 칸의 증조부.",
+   "approx_years": true
+  },
+  {
+   "id": "mg14",
+   "name": "예수게이",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 72,
+    "war": 80,
+    "int": 56,
+    "pol": 50,
+    "cha": 66
+   },
+   "appear": 1148,
+   "death": 1171,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1171,
+   "portrait": null,
+   "sources": [
+    "원조비사"
+   ],
+   "bio": "테무친의 아버지. 타타르에게 독살되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "mg15",
+   "name": "카이샨",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 70,
+    "war": 70,
+    "int": 56,
+    "pol": 50,
+    "cha": 56
+   },
+   "appear": 1307,
+   "death": 1311,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 무종기"
+   ],
+   "bio": "원 무종.",
+   "approx_years": false
+  },
+  {
+   "id": "mg16",
+   "name": "아유르바르와다",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 56,
+    "war": 40,
+    "int": 76,
+    "pol": 76,
+    "cha": 66
+   },
+   "appear": 1311,
+   "death": 1320,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 인종기"
+   ],
+   "bio": "원 인종. 과거제를 다시 열었다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg17",
+   "name": "시데발라",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg16",
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 60,
+    "pol": 60,
+    "cha": 50
+   },
+   "appear": 1320,
+   "death": 1323,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1323,
+   "portrait": null,
+   "sources": [
+    "원사 영종기"
+   ],
+   "bio": "원 영종. 남파의 변으로 시해되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg18",
+   "name": "예순 테무르",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 50,
+    "pol": 50,
+    "cha": 50
+   },
+   "appear": 1323,
+   "death": 1328,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 진종기"
+   ],
+   "bio": "원 진종.",
+   "approx_years": false
+  },
+  {
+   "id": "mg19",
+   "name": "톡 테무르",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg15",
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 70,
+    "pol": 60,
+    "cha": 56
+   },
+   "appear": 1328,
+   "death": 1332,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 문종기"
+   ],
+   "bio": "원 문종.",
+   "approx_years": false
+  },
+  {
+   "id": "mg20",
+   "name": "아유시리다라",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg10",
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 56,
+    "war": 50,
+    "int": 60,
+    "pol": 56,
+    "cha": 56
+   },
+   "appear": 1370,
+   "death": 1378,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사",
+    "명사 달단전"
+   ],
+   "bio": "기황후의 아들. 북원의 소종.",
+   "approx_years": false
+  },
+  {
+   "id": "mg21",
+   "name": "토구스 테무르",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg10",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 50,
+    "pol": 40,
+    "cha": 46
+   },
+   "appear": 1378,
+   "death": 1388,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1388,
+   "portrait": null,
+   "sources": [
+    "명사 달단전"
+   ],
+   "bio": "북원의 칸. 1388년 명군에 쫓기다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn20",
+   "name": "석중귀",
+   "gender": "m",
+   "clan": null,
+   "father": "cn01",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 46,
+    "pol": 40,
+    "cha": 40
+   },
+   "appear": 942,
+   "death": 947,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "구오대사 진서 소제기"
+   ],
+   "bio": "후진 출제. 거란에 맞섰다가 사로잡혔다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn21",
+   "name": "유승우",
+   "gender": "m",
+   "clan": null,
+   "father": "cn02",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 40,
+    "war": 40,
+    "int": 40,
+    "pol": 40,
+    "cha": 40
+   },
+   "appear": 948,
+   "death": 951,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 950,
+   "portrait": null,
+   "sources": [
+    "구오대사 한서 은제기"
+   ],
+   "bio": "후한 은제.",
+   "approx_years": false
+  },
+  {
+   "id": "cn22",
+   "name": "조서",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 60,
+    "pol": 60,
+    "cha": 56
+   },
+   "appear": 1063,
+   "death": 1067,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 영종기"
+   ],
+   "bio": "송 영종.",
+   "approx_years": false
+  },
+  {
+   "id": "cn23",
+   "name": "조후",
+   "gender": "m",
+   "clan": "zhao",
+   "father": "cn10",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 60,
+    "pol": 56,
+    "cha": 56
+   },
+   "appear": 1085,
+   "death": 1100,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 철종기"
+   ],
+   "bio": "송 철종.",
+   "approx_years": false
+  },
+  {
+   "id": "cn24",
+   "name": "조확",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 50,
+    "war": 40,
+    "int": 56,
+    "pol": 56,
+    "cha": 56
+   },
+   "appear": 1194,
+   "death": 1224,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 영종기"
+   ],
+   "bio": "남송 영종.",
+   "approx_years": false
+  },
+  {
+   "id": "cn25",
+   "name": "조기",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 50,
+    "pol": 40,
+    "cha": 40
+   },
+   "appear": 1264,
+   "death": 1274,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 도종기"
+   ],
+   "bio": "남송 도종.",
+   "approx_years": false
+  },
+  {
+   "id": "k07",
+   "name": "야율덕광",
+   "gender": "m",
+   "clan": "yelu",
+   "father": null,
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 84,
+    "war": 82,
+    "int": 74,
+    "pol": 70,
+    "cha": 72
+   },
+   "appear": 920,
+   "death": 947,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 태종기"
+   ],
+   "bio": "요 태종. 936년 석경당을 도와 후진을 세우고 연운 16주를 얻었다.",
+   "approx_years": false
+  },
+  {
+   "id": "k05",
+   "name": "술률평",
+   "gender": "f",
+   "clan": "shulu",
+   "father": null,
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 70,
+    "war": 60,
+    "int": 82,
+    "pol": 84,
+    "cha": 80
+   },
+   "appear": 915,
+   "death": 953,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 후비전"
+   ],
+   "bio": "야율아보기의 황후 응천태후. 남편이 죽자 자기 손목을 잘라 무덤에 넣었다.",
+   "approx_years": false
+  },
+  {
+   "id": "kt01",
+   "name": "야율완",
+   "gender": "m",
+   "clan": "yelu",
+   "father": null,
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 66,
+    "war": 60,
+    "int": 64,
+    "pol": 60,
+    "cha": 60
+   },
+   "appear": 947,
+   "death": 951,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 951,
+   "portrait": null,
+   "sources": [
+    "요사 세종기"
+   ],
+   "bio": "요 세종. 즉위 4년 만에 반란으로 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "kt02",
+   "name": "야율경",
+   "gender": "m",
+   "clan": "yelu",
+   "father": "k07",
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 40,
+    "war": 50,
+    "int": 40,
+    "pol": 30,
+    "cha": 30
+   },
+   "appear": 951,
+   "death": 969,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 969,
+   "portrait": null,
+   "sources": [
+    "요사 목종기"
+   ],
+   "bio": "요 목종. 술과 사냥에 빠져 '잠자는 왕'이라 불렸고 시종에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "kt03",
+   "name": "야율현",
+   "gender": "m",
+   "clan": "yelu",
+   "father": "kt01",
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 56,
+    "war": 50,
+    "int": 66,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 969,
+   "death": 982,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 경종기"
+   ],
+   "bio": "요 경종.",
+   "approx_years": false
+  },
+  {
+   "id": "kt04",
+   "name": "소작",
+   "gender": "f",
+   "clan": "shulu",
+   "father": null,
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 80,
+    "war": 60,
+    "int": 86,
+    "pol": 90,
+    "cha": 82
+   },
+   "appear": 970,
+   "death": 1009,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 후비전"
+   ],
+   "bio": "경종의 황후 승천태후(소태후). 어린 성종을 대신해 요를 다스리며 송과 전연의 맹약을 맺었다.",
+   "approx_years": false
+  },
+  {
+   "id": "kt05",
+   "name": "야율융서",
+   "gender": "m",
+   "clan": "yelu",
+   "father": "kt03",
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 76,
+    "pol": 80,
+    "cha": 74
+   },
+   "appear": 982,
+   "death": 1031,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 성종기"
+   ],
+   "bio": "요 성종. 고려를 세 차례 쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "kt06",
+   "name": "소손녕",
+   "gender": "m",
+   "clan": "shulu",
+   "father": null,
+   "faction": "khitan",
+   "home": "yeongju",
+   "stats": {
+    "lead": 78,
+    "war": 76,
+    "int": 66,
+    "pol": 60,
+    "cha": 60
+   },
+   "appear": 960,
+   "death": 1010,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 서희",
+    "요사"
+   ],
+   "bio": "993년 80만이라 일컫는 군사로 고려에 쳐들어왔다가 서희와 담판하고 물러났다.",
+   "approx_years": true
+  },
+  {
+   "id": "kt07",
+   "name": "소배압",
+   "gender": "m",
+   "clan": "shulu",
+   "father": null,
+   "faction": "khitan",
+   "home": "yeongju",
+   "stats": {
+    "lead": 80,
+    "war": 78,
+    "int": 64,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 970,
+   "death": 1030,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 강감찬",
+    "요사"
+   ],
+   "bio": "1018년 10만 군으로 고려에 쳐들어왔다가 귀주에서 크게 졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "kt08",
+   "name": "야율종진",
+   "gender": "m",
+   "clan": "yelu",
+   "father": "kt05",
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 64,
+    "war": 60,
+    "int": 66,
+    "pol": 66,
+    "cha": 62
+   },
+   "appear": 1031,
+   "death": 1055,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 흥종기"
+   ],
+   "bio": "요 흥종.",
+   "approx_years": false
+  },
+  {
+   "id": "kt09",
+   "name": "야율홍기",
+   "gender": "m",
+   "clan": "yelu",
+   "father": "kt08",
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 60,
+    "war": 56,
+    "int": 70,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1055,
+   "death": 1101,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 도종기"
+   ],
+   "bio": "요 도종.",
+   "approx_years": false
+  },
+  {
+   "id": "kt10",
+   "name": "야율연희",
+   "gender": "m",
+   "clan": "yelu",
+   "father": null,
+   "faction": "khitan",
+   "home": "songmak",
+   "stats": {
+    "lead": 40,
+    "war": 50,
+    "int": 40,
+    "pol": 30,
+    "cha": 30
+   },
+   "appear": 1101,
+   "death": 1128,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "요사 천조제기"
+   ],
+   "bio": "요 천조제. 1125년 금에 사로잡혀 요가 무너졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr01",
+   "name": "여진 추장",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 60,
+    "war": 70,
+    "int": 40,
+    "pol": 30,
+    "cha": 50
+   },
+   "appear": 920,
+   "death": 980,
+   "ruler": true,
+   "royal": true,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가"
+   ],
+   "bio": "흑수와 압록강 일대의 여진 부족을 이끄는 추장.",
+   "approx_years": true
+  },
+  {
+   "id": "jr02",
+   "name": "완안 오아속",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 80,
+    "war": 84,
+    "int": 66,
+    "pol": 60,
+    "cha": 70
+   },
+   "appear": 1090,
+   "death": 1113,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 세기",
+    "고려사 열전 윤관"
+   ],
+   "bio": "완안부의 추장. 여진을 하나로 묶어 가며 고려와 동북 9성을 두고 다투었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr03",
+   "name": "완안 아골타",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 92,
+    "war": 92,
+    "int": 80,
+    "pol": 80,
+    "cha": 90
+   },
+   "appear": 1100,
+   "death": 1123,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 태조기"
+   ],
+   "bio": "금 태조. 1115년 황제를 칭하고 금을 세운 뒤 요를 무너뜨렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr04",
+   "name": "완안 오걸매",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 84,
+    "war": 80,
+    "int": 76,
+    "pol": 76,
+    "cha": 70
+   },
+   "appear": 1123,
+   "death": 1135,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 태종기"
+   ],
+   "bio": "금 태종. 1125년 요를, 1127년 북송을 무너뜨렸다(정강의 변). 고려에 사대를 요구했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jr05",
+   "name": "완안 올출",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 84,
+    "war": 86,
+    "int": 66,
+    "pol": 60,
+    "cha": 60
+   },
+   "appear": 1110,
+   "death": 1148,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 종필전"
+   ],
+   "bio": "금의 장수(종필). 남송을 쫓아 강남까지 내려갔다.",
+   "approx_years": true
+  },
+  {
+   "id": "jr06",
+   "name": "완안 옹",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 74,
+    "war": 60,
+    "int": 80,
+    "pol": 86,
+    "cha": 80
+   },
+   "appear": 1161,
+   "death": 1189,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "금사 세종기"
+   ],
+   "bio": "금 세종. 소요순이라 불린 명군.",
+   "approx_years": false
+  },
+  {
+   "id": "jr07",
+   "name": "완안 수서",
+   "gender": "m",
+   "clan": "wanyan",
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 56,
+    "pol": 50,
+    "cha": 50
+   },
+   "appear": 1224,
+   "death": 1234,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1234,
+   "portrait": null,
+   "sources": [
+    "금사 애종기"
+   ],
+   "bio": "금 애종. 1234년 몽골과 남송의 협공 속에 채주에서 목숨을 끊었다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg01",
+   "name": "몽골 부족장",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 60,
+    "war": 70,
+    "int": 40,
+    "pol": 30,
+    "cha": 50
+   },
+   "appear": 920,
+   "death": 1000,
+   "ruler": true,
+   "royal": true,
+   "unnamed": true,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원조비사"
+   ],
+   "bio": "고원에 흩어진 몽골 부족들의 우두머리.",
+   "approx_years": true
+  },
+  {
+   "id": "mg02",
+   "name": "테무친",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 98,
+    "war": 94,
+    "int": 88,
+    "pol": 84,
+    "cha": 94
+   },
+   "appear": 1180,
+   "death": 1227,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 태조기",
+    "원조비사"
+   ],
+   "bio": "칭기즈 칸. 1206년 몽골 고원을 하나로 묶고 칸이 되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg03",
+   "name": "오고타이",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg02",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 74,
+    "pol": 78,
+    "cha": 80
+   },
+   "appear": 1227,
+   "death": 1241,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 태종기"
+   ],
+   "bio": "몽골 제국 2대 칸. 1231년 살리타를 보내 고려를 쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg04",
+   "name": "살리타",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 80,
+    "war": 82,
+    "int": 56,
+    "pol": 40,
+    "cha": 50
+   },
+   "appear": 1200,
+   "death": 1232,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1232,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 고종"
+   ],
+   "bio": "1231년 고려에 쳐들어온 몽골 장수. 이듬해 처인성에서 김윤후의 화살에 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "mg05",
+   "name": "차라대",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 56,
+    "pol": 40,
+    "cha": 50
+   },
+   "appear": 1230,
+   "death": 1260,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 세가 고종"
+   ],
+   "bio": "1253년부터 고려를 휩쓴 몽골 장수(자랄타이).",
+   "approx_years": true
+  },
+  {
+   "id": "mg06",
+   "name": "몽케",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg02",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 84,
+    "war": 76,
+    "int": 70,
+    "pol": 72,
+    "cha": 70
+   },
+   "appear": 1241,
+   "death": 1259,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 헌종기"
+   ],
+   "bio": "몽골 제국 4대 칸. 고려에 칸의 입조를 요구했다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg07",
+   "name": "쿠빌라이",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg02",
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 88,
+    "war": 70,
+    "int": 86,
+    "pol": 90,
+    "cha": 86
+   },
+   "appear": 1259,
+   "death": 1294,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 세조기"
+   ],
+   "bio": "원 세조. 1271년 국호를 원이라 하고 1279년 남송을 무너뜨렸다. 고려 원종과 강화하고 딸을 충렬왕에게 보냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg08",
+   "name": "홍다구",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "pyeongyang",
+   "stats": {
+    "lead": 74,
+    "war": 78,
+    "int": 60,
+    "pol": 50,
+    "cha": 40
+   },
+   "appear": 1260,
+   "death": 1291,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 열전 홍복원"
+   ],
+   "bio": "고려 출신으로 원에 들어가 삼별초 진압과 일본 원정에 앞장선 장수.",
+   "approx_years": true
+  },
+  {
+   "id": "mg09",
+   "name": "테무르",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mg07",
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 66,
+    "war": 56,
+    "int": 66,
+    "pol": 70,
+    "cha": 64
+   },
+   "appear": 1294,
+   "death": 1307,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 성종기"
+   ],
+   "bio": "원 성종.",
+   "approx_years": false
+  },
+  {
+   "id": "mg10",
+   "name": "토곤 테무르",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 56,
+    "pol": 40,
+    "cha": 50
+   },
+   "appear": 1333,
+   "death": 1370,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 순제기"
+   ],
+   "bio": "원의 마지막 황제 순제. 1368년 명에 쫓겨 북쪽으로 달아났다.",
+   "approx_years": false
+  },
+  {
+   "id": "mg11",
+   "name": "기황후",
+   "gender": "f",
+   "clan": "haengju_gi",
+   "father": null,
+   "faction": "mongol",
+   "home": "youju",
+   "stats": {
+    "lead": 50,
+    "war": 20,
+    "int": 84,
+    "pol": 84,
+    "cha": 80
+   },
+   "appear": 1333,
+   "death": 1369,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "원사 후비전",
+    "고려사 열전 기철"
+   ],
+   "bio": "고려 출신 공녀로 원 순제의 황후가 되었다. 아들을 황태자로 세우고 고려 정치에도 손을 뻗었다.",
+   "approx_years": true
+  },
+  {
+   "id": "cn01",
+   "name": "석경당",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 66,
+    "war": 60,
+    "int": 60,
+    "pol": 56,
+    "cha": 50
+   },
+   "appear": 920,
+   "death": 942,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "구오대사 진서 고조기"
+   ],
+   "bio": "후진 고조. 거란에 연운 16주를 떼어 주고 황제가 되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn02",
+   "name": "유지원",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 76,
+    "war": 76,
+    "int": 56,
+    "pol": 50,
+    "cha": 56
+   },
+   "appear": 947,
+   "death": 948,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "구오대사 한서 고조기"
+   ],
+   "bio": "후한 고조.",
+   "approx_years": false
+  },
+  {
+   "id": "cn03",
+   "name": "곽위",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 80,
+    "war": 76,
+    "int": 70,
+    "pol": 72,
+    "cha": 70
+   },
+   "appear": 951,
+   "death": 954,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "구오대사 주서 태조기"
+   ],
+   "bio": "후주 태조.",
+   "approx_years": false
+  },
+  {
+   "id": "cn04",
+   "name": "시영",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 88,
+    "war": 80,
+    "int": 80,
+    "pol": 84,
+    "cha": 80
+   },
+   "appear": 954,
+   "death": 959,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "구오대사 주서 세종기"
+   ],
+   "bio": "후주 세종. 오대 제일의 명군이라 불렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn05",
+   "name": "조광윤",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 90,
+    "war": 84,
+    "int": 82,
+    "pol": 86,
+    "cha": 88
+   },
+   "appear": 959,
+   "death": 976,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 태조기"
+   ],
+   "bio": "송 태조. 960년 진교의 변으로 후주를 이어 송을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn06",
+   "name": "조광의",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 70,
+    "war": 60,
+    "int": 74,
+    "pol": 76,
+    "cha": 62
+   },
+   "appear": 976,
+   "death": 997,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 태종기"
+   ],
+   "bio": "송 태종. 979년 북한을 멸망시켜 중원을 통일했다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn07",
+   "name": "조항",
+   "gender": "m",
+   "clan": "zhao",
+   "father": "cn06",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 56,
+    "war": 40,
+    "int": 70,
+    "pol": 70,
+    "cha": 64
+   },
+   "appear": 997,
+   "death": 1022,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 진종기"
+   ],
+   "bio": "송 진종. 1004년 요와 전연의 맹약을 맺었다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn08",
+   "name": "조정",
+   "gender": "m",
+   "clan": "zhao",
+   "father": "cn07",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 56,
+    "war": 40,
+    "int": 76,
+    "pol": 78,
+    "cha": 76
+   },
+   "appear": 1022,
+   "death": 1063,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 인종기"
+   ],
+   "bio": "송 인종.",
+   "approx_years": false
+  },
+  {
+   "id": "cn09",
+   "name": "왕안석",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 40,
+    "war": 20,
+    "int": 94,
+    "pol": 92,
+    "cha": 66
+   },
+   "appear": 1060,
+   "death": 1086,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 왕안석전"
+   ],
+   "bio": "신법으로 나라를 고치려 한 송의 재상.",
+   "approx_years": false
+  },
+  {
+   "id": "cn10",
+   "name": "조욱",
+   "gender": "m",
+   "clan": "zhao",
+   "father": "cn08",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 60,
+    "war": 40,
+    "int": 76,
+    "pol": 80,
+    "cha": 66
+   },
+   "appear": 1067,
+   "death": 1085,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 신종기"
+   ],
+   "bio": "송 신종. 고려와 다시 사신을 주고받았다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn11",
+   "name": "조길",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 30,
+    "war": 20,
+    "int": 90,
+    "pol": 40,
+    "cha": 70
+   },
+   "appear": 1100,
+   "death": 1135,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 휘종기"
+   ],
+   "bio": "송 휘종. 1127년 금에 끌려갔다(정강의 변).",
+   "approx_years": false
+  },
+  {
+   "id": "cn12",
+   "name": "조구",
+   "gender": "m",
+   "clan": "zhao",
+   "father": "cn11",
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 56,
+    "war": 40,
+    "int": 70,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1127,
+   "death": 1187,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 고종기"
+   ],
+   "bio": "남송 고종. 임안에서 송을 다시 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn13",
+   "name": "악비",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 94,
+    "war": 94,
+    "int": 80,
+    "pol": 60,
+    "cha": 90
+   },
+   "appear": 1125,
+   "death": 1142,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1142,
+   "portrait": null,
+   "sources": [
+    "송사 악비전"
+   ],
+   "bio": "금에 맞선 남송의 명장. 진회의 모함으로 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "cn14",
+   "name": "주희",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 20,
+    "war": 10,
+    "int": 98,
+    "pol": 70,
+    "cha": 80
+   },
+   "appear": 1150,
+   "death": 1200,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 도학전"
+   ],
+   "bio": "성리학을 집대성한 학자.",
+   "approx_years": false
+  },
+  {
+   "id": "cn15",
+   "name": "조신",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 60,
+    "war": 50,
+    "int": 70,
+    "pol": 76,
+    "cha": 66
+   },
+   "appear": 1162,
+   "death": 1194,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 효종기"
+   ],
+   "bio": "남송 효종.",
+   "approx_years": false
+  },
+  {
+   "id": "cn16",
+   "name": "문천상",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 76,
+    "war": 70,
+    "int": 86,
+    "pol": 80,
+    "cha": 92
+   },
+   "appear": 1256,
+   "death": 1283,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1283,
+   "portrait": null,
+   "sources": [
+    "송사 문천상전"
+   ],
+   "bio": "남송의 마지막 충신. 원에 잡혀서도 굽히지 않고 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn17",
+   "name": "주원장",
+   "gender": "m",
+   "clan": "zhu",
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 94,
+    "war": 86,
+    "int": 86,
+    "pol": 88,
+    "cha": 86
+   },
+   "appear": 1352,
+   "death": 1398,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사 태조기"
+   ],
+   "bio": "명 태조 홍무제. 1368년 원을 몰아내고 명을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn18",
+   "name": "서달",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 92,
+    "war": 88,
+    "int": 76,
+    "pol": 66,
+    "cha": 80
+   },
+   "appear": 1352,
+   "death": 1385,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사 서달전"
+   ],
+   "bio": "명의 개국 공신. 1368년 대도를 함락했다.",
+   "approx_years": false
+  },
+  {
+   "id": "cn19",
+   "name": "조윤",
+   "gender": "m",
+   "clan": "zhao",
+   "father": null,
+   "faction": "china",
+   "home": "milju",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 60,
+    "pol": 56,
+    "cha": 56
+   },
+   "appear": 1224,
+   "death": 1264,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "송사 이종기"
+   ],
+   "bio": "남송 이종.",
+   "approx_years": false
+  },
+  {
+   "id": "w121",
+   "name": "다이라노 마사카도",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 82,
+    "war": 86,
+    "int": 50,
+    "pol": 40,
+    "cha": 72
+   },
+   "appear": 920,
+   "death": 940,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 940,
+   "portrait": null,
+   "sources": [
+    "장문기"
+   ],
+   "bio": "관동에서 스스로 신황이라 칭했다가 940년 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "jp01",
+   "name": "스자쿠 천황",
+   "gender": "m",
+   "clan": "yamato_royal",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 60,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 930,
+   "death": 952,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본기략"
+   ],
+   "bio": "일본 천황. 섭관 후지와라씨가 정사를 쥐었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jp02",
+   "name": "후지와라노 미치나가",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 60,
+    "war": 40,
+    "int": 84,
+    "pol": 92,
+    "cha": 80
+   },
+   "appear": 990,
+   "death": 1028,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "소우기",
+    "미도칸파쿠키"
+   ],
+   "bio": "섭관 정치의 절정을 이룬 귀족.",
+   "approx_years": false
+  },
+  {
+   "id": "jp03",
+   "name": "다이라노 기요모리",
+   "gender": "m",
+   "clan": "taira",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 84,
+    "war": 80,
+    "int": 80,
+    "pol": 84,
+    "cha": 76
+   },
+   "appear": 1140,
+   "death": 1181,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "헤이케 이야기"
+   ],
+   "bio": "무사로서 처음 태정대신이 되어 헤이씨 정권을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jp04",
+   "name": "미나모토노 요리토모",
+   "gender": "m",
+   "clan": "minamoto",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 86,
+    "war": 76,
+    "int": 84,
+    "pol": 88,
+    "cha": 76
+   },
+   "appear": 1175,
+   "death": 1199,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "아즈마카가미"
+   ],
+   "bio": "가마쿠라 막부를 연 첫 쇼군.",
+   "approx_years": false
+  },
+  {
+   "id": "jp05",
+   "name": "호조 도키무네",
+   "gender": "m",
+   "clan": "hojo",
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 86,
+    "war": 76,
+    "int": 80,
+    "pol": 84,
+    "cha": 74
+   },
+   "appear": 1268,
+   "death": 1284,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "아즈마카가미"
+   ],
+   "bio": "가마쿠라 막부의 집권. 1274·1281년 여몽 연합군을 막아 냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "jp06",
+   "name": "아시카가 다카우지",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 88,
+    "war": 84,
+    "int": 76,
+    "pol": 80,
+    "cha": 80
+   },
+   "appear": 1320,
+   "death": 1358,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "태평기"
+   ],
+   "bio": "무로마치 막부를 연 쇼군.",
+   "approx_years": false
+  }
+ ]
+}

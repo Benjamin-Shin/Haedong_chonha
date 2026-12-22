@@ -95,6 +95,15 @@
    "sources": [],
    "surname": "술률",
    "name_style": "steppe"
+  },
+  {
+   "id": "jang_bogo",
+   "name": "장보고 집안",
+   "desc": "청해진 대사 장보고와 그 후손. 본관은 전하지 않는다",
+   "sources": [
+    "삼국사기 열전 장보고"
+   ],
+   "surname": "장"
   }
  ]
 }

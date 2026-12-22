@@ -1,0 +1,864 @@
+{
+ "_doc": "인물의 일생: 실존 인물의 생애 사건과 시작점. docs/clan_mode.md의 '생애 사건' 참고.",
+ "scenarios": [
+  {
+   "person": "s110",
+   "clan": "silla_kim",
+   "year": 820,
+   "title": "김헌창, 왕이 되지 못한 집안",
+   "desc": "822년 웅천주의 반란. 아버지의 원한을 갚을까, 조정에 남을까."
+  },
+  {
+   "person": "s121",
+   "clan": "jang_bogo",
+   "year": 828,
+   "title": "장보고, 바다의 왕",
+   "desc": "청해진을 세우고 왕을 세운 사람. 846년의 칼날을 피할 수 있을까."
+  },
+  {
+   "person": "s120",
+   "clan": "silla_kim",
+   "year": 836,
+   "title": "김양, 왕위 다툼의 한복판",
+   "desc": "839년 왕위 다툼. 청해진 편에 설까, 왕의 편에 설까."
+  },
+  {
+   "person": "hb01",
+   "clan": "gyeon",
+   "year": 889,
+   "title": "견훤, 후백제를 세운 사람",
+   "desc": "892년 무진주. 일어설까, 신라의 장수로 남을까. 그리고 935년 아들들."
+  },
+  {
+   "person": "s142",
+   "clan": "gyeongju_choi",
+   "year": 890,
+   "title": "최치원, 6두품의 벽",
+   "desc": "기울어 가는 신라에서 글로 나라를 고칠 수 있을까."
+  },
+  {
+   "person": "t02",
+   "clan": "kaesong_wang",
+   "year": 903,
+   "title": "왕건, 궁예의 장수",
+   "desc": "903년 나주 원정, 918년 추대. 궁예를 몰아낼까, 끝까지 섬길까."
+  }
+ ],
+ "events": [
+  {
+   "id": "hc_822",
+   "year": 822,
+   "season": 0,
+   "person": "s110",
+   "title": "김헌창, 아버지의 원한",
+   "desc": "아버지 김주원은 왕위에 오를 뻔하다 원성왕에게 밀려났다. 김헌창은 웅천주 도독으로 밀려나 있다. 서라벌의 왕실은 흔들리고, 웅천주의 민심은 서라벌을 떠나 있다.",
+   "requires": {
+    "faction_alive": [
+     "silla"
+    ],
+    "in": {
+     "s110": "silla"
+    },
+    "not_ruler": [
+     "s110"
+    ]
+   },
+   "history": {
+    "label": "웅천주에서 나라 이름을 장안이라 하고 일어선다",
+    "chron": "김헌창이 아버지가 왕이 되지 못한 것을 원망해 웅천주에서 군사를 일으키다.",
+    "effects": [
+     {
+      "type": "city_loyalty",
+      "city": "ungju",
+      "max": 55
+     }
+    ],
+    "facts": [
+     "hc_revolt"
+    ]
+   },
+   "alts": [
+    {
+     "label": "원한을 삼키고 조정에서 때를 기다린다",
+     "chron": "김헌창이 원한을 삼키고 조정에 남아 때를 기다리다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s110",
+       "merit": 10,
+       "infl": 15
+      }
+     ],
+     "facts": [
+      "hc_stay"
+     ]
+    }
+   ],
+   "lost": "김헌창이 세상에 없거나 신라를 떠나, 웅천주의 반란은 일어나지 않았다.",
+   "ai_history_chance": 0.8
+  },
+  {
+   "id": "jbg_828",
+   "year": 828,
+   "season": 1,
+   "person": "s121",
+   "title": "장보고, 청해진을 청하다",
+   "desc": "당의 무령군 소장으로 있던 장보고가 돌아왔다. 당의 바닷가에서 신라 사람들이 노비로 팔려 가는 것을 보았다. 왕에게 군사 1만을 얻어 바닷길의 목을 지키겠다고 청한다.",
+   "requires": {
+    "faction_alive": [
+     "silla"
+    ],
+    "alive": [
+     "s121"
+    ]
+   },
+   "history": {
+    "label": "흥덕왕에게 청해 청해진 대사가 된다",
+    "chron": "장보고가 흥덕왕에게 청해 청해진을 세우고 대사가 되다.",
+    "effects": [
+     {
+      "type": "gain",
+      "person": "s121",
+      "merit": 30,
+      "fame": 30,
+      "infl": 20,
+      "off": 2
+     }
+    ],
+    "facts": [
+     "jbg_cheonghae"
+    ]
+   },
+   "alts": [
+    {
+     "label": "당으로 돌아가 무령군의 장수로 산다",
+     "chron": "장보고가 신라를 떠나 다시 당의 무령군으로 돌아가다.",
+     "effects": [
+      {
+       "type": "move_people",
+       "people": [
+        "s121"
+       ],
+       "to": "china"
+      }
+     ],
+     "facts": [
+      "jbg_tang"
+     ]
+    }
+   ],
+   "lost": "장보고가 세상에 없어 청해진은 세워지지 않았다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "kyj_837",
+   "year": 837,
+   "season": 0,
+   "person": "s116",
+   "title": "김우징, 아버지를 잃다",
+   "desc": "아버지 김균정이 왕위 다툼 끝에 죽었다. 김명과 김제륭의 무리가 서라벌을 쥐었다. 남은 김우징의 목숨도 위태롭다.",
+   "requires": {
+    "facts": [
+     "fork:gyunjeong_836:history"
+    ],
+    "in": {
+     "s116": "silla"
+    }
+   },
+   "history": {
+    "label": "가족을 이끌고 청해진의 장보고에게 몸을 맡긴다",
+    "chron": "김우징이 청해진으로 달아나 장보고에게 몸을 맡기다.",
+    "effects": [],
+    "facts": [
+     "kyj_exile"
+    ]
+   },
+   "alts": [
+    {
+     "label": "서라벌에 남아 새 왕에게 머리를 숙인다",
+     "chron": "김우징이 서라벌에 남아 새 왕에게 머리를 숙이다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s116",
+       "infl": -10
+      }
+     ],
+     "facts": [
+      "kyj_submit"
+     ]
+    }
+   ],
+   "lost": "김균정이 왕위 다툼에서 살아남아, 김우징이 서라벌을 떠날 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "ky_838",
+   "year": 838,
+   "season": 3,
+   "person": "s120",
+   "title": "김양, 어느 편에 설 것인가",
+   "desc": "김명이 희강왕을 몰아내고 스스로 왕이 되었다. 청해진에서는 김우징이 군사를 모은다. 무열왕의 9대손 김양은 어느 편에 설지 정해야 한다.",
+   "requires": {
+    "facts": [
+     "kyj_exile"
+    ],
+    "in": {
+     "s120": "silla"
+    }
+   },
+   "history": {
+    "label": "군사를 모아 청해진의 김우징에게 간다",
+    "chron": "김양이 군사를 모아 청해진의 김우징에게 가다.",
+    "effects": [
+     {
+      "type": "gain",
+      "person": "s120",
+      "merit": 10,
+      "infl": 10
+     }
+    ],
+    "facts": [
+     "ky_join"
+    ]
+   },
+   "alts": [
+    {
+     "label": "왕의 편에 남아 반란을 막는다",
+     "chron": "김양이 왕의 편에 남아 청해진의 군사를 막기로 하다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s120",
+       "merit": 15,
+       "off": 3
+      }
+     ],
+     "facts": [
+      "ky_king"
+     ]
+    }
+   ],
+   "lost": "김우징이 청해진으로 가지 않아, 김양이 편을 고를 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "jbg_839",
+   "year": 838,
+   "season": 3,
+   "person": "s121",
+   "title": "장보고, 왕을 세우다",
+   "desc": "청해진에 몸을 맡긴 김우징이 군사를 빌려 달라고 한다. 왕이 되면 장보고의 딸을 왕비로 맞겠다는 약속도 했다.",
+   "requires": {
+    "facts": [
+     "jbg_cheonghae",
+     "kyj_exile"
+    ],
+    "alive": [
+     "s121",
+     "s116"
+    ]
+   },
+   "history": {
+    "label": "군사 5천을 내어 김우징을 왕으로 세운다",
+    "chron": "장보고의 군사가 달벌에서 왕의 군사를 무찌르고, 김우징이 신무왕이 되다.",
+    "effects": [
+     {
+      "type": "make_ruler",
+      "person": "s116",
+      "faction": "silla",
+      "kill_prev": true,
+      "why": "청해진의 군사에게 쫓겨 죽었다"
+     },
+     {
+      "type": "gain",
+      "person": "s121",
+      "merit": 30,
+      "fame": 30,
+      "infl": 30
+     }
+    ],
+    "facts": [
+     "jbg_kingmaker"
+    ]
+   },
+   "alts": [
+    {
+     "label": "왕위 다툼에 끼지 않고 바다만 지킨다",
+     "chron": "장보고가 왕위 다툼에 끼지 않고 청해진의 바다만 지키다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s121",
+       "gold": 400
+      }
+     ],
+     "facts": [
+      "jbg_neutral"
+     ]
+    }
+   ],
+   "lost": "청해진도, 그곳에 몸을 맡긴 왕족도 없어, 바다에서 왕을 세우는 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "jbg_846",
+   "year": 846,
+   "season": 0,
+   "person": "s121",
+   "title": "장보고, 혼사가 깨지다",
+   "desc": "약속했던 딸의 혼사가 진골 귀족들의 반대로 깨졌다. 무주 사람 염장이 조정을 등지고 청해진에 투항하겠다며 찾아왔다.",
+   "requires": {
+    "facts": [
+     "fork:jangbogo_845:history"
+    ],
+    "alive": [
+     "s121"
+    ]
+   },
+   "history": {
+    "label": "원한을 품고 염장을 받아들였다가 그의 칼에 죽는다",
+    "chron": "장보고가 혼사가 깨진 것을 원망하다가, 투항한 척 찾아온 염장에게 암살되다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "s121"
+      ],
+      "why": "염장에게 암살되었다"
+     }
+    ],
+    "facts": [
+     "jbg_killed"
+    ]
+   },
+   "alts": [
+    {
+     "label": "원한을 삼키고 바다 무역에 힘쓴다",
+     "chron": "장보고가 원한을 삼키고 청해진의 바다 무역에 힘쓰다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s121",
+       "gold": 500,
+       "fame": 10
+      }
+     ],
+     "facts": [
+      "jbg_endure"
+     ]
+    },
+    {
+     "label": "찾아온 염장을 의심해 먼저 벤다",
+     "chron": "장보고가 투항해 온 염장을 의심해 먼저 베다. 조정과 청해진 사이가 얼어붙다.",
+     "effects": [
+      {
+       "type": "kill_people",
+       "people": [
+        "s123"
+       ],
+       "why": "장보고에게 베였다"
+      },
+      {
+       "type": "gain",
+       "person": "s121",
+       "infl": -10
+      }
+     ],
+     "facts": [
+      "jbg_cut_yeomjang"
+     ]
+    }
+   ],
+   "lost": "장보고가 왕실의 원한을 사지 않아, 청해진에 칼날이 날아드는 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "gh_892",
+   "year": 892,
+   "season": 0,
+   "person": "hb01",
+   "title": "견훤, 서남해의 비장",
+   "desc": "아버지 아자개는 상주 가은현에서 농사를 짓다가 집안을 일으켜 장군이 되었다. 진성여왕의 조정은 무너지고 세금을 독촉하는 사자만 내려온다. 원종과 애노가 일어난 뒤 땅마다 도적이 들끓는다. 서남해 방수군의 비장 견훤 밑으로 무리가 모여든다.",
+   "requires": {
+    "faction_alive": [
+     "silla"
+    ],
+    "in": {
+     "hb01": "silla"
+    }
+   },
+   "history": {
+    "label": "무진주에서 일어나 스스로 왕을 칭한다",
+    "chron": "견훤이 무리를 모아 무진주를 차지하고 스스로 왕을 칭하다.",
+    "effects": [
+     {
+      "type": "city_loyalty",
+      "city": "mujin",
+      "max": 55
+     }
+    ],
+    "facts": [
+     "gh_rise"
+    ]
+   },
+   "alts": [
+    {
+     "label": "신라의 비장으로 남아 서남해를 지킨다",
+     "chron": "견훤이 신라의 장수로 남아 서남해의 도적을 치다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "hb01",
+       "merit": 25,
+       "fame": 15,
+       "off": 2
+      }
+     ],
+     "facts": [
+      "gh_loyal"
+     ]
+    }
+   ],
+   "lost": "견훤이 세상에 없거나 신라를 떠나, 무진주에서 일어나는 사람은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "aj_918",
+   "year": 918,
+   "season": 3,
+   "person": "s159",
+   "title": "아자개, 상주의 늙은 장군",
+   "desc": "아들 견훤은 후백제의 왕이 되었고, 북쪽에서는 왕건이 궁예를 몰아내고 고려를 세웠다. 상주의 늙은 장군 아자개는 어느 쪽에 설 것인가.",
+   "requires": {
+    "alive": [
+     "s159"
+    ],
+    "faction_alive": [
+     "taebong"
+    ],
+    "facts": [
+     "wg_coup"
+    ]
+   },
+   "history": {
+    "label": "상주를 들어 고려에 귀부한다",
+    "chron": "견훤의 아버지 아자개가 상주를 들어 고려에 귀부하다.",
+    "effects": [
+     {
+      "type": "move_people",
+      "people": [
+       "s159"
+      ],
+      "to": "taebong"
+     },
+     {
+      "type": "relation",
+      "a": "hubaekje",
+      "b": "taebong",
+      "add": -10
+     }
+    ],
+    "facts": [
+     "aj_goryeo"
+    ]
+   },
+   "alts": [
+    {
+     "label": "어느 편에도 서지 않고 상주를 지킨다",
+     "chron": "아자개가 고려에도 아들에게도 가지 않고 상주를 지키다.",
+     "effects": [],
+     "facts": [
+      "aj_alone"
+     ]
+    }
+   ],
+   "lost": "고려가 서지 않아, 아자개가 고려에 귀부할 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "cc_894",
+   "year": 894,
+   "season": 0,
+   "person": "s142",
+   "title": "최치원, 시무 10여 조",
+   "desc": "당에서 이름을 떨치고 돌아온 최치원은 6두품이라 높은 벼슬에 오를 수 없다. 나라는 기울고, 진골 귀족들은 제 몫만 챙긴다.",
+   "requires": {
+    "faction_alive": [
+     "silla"
+    ],
+    "in": {
+     "s142": "silla"
+    }
+   },
+   "history": {
+    "label": "진성여왕에게 시무 10여 조를 올린다",
+    "chron": "최치원이 진성여왕에게 시무 10여 조를 올리다. 아찬 벼슬을 받았으나 진골의 반대로 뜻을 펴지 못하다.",
+    "effects": [
+     {
+      "type": "gain",
+      "person": "s142",
+      "fame": 20,
+      "infl": 10
+     }
+    ],
+    "facts": [
+     "cc_reform"
+    ]
+   },
+   "alts": [
+    {
+     "label": "벼슬을 버리고 가야산으로 들어간다",
+     "chron": "최치원이 벼슬을 버리고 가야산으로 들어가다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s142",
+       "fame": 30,
+       "infl": -20
+      }
+     ],
+     "facts": [
+      "cc_hermit"
+     ]
+    },
+    {
+     "label": "진골 권신에게 줄을 대어 벼슬을 얻는다",
+     "chron": "최치원이 진골 권신에게 줄을 대어 높은 벼슬을 얻다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "s142",
+       "infl": 25,
+       "fame": -15,
+       "off": 3
+      }
+     ],
+     "facts": [
+      "cc_courtier"
+     ]
+    }
+   ],
+   "lost": "최치원이 신라 조정에 없어, 시무 10여 조는 올라가지 않았다.",
+   "ai_history_chance": 0.8
+  },
+  {
+   "id": "wg_903",
+   "year": 903,
+   "season": 1,
+   "person": "t02",
+   "title": "왕건, 바다로 나주를 치다",
+   "desc": "궁예는 왕건에게 수군을 맡겼다. 후백제의 등 뒤인 서남해를 끊으면 견훤은 바다와 중국으로 가는 길을 잃는다.",
+   "requires": {
+    "faction_alive": [
+     "taebong"
+    ],
+    "in": {
+     "t02": "taebong"
+    }
+   },
+   "history": {
+    "label": "수군을 이끌고 서남해의 무주 땅을 친다",
+    "chron": "왕건이 수군을 이끌고 서남해로 내려가 나주 일대를 빼앗다.",
+    "effects": [
+     {
+      "type": "transfer_city",
+      "city": "mujin",
+      "from": "hubaekje",
+      "to": "taebong"
+     },
+     {
+      "type": "gain",
+      "person": "t02",
+      "merit": 30,
+      "fame": 20
+     }
+    ],
+    "facts": [
+     "wg_naju"
+    ]
+   },
+   "alts": [
+    {
+     "label": "송악에 머물며 북쪽 국경을 지킨다",
+     "chron": "왕건이 송악에 머물며 북쪽 국경을 지키다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "t02",
+       "merit": 5
+      }
+     ],
+     "facts": [
+      "wg_stay"
+     ]
+    }
+   ],
+   "lost": "후고구려가 없거나 왕건이 그 장수가 아니어서, 왕건의 나주 원정은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "gy_915",
+   "year": 915,
+   "season": 0,
+   "person": "t01",
+   "title": "궁예, 미륵을 칭하다",
+   "desc": "궁예는 스스로 미륵이라 부르며 사람의 마음을 꿰뚫어 본다는 관심법을 내세운다. 왕비 강씨가 그의 그릇됨을 간한다.",
+   "requires": {
+    "ruler": {
+     "t01": "taebong"
+    }
+   },
+   "history": {
+    "label": "왕비 강씨와 두 아들을 죽인다",
+    "chron": "궁예가 관심법으로 왕비 강씨를 간통으로 몰아 두 아들과 함께 죽이다. 신하들이 두려워 떨다.",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "taebong",
+      "add": -15
+     }
+    ],
+    "facts": [
+     "gy_tyrant"
+    ]
+   },
+   "alts": [
+    {
+     "label": "의심을 거두고 신하들을 달랜다",
+     "chron": "궁예가 의심을 거두고 신하들을 달래다.",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "taebong",
+       "add": 5
+      }
+     ],
+     "facts": [
+      "gy_calm"
+     ]
+    }
+   ],
+   "lost": "궁예가 왕이 아니어서, 미륵을 칭한 폭정은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "wg_918",
+   "year": 918,
+   "season": 1,
+   "person": "t02",
+   "title": "왕건, 추대를 받다",
+   "desc": "홍유·배현경·신숭겸·복지겸이 밤에 찾아와 궁예를 몰아내고 왕위에 오르라고 청한다. 부인 유씨는 갑옷을 내어 온다.",
+   "requires": {
+    "facts": [
+     "gy_tyrant"
+    ],
+    "in": {
+     "t02": "taebong"
+    },
+    "ruler": {
+     "t01": "taebong"
+    }
+   },
+   "history": {
+    "label": "추대를 받아들여 궁예를 몰아낸다",
+    "chron": "홍유·배현경·신숭겸·복지겸이 왕건을 추대하다.",
+    "effects": [
+     {
+      "type": "gain",
+      "person": "t02",
+      "infl": 30
+     }
+    ],
+    "facts": [
+     "wg_coup"
+    ]
+   },
+   "alts": [
+    {
+     "label": "끝까지 궁예를 섬긴다",
+     "chron": "왕건이 추대를 물리치고 궁예를 끝까지 섬기기로 하다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "t02",
+       "fame": 10
+      }
+     ],
+     "facts": [
+      "wg_loyal"
+     ]
+    }
+   ],
+   "lost": "궁예가 폭정을 하지 않았거나 이미 왕이 아니어서, 왕건이 추대될 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "gh_935",
+   "year": 935,
+   "season": 0,
+   "person": "hb01",
+   "title": "견훤, 누구에게 왕위를 물릴까",
+   "desc": "견훤은 넷째 아들 금강을 아낀다. 맏아들 신검과 양검·용검은 불만이 크다.",
+   "requires": {
+    "ruler": {
+     "hb01": "hubaekje"
+    },
+    "in": {
+     "hb02": "hubaekje"
+    }
+   },
+   "history": {
+    "label": "금강에게 물리려다 신검에게 금산사에 갇힌다",
+    "chron": "신검이 아우 금강을 죽이고 아버지 견훤을 금산사에 가둔 뒤 왕위에 오르다.",
+    "effects": [
+     {
+      "type": "make_ruler",
+      "person": "hb02",
+      "faction": "hubaekje"
+     }
+    ],
+    "facts": [
+     "gh_jailed"
+    ]
+   },
+   "alts": [
+    {
+     "label": "맏아들 신검에게 순순히 왕위를 물린다",
+     "chron": "견훤이 맏아들 신검에게 왕위를 물리다.",
+     "effects": [
+      {
+       "type": "make_ruler",
+       "person": "hb02",
+       "faction": "hubaekje"
+      },
+      {
+       "type": "loyalty",
+       "faction": "hubaekje",
+       "add": 10
+      }
+     ],
+     "facts": [
+      "gh_abdicate"
+     ]
+    },
+    {
+     "label": "신검의 무리를 먼저 친다",
+     "chron": "견훤이 신검의 무리를 먼저 쳐 없애다.",
+     "effects": [
+      {
+       "type": "kill_people",
+       "people": [
+        "hb02"
+       ],
+       "why": "아버지 견훤에게 죽었다"
+      },
+      {
+       "type": "loyalty",
+       "faction": "hubaekje",
+       "add": -10
+      }
+     ],
+     "facts": [
+      "gh_purge"
+     ]
+    }
+   ],
+   "lost": "견훤이 후백제의 왕이 아니거나 신검이 없어, 금산사의 정변은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "gh_935b",
+   "year": 935,
+   "season": 1,
+   "person": "hb01",
+   "title": "견훤, 금산사에서",
+   "desc": "금산사에 갇힌 지 석 달. 지키는 군사에게 술을 먹이면 빠져나갈 수 있다. 갈 곳은 원수였던 왕건의 고려뿐이다.",
+   "requires": {
+    "facts": [
+     "gh_jailed"
+    ],
+    "alive": [
+     "hb01"
+    ],
+    "faction_alive": [
+     "taebong"
+    ]
+   },
+   "history": {
+    "label": "금산사를 빠져나와 고려에 귀순한다",
+    "chron": "견훤이 금산사를 빠져나와 나주를 거쳐 고려에 귀순하다.",
+    "effects": [
+     {
+      "type": "move_people",
+      "people": [
+       "hb01"
+      ],
+      "to": "taebong"
+     },
+     {
+      "type": "relation",
+      "a": "hubaekje",
+      "b": "taebong",
+      "add": -30
+     }
+    ],
+    "facts": [
+     "gh_defect"
+    ]
+   },
+   "alts": [
+    {
+     "label": "금산사에 남아 아들과 화해할 날을 기다린다",
+     "chron": "견훤이 금산사에 남아 아들과 화해할 날을 기다리다.",
+     "effects": [],
+     "facts": [
+      "gh_stay"
+     ]
+    }
+   ],
+   "lost": "견훤이 금산사에 갇히지 않아, 고려로 달아날 일은 없었다.",
+   "ai_history_chance": 0.85
+  },
+  {
+   "id": "kb_935",
+   "year": 935,
+   "season": 2,
+   "person": "ruler:silla",
+   "title": "신라의 마지막 왕",
+   "desc": "나라는 금성 언저리만 남았다. 고려는 신라를 예로 대하고, 후백제는 금성을 짓밟았다. 태자는 끝까지 싸우자고 한다.",
+   "requires": {
+    "faction_alive": [
+     "silla",
+     "taebong"
+    ]
+   },
+   "history": {
+    "label": "천 년 사직을 고려에 넘기기로 한다",
+    "chron": "신라 조정이 고려에 나라를 넘기기로 하다. 마의태자가 통곡하며 금강산으로 들어가다.",
+    "effects": [],
+    "facts": [
+     "kb_submit"
+    ]
+   },
+   "alts": [
+    {
+     "label": "태자의 말대로 끝까지 나라를 지킨다",
+     "chron": "신라가 고려에 귀순하지 않고 끝까지 싸우기로 하다.",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "silla",
+       "add": 10
+      }
+     ],
+     "facts": [
+      "kb_resist"
+     ]
+    }
+   ],
+   "lost": "신라나 고려가 이미 없어, 천 년 사직을 넘길 일은 없었다.",
+   "ai_history_chance": 0.85
+  }
+ ]
+}

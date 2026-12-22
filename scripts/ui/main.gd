@@ -329,8 +329,13 @@ func _show_title(force_bg: String = "") -> void:
 	var mode_row = HBoxContainer.new()
 	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	mode_row.add_theme_constant_override("separation", 6)
-	for m in [["clan", "가문으로 시작", "가문을 고르고 그 가문의 한 사람을 주인공으로 움직입니다. 왕·대신·장수·성주·상인·기술자·하인·노예 무엇이든 될 수 있습니다. 가문을 일으켜 오래 살아남는 것이 목표입니다."],
-			["nation", "나라로 시작 (자유)", "나라 하나를 통째로 맡습니다. 나라가 망하면 끝납니다."]]:
+	var modes = [["clan", "가문으로 시작", "가문을 고르고 그 가문의 한 사람을 주인공으로 움직입니다. 왕·대신·장수·성주·상인·기술자·하인·노예 무엇이든 될 수 있습니다. 가문을 일으켜 오래 살아남는 것이 목표입니다."],
+			["nation", "나라로 시작 (자유)", "나라 하나를 통째로 맡습니다. 나라가 망하면 끝납니다."]]
+	if not GameData.life_scenarios.is_empty():
+		modes.insert(1, ["life", "인물의 일생 (시험판)", "실존 인물 한 사람이 되어 그의 일생을 삽니다. 역사대로 살지, 역사를 비틀지는 고르기 나름입니다."])
+	elif sel_mode == "life":
+		sel_mode = "clan"
+	for m in modes:
 		var mb = Button.new()
 		mb.text = m[1]
 		mb.tooltip_text = m[2]
@@ -364,13 +369,23 @@ func _show_title(force_bg: String = "") -> void:
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	v.add_child(grid)
-	for f in GameData.factions:
+	for f in (GameData.factions if sel_mode != "life" else []):
 		if not f["playable"]:
 			continue
 		var card = _faction_card(f)
 		if narrow:
 			card.custom_minimum_size = Vector2(520, 92)
 		grid.add_child(card)
+	if sel_mode == "life":
+		for sc in GameData.life_scenarios:
+			var sb = Button.new()
+			sb.text = "%s\n%d년 · %s" % [sc["title"], int(sc["year"]), sc["desc"]]
+			sb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			sb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			sb.custom_minimum_size = Vector2(520 if narrow else 380, 84)
+			sb.add_theme_font_size_override("font_size", 15)
+			sb.pressed.connect(_start_life.bind(sc))
+			grid.add_child(sb)
 	var note = Label.new()
 	note.text = "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -452,11 +467,16 @@ func _faction_card(f: Dictionary) -> Button:
 
 func _start(fid: String) -> void:
 	var pick: Array = []
+	var fx = "silrok"
 	if sel_mode == "clan":
 		pick = await _pick_clan(fid)
 		if pick.is_empty():
 			return
+		fx = await _pick_fixity()
+		if fx == "":
+			return
 	Game.new_game(fid, sel_era)
+	Game.fixity = fx
 	if sel_mode == "clan":
 		var hero_id: String = pick[1]
 		if pick[0] == "":
@@ -475,6 +495,54 @@ func _start(fid: String) -> void:
 	await _message("%s의 군주가 되었습니다" % Game.fname(fid),
 		"%d년 봄. 도시를 눌러 내정·군사·인사 명령을 내리고, 위쪽 버튼으로 외교와 연표를 봅니다.\n실존 인물은 역사 속 시기에 맞춰 등장하고 세상을 떠납니다. %s\n%s은(는) %d년까지이고, 그때의 판도가 다음 시대의 출발점이 됩니다." % [
 			Game.start_year, GameData.era.get("goal_text", ""), GameData.era["name"], int(GameData.era["end_year"])])
+
+
+## 역사 고정도 고르기. 닫으면 "".
+func _pick_fixity() -> String:
+	var ids = Game.FIXITY.keys()
+	var i = await _pick_list("역사 고정도", "다른 인물들이 역사를 얼마나 따를까요? 주인공과 그 가문이 겪는 갈림길은 어느 쪽이든 직접 고릅니다.",
+		ids.map(func(k): return "%s · %s" % [Game.FIXITY[k][0], Game.FIXITY[k][1]]))
+	return "" if i < 0 else ids[i]
+
+
+## 인물의 일생: 그 인물이 등장하는 해까지 역사를 흘려보낸 뒤 주인공으로 시작한다.
+func _start_life(sc: Dictionary) -> void:
+	var fx = await _pick_fixity()
+	if fx == "":
+		return
+	var ally_f = "silla"
+	for f in GameData.factions:
+		if f["playable"]:
+			ally_f = f["id"]
+			break
+	Game.new_game(ally_f, sel_era)
+	Game.fixity = fx
+	var wait = _dialog("역사가 흐르는 중", _text("%d년부터 %d년까지의 역사를 흘려보내고 있습니다..." % [Game.year(), int(sc["year"])]))
+	wait.get_ok_button().visible = false
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var n0: int = Game.chron.size()
+	Game.skip_to(int(sc["year"]))
+	wait.hide()
+	wait.queue_free()
+	var pid: String = sc["person"]
+	Game.start_clan(sc["clan"], pid)
+	var g: Dictionary = Game.people[pid]
+	var alive: bool = Game._lives(pid)
+	if not alive:
+		Game.follow_line()
+	_ensure_map()
+	_enter_game()
+	var marks: Array = Game.chron.slice(n0).filter(func(c): return c.get("k", "") in ["fork", "lost"]).map(func(c): return "· %s %s" % [c["d"], c["t"]])
+	var text = "%d년, 고정도 %s.\n" % [Game.year(), Game.FIXITY[fx][0]]
+	if alive:
+		text += "주인공 %s, 지금은 %s입니다.\n%s\n\n살아가다 보면 일생의 갈림길이 찾아옵니다. 역사대로 갈지, 다른 길을 갈지 고르십시오." % [g["name"], Game.role(g), g.get("bio", "")]
+	else:
+		text += "역사가 달라져 %s은(는) 이미 세상에 없습니다. 가문의 다른 사람이 이야기를 잇습니다." % g["name"]
+	if not marks.is_empty():
+		text += "\n\n그동안 실제 역사와 달라진 일:\n" + "\n".join(marks.slice(-6))
+	await _message(sc["title"], text)
+	await _after_events()
 
 
 ## 가문 고르기: [가문 id, 주인공 id] 또는 새 가문이면 ["", "", 성씨, 신분, 고향 성]. 취소하면 [].
@@ -1099,7 +1167,13 @@ func _after_events() -> void:
 		var opts: Array = [fk["history"]["label"] + " (역사대로)"]
 		for a in fk["alts"]:
 			opts.append(a["label"])
-		var i = await _choose("역사의 분기점 · %d년" % int(fk["year"]), "실제 역사에서는 이렇게 흘러갔습니다: %s.\n어느 길을 가시겠습니까?" % fk["history"]["label"], opts)
+		var head = "역사의 분기점 · %d년" % int(fk["year"])
+		var body = "실제 역사에서는 이렇게 흘러갔습니다: %s.\n어느 길을 가시겠습니까?" % fk["history"]["label"]
+		if fk.has("person"):
+			var who: Dictionary = Game.people.get(Game.life_person(fk), {})
+			head = "%s · %d년 · %s" % [fk["title"], int(fk["year"]), who.get("name", "")]
+			body = "%s\n\n실제 역사에서는: %s.\n어느 길을 가시겠습니까?" % [fk["desc"], fk["history"]["label"]]
+		var i = await _choose(head, body, opts)
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
 	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
@@ -1300,7 +1374,7 @@ func _on_chronicle() -> void:
 	var t = ""
 	for i in range(Game.chron.size() - 1, -1, -1):
 		var e: Dictionary = Game.chron[i]
-		var c = {"fork": "f0a48f", "turn": "e8b64a"}.get(e["k"], "f1e8d8")
+		var c = {"fork": "f0a48f", "turn": "e8b64a", "lost": "a9b8c8"}.get(e["k"], "f1e8d8")
 		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]\n" % [e["d"], c, e["t"]]
 	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점입니다.[/color]\n\n" + t)
 	r.fit_content = false

@@ -1,0 +1,284 @@
+{
+ "forks": [
+  {
+   "id": "gwangjong_956",
+   "year": 956,
+   "season": 0,
+   "requires": {
+    "faction_alive": [
+     "goryeo"
+    ],
+    "ruler": {
+     "gr02": "goryeo"
+    }
+   },
+   "history": {
+    "label": "노비안검법을 시행해 호족의 노비를 풀어 준다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goryeo",
+      "add": 1500
+     },
+     {
+      "type": "loyalty",
+      "faction": "goryeo",
+      "add": -5
+     }
+    ],
+    "chron": "광종이 노비안검법을 시행해 억울하게 노비가 된 이들을 풀어 주다. 호족의 힘이 꺾이고 나라 창고가 차다."
+   },
+   "alts": [
+    {
+     "label": "호족과 타협해 왕권을 나눈다",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "goryeo",
+       "add": 8
+      }
+     ],
+     "chron": "광종이 호족과 타협해 노비안검법을 거두다."
+    }
+   ],
+   "chooser": "goryeo",
+   "ai_history_chance": 0.75,
+   "script": "gwangjong_956_intro"
+  },
+  {
+   "id": "nine_forts_1109",
+   "year": 1109,
+   "season": 2,
+   "requires": {
+    "facts": [
+     "yg_nine"
+    ],
+    "faction_alive": [
+     "goryeo",
+     "jurchen"
+    ]
+   },
+   "history": {
+    "label": "여진의 간청을 받아들여 9성을 돌려준다",
+    "effects": [
+     {
+      "type": "transfer_city",
+      "city": "namgyeong",
+      "from": "goryeo",
+      "to": "jurchen"
+     },
+     {
+      "type": "transfer_city",
+      "city": "gilju",
+      "from": "goryeo",
+      "to": "jurchen"
+     },
+     {
+      "type": "relation",
+      "a": "goryeo",
+      "b": "jurchen",
+      "add": 40
+     }
+    ],
+    "chron": "여진이 대대로 조공하겠다며 9성을 돌려 달라고 간청하다. 고려가 9성을 돌려주다."
+   },
+   "alts": [
+    {
+     "label": "9성을 끝까지 지킨다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goryeo",
+       "b": "jurchen",
+       "add": -40
+      },
+      {
+       "type": "break_peace",
+       "a": "jurchen",
+       "b": "goryeo"
+      }
+     ],
+     "chron": "고려가 9성을 돌려주지 않고 끝까지 지키다. 여진과의 싸움이 이어지다."
+    }
+   ],
+   "chooser": "goryeo",
+   "ai_history_chance": 0.75,
+   "script": "nine_forts_1109_intro",
+   "lost": "윤관이 9성을 쌓지 않아, 9성을 돌려줄 일도 없었다."
+  },
+  {
+   "id": "jin_1126",
+   "year": 1126,
+   "season": 1,
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "jurchen"
+    ]
+   },
+   "history": {
+    "label": "금에 사대해 국경을 지킨다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "goryeo",
+      "b": "jurchen",
+      "add": 40
+     }
+    ],
+    "chron": "고려가 금에 신하를 칭하다. 금과의 국경이 조용해지다."
+   },
+   "alts": [
+    {
+     "label": "사대를 거부하고 금과 맞선다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goryeo",
+       "b": "jurchen",
+       "add": -50
+      },
+      {
+       "type": "break_peace",
+       "a": "jurchen",
+       "b": "goryeo"
+      }
+     ],
+     "chron": "고려가 금의 사대 요구를 거부하다."
+    }
+   ],
+   "chooser": "goryeo",
+   "ai_history_chance": 0.8,
+   "script": "jin_1126_intro"
+  },
+  {
+   "id": "mongol_1259",
+   "year": 1259,
+   "season": 1,
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "mongol"
+    ]
+   },
+   "history": {
+    "label": "태자를 보내 쿠빌라이와 강화한다",
+    "effects": [
+     {
+      "type": "transfer_city",
+      "city": "ssangseong",
+      "from": "goryeo",
+      "to": "mongol"
+     },
+     {
+      "type": "relation",
+      "a": "goryeo",
+      "b": "mongol",
+      "add": 60
+     }
+    ],
+    "chron": "고려 태자(원종)가 쿠빌라이를 만나 강화하다. 고려는 나라를 지켰으나 화주에 쌍성총관부가 서고 원의 간섭이 시작되다."
+   },
+   "alts": [
+    {
+     "label": "강화도에서 끝까지 버틴다",
+     "effects": [
+      {
+       "type": "invasion",
+       "id": "mongol_1260",
+       "attacker": "mongol",
+       "target": "goryeo",
+       "army": 70000,
+       "waves": 6,
+       "attrition": 0.75,
+       "train": 70,
+       "generals": [
+        "mg05"
+       ],
+       "script": "mongol_1260",
+       "name": "몽골의 7차 침입",
+       "withdraw": true
+      }
+     ],
+     "chron": "고려가 강화를 거부하고 강화도에서 끝까지 버티다. 몽골이 다시 쳐들어오다."
+    }
+   ],
+   "chooser": "goryeo",
+   "ai_history_chance": 0.85,
+   "script": "mongol_1259_intro"
+  },
+  {
+   "id": "gongmin_1356",
+   "year": 1356,
+   "season": 1,
+   "requires": {
+    "faction_alive": [
+     "goryeo",
+     "mongol"
+    ],
+    "facts": [
+     "fork:mongol_1259:history"
+    ]
+   },
+   "history": {
+    "label": "기철 일파를 숙청하고 쌍성총관부를 되찾는다",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "gr92"
+      ],
+      "why": "공민왕의 반원 개혁 때 숙청되었다"
+     },
+     {
+      "type": "transfer_city",
+      "city": "ssangseong",
+      "from": "mongol",
+      "to": "goryeo"
+     },
+     {
+      "type": "relation",
+      "a": "goryeo",
+      "b": "mongol",
+      "add": -50
+     },
+     {
+      "type": "fact",
+      "name": "gm_reform"
+     }
+    ],
+    "chron": "공민왕이 기철 일파를 숙청하고 정동행성 이문소를 없애다. 유인우가 쌍성총관부를 쳐서 99년 만에 화주를 되찾다."
+   },
+   "alts": [
+    {
+     "label": "원을 섬기며 왕위를 지킨다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goryeo",
+       "b": "mongol",
+       "add": 20
+      }
+     ],
+     "chron": "공민왕이 원을 거스르지 않고 왕위를 지키다."
+    }
+   ],
+   "chooser": "goryeo",
+   "ai_history_chance": 0.8,
+   "script": "gongmin_1356_intro",
+   "lost": "원의 간섭을 받지 않는 고려에서 반원 개혁은 필요 없었다."
+  }
+ ],
+ "checkpoints": [
+  {
+   "year": 1100,
+   "text_if": "alive:goryeo",
+   "text": "1100년, 고려가 건국 180년을 넘기다. 개경 벽란도에는 송과 아라비아의 상인이 드나든다."
+  },
+  {
+   "year": 1300,
+   "text_if": "owner_not:ssangseong:goryeo",
+   "text": "1300년, 화주는 {owner:ssangseong}의 땅이다."
+  }
+ ]
+}
