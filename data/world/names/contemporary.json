@@ -85,7 +85,7 @@
    "hanja": "張勉",
    "gender": "m",
    "country": "south_korea",
-   "surname": null,
+   "surname": "modern.indong_jang",
    "year": 1960,
    "role": "제2공화국 국무총리",
    "sources": [
@@ -202,7 +202,7 @@
    "hanja": "崔圭夏",
    "gender": "m",
    "country": "south_korea",
-   "surname": null,
+   "surname": "modern.gangneung_choi",
    "year": 1979,
    "role": "제10대 대통령",
    "sources": [
@@ -215,7 +215,7 @@
    "hanja": "全斗煥",
    "gender": "m",
    "country": "south_korea",
-   "surname": null,
+   "surname": "modern.wansan_jeon",
    "year": 1980,
    "role": "12·12 군사반란. 제11–12대 대통령",
    "sources": [
@@ -228,7 +228,7 @@
    "hanja": "盧泰愚",
    "gender": "m",
    "country": "south_korea",
-   "surname": null,
+   "surname": "modern.gyoha_no",
    "year": 1988,
    "role": "제13대 대통령",
    "sources": [
@@ -267,7 +267,7 @@
    "hanja": "盧武鉉",
    "gender": "m",
    "country": "south_korea",
-   "surname": null,
+   "surname": "modern.gwangju_no",
    "year": 2003,
    "role": "제16대 대통령",
    "sources": [
@@ -346,7 +346,7 @@
    "hanja": "李秉喆",
    "gender": "m",
    "country": "south_korea",
-   "surname": null,
+   "surname": "modern.gyeongju_lee_samsung",
    "year": 1970,
    "role": "삼성그룹 창업자",
    "sources": [
@@ -518,6 +518,944 @@
    "surname": null,
    "year": 1950,
    "role": "소련계 북한 정치인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_041",
+   "name": "함태영",
+   "hanja": "咸台永",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1952,
+   "role": "제3대 부통령",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_042",
+   "name": "허정",
+   "hanja": "許政",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "4·19 뒤 과도정부 수반",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_043",
+   "name": "장택상",
+   "hanja": "張澤相",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1952,
+   "role": "국무총리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_044",
+   "name": "유진오",
+   "hanja": "兪鎭午",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1948,
+   "role": "제헌 헌법 기초",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_045",
+   "name": "이철승",
+   "hanja": "李哲承",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1976,
+   "role": "신민당 대표",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_046",
+   "name": "이기택",
+   "hanja": "李基澤",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1990,
+   "role": "민주당 총재",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_047",
+   "name": "김재규",
+   "hanja": "金載圭",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1979,
+   "role": "중앙정보부장. 10·26 사건",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_048",
+   "name": "차지철",
+   "hanja": "車智澈",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1979,
+   "role": "대통령 경호실장. 10·26 때 죽음",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_049",
+   "name": "김형욱",
+   "hanja": "金炯旭",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "중앙정보부장. 망명 뒤 실종",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_050",
+   "name": "이후락",
+   "hanja": "李厚洛",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1972,
+   "role": "중앙정보부장. 7·4 남북공동성명",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_051",
+   "name": "정일권",
+   "hanja": "丁一權",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1964,
+   "role": "6·25 때 참모총장. 국무총리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_052",
+   "name": "정승화",
+   "hanja": "鄭昇和",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1979,
+   "role": "육군참모총장. 12·12 때 연행",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_053",
+   "name": "장도영",
+   "hanja": "張都暎",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1961,
+   "role": "5·16 직후 국가재건최고회의 의장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_054",
+   "name": "김홍일",
+   "hanja": "金弘壹",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "독립군 출신 6·25 장군",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_055",
+   "name": "채병덕",
+   "hanja": "蔡秉德",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "6·25 개전 때 참모총장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_056",
+   "name": "손원일",
+   "hanja": "孫元一",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1948,
+   "role": "해군 창설",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_057",
+   "name": "김석원",
+   "hanja": "金錫源",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "6·25 사단장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "친일인명사전에 올라 있다"
+  },
+  {
+   "id": "contemporary_058",
+   "name": "도예종",
+   "hanja": "都禮鍾",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1975,
+   "role": "인혁당 재건위 사건으로 사형",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_059",
+   "name": "윤상원",
+   "hanja": "尹祥源",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1980,
+   "role": "5·18 시민군 대변인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_060",
+   "name": "박관현",
+   "hanja": "朴寬賢",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1982,
+   "role": "5·18 당시 전남대 총학생회장. 옥중 단식으로 죽음",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_061",
+   "name": "이소선",
+   "hanja": "李小仙",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "전태일의 어머니. 노동운동",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_062",
+   "name": "계훈제",
+   "hanja": "桂勳梯",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1975,
+   "role": "재야 민주화 운동가",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_063",
+   "name": "리영희",
+   "hanja": "李泳禧",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1974,
+   "role": "전환시대의 논리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_064",
+   "name": "백기완",
+   "hanja": "白基琓",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1987,
+   "role": "재야 운동가. 임을 위한 행진곡 원시",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_065",
+   "name": "김지하",
+   "hanja": "金芝河",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "오적. 저항 시인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_066",
+   "name": "김근태",
+   "hanja": "金槿泰",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1985,
+   "role": "민주화 운동가. 보건복지부 장관",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_067",
+   "name": "노회찬",
+   "hanja": "魯會燦",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 2004,
+   "role": "진보 정치인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_068",
+   "name": "이희호",
+   "hanja": "李姬鎬",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1998,
+   "role": "김대중의 아내. 여성운동가",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_069",
+   "name": "구인회",
+   "hanja": "具仁會",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.neungseong_gu",
+   "year": 1947,
+   "role": "LG 창업자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_070",
+   "name": "최종현",
+   "hanja": "崔鍾賢",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.suwon_choi",
+   "year": 1980,
+   "role": "SK 회장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_071",
+   "name": "김우중",
+   "hanja": "金宇中",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1967,
+   "role": "대우 창업자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_072",
+   "name": "박태준",
+   "hanja": "朴泰俊",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1968,
+   "role": "포항제철 사장. 국무총리",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_073",
+   "name": "이건희",
+   "hanja": "李健熙",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": "modern.gyeongju_lee_samsung",
+   "year": 1987,
+   "role": "삼성 회장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_074",
+   "name": "신격호",
+   "hanja": "辛格浩",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1967,
+   "role": "롯데 창업자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_075",
+   "name": "조중훈",
+   "hanja": "趙重勳",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1969,
+   "role": "한진 창업자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_076",
+   "name": "신동엽",
+   "hanja": "申東曄",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1967,
+   "role": "시인. 껍데기는 가라",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_077",
+   "name": "박목월",
+   "hanja": "朴木月",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1946,
+   "role": "청록파 시인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_078",
+   "name": "조지훈",
+   "hanja": "趙芝薰",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1946,
+   "role": "청록파 시인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_079",
+   "name": "서정주",
+   "hanja": "徐廷柱",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "시인. 국화 옆에서",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "친일인명사전에 올라 있다"
+  },
+  {
+   "id": "contemporary_080",
+   "name": "황순원",
+   "hanja": "黃順元",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1953,
+   "role": "소나기",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_081",
+   "name": "김동리",
+   "hanja": "金東里",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "무녀도",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_082",
+   "name": "박완서",
+   "hanja": "朴婉緖",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "소설가. 나목",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_083",
+   "name": "최인훈",
+   "hanja": "崔仁勳",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "광장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_084",
+   "name": "이청준",
+   "hanja": "李淸俊",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1976,
+   "role": "당신들의 천국",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_085",
+   "name": "박수근",
+   "hanja": "朴壽根",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "화가",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_086",
+   "name": "김환기",
+   "hanja": "金煥基",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "추상화가",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_087",
+   "name": "천경자",
+   "hanja": "千鏡子",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1970,
+   "role": "화가",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_088",
+   "name": "김민기",
+   "hanja": "金敏基",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1971,
+   "role": "아침이슬. 학전",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_089",
+   "name": "김광석",
+   "hanja": "金光石",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1990,
+   "role": "가수",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_090",
+   "name": "유재하",
+   "hanja": "柳在夏",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1987,
+   "role": "싱어송라이터",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_091",
+   "name": "신해철",
+   "hanja": "申海澈",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1990,
+   "role": "가수",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_092",
+   "name": "신상옥",
+   "hanja": "申相玉",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1961,
+   "role": "영화감독. 납북",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_093",
+   "name": "최은희",
+   "hanja": "崔銀姬",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "배우. 납북",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_094",
+   "name": "김기영",
+   "hanja": "金綺泳",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1960,
+   "role": "영화감독. 하녀",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_095",
+   "name": "유현목",
+   "hanja": "兪賢穆",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1961,
+   "role": "영화감독. 오발탄",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_096",
+   "name": "강수연",
+   "hanja": "姜受延",
+   "gender": "f",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1987,
+   "role": "배우",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_097",
+   "name": "이태규",
+   "hanja": "李泰圭",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1948,
+   "role": "화학자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_098",
+   "name": "장기려",
+   "hanja": "張起呂",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1951,
+   "role": "의사. 청십자 의료보험",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_099",
+   "name": "김일",
+   "hanja": "金一",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1965,
+   "role": "프로레슬러",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_100",
+   "name": "서윤복",
+   "hanja": "徐潤福",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1947,
+   "role": "보스턴 마라톤 우승",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_101",
+   "name": "최동원",
+   "hanja": "崔東原",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1984,
+   "role": "투수",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_102",
+   "name": "장효조",
+   "hanja": "張孝祚",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1983,
+   "role": "타자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_103",
+   "name": "유상철",
+   "hanja": "柳想鐵",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 2002,
+   "role": "축구 선수",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_104",
+   "name": "한경직",
+   "hanja": "韓景職",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "영락교회 목사",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_105",
+   "name": "문선명",
+   "hanja": "文鮮明",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1954,
+   "role": "통일교 창시",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_106",
+   "name": "조용기",
+   "hanja": "趙鏞基",
+   "gender": "m",
+   "country": "south_korea",
+   "surname": null,
+   "year": 1958,
+   "role": "여의도순복음교회 목사",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_107",
+   "name": "최용건",
+   "hanja": "崔庸健",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1948,
+   "role": "북한 정치인. 조선인민군 총사령관",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_108",
+   "name": "김책",
+   "hanja": "金策",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "북한 군인. 6·25 전선사령관",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_109",
+   "name": "무정",
+   "hanja": "武亭",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1950,
+   "role": "조선의용군 사령관 출신 북한 군인",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_110",
+   "name": "황장엽",
+   "hanja": "黃長燁",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1997,
+   "role": "주체사상 이론가. 한국으로 망명",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_111",
+   "name": "장성택",
+   "hanja": "張成澤",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 2010,
+   "role": "북한 정치인. 2013년 처형",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "contemporary_112",
+   "name": "김영주",
+   "hanja": "金英柱",
+   "gender": "m",
+   "country": "north_korea",
+   "surname": null,
+   "year": 1972,
+   "role": "김일성의 동생. 7·4 공동성명",
    "sources": [
     "한국민족문화대백과사전"
    ]

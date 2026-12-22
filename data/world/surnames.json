@@ -4517,6 +4517,192 @@
    ]
   },
   {
+   "id": "modern.gyeongju_lee_samsung",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "기업 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "삼성 창업자 이병철의 가문",
+   "examples": [
+    "이병철",
+    "이건희"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.neungseong_gu",
+   "surname": "구",
+   "hanja": "具",
+   "bon": "능성",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "기업 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "LG 창업자 구인회의 가문",
+   "examples": [
+    "구인회"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.suwon_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "수원",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "기업 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "SK 최종건·최종현 형제의 가문",
+   "examples": [
+    "최종건",
+    "최종현"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.gwangju_no",
+   "surname": "노",
+   "hanja": "盧",
+   "bon": "광주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "노무현",
+   "examples": [
+    "노무현"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gyoha_no",
+   "surname": "노",
+   "hanja": "盧",
+   "bon": "교하",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "노태우",
+   "examples": [
+    "노태우"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.wansan_jeon",
+   "surname": "전",
+   "hanja": "全",
+   "bon": "완산",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "전두환",
+   "examples": [
+    "전두환"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gangneung_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "강릉",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "최규하",
+   "examples": [
+    "최규하"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.indong_jang",
+   "surname": "장",
+   "hanja": "張",
+   "bon": "인동",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "장면",
+   "examples": [
+    "장면"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
    "id": "modern.jeonju_kim_il",
    "surname": "김",
    "hanja": "金",

@@ -8,6 +8,9 @@ extends Node
 const ERAS_PATH := "res://data/eras.json"
 const GEO_PATH := "res://data/world/geo.json"
 const SURNAMES_PATH := "res://data/world/surnames.json"
+## 인명 목록 파일 (data/world/names/<id>.json)과 백과 화면에 보일 이름. 순서대로 보인다.
+const NAME_BOOKS := [["goguryeo", "고구려·부여"], ["baekje", "백제"], ["silla", "신라"], ["gaya", "가야"], ["balhae", "발해"],
+	["later_three", "후삼국·호족"], ["tamna", "탐라"], ["goryeo", "고려"], ["joseon", "조선"], ["modern", "근대"], ["contemporary", "현대"]]
 const DEFAULT_ERA := "four_kingdoms"
 
 var eras: Array = []             # 시대 목록 (eras.json): 순서대로
@@ -123,6 +126,44 @@ func surnames_for(fid: String) -> Array:
 		seen[s["surname"] + hj] = true
 		out.append({"surname": s["surname"], "label": "%s%s · %s" % [s["surname"], "(%s)" % hj if hj != "" else "", s["rank"]]})
 	return out
+
+
+var _books: Dictionary = {}      # 인명 목록 파일 id -> 항목 배열 (처음 열 때 읽는다)
+var _book_links: Dictionary = {}  # "시대:인물 id" -> 인명 목록 항목
+
+
+## 인명 목록 하나 (data/world/names/<id>.json의 names). 처음 부를 때 읽어 둔다.
+func name_book(id: String) -> Array:
+	if not _books.has(id):
+		var path := "res://data/world/names/%s.json" % id
+		_books[id] = _read(path)["names"] if FileAccess.file_exists(path) else []
+		for e in _books[id]:
+			for link in e.get("people", []):
+				_book_links[link] = e
+	return _books[id]
+
+
+## 게임 인물과 이어진 인명 목록 항목 (없으면 빈 사전).
+func name_entry_for(pid: String) -> Dictionary:
+	for b in NAME_BOOKS:
+		name_book(b[0])
+	return _book_links.get(era_id + ":" + pid, {})
+
+
+func surname_def(id) -> Dictionary:
+	if id == null or str(id) == "":
+		return {}
+	for s in surnames:
+		if s["id"] == id:
+			return s
+	return {}
+
+
+func person_def(id: String) -> Dictionary:
+	for p in people:
+		if p["id"] == id:
+			return p
+	return {}
 
 
 func project(lon: float, lat: float) -> Vector2:

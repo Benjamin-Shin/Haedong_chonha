@@ -127,7 +127,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, ""], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, ""], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, ""], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, ""], ["백과", _on_encyclopedia, ""], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -379,6 +379,11 @@ func _show_title(force_bg: String = "") -> void:
 	note.add_theme_constant_override("outline_size", 6 if narrow else 0)
 	note.add_theme_font_size_override("font_size", 14)
 	v.add_child(note)
+	var eb = Button.new()
+	eb.text = "인물 백과 · 사료로 보는 실제 역사"
+	eb.custom_minimum_size = Vector2(0, 40)
+	eb.pressed.connect(_on_encyclopedia)
+	v.add_child(eb)
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"
@@ -1301,3 +1306,129 @@ func _on_chronicle() -> void:
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(620, 480)
 	await _wait(_dialog("연표 · 내가 쓴 역사", r))
+
+
+## 인물 백과: 이 시대 게임 인물과 나라별 인명 목록(data/world/names)을 골라, 실제 역사·사료·성씨를 본다.
+func _on_encyclopedia() -> void:
+	var cats: Array = [["", "이 시대 게임 인물 · %s" % GameData.era.get("name", "")]] + GameData.NAME_BOOKS
+	var root = HBoxContainer.new()
+	root.add_theme_constant_override("separation", 12)
+	var left = VBoxContainer.new()
+	left.custom_minimum_size = Vector2(250, 0)
+	root.add_child(left)
+	var cat = OptionButton.new()
+	for c in cats:
+		cat.add_item(c[1])
+	left.add_child(cat)
+	var search = LineEdit.new()
+	search.placeholder_text = "이름·한자·역할 찾기"
+	search.clear_button_enabled = true
+	left.add_child(search)
+	var list = ItemList.new()
+	list.custom_minimum_size = Vector2(250, 470)
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(list)
+	var detail = _text("")
+	detail.fit_content = false
+	detail.custom_minimum_size = Vector2(460, 520)
+	detail.selection_enabled = true
+	root.add_child(detail)
+	var shown: Array = []
+	var refill = func():
+		list.clear()
+		shown.clear()
+		var q: String = search.text.strip_edges()
+		var key: String = cats[cat.selected][0]
+		var src: Array = GameData.people if key == "" else GameData.name_book(key)
+		for e in src:
+			if e.get("fic", false):
+				continue
+			var hay: String = "%s %s %s %s" % [e["name"], str(e.get("hanja", "")), str(e.get("alias", "")), str(e.get("role", e.get("bio", "")))]
+			if q != "" and hay.find(q) < 0:
+				continue
+			shown.append(e)
+			var y = e.get("year", e.get("appear", null))
+			list.add_item("%s  %s" % [e["name"], "" if y == null else "(%d)" % int(y)])
+		detail.text = "[color=#b9aa92]%d명. 왼쪽에서 인물을 고르십시오.[/color]" % shown.size()
+	cat.item_selected.connect(func(_i): refill.call())
+	search.text_changed.connect(func(_t): refill.call())
+	list.item_selected.connect(func(i):
+		var e: Dictionary = shown[i]
+		detail.text = _enc_person(e) if cats[cat.selected][0] == "" else _enc_entry(e)
+		detail.scroll_to_line(0))
+	refill.call()
+	await _wait(_dialog("인물 백과", root, "닫기"))
+
+
+func _enc_sources(src: Array) -> String:
+	if src.is_empty():
+		return "[color=#8f8576]기록된 사료가 아직 없습니다.[/color]\n"
+	var t = ""
+	for s in src:
+		t += "· %s\n" % s
+	return t
+
+
+func _enc_surname(sid) -> String:
+	var s: Dictionary = GameData.surname_def(sid)
+	if s.is_empty():
+		return ""
+	var t = "\n[color=#e8b64a]성씨[/color]  %s%s%s · %s\n%s\n" % [(s["bon"] + " ") if s.get("bon") != null else "", s["surname"],
+		"(%s)" % s["hanja"] if s.get("hanja", "") != "" else "", s["rank"], s["desc"]]
+	if s.has("note"):
+		t += "[color=#b9aa92]※ %s[/color]\n" % s["note"]
+	return t
+
+
+## 시대 팩의 게임 인물: 실제 역사(생몰·횡사), 이 판에서의 처지, 가문, 사료.
+func _enc_person(p: Dictionary) -> String:
+	var t = "[font_size=22][color=#f6e7c4]%s[/color][/font_size]  [color=#b9aa92]%s[/color]\n" % [p["name"], Game.fname(p["faction"]) if Game.facs.has(p["faction"]) else GameData.faction_def(p["faction"]).get("name", p["faction"])]
+	var e: Dictionary = GameData.name_entry_for(p["id"])
+	if not e.is_empty() and str(e.get("hanja", "")) != "":
+		t += "[color=#b9aa92]%s%s[/color]\n" % [e["hanja"], ("  다른 이름 " + e["alias"]) if e.has("alias") else ""]
+	t += "\n%s\n" % p.get("bio", "")
+	t += "\n[color=#e8b64a]실제 역사[/color]\n"
+	t += "%s%d년 무렵 활동 시작 – %d년 %s\n" % ["(연도는 추정) " if p.get("approx_years", false) else "", int(p["appear"]), int(p["death"]),
+		"전사·횡사" if p.get("historical_violent_death") != null else "세상을 떠남"]
+	if p.get("historical_violent_death") != null:
+		t += "[color=#f0a48f]실제로는 %d년에 전사·횡사했다. 이 세계에서는 강제로 죽이지 않는다.[/color]\n" % int(p["historical_violent_death"])
+	if not e.is_empty() and e.has("note"):
+		t += "[color=#b9aa92]※ %s[/color]\n" % e["note"]
+	if Game.people.has(p["id"]):
+		var g: Dictionary = Game.people[p["id"]]
+		var now = {"act": "활동 중", "wait": "아직 등장 전", "free": "재야", "dead": "고인"}.get(g["st"], g["st"])
+		t += "\n[color=#e8b64a]이 판에서[/color]  %s%s\n" % [now, (" · " + Game.fname(g["f"])) if g["st"] != "dead" and Game.facs.has(g["f"]) else ""]
+	if p.get("clan") != null and GameData.clans.has(p["clan"]):
+		var c: Dictionary = GameData.clans[p["clan"]]
+		t += "\n[color=#e8b64a]가문[/color]  %s · %s\n" % [c["name"], c.get("desc", "")]
+	if not e.is_empty():
+		t += _enc_surname(e.get("surname"))
+	var src: Array = p.get("sources", []).duplicate()
+	if not e.is_empty():
+		for s in e["sources"]:
+			if not s in src:
+				src.append(s)
+	t += "\n[color=#e8b64a]사료[/color]\n" + _enc_sources(src)
+	return t
+
+
+## 인명 목록 항목: 기록에 남은 사람.
+func _enc_entry(e: Dictionary) -> String:
+	var t = "[font_size=22][color=#f6e7c4]%s[/color][/font_size]  [color=#b9aa92]%s[/color]\n" % [e["name"], str(e.get("hanja", "")) if e.get("hanja") != null else ""]
+	if e.has("alias"):
+		t += "[color=#b9aa92]다른 이름 %s[/color]\n" % e["alias"]
+	var y = e.get("year")
+	t += "\n%s%s\n" % ["" if y == null else ("%d년 무렵 · " % int(y) if int(y) >= 0 else "기원전 %d년 무렵 · " % -int(y)), e["role"]]
+	if e.has("note"):
+		t += "[color=#b9aa92]※ %s[/color]\n" % e["note"]
+	t += _enc_surname(e.get("surname"))
+	for link in e.get("people", []):
+		var parts: PackedStringArray = link.split(":")
+		var era := GameData.era_def(parts[0])
+		t += "\n[color=#9fc59a]게임 인물로 등장: %s[/color]\n" % era.get("name", parts[0])
+		if parts[0] == GameData.era_id:
+			var p: Dictionary = GameData.person_def(parts[1])
+			if not p.is_empty():
+				t += "%s\n" % p.get("bio", "")
+	t += "\n[color=#e8b64a]사료[/color]\n" + _enc_sources(e["sources"])
+	return t
