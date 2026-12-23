@@ -887,7 +887,9 @@ func _refresh_side() -> void:
 	if not block.is_empty():
 		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
 	_cmd("징병\n" + ("천 명 금 100" if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
-	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")
+	var tired: Array = Game.train_block(c)
+	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
+		"금이 들지 않는다. 명령 하나를 쓰고, 성마다 한 계절에 한 번만 할 수 있다" if tired.is_empty() else tired[1])
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
