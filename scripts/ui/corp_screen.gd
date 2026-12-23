@@ -135,6 +135,7 @@ func _build() -> void:
 	var top := PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_bottom = 58
+	host._keep_wheel(top)
 	var tb := UITheme.box(Color("15100c"), UITheme.LINE, 0, 0, 8)
 	tb.border_width_bottom = 2
 	tb.border_color = UITheme.GOLD.darkened(0.45)
@@ -163,6 +164,7 @@ func _build() -> void:
 	var p := PanelContainer.new()
 	p.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	p.offset_left = -PANEL_W
+	host._keep_wheel(p)
 	p.offset_top = 58
 	var sb := UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.GOLD.darkened(0.5), 0, 0, 14)
 	sb.border_width_left = 2
@@ -194,6 +196,8 @@ func _build() -> void:
 
 	var zb := HBoxContainer.new()
 	zb.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	zb.mouse_filter = Control.MOUSE_FILTER_STOP
+	host._keep_wheel(zb)
 	zb.offset_left = 156   # 나침반 오른쪽
 	zb.offset_top = -66
 	zb.offset_bottom = -18

@@ -112,6 +112,8 @@ func _build_ui() -> void:
 	zb.offset_top = -254
 	zb.offset_bottom = -20
 	zb.add_theme_constant_override("separation", 6)
+	zb.mouse_filter = Control.MOUSE_FILTER_STOP
+	_keep_wheel(zb)
 	for z in [["+", "확대", 1.35], ["−", "축소", 1 / 1.35], ["⌂", "도읍으로", 0.0]]:
 		var b = Button.new()
 		b.text = z[0]
@@ -140,6 +142,7 @@ func _build_ui() -> void:
 	var top = PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_bottom = 58
+	_keep_wheel(top)
 	var tb = UITheme.box(Color("15100c"), UITheme.LINE, 0, 0, 8)
 	tb.border_width_bottom = 2
 	tb.border_color = UITheme.GOLD.darkened(0.45)
@@ -189,6 +192,7 @@ func _build_ui() -> void:
 	side.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	side.offset_left = -PANEL_W
 	side.offset_top = 58
+	_keep_wheel(side)
 	var sb = UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.LINE, 0, 0, 14)
 	sb.border_width_left = 2
 	sb.border_color = UITheme.GOLD.darkened(0.5)
@@ -236,7 +240,14 @@ func _build_ui() -> void:
 
 	title_screen = Control.new()
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_keep_wheel(title_screen)
 	ui.add_child(title_screen)
+
+
+## 이 화면 위에서 굴린 휠이 뒤의 지도까지 가지 않게 한다. 휠은 MOUSE_FILTER_STOP이어도 기본으로 뒤로 넘어가므로,
+## 지도를 덮는 패널을 새로 만들면 맨 바깥 것에 불러 준다 (안쪽 목록은 그대로 굴러간다).
+func _keep_wheel(c: Control) -> void:
+	c.mouse_force_pass_scroll_events = false
 
 
 func _box(c: Color, radius: int = 0) -> StyleBoxFlat:
@@ -860,6 +871,8 @@ func _refresh_side() -> void:
 		side_low.add_child(_section("재야 %d명" % fr.size()))
 		_add_cards(fr, cid)
 	if not mine:
+		if c["f"] == Game.player:
+			side_box.add_child(_hint("이 성에는 명령을 내릴 수 없습니다. 주인공이 왕이거나 이 성의 성주일 때만 징병 같은 명령을 내립니다."))
 		return
 	var can: bool = c["used"] < Game.max_act(c) and not busy
 	var F: Dictionary = Game.purse(c)
@@ -870,7 +883,10 @@ func _refresh_side() -> void:
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
 	_cmd("%s\n금 100" % ("울타리" if GameData.is_village(c["id"]) else "성벽"), can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
-	_cmd("징병\n천 명 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
+	var block: Array = Game.recruit_block(c)
+	if not block.is_empty():
+		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
+	_cmd("징병\n" + ("천 명 금 100" if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
 	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
@@ -1379,9 +1395,10 @@ func _gen_card(g: Dictionary) -> Control:
 	return p
 
 
-func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "") -> void:
+func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "", tip: String = "") -> void:
 	var b = Button.new()
 	b.text = label
+	b.tooltip_text = tip
 	b.icon = Art.icon(icon_name) if icon_name != "" else null
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_constant_override("icon_max_width", 26)
@@ -1463,7 +1480,7 @@ func _wait(d: AcceptDialog) -> bool:
 	var result = [false]
 	d.confirmed.connect(func(): result[0] = true)
 	await d.visibility_changed
-	# 확인 단추는 창을 먼저 숨기고 confirmed를 나중에 보내므로, 한 프레임 기다린 뒤에 결과를 본다
+	# 창은 먼저 닫히고 그다음에 confirmed를 알린다. 한 프레임 기다려야 확인을 누른 것을 안다
 	await get_tree().process_frame
 	d.queue_free()
 	return result[0]
@@ -1693,6 +1710,7 @@ func _on_battle(ctx: Dictionary) -> Variant:
 		return null
 	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
 	var scene = SkirmishScene.new(sk)
+	_keep_wheel(scene)
 	ui.add_child(scene)
 	Bgm.scene("battle")
 	# 가려진 지도는 그리지 않는다

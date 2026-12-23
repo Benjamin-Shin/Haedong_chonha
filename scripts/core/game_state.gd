@@ -356,6 +356,19 @@ func cmd_train(c: Dictionary) -> String:
 func recruit_max(c: Dictionary) -> int:
 	return maxi(0, mini(mini(int(c["pop"] * 0.15 / 1000) * 1000, int(purse(c)["gold"] / 100) * 1000), 10000))
 
+## 징병할 수 없는 까닭: [버튼에 쓸 짧은 말, 풀어 쓴 설명]. 할 수 있으면 [].
+func recruit_block(c: Dictionary) -> Array:
+	if c["used"] >= max_act(c):
+		return ["명령 다 씀", "이번 계절에 이 성에서 내릴 수 있는 명령을 다 썼습니다. 다음 계절에 다시 할 수 있습니다."]
+	if recruit_max(c) >= 1000:
+		return []
+	if int(c["pop"] * 0.15 / 1000) < 1:
+		return ["인구 부족", "인구가 모자랍니다. 한 번에 인구의 15%까지만 뽑을 수 있어, 천 명을 뽑으려면 인구가 약 6,700명은 있어야 합니다."]
+	var why := "%s의 금이 모자랍니다 (금 %d, 천 명에 금 100)." % ["성 창고" if c.has("store") else "나라 창고", purse(c)["gold"]]
+	if mode == "clan" and people.has(hero):
+		why += " 주인공의 재산은 징병에 쓰이지 않습니다."
+	return ["금 부족", why]
+
 func cmd_recruit(c: Dictionary, n: int) -> String:
 	n = mini(n, recruit_max(c))
 	if n < 1000:
