@@ -84,6 +84,7 @@ func _reset() -> void:
 	meet_ap = Bonds.MEET_AP
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
+	posting = {}; posting_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 
 
@@ -389,6 +390,11 @@ func cmd_move(src: Dictionary, dst: Dictionary, n: int, gids: Array) -> String:
 	dst["tr"] += n
 	for id in gids:
 		people[id]["c"] = dst["id"]
+	if hero in gids:
+		if commands_nation():
+			Posting.seen(self)   # 왕이 스스로 옮긴 것은 따로 알리지 않는다
+		else:
+			Posting.note(self, hero, "%s을(를) 떠나 %s(으)로 옮겨 갔다." % [src["name"], dst["name"]])
 	src["used"] += 1
 	return "%s → %s 이동 (병력 %d)" % [src["name"], dst["name"], n]
 
@@ -466,6 +472,7 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		tgt["train"] = src["train"]; tgt["loy"] = maxi(25, tgt["loy"] - 20); tgt["used"] = 9
 		if g2 != "":
 			people[g2]["c"] = tgt["id"]
+			Posting.note(self, g2, "%s을(를) 함락하고 군사와 함께 그 성에 들어갔다." % tgt["name"])
 		add_log("%s가 %s의 %s을(를) 점령했다." % [fname(af), fname(df), tgt["name"]], "good" if af == player else ("bad" if df == player else ""))
 		if af == player or df == player or was_cap:
 			add_chron("%s, %s의 %s%s을 함락하다." % [fname(af), fname(df), tgt["name"], "(도읍)" if was_cap else ""], "")
@@ -591,15 +598,19 @@ func _take_captives(city: Dictionary, af: String, df: String) -> Array:
 			var to: Dictionary = escape_to.pick_random()
 			g["c"] = to["id"]
 			add_log("%s은(는) %s(으)로 달아났다." % [g["name"], to["name"]])
+			Posting.note(self, g["id"], "%s이(가) 함락되어 %s(으)로 달아났다." % [city["name"], to["name"]])
 			continue
 		if af == player and commands_nation():
 			g["st"] = "captive"
 			caught.append(g["id"])
 		elif not is_ruler and randf() < 0.3:
 			g["f"] = af; g["loy"] = 60
+			Posting.note(self, g["id"], "%s이(가) 함락되어 사로잡혔고, %s이(가) 그대를 등용했다." % [city["name"], fname(af)])
 			add_log("%s이(가) %s에 등용되었다." % [g["name"], fname(af)], "bad" if df == player else "")
 		else:
 			release(g, df)
+			if g["st"] == "act":
+				Posting.note(self, g["id"], "%s이(가) 함락되어 사로잡혔다가 풀려나 %s(으)로 돌아왔다." % [city["name"], cities[g["c"]]["name"]])
 	return caught
 
 ## 플레이어가 잡은 포로 처분: "hire" | "free" | "kill". 결과 문구를 돌려준다.
@@ -639,6 +650,7 @@ func kill_gen(gid: String, why: String) -> void:
 	g["st"] = "dead"
 	g["dy"] = year()
 	add_log("%s, %s." % [g["name"], why], "bad" if f == player else "")
+	Posting.note(self, gid, "%s, %s." % [g["name"], why])
 	_inherit(g)
 	if was_ruler:
 		add_chron("%s의 군주 %s, %s." % [fname(f), g["name"], why], "fork")
@@ -677,6 +689,7 @@ func succeed(f: String, prev: String = "") -> void:
 ## 그 밖의 신분(대신·장수·상인·기술자·하인·노예 등)은 계절마다 개인 행동을 한다.
 ## 주인공이 죽으면 자녀가, 자녀가 없으면 가문의 다른 사람이 잇는다. 가문이 끊기면 끝.
 
+const OWN_MOVES := ["leave", "wander", "serve", "enlist", "donate", "flee"]   # 스스로 자리를 옮기는 행동: 사건 화면으로 다시 알리지 않는다
 const HERO_AP := 2                          # 주인공의 계절당 개인 행동 횟수
 const OFFICES := ["벼슬 없음", "하급 관리", "중급 관리", "대신", "재상", "군주"]
 const MERIT_UP := [15, 30, 55, 90, 999]     # 다음 관직에 오르는 데 필요한 공적
@@ -689,6 +702,8 @@ var start_t = 0                              # 가문 모드를 시작한 해 (�
 var best_prestige = 0
 var recall: Dictionary = {}                  # 답을 기다리는 왕의 부름 (Court.start가 만든다)
 var recall_t = 0                             # 마지막 부름이 있었던 계절
+var posting: Dictionary = {}                 # 마지막으로 알린 주인공의 자리 (posting.gd)
+var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까닭
 
 ## 개인 값(신분·관직·재산·명성·공적·영향력)은 처음 쓸 때 채운다.
 func pv(g: Dictionary) -> Dictionary:
@@ -979,6 +994,10 @@ func hero_act(id: String) -> String:
 				g["s"][1] = maxi(10, g["s"][1] - 2)
 				msg = "붙잡혀 매를 맞았다."
 	add_log(msg, "good")
+	if id in OWN_MOVES:
+		Posting.seen(self)
+	else:
+		Posting.note(self, hero, msg)
 	sync_fief()
 	changed.emit()
 	return msg
@@ -1156,6 +1175,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	Party.setup(self)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
+	Posting.seen(self)
 	changed.emit()
 
 ## 주인공이 죽었으면 뒤를 이을 사람: 자손 → 가문에서 위세가 가장 큰 사람. 없으면 "".
@@ -1659,6 +1679,7 @@ func _pay_tribute(c: Dictionary, tax: int, harvest: int) -> void:
 				g["merit"] = maxi(0, g["merit"] - 15)
 				g["loy"] = maxi(0, g["loy"] - 10)
 				add_log("역심을 의심받아 성주 자리에서 밀려나 도읍으로 불려 갔다.", "bad")
+				Posting.note(self, hero, "%s을(를) 왕에게 바치지 않아 역심을 의심받았다. %s의 성주에서 밀려나 도읍으로 불려 갔다." % [when, c["name"]])
 				add_chron("%s, 상납을 끊었다가 %s 성주 자리에서 밀려나다." % [g["name"], c["name"]], "turn")
 
 ## 나이: 출사 해(a)를 스무 살로 친다
@@ -2394,10 +2415,13 @@ func advance_era() -> bool:
 		GameData.clans[c["id"]] = c
 	era_id = GameData.era_id
 	start_year = maxi(int(GameData.era["start_year"]), int(prev["year"]))
+	var was := posting
 	_reset()
+	posting = was
 	recall = {}
 	recall_t = 0
 	mode = keep[0]; lead = keep[1]; hero = keep[2]
+	Posting.note(self, hero, "%s이(가) 열렸다." % GameData.era["name"])
 	var fmap: Dictionary = GameData.era.get("carryover", {}).get("faction_map", {})
 	player = fmap.get(old_player, old_player)
 	_populate()
@@ -2973,6 +2997,7 @@ func load_game() -> bool:
 	_add_new_cities()
 	_fix_ints()
 	pending_choices.clear(); reports.clear(); dip_used = false
+	Posting.seen(self)
 	changed.emit()
 	return true
 
