@@ -1,0 +1,1746 @@
+class_name Corp
+extends RefCounted
+## 현대 시대의 규칙: 나라가 아니라 기업 가문을 이끈다. 화면은 scripts/ui/corp_screen.gd, 설명은 docs/corp.md.
+##
+## 전쟁 규칙(game_state.gd)과 따로 돈다. 자료는 data/era_contemporary/corp.json(업종·기업·출신)과 corp_events.json(역사 사건).
+## 플레이어의 행동은 act_로 시작하고 {ok, msg}를 돌려준다. 플레이어가 답해야 하는 일은 prompts에 쌓이고 resolve()로 답한다.
+
+const DIR := "res://data/era_contemporary/"
+const SAVE_VERSION := 1
+const SEASONS := ["봄", "여름", "가을", "겨울"]
+const STATS := ["경영", "추진", "안목", "협상", "인망"]
+const AP := 4                    # 계절마다 회장이 결재하는 횟수
+const UNIT := 0.06               # 설비 한 단위 = 그 해 전국 시장의 6%
+const FIXED := 0.05              # 설비는 놀아도 해마다가 아니라 계절마다 이만큼 든다 (설비 매출 능력 대비)
+const FAIL_AT := 4               # 자금난이 이만큼 이어지면 부도
+const WAR_TURNS := 4
+const SPRAWL := 0.006            # 업종이 SPRAWL_FROM을 넘으면 하나마다 모든 사업의 이익률이 이만큼 깎인다
+const SPRAWL_FROM := 5
+const AI_EDGE := 0.015           # 컴퓨터 기업의 이익률 덤 (플레이어보다 서투른 몫)
+const MIN_RIVALS := 5            # 경쟁 기업이 이보다 적으면 새 기업이 일어선다
+const NEWCOMERS := ["가온누리", "두레박", "먼동", "솔바람", "미리내", "너울가지", "한마루터", "샛별돌"]
+const ADULT := 20
+const MAX_KIDS := 5
+const PRICE := {-1: "싸게", 0: "보통", 1: "비싸게"}
+const RD := ["안 함", "조금", "넉넉히", "전력"]
+const RD_COST := [0.0, 0.015, 0.035, 0.06]
+const RD_GOAL := [0.55, 0.85, 1.08, 1.3]
+const WAGE := ["짜게", "남들만큼", "후하게"]
+const SURNAMES := ["강", "고", "권", "김", "나", "남", "문", "민", "박", "배", "백", "서", "성", "손", "송", "신", "안", "양", "오", "유", "윤", "이", "임", "장", "전", "정", "조", "차", "천", "최", "하", "한", "허", "홍", "황"]
+const KIN := {"plain": ["연애결혼", "인망과 평판이 오른다"], "official": ["관료 집안", "정·관계 영향력이 오르고 유착도 조금 쌓인다"],
+	"scholar": ["학자 집안", "모든 사업의 기술이 오른다"], "banker": ["은행가 집안", "대출 한도가 늘어난다"]}
+
+static var save_path := "user://save_corp.save"   # 시험은 다른 파일을 쓴다
+
+var rng := RandomNumberGenerator.new()
+var inds: Array = []             # 업종 정의 (corp.json)
+var scale_pts: Array = []
+var rate_pts: Array = []
+var estates: Array = []
+var event_defs: Array = []
+var _cities: Dictionary = {}     # 도시 id -> 정의 (map.json)
+var _open: Array = []            # 기업이 들어갈 수 있는 도시 id
+
+# ── 저장하는 값 ──
+var t := 0
+var start_year := 1953
+var variant := ""                # 가상 역사 (GameData.variant). ""이면 실제 역사
+var end_year := 2000
+var me := ""                     # 플레이어 기업 id
+var firms: Dictionary = {}
+var people: Dictionary = {}
+var ap := AP
+var mods: Array = []             # 경기·이익률·금리에 붙은 한시 효과 {k, ind, v, until}
+var wars: Array = []             # 출혈 경쟁 {a, b, ind, until}
+var sale: Array = []             # 나온 매물 {from, ind, plants, until}
+var fired: Dictionary = {}
+var stories: Array = []          # 화면에 보여 줄 사건 {id, title, date, lines}
+var prompts: Array = []          # 플레이어가 답할 일 {kind, title, text, options, ...}
+var log_lines: Array = []
+var chron: Array = []
+var over := ""                   # "" | "bankrupt" | "line" | "end"
+var gen := 1                     # 몇 대 회장인가
+var next_id := 0
+var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
+var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 내수 전체
+
+const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share"]
+
+
+func _init() -> void:
+	rng.randomize()
+	var d := _read("corp.json")
+	inds = d["industries"]
+	scale_pts = d["scale"]
+	rate_pts = d["rate"]
+	estates = d["estates"]
+	event_defs = _read("corp_events.json")["events"]
+	variant = GameData.variant
+	if variant != "":
+		estates = GameData.variant_data["corp"]["estates"]
+		event_defs = GameData.variant_data["events"]
+	for c in GameData.map["cities"]:
+		_cities[c["id"]] = c
+		if not c.get("closed", false):
+			_open.append(c["id"])
+
+
+static func _read(file: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(DIR + file))
+
+
+static func origins() -> Array:
+	return _read("corp.json")["origins"]
+
+
+# ───────────── 시간과 자료 ─────────────
+func year() -> int:
+	return start_year + t / 4
+
+func season() -> int:
+	return t % 4
+
+func date_str() -> String:
+	return "%d년 %s" % [year(), SEASONS[season()]]
+
+func now() -> float:
+	return start_year + t / 4.0
+
+## [[해, 값], ...]을 곧은 선으로 이어 읽는다.
+static func at(pts: Array, y: float) -> float:
+	if y <= pts[0][0]:
+		return pts[0][1]
+	for i in pts.size() - 1:
+		if y <= pts[i + 1][0]:
+			return lerpf(pts[i][1], pts[i + 1][1], (y - pts[i][0]) / (pts[i + 1][0] - pts[i][0]))
+	return pts[-1][1]
+
+## 그 해의 돈 크기. 사건과 행동의 비용에 곱한다.
+func scale() -> float:
+	return at(scale_pts, now())
+
+func ind(id: String) -> Dictionary:
+	for i in inds:
+		if i["id"] == id:
+			return i
+	return {}
+
+func iname(id: String) -> String:
+	return ind(id)["name"]
+
+func open_inds() -> Array:
+	return inds.filter(func(i): return year() >= int(i["from"]))
+
+func mod(kind: String, id: String = "") -> float:
+	var v := 1.0 if kind in ["demand", "limit"] else 0.0
+	for m in mods:
+		if m["k"] != kind or not (m.get("ind", "all") in ["all", id]):
+			continue
+		if kind in ["demand", "limit"]:
+			v *= m["v"]
+		else:
+			v += m["v"]
+	return v
+
+func demand(id: String) -> float:
+	return at(ind(id)["demand"], now()) * mod("demand", id)
+
+## 설비 한 단위의 크기(한 계절 매출 능력)와 값
+func unit(id: String) -> float:
+	return at(ind(id)["demand"], now()) * UNIT
+
+func unit_cost(id: String, city: String = "") -> float:
+	return unit(id) * float(ind(id)["k"]) * (0.85 if estate(city, id) != "" else 1.0)
+
+## 이 도시가 이 업종을 밀어주는 단지면 단지 이름
+func estate(city: String, id: String) -> String:
+	for e in estates:
+		if e["city"] == city and year() >= int(e["from"]) and id in e["inds"]:
+			return e["name"]
+	return ""
+
+func city_def(id: String) -> Dictionary:
+	return _cities[id]
+
+## 기업이 들어갈 수 있는 도시 id
+func open_cities() -> Array:
+	return _open.duplicate()
+
+func weight(city: String) -> float:
+	return at(city_def(city)["weight"], now())
+
+func rate() -> float:
+	return maxf(0.03, at(rate_pts, now()) + mod("rate"))
+
+static func money(v: float) -> String:
+	var a := absf(v)
+	var s := ("%.1f억" % a) if a < 100 else (("%d억" % roundi(a)) if a < 10000 else ("%.1f조" % (a / 10000.0)))
+	return ("-" if v < 0 else "") + s
+
+
+# ───────────── 새 게임 ─────────────
+## o: {name(회사 이름), surname, given, sex, origin(출신 id), city}
+func new_game(o: Dictionary, seed_n: int = -1) -> void:
+	if seed_n >= 0:
+		rng.seed = seed_n
+	var d := _read("corp.json")
+	var org: Dictionary = d["origins"][0]
+	for x in d["origins"]:
+		if x["id"] == o["origin"]:
+			org = x
+	me = "me"
+	var s: Array = org["s"].map(func(v): return 58 + int(v) + rng.randi_range(-3, 8))
+	_found(me, o["name"], o["surname"], o["given"], o.get("sex", "m"), "#c94f3d", o["city"], org["ind"], float(org["cash"]), s, {"risk": 0.5, "rd": 1, "likes": []})
+	if org["id"] == "mill":
+		firms[me]["rel"]["textile"] = 0.95
+	if variant != "":
+		GameData._merge_by_id(d["rivals"], GameData.variant_data["corp"]["rivals"])
+	for r in d["rivals"]:
+		var nm: String = r["chair"]
+		var sur := "선우" if nm.begins_with("선우") else nm.substr(0, 1)
+		_found(r["id"], r["name"], sur, nm.trim_prefix(sur), "m", r["color"], r["home"], r["start"], 12.0,
+			[0, 0, 0, 0, 0].map(func(_v): return rng.randi_range(55, 80)), r)
+	_chron("%s, %s에서 %s을(를) 세우다." % [person(firm()["chair"])["name"], city_def(firm()["home"])["name"], firm()["name"]], "turn")
+	var intro: Array = GameData.variant_data.get("intro", ["1953년 봄. 전쟁은 아직 끝나지 않았지만, 사람들은 벌써 장터로 돌아오고 있습니다."])
+	stories.append({"id": "corp_intro", "title": "폐허에서", "date": date_str(), "lines": intro + [
+		"%s의 작은 공장에 간판이 걸렸습니다. '%s'. 창업주 %s의 손에 남은 돈은 %s." % [city_def(firm()["home"])["name"], firm()["name"], person(firm()["chair"])["name"], money(firm()["cash"])],
+		"이 가게를 키워 자식에게, 다시 그 자식에게 물려주는 것. 그것이 이 이야기의 전부입니다."]})
+	_log("지도에서 도시를 눌러 공장을 짓고, 오른쪽 패널에서 사업을 다스리십시오. 다 했으면 '다음 계절'을 누릅니다.")
+	_run_events()
+	_market()
+
+func _found(id: String, name: String, sur: String, given: String, sex: String, color: String, city: String, start: String, cash: float, s: Array, ai: Dictionary) -> void:
+	var c := {"id": id, "name": name, "surname": sur, "color": color, "home": city, "cash": cash, "debt": 0.0, "policy": 0.0, "rep": 30.0, "infl": 5.0, "dirt": 0.0,
+		"labor": 60.0, "wage": 1, "rd": 1, "stake": 100.0, "listed": false, "plants": [], "branch": {city: 1}, "rel": {}, "price": {}, "head": {}, "lic": {},
+		"alive": true, "sales": {}, "gain": {}, "profit": 0.0, "hist": [], "distress": 0, "kin": {}, "bank": 0.0, "heir": "", "ai": ai, "desc": ai.get("desc", "")}
+	firms[id] = c
+	var p := _person(sur, given, sex, year() - rng.randi_range(29, 35), id, s)
+	c["chair"] = p["id"]
+	p["spouse"] = _fullname("f" if sex == "m" else "m")
+	# 전쟁 중에 태어난 맏이 하나
+	_child(p, year() - rng.randi_range(1, 4))
+	c["plants"].append({"city": city, "ind": start, "cap": unit(start), "at": 0})
+	c["rel"][start] = 0.75
+
+func firm(id: String = "") -> Dictionary:
+	return firms[me if id == "" else id]
+
+func rivals() -> Array:
+	return firms.values().filter(func(f): return f["alive"] and f["id"] != me)
+
+func alive_firms() -> Array:
+	return firms.values().filter(func(f): return f["alive"])
+
+
+# ───────────── 사람 ─────────────
+func person(id: String) -> Dictionary:
+	return people.get(id, {})
+
+func age(p: Dictionary) -> int:
+	return (year() if p["alive"] else int(p["died"])) - int(p["born"])
+
+func _person(sur: String, given: String, sex: String, born: int, fid: String, s: Array) -> Dictionary:
+	next_id += 1
+	var p := {"id": "p%d" % next_id, "name": sur + given, "sex": sex, "born": born, "firm": fid, "parent": "", "spouse": "", "kin": "", "kin_firm": "", "s": s,
+		"alive": true, "died": 0, "pro": false, "edu": "", "born_y": -99, "bond": 60}
+	people[p["id"]] = p
+	return p
+
+func _given(sex: String) -> String:
+	return _pick(Game.GIVEN_A) + _pick(Game.GIVEN_F if sex == "f" else Game.GIVEN_B)
+
+func _fullname(sex: String) -> String:
+	return _pick(SURNAMES) + _given(sex)
+
+func _pick(a: Array) -> Variant:
+	return a[rng.randi() % a.size()]
+
+func _child(p: Dictionary, born: int) -> Dictionary:
+	var sex := "f" if rng.randf() < 0.5 else "m"
+	var sur: String = firms[p["firm"]]["surname"]
+	var s: Array = p["s"].map(func(v): return clampi(roundi(v * 0.45 + rng.randf_range(35, 88) * 0.55), 15, 95))
+	var used: Array = people.values().map(func(x): return x["name"])
+	var g := _given(sex)
+	while sur + g in used:
+		g = _given(sex)
+	var k := _person(sur, g, sex, born, p["firm"], s)
+	k["parent"] = p["id"]
+	p["born_y"] = born
+	return k
+
+func kids(pid: String) -> Array:
+	return people.values().filter(func(p): return p["parent"] == pid)
+
+## 기업 가문의 살아 있는 사람 (전문경영인은 뺀다)
+func family(fid: String) -> Array:
+	return people.values().filter(func(p): return p["firm"] == fid and p["alive"] and not p["pro"])
+
+func staff(fid: String) -> Array:
+	return people.values().filter(func(p): return p["firm"] == fid and p["alive"] and age(p) >= ADULT)
+
+## 이 사람이 사장으로 맡은 업종 ("" = 없음)
+func job(p: Dictionary) -> String:
+	if not firms.has(p["firm"]):
+		return ""
+	var h: Dictionary = firms[p["firm"]]["head"]
+	for i in h:
+		if h[i] == p["id"]:
+			return i
+	return ""
+
+## 회장의 능력치. 아직 어리면 대리 경영이라 낮게 친다.
+func chair_stat(f: Dictionary, i: int) -> int:
+	var p := person(f["chair"])
+	return p["s"][i] if age(p) >= ADULT else 40
+
+
+# ───────────── 기업의 셈 ─────────────
+func cap(f: Dictionary, id: String, ready: bool = true) -> float:
+	var v := 0.0
+	for p in f["plants"]:
+		if p["ind"] == id and (not ready or p["at"] <= t):
+			v += p["cap"]
+	return v
+
+func businesses(f: Dictionary) -> Array:
+	var out: Array = []
+	for i in inds:
+		if f["plants"].any(func(p): return p["ind"] == i["id"]):
+			out.append(i["id"])
+	return out
+
+func book_of(f: Dictionary, id: String) -> float:
+	return cap(f, id, false) * float(ind(id)["k"]) * 0.8
+
+func book(f: Dictionary) -> float:
+	var v := 0.0
+	for id in businesses(f):
+		v += book_of(f, id)
+	return v
+
+func debt(f: Dictionary) -> float:
+	return f["debt"] + f["policy"]
+
+func equity(f: Dictionary) -> float:
+	return f["cash"] + book(f) - debt(f)
+
+func year_profit(f: Dictionary) -> float:
+	var v := 0.0
+	for h in f["hist"].slice(-4):
+		v += h[1]
+	return v
+
+func year_sales(f: Dictionary) -> float:
+	var v := 0.0
+	for h in f["hist"].slice(-4):
+		v += h[0]
+	return v
+
+func value(f: Dictionary) -> float:
+	return maxf(0.0, equity(f) + maxf(0.0, year_profit(f)) * 4.0)
+
+func limit(f: Dictionary) -> float:
+	var fin := 0.15 if "fin" in businesses(f) else 0.0
+	return (book(f) * (0.75 + f["infl"] / 300.0 + f["bank"] + fin) + scale() * 5.0) * mod("limit")
+
+func ranking() -> Array:
+	var a := alive_firms()
+	a.sort_custom(func(x, y): return value(x) > value(y))
+	return a
+
+func rank(fid: String) -> int:
+	return ranking().map(func(f): return f["id"]).find(fid) + 1
+
+## 품질 0.2~1.5 (1이면 그 시대의 표준)
+func rel(f: Dictionary, id: String) -> float:
+	return f["rel"].get(id, 0.55)
+
+## 도시에서 이 기업의 물건이 얼마나 눈에 띄는가
+func presence(f: Dictionary, city: String, id: String, own: Dictionary) -> float:
+	var v: float = 0.25 + 0.25 * f["branch"].get(city, 0) * (1.4 if id == "retail" else 1.0)
+	if own.has(city):
+		v += 0.5
+	else:
+		for n in GameData.adj[city]:
+			if own.has(n):
+				v += 0.25
+				break
+	return v
+
+func pull(f: Dictionary, id: String) -> float:
+	var a: float = pow(rel(f, id), 1.6) * {-1: 1.45, 0: 1.0, 1: 0.68}[int(f["price"].get(id, 0))] * (0.7 + f["rep"] / 125.0)
+	for w in wars:
+		if w["ind"] == id:
+			if w["a"] == f["id"]:
+				a *= 1.35
+			elif w["b"] == f["id"]:
+				a *= 0.75
+	return a
+
+## 사장이 있으면 그 사람, 없으면 회장이 두 업종까지 직접 챙긴다. 이익률에 더하는 값.
+func head_bonus(f: Dictionary, id: String) -> float:
+	var p := person(f["head"].get(id, ""))
+	if not p.is_empty():
+		return (p["s"][0] - 55) / 900.0
+	var loose: Array = businesses(f).filter(func(i): return not f["head"].has(i))
+	if loose.find(id) < 2:
+		return (chair_stat(f, 0) - 60) / 1200.0
+	return -0.05
+
+func margin(f: Dictionary, id: String) -> float:
+	var d := ind(id)
+	var m: float = d["margin"] + 0.06 * f["price"].get(id, 0) + head_bonus(f, id) + mod("margin", id) - float(d["oil"]) * mod("oil")
+	m -= 0.02 * (f["wage"] - 1)
+	m -= SPRAWL * maxi(0, businesses(f).size() - SPRAWL_FROM)   # 문어발 확장
+	if f["id"] != me:
+		m += AI_EDGE
+	m += (f["labor"] - 50) / 1500.0
+	for k in f.get("self", []):
+		if k["ind"] in ["all", id]:
+			m += k["v"]
+	for w in wars:
+		if w["ind"] == id:
+			if w["a"] == f["id"]:
+				m -= 0.07
+			elif w["b"] == f["id"]:
+				m -= 0.03
+	return m
+
+## 한 계절의 시장: 업종마다 내수는 도시별로, 수출은 한 덩어리로 나눈다. 설비보다 많이 팔 수는 없고 남은 손님은 한 번 더 나눈다.
+func _market() -> void:
+	market.clear()
+	city_share.clear()
+	var cs := open_cities()
+	var wt := {}
+	var tw := 0.0
+	for c in cs:
+		wt[c] = weight(c)
+		tw += wt[c]
+		city_share[c] = {"_all": 0.0}
+	var fs := alive_firms()
+	for f in fs:
+		f["sales"] = {}
+	for d in open_inds():
+		var id: String = d["id"]
+		var size := demand(id)
+		var dom: float = d["dom"]
+		var rest := lerpf(2.4, 1.0, clampf((now() - 1953) / 40.0, 0, 1))   # 중소기업과 외국 제품
+		var players: Array = []
+		for f in fs:
+			var cp := cap(f, id)
+			if cp <= 0:
+				continue
+			if f.get("strike", 0) > t:
+				cp *= 0.45
+			var own := {}
+			for p in f["plants"]:
+				if p["ind"] == id and p["at"] <= t:
+					own[p["city"]] = true
+			players.append({"f": f, "cap": cp, "a": pull(f, id), "own": own, "want": 0.0, "city": {}})
+		for c in cs:
+			var q: float = size * dom * wt[c] / tw
+			city_share[c]["_all"] += q
+			var sum := rest
+			for p in players:
+				p["_x"] = p["a"] * presence(p["f"], c, id, p["own"])
+				sum += p["_x"]
+			for p in players:
+				var g: float = q * p["_x"] / sum
+				p["city"][c] = g
+				p["want"] += g
+		var xsum := rest
+		for p in players:
+			xsum += p["a"] * 0.8
+		for p in players:
+			p["want"] += size * (1.0 - dom) * p["a"] * 0.8 / xsum
+		# 설비가 모자란 기업이 놓친 손님의 6할은 여유 있는 기업이 가져간다
+		var spill := 0.0
+		var room := 0.0
+		for p in players:
+			spill += maxf(0.0, p["want"] - p["cap"])
+			room += maxf(0.0, p["cap"] - p["want"])
+		var share := {}
+		for p in players:
+			var sold: float = minf(p["cap"], p["want"])
+			if room > 0 and p["cap"] > p["want"]:
+				sold += (p["cap"] - p["want"]) * minf(1.0, spill * 0.6 / room)
+			p["f"]["sales"][id] = sold
+			share[p["f"]["id"]] = sold / size
+			for c in p["city"]:
+				if p["want"] > 0:
+					city_share[c][p["f"]["id"]] = city_share[c].get(p["f"]["id"], 0.0) + p["city"][c] * sold / p["want"]
+		market[id] = {"size": size, "share": share}
+
+## 도시에서 가장 많이 파는 기업 [id, 몫]. 몫이 너무 작으면 ["", 0].
+func city_leader(c: String) -> Array:
+	var best := ["", 0.0]
+	for k in city_share.get(c, {}):
+		if k != "_all" and city_share[c][k] > best[1]:
+			best = [k, city_share[c][k]]
+	var share: float = best[1] / maxf(0.001, city_share.get(c, {}).get("_all", 1.0))
+	return [best[0], share] if share >= 0.02 else ["", 0.0]
+
+func _books(f: Dictionary) -> void:
+	var total := 0.0
+	var gain := 0.0
+	f["gain"] = {}
+	for id in f["sales"]:
+		var s: float = f["sales"][id]
+		var g: float = s * (margin(f, id) - RD_COST[f["rd"]]) - cap(f, id) * FIXED
+		f["gain"][id] = g
+		total += s
+		gain += g
+	var br := 0.0
+	for c in f["branch"]:
+		br += f["branch"][c] * weight(c)
+	gain -= br * scale() * 0.004
+	gain -= people.values().filter(func(p): return p["pro"] and p["alive"] and p["firm"] == f["id"]).size() * scale() * 0.03
+	gain -= f["debt"] * rate() / 4.0 + f["policy"] * minf(0.08, rate()) / 4.0
+	if gain > 0:
+		gain *= 0.8   # 세금
+	f["cash"] += gain
+	f["profit"] = gain
+	f["hist"].append([total, gain])
+	if f["hist"].size() > 8:
+		f["hist"].pop_front()
+	# 기술: 연구비가 정하는 자리로 조금씩 다가간다
+	for id in businesses(f):
+		var h := person(f["head"].get(id, f["chair"]))
+		var goal: float = RD_GOAL[f["rd"]] + (h["s"][2] - 60) / 250.0
+		f["rel"][id] = clampf(rel(f, id) + (goal - rel(f, id)) * 0.05, 0.2, 1.5)
+	f["labor"] = clampf(f["labor"] + ([35, 58, 80][f["wage"]] + (chair_stat(f, 4) - 60) / 4.0 - f["labor"]) * 0.06, 0, 100)
+	f["rep"] = clampf(f["rep"] + (30 + rel_avg(f) * 15 - f["rep"]) * 0.01, 0, 100)
+	f["infl"] = maxf(0, f["infl"] * 0.992)
+	f["dirt"] = maxf(0, f["dirt"] - 0.25)
+	if f["cash"] < 0:
+		f["debt"] -= f["cash"]
+		f["cash"] = 0.0
+	if debt(f) > limit(f):
+		f["distress"] += 1
+		if f["id"] == me:
+			_log("빚이 은행 한도를 넘었다. 자금난 %d계절째 (%d계절이면 부도)." % [f["distress"], FAIL_AT], "bad")
+	else:
+		f["distress"] = 0
+
+func rel_avg(f: Dictionary) -> float:
+	var b := businesses(f)
+	var v := 0.0
+	for i in b:
+		v += rel(f, i)
+	return v / maxi(1, b.size())
+
+
+# ───────────── 플레이어의 결재 ─────────────
+func _r(ok: bool, msg: String) -> Dictionary:
+	return {"ok": ok, "msg": msg}
+
+func _spend_ap() -> void:
+	ap -= 1
+
+## 쓸 수 있는 돈 (자금 + 더 빌릴 수 있는 돈)
+func means(f: Dictionary) -> float:
+	return f["cash"] + maxf(0.0, limit(f) - debt(f))
+
+## 돈을 쓴다. 자금이 모자라면 그만큼 빌린다.
+func _pay(f: Dictionary, v: float) -> void:
+	f["cash"] -= v
+	if f["cash"] < 0:
+		f["debt"] -= f["cash"]
+		f["cash"] = 0.0
+
+## 이 도시에 이 업종을 열 수 없는 까닭. 열 수 있으면 "".
+func build_block(f: Dictionary, city: String, id: String) -> String:
+	var d := ind(id)
+	if year() < int(d["from"]):
+		return "%d년부터" % int(d["from"])
+	if d.get("port", false) and not city_def(city)["port"]:
+		return "항구 도시에서만"
+	if d.get("license", false) and not f["lic"].get(id, false):
+		return "정부 인가가 있어야"
+	return ""
+
+func act_build(city: String, id: String, n: int) -> Dictionary:
+	var f := firm()
+	var why := build_block(f, city, id)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if why != "":
+		return _r(false, "%s 열 수 있다." % why)
+	var cost := unit_cost(id, city) * n
+	if cost > means(f):
+		return _r(false, "돈이 모자란다. 필요한 돈 %s, 쓸 수 있는 돈 %s." % [money(cost), money(means(f))])
+	_spend_ap()
+	var first: bool = not id in businesses(f)
+	_build(f, city, id, n)
+	if first:
+		_chron("%s, %s 사업에 뛰어들다." % [f["name"], iname(id)], "turn")
+	return _r(true, "%s에 %s 설비를 짓는다 (%s). 두 계절 뒤에 돌아간다." % [city_def(city)["name"], iname(id), money(cost)])
+
+func _build(f: Dictionary, city: String, id: String, n: int) -> void:
+	_pay(f, unit_cost(id, city) * n)
+	f["plants"].append({"city": city, "ind": id, "cap": unit(id) * n, "at": t + 2})
+	if not f["rel"].has(id):
+		f["rel"][id] = 0.55 + (chair_stat(f, 2) - 60) / 200.0
+	_merge(f)
+
+## 같은 도시·업종에서 이미 돌아가는 설비는 하나로 합친다.
+func _merge(f: Dictionary) -> void:
+	var out: Array = []
+	for p in f["plants"]:
+		var hit := false
+		for q in out:
+			if q["city"] == p["city"] and q["ind"] == p["ind"] and (q["at"] == p["at"] or (q["at"] <= t and p["at"] <= t)):
+				q["cap"] += p["cap"]
+				hit = true
+				break
+		if not hit:
+			out.append(p)
+	f["plants"] = out
+
+func sell_price(f: Dictionary, city: String, id: String) -> float:
+	var v := 0.0
+	for p in f["plants"]:
+		if p["city"] == city and p["ind"] == id:
+			v += p["cap"]
+	return v * float(ind(id)["k"]) * 0.55
+
+func act_sell(city: String, id: String) -> Dictionary:
+	var f := firm()
+	if f["plants"].filter(func(p): return p["city"] != city or p["ind"] != id).is_empty():
+		return _r(false, "마지막 남은 사업장은 팔 수 없다.")
+	var v := sell_price(f, city, id)
+	f["plants"] = f["plants"].filter(func(p): return p["city"] != city or p["ind"] != id)
+	f["cash"] += v
+	_drop_heads(f)
+	return _r(true, "%s의 %s 설비를 %s에 팔았다." % [city_def(city)["name"], iname(id), money(v)])
+
+func _drop_heads(f: Dictionary) -> void:
+	var b := businesses(f)
+	for id in f["head"].keys():
+		if not id in b:
+			f["head"].erase(id)
+
+func branch_cost(city: String) -> float:
+	return scale() * (0.25 + weight(city) * 0.06)
+
+func act_branch(city: String) -> Dictionary:
+	var f := firm()
+	var lv: int = f["branch"].get(city, 0)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if lv >= 3:
+		return _r(false, "이 도시의 지점은 더 키울 수 없다.")
+	var cost := branch_cost(city) * (lv + 1)
+	if cost > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, cost)
+	f["branch"][city] = lv + 1
+	return _r(true, "%s에 %s (%s)." % [city_def(city)["name"], "지점을 냈다" if lv == 0 else "있는 지점을 %d단계로 키웠다" % (lv + 1), money(cost)])
+
+## 지점이 없는 큰 도시부터 다섯 곳에 한꺼번에
+func network_targets(f: Dictionary) -> Array:
+	var a := open_cities().filter(func(c): return not f["branch"].has(c))
+	a.sort_custom(func(x, y): return weight(x) > weight(y))
+	return a.slice(0, 5)
+
+func act_network() -> Dictionary:
+	var f := firm()
+	var tg := network_targets(f)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if tg.is_empty():
+		return _r(false, "이미 모든 도시에 지점이 있다.")
+	var cost := 0.0
+	for c in tg:
+		cost += branch_cost(c)
+	if cost > means(f):
+		return _r(false, "돈이 모자란다. %s이 든다." % money(cost))
+	_spend_ap()
+	_pay(f, cost)
+	for c in tg:
+		f["branch"][c] = 1
+	return _r(true, "%s에 지점을 냈다 (%s)." % [", ".join(tg.map(func(c): return city_def(c)["name"])), money(cost)])
+
+func tech_cost(id: String) -> float:
+	return maxf(scale() * 0.4, unit(id) * 1.2)
+
+func act_tech(id: String) -> Dictionary:
+	var f := firm()
+	var cost := tech_cost(id)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if cost > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, cost)
+	var up := 0.12 + chair_stat(f, 2) / 1500.0
+	f["rel"][id] = minf(1.5, rel(f, id) + up)
+	return _r(true, "외국 기술을 들여왔다. %s 품질이 %d이 되었다 (%s)." % [iname(id), roundi(rel(f, id) * 100), money(cost)])
+
+func act_ad() -> Dictionary:
+	var f := firm()
+	var cost := scale() * 0.5
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if cost > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, cost)
+	f["rep"] = minf(100, f["rep"] + 6 + chair_stat(f, 4) / 25.0)
+	return _r(true, "광고와 사회 공헌으로 평판이 올랐다 (%s)." % money(cost))
+
+## 출혈 경쟁: 네 계절 동안 값을 후려쳐 상대의 손님을 빼앗는다.
+func act_war(rid: String, id: String) -> Dictionary:
+	var f := firm()
+	var r := firm(rid)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if in_laws(me, rid):
+		return _r(false, "사돈 기업과는 싸울 수 없다.")
+	if wars.any(func(w): return w["a"] == me and w["ind"] == id):
+		return _r(false, "이미 %s 시장에서 싸우고 있다." % iname(id))
+	_spend_ap()
+	_start_war(f, r, id)
+	return _r(true, "%s 시장에서 %s을(를) 상대로 출혈 경쟁에 들어갔다." % [iname(id), r["name"]])
+
+func _start_war(a: Dictionary, b: Dictionary, id: String) -> void:
+	wars.append({"a": a["id"], "b": b["id"], "ind": id, "until": t + WAR_TURNS})
+	if b["id"] != me and rng.randf() < 0.25 + b["ai"].get("risk", 0.5) * 0.5:
+		wars.append({"a": b["id"], "b": a["id"], "ind": id, "until": t + WAR_TURNS})
+		_log("%s이(가) %s 시장에서 맞불을 놓았다." % [b["name"], iname(id)], "bad" if a["id"] == me else "")
+	elif b["id"] == me:
+		_log("%s이(가) %s 시장에서 우리를 겨냥해 값을 내렸다." % [a["name"], iname(id)], "bad")
+
+func in_laws(a: String, b: String) -> bool:
+	return firms[a]["kin"].has(b)
+
+# ── 인수전 ──
+const BID := [[1.1, "제값 (장부가의 1.1배)"], [1.6, "웃돈 (1.6배)"], [2.2, "큰 웃돈 (2.2배)"]]
+
+func bid_price(rid: String, id: String, lv: int) -> float:
+	return maxf(book_of(firm(rid), id), scale() * 0.5) * BID[lv][0]
+
+func bid_chance(rid: String, id: String, lv: int) -> float:
+	var f := firm()
+	var r := firm(rid)
+	var p: float = [0.05, 0.25, 0.5][lv] + f["infl"] / 500.0 + (chair_stat(f, 3) - 60) / 250.0
+	p += 0.3 if r["distress"] > 0 else 0.0
+	p += 0.2 if in_laws(me, rid) else 0.0
+	p -= 0.15 if businesses(r).find(id) == 0 else 0.0
+	p += 0.1 if r["gain"].get(id, 0.0) < 0 else 0.0
+	return clampf(p, 0.02, 0.92)
+
+func bid_block(rid: String, id: String) -> String:
+	if year() < 1962:
+		return "기업 인수는 1962년부터 할 수 있다."
+	if ap <= 0:
+		return "이번 계절의 결재를 다 썼다."
+	if businesses(firm(rid)).size() < 2:
+		return "하나뿐인 사업은 팔지 않는다."
+	if t < int(firm(rid).get("no_bid", {}).get(id, 0)):
+		return "거절당한 지 얼마 되지 않았다."
+	return ""
+
+func act_bid(rid: String, id: String, lv: int) -> Dictionary:
+	var why := bid_block(rid, id)
+	if why != "":
+		return _r(false, why)
+	var price := bid_price(rid, id, lv)
+	if price > means(firm()):
+		return _r(false, "돈이 모자란다. 필요한 돈 %s, 쓸 수 있는 돈 %s." % [money(price), money(means(firm()))])
+	_spend_ap()
+	var r := firm(rid)
+	if rng.randf() >= bid_chance(rid, id, lv):
+		if not r.has("no_bid"):
+			r["no_bid"] = {}
+		r["no_bid"][id] = t + 6
+		return _r(false, "%s이(가) 제안을 뿌리쳤다. 한동안 다시 말을 꺼내기 어렵다." % r["name"])
+	# 더 높은 값을 부르는 경쟁자
+	var others := rivals().filter(func(x): return x["id"] != rid and means(x) > price * 1.5 and id in x["ai"].get("likes", []))
+	if not others.is_empty() and rng.randf() < 0.45:
+		var o: Dictionary = _pick(others)
+		prompts.append({"kind": "raise", "title": "인수전", "text": "%s의 %s 사업을 두고 %s이(가) 더 높은 값을 불렀습니다.\n이기려면 %s을(를) 내야 합니다. (쓸 수 있는 돈 %s)" % [r["name"], iname(id), o["name"], money(price * 1.35), money(means(firm()))],
+			"options": ["%s을(를) 부른다" % money(price * 1.35), "물러선다"], "firm": rid, "ind": id, "price": price * 1.35, "other": o["id"], "other_price": price * 1.2})
+		return _r(true, "인수전이 벌어졌다.")
+	_transfer(r, firm(), id, price)
+	return _r(true, "%s의 %s 사업을 %s에 인수했다!" % [r["name"], iname(id), money(price)])
+
+func _transfer(from: Dictionary, to: Dictionary, id: String, price: float) -> void:
+	_pay(to, price)
+	from["cash"] += price
+	var pay: float = minf(from["cash"], from["debt"])
+	from["cash"] -= pay
+	from["debt"] -= pay
+	to["rel"][id] = maxf(rel(to, id), rel(from, id))
+	to["lic"][id] = true
+	for p in from["plants"]:
+		if p["ind"] == id:
+			to["plants"].append(p)
+	from["plants"] = from["plants"].filter(func(p): return p["ind"] != id)
+	_drop_heads(from)
+	_merge(to)
+	_chron("%s, %s의 %s 사업을 인수하다." % [to["name"], from["name"], iname(id)], "turn" if me in [to["id"], from["id"]] else "")
+
+func sale_price(s: Dictionary) -> float:
+	var v := 0.0
+	for p in s["plants"]:
+		v += p["cap"]
+	return v * float(ind(s["ind"])["k"]) * 0.45
+
+func act_buy_sale(i: int) -> Dictionary:
+	var s: Dictionary = sale[i]
+	var price := sale_price(s)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if price > means(firm()):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_take_sale(firm(), i)
+	return _r(true, "%s의 %s 공장을 %s에 사들였다." % [s["from"], iname(s["ind"]), money(price)])
+
+func _take_sale(f: Dictionary, i: int) -> void:
+	var s: Dictionary = sale[i]
+	_pay(f, sale_price(s))
+	f["plants"].append_array(s["plants"])
+	f["lic"][s["ind"]] = true
+	f["rel"][s["ind"]] = maxf(rel(f, s["ind"]), 0.75)
+	sale.remove_at(i)
+	_merge(f)
+	_chron("%s, 무너진 %s의 %s 공장을 사들이다." % [f["name"], s["from"], iname(s["ind"])], "turn" if f["id"] == me else "")
+
+# ── 정·관계 ──
+func license_chance(id: String, lobby: bool) -> float:
+	var f := firm()
+	var p: float = 0.12 + (f["infl"] / 130.0 + 0.2 if lobby else f["rep"] / 220.0 + maxf(0, rel_avg(f) - 0.8) * 0.4)
+	if lobby:
+		p += (chair_stat(f, 3) - 60) / 200.0
+	return clampf(p, 0.03, 0.9)
+
+func license_cost(lobby: bool) -> float:
+	return scale() * (0.6 if lobby else 0.25)
+
+func act_license(id: String, lobby: bool) -> Dictionary:
+	var f := firm()
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if license_cost(lobby) > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, license_cost(lobby))
+	var win := rng.randf() < license_chance(id, lobby)
+	if lobby:
+		f["dirt"] = minf(100, f["dirt"] + 10)
+	if not win:
+		return _r(false, "%s 인가를 얻지 못했다." % iname(id))
+	f["lic"][id] = true
+	_chron("%s, %s 사업 인가를 얻다." % [f["name"], iname(id)], "turn")
+	return _r(true, "%s 사업 인가를 얻었다. 이제 설비를 지을 수 있다." % iname(id))
+
+func act_network_gov() -> Dictionary:
+	var f := firm()
+	var cost := scale() * 0.4
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if cost > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, cost)
+	f["infl"] = minf(100, f["infl"] + 6 + chair_stat(f, 3) / 15.0)
+	f["dirt"] = minf(100, f["dirt"] + 4)
+	return _r(true, "관청과 국회에 아는 얼굴이 늘었다. 영향력 %d." % roundi(f["infl"]))
+
+func policy_amount(f: Dictionary) -> float:
+	return scale() * 1.5 + book(f) * 0.12
+
+func act_policy_loan() -> Dictionary:
+	var f := firm()
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if year() < 1962:
+		return _r(false, "정책금융은 1962년부터 나온다.")
+	if f["policy"] > book(f) * 0.5:
+		return _r(false, "이미 정책금융을 많이 썼다.")
+	_spend_ap()
+	f["dirt"] = minf(100, f["dirt"] + 6)
+	if rng.randf() >= clampf(0.15 + f["infl"] / 100.0, 0, 0.9):
+		return _r(false, "심사에서 밀렸다. 영향력이 더 있어야 한다.")
+	var v := policy_amount(f)
+	f["policy"] += v
+	f["cash"] += v
+	return _r(true, "값싼 정책자금 %s을(를) 빌렸다." % money(v))
+
+func act_clean() -> Dictionary:
+	var f := firm()
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	_spend_ap()
+	_pay(f, scale() * 0.2)
+	f["dirt"] = maxf(0, f["dirt"] - 14)
+	f["infl"] = maxf(0, f["infl"] - 4)
+	return _r(true, "장부를 바로잡았다. 유착 %d." % roundi(f["dirt"]))
+
+# ── 돈 ──
+func act_repay(v: float) -> Dictionary:
+	var f := firm()
+	v = minf(v, minf(f["cash"], debt(f)))
+	if v <= 0:
+		return _r(false, "갚을 돈이 없다.")
+	var a: float = minf(v, f["debt"])
+	f["debt"] -= a
+	f["policy"] -= v - a
+	f["cash"] -= v
+	return _r(true, "빚 %s을(를) 갚았다." % money(v))
+
+func act_borrow(v: float) -> Dictionary:
+	var f := firm()
+	v = minf(v, limit(f) - debt(f))
+	if v <= 0:
+		return _r(false, "은행이 더 빌려주지 않는다.")
+	f["debt"] += v
+	f["cash"] += v
+	return _r(true, "%s을(를) 빌렸다." % money(v))
+
+func act_ipo() -> Dictionary:
+	var f := firm()
+	if year() < 1968:
+		return _r(false, "기업 공개는 1968년부터 할 수 있다.")
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if f["stake"] <= 25:
+		return _r(false, "더 팔면 회사를 잃는다.")
+	_spend_ap()
+	var v := value(f) * 0.15
+	f["cash"] += v
+	f["stake"] -= 12
+	if not f["listed"]:
+		f["listed"] = true
+		f["rep"] = minf(100, f["rep"] + 8)
+		_chron("%s, 기업을 공개하다." % f["name"], "turn")
+	return _r(true, "주식을 팔아 %s을(를) 모았다. 가문 지분 %d%%." % [money(v), roundi(f["stake"])])
+
+func act_buyback() -> Dictionary:
+	var f := firm()
+	var cost := value(f) * 0.08
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if f["stake"] >= 100:
+		return _r(false, "이미 모든 지분이 가문의 것이다.")
+	if cost > f["cash"]:
+		return _r(false, "자금이 모자란다. %s이 든다." % money(cost))
+	_spend_ap()
+	f["cash"] -= cost
+	f["stake"] = minf(100, f["stake"] + 5)
+	return _r(true, "가문 지분을 %d%%로 늘렸다." % roundi(f["stake"]))
+
+# ── 사람 쓰기 ──
+## 사장 임명 (결재를 쓰지 않는다). pid가 ""이면 자리를 비운다.
+func act_head(id: String, pid: String) -> Dictionary:
+	var f := firm()
+	if pid == "":
+		f["head"].erase(id)
+		return _r(true, "%s 사장 자리를 비웠다." % iname(id))
+	var p := person(pid)
+	var old := job(p)
+	if old != "":
+		f["head"].erase(old)
+	f["head"][id] = pid
+	return _r(true, "%s을(를) %s 사장으로 세웠다." % [p["name"], iname(id)])
+
+func hire_cost() -> float:
+	return scale() * 0.25
+
+func act_hire() -> Dictionary:
+	var f := firm()
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if hire_cost() > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, hire_cost())
+	var p := _hire(f)
+	return _r(true, "전문경영인 %s을(를) 모셔 왔다. 경영 %d, 안목 %d." % [p["name"], p["s"][0], p["s"][2]])
+
+func _hire(f: Dictionary) -> Dictionary:
+	var sex := "f" if rng.randf() < clampf((year() - 1960) / 120.0, 0.03, 0.4) else "m"
+	var nm := _fullname(sex)
+	var lift := int(f["rep"] / 12.0)
+	var p := _person(nm.substr(0, 1), nm.substr(1), sex, year() - rng.randi_range(36, 50), f["id"], [0, 0, 0, 0, 0].map(func(_x): return clampi(rng.randi_range(50, 80) + lift, 20, 95)))
+	p["pro"] = true
+	return p
+
+func act_heir(pid: String) -> Dictionary:
+	firm()["heir"] = pid
+	return _r(true, "%s을(를) 후계자로 정했다." % person(pid)["name"])
+
+func act_mentor(pid: String) -> Dictionary:
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	var p := person(pid)
+	if int(p.get("taught", -9)) > t - 4:
+		return _r(false, "경영 수업은 한 해에 한 번이다.")
+	_spend_ap()
+	p["taught"] = t
+	var i := rng.randi() % 5
+	p["s"][i] = mini(95, p["s"][i] + rng.randi_range(2, 5))
+	p["bond"] = mini(100, p["bond"] + 8)
+	return _r(true, "%s에게 회사를 가르쳤다. %s %d." % [p["name"], STATS[i], p["s"][i]])
+
+## 살아 있는 동안 회장 자리를 물려준다.
+func act_retire() -> Dictionary:
+	var f := firm()
+	var h := person(f["heir"])
+	if h.is_empty() or not h["alive"] or age(h) < 30:
+		return _r(false, "서른이 넘은 후계자를 먼저 정해야 한다.")
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	_spend_ap()
+	_succeed(f, h["id"], true)
+	return _r(true, "%s이(가) %d대 회장에 올랐다." % [h["name"], gen])
+
+## 혼인할 수 있는 가족
+func singles(fid: String) -> Array:
+	return family(fid).filter(func(p): return p["spouse"] == "" and age(p) >= 23 and age(p) <= 45)
+
+## 혼처: [{kind, label, desc}] 다른 기업 가문은 혼기의 자녀가 있을 때만
+func matches(pid: String) -> Array:
+	var p := person(pid)
+	var out: Array = []
+	for k in KIN:
+		out.append({"kind": k, "label": KIN[k][0], "desc": KIN[k][1]})
+	for r in rivals():
+		if in_laws(me, r["id"]):
+			continue
+		for q in singles(r["id"]):
+			if q["sex"] != p["sex"]:
+				out.append({"kind": "firm", "label": "%s 가문의 %s (%d세)" % [r["name"], q["name"], age(q)], "desc": "사돈이 된다. 서로 출혈 경쟁을 하지 않고 인수 이야기가 쉬워진다", "who": q["id"], "firm": r["id"]})
+				break
+	return out
+
+func act_marry(pid: String, m: Dictionary) -> Dictionary:
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	var f := firm()
+	var p := person(pid)
+	_spend_ap()
+	if m["kind"] == "firm":
+		var r := firm(m["firm"])
+		var ok := clampf(0.35 + (value(f) / maxf(1.0, value(r))) * 0.3 + f["rep"] / 300.0, 0.1, 0.95)
+		if rng.randf() >= ok:
+			return _r(false, "%s 집안에서 혼담을 물렸다." % r["name"])
+		var q := person(m["who"])
+		p["spouse"] = q["name"]
+		q["spouse"] = p["name"]
+		q["wed_out"] = true   # 자녀는 우리 가문에서 태어난 것으로 센다
+		p["kin_firm"] = r["id"]
+		f["kin"][r["id"]] = true
+		r["kin"][me] = true
+		wars = wars.filter(func(w): return not (w["a"] in [me, r["id"]] and w["b"] in [me, r["id"]]))
+		p["bond"] = maxi(0, p["bond"] - 6)
+		_chron("%s의 %s, %s 가문의 %s과(와) 혼인하다." % [f["name"], p["name"], r["name"], q["name"]], "turn")
+		return _r(true, "%s과(와) 사돈이 되었다." % r["name"])
+	p["spouse"] = _fullname("f" if p["sex"] == "m" else "m")
+	p["kin"] = m["kind"]
+	match m["kind"]:
+		"plain":
+			p["s"][4] = mini(95, p["s"][4] + 6)
+			p["bond"] = mini(100, p["bond"] + 15)
+			f["rep"] = minf(100, f["rep"] + 4)
+		"official":
+			f["infl"] = minf(100, f["infl"] + 18)
+			f["dirt"] = minf(100, f["dirt"] + 6)
+			p["bond"] = maxi(0, p["bond"] - 6)
+		"scholar":
+			for i in businesses(f):
+				f["rel"][i] = minf(1.5, rel(f, i) + 0.08)
+		"banker":
+			f["bank"] = minf(0.4, f["bank"] + 0.12)
+			p["bond"] = maxi(0, p["bond"] - 6)
+	_chron("%s, %s과(와) 혼인하다 (%s)." % [p["name"], p["spouse"], KIN[m["kind"]][0]], "")
+	return _r(true, "%s이(가) %s과(와) 혼인했다." % [p["name"], p["spouse"]])
+
+
+# ───────────── 계절 넘기기 ─────────────
+func end_turn() -> void:
+	if over != "" or not prompts.is_empty():
+		return
+	for f in alive_firms():
+		if f["id"] != me:
+			_ai(f)
+	_market()
+	for f in alive_firms():
+		_books(f)
+	for f in alive_firms():
+		if f["distress"] >= FAIL_AT:
+			_bankrupt(f)
+	if over != "":
+		return
+	t += 1
+	ap = AP
+	mods = mods.filter(func(m): return m["until"] > t)
+	wars = wars.filter(func(w): return w["until"] > t and firms[w["a"]]["alive"] and firms[w["b"]]["alive"])
+	for f in alive_firms():
+		if f.has("self"):
+			f["self"] = f["self"].filter(func(k): return k["until"] > t)
+		_merge(f)
+	for i in range(sale.size() - 1, -1, -1):
+		if sale[i]["until"] <= t:
+			sale.remove_at(i)
+	if season() == 0:
+		_yearly()
+	if over != "":
+		return
+	if year() > end_year:
+		over = "end"
+		return
+	_run_events()
+	_offers()
+	_strikes()
+	_market()   # 지도와 창에 이번 계절의 전망을 보여 준다
+
+func _bankrupt(f: Dictionary) -> void:
+	if f["id"] != me and not f.get("saved", false):
+		# 처음 한 번은 은행이 빚을 덜어 주고 관리한다
+		f["saved"] = true
+		f["debt"] *= 0.45
+		f["policy"] *= 0.45
+		f["distress"] = 0
+		_chron("%s, 은행 관리에 들어가다." % f["name"], "")
+		_log("%s이(가) 은행 관리에 들어갔다." % f["name"])
+		return
+	_chron("%s, 부도를 내고 무너지다." % f["name"], "fork" if f["id"] == me else "turn")
+	_log("%s이(가) 부도를 냈다." % f["name"], "bad" if f["id"] == me else "")
+	if f["id"] == me:
+		over = "bankrupt"
+		return
+	for id in businesses(f):
+		sale.append({"from": f["name"], "ind": id, "plants": f["plants"].filter(func(p): return p["ind"] == id), "until": t + 7})
+	f["alive"] = false
+	f["plants"] = []
+
+func _yearly() -> void:
+	for p in people.values():
+		if not p["alive"] or not firms.has(p["firm"]) or not firms[p["firm"]]["alive"]:
+			continue
+		var a := age(p)
+		var f: Dictionary = firms[p["firm"]]
+		if p["pro"]:
+			if a >= 66:
+				if job(p) != "":
+					f["head"].erase(job(p))
+				p["alive"] = false
+				p["died"] = year()
+				if f["id"] == me:
+					_log("전문경영인 %s이(가) 물러났다." % p["name"])
+			continue
+		# 일하며 배운다
+		if job(p) != "" and a < 55 and rng.randf() < 0.5:
+			var i := rng.randi() % 5
+			p["s"][i] = mini(95, p["s"][i] + 1)
+		# 출생
+		if p["spouse"] != "" and not p.get("wed_out", false) and a <= (45 if p["sex"] == "f" else 50) and year() - int(p["born_y"]) >= 2 and kids(p["id"]).size() < MAX_KIDS and rng.randf() < (0.33 if year() < 1975 else 0.2):
+			var k := _child(p, year())
+			if f["id"] == me:
+				_log("%s에게 %s %s이(가) 태어났다." % [p["name"], "딸" if k["sex"] == "f" else "아들", k["name"]], "good")
+				_chron("%s 태어나다. 부모 %s." % [k["name"], p["name"]], "")
+		if f["id"] == me and a == 19 and p["edu"] == "":
+			prompts.append({"kind": "edu", "title": "%s의 앞날" % p["name"], "text": "%s의 %s %s이(가) 스무 살을 앞두고 있습니다. 무엇을 배우게 할까요?" % [person(p["parent"]).get("name", ""), "딸" if p["sex"] == "f" else "아들", p["name"]],
+				"options": ["유학을 보낸다 · 안목 +8, 협상 +4 (%s)" % money(scale() * 0.2), "공장 말단에서 시작하게 한다 · 추진 +6, 인망 +8", "국내 대학에서 경영을 배운다 · 경영 +7, 협상 +3"], "who": p["id"]})
+		elif f["id"] != me and p["spouse"] == "" and a >= 26 and a <= 42 and rng.randf() < 0.12:
+			p["spouse"] = _fullname("f" if p["sex"] == "m" else "m")
+		# 죽음
+		if rng.randf() < 0.001 + 0.011 * exp((a - 60) * 0.1) * (1.0 if a >= 40 else 0.3):
+			_die(p)
+			if over != "":
+				return
+	_scandals()
+	if rivals().size() < MIN_RIVALS + (2 if variant != "" else 0):   # 넓은 나라에는 둘이 더 있다
+		_newcomer()
+
+## 무너진 자리에 새 기업이 일어선다. 크기는 그 해의 경제에 맞춘다.
+func _newcomer() -> void:
+	var names := NEWCOMERS.filter(func(n): return not firms.values().any(func(f): return f["name"] == n))
+	if names.is_empty():
+		return
+	var likes := open_inds().map(func(i): return i["id"])
+	while likes.size() > 4:
+		likes.remove_at(rng.randi() % likes.size())
+	var start: String = _pick(likes)
+	var city: String = _pick(open_cities().filter(func(c): return city_def(c)["port"] or not ind(start).get("port", false)))
+	var id := "new%d" % next_id
+	var nm: String = _pick(names)
+	_found(id, nm, _pick(["배", "석", "표", "마", "탁", "방", "용", "예"]), _given("m"), "m", Color.from_hsv(rng.randf(), 0.45, 0.65).to_html(false), city, start, scale() * 10.0,
+		[0, 0, 0, 0, 0].map(func(_v): return rng.randi_range(58, 82)), {"risk": rng.randf_range(0.35, 0.8), "rd": rng.randi_range(1, 2), "likes": likes, "desc": "%d년에 새로 일어선 기업." % year()})
+	firms[id]["plants"][0]["cap"] *= 3.0
+	firms[id]["rel"][start] = 0.95
+	for i in likes:
+		firms[id]["lic"][i] = true
+	_chron("새 기업 %s이(가) %s에서 일어서다." % [nm, city_def(city)["name"]], "")
+
+func _die(p: Dictionary) -> void:
+	p["alive"] = false
+	p["died"] = year()
+	var f: Dictionary = firms[p["firm"]]
+	if job(p) != "":
+		f["head"].erase(job(p))
+	if f["heir"] == p["id"]:
+		f["heir"] = ""
+	if f["id"] == me:
+		_log("%s이(가) %d세로 세상을 떠났다." % [p["name"], age(p)], "bad")
+		_chron("%s, %d세로 세상을 떠나다." % [p["name"], age(p)], "turn")
+	if f["chair"] != p["id"]:
+		return
+	var cand := heirs(f)
+	if cand.is_empty():
+		if f["id"] == me:
+			over = "line"
+		else:
+			# 컴퓨터 가문은 끊기지 않게 먼 친척이 잇는다
+			var n := _person(f["surname"], _given("m"), "m", year() - 38, f["id"], [60, 60, 60, 60, 60])
+			n["spouse"] = _fullname("f")
+			_succeed(f, n["id"], false)
+		return
+	if f["id"] != me:
+		_succeed(f, cand[0]["id"], false)
+		return
+	var h := person(f["heir"])
+	if not h.is_empty():
+		_after_death(h["id"])
+		return
+	var top: Array = cand.slice(0, 4)
+	prompts.append({"kind": "succeed", "title": "후계자를 정하지 못했습니다", "text": "%s 회장이 유언 없이 세상을 떠났습니다. 누가 회사를 이어야 합니까?\n정해 둔 후계자가 없어 노사와 평판이 흔들립니다." % p["name"],
+		"options": top.map(func(x): return "%s (%d세) · %s" % [x["name"], age(x), stat_line(x)]), "who": top.map(func(x): return x["id"])})
+	f["labor"] = maxf(0, f["labor"] - 10)
+	f["rep"] = maxf(0, f["rep"] - 5)
+
+static func stat_line(p: Dictionary) -> String:
+	var a: Array = []
+	for i in 5:
+		a.append("%s %d" % [STATS[i], p["s"][i]])
+	return " ".join(a)
+
+## 뒤를 이을 수 있는 사람: 어른이 먼저, 그 안에서는 능력이 높은 순
+func heirs(f: Dictionary) -> Array:
+	var a := family(f["id"]).filter(func(x): return x["id"] != f["chair"])
+	var score := func(x): return (1000 if age(x) >= ADULT else 0) + x["s"].reduce(func(m, v): return m + v, 0)
+	a.sort_custom(func(x, y): return score.call(x) > score.call(y))
+	return a
+
+func _after_death(hid: String) -> void:
+	_succeed(firm(), hid, false)
+	var f := firm()
+	var tax := maxf(0.0, equity(f)) * 0.12
+	prompts.append({"kind": "tax", "title": "상속세", "text": "%s이(가) %d대 회장이 되었습니다. 물려받은 지분에 상속세가 나왔습니다." % [person(hid)["name"], gen],
+		"options": ["다 낸다 · %s, 평판 +12" % money(tax), "주식으로 낸다 · 가문 지분 -12%p", "재단을 세워 줄인다 · %s, 유착 +25, 평판 -4" % money(tax * 0.2)], "tax": tax})
+	# 사업을 맡은 형제자매가 몫을 달라고 한다
+	var sib := family(me).filter(func(x): return x["id"] != hid and job(x) != "" and x["bond"] < 75 and age(x) >= 28)
+	if not sib.is_empty() and businesses(f).size() >= 2:
+		var s: Dictionary = sib[0]
+		prompts.append({"kind": "split", "title": "갈라지는 가문", "text": "%s이(가) 맡아 키운 %s 사업을 들고 나가겠다고 합니다. (새 회장과의 우애 %d)" % [s["name"], iname(job(s)), s["bond"]],
+			"options": ["떼어 준다 · 사돈처럼 가까운 새 기업이 된다", "주식을 나눠 달랜다 · 가문 지분 -10%p", "막는다 · 자리에서 내쫓고 평판 -12, 절반의 확률로 소송"], "who": s["id"], "ind": job(s)})
+
+func _succeed(f: Dictionary, pid: String, living: bool) -> void:
+	var old := person(f["chair"])
+	f["chair"] = pid
+	f["heir"] = ""
+	var p := person(pid)
+	if job(p) != "":
+		f["head"].erase(job(p))
+	if f["id"] != me:
+		return
+	gen += 1
+	_chron("%s, %d대 회장에 오르다%s" % [p["name"], gen, "." if not living else ". %s은(는) 물러나다." % old["name"]], "turn")
+	_log("%s이(가) %d대 회장이 되었다." % [p["name"], gen], "good")
+	if living:
+		f["stake"] = maxf(5, f["stake"] - 6)
+		f["labor"] = minf(100, f["labor"] + 4)
+
+func _scandals() -> void:
+	for f in alive_firms():
+		if f["dirt"] < 25 or rng.randf() >= (f["dirt"] - 20) / 350.0:
+			continue
+		if f["id"] != me:
+			f["cash"] *= 0.9
+			f["rep"] = maxf(0, f["rep"] - 8)
+			f["dirt"] *= 0.6
+			continue
+		_scandal_prompt()
+
+func _scandal_prompt() -> void:
+	var f := firm()
+	if prompts.any(func(p): return p["kind"] == "scandal"):
+		return
+	var fine: float = scale() * 0.6 + maxf(0, equity(f)) * f["dirt"] / 900.0
+	prompts.append({"kind": "scandal", "title": "검찰 수사", "text": "정·관계와 주고받은 돈이 드러났습니다. 유착 %d." % roundi(f["dirt"]),
+		"options": ["잘못을 인정하고 벌금을 낸다 · %s, 평판 -6, 유착이 크게 준다" % money(fine), "아는 사람을 움직인다 · 영향력 %d으로 덮어 본다 (성공 %d%%)" % [roundi(f["infl"]), roundi(_cover() * 100)]], "fine": fine})
+
+func _cover() -> float:
+	return clampf(firm()["infl"] / 120.0, 0.05, 0.75)
+
+## 다른 기업이 우리 사업을 사겠다고 하거나, 지분이 적으면 빼앗으려 든다.
+func _offers() -> void:
+	var f := firm()
+	if year() < 1964 or not prompts.is_empty() or rng.randf() > 0.045:
+		return
+	var b := businesses(f)
+	if b.size() < 2:
+		return
+	var id: String = _pick(b)
+	var who := rivals().filter(func(r): return means(r) > book_of(f, id) * 1.5 and not in_laws(me, r["id"]))
+	if who.is_empty():
+		return
+	var r: Dictionary = _pick(who)
+	var hostile: bool = f["stake"] < 45 and rng.randf() < 0.6
+	var price := book_of(f, id) * (1.1 if hostile else rng.randf_range(1.3, 1.9))
+	if hostile:
+		prompts.append({"kind": "raid", "title": "경영권 공격", "text": "%s이(가) 시장에서 우리 주식을 사 모아 %s 사업을 내놓으라고 합니다. 가문 지분이 %d%%뿐이라 막으려면 돈이 듭니다." % [r["name"], iname(id), roundi(f["stake"])],
+			"options": ["주식을 되사 막는다 · %s, 지분 +6%%p" % money(value(f) * 0.07), "사업을 넘긴다 · %s을(를) 받는다" % money(price)], "ind": id, "firm": r["id"], "price": price, "cost": value(f) * 0.07})
+	else:
+		prompts.append({"kind": "offer", "title": "인수 제안", "text": "%s이(가) 우리 %s 사업을 %s에 사고 싶어 합니다. 장부가는 %s입니다." % [r["name"], iname(id), money(price), money(book_of(f, id))],
+			"options": ["판다", "거절한다"], "ind": id, "firm": r["id"], "price": price})
+
+func _strikes() -> void:
+	for f in alive_firms():
+		if f["labor"] < 38 and f.get("strike", 0) <= t and rng.randf() < (38 - f["labor"]) / 220.0:
+			f["strike"] = t + 1
+			f["labor"] += 8
+			if f["id"] == me:
+				_log("파업이 일어났다! 이번 계절 공장이 절반도 돌지 않는다.", "bad")
+
+
+# ───────────── 답하기 ─────────────
+func resolve(i: int) -> String:
+	if prompts.is_empty():
+		return ""
+	var p: Dictionary = prompts.pop_front()
+	var f := firm()
+	i = clampi(i, 0, p["options"].size() - 1)
+	match p["kind"]:
+		"event":
+			var c: Dictionary = p["choices"][i]
+			_chron("「%s」에서: %s" % [p["title"], c["label"]], "")
+			return _apply(c["effects"])
+		"edu":
+			var k := person(p["who"])
+			var up: Array = [[0, 0, 8, 4, 0], [0, 6, 0, 0, 8], [7, 0, 0, 3, 0]][i]
+			k["edu"] = ["유학", "현장", "대학"][i]
+			if i == 0:
+				_pay(f, scale() * 0.2)
+			for n in 5:
+				k["s"][n] = mini(95, k["s"][n] + up[n])
+			return ""
+		"succeed":
+			_after_death(p["who"][i])
+			return ""
+		"tax":
+			match i:
+				0:
+					_pay(f, p["tax"])
+					f["rep"] = minf(100, f["rep"] + 12)
+				1:
+					f["stake"] = maxf(5, f["stake"] - 12)
+				2:
+					_pay(f, p["tax"] * 0.2)
+					f["dirt"] = minf(100, f["dirt"] + 25)
+					f["rep"] = maxf(0, f["rep"] - 4)
+			return ""
+		"split":
+			return _split(p, i)
+		"scandal":
+			if i == 0:
+				_pay(f, p["fine"])
+				f["rep"] = maxf(0, f["rep"] - 6)
+				f["dirt"] *= 0.3
+				_chron("%s, 검찰 수사를 받고 벌금을 내다." % f["name"], "")
+				return "벌금 %s을(를) 냈다." % money(p["fine"])
+			if rng.randf() < _cover():
+				f["infl"] = maxf(0, f["infl"] - 15)
+				f["dirt"] = minf(100, f["dirt"] + 6)
+				return "수사가 흐지부지되었다. 신세를 졌다."
+			_pay(f, p["fine"] * 2)
+			f["rep"] = maxf(0, f["rep"] - 18)
+			f["dirt"] *= 0.4
+			f["infl"] = maxf(0, f["infl"] - 10)
+			_chron("%s, 수사를 덮으려다 들통나다." % f["name"], "fork")
+			return "덮으려던 일까지 드러났다. 벌금 %s, 평판이 크게 떨어졌다." % money(p["fine"] * 2)
+		"raise":
+			if i == 0 and p["price"] <= means(f):
+				_transfer(firm(p["firm"]), f, p["ind"], p["price"])
+				return "%s 사업을 따냈다!" % iname(p["ind"])
+			_transfer(firm(p["firm"]), firm(p["other"]), p["ind"], p["other_price"])
+			return ("돈이 모자라 " if i == 0 else "") + "%s 사업이 %s에 넘어갔다." % [iname(p["ind"]), firm(p["other"])["name"]]
+		"offer":
+			if i == 0:
+				_transfer(f, firm(p["firm"]), p["ind"], p["price"])
+				return "%s 사업을 %s에 넘겼다." % [iname(p["ind"]), money(p["price"])]
+			return ""
+		"raid":
+			if i == 0:
+				_pay(f, p["cost"])
+				f["stake"] = minf(100, f["stake"] + 6)
+				return "경영권을 지켰다."
+			_transfer(f, firm(p["firm"]), p["ind"], p["price"])
+			return "%s 사업을 잃었다." % iname(p["ind"])
+	return ""
+
+func _split(p: Dictionary, i: int) -> String:
+	var f := firm()
+	var s := person(p["who"])
+	match i:
+		0:
+			var nid := "split%d" % next_id
+			var nm: String = f["name"] + iname(p["ind"]).get_slice("·", 0)
+			var c: Dictionary = f.duplicate(true)
+			c.merge({"id": nid, "name": nm, "color": Color(f["color"]).lightened(0.35).to_html(false), "cash": f["cash"] * 0.1, "debt": f["debt"] * 0.15, "policy": 0.0, "plants": [],
+				"branch": f["branch"].duplicate(), "rel": {p["ind"]: rel(f, p["ind"])}, "head": {}, "lic": {p["ind"]: true}, "sales": {}, "gain": {}, "hist": [], "distress": 0, "stake": 60.0,
+				"kin": {me: true}, "chair": s["id"], "heir": "", "dirt": 0.0, "infl": 5.0, "ai": {"risk": 0.5, "rd": 2, "likes": [p["ind"]]}, "desc": "%s에서 갈라져 나온 집안." % f["name"]}, true)
+			c.erase("self")
+			f["cash"] *= 0.9
+			f["debt"] *= 0.85
+			firms[nid] = c
+			c["plants"] = f["plants"].filter(func(x): return x["ind"] == p["ind"])
+			f["plants"] = f["plants"].filter(func(x): return x["ind"] != p["ind"])
+			f["kin"][nid] = true
+			_drop_heads(f)
+			var line: Array = [s["id"]]
+			while not line.is_empty():
+				var x: String = line.pop_back()
+				people[x]["firm"] = nid
+				line.append_array(kids(x).map(func(k): return k["id"]))
+			_chron("%s, %s을(를) 들고 갈라져 %s을(를) 세우다." % [s["name"], iname(p["ind"]), nm], "fork")
+			return "%s이(가) 새 기업 %s을(를) 세웠다." % [s["name"], nm]
+		1:
+			f["stake"] = maxf(5, f["stake"] - 10)
+			s["bond"] = 85
+			return "%s이(가) 남기로 했다." % s["name"]
+	f["head"].erase(p["ind"])
+	f["rep"] = maxf(0, f["rep"] - 12)
+	s["bond"] = 0
+	if rng.randf() < 0.5:
+		var v := maxf(scale(), equity(f) * 0.08)
+		_pay(f, v)
+		_chron("%s, 형제 사이의 소송에 휘말리다." % f["name"], "fork")
+		return "소송 끝에 %s을(를) 물어 주었다." % money(v)
+	return "%s을(를) 내쫓았다. 세상이 수군거린다." % s["name"]
+
+
+# ───────────── 역사 사건 ─────────────
+func _run_events() -> void:
+	for e in event_defs:
+		if fired.has(e["id"]) or int(e["year"]) != year() or int(e["season"]) != season():
+			continue
+		fired[e["id"]] = true
+		_chron(e["title"], "")
+		stories.append({"id": "corp_" + e["id"], "title": e["title"], "date": date_str(), "lines": e["lines"]})
+		_apply(e.get("effects", []))
+		for r in rivals():
+			_ai_event(r, e)
+		if e.has("choices"):
+			prompts.append({"kind": "event", "title": e["title"], "text": "\n".join(e["lines"]), "options": e["choices"].map(func(c): return "%s · %s" % [c["label"], c["hint"]]), "choices": e["choices"]})
+
+## 효과 묶음. 알릴 말이 있으면 돌려준다.
+func _apply(effects: Array) -> String:
+	var f := firm()
+	var out: Array = []
+	for e in effects:
+		if e.has("mod"):
+			mods.append({"k": e["mod"], "ind": e.get("ind", "all"), "v": e["v"], "until": t + int(e["turns"])})
+			continue
+		for k in e:
+			var v = e[k]
+			match k:
+				"cash":
+					if v < 0:
+						_pay(f, -v * scale())
+					else:
+						f["cash"] += v * scale()
+				"cash_pct":
+					for x in alive_firms():
+						x["cash"] *= 1.0 + v
+				"debt":
+					f["debt"] += v * scale()
+					f["cash"] += v * scale() * 0.3
+				"debt_pct":
+					for x in alive_firms():
+						x["debt"] *= 1.0 + v
+				"policy":
+					f["policy"] += v * scale()
+					f["cash"] += v * scale()
+				"rep", "infl", "dirt", "labor":
+					f[k] = clampf(f[k] + v, 0, 100)
+				"stake":
+					f["stake"] = clampf(f["stake"] + v, 5, 100)
+				"tech":
+					for i in businesses(f):
+						f["rel"][i] = minf(1.5, rel(f, i) + v)
+				"tech_ind":
+					f["rel"][v] = minf(1.5, rel(f, v) + e["v"])
+				"self_margin":
+					_self_mod("all", v, int(e["turns"]))
+				"self_ind_margin":
+					_self_mod(v, e["v"], int(e["turns"]))
+				"license_one":
+					for i in v:
+						if not f["lic"].get(i, false):
+							f["lic"][i] = true
+							out.append("%s 사업 인가를 얻었다." % iname(i))
+							break
+				"plant":
+					var id: String = businesses(f)[0]
+					f["plants"].append({"city": f["home"], "ind": id, "cap": unit(id) * v, "at": t + 2})
+					out.append("%s에 %s 공장을 짓기로 했다." % [city_def(f["home"])["name"], iname(id)])
+				"cash_dirt":
+					var fine: float = v * maxf(scale() * 4, equity(f)) * (0.4 + f["dirt"] / 60.0)
+					_pay(f, fine)
+					out.append("벌과금 %s을(를) 냈다." % money(fine))
+				"dirt_gamble":
+					if rng.randf() * 60 < f["dirt"]:
+						var fine: float = 0.3 * maxf(scale() * 4, equity(f))
+						_pay(f, fine)
+						f["rep"] = maxf(0, f["rep"] - 15)
+						out.append("장부가 드러나 %s을(를) 빼앗기고 이름이 땅에 떨어졌다." % money(fine))
+					else:
+						f["rep"] = minf(100, f["rep"] + 15)
+						out.append("털어도 나온 것이 없었다. 평판이 크게 올랐다.")
+				"dirt_hit":
+					for x in alive_firms():
+						if x["dirt"] > 20 and rng.randf() < v + x["dirt"] / 200.0:
+							if x["id"] == me:
+								_scandal_prompt()
+							else:
+								x["cash"] *= 0.8
+								x["rep"] = maxf(0, x["rep"] - 10)
+								x["dirt"] *= 0.4
+				"trim":
+					out.append(_trim(f, v))
+				"strike":
+					f["strike"] = t + int(v)
+				"strike_gamble":
+					if f["labor"] < v:
+						f["strike"] = t + 2
+						f["labor"] = maxf(0, f["labor"] - 5)
+						out.append("쌓인 불만이 터졌다. 두 계절 동안 공장이 절반도 돌지 않는다.")
+					else:
+						f["labor"] = minf(100, f["labor"] + 8)
+						out.append("평소에 쌓은 믿음 덕분에 큰 다툼 없이 넘어갔다.")
+				"dump_sale":
+					for x in rivals():
+						var b := businesses(x)
+						if b.size() >= 4:
+							var worst: String = _worst(x)
+							sale.append({"from": x["name"], "ind": worst, "plants": x["plants"].filter(func(p): return p["ind"] == worst), "until": t + 6})
+							x["plants"] = x["plants"].filter(func(p): return p["ind"] != worst)
+							x["cash"] += sale_price(sale[-1])
+							_drop_heads(x)
+	return "\n".join(out)
+
+func _self_mod(id: String, v: float, turns: int) -> void:
+	var f := firm()
+	if not f.has("self"):
+		f["self"] = []
+	f["self"].append({"ind": id, "v": v, "until": t + turns})
+
+func _worst(f: Dictionary) -> String:
+	var b := businesses(f)
+	b.sort_custom(func(x, y): return f["gain"].get(x, 0.0) / maxf(1, book_of(f, x)) < f["gain"].get(y, 0.0) / maxf(1, book_of(f, y)))
+	return b[0]
+
+## 가장 안 되는 사업의 설비를 덜어 판 돈으로 빚을 갚는다.
+func _trim(f: Dictionary, part: float) -> String:
+	var id := _worst(f)
+	var v := book_of(f, id) * part * 0.8
+	for p in f["plants"]:
+		if p["ind"] == id:
+			p["cap"] *= 1.0 - part
+	f["cash"] += v
+	var pay: float = minf(f["cash"], f["debt"])
+	f["debt"] -= pay
+	f["cash"] -= pay
+	return "%s 설비를 덜어 %s을(를) 만들었다." % [iname(id), money(v)]
+
+
+# ───────────── 컴퓨터 기업 ─────────────
+func _ai(f: Dictionary) -> void:
+	var ai: Dictionary = f["ai"]
+	f["rd"] = clampi(int(ai.get("rd", 1)) + (1 if year() >= 1980 else 0), 0, 3)
+	if f["distress"] > 0:
+		_trim(f, 0.25)
+		return
+	# 놀리는 설비는 덜어 낸다
+	for id in businesses(f):
+		var c := cap(f, id)
+		if c > 0 and f["sales"].get(id, 0.0) < c * 0.6 and not f["plants"].any(func(p): return p["ind"] == id and p["at"] > t - 2):
+			f["cash"] += c * 0.08 * float(ind(id)["k"]) * 0.5
+			for p in f["plants"]:
+				if p["ind"] == id:
+					p["cap"] *= 0.92
+	# 인가와 인맥
+	for d in open_inds():
+		if d.get("license", false) and not f["lic"].get(d["id"], false) and d["id"] in ai["likes"] and rng.randf() < 0.12:
+			f["lic"][d["id"]] = true
+			f["dirt"] += 8
+	f["infl"] = minf(60, f["infl"] + 0.4)
+	# 빚은 성격만큼만 쓴다
+	var room: float = f["cash"] * 0.85 + maxf(0.0, limit(f) * ai["risk"] * 0.85 - debt(f))
+	if f["debt"] > 0 and f["cash"] > scale() * 2:
+		var pay: float = minf(f["debt"], f["cash"] * 0.25)
+		f["debt"] -= pay
+		f["cash"] -= pay
+	for i in sale.size():
+		if sale_price(sale[i]) < room and rng.randf() < 0.12:
+			_take_sale(f, i)
+			return
+	if rng.randf() < 0.35:
+		var a := network_targets(f)
+		if not a.is_empty() and branch_cost(a[0]) < room * 0.2:
+			_pay(f, branch_cost(a[0]))
+			f["branch"][a[0]] = 1
+	# 투자: 잘 팔리는 사업을 늘리거나 좋아하는 새 업종에 들어간다
+	var best := ""
+	var best_v := 0.0
+	var mine := businesses(f)
+	for d in open_inds():
+		var id: String = d["id"]
+		if d.get("license", false) and not f["lic"].get(id, false):
+			continue
+		var full := 0.75
+		if id in mine:
+			if f["plants"].any(func(p): return p["ind"] == id and p["at"] > t):
+				continue
+			full = f["sales"].get(id, 0.0) / maxf(0.01, cap(f, id))
+			if full < 0.93:
+				continue
+		elif not id in ai["likes"] and rng.randf() > 0.004:
+			continue
+		var v: float = (margin(f, id) * full - FIXED) / float(d["k"]) * (1.4 if id in ai["likes"] else 1.0) * rng.randf_range(0.7, 1.3)
+		if v > best_v and unit_cost(id) < room:
+			best = id
+			best_v = v
+	if best != "" and best_v > rate() / 8.0:
+		_build(f, _ai_city(f, best), best, clampi(int(room / unit_cost(best) / 2.0), 1, 2))
+	if rng.randf() < 0.02:
+		_ai_war(f)
+
+func _ai_city(f: Dictionary, id: String) -> String:
+	var own := {}
+	for p in f["plants"]:
+		if p["ind"] == id:
+			own[p["city"]] = true
+	var best: String = ""
+	var bv := -1.0
+	for c in open_cities():
+		if ind(id).get("port", false) and not city_def(c)["port"]:
+			continue
+		var v: float = weight(c) * float(ind(id)["dom"]) * (0.4 if own.has(c) else 1.0) + (8.0 if estate(c, id) != "" else 0.0) + (4.0 if c == f["home"] else 0.0) + rng.randf_range(0, 5)
+		if v > bv:
+			bv = v
+			best = c
+	return best
+
+func _ai_war(f: Dictionary) -> void:
+	var opts: Array = []
+	for id in businesses(f):
+		for g in alive_firms():
+			if g["id"] != f["id"] and not in_laws(f["id"], g["id"]) and g["sales"].get(id, 0.0) > f["sales"].get(id, 0.0) * 1.1:
+				opts.append([g, id])
+	if opts.is_empty() or wars.any(func(w): return w["a"] == f["id"]):
+		return
+	var o: Array = _pick(opts)
+	_start_war(f, o[0], o[1])
+
+func _ai_event(f: Dictionary, e: Dictionary) -> void:
+	match e["id"]:
+		"imf":
+			if debt(f) > limit(f) * 0.9 and rng.randf() > f["ai"]["risk"]:
+				_trim(f, 0.4)
+		"labor87", "g_labor":
+			f["labor"] = maxf(0, f["labor"] - 10)
+			if f["labor"] < 50:
+				f["strike"] = t + 1
+		"hci", "g_plan":
+			for i in ["machine", "ship", "auto"]:
+				if i in f["ai"]["likes"]:
+					f["lic"][i] = true
+					f["policy"] += scale() * 3
+					f["cash"] += scale() * 3
+					break
+
+
+# ───────────── 기록과 성적 ─────────────
+const JOSA := {"이(가)": ["이", "가"], "은(는)": ["은", "는"], "을(를)": ["을", "를"], "과(와)": ["과", "와"], "(으)로": ["으로", "로"]}
+
+## 앞 글자의 받침을 보고 '이(가)' 같은 표시를 맞는 조사로 바꾼다.
+static func josa(s: String) -> String:
+	for k in JOSA:
+		var i := s.find(k)
+		while i > 0:
+			var j := i - 1
+			while j > 0 and s[j] in ["'", "」", ")", "\""]:
+				j -= 1
+			var u := s.unicode_at(j)
+			var tail: int = (u - 0xAC00) % 28 if u >= 0xAC00 and u <= 0xD7A3 else 0
+			var hard: bool = tail != 0 and not (k == "(으)로" and tail == 8)   # ㄹ 받침 뒤에는 '로'
+			var w: String = JOSA[k][0 if hard else 1]
+			s = s.substr(0, i) + w + s.substr(i + k.length())
+			i = s.find(k)
+	return s
+
+func _log(s: String, kind: String = "") -> void:
+	log_lines.append({"d": date_str(), "t": josa(s), "k": kind})
+	if log_lines.size() > 60:
+		log_lines.pop_front()
+
+func _chron(s: String, kind: String = "") -> void:
+	chron.append({"d": date_str(), "t": josa(s), "k": kind})
+
+## 마지막 성적: 재계 순위, 가문 지분의 값, 이어 온 대.
+func result() -> Dictionary:
+	var f := firm()
+	var v: float = value(f) * f["stake"] / 100.0
+	var r := rank(me)
+	var title := "이름을 남긴 장사꾼"
+	if r == 1:
+		title = "나라 경제를 짊어진 가문"
+	elif r <= 3:
+		title = "재계의 거인"
+	elif r <= 5:
+		title = "탄탄한 중견 그룹"
+	if r <= 3 and f["dirt"] < 15 and f["rep"] >= 60:
+		title += " · 존경받는 기업"
+	return {"rank": r, "of": alive_firms().size(), "value": value(f), "legacy": v, "gen": gen, "title": title}
+
+func save_game() -> bool:
+	var f := FileAccess.open(save_path, FileAccess.WRITE)
+	if f == null:
+		return false
+	var d := {"v": SAVE_VERSION}
+	for k in SAVED:
+		d[k] = get(k)
+	f.store_var(d)
+	return true
+
+func load_game() -> bool:
+	var f := FileAccess.open(save_path, FileAccess.READ)
+	if f == null:
+		return false
+	var d = f.get_var()
+	if not d is Dictionary or d.get("v", 0) != SAVE_VERSION:
+		return false
+	for k in SAVED:
+		if d.has(k):
+			set(k, d[k])
+	return true
+
+## 저장된 판의 가상 역사. 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
+static func saved_variant() -> String:
+	var f := FileAccess.open(save_path, FileAccess.READ)
+	if f == null:
+		return ""
+	var d = f.get_var()
+	return d.get("variant", "") if d is Dictionary else ""
+
+## 현대의 지도와 자료를 이 가상 역사로 맞춘다. ""이면 실제 역사
+static func use_world(v: String) -> void:
+	GameData.variant = v
+	GameData.load_era("contemporary")
