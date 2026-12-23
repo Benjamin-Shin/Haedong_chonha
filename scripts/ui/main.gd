@@ -112,6 +112,8 @@ func _build_ui() -> void:
 	zb.offset_top = -254
 	zb.offset_bottom = -20
 	zb.add_theme_constant_override("separation", 6)
+	zb.mouse_filter = Control.MOUSE_FILTER_STOP
+	_keep_wheel(zb)
 	for z in [["+", "확대", 1.35], ["−", "축소", 1 / 1.35], ["⌂", "도읍으로", 0.0]]:
 		var b = Button.new()
 		b.text = z[0]
@@ -140,6 +142,7 @@ func _build_ui() -> void:
 	var top = PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_bottom = 58
+	_keep_wheel(top)
 	var tb = UITheme.box(Color("15100c"), UITheme.LINE, 0, 0, 8)
 	tb.border_width_bottom = 2
 	tb.border_color = UITheme.GOLD.darkened(0.45)
@@ -189,6 +192,7 @@ func _build_ui() -> void:
 	side.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	side.offset_left = -PANEL_W
 	side.offset_top = 58
+	_keep_wheel(side)
 	var sb = UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.LINE, 0, 0, 14)
 	sb.border_width_left = 2
 	sb.border_color = UITheme.GOLD.darkened(0.5)
@@ -236,7 +240,14 @@ func _build_ui() -> void:
 
 	title_screen = Control.new()
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_keep_wheel(title_screen)
 	ui.add_child(title_screen)
+
+
+## 이 화면 위에서 굴린 휠이 뒤의 지도까지 가지 않게 한다. 휠은 MOUSE_FILTER_STOP이어도 기본으로 뒤로 넘어가므로,
+## 지도를 덮는 패널을 새로 만들면 맨 바깥 것에 불러 준다 (안쪽 목록은 그대로 굴러간다).
+func _keep_wheel(c: Control) -> void:
+	c.mouse_force_pass_scroll_events = false
 
 
 func _box(c: Color, radius: int = 0) -> StyleBoxFlat:
@@ -1691,6 +1702,7 @@ func _on_battle(ctx: Dictionary) -> Variant:
 		return null
 	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
 	var scene = SkirmishScene.new(sk)
+	_keep_wheel(scene)
 	ui.add_child(scene)
 	Bgm.scene("battle")
 	# 가려진 지도는 그리지 않는다
