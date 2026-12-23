@@ -527,9 +527,13 @@
    "role": "대가야 마지막 왕",
    "sources": [
     "삼국사기 신라본기 진흥왕 23년",
-    "단양 신라 적성비"
+    "단양 신라 적성비",
+    "신증동국여지승람 고령현"
    ],
-   "note": "적성비의 도설지와 같은 사람인지는 학설이 갈린다"
+   "note": "적성비의 도설지와 같은 사람인지는 학설이 갈린다",
+   "people": [
+    "four_kingdoms:hr499"
+   ]
   },
   {
    "id": "gaya_038",
@@ -558,7 +562,11 @@
    "year": 551,
    "role": "우륵의 제자. 가야금 곡을 지음",
    "sources": [
-    "삼국사기 잡지 악"
+    "삼국사기 잡지 악",
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr500"
    ]
   },
   {
@@ -571,7 +579,139 @@
    "year": 630,
    "role": "임나가량 출신. 강수의 아버지",
    "sources": [
-    "삼국사기 열전 강수"
+    "삼국사기 열전 강수",
+    "삼국사기 권46"
+   ],
+   "people": [
+    "four_kingdoms:hr209"
+   ]
+  },
+  {
+   "id": "gaya_041",
+   "name": "이탄해",
+   "hanja": "夷呑奚",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "안라의 차한기. 백제 사비에서 열린 임나 회의에 참석했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr478"
+   ]
+  },
+  {
+   "id": "gaya_042",
+   "name": "대불손",
+   "hanja": "大不孫",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "안라의 관인. 백제 사비에서 열린 임나 회의에 참석했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr479"
+   ]
+  },
+  {
+   "id": "gaya_043",
+   "name": "구취유리",
+   "hanja": "久取柔利",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "안라의 관인. 백제 사비에서 열린 임나 회의에 참석했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr480"
+   ]
+  },
+  {
+   "id": "gaya_044",
+   "name": "고전해",
+   "hanja": "古殿奚",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "가라(대가야)의 상수위. 백제 사비에서 열린 임나 회의에 참석했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr481"
+   ]
+  },
+  {
+   "id": "gaya_045",
+   "name": "이타",
+   "hanja": "夷他",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 541,
+   "role": "다라의 하한기. 백제 사비에서 열린 임나 회의에 참석했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr482"
+   ]
+  },
+  {
+   "id": "gaya_046",
+   "name": "흘건지",
+   "hanja": "訖乾智",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "다라의 이수위. 백제 사비에서 열린 임나 회의에 참석했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr483"
+   ]
+  },
+  {
+   "id": "gaya_047",
+   "name": "아현이나사",
+   "hanja": "阿賢移那斯",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "안라에서 신라와 내통한다고 백제 성왕이 왜에 여러 번 알린 인물",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr484"
+   ]
+  },
+  {
+   "id": "gaya_048",
+   "name": "좌로마도",
+   "hanja": "佐魯麻都",
+   "gender": "m",
+   "country": "gaya",
+   "surname": null,
+   "year": 544,
+   "role": "왜계 가야인. 안라에서 신라와 내통한다고 백제 성왕이 왜에 알렸다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr485"
    ]
   }
  ]

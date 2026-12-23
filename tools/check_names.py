@@ -5,7 +5,7 @@
 - 인명의 surname이 성씨 목록에 있는지, people 링크가 시대 팩 people.json에 있는지
 - 더 많은 인물(people_more.json)의 id·가문·아버지·성·규모(tier)가 맞는지
 - 가족 관계(kin.json)의 아버지·형제·인물 링크가 있고, 아버지를 따라 올라가 제자리로 돌아오지 않는지
-- 모든 항목에 출처(sources)가 있는지, 같은 나라에 같은 이름이 두 번 나오지 않는지
+- 모든 항목에 출처(sources)가 있는지, 같은 나라에 같은 이름(한자와 활동 연도까지)이 두 번 나오지 않는지
 """
 import glob
 import json
@@ -74,9 +74,9 @@ def main():
             for link in r.get("people", []):
                 if link not in people:
                     errors.append(f"{tag}: 인물 {link} 없음")
-            key = (r["name"], r["country"])
+            key = (r["name"], r["country"], r.get("hanja"), r.get("year"))  # 한자나 활동 연도가 다르면 다른 사람이다
             if "born" in r:  # 백과에서 옮긴 목록에는 동명이인이 있다
-                key += (r["hanja"], r["born"], r["died"], r["year"])
+                key += (r["born"], r["died"])
             if key in seen:
                 errors.append(f"{tag}: 같은 나라에 같은 이름이 두 번")
             seen.add(key)

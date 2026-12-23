@@ -901,7 +901,11 @@
    "year": 554,
    "role": "오경박사",
    "sources": [
-    "일본서기 긴메이기"
+    "일본서기 긴메이기",
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr394"
    ]
   },
   {
@@ -914,7 +918,11 @@
    "year": 554,
    "role": "역박사",
    "sources": [
-    "일본서기 긴메이기"
+    "일본서기 긴메이기",
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr399"
    ]
   },
   {
@@ -1013,7 +1021,11 @@
    "year": 612,
    "role": "왜에 기악을 전한 사람",
    "sources": [
-    "일본서기 스이코기"
+    "일본서기 스이코기",
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr468"
    ]
   },
   {
@@ -1042,7 +1054,11 @@
    "year": 639,
    "role": "무왕의 왕후. 사택적덕의 딸",
    "sources": [
-    "미륵사지 서탑 사리봉영기"
+    "미륵사지 서탑 사리봉영기",
+    "미륵사지 서탑 금제사리봉영기"
+   ],
+   "people": [
+    "four_kingdoms:hr491"
    ]
   },
   {
@@ -1104,7 +1120,11 @@
    "year": 642,
    "role": "의자왕의 조카 또는 아들. 왜에 머묾",
    "sources": [
-    "일본서기 고교쿠기"
+    "일본서기 고교쿠기",
+    "일본서기 권24"
+   ],
+   "people": [
+    "four_kingdoms:hr447"
    ]
   },
   {
@@ -1330,9 +1350,13 @@
    "year": 650,
    "role": "부산 현령. 백제에 잡혀 임자의 종이 됨",
    "sources": [
-    "삼국사기 열전 김유신"
+    "삼국사기 열전 김유신",
+    "삼국사기 권42"
    ],
-   "note": "조미곤(租未坤)으로 적은 판본도 있다"
+   "note": "조미곤(租未坤)으로 적은 판본도 있다",
+   "people": [
+    "four_kingdoms:hr192"
+   ]
   },
   {
    "id": "baekje_096",
@@ -1362,6 +1386,9 @@
    "role": "흑치상지의 아들",
    "sources": [
     "흑치준 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:hr497"
    ]
   },
   {
@@ -1493,6 +1520,9 @@
    "role": "예식진의 아들. 당의 장수",
    "sources": [
     "예소사 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:hr498"
    ]
   },
   {
@@ -1551,6 +1581,1927 @@
    ],
    "people": [
     "four_kingdoms:b44"
+   ]
+  },
+  {
+   "id": "baekje_110",
+   "name": "달기",
+   "hanja": "達己",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 550,
+   "role": "장군. 550년 군사 1만으로 고구려 도살성을 빼앗았다",
+   "sources": [
+    "삼국사기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr355"
+   ]
+  },
+  {
+   "id": "baekje_111",
+   "name": "마로",
+   "hanja": "麻鹵",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 541,
+   "role": "중좌평. 임나 문제로 안라에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr356"
+   ]
+  },
+  {
+   "id": "baekje_112",
+   "name": "비리막고",
+   "hanja": "鼻利莫古",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 541,
+   "role": "나솔을 거쳐 덕솔. 성왕의 임나 회의에 참여했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr357"
+   ]
+  },
+  {
+   "id": "baekje_113",
+   "name": "진모선문",
+   "hanja": "宣文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 541,
+   "role": "전부 나솔. 임나 문제로 안라에 가고, 547년 왜에 구원군을 청하러 갔다. 진모선문이라고도 한다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr358"
+   ]
+  },
+  {
+   "id": "baekje_114",
+   "name": "목협매순",
+   "hanja": "木州昧淳",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 541,
+   "role": "중부 나솔을 거쳐 덕솔. 성왕의 임나 회의에 참여했다. 원문의 木州는 木刕(목협)의 다른 표기다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr359"
+   ]
+  },
+  {
+   "id": "baekje_115",
+   "name": "미마사",
+   "hanja": "彌麻沙",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 541,
+   "role": "기신(紀臣)을 칭한 왜계 백제 나솔. 왜를 오갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr360"
+   ]
+  },
+  {
+   "id": "baekje_116",
+   "name": "기련",
+   "hanja": "己連",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 541,
+   "role": "중부 나솔. 왜와 임나를 오갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr361"
+   ]
+  },
+  {
+   "id": "baekje_117",
+   "name": "진모귀문",
+   "hanja": "眞牟貴文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "전부 나솔. 543년 부남의 재물을 왜에 전했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr362"
+   ]
+  },
+  {
+   "id": "baekje_118",
+   "name": "기주기루",
+   "hanja": "己州己婁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "호덕. 543년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr363"
+   ]
+  },
+  {
+   "id": "baekje_119",
+   "name": "마기모",
+   "hanja": "麻奇牟",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "물부 시덕. 543년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr364"
+   ]
+  },
+  {
+   "id": "baekje_120",
+   "name": "사택기루",
+   "hanja": "沙宅己婁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 543,
+   "role": "상좌평. 543년 성왕의 임나 회의에서 으뜸 자리에 있었다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr365"
+   ]
+  },
+  {
+   "id": "baekje_121",
+   "name": "목협마나",
+   "hanja": "木州麻那",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "중좌평. 543년 성왕의 임나 회의에 참여했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr366"
+   ]
+  },
+  {
+   "id": "baekje_122",
+   "name": "목윤귀",
+   "hanja": "木尹貴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "하좌평. 543년 성왕의 임나 회의에 참여했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr367"
+   ]
+  },
+  {
+   "id": "baekje_123",
+   "name": "동성도천",
+   "hanja": "東城道天",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "덕솔. 543년 성왕의 임나 회의에 참여했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr368"
+   ]
+  },
+  {
+   "id": "baekje_124",
+   "name": "국수다",
+   "hanja": "國雖多",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "덕솔. 543년 성왕의 임나 회의에 참여했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr369"
+   ]
+  },
+  {
+   "id": "baekje_125",
+   "name": "연비선나",
+   "hanja": "燕比善那",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 543,
+   "role": "나솔. 543년 성왕의 임나 회의에 참여했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr370"
+   ]
+  },
+  {
+   "id": "baekje_126",
+   "name": "고분옥",
+   "hanja": "高分屋",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "시덕. 임나와 왜 사이를 오갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr371"
+   ]
+  },
+  {
+   "id": "baekje_127",
+   "name": "마무",
+   "hanja": "馬武",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "시덕을 거쳐 나솔. 성왕이 팔다리처럼 믿은 신하로 왜에까지 알려졌다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr372"
+   ]
+  },
+  {
+   "id": "baekje_128",
+   "name": "사나노차주",
+   "hanja": "次酒",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "왜계 백제 관인. 시덕에서 덕솔까지 오르며 여러 번 왜에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr373"
+   ]
+  },
+  {
+   "id": "baekje_129",
+   "name": "용가다",
+   "hanja": "用歌多",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "물부련을 칭한 왜계 백제 나솔",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr374"
+   ]
+  },
+  {
+   "id": "baekje_130",
+   "name": "득문",
+   "hanja": "得文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "나솔. 544년 왜에 표문을 올리러 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr375"
+   ]
+  },
+  {
+   "id": "baekje_131",
+   "name": "가마",
+   "hanja": "哥麻",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "허세(許勢)를 칭한 왜계 백제 나솔. 왜를 오갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr376"
+   ]
+  },
+  {
+   "id": "baekje_132",
+   "name": "가비",
+   "hanja": "哥非",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 544,
+   "role": "물부를 칭한 왜계 백제 나솔. 왜를 오갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr377"
+   ]
+  },
+  {
+   "id": "baekje_133",
+   "name": "약엽례",
+   "hanja": "掠葉禮",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 546,
+   "role": "중부 나솔. 546년과 548년 왜에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr378"
+   ]
+  },
+  {
+   "id": "baekje_134",
+   "name": "구귀",
+   "hanja": "久貴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 549,
+   "role": "장덕. 549년 왜에서 돌아왔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr379"
+   ]
+  },
+  {
+   "id": "baekje_135",
+   "name": "마진문",
+   "hanja": "馬進文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 549,
+   "role": "고덕. 549년 왜에서 돌아왔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr380"
+   ]
+  },
+  {
+   "id": "baekje_136",
+   "name": "피구근",
+   "hanja": "皮久斤",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 550,
+   "role": "중부 나솔. 550년 고구려 포로를 왜에 보냈다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr381"
+   ]
+  },
+  {
+   "id": "baekje_137",
+   "name": "작간나",
+   "hanja": "灼干那",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 550,
+   "role": "하부 시덕. 550년 고구려 포로를 왜에 보냈다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr382"
+   ]
+  },
+  {
+   "id": "baekje_138",
+   "name": "목협금돈",
+   "hanja": "今敦",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 552,
+   "role": "중부 덕솔. 552년 왜에 구원군을 청하러 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr383"
+   ]
+  },
+  {
+   "id": "baekje_139",
+   "name": "아사비다",
+   "hanja": "阿斯比多",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 552,
+   "role": "하내부를 칭한 왜계 백제 관인. 552년 왜에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr384"
+   ]
+  },
+  {
+   "id": "baekje_140",
+   "name": "예색돈",
+   "hanja": "禮塞敦",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 553,
+   "role": "한솔. 553년 왜에 군대를 청하러 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr385"
+   ]
+  },
+  {
+   "id": "baekje_141",
+   "name": "과야신라",
+   "hanja": "科野新羅",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 553,
+   "role": "왜계 백제 상부 나솔. 553년 왜에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr386"
+   ]
+  },
+  {
+   "id": "baekje_142",
+   "name": "사간노",
+   "hanja": "斯干奴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "하부 한솔. 554년 관산성을 깨뜨린 소식을 왜에 전했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr387"
+   ]
+  },
+  {
+   "id": "baekje_143",
+   "name": "목협문차",
+   "hanja": "文次",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "중부 시덕. 554년 왜에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr388"
+   ]
+  },
+  {
+   "id": "baekje_144",
+   "name": "왈좌분옥",
+   "hanja": "曰佐分屋",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "전부 시덕. 554년 왜에 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr389"
+   ]
+  },
+  {
+   "id": "baekje_145",
+   "name": "삼귀",
+   "hanja": "三貴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "하부 한솔 장군. 554년 왜에 구원군을 청하러 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr390"
+   ]
+  },
+  {
+   "id": "baekje_146",
+   "name": "물부오",
+   "hanja": "物部烏",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "왜계 백제 상부 나솔. 554년 왜에 구원군을 청하러 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr391"
+   ]
+  },
+  {
+   "id": "baekje_147",
+   "name": "동성자막고",
+   "hanja": "東城子莫古",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "덕솔. 554년 동성자언과 교대해 왜에 머물렀다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr392"
+   ]
+  },
+  {
+   "id": "baekje_148",
+   "name": "동성자언",
+   "hanja": "東城子言",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 547,
+   "role": "덕솔. 547년부터 554년까지 왜에 머물렀다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr393"
+   ]
+  },
+  {
+   "id": "baekje_149",
+   "name": "마정안",
+   "hanja": "馬丁安",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 545,
+   "role": "오경박사로 왜에 머물다 554년 왕유귀와 교대했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr395"
+   ]
+  },
+  {
+   "id": "baekje_150",
+   "name": "담혜",
+   "hanja": "曇慧",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "승려. 554년 여덟 승려와 함께 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr396"
+   ]
+  },
+  {
+   "id": "baekje_151",
+   "name": "도심",
+   "hanja": "道深",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 545,
+   "role": "승려. 왜에 머물다 554년 담혜 등과 교대했다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr397"
+   ]
+  },
+  {
+   "id": "baekje_152",
+   "name": "왕도량",
+   "hanja": "王道良",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "역박사. 554년 왜에 건너가 주역을 가르쳤다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr398"
+   ]
+  },
+  {
+   "id": "baekje_153",
+   "name": "왕유릉타",
+   "hanja": "王有悛陀",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "의박사. 554년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr400"
+   ]
+  },
+  {
+   "id": "baekje_154",
+   "name": "반량풍",
+   "hanja": "潘量豊",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "채약사. 554년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr401"
+   ]
+  },
+  {
+   "id": "baekje_155",
+   "name": "정유타",
+   "hanja": "丁有陀",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "채약사. 554년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr402"
+   ]
+  },
+  {
+   "id": "baekje_156",
+   "name": "기마차",
+   "hanja": "己麻次",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "악인. 554년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr403"
+   ]
+  },
+  {
+   "id": "baekje_157",
+   "name": "진노",
+   "hanja": "進奴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "악인. 554년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr404"
+   ]
+  },
+  {
+   "id": "baekje_158",
+   "name": "진타",
+   "hanja": "進陀",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 554,
+   "role": "악인. 554년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr405"
+   ]
+  },
+  {
+   "id": "baekje_159",
+   "name": "일라",
+   "hanja": "日羅",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 583,
+   "role": "왜계 백제 달솔. 583년 왜 천황에게 백제를 견제할 방책을 아뢰었다가 백제 사신들에게 죽었다",
+   "sources": [
+    "일본서기 권20"
+   ],
+   "people": [
+    "four_kingdoms:hr406"
+   ]
+  },
+  {
+   "id": "baekje_160",
+   "name": "덕이",
+   "hanja": "德爾",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 583,
+   "role": "은솔 일행과 왜에 가 일라를 죽인 백제인",
+   "sources": [
+    "일본서기 권20"
+   ],
+   "people": [
+    "four_kingdoms:hr407"
+   ]
+  },
+  {
+   "id": "baekje_161",
+   "name": "여노",
+   "hanja": "余怒",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 583,
+   "role": "583년 일라와 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권20"
+   ],
+   "people": [
+    "four_kingdoms:hr408"
+   ]
+  },
+  {
+   "id": "baekje_162",
+   "name": "가노지",
+   "hanja": "哥奴知",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 583,
+   "role": "583년 일라와 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권20"
+   ],
+   "people": [
+    "four_kingdoms:hr409"
+   ]
+  },
+  {
+   "id": "baekje_163",
+   "name": "수신",
+   "hanja": "首信",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "은솔. 588년 불사리와 승려, 절 짓는 장인을 데리고 왜에 갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr410"
+   ]
+  },
+  {
+   "id": "baekje_164",
+   "name": "익문",
+   "hanja": "益文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "덕솔. 588년 수신과 함께 왜에 갔다. 판본에 따라 개문(蓋文)으로도 적는다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr411"
+   ]
+  },
+  {
+   "id": "baekje_165",
+   "name": "복부미신",
+   "hanja": "福富味身",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "나솔. 588년 수신과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr412"
+   ]
+  },
+  {
+   "id": "baekje_166",
+   "name": "영근",
+   "hanja": "令斤",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "승려. 588년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr413"
+   ]
+  },
+  {
+   "id": "baekje_167",
+   "name": "혜식",
+   "hanja": "惠寔",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "승려. 588년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr414"
+   ]
+  },
+  {
+   "id": "baekje_168",
+   "name": "영조",
+   "hanja": "聆照",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "율사. 588년 왜에 건너가 계율을 전했다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr415"
+   ]
+  },
+  {
+   "id": "baekje_169",
+   "name": "영위",
+   "hanja": "令威",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "승려. 588년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr416"
+   ]
+  },
+  {
+   "id": "baekje_170",
+   "name": "혜중",
+   "hanja": "惠衆",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "승려. 588년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr417"
+   ]
+  },
+  {
+   "id": "baekje_171",
+   "name": "도엄",
+   "hanja": "道嚴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "승려. 588년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr418"
+   ]
+  },
+  {
+   "id": "baekje_172",
+   "name": "태량미태",
+   "hanja": "太良未太",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "절 짓는 장인(사공). 588년 왜에 건너가 아스카데라를 지었다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr419"
+   ]
+  },
+  {
+   "id": "baekje_173",
+   "name": "문가고자",
+   "hanja": "賈古子",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "절 짓는 장인(사공). 588년 왜에 건너가 아스카데라를 지었다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr420"
+   ]
+  },
+  {
+   "id": "baekje_174",
+   "name": "백매순",
+   "hanja": "白昧淳",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "노반박사. 588년 왜에 건너가 탑의 상륜부를 만들었다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr421"
+   ]
+  },
+  {
+   "id": "baekje_175",
+   "name": "마나문노",
+   "hanja": "麻奈文奴",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "와박사. 588년 왜에 건너가 기와를 구웠다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr422"
+   ]
+  },
+  {
+   "id": "baekje_176",
+   "name": "양귀문",
+   "hanja": "陽貴文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "와박사. 588년 왜에 건너가 기와를 구웠다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr423"
+   ]
+  },
+  {
+   "id": "baekje_177",
+   "name": "능귀문",
+   "hanja": "陵貴文",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "와박사. 588년 왜에 건너가 기와를 구웠다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr424"
+   ]
+  },
+  {
+   "id": "baekje_178",
+   "name": "석마제미",
+   "hanja": "昔麻帝彌",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "와박사. 588년 왜에 건너가 기와를 구웠다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr425"
+   ]
+  },
+  {
+   "id": "baekje_179",
+   "name": "백가",
+   "hanja": "白加",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 588,
+   "role": "화공. 588년 왜에 건너갔다",
+   "sources": [
+    "일본서기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr426"
+   ]
+  },
+  {
+   "id": "baekje_180",
+   "name": "지명",
+   "hanja": "知命",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 600,
+   "role": "용화산 사자사의 승려. 서동의 금을 신라 궁으로 옮겨 주었다고 전한다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "four_kingdoms:hr427"
+   ]
+  },
+  {
+   "id": "baekje_181",
+   "name": "연문진",
+   "hanja": "燕文進",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 607,
+   "role": "한솔. 607년 수나라에 조공하러 갔다",
+   "sources": [
+    "삼국사기 권27",
+    "수서 권81"
+   ],
+   "people": [
+    "four_kingdoms:hr428"
+   ]
+  },
+  {
+   "id": "baekje_182",
+   "name": "왕효린",
+   "hanja": "王孝隣",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 607,
+   "role": "좌평. 607년 수나라에 가 고구려를 쳐 달라고 청했다",
+   "sources": [
+    "삼국사기 권27",
+    "수서 권81"
+   ],
+   "people": [
+    "four_kingdoms:hr429"
+   ]
+  },
+  {
+   "id": "baekje_183",
+   "name": "국지모",
+   "hanja": "國智牟",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 611,
+   "role": "611년 수나라에 가 고구려를 칠 날짜를 물었다",
+   "sources": [
+    "삼국사기 권20",
+    "삼국사기 권27",
+    "수서 권81"
+   ],
+   "people": [
+    "four_kingdoms:hr430"
+   ]
+  },
+  {
+   "id": "baekje_184",
+   "name": "백기",
+   "hanja": "苩奇",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 616,
+   "role": "달솔. 616년 군사 8천으로 신라 모산성을 쳤다",
+   "sources": [
+    "삼국사기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr431"
+   ]
+  },
+  {
+   "id": "baekje_185",
+   "name": "사걸",
+   "hanja": "沙乞",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 627,
+   "role": "장군. 627년 신라 서쪽의 두 성을 빼앗고 300여 명을 사로잡았다",
+   "sources": [
+    "삼국사기 권4",
+    "삼국사기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr432"
+   ]
+  },
+  {
+   "id": "baekje_186",
+   "name": "우소",
+   "hanja": "于召",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 636,
+   "role": "장군. 636년 독산성을 치려다 옥문곡에서 알천에게 사로잡혔다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr433"
+   ]
+  },
+  {
+   "id": "baekje_187",
+   "name": "정중",
+   "hanja": "正仲",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 649,
+   "role": "달솔 장군. 649년 도살성에서 김유신에게 사로잡혔다",
+   "sources": [
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr434"
+   ]
+  },
+  {
+   "id": "baekje_188",
+   "name": "자견",
+   "hanja": "自堅",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 649,
+   "role": "달솔. 649년 도살성에서 전사했다",
+   "sources": [
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr435"
+   ]
+  },
+  {
+   "id": "baekje_189",
+   "name": "정복",
+   "hanja": "正福",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 649,
+   "role": "좌평. 649년 군사 천 명과 함께 김유신에게 항복했다",
+   "sources": [
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr436"
+   ]
+  },
+  {
+   "id": "baekje_190",
+   "name": "자간",
+   "hanja": "自簡",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 650,
+   "role": "달솔. 백제가 망한 뒤 신라의 일길찬이 되어 하주총관을 맡았다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr437"
+   ]
+  },
+  {
+   "id": "baekje_191",
+   "name": "무수",
+   "hanja": "武守",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 650,
+   "role": "은솔. 백제가 망한 뒤 신라의 대나마가 되었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr438"
+   ]
+  },
+  {
+   "id": "baekje_192",
+   "name": "인수",
+   "hanja": "仁守",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 650,
+   "role": "은솔. 백제가 망한 뒤 신라의 대나마가 되었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr439"
+   ]
+  },
+  {
+   "id": "baekje_193",
+   "name": "각가",
+   "hanja": "覺伽",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "좌평. 660년 당나라 군영에 물러나 달라는 글을 가져갔다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr440"
+   ]
+  },
+  {
+   "id": "baekje_194",
+   "name": "부여궁",
+   "hanja": "躬",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "의자왕의 서자. 660년 당나라 군영에 가 죄를 빌었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr441"
+   ]
+  },
+  {
+   "id": "baekje_195",
+   "name": "부여연",
+   "hanja": "演",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "의자왕의 아들. 660년 소정방에게 붙잡혀 당나라로 갔다",
+   "sources": [
+    "구당서 권199",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr442"
+   ]
+  },
+  {
+   "id": "baekje_196",
+   "name": "부여문사",
+   "hanja": "文思",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "의자왕의 손자이자 태자 효의 아들. 숙부 태가 왕을 칭하자 성을 넘어 나와 항복했다",
+   "sources": [
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr443"
+   ]
+  },
+  {
+   "id": "baekje_197",
+   "name": "부여충승",
+   "hanja": "忠勝",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 650,
+   "role": "백제 왕자. 왜에 머물다 돌아와 663년 주류성에서 싸우고 당군에 항복했다",
+   "sources": [
+    "삼국사기 권6",
+    "구당서 권199",
+    "신당서 권219·220",
+    "일본서기 권25"
+   ],
+   "people": [
+    "four_kingdoms:hr444"
+   ]
+  },
+  {
+   "id": "baekje_198",
+   "name": "부여충지",
+   "hanja": "忠志",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 663,
+   "role": "백제 왕자. 663년 주류성에서 싸우다 당군에 항복했다",
+   "sources": [
+    "삼국사기 권6",
+    "구당서 권199",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr445"
+   ]
+  },
+  {
+   "id": "baekje_199",
+   "name": "부여새성",
+   "hanja": "塞城",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 642,
+   "role": "풍장과 함께 왜에 머문 백제 왕자. 새상이라고도 적는다",
+   "sources": [
+    "일본서기 권24",
+    "일본서기 권25"
+   ],
+   "people": [
+    "four_kingdoms:hr446"
+   ]
+  },
+  {
+   "id": "baekje_200",
+   "name": "부여경",
+   "hanja": "餘敬",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 690,
+   "role": "부여융의 손자. 측천무후 때 대방군왕에 봉해졌다",
+   "sources": [
+    "구당서 권199",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr448"
+   ]
+  },
+  {
+   "id": "baekje_201",
+   "name": "국변성",
+   "hanja": "國辨成",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "660년 의자왕과 함께 당나라로 끌려간 대신",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr449"
+   ]
+  },
+  {
+   "id": "baekje_202",
+   "name": "손등",
+   "hanja": "孫登",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "660년 의자왕과 함께 당나라로 끌려간 대신",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr450"
+   ]
+  },
+  {
+   "id": "baekje_203",
+   "name": "귀지",
+   "hanja": "貴智",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "좌평. 660년 복신이 보내 왜에 당나라 포로를 바치고 풍장을 돌려 달라고 청했다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr451"
+   ]
+  },
+  {
+   "id": "baekje_204",
+   "name": "정진",
+   "hanja": "正珍",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 660,
+   "role": "달솔. 660년 귀지와 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr452"
+   ]
+  },
+  {
+   "id": "baekje_205",
+   "name": "만지",
+   "hanja": "萬智",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 662,
+   "role": "달솔. 662년 부흥군의 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr453"
+   ]
+  },
+  {
+   "id": "baekje_206",
+   "name": "금수",
+   "hanja": "金受",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 663,
+   "role": "달솔. 663년 부흥군의 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr454"
+   ]
+  },
+  {
+   "id": "baekje_207",
+   "name": "덕집득",
+   "hanja": "德執得",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 663,
+   "role": "달솔. 663년 복신을 죽여야 한다고 풍왕에게 말했다가 복신의 욕을 들었다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr455"
+   ]
+  },
+  {
+   "id": "baekje_208",
+   "name": "말도사부",
+   "hanja": "末都師父",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 668,
+   "role": "668년 백제 땅에서 왜로 간 사신",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr456"
+   ]
+  },
+  {
+   "id": "baekje_209",
+   "name": "대구용선",
+   "hanja": "臺久用善",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 671,
+   "role": "671년 백제 땅에서 왜로 간 사신",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr457"
+   ]
+  },
+  {
+   "id": "baekje_210",
+   "name": "예진자",
+   "hanja": "羿真子",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 671,
+   "role": "671년 백제 땅에서 왜로 간 사신",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr458"
+   ]
+  },
+  {
+   "id": "baekje_211",
+   "name": "소자",
+   "hanja": "宴子",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 630,
+   "role": "은솔. 630년 대사로 왜에 갔다",
+   "sources": [
+    "일본서기 권23"
+   ],
+   "people": [
+    "four_kingdoms:hr459"
+   ]
+  },
+  {
+   "id": "baekje_212",
+   "name": "무덕",
+   "hanja": "武德",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 630,
+   "role": "덕솔. 630년 소사로 왜에 갔다",
+   "sources": [
+    "일본서기 권23"
+   ],
+   "people": [
+    "four_kingdoms:hr460"
+   ]
+  },
+  {
+   "id": "baekje_213",
+   "name": "군선",
+   "hanja": "軍善",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 642,
+   "role": "은솔. 642년 지적과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권24"
+   ],
+   "people": [
+    "four_kingdoms:hr461"
+   ]
+  },
+  {
+   "id": "baekje_214",
+   "name": "장복",
+   "hanja": "長福",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 642,
+   "role": "달솔. 왜에 볼모로 가 소덕 벼슬을 받았다",
+   "sources": [
+    "일본서기 권24"
+   ],
+   "people": [
+    "four_kingdoms:hr462"
+   ]
+  },
+  {
+   "id": "baekje_215",
+   "name": "연복",
+   "hanja": "緣福",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 645,
+   "role": "좌평. 645년 대사로 왜에 갔다가 병이 나 나루에 머물렀다",
+   "sources": [
+    "일본서기 권25"
+   ],
+   "people": [
+    "four_kingdoms:hr463"
+   ]
+  },
+  {
+   "id": "baekje_216",
+   "name": "여의수",
+   "hanja": "余宜受",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 655,
+   "role": "서부 달솔. 655년 대사로 왜에 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr464"
+   ]
+  },
+  {
+   "id": "baekje_217",
+   "name": "조신인",
+   "hanja": "調信仁",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 655,
+   "role": "동부 은솔. 655년 부사로 왜에 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr465"
+   ]
+  },
+  {
+   "id": "baekje_218",
+   "name": "도흔",
+   "hanja": "道欣",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 609,
+   "role": "승려. 609년 중국으로 가다 표류해 왜에 닿아 아스카데라에 머물렀다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr466"
+   ]
+  },
+  {
+   "id": "baekje_219",
+   "name": "혜미",
+   "hanja": "惠彌",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 609,
+   "role": "승려. 609년 도흔과 함께 표류해 왜에 닿았다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr467"
+   ]
+  },
+  {
+   "id": "baekje_220",
+   "name": "노자공",
+   "hanja": "路子工",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 612,
+   "role": "정원 장인. 612년 왜의 궁궐 남쪽 뜰에 수미산과 다리를 만들었다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr469"
+   ]
+  },
+  {
+   "id": "baekje_221",
+   "name": "아비지",
+   "hanja": "阿非知",
+   "gender": "m",
+   "country": "baekje",
+   "surname": null,
+   "year": 643,
+   "role": "장인. 신라의 초청으로 645년 황룡사 9층탑을 세웠다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "four_kingdoms:hr470"
+   ]
+  },
+  {
+   "id": "baekje_222",
+   "name": "사타충의",
+   "hanja": "沙吒忠義",
+   "gender": "m",
+   "country": "baekje",
+   "surname": "baekje.sa",
+   "year": 680,
+   "role": "백제 유민 출신 당나라 장수. 돌궐·거란 싸움에 총관으로 나갔다",
+   "sources": [
+    "구당서 권199",
+    "신당서 권219·220",
+    "신당서 권219"
+   ],
+   "people": [
+    "four_kingdoms:hr471"
+   ]
+  },
+  {
+   "id": "baekje_223",
+   "name": "솔모",
+   "hanja": "率母",
+   "gender": "m",
+   "country": "wa",
+   "surname": null,
+   "year": 677,
+   "role": "왜에서 대박사로 일한 백제 유민",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr472"
+   ]
+  },
+  {
+   "id": "baekje_224",
+   "name": "도장",
+   "hanja": "道藏",
+   "gender": "m",
+   "country": "wa",
+   "surname": null,
+   "year": 683,
+   "role": "백제 승려. 683년 왜에서 비를 빌어 비를 내렸다고 전한다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr473"
+   ]
+  },
+  {
+   "id": "baekje_225",
+   "name": "상휘",
+   "hanja": "常輝",
+   "gender": "m",
+   "country": "wa",
+   "surname": null,
+   "year": 685,
+   "role": "백제 승려. 왜에서 봉호를 받았다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr474"
+   ]
+  },
+  {
+   "id": "baekje_226",
+   "name": "법장",
+   "hanja": "法藏",
+   "gender": "m",
+   "country": "wa",
+   "surname": null,
+   "year": 685,
+   "role": "백제 승려. 왜에서 천황을 위해 백출을 달였다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr475"
+   ]
+  },
+  {
+   "id": "baekje_227",
+   "name": "말사선신",
+   "hanja": "末士善信",
+   "gender": "m",
+   "country": "wa",
+   "surname": null,
+   "year": 691,
+   "role": "왜에서 서박사로 일한 백제 유민",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr476"
+   ]
+  },
+  {
+   "id": "baekje_228",
+   "name": "경수덕나리",
+   "hanja": "敬須德那利",
+   "gender": "m",
+   "country": "wa",
+   "surname": null,
+   "year": 688,
+   "role": "왜의 가이국으로 옮겨 산 백제 유민",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr477"
    ]
   }
  ]
