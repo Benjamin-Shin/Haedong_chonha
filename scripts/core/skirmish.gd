@@ -668,6 +668,7 @@ func retreat() -> Array:
 	for g in game.gens_in(tgt["id"], tgt["f"]):
 		if not g["id"] in killed:
 			g["c"] = to["id"]
+			Posting.note(game, g["id"], "%s을(를) 버리고 군사와 함께 %s(으)로 빠져나왔다." % [tgt["name"], to["name"]])
 	for u in alive("d"):
 		u["tr"] = 0.0
 	_end(true, "성을 버리고 %d명이 %s(으)로 빠져나갔다" % [n, to["name"]], ev)
