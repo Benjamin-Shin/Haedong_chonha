@@ -171,6 +171,8 @@ static func _rival(game, g: Dictionary) -> String:
 			continue
 		if l == o["id"]:
 			sc += 25
+		if Scheme.grudge(game, o["id"]):
+			sc += 30
 		if sc > top:
 			top = sc
 			best = o["id"]

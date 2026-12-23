@@ -1,7 +1,7 @@
 extends SceneTree
 ## 말투 테스트: 왕은 누구에게도 높이지 않고, 아랫사람은 높이며, 빈 글이나 채우지 못한 자리가 없다.
 ## 실행: godot --headless --path . --script res://tests/speech_test.gd
-const WHAT := ["cold", "new", "known", "close", "devoted", "sour", "gift", "order_ok", "order_bad", "learn", "recommend", "hire_yes", "hire_no", "party_yes", "party_no", "party_take"]
+const WHAT := ["cold", "new", "known", "close", "devoted", "sour", "gift", "order_ok", "order_bad", "learn", "recommend", "hire_yes", "hire_no", "party_yes", "party_no", "party_take", "swayed", "caught"]
 const POLITE := ["니다", "니까", "십시오", "세요", "지요", "신지요", "니다만", "습니다요", "니까!", "겠습"]
 var failed = false
 
@@ -66,7 +66,7 @@ func _initialize() -> void:
 			if a == b:
 				continue
 			for w in WHAT:
-				if a == king and w in ["sour", "order_ok", "order_bad", "hire_yes", "hire_no", "party_yes", "party_no", "party_take"]:
+				if a == king and w in ["sour", "order_ok", "order_bad", "hire_yes", "hire_no", "party_yes", "party_no", "party_take", "swayed", "caught"]:
 					continue   # 왕에게는 생기지 않는 때
 				for i in 4:
 					var line: String = S.say(Game, a, b, w)
