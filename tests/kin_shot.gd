@@ -1,5 +1,5 @@
 extends SceneTree
-## 인물 규모 고르기와 족보 화면 확인용 PNG.
+## 성씨별 족보와 백과 연결 화면 확인용 PNG.
 ## 실행: xvfb-run godot --path . --rendering-driver opengl3 --script res://tests/kin_shot.gd
 func _initialize() -> void:
 	change_scene_to_file("res://scenes/main.tscn")
@@ -15,11 +15,14 @@ func _snap(path: String) -> void:
 func _find(n: Node, cls: String) -> Node:
 	if n.is_class(cls):
 		return n
-	for c in n.get_children(true):
+	for c in n.get_children():
 		var r = _find(c, cls)
 		if r != null:
 			return r
 	return null
+
+func _open(main: Node) -> Node:
+	return main.ui.get_children().filter(func(c): return c is AcceptDialog and c.visible)[-1]
 
 func _run() -> void:
 	for i in 10:
@@ -29,42 +32,23 @@ func _run() -> void:
 	var GameData = root.get_node("GameData")
 	Game.met_path = ""
 	Game.met.clear()
-	main.sel_era = "joseon"
-	main._show_title()
-	await _snap("user://shot_roster.png")
-	GameData.roster = 3
+	GameData.roster = 2
 	Game.new_game("joseon", "joseon")
-	Game.t = (1600 - Game.start_year) * 4
 	main._ensure_map()
 	main._enter_game()
-	# 자손이 가장 많이 이어진 인물의 족보를 연다
-	var best := ""
-	var most := 0
-	for p in GameData.people:
-		var id: String = GameData.kin_id("joseon", p["id"])
-		var lines: Array = []
-		if id != "" and p["clan"] != "jeonju_lee" and p["faction"] == "joseon":
-			main._enc_branch(id, 0, id, lines)
-		if lines.size() > most:
-			most = lines.size(); best = p["id"]
-	Game.meet(best, "조선의 신하")
-	for p in GameData.people:
-		if p["faction"] == "joseon" and p.get("clan") == GameData.pack_def("joseon", "people", best).get("clan"):
-			Game.meet(p["id"], "조선의 신하")
-	main._on_encyclopedia()
-	for i in 5:
-		await process_frame
-	var d: Node = null
-	for c in main.ui.get_children():
-		if c is AcceptDialog and c.visible:
-			d = c
-	var list: ItemList = _find(d, "ItemList")
-	for i in list.item_count:
-		if list.get_item_text(i).contains(GameData.pack_def("joseon", "people", best)["name"]):
-			list.select(i); list.item_selected.emit(i)
-			break
-	await _snap("user://shot_kin_1.png")
-	var detail: RichTextLabel = _find(d, "RichTextLabel")
-	detail.meta_clicked.emit("tree:" + GameData.kin_id("joseon", best))
-	await _snap("user://shot_kin_2.png")
+	Game.note_circle()
+	main._on_family()
+	await _snap("user://kin_ours.png")
+	_open(main).hide()
+	await process_frame
+	await process_frame
+	var ruler: String = GameData.genealogy().place("joseon", Game.facs["joseon"]["ruler"])
+	main._on_family(ruler)
+	await _snap("user://kin_tree.png")
+	var view = _find(_open(main), "Tree").get_parent().get_parent()
+	view._search.text = "이순신"
+	view._find("이순신")
+	await _snap("user://kin_find.png")
+	view.opened.emit(ruler)
+	await _snap("user://kin_enc.png")
 	quit()

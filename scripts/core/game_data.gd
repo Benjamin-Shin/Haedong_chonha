@@ -262,17 +262,25 @@ func surnames_for(fid: String) -> Array:
 	return out
 
 
+var _entries: Array = []          # 인명 목록 항목 모두
 var _book_links: Dictionary = {}  # "시대:인물 id" -> 인명 목록 항목
 var _packs: Dictionary = {}       # 시대 id -> {people, clans, factions} (백과가 지난 시대 인물을 찾을 때)
+
+
+## 인명 목록의 모든 항목. 처음 부를 때 한 번 읽는다.
+func _name_entries() -> Array:
+	if _entries.is_empty():
+		for b in NAME_BOOKS:
+			_entries.append_array(_read("res://data/world/names/%s.json" % b)["names"])
+	return _entries
 
 
 ## 게임 인물과 이어진 인명 목록 항목 (없으면 빈 사전). 인명 목록은 처음 부를 때 한 번 읽는다.
 func name_entry_for(era: String, pid: String) -> Dictionary:
 	if _book_links.is_empty():
-		for b in NAME_BOOKS:
-			for e in _read("res://data/world/names/%s.json" % b)["names"]:
-				for link in e.get("people", []):
-					_book_links[link] = e
+		for e in _name_entries():
+			for link in e.get("people", []):
+				_book_links[link] = e
 	return _book_links.get(era + ":" + pid, {})
 
 
@@ -293,41 +301,15 @@ func pack_def(era: String, kind: String, id) -> Dictionary:
 	return _packs[era][kind].get(id, {})
 
 
-var _kin: Dictionary = {}         # 가족 관계 마디 id -> {n, h, y, f, b, p} (data/world/kin.json)
-var _kin_of: Dictionary = {}      # "시대:인물 id" -> 마디 id
-var _kin_sons: Dictionary = {}    # 마디 id -> 자녀 마디 id 목록
+var _genealogy: RefCounted = null
 
-func _load_kin() -> void:
-	if not _kin.is_empty() or not FileAccess.file_exists(KIN_PATH):
-		return
-	_kin = _read(KIN_PATH)["nodes"]
-	for id in _kin:
-		for link in _kin[id].get("p", []):
-			_kin_of[link] = id
-		var f = _kin[id].get("f")
-		if f != null:
-			if not _kin_sons.has(f):
-				_kin_sons[f] = []
-			_kin_sons[f].append(id)
-	for f in _kin_sons:
-		_kin_sons[f].sort_custom(func(a, b): return _birth(a) < _birth(b))
-
-
-func _birth(id: String) -> int:
-	var y = _kin[id].get("y", [null, null])[0]
-	return 9999 if y == null else int(y)
-
-
-## 기록에 나오는 가족 관계 마디 (없으면 "").
-func kin_id(era: String, pid: String) -> String:
-	_load_kin()
-	return _kin_of.get(era + ":" + pid, "")
-
-func kin_node(id: String) -> Dictionary:
-	return _kin.get(id, {})
-
-func kin_children(id: String) -> Array:
-	return _kin_sons.get(id, [])
+## 성씨·본관별 족보 (data/world/kin.json과 인명 목록). 처음 부를 때 한 번 만든다.
+func genealogy() -> RefCounted:
+	if _genealogy == null:
+		_genealogy = preload("res://scripts/core/genealogy.gd").new()
+		var kin: Dictionary = _read(KIN_PATH)["nodes"] if FileAccess.file_exists(KIN_PATH) else {}
+		_genealogy.build(kin, _name_entries(), surnames)
+	return _genealogy
 
 
 func surname_def(id) -> Dictionary:

@@ -52,25 +52,5 @@ func _initialize() -> void:
 	else:
 		FileAccess.open(Game.SAVE_PATH, FileAccess.WRITE).store_string(kept)
 
-	# 3. 가족 관계: 아버지와 자녀 목록이 서로 맞는다
-	for pid in GameData.people.map(func(p): return p["id"]):
-		var id: String = GameData.kin_id("joseon", pid)
-		if id == "":
-			continue
-		for c in GameData.kin_children(id):
-			_check(GameData.kin_node(c)["f"] == id, "%s의 자녀가 어긋난다" % pid)
-	var sejong: String = GameData.kin_id("joseon", GameData.people.filter(func(p): return p["name"] == "이도")[0]["id"])
-	_check(sejong != "" and GameData.kin_node(GameData.kin_node(sejong)["f"])["n"] == "이방원", "이도의 아버지가 이방원이 아니다")
-
-	# 4. 족보 화면: 만난 사람은 누를 수 있고, 만나지 못한 사람은 이름만 보인다
-	var main = load("res://scripts/ui/main.gd").new()
-	Game.met.clear()
-	var tree: String = main._enc_tree(sejong)
-	_check(tree.contains("이방원") and not tree.contains("[url=met:"), "만나지 않은 사람을 누를 수 있다")
-	Game.new_game("joseon", "joseon")
-	Game.meet(Game.facs["joseon"]["ruler"], "시험")
-	_check(main._enc_tree(sejong).contains("[url=met:"), "만난 사람을 누를 수 없다")
-	main.free()
-
 	print("ROSTER_TEST ", "FAIL" if failed else "OK")
 	quit(1 if failed else 0)
