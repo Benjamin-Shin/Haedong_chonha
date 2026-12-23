@@ -92,7 +92,7 @@ func _reset() -> void:
 func _city(c: Dictionary) -> Dictionary:
 	return {"id": c["id"], "name": c["name"], "f": c["owner"], "pop": int(c["pop"]),
 		"agri": int(c["agri"]), "comm": int(c["comm"]), "def": int(c["def"]), "tr": int(c["troops"]),
-		"train": 55, "loy": 70, "used": 0}
+		"train": 55, "loy": 70, "used": 0, "trained": false}
 
 func _populate() -> void:
 	for f in GameData.factions:
@@ -346,11 +346,23 @@ func cmd_relief(c: Dictionary) -> String:
 	c["used"] += 1
 	return "%s 민심 +%d" % [c["name"], inc]
 
-func cmd_train(c: Dictionary) -> String:
+## 훈련할 수 없는 까닭: [버튼에 쓸 짧은 말, 풀어 쓴 설명]. 할 수 있으면 [].
+## 금이 들지 않으므로 성마다 한 계절에 한 번만 한다 (남은 명령을 몰아 써서 한 계절에 100까지 올리지 못하게).
+func train_block(c: Dictionary) -> Array:
 	if c["train"] >= 100:
+		return ["이미 최고", "훈련이 이미 100이라 더 오를 수 없습니다."]
+	if c.get("trained", false):
+		return ["이미 훈련함", "훈련은 성마다 한 계절에 한 번만 할 수 있습니다. 다음 계절에 다시 할 수 있습니다."]
+	if c["used"] >= max_act(c):
+		return ["명령 다 씀", "이번 계절에 이 성에서 내릴 수 있는 명령을 다 썼습니다. 다음 계절에 다시 할 수 있습니다."]
+	return []
+
+func cmd_train(c: Dictionary) -> String:
+	if not train_block(c).is_empty():
 		return ""
 	var inc = roundi(8 + best(c["id"], c["f"], 0) * 0.12 + randf() * 4)
 	c["train"] = mini(100, c["train"] + inc)
+	c["trained"] = true
 	c["used"] += 1
 	return "%s 훈련 +%d" % [c["name"], inc]
 
@@ -1729,6 +1741,7 @@ func _economy() -> void:
 		if c["pop"] < c["agri"] * POP_PER_AGRI + 10000:
 			c["pop"] = roundi(c["pop"] * (1.0 + 0.004 * c["loy"] / 100.0))
 		c["used"] = 0
+		c["trained"] = false
 		if c["loy"] < 50: c["loy"] += 1
 		if c["loy"] > 80: c["loy"] -= 1
 	if got_tax > 0:
@@ -2952,7 +2965,7 @@ const SAVE_PATH := "user://save_slot1.json"
 
 func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
-		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
+		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
@@ -2996,7 +3009,7 @@ func load_game() -> bool:
 	stories.clear()
 	_add_new_cities()
 	_fix_ints()
-	pending_choices.clear(); reports.clear(); dip_used = false
+	pending_choices.clear(); reports.clear(); dip_used = data.get("dip_used", false)
 	Posting.seen(self)
 	changed.emit()
 	return true
