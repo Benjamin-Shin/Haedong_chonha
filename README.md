@@ -40,6 +40,8 @@ godot --headless --path . --script res://tests/era_test.gd -- 80
 godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 # 재야의 유랑, 수소문, 왕에게 인재 청하기
 godot --headless --path . --script res://tests/talent_test.gd
+# 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
+godot --headless --path . --script res://tests/train_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```

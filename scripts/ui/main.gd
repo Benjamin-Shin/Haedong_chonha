@@ -887,7 +887,9 @@ func _refresh_side() -> void:
 	if not block.is_empty():
 		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
 	_cmd("징병\n" + ("천 명 금 100" if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
-	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")
+	var tired: Array = Game.train_block(c)
+	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
+		"금이 들지 않는다. 명령 하나를 쓰고, 성마다 한 계절에 한 번만 할 수 있다" if tired.is_empty() else tired[1])
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
@@ -1188,13 +1190,16 @@ func _on_party() -> void:
 		how = "중급 관리나 성주가 되면 자기 계파를 이룰 수 있습니다. 그 전에는 친밀도 %d부터 다른 우두머리의 계파에 들 수 있습니다." % Party.ASK_BOND
 	box.add_child(_wide_hint(how))
 	var scroll = ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(620, mini(440, maxi(60, ps.size() * 128)))
+	scroll.custom_minimum_size = Vector2(620, mini(440, maxi(60, ps.size() * (170 if Scheme.eligible(Game) else 128))))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
 	var list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 14)
 	scroll.add_child(list)
+	var out = [false]
+	var against = [""]
+	var dlg = [null]
 	if ps.is_empty():
 		list.add_child(_hint("아직 이 나라에는 계파라 할 만한 무리가 없습니다."))
 	for p in ps:
@@ -1215,8 +1220,19 @@ func _on_party() -> void:
 		var l := _hint(", ".join(names) + (" 외 %d명" % (men.size() - 12) if men.size() > 12 else ""))
 		l.custom_minimum_size = Vector2(520, 0)
 		v.add_child(l)
+		if Scheme.eligible(Game) and Scheme.rival(Game, p["lead"]):
+			if Scheme.grudge(Game, p["lead"]):
+				v.add_child(_hint("우리에게 원한을 품고 있다."))
+			var sb = Button.new()
+			sb.text = "계략을 쓴다" if Scheme.ready(Game) else "이번 계절에는 이미 계략을 썼다"
+			sb.disabled = not Scheme.ready(Game)
+			sb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			sb.add_theme_font_size_override("font_size", 14)
+			sb.pressed.connect(func():
+				against[0] = p["lead"]
+				dlg[0].hide())
+			v.add_child(sb)
 		list.add_child(row)
-	var out = [false]
 	var d: AcceptDialog
 	if mine != "" and Party.members(Game, mine).size() >= 2:
 		var b = Button.new()
@@ -1229,12 +1245,48 @@ func _on_party() -> void:
 		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
 	else:
 		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	dlg[0] = d
 	await _wait(d)
+	if against[0] != "":
+		await _on_scheme(against[0])
 	if out[0]:
 		var ask := "따르던 사람들과 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
 		if await _choose("계파", ask + " 그렇게 하시겠습니까?", ["그만둔다", "그렇게 한다"]) == 1:
 			await _message("계파", Party.leave(Game))
 	_refresh()
+
+
+## 계략 고르기: 종류, (이간질이면) 노릴 사람을 고르고 결과를 보여 준다.
+func _on_scheme(lead: String) -> void:
+	var g: Dictionary = Game.pv(Game.people[Bonds.me(Game)])
+	var who := ""
+	var kinds: Array = Scheme.KINDS.keys().filter(func(k): return int(g["gold"]) >= Scheme.KINDS[k][1])
+	var title := "%s에 쓰는 계략" % Party.title(Game, lead)
+	if kinds.is_empty():
+		await _message(title, "계략을 쓸 돈이 모자랍니다. 가장 싼 뒷조사에도 금 %d이 듭니다." % Scheme.KINDS["probe"][1])
+		return
+	var men: Array = Scheme.rift_targets(Game, lead)
+	var labels: Array = kinds.map(func(k):
+		var d: Array = Scheme.KINDS[k]
+		var p := "사람마다 다름" if k == "rift" else "%d%%" % Scheme.chance(Game, k, lead)
+		return "%s · 금 %d · %s\n%s" % [d[0], d[1], p, d[3]])
+	var text := "내 재산 금 %d. 계략은 계절마다 한 번 쓸 수 있습니다. 실패하면 들킬 수 있고, 들키면 상대가 원한을 품고 되갚으려 합니다." % g["gold"]
+	if Scheme.probed(Game, lead):
+		text += "\n\n[color=#e8b64a]알아낸 것:[/color] 우두머리와의 사이는 " + ", ".join(men.slice(0, 8).map(func(m): return "%s %d" % [m["name"], Bonds.bond(Game, m["id"], lead)])) + "."
+	var i = await _pick_list(title, text, labels)
+	if i < 0:
+		return
+	var kind: String = kinds[i]
+	if kind == "rift":
+		var j = await _pick_list("누구를 이간질할까요?", "우두머리와 덜 가까운 사람일수록, 나와 친할수록 잘 흔들립니다.", men.map(func(m):
+			return "%s · %s · %d%%" % [m["name"], Offices.label(Game, m), Scheme.chance(Game, kind, lead, m["id"])]))
+		if j < 0:
+			return
+		who = men[j]["id"]
+	var msg := Scheme.act(Game, kind, lead, who)
+	Sfx.play("page")
+	await _message(Scheme.KINDS[kind][0], msg)
+	await _show_posting()
 
 
 ## 왕에게 올리는 건의와 재상의 정책. 계절의 할 일 횟수와는 따로 센다.
@@ -1869,6 +1921,8 @@ func _after_events() -> void:
 	await _show_posting()
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
+	if not Game.plot.is_empty() and not Game.over:
+		await _plot_dialog()
 	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
 		Game.fired["_era_prompt_" + Game.era_end] = true
 		await _era_end_dialog()
@@ -1891,6 +1945,19 @@ func _recall_dialog() -> void:
 	var told: bool = await _show_posting()
 	if msg != "" and not told:
 		await _message("왕의 부름", msg)
+
+
+## 상대 계파의 계략: 조짐을 보여 주고 어떻게 할지 묻는다. 창을 닫으면 내버려 둔 것으로 본다.
+func _plot_dialog() -> void:
+	var l: Array = Scheme.letter(Game)
+	if l.is_empty():
+		return
+	var opts: Array = Scheme.options(Game)
+	Sfx.play("story")
+	var i = await _choose(l[0], l[1], opts.map(func(o): return o[1]))
+	var msg: String = Scheme.answer(Game, opts[i][0] if i >= 0 else "ignore")
+	if msg != "":
+		await _message(l[0], msg)
 
 
 ## 시대 결산: 통일했거나 시대가 저물면 판도를 보여 주고, 다음 시대로 넘어갈지 묻는다.

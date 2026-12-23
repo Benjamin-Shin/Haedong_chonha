@@ -296,7 +296,7 @@ static func _npc(game, f: String, my: String, quiet: bool) -> void:
 			if l == h["id"]:
 				if Bonds.bond(game, g["id"], h["id"]) < NPC_BOND:
 					Bonds.add(game, g["id"], h["id"], 3)   # 해마다 멀어지는 만큼은 챙긴다
-			elif l == "":
+			elif l == "" and not (g.get("left", "") == h["id"] and game.t - int(g.get("left_t", 0)) < 12):
 				pool.append(g)
 		pool.shuffle()
 		# 해마다 두 사람과 사귄다. 같은 가문, 같은 성, 같은 문·무관을 먼저 찾는다
