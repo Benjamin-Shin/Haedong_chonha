@@ -222,10 +222,10 @@ func era_def(id: String) -> Dictionary:
 	return {}
 
 
-## 플레이할 수 있는 시대인지 (시대 팩이 들어 있는지).
+## 판도를 안고 넘어갈 수 있는 시대인지 (시대 팩이 들어 있는지). 기업이 주인공인 현대(kind: corp)는 판도를 잇지 않는다.
 func era_ready(id: String) -> bool:
 	var e := era_def(id)
-	return not e.is_empty() and e.get("status", "") == "ready"
+	return not e.is_empty() and e.get("status", "") == "ready" and e.get("kind", "") != "corp"
 
 
 ## 이 시대의 특수 규칙 하나. 없으면 빈 사전 (era.json의 rules).

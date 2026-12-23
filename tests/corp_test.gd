@@ -1,0 +1,130 @@
+extends SceneTree
+## 현대 기업 가문 시험: 자료, 자동 플레이로 1953~2000년, 저장과 불러오기.
+## 실행: godot --headless --path . --script res://tests/corp_test.gd -- 6     (판 수)
+
+var bad := 0
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		bad += 1
+		print("FAIL ", what)
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+## 자동 플레이: 결재마다 할 만한 일을 하나 고른다. careful이면 빚을 한도의 절반까지만 쓴다.
+func _play_turn(c, careful: bool) -> void:
+	var f = c.firm()
+	for id in c.businesses(f).slice(2):
+		if not f["head"].has(id):
+			var free = c.staff(c.me).filter(func(p): return p["id"] != f["chair"] and c.job(p) == "")
+			if free.is_empty() and c.act_hire()["ok"]:
+				free = c.staff(c.me).filter(func(p): return p["id"] != f["chair"] and c.job(p) == "")
+			if not free.is_empty():
+				c.act_head(id, free[0]["id"])
+	for p in c.singles(c.me).slice(0, 1):
+		c.act_marry(p["id"], c._pick(c.matches(p["id"])))
+	if f["heir"] == "" and not c.heirs(f).is_empty():
+		c.act_heir(c.heirs(f)[0]["id"])
+	f["rd"] = 2
+	# 놀리는 설비가 있으면 가장 작은 공장을 판다
+	for id in c.businesses(f):
+		var mine: Array = f["plants"].filter(func(p): return p["ind"] == id and p["at"] <= c.t - 2)
+		if mine.size() > 1 and f["sales"].get(id, 0.0) < c.cap(f, id) * 0.6:
+			mine.sort_custom(func(x, y): return x["cap"] < y["cap"])
+			c.act_sell(mine[0]["city"], id)
+	while c.ap > 0:
+		var room: float = f["cash"] + maxf(0, c.limit(f) * (0.35 if careful else 0.8) - c.debt(f))
+		var best := ""
+		var bv := 0.0
+		for d in c.open_inds():
+			var id: String = d["id"]
+			if d.get("license", false) and not f["lic"].get(id, false):
+				if f["infl"] > 25 and c.ap > 1 and f["cash"] > c.scale() * 2:
+					c.act_license(id, not careful)
+				continue
+			if f["plants"].any(func(p): return p["ind"] == id and p["at"] > c.t):
+				continue
+			var full: float = f["sales"].get(id, 0.0) / c.cap(f, id) if c.cap(f, id) > 0 else 0.8
+			var v: float = (c.margin(f, id) * full - 0.05) / d["k"]
+			if c.cap(f, id) <= 0 and c.businesses(f).size() >= (5 if careful else 8):
+				continue
+			if full > (0.9 if c.cap(f, id) > 0 else 0.75) and v > maxf(bv, c.rate() / 8.0) and c.unit_cost(id) < room:
+				best = id
+				bv = v
+		if c.ap > 0 and best != "":
+			_check(c.act_build(c._ai_city(f, best), best, clampi(int(room / c.unit_cost(best) / 2), 1, 3))["ok"], "설비 짓기 %s" % best)
+		elif c.ap > 0:
+			if f["cash"] < c.scale() * 4 and c.year_profit(f) < c.scale() * 6:
+				break   # 살림이 빠듯하면 남은 결재는 쓰지 않는다
+			var r: Dictionary = c._pick([c.act_network, c.act_network_gov, c.act_ad, c.act_clean, c.act_policy_loan]).call()
+			if not r["ok"] and c.ap > 0:
+				c.ap -= 1
+	if f["cash"] > c.scale() * 3:
+		c.act_repay(f["cash"] * 0.5)
+
+func _run() -> void:
+	var data = root.get_node("GameData")
+	data.load_era("contemporary")
+	var Corp = load("res://scripts/core/corp.gd")
+	Corp.save_path = "user://save_corp_test.save"
+	_check(Corp.josa("벽파이(가) 청람을(를) 서울(으)로 우람과(와)") == "벽파가 청람을 서울로 우람과", "조사 " + Corp.josa("벽파이(가) 청람을(를) 서울(으)로 우람과(와)"))
+	var games := 6
+	var args = OS.get_cmdline_user_args()
+	if args.size() > 0:
+		games = int(args[0])
+	# 자료
+	var c0 = Corp.new()
+	var cities: Array = c0.open_cities()
+	var ids: Array = c0.inds.map(func(i): return i["id"])
+	for e in c0.estates:
+		_check(e["city"] in cities, "단지 도시 " + e["city"])
+		for i in e["inds"]:
+			_check(i in ids, "단지 업종 " + i)
+	for r in Corp._read("corp.json")["rivals"]:
+		_check(r["home"] in cities and r["start"] in ids, "경쟁 기업 " + r["id"])
+		for i in r["likes"]:
+			_check(i in ids, "좋아하는 업종 " + i)
+	for e in c0.event_defs:
+		_check(int(e["year"]) >= 1953 and int(e["year"]) <= 2000, "사건 해 " + e["id"])
+	# 끝까지
+	for n in games:
+		var c = Corp.new()
+		var org: Dictionary = Corp.origins()[n % 4]
+		c.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": org["id"], "city": org["city"]}, 100 + n)
+		var marks: Array = []
+		var asked := {}
+		while c.over == "":
+			while not c.prompts.is_empty():
+				var p: Dictionary = c.prompts[0]
+				asked[p["kind"]] = asked.get(p["kind"], 0) + 1
+				_check(p["options"].size() >= 1, "고를 것 없음 " + p["kind"])
+				c.resolve(c.rng.randi() % p["options"].size())
+			if c.over != "":
+				break
+			_play_turn(c, n % 2 == 0)
+			while not c.prompts.is_empty():
+				c.resolve(0)
+			if c.season() == 0 and c.year() in [1960, 1970, 1980, 1990, 1997, 1999]:
+				marks.append("%d: %s %d위" % [c.year(), Corp.money(c.value(c.firm())), c.rank("me")])
+			c.end_turn()
+			for id in c.market:
+				var sum := 0.0
+				for k in c.market[id]["share"]:
+					sum += c.market[id]["share"][k]
+				_check(sum <= 1.0001, "%s 몫의 합 %.2f" % [id, sum])
+			for f in c.alive_firms():
+				_check(is_finite(f["cash"]) and f["cash"] >= -0.01, "%s 자금 %f" % [f["id"], f["cash"]])
+				_check(c.people.has(f["chair"]) and c.person(f["chair"])["alive"] or not c.prompts.is_empty() or c.over != "", "%s 회장 없음 %d" % [f["id"], c.year()])
+		var r: Dictionary = c.result()
+		print("%s %s %s 끝 %s: %s | %s" % [org["name"], "조심" if n % 2 == 0 else "공격", c.date_str(), c.over, r, marks])
+		print("   ", c.ranking().map(func(f): return "%s %s(%s)" % [f["name"], Corp.money(c.value(f)), ",".join(c.businesses(f))]))
+		print("   물음 ", asked)
+	# 저장
+	var a = Corp.new()
+	a.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "mill", "city": "daegu"}, 7)
+	_check(a.save_game(), "저장")
+	var b = Corp.new()
+	_check(b.load_game() and b.firms == a.firms and b.people == a.people and b.t == a.t, "불러오기")
+	print("CORP_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
+	quit(0 if bad == 0 else 1)

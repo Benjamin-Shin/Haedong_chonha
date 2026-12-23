@@ -1,0 +1,721 @@
+class_name CorpScreen
+extends Control
+## 현대 기업 가문의 화면. 규칙은 scripts/core/corp.gd, 창과 글자 모양은 main.gd(host)의 것을 빌려 쓴다.
+
+const PANEL_W := 420
+const MapScript := preload("res://scripts/ui/corp_map.gd")
+
+var host: Node                   # main.gd
+var c: Corp
+var map: Node2D
+var selected := ""
+var busy := false
+var name_l: Label
+var date_l: Label
+var chips: HBoxContainer
+var side: VBoxContainer
+var notice: Label
+var log_box: RichTextLabel
+var end_btn: Button
+var year_btn: Button
+
+
+# ───────────── 시작 화면에서 부르는 것 ─────────────
+## 창업주 출신 카드 네 장과 이어하기 단추
+static func title_cards(h: Node, grid: GridContainer) -> void:
+	for o in Corp.origins():
+		var b := Button.new()
+		b.text = "%s\n%s" % [o["name"], o["desc"]]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(520, 66)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 16)
+		b.pressed.connect(func(): CorpScreen.found(h, o))
+		grid.add_child(b)
+	if FileAccess.file_exists(Corp.save_path):
+		var lb := Button.new()
+		lb.text = "저장된 기업 이어하기"
+		lb.custom_minimum_size = Vector2(0, 44)
+		lb.pressed.connect(func():
+			var g := Corp.new()
+			if g.load_game():
+				CorpScreen.open(h, g)
+			else:
+				h._message("이어하기", "저장된 기업을 읽지 못했습니다."))
+		grid.add_child(lb)
+
+
+## 창업하기: 회사 이름, 창업주, 도시
+static func found(h: Node, o: Dictionary) -> void:
+	var g := Corp.new()
+	var box := GridContainer.new()
+	box.columns = 2
+	box.add_theme_constant_override("h_separation", 16)
+	box.add_theme_constant_override("v_separation", 10)
+	var row := func(label: String, w: Control):
+		var l := Label.new()
+		l.text = label
+		l.add_theme_color_override("font_color", UITheme.MUTE)
+		box.add_child(l)
+		w.custom_minimum_size = Vector2(340, 40)
+		box.add_child(w)
+	var nm := LineEdit.new()
+	nm.text = "새벽상회"
+	nm.max_length = 10
+	row.call("회사 이름", nm)
+	var sur := OptionButton.new()
+	for s in Corp.SURNAMES:
+		sur.add_item(s + "씨")
+	sur.select(Corp.SURNAMES.find("한"))
+	row.call("성씨", sur)
+	var given := LineEdit.new()
+	given.text = "길수"
+	given.max_length = 4
+	row.call("창업주 이름", given)
+	var sex := OptionButton.new()
+	sex.add_item("남자")
+	sex.add_item("여자")
+	row.call("성별", sex)
+	var need_port: bool = g.ind(o["ind"]).get("port", false)
+	var cs := g.open_cities().filter(func(x): return not need_port or g.city_def(x)["port"])
+	var city := OptionButton.new()
+	for x in cs:
+		var e := g.estate(x, o["ind"])
+		city.add_item(g.city_def(x)["name"] + (" · " + e if e != "" else ""))
+	city.select(maxi(0, cs.find(o["city"])))
+	row.call("창업할 도시", city)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 하나와 %s으로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], g.iname(o["ind"]), Corp.money(o["cash"])]))
+	v.add_child(box)
+	if not await h._wait(h._dialog("1953년, 창업", v, "문을 연다", "취소")):
+		return
+	g.new_game({"name": nm.text.strip_edges() if nm.text.strip_edges() != "" else "새벽상회", "surname": Corp.SURNAMES[sur.selected],
+		"given": given.text.strip_edges() if given.text.strip_edges() != "" else "길수", "sex": "f" if sex.selected == 1 else "m", "origin": o["id"], "city": cs[city.selected]})
+	CorpScreen.open(h, g)
+
+
+static func open(h: Node, g: Corp) -> CorpScreen:
+	var s := CorpScreen.new()
+	s.host = h
+	s.c = g
+	h.ui.add_child(s)
+	return s
+
+
+# ───────────── 화면 구성 ─────────────
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	host.title_screen.visible = false
+	host.hud.visible = false
+	host.map_view.visible = false
+	host.map_view.set_process_unhandled_input(false)
+	Bgm.scene("game")
+	map = MapScript.new()
+	host.add_child(map)
+	host.move_child(map, 0)
+	map.corp = c
+	map.setup(host.camera)
+	map.city_clicked.connect(_on_city)
+	map.empty_clicked.connect(func(): _select(""))
+	_center()
+	_build()
+	refresh()
+	_after()
+
+
+func _center() -> void:
+	host.camera.zoom = Vector2(1.28, 1.28)
+	host.camera.position = GameData.project(127.75, 35.95) + Vector2(PANEL_W / 2.0 / 1.28, -20)
+	map.queue_redraw()
+
+
+func _build() -> void:
+	var top := PanelContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_bottom = 58
+	var tb := UITheme.box(Color("15100c"), UITheme.LINE, 0, 0, 8)
+	tb.border_width_bottom = 2
+	tb.border_color = UITheme.GOLD.darkened(0.45)
+	top.add_theme_stylebox_override("panel", tb)
+	add_child(top)
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 8)
+	top.add_child(bar)
+	name_l = _label("", 24, Color("f6e7c4"), true)
+	bar.add_child(name_l)
+	date_l = _label("", 15, UITheme.GOLD)
+	bar.add_child(date_l)
+	chips = HBoxContainer.new()
+	chips.add_theme_constant_override("separation", 6)
+	chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(chips)
+	for b in [["재계", _on_rivals], ["시장", _on_market], ["재무", _on_money], ["가문", _on_family], ["정·관계", _on_gov], ["연표", _on_chronicle], ["저장", _on_save]]:
+		bar.add_child(_button(b[0], b[1], Vector2(66, 42)))
+	year_btn = _button("한 해", _on_end.bind(4), Vector2(66, 42))
+	year_btn.tooltip_text = "네 계절을 이어서 넘깁니다. 답할 일이나 사건이 생기면 멈춥니다."
+	bar.add_child(year_btn)
+	end_btn = _button("다음 계절", _on_end.bind(1), Vector2(110, 42))
+	UITheme.accent(end_btn)
+	bar.add_child(end_btn)
+
+	var p := PanelContainer.new()
+	p.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	p.offset_left = -PANEL_W
+	p.offset_top = 58
+	var sb := UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.GOLD.darkened(0.5), 0, 0, 14)
+	sb.border_width_left = 2
+	p.add_theme_stylebox_override("panel", sb)
+	add_child(p)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	p.add_child(col)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(sc)
+	side = VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_theme_constant_override("separation", 8)
+	sc.add_child(side)
+	notice = _label("", 15, UITheme.GOLD)
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(notice)
+	var lp := PanelContainer.new()
+	lp.add_theme_stylebox_override("panel", UITheme.box(Color("100c09"), Color("3a2f22"), 1, 3, 8))
+	col.add_child(lp)
+	log_box = RichTextLabel.new()
+	log_box.bbcode_enabled = true
+	log_box.custom_minimum_size = Vector2(0, 110)
+	log_box.scroll_following = true
+	log_box.add_theme_font_size_override("normal_font_size", 14)
+	lp.add_child(log_box)
+
+	var zb := HBoxContainer.new()
+	zb.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	zb.offset_left = 156   # 나침반 오른쪽
+	zb.offset_top = -66
+	zb.offset_bottom = -18
+	for z in [["+", func(): map.zoom_by(1.3)], ["−", func(): map.zoom_by(1 / 1.3)], ["⌂", _center], ["♪", host._on_sound], ["처음으로", _on_leave]]:
+		zb.add_child(_button(z[0], z[1], Vector2(48, 46)))
+	add_child(zb)
+
+
+func _label(t: String, fs: int, col: Color, big: bool = false) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", fs)
+	l.add_theme_color_override("font_color", col)
+	if big:
+		l.add_theme_font_override("font", host.serif)
+	return l
+
+func _button(t: String, cb: Callable, sz: Vector2 = Vector2(0, 40)) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size = sz
+	b.pressed.connect(cb)
+	return b
+
+func _rich(t: String) -> RichTextLabel:
+	var r: RichTextLabel = host._text(t)
+	r.custom_minimum_size = Vector2(PANEL_W - 50, 0)
+	r.add_theme_font_size_override("normal_font_size", 15)
+	return r
+
+static func _hex(col: Variant) -> String:
+	return Color(col).lightened(0.25).to_html(false)
+
+static func _bar(part: float, col: String, n: int = 20) -> String:
+	var k := clampi(roundi(part * n), 1 if part > 0.004 else 0, n)
+	return "[color=#%s]%s[/color][color=#3a2f22]%s[/color]" % [col, "█".repeat(k), "█".repeat(n - k)]
+
+static func _pct(v: float) -> String:
+	return "%d%%" % roundi(v * 100)
+
+static func portrait(p: Dictionary, age: int) -> String:
+	var f: String = "modern_child" if age < 16 else ("modern_" + p["sex"] + ("_old" if age >= 60 else ""))
+	return "res://assets/portraits/%s.svg" % f
+
+
+# ───────────── 새로 그리기 ─────────────
+func refresh() -> void:
+	var f := c.firm()
+	name_l.text = f["name"]
+	name_l.add_theme_color_override("font_color", Color(f["color"]).lightened(0.5))
+	date_l.text = "%s · 재계 %d위" % [c.date_str(), c.rank(c.me)]
+	for ch in chips.get_children():
+		ch.queue_free()
+	var over: bool = c.debt(f) > c.limit(f)
+	for x in [["자금", Corp.money(f["cash"]), UITheme.GOLD, ""],
+			["빚", Corp.money(c.debt(f)), Color("f0a48f") if over else UITheme.INK, "은행 한도 %s. 한도를 넘은 채 %d계절이 지나면 부도" % [Corp.money(c.limit(f)), Corp.FAIL_AT]],
+			["이익", Corp.money(f["profit"]), Color("9fd08a") if f["profit"] >= 0 else Color("f0a48f"), "지난 계절 세금과 이자를 뺀 이익"],
+			["결재", "%d" % c.ap, UITheme.INK, "이번 계절에 회장이 결정할 수 있는 남은 횟수"]]:
+		var chip: Control = host._chip("", x[0], x[1], x[2])
+		chip.tooltip_text = x[3]
+		chips.add_child(chip)
+	end_btn.disabled = busy or c.over != ""
+	year_btn.disabled = end_btn.disabled
+	var t := ""
+	for l in c.log_lines.slice(-14):
+		t += "[color=#7d7262]%s[/color] [color=#%s]%s[/color]\n" % [l["d"], {"good": "9fd08a", "bad": "f0a48f"}.get(l["k"], "d8cab0"), l["t"]]
+	log_box.text = t
+	for ch in side.get_children():
+		side.remove_child(ch)
+		ch.queue_free()
+	if selected == "":
+		_side_firm(f)
+	else:
+		_side_city(selected)
+	map.selected = selected
+	map.queue_redraw()
+
+
+func _side_firm(f: Dictionary) -> void:
+	var p := c.person(f["chair"])
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.add_child(PortraitFrame.new(portrait(p, c.age(p)), Vector2(76, 95), Color(f["color"])))
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(_label(p["name"], 26, Color("f6e7c4"), true))
+	v.add_child(_label("%d대 회장 · %d세%s" % [c.gen, c.age(p), " (대리 경영)" if c.age(p) < Corp.ADULT else ""], 14, UITheme.MUTE))
+	var st := _label(Corp.stat_line(p), 13, Color("e9dcc0"))
+	st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(st)
+	h.add_child(v)
+	side.add_child(h)
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 18)
+	for x in [["평판", f["rep"], Color("e8b64a"), "물건이 얼마나 끌리는지, 공정한 인가 심사에 쓰인다"], ["영향력", f["infl"], Color("8fb7d8"), "인가·정책금융·대출 한도에 쓰인다"],
+			["노사", f["labor"], Color("9fd08a"), "낮으면 파업이 일어난다"], ["유착", f["dirt"], Color("f0a48f"), "높을수록 검찰 수사를 받기 쉽다"]]:
+		var s: Control = host._stat("", x[0], str(roundi(x[1])), x[1] / 100.0, x[2])
+		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		s.tooltip_text = x[3]
+		g.add_child(s)
+	side.add_child(g)
+	side.add_child(host._section("우리 사업 (눌러서 다스리기)"))
+	for id in c.businesses(f):
+		var cp := c.cap(f, id)
+		var sold: float = f["sales"].get(id, 0.0)
+		var hd := c.person(f["head"].get(id, ""))
+		var b := _button("%s   몫 %s · 가동 %s · 이익 %s\n품질 %d · 값 %s · 사장 %s" % [c.iname(id), _pct(c.market.get(id, {}).get("share", {}).get(c.me, 0.0)),
+			_pct(sold / cp) if cp > 0 else "짓는 중", Corp.money(f["gain"].get(id, 0.0)), roundi(c.rel(f, id) * 100), Corp.PRICE[int(f["price"].get(id, 0))], hd.get("name", "없음")],
+			_on_business.bind(id), Vector2(0, 58))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", 14)
+		side.add_child(b)
+	if c.businesses(f).size() > Corp.SPRAWL_FROM:
+		side.add_child(host._hint("업종이 %d개를 넘어 모든 사업의 이익률이 %.1f%%p 깎입니다." % [Corp.SPRAWL_FROM, (c.businesses(f).size() - Corp.SPRAWL_FROM) * Corp.SPRAWL * 100]))
+	side.add_child(_button("전국에 지점 내기", func(): _done(c.act_network())))
+	side.add_child(_button("광고와 사회 공헌 (%s)" % Corp.money(c.scale() * 0.5), func(): _done(c.act_ad())))
+	side.add_child(host._hint("공장을 지으려면 지도에서 도시를 누르십시오. 땅의 색은 그 도시에서 가장 많이 파는 기업입니다."))
+
+
+func _side_city(id: String) -> void:
+	var f := c.firm()
+	side.add_child(_label(c.city_def(id)["name"], 28, Color("f6e7c4"), true))
+	var tags: Array = ["항구 도시"] if c.city_def(id)["port"] else []
+	for e in c.estates:
+		if e["city"] == id and c.year() >= int(e["from"]):
+			tags.append("%s: %s 설비가 15%% 싸다" % [e["name"], "·".join(e["inds"].map(func(i): return c.iname(i)))])
+	if not tags.is_empty():
+		side.add_child(host._hint("\n".join(tags)))
+	side.add_child(host._section("이 도시의 시장"))
+	var sh: Dictionary = c.city_share.get(id, {"_all": 1.0})
+	var rows: Array = sh.keys().filter(func(k): return k != "_all")
+	rows.sort_custom(func(a, b): return sh[a] > sh[b])
+	var t := "[color=#b9aa92]한 계절 %s[/color]\n" % Corp.money(sh["_all"])
+	for k in rows.slice(0, 6):
+		var s: float = sh[k] / maxf(0.001, sh["_all"])
+		t += "%s %s %s\n" % [_bar(s, _hex(c.firm(k)["color"]), 16), c.firm(k)["name"], _pct(s)]
+	side.add_child(_rich(t))
+	side.add_child(host._section("우리 설비"))
+	var mine := {}
+	for p in f["plants"]:
+		if p["city"] == id:
+			mine[p["ind"]] = mine.get(p["ind"], 0.0) + p["cap"]
+	if mine.is_empty():
+		side.add_child(host._hint("아직 공장이 없습니다."))
+	for i in mine:
+		var h := HBoxContainer.new()
+		var wait: bool = f["plants"].any(func(p): return p["city"] == id and p["ind"] == i and p["at"] > c.t)
+		var l := _label("%s · 계절 %s%s" % [c.iname(i), Corp.money(mine[i]), " (짓는 중)" if wait else ""], 15, UITheme.INK)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(l)
+		h.add_child(_button("팔기", _on_sell.bind(id, i), Vector2(64, 34)))
+		side.add_child(h)
+	var lv: int = f["branch"].get(id, 0)
+	side.add_child(_button("공장 짓기·늘리기", _on_build.bind(id), Vector2(0, 46)))
+	if lv < 3:
+		side.add_child(_button("지점 %s (%s)" % ["내기" if lv == 0 else "%d → %d단계" % [lv, lv + 1], Corp.money(c.branch_cost(id) * (lv + 1))], func(): _done(c.act_branch(id))))
+	else:
+		side.add_child(host._hint("지점이 가장 큽니다."))
+	side.add_child(_button("그룹으로 돌아가기", func(): _select("")))
+
+
+func _select(id: String) -> void:
+	selected = id
+	refresh()
+
+func _on_city(id: String) -> void:
+	if busy or c.city_def(id).get("closed", false):
+		return
+	Sfx.play("city")
+	_select(id)
+
+## 결재 결과를 알리고 새로 그린다.
+func _done(r: Dictionary, sfx: String = "stamp") -> void:
+	notice.text = Corp.josa(r["msg"])
+	notice.add_theme_color_override("font_color", UITheme.GOLD if r["ok"] else Color("f0a48f"))
+	Sfx.play(sfx if r["ok"] else "deny")
+	if r["ok"]:
+		c._log(r["msg"], "good")
+	refresh()
+	if not c.prompts.is_empty():
+		await _after()
+
+
+# ───────────── 공장과 사업 ─────────────
+func _on_build(city: String) -> void:
+	var f := c.firm()
+	var ids: Array = []
+	var labels: Array = []
+	for d in c.open_inds():
+		var id: String = d["id"]
+		var why := c.build_block(f, city, id)
+		var full := ""
+		if c.cap(f, id) > 0:
+			full = " · 지금 가동 %s" % _pct(f["sales"].get(id, 0.0) / c.cap(f, id))
+		var e := c.estate(city, id)
+		ids.append(id)
+		labels.append("%s · 한 단위 %s%s%s\n%s" % [c.iname(id), Corp.money(c.unit_cost(id, city)), " · " + e if e != "" else "", full, d["desc"] if why == "" else "[%s 열 수 있음]" % why])
+	var i: int = await host._pick_list("%s에 짓기" % c.city_def(city)["name"], "쓸 수 있는 돈 %s (자금 %s + 대출). 한 단위는 전국 시장의 %d%%를 만들 수 있습니다." % [Corp.money(c.means(f)), Corp.money(f["cash"]), roundi(Corp.UNIT * 100)], labels)
+	if i < 0:
+		return
+	var id: String = ids[i]
+	if c.build_block(f, city, id) != "":
+		_done(c.act_build(city, id, 1))
+		return
+	var cost := c.unit_cost(id, city)
+	var most := clampi(int(c.means(f) / cost), 1, 6)
+	var s: Array = host._slider(1, most, 1, 1, func(v): return "%d단위 · %s%s" % [v, Corp.money(cost * v), "" if cost * v <= f["cash"] else " (빚 %s)" % Corp.money(cost * v - f["cash"])])
+	if await host._wait(host._dialog("%s · %s" % [c.city_def(city)["name"], c.iname(id)], s[0], "짓는다", "취소")):
+		_done(c.act_build(city, id, int(s[1].value)))
+
+func _on_sell(city: String, id: String) -> void:
+	if await host._choose("설비 팔기", "%s의 %s 설비를 %s에 팝니다. 지은 값보다 쌉니다." % [c.city_def(city)["name"], c.iname(id), Corp.money(c.sell_price(c.firm(), city, id))], ["판다", "그만둔다"]) == 0:
+		_done(c.act_sell(city, id))
+
+func _on_business(id: String) -> void:
+	var f := c.firm()
+	var m: Dictionary = c.market.get(id, {"size": 0.0, "share": {}})
+	var t := "%s\n전국 시장 한 계절 %s · 매출 이익률 %.1f%% · 설비 유지비는 능력의 %d%%\n%s" % [c.ind(id)["desc"], Corp.money(m["size"]), c.margin(f, id) * 100, roundi(Corp.FIXED * 100), _shares(id)]
+	var i: int = await host._pick_list(c.iname(id), t, ["값 정하기 · 지금 %s" % Corp.PRICE[int(f["price"].get(id, 0))], "사장 세우기 · 지금 %s" % c.person(f["head"].get(id, "")).get("name", "없음"),
+		"외국 기술 들여오기 · %s" % Corp.money(c.tech_cost(id)), "출혈 경쟁 걸기 · 네 계절 동안 이익을 깎아 상대의 손님을 빼앗는다"])
+	match i:
+		0:
+			var j: int = await host._choose("값 정하기", "싸게 팔면 손님이 늘고 이익률이 6%p 줄어듭니다. 비싸게 팔면 그 반대입니다.", ["싸게", "보통", "비싸게"])
+			if j >= 0:
+				f["price"][id] = j - 1
+				c._market()
+				_done({"ok": true, "msg": "%s 값을 %s 매겼다." % [c.iname(id), Corp.PRICE[j - 1]]}, "market")
+		1:
+			await _pick_head(id)
+		2:
+			_done(c.act_tech(id))
+		3:
+			var rs := c.rivals().filter(func(r): return r["sales"].get(id, 0.0) > 0)
+			if rs.is_empty():
+				_done({"ok": false, "msg": "이 시장에는 겨룰 상대가 없다."})
+				return
+			var j: int = await host._pick_list("출혈 경쟁", "누구를 겨냥할까요? 상대가 맞불을 놓으면 둘 다 다칩니다.", rs.map(func(r): return "%s · 몫 %s%s" % [r["name"], _pct(m["share"].get(r["id"], 0.0)), " · 사돈" if c.in_laws(c.me, r["id"]) else ""]))
+			if j >= 0:
+				_done(c.act_war(rs[j]["id"], id), "horn")
+
+func _pick_head(id: String) -> void:
+	var f := c.firm()
+	var ps := c.staff(c.me).filter(func(p): return p["id"] != f["chair"])
+	ps.sort_custom(func(a, b): return a["s"][0] > b["s"][0])
+	var labels: Array = ps.map(func(p): return "%s (%d세, %s)%s\n%s" % [p["name"], c.age(p), "전문경영인" if p["pro"] else "가족", " · 지금 %s 사장" % c.iname(c.job(p)) if c.job(p) != "" else "", Corp.stat_line(p)])
+	labels.append("새 전문경영인을 모셔 온다 · 결재 1, %s" % Corp.money(c.hire_cost()))
+	labels.append("자리를 비운다")
+	var i: int = await host._pick_list("%s 사장" % c.iname(id), "사장의 경영은 이익률을, 안목은 기술을 올립니다. 사장이 없는 사업은 회장이 둘까지 직접 챙기고, 그보다 많으면 이익률이 5%p 깎입니다.", labels)
+	if i < 0:
+		return
+	if i < ps.size():
+		_done(c.act_head(id, ps[i]["id"]))
+	elif i == ps.size():
+		var r := c.act_hire()
+		_done(r)
+		if r["ok"]:
+			await _pick_head(id)
+	else:
+		_done(c.act_head(id, ""))
+
+func _shares(id: String) -> String:
+	var sh: Dictionary = c.market.get(id, {}).get("share", {})
+	var ks: Array = sh.keys()
+	ks.sort_custom(func(a, b): return sh[a] > sh[b])
+	var t := ""
+	var sum := 0.0
+	for k in ks:
+		sum += sh[k]
+		if c.firms[k]["alive"]:
+			t += "%s %s %s\n" % [_bar(sh[k], _hex(c.firm(k)["color"])), c.firm(k)["name"], _pct(sh[k])]
+	return t + "%s 중소기업과 외국 제품 %s" % [_bar(1.0 - sum, "8a8070"), _pct(1.0 - sum)]
+
+
+# ───────────── 위쪽 단추 ─────────────
+func _on_rivals() -> void:
+	if busy:
+		return
+	var rk := c.ranking()
+	var labels: Array = []
+	for i in rk.size():
+		var r: Dictionary = rk[i]
+		labels.append("%d위 %s%s · 기업 가치 %s · 빚 %s%s\n회장 %s · %s" % [i + 1, r["name"], " (우리)" if r["id"] == c.me else (" (사돈)" if c.in_laws(c.me, r["id"]) else ""), Corp.money(c.value(r)), Corp.money(c.debt(r)),
+			" · 자금난!" if r["distress"] > 0 else "", c.person(r["chair"])["name"], ", ".join(c.businesses(r).map(func(x): return c.iname(x)))])
+	var n := rk.size()
+	for s in c.sale:
+		labels.append("[매물] 무너진 %s의 %s 공장 · %s" % [s["from"], c.iname(s["ind"]), Corp.money(c.sale_price(s))])
+	var i: int = await host._pick_list("재계 순위", "기업을 누르면 그 사업을 사들이는 인수전을 걸 수 있습니다.", labels)
+	if i < 0:
+		return
+	if i >= n:
+		_done(c.act_buy_sale(i - n))
+		return
+	var r: Dictionary = rk[i]
+	if r["id"] == c.me:
+		_select("")
+		return
+	var bs := c.businesses(r)
+	var j: int = await host._pick_list(r["name"], "%s\n어느 사업을 노릴까요?" % r["desc"], bs.map(func(x): return "%s · 시장 몫 %s · 장부가 %s · 지난 계절 이익 %s" % [c.iname(x), _pct(c.market.get(x, {}).get("share", {}).get(r["id"], 0.0)), Corp.money(c.book_of(r, x)), Corp.money(r["gain"].get(x, 0.0))]))
+	if j < 0:
+		return
+	var why := c.bid_block(r["id"], bs[j])
+	if why != "":
+		_done({"ok": false, "msg": why})
+		return
+	var k: int = await host._pick_list("인수전 · %s %s" % [r["name"], c.iname(bs[j])], "쓸 수 있는 돈 %s. 거절당하면 여섯 계절 동안 다시 묻지 못합니다." % Corp.money(c.means(c.firm())),
+		range(3).map(func(lv): return "%s · %s · 성공 %s" % [Corp.BID[lv][1], Corp.money(c.bid_price(r["id"], bs[j], lv)), _pct(c.bid_chance(r["id"], bs[j], lv))]))
+	if k >= 0:
+		_done(c.act_bid(r["id"], bs[j], k), "horn")
+
+func _on_market() -> void:
+	if busy:
+		return
+	var t := "[color=#b9aa92]시장 크기는 한 계절, 품질 100이 그 시대의 표준입니다.[/color]\n"
+	for d in c.open_inds():
+		var id: String = d["id"]
+		var tag := " · 항구" if d.get("port", false) else ""
+		if d.get("license", false):
+			tag += " · 인가 받음" if c.firm()["lic"].get(id, false) else " · 인가 필요"
+		var trend := c.demand(id) / maxf(0.01, Corp.at(d["demand"], c.now() - 1.0)) - 1.0
+		t += "\n[font_size=18][color=#e8b64a]%s[/color][/font_size]  %s (한 해 %+d%%)%s%s\n%s\n" % [d["name"], Corp.money(c.demand(id)), roundi(trend * 100), tag,
+			" · 품질 %d" % roundi(c.rel(c.firm(), id) * 100) if c.cap(c.firm(), id, false) > 0 else "", _shares(id)]
+	for d in c.inds:
+		if c.year() < int(d["from"]) and int(d["from"]) - c.year() <= 5:
+			t += "\n[color=#b9aa92]%d년에 열릴 시장: %s. %s[/color]" % [int(d["from"]), d["name"], d["desc"]]
+	var r: RichTextLabel = host._text(t)
+	r.fit_content = false
+	r.custom_minimum_size = Vector2(640, 540)
+	await host._wait(host._dialog("시장", r, "닫기"))
+
+func _on_money() -> void:
+	if busy:
+		return
+	var f := c.firm()
+	var t := "자금 %s · 일반 빚 %s (이자 연 %.1f%%) · 정책금융 %s (연 %.1f%%)\n은행 한도 %s · 설비 장부가 %s · 자기 자본 %s\n기업 가치 %s · 가문 지분 %d%%\n최근 한 해 매출 %s, 이익 %s" % [Corp.money(f["cash"]), Corp.money(f["debt"]), c.rate() * 100, Corp.money(f["policy"]), minf(0.08, c.rate()) * 100,
+		Corp.money(c.limit(f)), Corp.money(c.book(f)), Corp.money(c.equity(f)), Corp.money(c.value(f)), roundi(f["stake"]), Corp.money(c.year_sales(f)), Corp.money(c.year_profit(f))]
+	var i: int = await host._pick_list("재무", t, ["빚을 갚는다", "돈을 빌린다", "연구비 · 지금 %s (매출의 %.1f%%)" % [Corp.RD[f["rd"]], Corp.RD_COST[f["rd"]] * 100], "임금 · 지금 %s" % Corp.WAGE[f["wage"]],
+		"주식을 판다 · 가문 지분 -12%%p, 약 %s (결재 1)" % Corp.money(c.value(f) * 0.15), "주식을 되산다 · 가문 지분 +5%%p, %s (결재 1)" % Corp.money(c.value(f) * 0.08)])
+	match i:
+		0, 1:
+			var most: float = minf(f["cash"], c.debt(f)) if i == 0 else c.limit(f) - c.debt(f)
+			if most <= 0.05:
+				_done({"ok": false, "msg": "갚을 빚이나 자금이 없다." if i == 0 else "은행이 더 빌려주지 않는다."})
+				return
+			var s: Array = host._slider(5, 100, 50, 5, func(v): return "%s" % Corp.money(most * v / 100.0))
+			if await host._wait(host._dialog("빚 갚기" if i == 0 else "돈 빌리기", s[0], "갚는다" if i == 0 else "빌린다", "취소")):
+				var v: float = most * s[1].value / 100.0
+				_done(c.act_repay(v) if i == 0 else c.act_borrow(v), "market")
+		2:
+			var j: int = await host._pick_list("연구비", "연구비는 모든 사업의 품질이 다가갈 자리를 정합니다. 아끼면 해마다 뒤처집니다.", range(4).map(func(k): return "%s · 매출의 %.1f%% · 품질이 %d 쪽으로 간다" % [Corp.RD[k], Corp.RD_COST[k] * 100, roundi(Corp.RD_GOAL[k] * 100)]))
+			if j >= 0:
+				f["rd"] = j
+				_done({"ok": true, "msg": "연구비를 '%s'(으)로 정했다." % Corp.RD[j]})
+		3:
+			var j: int = await host._choose("임금", "후하면 노사가 좋아지고 이익률이 2%p 줄어듭니다. 짜면 그 반대이고 파업이 일어나기 쉽습니다.", Corp.WAGE)
+			if j >= 0:
+				f["wage"] = j
+				_done({"ok": true, "msg": "임금을 '%s'(으)로 정했다." % Corp.WAGE[j]})
+		4:
+			_done(c.act_ipo(), "market")
+		5:
+			_done(c.act_buyback(), "market")
+
+func _on_gov() -> void:
+	if busy:
+		return
+	var f := c.firm()
+	var labels: Array = ["아는 얼굴 늘리기 · %s · 영향력이 오르고 유착이 4 쌓인다" % Corp.money(c.scale() * 0.4),
+		"정책금융 부탁하기 · %s · 성공 %s · 유착 6" % [Corp.money(c.policy_amount(f)), _pct(clampf(0.15 + f["infl"] / 100.0, 0, 0.9))], "장부 바로잡기 · 유착 -14, 영향력 -4"]
+	var acts: Array = [func(): return c.act_network_gov(), func(): return c.act_policy_loan(), func(): return c.act_clean()]
+	for d in c.open_inds():
+		if d.get("license", false) and not f["lic"].get(d["id"], false):
+			for lobby in [false, true]:
+				labels.append("%s 인가 · %s · %s · 성공 %s%s" % [d["name"], "뒷길로 부탁" if lobby else "공개 심사", Corp.money(c.license_cost(lobby)), _pct(c.license_chance(d["id"], lobby)), " · 유착 10" if lobby else ""])
+				acts.append(func(): return c.act_license(d["id"], lobby))
+	var i: int = await host._pick_list("정·관계", "영향력 %d · 유착 %d · 평판 %d\n유착이 25를 넘으면 해마다 검찰 수사를 받을 수 있고, 정권이 바뀌는 사건에서 크게 다칩니다." % [roundi(f["infl"]), roundi(f["dirt"]), roundi(f["rep"])], labels)
+	if i >= 0:
+		_done(acts[i].call())
+
+func _on_chronicle() -> void:
+	var t := ""
+	for i in range(c.chron.size() - 1, -1, -1):
+		var e: Dictionary = c.chron[i]
+		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]\n" % [e["d"], {"fork": "f0a48f", "turn": "e8b64a"}.get(e["k"], "f1e8d8"), e["t"]]
+	var r: RichTextLabel = host._text(t)
+	r.fit_content = false
+	r.custom_minimum_size = Vector2(620, 480)
+	await host._wait(host._dialog("연표 · %s" % c.firm()["name"], r, "닫기"))
+
+func _on_save() -> void:
+	if not busy:
+		_done({"ok": true, "msg": "저장했다."} if c.save_game() else {"ok": false, "msg": "저장하지 못했다."})
+
+func _on_leave() -> void:
+	if busy:
+		return
+	if await host._choose("처음으로", "저장하고 시작 화면으로 돌아갑니다.", ["돌아간다", "계속한다"]) == 0:
+		c.save_game()
+		close()
+
+func close() -> void:
+	map.queue_free()
+	host.map_view.set_process_unhandled_input(true)
+	host._show_title()
+	queue_free()
+
+
+# ───────────── 가문 ─────────────
+func _on_family() -> void:
+	if busy:
+		return
+	var f := c.firm()
+	var ps: Array = []
+	var roots := c.people.values().filter(func(p): return p["firm"] == c.me and not p["pro"] and (p["parent"] == "" or c.person(p["parent"])["firm"] != c.me))
+	var walk := func(self_fn: Callable, p: Dictionary, depth: int) -> void:
+		ps.append([p, depth])
+		for k in c.kids(p["id"]):
+			if k["firm"] == c.me:
+				self_fn.call(self_fn, k, depth + 1)
+	for r in roots:
+		walk.call(walk, r, 0)
+	var labels: Array = []
+	for x in ps:
+		var p: Dictionary = x[0]
+		var tag: Array = []
+		if p["id"] == f["chair"]:
+			tag.append("회장")
+		if p["id"] == f["heir"]:
+			tag.append("후계자")
+		if c.job(p) != "":
+			tag.append(c.iname(c.job(p)) + " 사장")
+		if p["spouse"] != "":
+			tag.append("배우자 " + p["spouse"] + (" (%s 가문)" % c.firm(p["kin_firm"])["name"] if p["kin_firm"] != "" else ""))
+		labels.append("%s%s %s %s%s%s" % ["　".repeat(x[1]), "└" if x[1] > 0 else "", p["name"], ("%d세" % c.age(p)) if p["alive"] else "† %d–%d" % [int(p["born"]), int(p["died"])],
+			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), "   우애 %d" % p["bond"] if p["id"] != f["chair"] else ""] if p["alive"] and c.age(p) >= 15 else ""])
+	labels.append("회장 자리를 물려준다 · 후계자가 서른을 넘어야 한다 (결재 1)")
+	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 우애가 낮은 형제는 대가 바뀔 때 사업을 들고 갈라설 수 있습니다.", labels)
+	if i < 0:
+		return
+	if i == ps.size():
+		_done(c.act_retire())
+		return
+	var p: Dictionary = ps[i][0]
+	if not p["alive"] or p["id"] == f["chair"]:
+		return
+	var opts: Array = ["후계자로 정한다", "경영 수업을 한다 · 능력과 우애가 오른다 (결재 1)", "사장 자리를 맡긴다"]
+	if p in c.singles(c.me):
+		opts.append("혼처를 찾는다 (결재 1)")
+	if c.age(p) < 12:
+		_done({"ok": false, "msg": "%s은(는) 아직 어리다." % p["name"]})
+		return
+	match await host._pick_list(p["name"], "%d세 · %s" % [c.age(p), Corp.stat_line(p)], opts):
+		0:
+			_done(c.act_heir(p["id"]))
+		1:
+			_done(c.act_mentor(p["id"]))
+		2:
+			if c.age(p) < Corp.ADULT:
+				_done({"ok": false, "msg": "스무 살이 되어야 일을 맡길 수 있다."})
+				return
+			var bs := c.businesses(f)
+			var j: int = await host._pick_list("어느 사업을 맡길까요?", Corp.stat_line(p), bs.map(func(b): return "%s · 지금 사장 %s" % [c.iname(b), c.person(f["head"].get(b, "")).get("name", "없음")]))
+			if j >= 0:
+				_done(c.act_head(bs[j], p["id"]))
+		3:
+			var ms := c.matches(p["id"])
+			var j: int = await host._pick_list("%s의 혼처" % p["name"], "사랑으로 맺으면 우애가 오르고, 집안을 보고 맺으면 회사에 힘이 됩니다.", ms.map(func(m): return "%s · %s" % [m["label"], m["desc"]]))
+			if j >= 0:
+				_done(c.act_marry(p["id"], ms[j]), "birth")
+
+
+# ───────────── 계절 넘기기와 일어난 일 ─────────────
+func _on_end(n: int) -> void:
+	if busy or c.over != "":
+		return
+	busy = true
+	notice.text = ""
+	Sfx.play("turn")
+	for i in n:
+		c.end_turn()
+		if c.over != "" or not c.prompts.is_empty() or not c.stories.is_empty() or c.firm()["distress"] > 0:
+			break
+	refresh()
+	busy = false
+	await _after()
+	if c.over == "":
+		c.save_game()
+
+func _after() -> void:
+	if busy:
+		return
+	busy = true
+	while not c.stories.is_empty() or not c.prompts.is_empty():
+		if not c.stories.is_empty():
+			var st: Dictionary = c.stories.pop_front()
+			await host._story_dialog({"id": st["id"], "title": st["title"], "date": st["date"], "lines": st["lines"].map(func(l): return {"who": "narr", "name": "", "text": Corp.josa(l)})})
+			continue
+		var p: Dictionary = c.prompts[0]
+		Sfx.play("fork")
+		var i := -1
+		while i < 0:   # 답해야 하는 일이라 닫아도 다시 묻는다
+			i = await host._choose(p["title"], Corp.josa(p["text"]), p["options"].map(func(o): return Corp.josa(o)))
+		var msg := Corp.josa(c.resolve(i))
+		c._market()
+		if msg != "":
+			c._log(msg)
+			await host._message(p["title"], msg)
+		refresh()
+	busy = false
+	refresh()
+	if c.over != "":
+		await _finish()
+
+func _finish() -> void:
+	var r := c.result()
+	var f := c.firm()
+	match c.over:
+		"bankrupt":
+			await host._message("부도", "%s, 돌아온 어음을 막지 못했습니다. %s의 간판이 내려갔습니다.\n%d대에 걸쳐 %d년을 이었습니다." % [c.date_str(), f["name"], c.gen, c.year() - c.start_year])
+		"line":
+			await host._message("대가 끊겼다", "%s, %s에는 뒤를 이을 사람이 남지 않았습니다.\n%d대에 걸쳐 %d년을 이었습니다." % [c.date_str(), f["name"], c.gen, c.year() - c.start_year])
+		_:
+			await host._message("새천년 · %s" % r["title"], "2000년이 저뭅니다. 폐허의 작은 가게에서 %d년.\n\n재계 순위 %d위 (%d곳 가운데)\n기업 가치 %s · 가문의 몫 %s\n%d대 회장 %s\n\n%s" % [c.end_year - c.start_year, r["rank"], r["of"], Corp.money(r["value"]), Corp.money(r["legacy"]), c.gen, c.person(f["chair"])["name"],
+				"\n".join(c.chron.filter(func(e): return e["k"] in ["turn", "fork"]).slice(-8).map(func(e): return "· %s %s" % [e["d"], e["t"]]))])
+	close()

@@ -1,0 +1,10 @@
+{
+ "id": "contemporary",
+ "name": "현대",
+ "start_year": 1953,
+ "end_year": 2000,
+ "turns_per_year": 4,
+ "seasons": ["봄", "여름", "가을", "겨울"],
+ "next_era": "",
+ "rules": {}
+}

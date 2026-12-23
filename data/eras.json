@@ -11,8 +11,8 @@
    "tagline": "1392년, 사대부의 나라 조선. 두 번의 왜란과 두 번의 호란, 그리고 개항의 물결."},
   {"id": "modern", "name": "근대", "dir": "era_modern", "years": "1876–1945", "status": "planned",
    "tagline": "개항과 제국, 국권을 되찾기 위한 싸움."},
-  {"id": "contemporary", "name": "현대", "dir": "era_contemporary", "years": "1945–2030", "status": "planned",
-   "tagline": "분단과 전쟁, 그리고 압축 성장."},
+  {"id": "contemporary", "name": "현대", "dir": "era_contemporary", "years": "1953–2000", "status": "ready", "kind": "corp",
+   "tagline": "1953년, 폐허 위의 작은 가게. 대를 이어 기업을 일으키십시오."},
   {"id": "future", "name": "미래", "dir": "era_future", "years": "2030–", "status": "planned",
    "tagline": "이어 온 판도 위에서 쓰는 가상의 내일."}
  ]

@@ -349,9 +349,13 @@ func _show_title(force_bg: String = "") -> void:
 	rule.color = Color("8a6a3a", 0.8) if ink_title else Color(GOLD, 0.6)
 	rule.custom_minimum_size = Vector2(0, 1)
 	v.add_child(rule)
+	# 현대는 나라가 아니라 기업이 주인공이라 규칙과 화면이 따로 있다 (corp_screen.gd)
+	var corp: bool = GameData.era_def(sel_era).get("kind", "") == "corp"
 	if GameData.era_id != sel_era:
 		GameData.load_era(sel_era)
-		_ensure_map()
+		if not corp:
+			_ensure_map()
+	map_view.visible = not corp
 	# 시대 고르기: 준비된 시대만 누를 수 있다
 	var era_row = HBoxContainer.new()
 	era_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -393,6 +397,7 @@ func _show_title(force_bg: String = "") -> void:
 				sel_mode = m[0]
 				_show_title(force_bg if force_bg != "" else bg_path))
 		mode_row.add_child(mb)
+	mode_row.visible = not corp
 	v.add_child(mode_row)
 	# 인물 규모: 핵심 / 표준 / 전체. 이 시대에 더 넣을 인물이 있을 때만 보인다
 	var counts: Dictionary = GameData.roster_counts()
@@ -439,6 +444,8 @@ func _show_title(force_bg: String = "") -> void:
 		if not f["playable"]:
 			continue
 		grid.add_child(_faction_card(f, Vector2(520, 80) if narrow else Vector2(403, 108)))
+	if corp:
+		CorpScreen.title_cards(self, grid)
 	if sel_mode == "life":
 		for sc in GameData.life_scenarios:
 			var sb = Button.new()
@@ -451,7 +458,7 @@ func _show_title(force_bg: String = "") -> void:
 			sb.pressed.connect(_start_life.bind(sc))
 			grid.add_child(sb)
 	var note = Label.new()
-	note.text = "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
+	note.text = "나오는 기업과 총수는 모두 가상입니다." if corp else "중국·일본·북방의 세력은 컴퓨터가 맡습니다."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.add_theme_color_override("font_color", Color("fff4d6"))
 	note.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03, 0.9))
@@ -472,7 +479,7 @@ func _show_title(force_bg: String = "") -> void:
 	sb2.offset_bottom = -20
 	sb2.pressed.connect(_on_sound)
 	title_screen.add_child(sb2)
-	if FileAccess.file_exists(Game.SAVE_PATH):
+	if FileAccess.file_exists(Game.SAVE_PATH) and not corp:
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"
 		lb.custom_minimum_size = Vector2(0, 44)
@@ -1456,6 +1463,8 @@ func _wait(d: AcceptDialog) -> bool:
 	var result = [false]
 	d.confirmed.connect(func(): result[0] = true)
 	await d.visibility_changed
+	# 확인 단추는 창을 먼저 숨기고 confirmed를 나중에 보내므로, 한 프레임 기다린 뒤에 결과를 본다
+	await get_tree().process_frame
 	d.queue_free()
 	return result[0]
 
@@ -1529,6 +1538,7 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -
 	d.popup_centered()
 	await d.visibility_changed
 	d.queue_free()
+	await get_tree().process_frame   # 닫힌 창이 자리를 비운 뒤에 다음 창을 띄운다
 	return picked[0]
 
 
@@ -1840,7 +1850,9 @@ func _era_end_dialog() -> void:
 			_enter_game()
 			await _show_stories()
 	else:
-		if not nxt.is_empty():
+		if nxt.get("kind", "") == "corp":
+			text += "\n\n다음 시대(%s)는 나라가 아니라 기업 가문의 이야기입니다. 시작 화면에서 새로 시작할 수 있고, 이 시대를 계속 이어 갈 수도 있습니다." % nxt["name"]
+		elif not nxt.is_empty():
 			text += "\n\n다음 시대(%s)는 아직 준비 중입니다. 이 시대를 계속 이어 갈 수 있습니다." % nxt["name"]
 		await _message("시대 결산 · %s" % era_name, text)
 
@@ -1946,6 +1958,7 @@ func _story_dialog(st: Dictionary) -> void:
 	d.popup_centered()
 	await d.visibility_changed
 	d.queue_free()
+	await get_tree().process_frame   # 닫힌 창이 자리를 비운 뒤에 다음 창을 띄운다
 
 
 func _on_diplomacy() -> void:
