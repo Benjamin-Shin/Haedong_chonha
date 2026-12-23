@@ -1,0 +1,87 @@
+{
+ "id": "modern",
+ "name": "근대",
+ "start_year": 1897,
+ "end_year": 1945,
+ "turns_per_year": 4,
+ "seasons": [
+  "봄",
+  "여름",
+  "가을",
+  "겨울"
+ ],
+ "end_conditions": [
+  "unify_peninsula",
+  "year_limit"
+ ],
+ "next_era": "contemporary",
+ "unify_label": "자주독립",
+ "goal_text": "한반도의 모든 성에 더해 간도(용정·훈춘)까지 한 나라가 쥐면 자주독립을 이룹니다. 실제 역사에서 대한제국은 1910년 나라를 빼앗겼습니다. 그 길을 가면 간도의 독립군으로 싸움을 이어 갑니다.",
+ "rules": {
+  "sea_trade": {
+   "_doc": "개항장: 제물포·부산·원산과 상하이·블라디보스토크",
+   "from": 1897,
+   "bonus": 0.1,
+   "hubs": {
+    "incheon": 0.4,
+    "geumgwan": 0.4,
+    "biyeol": 0.3,
+    "shanghai": 0.3,
+    "vladivostok": 0.2
+   }
+  },
+  "peace": [
+   {
+    "a": "wa",
+    "b": "*",
+    "until": 1945,
+    "_doc": "일본의 침략은 청일·러일전쟁, 을사늑약, 병합, 만주사변, 중일전쟁 같은 사건으로 일어난다. 플레이어가 먼저 치면 평화가 깨진다"
+   },
+   {
+    "a": "jurchen",
+    "b": "*",
+    "until": 1945,
+    "_doc": "청과 중화민국은 안의 혁명과 내전에 바빴다"
+   },
+   {
+    "a": "russia",
+    "b": "*",
+    "until": 1945,
+    "_doc": "러시아의 전쟁도 사건으로 일어난다"
+   },
+   {
+    "a": "mongol",
+    "b": "*",
+    "until": 1945
+   },
+   {
+    "a": "joseon",
+    "b": "*",
+    "until": 1945,
+    "_doc": "대한제국은 국경 밖으로 쳐 나가지 않았다. 플레이어는 이 평화를 깨고 싸울 수 있다"
+   }
+  ],
+  "tribute": [
+   {
+    "_doc": "을사늑약 뒤 통감부가 대한제국의 재정을 쥐었다. 병합으로 끝난다",
+    "payer": "joseon",
+    "to": "wa",
+    "gold": 300,
+    "food": 2000,
+    "from_facts": [
+     "eulsa"
+    ],
+    "end_facts": [
+     "annexed"
+    ]
+   }
+  ]
+ },
+ "carryover": {
+  "_doc": "앞 시대(조선) 세력 -> 이 시대 세력. 같은 id를 쓴다. 명이 살아 있으면 청(중국)으로 잇는다.",
+  "faction_map": {
+   "ming": "jurchen",
+   "minran": "joseon"
+  }
+ }
+}

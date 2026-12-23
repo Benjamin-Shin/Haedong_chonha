@@ -1,0 +1,248 @@
+{
+ "forks": [
+  {
+   "id": "eulsa_1905",
+   "year": 1905,
+   "season": 2,
+   "requires": {
+    "faction_alive": [
+     "joseon",
+     "wa"
+    ],
+    "no_facts": [
+     "annexed"
+    ]
+   },
+   "history": {
+    "label": "일본군이 둘러싼 궁궐에서 조약이 강요되다",
+    "effects": [
+     {
+      "type": "fact",
+      "name": "eulsa"
+     },
+     {
+      "type": "relation",
+      "a": "joseon",
+      "b": "wa",
+      "add": -30
+     },
+     {
+      "type": "loyalty",
+      "faction": "joseon",
+      "add": -10
+     }
+    ],
+    "chron": "을사늑약. 이토 히로부미가 군대로 궁궐을 둘러싸고 외교권을 빼앗다. 고종은 끝내 비준하지 않았다. 통감부가 서다."
+   },
+   "alts": [
+    {
+     "label": "조약을 거부하고 열강에 호소하며 싸운다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "joseon",
+       "b": "wa",
+       "add": -60
+      },
+      {
+       "type": "loyalty",
+       "faction": "joseon",
+       "add": 10
+      },
+      {
+       "type": "invasion",
+       "id": "eulsa_war_1906",
+       "attacker": "wa",
+       "target": "joseon",
+       "army": 60000,
+       "waves": 4,
+       "attrition": 0.8,
+       "train": 75,
+       "generals": [
+        "mj12",
+        "jw11"
+       ],
+       "script": "eulsa_war_1906",
+       "name": "일본의 침공",
+       "withdraw": false
+      }
+     ],
+     "chron": "대한제국이 조약을 끝내 거부하고 싸움을 택하다. 일본군이 밀려오다."
+    }
+   ],
+   "chooser": "joseon",
+   "ai_history_chance": 0.9,
+   "script": "eulsa_1905_intro"
+  },
+  {
+   "id": "gyeongsul_1910",
+   "year": 1910,
+   "season": 2,
+   "requires": {
+    "faction_alive": [
+     "joseon",
+     "wa"
+    ],
+    "facts": [
+     "eulsa"
+    ],
+    "no_facts": [
+     "annexed"
+    ]
+   },
+   "history": {
+    "label": "나라를 빼앗기고 간도에서 싸움을 잇는다",
+    "effects": [
+     {
+      "type": "fact",
+      "name": "annexed"
+     },
+     {
+      "type": "cede",
+      "cities": [
+       "yongjeong"
+      ],
+      "from": "jurchen",
+      "to": "joseon"
+     },
+     {
+      "type": "capital",
+      "faction": "joseon",
+      "city": "yongjeong"
+     },
+     {
+      "type": "cede",
+      "cities": [
+       "hanseong",
+       "songak",
+       "pyeongyang",
+       "seorabeol",
+       "ganghwa",
+       "geumgwan",
+       "tongyeong",
+       "dalgubeol",
+       "gangju",
+       "sabeol",
+       "seowon",
+       "ungju",
+       "wansan",
+       "goryong",
+       "mujin",
+       "cheonghae",
+       "jindo",
+       "tamna",
+       "gugwon",
+       "bugwon",
+       "cheorwon",
+       "haseulla",
+       "usan",
+       "biyeol",
+       "ssangseong",
+       "namgyeong",
+       "gilju",
+       "guju",
+       "heunghwa",
+       "suwon",
+       "incheon",
+       "haeju",
+       "hwangju",
+       "anju",
+       "hongju",
+       "andong",
+       "gimhae",
+       "ulsan",
+       "suncheon",
+       "gwangju",
+       "samcheok",
+       "bukcheong",
+       "gyeongseong",
+       "gangye",
+       "hoeryeong"
+      ],
+      "from": "joseon",
+      "to": "wa"
+     },
+     {
+      "type": "move_people",
+      "people": [
+       "md10",
+       "md11",
+       "md12",
+       "md13",
+       "md14",
+       "md15",
+       "js104"
+      ],
+      "to": "wa"
+     },
+     {
+      "type": "move_people",
+      "people": [
+       "js28",
+       "md01",
+       "md03"
+      ],
+      "to": "wa"
+     },
+     {
+      "type": "loyalty",
+      "faction": "wa",
+      "add": -10
+     }
+    ],
+    "chron": "경술국치. 데라우치 통감과 이완용이 병합 조약에 서명하다. 대한제국이 일본에 병합되다. 나라를 잃은 이들이 간도와 연해주로 건너가 독립군을 일으키다."
+   },
+   "alts": [
+    {
+     "label": "조약을 거부하고 전쟁으로 맞선다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "joseon",
+       "b": "wa",
+       "add": -60
+      },
+      {
+       "type": "loyalty",
+       "faction": "joseon",
+       "add": 15
+      },
+      {
+       "type": "invasion",
+       "id": "gyeongsul_war_1910",
+       "attacker": "wa",
+       "target": "joseon",
+       "army": 100000,
+       "waves": 5,
+       "attrition": 0.8,
+       "train": 75,
+       "generals": [
+        "mj11",
+        "mj12"
+       ],
+       "script": "gyeongsul_war_1910",
+       "name": "일본의 병합 전쟁",
+       "withdraw": false
+      }
+     ],
+     "chron": "대한제국이 병합 조약을 거부하고 전쟁으로 맞서다."
+    }
+   ],
+   "chooser": "joseon",
+   "ai_history_chance": 0.95,
+   "script": "gyeongsul_1910_intro"
+  }
+ ],
+ "checkpoints": [
+  {
+   "year": 1920,
+   "text_if": "alive:joseon",
+   "text": "1920년, 나라를 되찾으려는 싸움이 이어지고 있다."
+  },
+  {
+   "year": 1940,
+   "text_if": "alive:joseon",
+   "text": "1940년, 일본이 중국과 전쟁 중이다. 광복의 날이 멀지 않았다."
+  }
+ ]
+}
