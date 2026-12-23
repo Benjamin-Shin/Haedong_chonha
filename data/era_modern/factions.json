@@ -1,0 +1,175 @@
+{
+ "factions": [
+  {
+   "id": "joseon",
+   "name": "대한제국",
+   "color": "#3b6ea5",
+   "aggression": 0.1,
+   "capital": "hanseong",
+   "gold": 2500,
+   "food": 20000,
+   "playable": true,
+   "difficulty": "매우 어려움",
+   "emblem": "goguryeo",
+   "desc": "1897년 고종이 황제에 올라 세운 나라. 일본·청·러시아가 한반도를 두고 다툰다. 실제 역사에서는 1910년 나라를 빼앗겼고, 독립군과 임시정부가 국권을 되찾으려 싸웠다.",
+   "playable_eras": [
+    "modern"
+   ],
+   "spawn_only": false
+  },
+  {
+   "id": "wa",
+   "name": "일본",
+   "color": "#d8679b",
+   "aggression": 0.05,
+   "capital": "tokyo",
+   "gold": 8000,
+   "food": 60000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "external": true,
+   "desc": "메이지 유신으로 근대 국가가 된 일본. 청일·러일전쟁에서 이기고 한반도와 만주로 나아간다.",
+   "hinterland": [
+    {
+     "from": 1897,
+     "troops": 6000,
+     "gold": 800,
+     "food": 6000,
+     "cap": 200000
+    },
+    {
+     "from": 1931,
+     "troops": 10000,
+     "gold": 1200,
+     "food": 8000,
+     "cap": 300000
+    },
+    {
+     "from": 1944,
+     "troops": 3000,
+     "gold": 200,
+     "food": 2000,
+     "cap": 200000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "jurchen",
+   "name": "청",
+   "color": "#c9a227",
+   "aggression": 0.05,
+   "capital": "youju",
+   "gold": 4000,
+   "food": 40000,
+   "playable": false,
+   "difficulty": "보통",
+   "external": true,
+   "emblem": "china_tang",
+   "desc": "저물어 가는 청. 1912년 신해혁명으로 중화민국이 된다.",
+   "hinterland": [
+    {
+     "from": 1897,
+     "troops": 3000,
+     "gold": 300,
+     "food": 3000,
+     "cap": 80000
+    },
+    {
+     "from": 1928,
+     "troops": 5000,
+     "gold": 500,
+     "food": 5000,
+     "cap": 120000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "russia",
+   "name": "러시아",
+   "color": "#8a4a4a",
+   "aggression": 0.05,
+   "capital": "vladivostok",
+   "gold": 3000,
+   "food": 20000,
+   "playable": false,
+   "difficulty": "보통",
+   "external": true,
+   "desc": "시베리아 철도로 동쪽 바다에 이른 러시아 제국. 1917년 혁명으로 소비에트가 된다.",
+   "hinterland": [
+    {
+     "from": 1897,
+     "troops": 3000,
+     "gold": 300,
+     "food": 3000,
+     "cap": 60000
+    },
+    {
+     "from": 1945,
+     "troops": 20000,
+     "gold": 1000,
+     "food": 10000,
+     "cap": 300000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "mongol",
+   "name": "몽골",
+   "color": "#4a6fa5",
+   "aggression": 0.05,
+   "capital": "",
+   "gold": 500,
+   "food": 4000,
+   "playable": false,
+   "difficulty": "보통",
+   "spawn_only": true,
+   "emblem": "turk",
+   "desc": "1911년 청에서 떨어져 나온 몽골.",
+   "playable_eras": []
+  }
+ ],
+ "relations": [
+  {
+   "a": "joseon",
+   "b": "wa",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "joseon",
+   "b": "jurchen",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "joseon",
+   "b": "russia",
+   "value": 10,
+   "allied": false
+  },
+  {
+   "a": "wa",
+   "b": "russia",
+   "value": -30,
+   "allied": false
+  },
+  {
+   "a": "wa",
+   "b": "jurchen",
+   "value": -20,
+   "allied": false
+  },
+  {
+   "a": "jurchen",
+   "b": "russia",
+   "value": 0,
+   "allied": false
+  }
+ ]
+}

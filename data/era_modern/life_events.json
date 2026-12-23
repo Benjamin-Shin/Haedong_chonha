@@ -1,0 +1,526 @@
+{
+ "_doc": "인물의 일생: 실존 인물의 생애 사건과 시작점. docs/clan_mode.md의 '생애 사건' 참고.",
+ "scenarios": [
+  {
+   "person": "md33",
+   "clan": "sunheung_an",
+   "year": 1905,
+   "title": "안중근, 대한의군 참모중장",
+   "desc": "1909년 하얼빈. 방아쇠를 당길까."
+  },
+  {
+   "person": "md50",
+   "clan": "gyeongju_lee",
+   "year": 1906,
+   "title": "이회영, 여섯 형제",
+   "desc": "1910년 나라가 망했다. 전 재산을 팔아 만주로 갈까."
+  },
+  {
+   "person": "md57",
+   "clan": "namyang_hong",
+   "year": 1912,
+   "title": "홍범도, 날으는 장군",
+   "desc": "1920년 봉오동. 독립군의 첫 승리를 거둘 수 있을까."
+  },
+  {
+   "person": "md56",
+   "clan": "andong_kim",
+   "year": 1912,
+   "title": "김좌진, 북로군정서",
+   "desc": "1920년 청산리. 2만 대군과 맞설까."
+  },
+  {
+   "person": "md43",
+   "clan": "goheung_ryu",
+   "year": 1916,
+   "title": "유관순, 아우내의 함성",
+   "desc": "1919년 아우내 장터. 태극기를 들까."
+  },
+  {
+   "person": "md80",
+   "clan": "papyeong_yun",
+   "year": 1928,
+   "title": "윤봉길, 훙커우 공원",
+   "desc": "1932년 상하이. 장부가 집을 나가면 살아 돌아오지 않는다."
+  },
+  {
+   "person": "md71",
+   "clan": "andong_kim",
+   "year": 1919,
+   "title": "김구, 백범일지",
+   "desc": "임시정부를 지키고 광복군을 세운다. 1945년, 광복군이 먼저 들어갈 수 있을까."
+  }
+ ],
+ "events": [
+  {
+   "id": "myh_1905",
+   "year": 1905,
+   "season": 3,
+   "person": "js108",
+   "title": "민영환, 을사늑약",
+   "desc": "일본이 군대로 궁궐을 둘러싸고 외교권을 빼앗는 조약을 강요했다. 대신들과 함께 조약 무효를 상소했으나 일본 헌병에게 끌려 나왔다.",
+   "requires": {
+    "in": {
+     "js108": "joseon"
+    },
+    "facts": [
+     "eulsa"
+    ]
+   },
+   "history": {
+    "label": "2천만 동포에게 글을 남기고 목숨으로 항거한다",
+    "chron": "민영환이 '죽어도 죽지 않는다'는 유서를 남기고 자결하다. 그 자리에 대나무가 돋았다는 이야기가 퍼지다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "js108"
+      ],
+      "why": "을사늑약에 항거해 자결했다"
+     },
+     {
+      "type": "loyalty",
+      "faction": "joseon",
+      "add": 8
+     }
+    ],
+    "facts": [
+     "myh_martyr"
+    ]
+   },
+   "alts": [
+    {
+     "label": "살아서 나라를 되찾는 싸움을 이끈다",
+     "chron": "민영환이 살아남아 재산을 내어 의병과 학교를 돕다.",
+     "effects": [
+      {
+       "type": "live_on",
+       "person": "js108",
+       "to": 1930
+      },
+      {
+       "type": "gain",
+       "person": "js108",
+       "infl": 20
+      }
+     ],
+     "facts": [
+      "myh_lives"
+     ]
+    }
+   ],
+   "lost": "을사늑약이 없어, 민영환의 자결은 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "ajg_1909",
+   "year": 1909,
+   "season": 3,
+   "person": "md33",
+   "title": "안중근, 하얼빈",
+   "desc": "연해주에서 의병을 이끌던 안중근은 동지들과 손가락을 끊어 맹세했다(단지동맹). 이토 히로부미가 러시아 재무장관을 만나러 하얼빈에 온다.",
+   "requires": {
+    "in": {
+     "md33": "joseon"
+    },
+    "alive": [
+     "jw11"
+    ]
+   },
+   "history": {
+    "label": "하얼빈역에서 이토 히로부미를 쏜다",
+    "chron": "안중근이 하얼빈역에서 이토 히로부미를 쏘고 '코레아 우라(대한 만세)'를 외치다. 이듬해 뤼순 감옥에서 순국하다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "jw11"
+      ],
+      "why": "하얼빈역에서 안중근에게 저격당했다"
+     },
+     {
+      "type": "gain",
+      "person": "md33",
+      "fame": 80
+     },
+     {
+      "type": "loyalty",
+      "faction": "joseon",
+      "add": 5
+     }
+    ],
+    "facts": [
+     "ajg_harbin"
+    ]
+   },
+   "alts": [
+    {
+     "label": "연해주에서 의병을 길러 때를 기다린다",
+     "chron": "안중근이 거사를 미루고 연해주에서 의병을 기르다.",
+     "effects": [
+      {
+       "type": "live_on",
+       "person": "md33",
+       "to": 1940
+      },
+      {
+       "type": "gain",
+       "person": "md33",
+       "infl": 20
+      }
+     ],
+     "facts": [
+      "ajg_wait"
+     ]
+    }
+   ],
+   "lost": "안중근이 세상에 없어, 하얼빈 의거는 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "lhy_1910",
+   "year": 1910,
+   "season": 3,
+   "person": "md50",
+   "title": "이회영, 여섯 형제의 망명",
+   "desc": "나라가 망했다. 이회영의 집안은 이항복 이래 열 명의 정승을 낸 명문이다. 여섯 형제가 가진 땅과 집을 팔면 지금 돈으로 수백억이 된다.",
+   "requires": {
+    "in": {
+     "md50": "joseon"
+    }
+   },
+   "history": {
+    "label": "전 재산을 팔아 만주로 건너가 무관학교를 세운다",
+    "chron": "이회영 여섯 형제와 식솔 60명이 압록강을 건너다. 서간도 삼원보에 신흥무관학교를 세워 독립군 3,500명을 길러 내다.",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "joseon",
+      "add": 1500
+     },
+     {
+      "type": "gain",
+      "person": "md50",
+      "fame": 60,
+      "infl": 30
+     },
+     {
+      "type": "gain",
+      "person": "md51",
+      "fame": 20
+     }
+    ],
+    "facts": [
+     "sinheung"
+    ]
+   },
+   "alts": [
+    {
+     "label": "서울에 남아 집안을 지킨다",
+     "chron": "이회영 형제가 서울에 남아 집안을 지키다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "md50",
+       "gold": 600
+      }
+     ],
+     "facts": [
+      "lhy_stay"
+     ]
+    }
+   ],
+   "lost": "이회영이 세상에 없어, 여섯 형제의 망명은 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "ygs_1919",
+   "year": 1919,
+   "season": 1,
+   "person": "md43",
+   "title": "유관순, 아우내 장터",
+   "desc": "서울에서 만세 시위에 나섰다가 학교가 문을 닫았다. 독립선언서를 품고 고향 천안으로 내려왔다. 4월 1일은 아우내 장날이다.",
+   "requires": {
+    "in": {
+     "md43": "joseon"
+    },
+    "facts": [
+     "march_first"
+    ]
+   },
+   "history": {
+    "label": "장터에서 태극기를 나누고 만세를 이끈다",
+    "chron": "유관순이 아우내 장터에서 3천 명과 만세를 부르다. 일본 헌병의 총에 부모를 잃고, 이듬해 서대문형무소에서 순국하다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "md43"
+      ],
+      "why": "서대문형무소에서 고문 끝에 순국했다"
+     },
+     {
+      "type": "loyalty",
+      "faction": "wa",
+      "add": -5
+     }
+    ],
+    "facts": [
+     "ygs_aunae"
+    ]
+   },
+   "alts": [
+    {
+     "label": "몸을 피해 다음 날을 기약한다",
+     "chron": "유관순이 몸을 피해 살아남아 독립운동을 이어 가다.",
+     "effects": [
+      {
+       "type": "live_on",
+       "person": "md43",
+       "to": 1970
+      }
+     ],
+     "facts": [
+      "ygs_lives"
+     ]
+    }
+   ],
+   "lost": "유관순이 세상에 없어, 아우내 만세는 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "hbd_1920",
+   "year": 1920,
+   "season": 1,
+   "person": "md57",
+   "title": "홍범도, 봉오동",
+   "desc": "독립군이 두만강을 건너 일본군 초소를 쳤다. 일본군 월강추격대대가 뒤쫓아 간도로 들어온다. 봉오동은 골짜기가 깊다.",
+   "requires": {
+    "in": {
+     "md57": "joseon"
+    },
+    "facts": [
+     "annexed"
+    ]
+   },
+   "history": {
+    "label": "골짜기에 매복해 적을 끌어들인다",
+    "chron": "홍범도의 대한독립군이 봉오동 골짜기에서 일본군을 크게 무찌르다. 독립군 최초의 큰 승리다.",
+    "effects": [
+     {
+      "type": "gain",
+      "person": "md57",
+      "merit": 60,
+      "fame": 60
+     },
+     {
+      "type": "gold",
+      "faction": "joseon",
+      "add": 300
+     }
+    ],
+    "facts": [
+     "bongodong"
+    ]
+   },
+   "alts": [
+    {
+     "label": "싸움을 피해 북쪽으로 물러난다",
+     "chron": "홍범도가 싸움을 피해 밀산으로 물러나다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "md57",
+       "merit": -10
+      }
+     ],
+     "facts": [
+      "hbd_retreat"
+     ]
+    }
+   ],
+   "lost": "홍범도가 세상에 없어, 봉오동 전투는 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "kjj_1920",
+   "year": 1920,
+   "season": 3,
+   "person": "md56",
+   "title": "김좌진, 청산리",
+   "desc": "봉오동에서 진 일본군이 2만 대군으로 간도를 친다. 북로군정서는 백두산 쪽으로 옮겨 가는 길이다. 홍범도의 연합 부대도 근처에 있다.",
+   "requires": {
+    "in": {
+     "md56": "joseon"
+    },
+    "facts": [
+     "annexed"
+    ]
+   },
+   "history": {
+    "label": "청산리 백운평에서 맞선다",
+    "chron": "김좌진의 북로군정서와 홍범도의 연합 부대가 청산리에서 엿새 동안 열 차례 싸워 일본군을 크게 무찌르다.",
+    "effects": [
+     {
+      "type": "gain",
+      "person": "md56",
+      "merit": 80,
+      "fame": 70
+     },
+     {
+      "type": "gain",
+      "person": "md58",
+      "merit": 30
+     },
+     {
+      "type": "gold",
+      "faction": "joseon",
+      "add": 400
+     }
+    ],
+    "facts": [
+     "cheongsanri"
+    ]
+   },
+   "alts": [
+    {
+     "label": "싸움을 피해 밀산으로 간다",
+     "chron": "김좌진이 싸움을 피해 밀산으로 물러나다.",
+     "effects": [
+      {
+       "type": "gain",
+       "person": "md56",
+       "merit": -10
+      }
+     ],
+     "facts": [
+      "kjj_retreat"
+     ]
+    }
+   ],
+   "lost": "김좌진이 세상에 없어, 청산리 전투는 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "ybg_1932",
+   "year": 1932,
+   "season": 1,
+   "person": "md80",
+   "title": "윤봉길, 훙커우 공원",
+   "desc": "일본군이 상하이를 치고 들어왔다. 4월 29일 훙커우 공원에서 일왕의 생일과 상하이 점령을 기념하는 식이 열린다. 김구가 도시락 폭탄과 물통 폭탄을 건넨다.",
+   "requires": {
+    "in": {
+     "md80": "joseon"
+    },
+    "facts": [
+     "annexed"
+    ]
+   },
+   "history": {
+    "label": "식장에 물통 폭탄을 던진다",
+    "chron": "윤봉길이 훙커우 공원 식장에 폭탄을 던져 시라카와 대장 등을 쓰러뜨리다. 장제스가 '중국의 백만 대군도 못 한 일을 한 청년이 해냈다'며 임시정부를 돕다.",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "mj16"
+      ],
+      "why": "훙커우 공원 의거 때 크게 다쳐 죽었다"
+     },
+     {
+      "type": "kill_people",
+      "people": [
+       "md80"
+      ],
+      "why": "가나자와에서 총살형으로 순국했다"
+     },
+     {
+      "type": "relation",
+      "a": "joseon",
+      "b": "jurchen",
+      "add": 50
+     },
+     {
+      "type": "gold",
+      "faction": "joseon",
+      "add": 1000
+     }
+    ],
+    "facts": [
+     "hongkou"
+    ]
+   },
+   "alts": [
+    {
+     "label": "거사를 미루고 한인애국단에서 때를 기다린다",
+     "chron": "윤봉길이 거사를 미루다.",
+     "effects": [
+      {
+       "type": "live_on",
+       "person": "md80",
+       "to": 1970
+      }
+     ],
+     "facts": [
+      "ybg_wait"
+     ]
+    }
+   ],
+   "lost": "윤봉길이 세상에 없어, 훙커우 공원 의거는 없었다.",
+   "ai_history_chance": 0.9
+  },
+  {
+   "id": "kimgu_1945",
+   "year": 1945,
+   "season": 1,
+   "person": "md71",
+   "title": "김구, 국내 진공 작전",
+   "desc": "한국광복군이 미국 전략정보국(OSS)과 함께 특수 훈련을 마쳤다. 8월 20일 국내로 들어가 일본군을 칠 계획이다. 그런데 일본의 항복이 머지않았다는 소식이 들린다.",
+   "requires": {
+    "in": {
+     "md71": "joseon"
+    },
+    "facts": [
+     "gwangbokgun"
+    ]
+   },
+   "history": {
+    "label": "항복 소식을 듣고 땅을 치며 통탄한다",
+    "chron": "김구가 '왜적이 항복한다 하니 기쁜 소식이라기보다 하늘이 무너지는 듯한 일'이라 백범일지에 쓰다. 광복군의 국내 진공은 이루어지지 못하다.",
+    "effects": [],
+    "facts": [
+     "kimgu_lament"
+    ]
+   },
+   "alts": [
+    {
+     "label": "항복 전에 광복군을 이끌고 국내로 들어간다",
+     "chron": "김구의 한국광복군이 일본의 항복 전에 국내로 들어가 싸우다. 연합국이 대한민국 임시정부를 교전 상대로 인정하다.",
+     "effects": [
+      {
+       "type": "cede",
+       "cities": [
+        "hanseong",
+        "incheon",
+        "suwon"
+       ],
+       "from": "wa",
+       "to": "joseon"
+      },
+      {
+       "type": "gain",
+       "person": "md71",
+       "fame": 60,
+       "infl": 40
+      }
+     ],
+     "facts": [
+      "gwangbok_entry"
+     ]
+    }
+   ],
+   "lost": "김구가 세상에 없어, 국내 진공 작전은 없었다.",
+   "ai_history_chance": 0.9
+  }
+ ]
+}
