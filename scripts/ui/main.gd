@@ -438,10 +438,7 @@ func _show_title(force_bg: String = "") -> void:
 	for f in (GameData.factions if sel_mode != "life" else []):
 		if not f["playable"]:
 			continue
-		var card = _faction_card(f)
-		if narrow:
-			card.custom_minimum_size = Vector2(520, 80)
-		grid.add_child(card)
+		grid.add_child(_faction_card(f, Vector2(520, 80) if narrow else Vector2(403, 108)))
 	if sel_mode == "life":
 		for sc in GameData.life_scenarios:
 			var sb = Button.new()
@@ -449,6 +446,7 @@ func _show_title(force_bg: String = "") -> void:
 			sb.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			sb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			sb.custom_minimum_size = Vector2(520 if narrow else 380, 84)
+			sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			sb.add_theme_font_size_override("font_size", 15)
 			sb.pressed.connect(_start_life.bind(sc))
 			grid.add_child(sb)
@@ -487,10 +485,11 @@ func _show_title(force_bg: String = "") -> void:
 
 
 ## 시작 화면의 세력 카드: 문장, 이름, 난이도, 소개.
-func _faction_card(f: Dictionary) -> Button:
+func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	var col = Color(f["color"])
 	var b = Button.new()
-	b.custom_minimum_size = Vector2(403, 108)
+	b.custom_minimum_size = min_size
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var n = UITheme.box(Color(0.08, 0.06, 0.045, 0.88), Color("4a3a28"), 1, 4, 12)
 	n.border_width_left = 5
 	n.border_color = col.darkened(0.1)
@@ -504,7 +503,7 @@ func _faction_card(f: Dictionary) -> Button:
 	b.pressed.connect(_start.bind(f["id"]))
 	var row = HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 14; row.offset_right = -12; row.offset_top = 10; row.offset_bottom = -10
+	row.offset_left = 14; row.offset_right = -12; row.offset_top = 8; row.offset_bottom = -8
 	row.add_theme_constant_override("separation", 14)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(row)
@@ -537,6 +536,8 @@ func _faction_card(f: Dictionary) -> Button:
 	ds.add_theme_color_override("font_color", Color("d8cab0"))
 	ds.add_theme_font_size_override("font_size", 15)
 	tv.add_child(ds)
+	# 소개가 두세 줄이면 카드도 그만큼 길어진다 (단추는 안에 든 것의 높이를 스스로 따르지 않는다)
+	row.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(min_size.y, row.get_combined_minimum_size().y + 16.0))
 	return b
 
 
