@@ -853,6 +853,8 @@ func _refresh_side() -> void:
 		side_low.add_child(_section("재야 %d명" % fr.size()))
 		_add_cards(fr, cid)
 	if not mine:
+		if c["f"] == Game.player:
+			side_box.add_child(_hint("이 성에는 명령을 내릴 수 없습니다. 주인공이 왕이거나 이 성의 성주일 때만 징병 같은 명령을 내립니다."))
 		return
 	var can: bool = c["used"] < Game.max_act(c) and not busy
 	var F: Dictionary = Game.purse(c)
@@ -863,7 +865,10 @@ func _refresh_side() -> void:
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
 	_cmd("%s\n금 100" % ("울타리" if GameData.is_village(c["id"]) else "성벽"), can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
-	_cmd("징병\n천 명 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
+	var block: Array = Game.recruit_block(c)
+	if not block.is_empty():
+		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
+	_cmd("징병\n" + ("천 명 금 100" if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
 	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
@@ -1372,9 +1377,10 @@ func _gen_card(g: Dictionary) -> Control:
 	return p
 
 
-func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "") -> void:
+func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "", tip: String = "") -> void:
 	var b = Button.new()
 	b.text = label
+	b.tooltip_text = tip
 	b.icon = Art.icon(icon_name) if icon_name != "" else null
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_constant_override("icon_max_width", 26)
