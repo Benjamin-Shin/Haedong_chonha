@@ -1111,9 +1111,11 @@ func _hero_panel() -> void:
 		b.pressed.connect(func():
 			var msg: String = Game.hero_act(aid)
 			Sfx.hero(aid)
-			if aid == "usurp" or aid == "child":
-				await _message("주인공의 선택", msg)
 			Game.follow_line()
+			# 자리가 바뀐 일(간언하다 밀려남, 외직, 찬탈)은 사건 화면이 결과까지 알린다
+			var told: bool = await _show_posting()
+			if not told and aid in ["usurp", "child"]:
+				await _message("주인공의 선택", msg)
 			if Game.over:
 				await _after_events()
 			_refresh())
@@ -1659,6 +1661,7 @@ func _move_dialog(src_id: String, dst_id: String) -> void:
 		var gids: Array = checks.filter(func(cb): return cb.button_pressed).map(func(cb): return cb.get_meta("gid"))
 		if int(sl[1].value) > 0 or not gids.is_empty():
 			_do(Game.cmd_move(src, dst, int(sl[1].value), gids), "march")
+			await _show_posting()
 
 
 ## 플레이어가 낀 싸움이 벌어졌다 (공격이든 수비든 여기서 멈춰 기다린다).
@@ -1791,6 +1794,7 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts)
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
+	await _show_posting()
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
 	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
@@ -1812,7 +1816,8 @@ func _recall_dialog() -> void:
 	var opts: Array = Court.options(Game)
 	var i = await _choose(l[0], l[1], opts.map(func(o): return o[1]))
 	var msg: String = Court.answer(Game, opts[i][0] if i >= 0 else "stay")
-	if msg != "":
+	var told: bool = await _show_posting()
+	if msg != "" and not told:
 		await _message("왕의 부름", msg)
 
 
@@ -1839,6 +1844,7 @@ func _era_end_dialog() -> void:
 			_ensure_map()
 			_enter_game()
 			await _show_stories()
+			await _show_posting()
 	else:
 		if not nxt.is_empty():
 			text += "\n\n다음 시대(%s)는 아직 준비 중입니다. 이 시대를 계속 이어 갈 수 있습니다." % nxt["name"]
@@ -1851,6 +1857,15 @@ func _show_stories() -> void:
 	while not Game.stories.is_empty():
 		var st: Dictionary = Game.stories.pop_front()
 		await _story_dialog(st)
+
+
+## 주인공의 벼슬, 맡은 성, 머무는 성이 바뀌었으면 사건 화면으로 알린다. 보여 주었으면 true.
+func _show_posting() -> bool:
+	var st: Dictionary = Posting.take(Game)
+	if st.is_empty() or Game.over:
+		return false
+	await _story_dialog(st)
+	return true
 
 
 func _story_dialog(st: Dictionary) -> void:
@@ -1878,6 +1893,7 @@ func _story_dialog(st: Dictionary) -> void:
 	body.fit_content = true
 	body.custom_minimum_size = Vector2(580, 150)
 	body.add_theme_font_size_override("normal_font_size", 18)
+	body.add_theme_font_size_override("bold_font_size", 18)
 	col.add_child(body)
 	var page = Label.new()
 	page.add_theme_color_override("font_color", MUTE)
@@ -1929,7 +1945,7 @@ func _story_dialog(st: Dictionary) -> void:
 		pic.visible = not narr
 		if not narr:
 			pic.texture = load(l["portrait"])
-		body.text = ("[i]%s[/i]" if narr else "“%s”") % l["text"]
+		body.text = l["text"] if l.get("plain", false) else ("[i]%s[/i]" if narr else "“%s”") % l["text"]
 		page.text = "%d / %d" % [idx[0] + 1, lines.size()]
 		d.ok_button_text = "닫기" if idx[0] == lines.size() - 1 else "다음 ▶"
 	show_line.call()

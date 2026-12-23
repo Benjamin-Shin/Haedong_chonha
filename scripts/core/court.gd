@@ -93,9 +93,14 @@ static func promote(game, g: Dictionary) -> void:
 	g["off"] = off + 1
 	g["infl"] = mini(100, g["infl"] + 5)
 	if g["id"] == game.hero:
+		var from: String = g["c"]
 		if g["off"] >= 3:
 			g["c"] = game.capital(g["f"])
 		var post := Offices.post(game, g)
+		var why := "공이 쌓여 %s에 올랐다." % Offices.court_post(g["f"], Offices.track(g), g["off"], game.year())
+		if g["c"] != from:
+			why += " 도읍에서 일하는 자리라 %s을(를) 떠나 도읍 %s(으)로 갔다." % [game.cities[from]["name"], game.cities[g["c"]]["name"]]
+		Posting.note(game, g["id"], why)
 		game.add_log("%s, %s에 올랐다." % [g["name"], post], "good")
 		game.add_chron(Offices.josa("%s, %s의 %s에 오르다." % [g["name"], game.fname(g["f"]), post]), "turn")
 
@@ -131,7 +136,9 @@ static func season(game) -> void:
 	if not is_lord(game, g):
 		if g["off"] >= 3 and g["c"] != cap:
 			g["c"] = cap
-			game.add_log(Offices.josa("%s의 일을 보러 도읍 %s(으)로 갔다." % [Offices.court_post(g["f"], Offices.track(g), g["off"], game.year()), game.cities[cap]["name"]]), "info")
+			var why := Offices.josa("%s의 일을 보러 도읍 %s(으)로 갔다." % [Offices.court_post(g["f"], Offices.track(g), g["off"], game.year()), game.cities[cap]["name"]])
+			game.add_log(why, "info")
+			Posting.note(game, g["id"], why)
 		return
 	game.cities[g["c"]]["lord"] = g["id"]
 	if g["off"] >= 3:
@@ -229,6 +236,7 @@ static func answer(game, id: String) -> String:
 		return ""
 	var msg := _answer_merit(game, g, r, id) if r["kind"] == "merit" else _answer_scheme(game, g, r, id)
 	msg = Offices.josa(msg)
+	Posting.note(game, g["id"], msg)
 	game.add_log(msg, "info")
 	game.changed.emit()
 	return msg
