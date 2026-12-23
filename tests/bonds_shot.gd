@@ -81,6 +81,30 @@ func _run() -> void:
 		e.global_position = at
 		root.push_input(e)
 	await _snap("user://shot_bonds_many.png")
+	# 계파: 성주가 된 이순신이 사람을 모은 모습
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
+	var B = load("res://scripts/core/bonds.gd")
+	var was: String = Game.hero
+	var boss: String = Game.people.values().filter(func(g): return g["name"] == "이순신" and g["st"] == "act")[0]["id"]
+	Game.start_clan(str(Game.people[boss]["clan"]), boss)
+	Game.people[boss]["party"] = boss
+	var pals: Array = Game.gens_in(cap, "joseon").filter(func(g): return g["id"] != boss and g["id"] != Game.facs["joseon"]["ruler"] and g.get("party", "") == "")
+	for g in pals.slice(0, 7):
+		B.add(Game, g["id"], boss, 60)
+		if g != pals[0]:
+			g["party"] = boss
+	main.selected = ""
+	main._refresh()
+	main._on_people(cap, pals[0]["id"])
+	await _snap("user://shot_party_person.png")
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
+	main._on_party()
+	await _snap("user://shot_party.png")
+	Game.hero = was
 	# 왕과 이야기한다
 	for c in main.ui.get_children():
 		if c is AcceptDialog and c.visible:

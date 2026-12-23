@@ -29,8 +29,9 @@ const NO := {
 static func _is_small(key: String) -> bool:
 	return key in ["train", "loy"]
 
-static func _top(key: String) -> int:
-	return 100 if _is_small(key) else 999
+## 이 성에서 올릴 수 있는 끝 (군락은 성보다 낮다)
+static func _top(game, cid: String, key: String) -> int:
+	return 100 if _is_small(key) else game.dev_cap(cid, key)
 
 static func kinds(g: Dictionary) -> Array:
 	return BY_TRACK[Offices.track(g)]
@@ -59,7 +60,7 @@ static func targets(game, kind: String) -> Array:
 	var g: Dictionary = game.people[game.hero]
 	var key: String = KINDS[kind][2]
 	var wide: bool = g["off"] >= 2 and g["c"] == game.capital(g["f"])
-	var out: Array = game.cities_of(g["f"]).filter(func(c): return c[key] < _top(key) and (wide or c["id"] == g["c"]))
+	var out: Array = game.cities_of(g["f"]).filter(func(c): return c[key] < _top(game, c["id"], key) and (wide or c["id"] == g["c"]))
 	out.sort_custom(func(a, b): return a[key] < b[key])
 	return out
 
@@ -79,7 +80,7 @@ static func weigh(game, kind: String, cid: String) -> Dictionary:
 		need += 8
 	var poor: float = -30.0 if F["gold"] < COST * 5 else (-12.0 if F["gold"] < COST * 12 else 0.0)
 	var far: float = Bonds.bond(game, F["ruler"], g["id"]) * 0.3
-	var sum: float = 30 + g["off"] * 7 + g["infl"] * 0.1 + mini(50, g["merit"]) * 0.15 + need + poor + far
+	var sum: float = 30 + g["off"] * 7 + g["infl"] * 0.1 + Party.my_share(game, g["id"]) * 20 + mini(50, g["merit"]) * 0.15 + need + poor + far
 	return {"need": need, "poor": poor, "far": far, "sum": 0 if F["gold"] < COST else clampi(roundi(sum), 5, 95)}
 
 ## 건의를 올린다. 화면에 보일 글을 돌려준다 (왕의 말 + 결과).
@@ -108,7 +109,7 @@ static func submit(game, kind: String, cid: String) -> String:
 	var stat: int = g["s"][KINDS[kind][3]]
 	var well: bool = randf() < 0.5 + stat / 250.0
 	var inc: float = 3 + stat * 0.06 if _is_small(key) else 10 + stat * 0.2 + randf() * 6
-	var up := _raise(c, key, inc if well else inc * 0.5)
+	var up := _raise(game, c, key, inc if well else inc * 0.5)
 	var m := randi_range(2, 4) if well else 1
 	game._gain(g, m, 1 if well else 0)
 	if well:
@@ -116,9 +117,9 @@ static func submit(game, kind: String, cid: String) -> String:
 	return _done(game, YES.pick_random(), "%s의 %s 일이 %s %s +%d, 공적 +%d. (나라 창고 금 %d)" % [c["name"], KINDS[kind][0],
 		"잘되었다." if well else "더디게 이루어졌다.", VALUE_NAME[key], up, m, COST], "good" if well else "info")
 
-static func _raise(c: Dictionary, key: String, inc: float) -> int:
+static func _raise(game, c: Dictionary, key: String, inc: float) -> int:
 	var before: int = c[key]
-	c[key] = mini(_top(key), before + maxi(1, roundi(inc)))
+	c[key] = maxi(before, mini(_top(game, c["id"], key), before + maxi(1, roundi(inc))))
 	return c[key] - before
 
 static func _done(game, king: String, msg: String, kind: String) -> String:
@@ -158,7 +159,7 @@ static func policy(game, kind: String) -> String:
 	game.facs[g["f"]]["gold"] -= cost
 	g["policy_y"] = game.year()
 	for c in game.cities_of(g["f"]):
-		_raise(c, key, 1 + stat * 0.03 if _is_small(key) else 4 + stat * 0.08)
+		_raise(game, c, key, 1 + stat * 0.03 if _is_small(key) else 4 + stat * 0.08)
 	game._gain(g, 5, 2)
 	g["infl"] = mini(100, g["infl"] + 2)
 	var post := Offices.post(game, g)

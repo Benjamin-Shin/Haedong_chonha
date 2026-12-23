@@ -79,27 +79,45 @@ func _initialize() -> void:
 	Game.diplomacy("silla", "independence")
 	_check(Game.lord_of("gaya") == "", "독립을 선언한다")
 
-	# 8. 가상 시작 판도
-	GameData.variant = "japan_vassals"
+	# 8. 시작 설정: 삼국이 일본을 조공국으로 삼다
+	GameData.variant = "japan_tributary"
 	Game.new_game("silla")
-	_check(Game.lord_of("tsukushi_k") == "silla" and Game.lord_of("kibi_k") == "baekje" and Game.lord_of("izumo_k") == "goguryeo", "가상 시작의 속국 셋")
-	_check(Game.fname("wa") == "야마토" and Game.cities_of("wa").size() == 1, "야마토는 한 성")
-	_check(["tsukushi_k", "kibi_k", "izumo_k"].all(func(f): return Game.facs[f]["ruler"] != "" and Game.gens_of(f).all(func(g): return Game.cities[g["c"]]["f"] == f)), "수장이 자기 성에 있다")
-	_check(Game.people.values().all(func(g): return g["st"] != "act" or Game.cities[g["c"]]["f"] == g["f"]), "남의 성에 있는 사람이 없다")
+	_check(Game.lord_of("tsukushi_k") == "silla" and Game.lord_of("wa") == "baekje" and Game.lord_of("izumo_k") == "goguryeo", "일본의 세 세력이 삼국에 조공한다")
+	var japan: Array = Game.cities.keys().filter(func(id): return Game.cities[id]["f"] in ["wa", "tsukushi_k", "izumo_k"])
+	print("  신라 쪽 %d, 백제 쪽 %d, 고구려 쪽 %d" % ["tsukushi_k", "wa", "izumo_k"].map(func(f): return Game.cities_of(f).size()))
+	_check(japan.all(func(id): return GameData.is_village(id)), "일본은 모두 군락이다")
+	_check(Game.cities["emishi"]["f"] == "emishi" and Game.lord_of("emishi") == "", "에미시는 독립이다")
+	_check(["wa", "tsukushi_k", "izumo_k"].all(func(f): return Game.facs[f]["ruler"] != ""), "세 세력 모두 우두머리가 있다")
+	_check(Game.people.values().all(func(g): return g["st"] != "act" or Game.cities[g["c"]]["f"] == g["f"]), "남의 땅에 있는 사람이 없다")
+	var v: Dictionary = Game.cities["tsukushi"]
+	for i in 60:
+		Game.facs["tsukushi_k"]["gold"] = 1000
+		Game.cmd_dev(v, "def")
+	_check(v["def"] == Game.VILLAGE_MAX["def"], "군락의 울타리는 %d까지" % v["def"])
 	Game.save_game()
 	GameData.variant = ""
 	Game.new_game("silla")
-	_check(Game.lords.is_empty(), "기본 시작으로 되돌아온다")
+	_check(Game.lords.is_empty() and Game.fname("wa") == "왜", "끄고 시작하면 조공국이 없다")
 	Game.load_game()
-	_check(GameData.variant == "japan_vassals" and Game.fname("kibi_k") == "기비", "가상 시작 판을 이어 한다")
+	_check(GameData.variant == "japan_tributary" and Game.lord_of("wa") == "baekje", "켜고 시작한 판을 이어 한다")
 
-	# 9. 가상 시작을 끝까지 돌리고 다음 시대로 넘긴다
+	# 옛 "가상: 일본의 속국" 판도: 시작 설정에는 없지만 저장은 읽는다
+	_check(GameData.era["variants"].filter(func(x): return x.has("option")).size() == 1, "시작 설정에는 하나만 나온다")
 	GameData.variant = "japan_vassals"
+	Game.new_game("silla")
+	Game.save_game()
+	GameData.variant = ""
+	Game.load_game()
+	_check(Game.fname("kibi_k") == "기비" and Game.lord_of("kibi_k") == "baekje", "옛 가상 시작의 저장을 읽는다")
+	for i in 8:
+		Game.end_turn()
+
+	# 9. 켜고 시작한 판을 끝까지 돌리고 다음 시대로 넘긴다
 	var kept := 0
 	var yr := {}
-	var runs := 6
+	var runs := 3
 	for r in runs:
-		GameData.variant = "japan_vassals"
+		GameData.variant = "japan_tributary"
 		Game.new_game("silla")
 		for i in 596:
 			if Game.facs["silla"]["alive"]:

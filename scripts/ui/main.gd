@@ -51,7 +51,7 @@ func _ready() -> void:
 	Game.changed.connect(_refresh)
 	Game.battle_ui = _on_battle
 	_build_ui()
-	camera.position = Vector2(560, 380)
+	camera.position = GameData.project(127.2, 39.0)
 	camera.zoom = Vector2(1.2, 1.2)
 	_show_title()
 
@@ -279,7 +279,7 @@ func _show_title(force_bg: String = "") -> void:
 	title_screen.visible = true
 	for ch in title_screen.get_children():
 		ch.queue_free()
-	camera.position = Vector2(560, 400)
+	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
 	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
 	var bgs: Array = Art.pool("ui", "title_bg")
@@ -414,25 +414,6 @@ func _show_title(force_bg: String = "") -> void:
 				_show_title(force_bg if force_bg != "" else bg_path))
 			roster_row.add_child(rb)
 		v.add_child(roster_row)
-	# 시작 판도: 사료를 따른 기본 / 가상 판도. 가상 판도가 있는 시대에만 보인다
-	if GameData.era.has("variants"):
-		var var_row = HBoxContainer.new()
-		var_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		var_row.add_theme_constant_override("separation", 6)
-		for vd in [{"id": "", "name": "사료를 따른 시작", "desc": "실제 역사의 판도에서 시작합니다."}] + GameData.era["variants"]:
-			var vb = Button.new()
-			vb.text = vd["name"]
-			vb.tooltip_text = vd["desc"]
-			vb.toggle_mode = true
-			vb.button_pressed = vd["id"] == GameData.variant
-			vb.add_theme_font_size_override("font_size", 14)
-			vb.pressed.connect(func():
-				if vd["id"] != GameData.variant:
-					GameData.variant = vd["id"]
-					GameData.load_era(sel_era)
-				_show_title(force_bg if force_bg != "" else bg_path))
-			var_row.add_child(vb)
-		v.add_child(var_row)
 	var sub = Label.new()
 	sub.text = GameData.era_def(sel_era).get("tagline", "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -559,6 +540,39 @@ func _faction_card(f: Dictionary) -> Button:
 	return b
 
 
+## 시작 설정: 이 시대에 고를 수 있는 가상 설정(era.json variants의 option)을 켜고 끈다. 없으면 묻지 않는다. 취소하면 false.
+func _pick_options() -> bool:
+	GameData.variant = ""
+	var opts: Array = GameData.era.get("variants", []).filter(func(v): return v.has("option"))
+	if opts.is_empty():
+		return true
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	var checks: Array = []
+	for v in opts:
+		var cb = CheckBox.new()
+		# 빈 칸 그림이 어두워 잘 안 보이므로 켜고 끈 것을 글로도 적는다
+		cb.text = v["option"] + " · 끔"
+		cb.toggled.connect(func(on): cb.text = v["option"] + (" · 켬" if on else " · 끔"))
+		cb.set_meta("id", v["id"])
+		checks.append(cb)
+		box.add_child(cb)
+		box.add_child(_text("[color=#b9aa92]%s[/color]" % v["desc"]))
+	for cb in checks:
+		# 판도는 한 번에 하나만 켤 수 있다
+		cb.toggled.connect(func(on):
+			if on:
+				for o in checks:
+					if o != cb:
+						o.button_pressed = false)
+	if not await _wait(_dialog("시작 설정", box, "시작", "취소")):
+		return false
+	for cb in checks:
+		if cb.button_pressed:
+			GameData.variant = cb.get_meta("id")
+	return true
+
+
 func _start(fid: String) -> void:
 	var pick: Array = []
 	var fx = "silrok"
@@ -569,6 +583,8 @@ func _start(fid: String) -> void:
 		fx = await _pick_fixity()
 		if fx == "":
 			return
+	if not await _pick_options():
+		return
 	Game.new_game(fid, sel_era)
 	Game.fixity = fx
 	if sel_mode == "clan":
@@ -689,28 +705,10 @@ func _ssum(p: Dictionary) -> int:
 
 ## 세로 목록에서 하나 고르기. 고른 번호, 닫으면 -1.
 func _pick_list(title: String, text: String, options: Array) -> int:
-	var box = VBoxContainer.new()
-	box.add_child(_text(text))
-	var scroll = ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(620, mini(420, options.size() * 44))
-	box.add_child(scroll)
-	var list = VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	var d = _dialog(title, box, "닫기")
-	var picked = [-1]
-	for i in options.size():
-		var b = Button.new()
-		b.text = options[i]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(0, 38)
-		b.pressed.connect(func():
-			picked[0] = i
-			d.hide())
-		list.add_child(b)
-	await d.visibility_changed
-	d.queue_free()
-	return picked[0]
+	var d = AcceptDialog.new()
+	d.title = title
+	d.ok_button_text = "닫기"
+	return await _ask(d, text, options)
 
 
 func _enter_game() -> void:
@@ -779,6 +777,7 @@ func _refresh_side() -> void:
 		else:
 			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
 			side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
+			side_box.add_child(_party_button())
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
 			side_box.add_child(_section("명령할 수 있는 성"))
@@ -799,6 +798,8 @@ func _refresh_side() -> void:
 	var sub = Game.fname(c["f"])
 	if not mine:
 		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), Game.bond_label(c["f"])]
+	if GameData.is_village(c["id"]):
+		sub += "  ·  군락"
 	_side_header(c["f"], c["name"], sub)
 	var grid = GridContainer.new()
 	grid.columns = 2
@@ -807,9 +808,9 @@ func _refresh_side() -> void:
 	side_box.add_child(grid)
 	grid.add_child(_stat("troops", "병력", map_view._fmt(c["tr"]), -1, Color("f0b8a0")))
 	grid.add_child(_stat("pop", "인구", map_view._fmt(c["pop"]), -1, Color("e9dcc0")))
-	grid.add_child(_stat("agri", "농업", str(c["agri"]), c["agri"] / 999.0, Color("9cc27a")))
-	grid.add_child(_stat("comm", "상업", str(c["comm"]), c["comm"] / 999.0, Color("e2c06a")))
-	grid.add_child(_stat("def", "성벽", str(c["def"]), c["def"] / 999.0, Color("b9b2a2")))
+	grid.add_child(_stat("agri", "농업", str(c["agri"]), c["agri"] / float(Game.dev_cap(c["id"], "agri")), Color("9cc27a")))
+	grid.add_child(_stat("comm", "상업", str(c["comm"]), c["comm"] / float(Game.dev_cap(c["id"], "comm")), Color("e2c06a")))
+	grid.add_child(_stat("def", "울타리" if GameData.is_village(c["id"]) else "성벽", str(c["def"]), c["def"] / float(Game.dev_cap(c["id"], "def")), Color("b9b2a2")))
 	grid.add_child(_stat("loy", "민심", str(c["loy"]), c["loy"] / 100.0, Color("e58a6e")))
 	grid.add_child(_stat("train", "훈련", str(c["train"]), c["train"] / 100.0, Color("8fb4d8")))
 	if mine:
@@ -817,7 +818,7 @@ func _refresh_side() -> void:
 	# 금과 군량은 나라 창고 하나에 모인다. 이 성이 보태고 먹는 몫과 나라 창고를 함께 보인다
 	var inc: Dictionary = Game.city_income(c)
 	var CF: Dictionary = Game.facs[c["f"]]
-	side_box.add_child(_hint("이 성의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % [
+	side_box.add_child(_hint("이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % ["군락" if GameData.is_village(c["id"]) else "성",
 		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
 	if c.has("store"):
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
@@ -859,7 +860,7 @@ func _refresh_side() -> void:
 	side_box.add_child(_section("명령"))
 	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri"), "farm"), "agri")
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
-	_cmd("성벽\n금 100", can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
+	_cmd("%s\n금 100" % ("울타리" if GameData.is_village(c["id"]) else "성벽"), can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
 	_cmd("징병\n천 명 금 100", can and Game.recruit_max(c) >= 1000, _on_recruit, "recruit")
 	_cmd("훈련\n무료", can and c["train"] < 100, func(): _do(Game.cmd_train(c), "train"), "train")
@@ -903,7 +904,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 	var row = HBoxContainer.new()
 	left.add_child(row)
 	var kind = OptionButton.new()
-	for k in ["모두", "벼슬아치", "재야·백성", "우리 가문", "아직 안 만난 사람"]:
+	for k in ["모두", "벼슬아치", "재야·백성", "우리 가문", "아직 안 만난 사람", "우리 계파"]:
 		kind.add_item(k)
 	kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(kind)
@@ -931,6 +932,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 	var fn = {}
 	fn["list"] = func():
 		var q: String = search.text.strip_edges()
+		var ours := Party.leader_of(Game, my) if my != "" else ""
 		shown.assign(Bonds.people_in(Game, cid).filter(func(g):
 			if q != "" and not g["name"].contains(q):
 				return false
@@ -939,6 +941,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 				2: return g["st"] != "act"
 				3: return my != "" and g["clan"] != null and g["clan"] == Game.people[my]["clan"]
 				4: return not Bonds.met_now(Game, g["id"])
+				5: return ours != "" and Party.leader_of(Game, g["id"]) == ours
 			return true))
 		var score = func(g):
 			match order.selected:
@@ -952,7 +955,7 @@ func _on_people(cid: String, pick: String = "") -> void:
 		shown.sort_custom(func(a, b): return a["name"] < b["name"] if sc[a["id"]] == sc[b["id"]] else sc[a["id"]] > sc[b["id"]])
 		list.clear()
 		for g in shown:
-			var i: int = list.add_item("%s · %s · %d%s" % [g["name"], Game.role(g), Bonds.bond(Game, g["id"], my), "  ✓" if Bonds.met_now(Game, g["id"]) else ""])
+			var i: int = list.add_item("%s · %s · %d%s%s" % [g["name"], Game.role(g), Bonds.bond(Game, g["id"], my), "  ◆" if ours != "" and Party.leader_of(Game, g["id"]) == ours else "", "  ✓" if Bonds.met_now(Game, g["id"]) else ""])
 			if g["id"] == st["id"]:
 				list.select(i)
 				list.ensure_current_is_visible()
@@ -1000,6 +1003,9 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	var b: int = Bonds.bond(Game, id, my)
 	right.add_child(_gen_card(g))
 	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"], g.get("bio", "")]))
+	var pl := Party.leader_of(Game, id)
+	if pl != "" and Party.members(Game, pl).size() >= 2:
+		right.add_child(_wide_hint("%s%s" % [Party.title(Game, pl), "의 우두머리" if pl == id else "에 든 사람"] + (" ◆ 우리 계파" if pl == Party.leader_of(Game, my) else "")))
 	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
 	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
 	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String):
@@ -1034,6 +1040,10 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 				act.call(g1, "가르침 청하기 · %s" % Bonds.STATS[k], Bonds.can_learn(Game, id), func(): return Bonds.learn(Game, id), "내 %s +1. 친밀도 %d부터" % [Bonds.STATS[k], Bonds.LEARN_BOND])
 			if Bonds.recommender(Game, id):
 				act.call(g1, "추천 부탁", Bonds.can_recommend(Game, id), func(): return Bonds.recommend(Game, id), "벼슬길을 열거나 공적을 얻는다. 친밀도 %d부터" % Bonds.RECOMMEND_BOND)
+			if Party.can_lead(Game) and Party.target(Game, id):
+				act.call(g1, "계파에 들이기 · %d%%" % Party.invite_chance(Game, id) if b >= Party.JOIN_BOND else "계파에 들이기", Party.can_invite(Game, id), func(): return Party.invite(Game, id), "내 계파에 들기를 권한다. 친밀도 %d부터" % Party.JOIN_BOND)
+			elif Party.joinable(Game, id):
+				act.call(g1, "이 계파에 들기", Party.can_join(Game, id), func(): return Party.join(Game, id), "이 사람을 우두머리로 따른다. 해마다 공적이 조금 오른다. 친밀도 %d부터" % Party.ASK_BOND)
 		right.add_child(_section("금일봉" if cmd else "선물"))
 		var g2: GridContainer = make.call()
 		for n in Bonds.GIFTS:
@@ -1078,6 +1088,8 @@ func _hero_panel() -> void:
 	side_box.add_child(_hint(info_l))
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
 		side_box.add_child(_people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP]))
+	if g["st"] == "act":
+		side_box.add_child(_party_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	var tb = Button.new()
@@ -1105,6 +1117,86 @@ func _hero_panel() -> void:
 				await _after_events()
 			_refresh())
 		side_box.add_child(b)
+
+
+func _party_button() -> Button:
+	var my := Bonds.me(Game)
+	var l := Party.leader_of(Game, my) if my != "" else ""
+	var n := Party.members(Game, l).size()
+	var b = Button.new()
+	b.text = "조정의 계파 살펴보기"
+	if n >= 2:
+		b.text = "%s · %d명 · 조정의 %d%%" % ["우리 계파" if l == my else Party.title(Game, l), n, roundi(Party.share(Game, l) * 100)]
+	b.tooltip_text = "친한 벼슬아치를 모아 계파를 이룬다. 건의, 왕의 부름, 왕위를 노릴 때 힘이 된다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(_on_party)
+	return b
+
+
+## 조정의 계파: 나라 안 계파의 우두머리, 세력, 사람들.
+func _on_party() -> void:
+	var my := Bonds.me(Game)
+	var mine := Party.leader_of(Game, my) if my != "" else ""
+	var ps: Array = Party.parties(Game, Game.player)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	var how := "친밀도 %d이 넘는 벼슬아치에게 「성 안 사람들」에서 계파에 들기를 권할 수 있습니다." % Party.JOIN_BOND
+	if Game.commands_nation():
+		how = "신하들이 이룬 계파입니다. 한 계파가 너무 커지면 왕위도 안심할 수 없습니다."
+	elif mine != "" and mine != my:
+		how = "%s에 들어 있습니다. 해마다 우두머리가 뒤를 봐줍니다. 자기 계파를 세우려면 먼저 나와야 합니다." % Party.title(Game, mine)
+	elif not Party.can_lead(Game):
+		how = "중급 관리나 성주가 되면 자기 계파를 이룰 수 있습니다. 그 전에는 친밀도 %d부터 다른 우두머리의 계파에 들 수 있습니다." % Party.ASK_BOND
+	box.add_child(_wide_hint(how))
+	var scroll = ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(620, mini(440, maxi(60, ps.size() * 128)))
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 14)
+	scroll.add_child(list)
+	if ps.is_empty():
+		list.add_child(_hint("아직 이 나라에는 계파라 할 만한 무리가 없습니다."))
+	for p in ps:
+		var h: Dictionary = Game.people[p["lead"]]
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		row.add_child(PortraitFrame.new(Game.portrait(h["id"]), Vector2(56, 70), GOLD if p["lead"] == mine else Game.color_of(h["f"])))
+		var v = VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(v)
+		v.add_child(_section(Party.title(Game, p["lead"]) + ("  ◆ 우리 계파" if p["lead"] == mine else "")))
+		v.add_child(_stat("", "%s · %d명" % [Offices.label(Game, h), p["men"].size()], "조정의 %d%%" % roundi(p["share"] * 100), p["share"], GOLD))
+		var men: Array = p["men"].filter(func(g): return g["id"] != p["lead"])
+		men.sort_custom(func(a, b): return Party.weight(Game, a) > Party.weight(Game, b))
+		var names: Array = men.slice(0, 12).map(func(g):
+			var bond := " · 친밀도 %d" % Bonds.bond(Game, g["id"], my) if p["lead"] == my else ""
+			return "%s(%s%s)" % [g["name"], Game.cities[g["c"]]["name"] if Game.cities.has(g["c"]) else "", bond])
+		var l := _hint(", ".join(names) + (" 외 %d명" % (men.size() - 12) if men.size() > 12 else ""))
+		l.custom_minimum_size = Vector2(520, 0)
+		v.add_child(l)
+		list.add_child(row)
+	var out = [false]
+	var d: AcceptDialog
+	if mine != "" and Party.members(Game, mine).size() >= 2:
+		var b = Button.new()
+		b.text = "계파를 흩는다" if mine == my else "계파에서 나온다"
+		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		b.pressed.connect(func():
+			out[0] = true
+			d.hide())
+		box.add_child(b)
+		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	else:
+		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	await _wait(d)
+	if out[0]:
+		var ask := "따르던 사람들과 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
+		if await _choose("계파", ask + " 그렇게 하시겠습니까?", ["그만둔다", "그렇게 한다"]) == 1:
+			await _message("계파", Party.leave(Game))
+	_refresh()
 
 
 ## 왕에게 올리는 건의와 재상의 정책. 계절의 할 일 횟수와는 따로 센다.
@@ -1384,16 +1476,55 @@ func _message(title: String, text: String) -> void:
 func _choose(title: String, text: String, options: Array) -> int:
 	var d = AcceptDialog.new()
 	d.title = title
-	d.add_child(_text(text))
 	d.get_ok_button().visible = false
+	return await _ask(d, text, options, true)
+
+
+const ASK_W := 620.0   # 선택 창 본문의 너비
+
+## 설명과 선택지를 창에 넣고 고르기를 기다린다. 선택지는 세로로 쌓고, 긴 글은 줄을 바꾸고, 화면보다 길면 굴려서 본다.
+## row_ok면 한 줄에 다 들어가는 짧은 선택지는 창 아래에 나란히 놓는다.
+func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -> int:
+	d.min_size = Vector2i(520, 0)
+	ui.add_child(d)
 	var picked = [-1]
-	for i in options.size():
-		d.add_button(options[i], false, str(i))
 	d.custom_action.connect(func(a):
 		picked[0] = int(str(a))
 		d.hide())
-	d.min_size = Vector2i(520, 0)
-	ui.add_child(d)
+	var font: Font = d.get_theme_font("font", "Button")
+	var fs: int = d.get_theme_font_size("font_size", "Button")
+	var row_w := 0.0
+	for o in options:
+		row_w += font.get_string_size(str(o), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0
+	var in_row: bool = row_ok and row_w <= ASK_W
+	var scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	d.add_child(scroll)
+	var box = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 6)
+	scroll.add_child(box)
+	# 창이 뜨기 전에 높이를 알아야 가운데에 놓을 수 있어서, 정해진 너비로 미리 잰다 (14는 스크롤 막대 자리)
+	var w := ASK_W - 14.0
+	var label = _text(text)
+	box.add_child(label)
+	label.size = Vector2(w, 0)
+	var h: float = label.get_content_height() + 6.0
+	for i in options.size():
+		if in_row:
+			d.add_button(options[i], false, str(i))
+			continue
+		var b = Button.new()
+		b.text = options[i]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var th: float = font.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, w - 20.0, fs, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
+		b.custom_minimum_size = Vector2(0, maxf(38.0, th + 18.0))
+		b.pressed.connect(func(): d.custom_action.emit(str(i)))
+		box.add_child(b)
+		h += b.custom_minimum_size.y + 6.0
+	# 260은 창 제목, 단청 테두리, 아래 단추 줄의 몫
+	scroll.custom_minimum_size = Vector2(ASK_W, minf(h, ui.get_viewport_rect().size.y - 260.0))
 	d.popup_centered()
 	await d.visibility_changed
 	d.queue_free()
@@ -1428,9 +1559,8 @@ func _on_recruit() -> void:
 func _on_hire() -> void:
 	var c: Dictionary = Game.cities[selected]
 	var fr = Game.free_in(selected)
-	var opts: Array = fr.map(func(g): return "%s (%d%%)" % [g["name"], Game.recruit_chance(Game.player, g)])
-	var text = "\n\n".join(fr.map(func(g): return "[b]%s[/b] %s" % [g["name"], g["bio"]]))
-	var i = await _choose("재야 인물 등용", text, opts)
+	var opts: Array = fr.map(func(g): return "%s (%d%%) · %s" % [g["name"], Game.recruit_chance(Game.player, g), g["bio"]])
+	var i = await _choose("재야 인물 등용", "누구를 불러 볼까요? 괄호 안은 부름에 응할 가능성입니다.", opts)
 	if i >= 0:
 		var msg = Game.cmd_hire(c, fr[i]["id"])
 		_do(msg, "hire" if fr[i]["st"] == "act" else "deny")

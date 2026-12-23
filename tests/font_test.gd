@@ -12,7 +12,7 @@ func _files(dir: String) -> Array:
 	return out
 
 func _initialize() -> void:
-	var fonts: Array = [load("res://assets/fonts/NotoSansKR-Medium.ttf"), load("res://assets/fonts/HanjaFallback-Medium.ttf")]
+	var fonts: Array = [load("res://assets/fonts/NotoSansKR-Medium.ttf"), load("res://assets/fonts/HanjaFallback-Medium.ttf"), load("res://assets/fonts/HanjaRare-Regular.ttf")]
 	var seen := {}
 	var missing := {}
 	for path in _files("res://data"):

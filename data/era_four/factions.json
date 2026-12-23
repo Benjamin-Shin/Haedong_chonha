@@ -74,21 +74,37 @@
    "food": 13000,
    "playable": false,
    "difficulty": "어려움",
-   "desc": "긴메이 천황의 야마토 정권. 바다 건너 한반도를 바라본다.",
+   "desc": "긴메이 천황의 야마토 정권. 규슈에서 간토까지 여러 구니를 거느리고 바다 건너 한반도를 바라본다.",
    "spawn_only": false,
-   "playable_eras": []
+   "playable_eras": [],
+   "external": true
+  },
+  {
+   "id": "emishi",
+   "name": "에미시",
+   "color": "#8a7d5a",
+   "aggression": 0.1,
+   "capital": "emishi",
+   "gold": 400,
+   "food": 4000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "desc": "도호쿠의 여러 무리. 야마토의 지배 밖에 있다.",
+   "spawn_only": false,
+   "playable_eras": [],
+   "external": true
   },
   {
    "id": "china",
    "name": "북제",
    "color": "#1f9e8c",
    "aggression": 0.3,
-   "capital": "youju",
-   "gold": 3000,
-   "food": 26000,
+   "capital": "eop",
+   "gold": 4000,
+   "food": 40000,
    "playable": false,
    "difficulty": "쉬움",
-   "desc": "화북의 강국. 훗날 수와 당으로 이어지는 중원 왕조.",
+   "desc": "업과 진양을 두 도읍으로 삼은 화북 동쪽의 강국. 577년 북주에게, 그 북주는 다시 수와 당으로 이어진다.",
    "spawn_only": false,
    "playable_eras": [],
    "hinterland": [
@@ -98,13 +114,57 @@
      "gold": 300,
      "food": 2500,
      "cap": 20000
-    },
+    }
+   ],
+   "external": true
+  },
+  {
+   "id": "zhou",
+   "name": "서위",
+   "color": "#4d6fb0",
+   "aggression": 0.3,
+   "capital": "jangan",
+   "gold": 3000,
+   "food": 26000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "desc": "우문태가 실권을 쥔 관중의 나라. 557년 북주가 되고 577년 북제를 삼킨다.",
+   "spawn_only": false,
+   "playable_eras": [],
+   "external": true,
+   "heir": "china",
+   "hinterland": [
     {
-     "from": 589,
-     "troops": 10000,
-     "gold": 900,
-     "food": 7000,
-     "cap": 40000
+     "from": 551,
+     "troops": 3000,
+     "gold": 200,
+     "food": 2000,
+     "cap": 16000
+    }
+   ]
+  },
+  {
+   "id": "liang",
+   "name": "양",
+   "color": "#7fa650",
+   "aggression": 0.2,
+   "capital": "geongang",
+   "gold": 3000,
+   "food": 28000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "desc": "후경의 난으로 무너져 가는 남조. 557년 진패선의 진으로 이어지고 589년 수에 합쳐진다.",
+   "spawn_only": false,
+   "playable_eras": [],
+   "external": true,
+   "heir": "china",
+   "hinterland": [
+    {
+     "from": 551,
+     "troops": 3000,
+     "gold": 200,
+     "food": 2000,
+     "cap": 16000
     }
    ]
   },
@@ -136,7 +196,8 @@
      "food": 0,
      "cap": 0
     }
-   ]
+   ],
+   "external": true
   },
   {
    "id": "malgal",
@@ -150,7 +211,8 @@
    "difficulty": "매우 어려움",
    "desc": "만주 북쪽의 부족 연합.",
    "spawn_only": false,
-   "playable_eras": []
+   "playable_eras": [],
+   "external": true
   },
   {
    "id": "balhae",
@@ -246,6 +308,36 @@
    "a": "turk",
    "b": "malgal",
    "value": 10,
+   "allied": false
+  },
+  {
+   "a": "china",
+   "b": "zhou",
+   "value": -40,
+   "allied": false
+  },
+  {
+   "a": "china",
+   "b": "liang",
+   "value": -20,
+   "allied": false
+  },
+  {
+   "a": "zhou",
+   "b": "liang",
+   "value": -20,
+   "allied": false
+  },
+  {
+   "a": "zhou",
+   "b": "turk",
+   "value": 30,
+   "allied": false
+  },
+  {
+   "a": "wa",
+   "b": "emishi",
+   "value": -10,
    "allied": false
   }
  ]

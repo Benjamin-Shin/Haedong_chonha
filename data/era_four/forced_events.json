@@ -1,11 +1,130 @@
 {
  "events": [
   {
-   "id": "gwansan_554",
-   "year": 554,
+   "id": "hanjung_553",
+   "year": 553,
    "season": 2,
-   "type": "story",
-   "script": "gwansan_554"
+   "type": "effects",
+   "effects": [
+    {
+     "type": "cede",
+     "cities": [
+      "hanjung"
+     ],
+     "from": "liang",
+     "to": "zhou"
+    }
+   ],
+   "chron": "서위가 후경의 난을 틈타 한중과 촉을 차지하다.",
+   "only_if_owner": "liang"
+  },
+  {
+   "id": "gangneung_554",
+   "year": 554,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "cede",
+     "cities": [
+      "gangneung_cn"
+     ],
+     "from": "liang",
+     "to": "zhou"
+    }
+   ],
+   "chron": "서위가 강릉을 무너뜨리고 소찰을 양의 황제로 세우다.",
+   "only_if_owner": "liang"
+  },
+  {
+   "id": "dynasty_zhou",
+   "year": 557,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "zhou",
+   "name": "북주",
+   "ruler": "c72",
+   "chron": "우문씨가 북주를 세우다.",
+   "region": "관중",
+   "requires_ruler": true,
+   "depose": true,
+   "depose_why": "제위를 넘기고 죽었다"
+  },
+  {
+   "id": "dynasty_chen",
+   "year": 557,
+   "season": 3,
+   "type": "rename_faction",
+   "faction": "liang",
+   "name": "진",
+   "ruler": "n04",
+   "chron": "진패선이 진을 세우다.",
+   "region": "강남",
+   "requires_ruler": true,
+   "depose": true,
+   "depose_why": "제위를 넘기고 죽었다"
+  },
+  {
+   "id": "hoenam_573",
+   "year": 573,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "cede",
+     "cities": [
+      "suchun"
+     ],
+     "from": "china",
+     "to": "liang"
+    }
+   ],
+   "chron": "진의 오명철이 북제에서 회남을 되찾다.",
+   "only_if_owner": "china"
+  },
+  {
+   "id": "zhou_unify_577",
+   "year": 577,
+   "season": 0,
+   "type": "annex",
+   "faction": "zhou",
+   "to": "china",
+   "conquest": "북주가 북제를 무너뜨리고 화북을 하나로 묶었다.",
+   "keep_royal": true
+  },
+  {
+   "id": "zhou_unify_577_name",
+   "year": 577,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "북주",
+   "ruler": "c73",
+   "chron": "북주가 화북을 하나로 묶다.",
+   "region": "화북",
+   "requires_ruler": true,
+   "depose": true,
+   "depose_why": "북주군에 사로잡혀 죽었다",
+   "capital": "jangan",
+   "script": "zhou_unify_577"
+  },
+  {
+   "id": "hoenam_579",
+   "year": 579,
+   "season": 2,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "cede",
+     "cities": [
+      "suchun"
+     ],
+     "from": "liang",
+     "to": "china"
+    }
+   ],
+   "chron": "북주가 진에서 회남을 빼앗다.",
+   "only_if_owner": "liang"
   },
   {
    "id": "dynasty_sui",
@@ -17,13 +136,18 @@
    "ruler": "c08",
    "chron": "양견이 수나라를 세우다.",
    "script": "dynasty_sui",
-   "region": "중원"
+   "region": "중원",
+   "capital": "jangan"
   },
   {
    "id": "sui_unify_589",
    "year": 589,
    "season": 0,
-   "type": "story",
+   "type": "annex",
+   "faction": "liang",
+   "to": "china",
+   "conquest": "수가 진을 무너뜨리고 천하를 하나로 묶었다.",
+   "chron": "수가 진을 무너뜨리고 천하를 하나로 묶다.",
    "script": "sui_unify"
   },
   {
@@ -74,7 +198,8 @@
    "ruler": "c13",
    "chron": "이연이 당나라를 세우다.",
    "script": "dynasty_tang",
-   "region": "중원"
+   "region": "중원",
+   "capital": "jangan"
   },
   {
    "id": "turk_fall_630",
