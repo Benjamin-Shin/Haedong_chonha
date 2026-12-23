@@ -1553,6 +1553,7 @@ func end_turn() -> void:
 	_run_forks()
 	_run_life_events()
 	_run_forced_events()
+	Talent.season(self)
 	if mode != "nation":
 		follow_line()
 		Court.season(self)
@@ -1784,14 +1785,15 @@ func _yearly() -> void:
 			g["c"] = g["home"]
 			g["f"] = cities[g["home"]]["f"]
 		elif g["st"] == "wait" and g["a"] <= y:
-			if facs[g["f"]]["alive"]:
+			if facs[g["f"]]["alive"] and not Talent.starts_free(self, g):
 				g["st"] = "act"
 				g["c"] = g["home"] if cities[g["home"]]["f"] == g["f"] else capital(g["f"])
 				add_log("%s이(가) %s에 출사했다." % [g["name"], fname(g["f"])], "good" if g["f"] == player else "")
 			else:
 				g["st"] = "free"
 				g["c"] = g["home"]
-				add_log("%s이(가) %s에 재야로 나타났다." % [g["name"], cities[g["home"]]["name"]])
+				if cities[g["home"]]["f"] == player:
+					add_log("%s이(가) %s에 재야로 나타났다." % [g["name"], cities[g["home"]]["name"]])
 	# 나타날 사람이 모두 나타난 뒤에 죽음을 센다. 그래야 그해 즉위하는 실제 왕이 가상 후손보다 먼저 왕위를 잇는다.
 	for g in people.values():
 		if g["st"] in ["act", "free", "civ"] and y >= g["d"]:
