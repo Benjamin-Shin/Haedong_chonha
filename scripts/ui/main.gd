@@ -1462,6 +1462,8 @@ func _wait(d: AcceptDialog) -> bool:
 	var result = [false]
 	d.confirmed.connect(func(): result[0] = true)
 	await d.visibility_changed
+	# 창은 먼저 닫히고 그다음에 confirmed를 알린다. 한 프레임 기다려야 확인을 누른 것을 안다
+	await get_tree().process_frame
 	d.queue_free()
 	return result[0]
 
