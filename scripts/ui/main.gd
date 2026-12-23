@@ -2013,19 +2013,34 @@ func _on_diplomacy() -> void:
 		await _after_events()
 
 
-## 족보: 우리 세력을 섬기는 가문마다 뿌리부터 자녀를 따라 내려간 가계도. 가상 후손은 흐리게, 고인은 †.
-func _on_family() -> void:
+const GenealogyView = preload("res://scripts/ui/genealogy_view.gd")
+
+## 족보: 성씨·본관을 골라 가계도를 본다. target은 처음 보일 사람의 족보 id. 이름을 누르면 인물 백과로 간다.
+func _on_family(target: String = "") -> void:
+	var book: RefCounted = GameData.genealogy()
+	var view = GenealogyView.new(book, _our_clans(book), func(id): return _met_of(id) != "")
+	var d = _dialog("족보", view, "닫기")
+	if target != "":
+		view.go(target)
+	var next = [""]
+	view.opened.connect(func(id):
+		next[0] = id
+		d.hide())
+	await _wait(d)
+	if next[0] != "":
+		_on_encyclopedia(next[0])
+
+
+## 우리 세력을 섬기는 가문마다 이번 판의 가계도. 가상 후손은 흐리게, 고인은 †.
+func _our_clans(book: RefCounted) -> Array:
 	var clans = {}
 	for g in Game.gens_of(Game.player):
 		if g["clan"] != null and str(g["clan"]) != "":
 			clans[g["clan"]] = true
-	if clans.is_empty():
-		await _message("족보", "우리 세력에 가문이 기록된 인물이 없습니다.")
-		return
-	var t = "[color=#b9aa92]가문이 있는 인물이 죽으면 자녀가 뒤를 잇습니다. ★ 군주, † 고인, 흐린 이름은 이 세계에서 태어난 가상의 후손입니다.[/color]\n"
+	var out: Array = []
 	for clan in clans:
 		var c: Dictionary = GameData.clans.get(clan, {})
-		t += "\n[font_size=19][color=#e8b64a]%s[/color][/font_size]  [color=#b9aa92]%s[/color]\n" % [c.get("name", clan), c.get("desc", "")]
+		var rows: Array = []
 		for row in Game.family_tree(clan):
 			var g: Dictionary = row[0]
 			var mark = ""
@@ -2039,14 +2054,22 @@ func _on_family() -> void:
 				mark += " · 어림"
 			if g.get("spouse"):
 				mark += " · 배우자 " + str(g["spouse"])
-			var col = "8f8576" if g.get("fic", false) else ("b9aa92" if g["st"] == "dead" else "f1e8d8")
-			var where = Game.fname(g["f"]) if Game.facs.has(g["f"]) and g["st"] != "dead" else ""
-			t += "%s[color=#%s]%s%s[/color] [color=#7d7262]%d–%s %s[/color]\n" % ["　".repeat(row[1]) + ("└ " if row[1] > 0 else ""), col, g["name"], mark,
-				g["a"], str(g.get("dy", g["d"])) if g["st"] == "dead" else "", where]
-	var r = _text(t)
-	r.fit_content = false
-	r.custom_minimum_size = Vector2(620, 520)
-	await _wait(_dialog("족보 · %s" % Game.fname(Game.player), r))
+			var where = "  " + Game.fname(g["f"]) if Game.facs.has(g["f"]) and g["st"] != "dead" else ""
+			rows.append(["%s%s  %d–%s%s" % [g["name"], mark, g["a"], str(g.get("dy", g["d"])) if g["st"] == "dead" else "", where], row[1],
+				Color("8f8576" if g.get("fic", false) else ("b9aa92" if g["st"] == "dead" else "f1e8d8")),
+				"" if g.get("fic", false) else book.place(GameData.era_id, g["id"])])
+		out.append({"name": c.get("name", clan), "desc": c.get("desc", ""), "rows": rows})
+	return out
+
+
+## 족보의 이 사람을 게임에서 만났으면 Game.met의 열쇠, 아니면 "".
+func _met_of(id: String) -> String:
+	for link in GameData.genealogy().links(id):
+		var pid: String = link.get_slice(":", 1)
+		var key: String = pid + "|" + GameData.pack_def(link.get_slice(":", 0), "people", pid).get("name", "")
+		if Game.met.has(key):
+			return key
+	return ""
 
 
 func _on_chronicle() -> void:
@@ -2062,7 +2085,8 @@ func _on_chronicle() -> void:
 
 
 ## 인물 백과: 플레이어가 겪거나 엮인 역사 인물만 실린다 (Game.met). 실제 역사·사료·성씨를 본다.
-func _on_encyclopedia() -> void:
+## target은 처음 보일 사람의 족보 id. 만나지 못한 사람이면 이름과 가족만 보인다.
+func _on_encyclopedia(target: String = "") -> void:
 	Game.note_circle()
 	Game.save_met()
 	var cats: Array = [["", "만난 인물 모두"]]
@@ -2118,21 +2142,31 @@ func _on_encyclopedia() -> void:
 	list.item_selected.connect(func(i):
 		detail.text = _enc_person(shown[i])
 		detail.scroll_to_line(0))
-	# 가족 이름을 누르면 그 사람에게, "족보로 보기"를 누르면 가계도로 간다
+	var show_kin = func(id: String):
+		var key: String = _met_of(id)
+		list.deselect_all()
+		detail.text = _enc_stranger(id) if key == "" else _enc_person(Game.met[key])
+		for i in shown.size():
+			if key != "" and shown[i] == Game.met[key]:
+				list.select(i)
+				list.ensure_current_is_visible()
+		detail.scroll_to_line(0)
+	refill.call()
+	if target != "":
+		show_kin.call(target)
+	var d = _dialog("인물 백과", root, "닫기")
+	# 가족 이름을 누르면 그 사람에게, "족보에서 보기"를 누르면 족보 창의 그 자리로 간다
+	var next = [""]
 	detail.meta_clicked.connect(func(meta):
 		var a: PackedStringArray = str(meta).split(":", true, 1)
 		if a[0] == "tree":
-			detail.text = _enc_tree(a[1])
-		elif Game.met.has(a[1]):
-			detail.text = _enc_person(Game.met[a[1]])
-			list.deselect_all()
-			for i in shown.size():
-				if shown[i] == Game.met[a[1]]:
-					list.select(i)
-					list.ensure_current_is_visible()
-		detail.scroll_to_line(0))
-	refill.call()
-	await _wait(_dialog("인물 백과", root, "닫기"))
+			next[0] = a[1]
+			d.hide()
+		else:
+			show_kin.call(a[1]))
+	await _wait(d)
+	if next[0] != "":
+		_on_family(next[0])
 
 
 func _enc_sources(src: Array) -> String:
@@ -2155,70 +2189,38 @@ func _enc_surname(sid) -> String:
 	return t
 
 
-## 가족 마디의 이름. 이미 만난 인물은 눌러서 그 사람에게 갈 수 있고, 만나지 못했으면 이름만 흐리게 보인다.
+## 가족의 이름. 누르면 백과에서 그 사람에게 간다. 만나지 못한 사람은 흐리게 보인다.
 func _enc_kin_name(id: String) -> String:
-	var n: Dictionary = GameData.kin_node(id)
-	for link in n.get("p", []):
-		var pid: String = link.get_slice(":", 1)
-		var key: String = pid + "|" + GameData.pack_def(link.get_slice(":", 0), "people", pid).get("name", "")
-		if Game.met.has(key):
-			return "[url=met:%s][color=#e8c987]%s[/color][/url]" % [key, n["n"]]
-	return "[color=#8f8576]%s%s[/color]" % [n["n"], "(%s)" % n["h"] if n.get("h", "") != "" else ""]
+	var n: Dictionary = GameData.genealogy().people[id]
+	return "[url=kin:%s][color=#%s]%s[/color][/url]" % [id, "a2978a" if _met_of(id) == "" else "e8c987", n["n"]]
 
 
-## 기록에 나오는 아버지·형제·자녀 (data/world/kin.json).
-func _enc_family(m: Dictionary) -> String:
-	var id: String = GameData.kin_id(m["era"], m["id"])
-	if id == "":
+## 기록에 나오는 아버지·형제·자녀와 족보로 가는 단추. id는 족보 id.
+func _enc_family(id: String) -> String:
+	var book: RefCounted = GameData.genealogy()
+	if not book.people.has(id):
 		return ""
-	var n: Dictionary = GameData.kin_node(id)
-	var rows: Array = []
-	var f = n.get("f")
-	var sib: Array = n.get("b", []).duplicate()
+	var t = "\n[color=#e8b64a]가족[/color]  %s  [url=tree:%s][color=#9fc5d8]족보에서 보기[/color][/url]\n" % [book.clan_name(id), id]
+	var f = book.people[id]["f"]
+	var sib: Array = book.people[id]["sib"].duplicate()
 	if f != null:
-		rows.append(["아버지", [f]])
-		for x in GameData.kin_children(f):
+		t += "아버지  %s\n" % _enc_kin_name(f)
+		for x in book.sons[f]:
 			if x != id and not x in sib:
 				sib.append(x)
 	if not sib.is_empty():
-		rows.append(["형제", sib])
-	var ch: Array = GameData.kin_children(id)
-	if not ch.is_empty():
-		rows.append(["자녀", ch])
-	if rows.is_empty():
-		return ""
-	var t = "\n[color=#e8b64a]가족[/color]  [url=tree:%s][color=#9fc5d8]족보로 보기[/color][/url]\n" % id
-	for r in rows:
-		t += "%s  %s\n" % [r[0], ", ".join(r[1].map(_enc_kin_name))]
+		t += "형제  %s\n" % ", ".join(sib.map(_enc_kin_name))
+	if book.sons.has(id):
+		t += "자녀  %s\n" % ", ".join(book.sons[id].map(_enc_kin_name))
 	return t
 
 
-## 가계도: 기록이 닿는 윗대(4대까지)부터 자손을 따라 내려간다.
-func _enc_tree(id: String) -> String:
-	var root: String = id
-	var up := 0
-	while up < 4 and GameData.kin_node(root).get("f") != null:
-		root = GameData.kin_node(root)["f"]
-		up += 1
-	var t = "[font_size=20][color=#f6e7c4]족보[/color][/font_size]\n[color=#b9aa92]역사서와 백과사전에 적힌 부모·자녀 관계만 이었습니다. 만난 인물은 눌러서 볼 수 있고, 흐린 이름은 아직 만나지 못한 사람입니다.[/color]\n\n"
-	var lines: Array = []
-	_enc_branch(root, 0, id, lines)
-	if lines.size() > 200:
-		lines = lines.slice(0, 200) + ["[color=#8f8576]…[/color]"]
-	t += "\n".join(lines) + "\n"
-	var sib: Array = GameData.kin_node(id).get("b", [])
-	if not sib.is_empty() and GameData.kin_node(id).get("f") == null:
-		t += "\n형제  %s\n" % ", ".join(sib.map(_enc_kin_name))
-	return t
-
-
-func _enc_branch(id: String, depth: int, me: String, lines: Array) -> void:
-	if depth > 12 or lines.size() > 200:
-		return
-	var nm: String = _enc_kin_name(id)
-	lines.append("　".repeat(depth) + ("└ " if depth > 0 else "") + ("▶ [b]%s[/b]" % nm if id == me else nm))
-	for c in GameData.kin_children(id):
-		_enc_branch(c, depth + 1, me, lines)
+## 족보에는 있지만 아직 만나지 못한 사람: 행적은 가리고 이름과 가족만 보인다.
+func _enc_stranger(id: String) -> String:
+	var book: RefCounted = GameData.genealogy()
+	var p: Dictionary = book.people[id]
+	return "[font_size=22][color=#f6e7c4]%s[/color][/font_size]  [color=#b9aa92]%s  %s[/color]\n\n[color=#b9aa92]아직 만나지 못한 인물입니다. 게임에서 겪거나 엮이면 행적과 사료가 여기에 실립니다.[/color]\n%s" % [
+		p["n"], p["h"], book.years(id), _enc_family(id)]
 
 
 ## 만난 인물 한 사람: 인연, 실제 역사(생몰·횡사), 이 판에서의 처지, 가문, 사료.
@@ -2246,7 +2248,7 @@ func _enc_person(m: Dictionary) -> String:
 	var c: Dictionary = GameData.pack_def(m["era"], "clans", p.get("clan"))
 	if not c.is_empty():
 		t += "\n[color=#e8b64a]가문[/color]  %s · %s\n" % [c["name"], c.get("desc", "")]
-	t += _enc_family(m)
+	t += _enc_family(GameData.genealogy().place(m["era"], m["id"]))
 	if e.get("surname") == null and e.get("bon") != null:
 		t += "\n[color=#e8b64a]본관[/color]  %s\n" % e["bon"]
 	t += _enc_surname(e.get("surname"))
