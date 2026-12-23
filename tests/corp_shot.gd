@@ -41,6 +41,16 @@ func _run() -> void:
 	Corp.save_path = "user://save_corp_test.save"
 	var Screen = load("res://scripts/ui/corp_screen.gd")
 	Screen.found(main, Corp.origins()[1])
+	for i in 3:
+		await process_frame
+	# 둘째 값이 있으면 가상 역사를 켠다
+	if OS.get_cmdline_user_args().size() > 1:
+		_top().find_children("*", "CheckBox", true, false)[0].button_pressed = true
+	await _snap("0_option")
+	_top().confirmed.emit()
+	_top().hide()
+	for i in 5:
+		await process_frame
 	await _snap("2_found")
 	_top().confirmed.emit()
 	_top().hide()

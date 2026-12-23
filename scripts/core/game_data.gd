@@ -26,6 +26,7 @@ var map: Dictionary = {}
 var people: Array = []
 var roster := 1                  # 인물 규모 (ROSTER의 열쇠). load_era가 읽을 인물 수를 정한다
 var variant := ""                # 시작 판도 (era.json variants의 id). ""이면 사료를 따른 기본 판도
+var variant_data: Dictionary = {}  # 고른 시작 판도의 자료 파일. 현대(corp.gd)가 단지·경쟁 기업·사건을 여기서 읽는다
 var start_vassals: Array = []    # 시작할 때의 속국 [{vassal, to}] (시작 판도에서 온다)
 var forks: Dictionary = {}
 var forced_events: Array = []
@@ -109,9 +110,10 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 
 
 ## 시작 판도(variant)를 시대 팩 위에 덮어쓴다. 이 시대에 없는 판도면 기본 판도로 되돌린다.
-## 세력·인물·가문은 같은 id면 적힌 항목만 바꾸고 없으면 더한다. 규칙은 같은 이름을 통째로 바꾼다.
+## 도시·세력·인물·가문은 같은 id면 적힌 항목만 바꾸고 없으면 더한다. 규칙은 같은 이름을 통째로 바꾼다.
 func _apply_variant(dir: String) -> void:
 	start_vassals = []
+	variant_data = {}
 	var def := {}
 	for v in era.get("variants", []):
 		if v["id"] == variant:
@@ -120,6 +122,9 @@ func _apply_variant(dir: String) -> void:
 		variant = ""
 		return
 	var d: Dictionary = _read(dir + "/" + def["file"])
+	variant_data = d
+	_merge_by_id(map["cities"], d.get("cities", []))
+	map["edges"].append_array(d.get("edges", []))
 	for c in map["cities"]:
 		c["owner"] = d.get("owners", {}).get(c["id"], c["owner"])
 	_merge_by_id(factions, d.get("factions", []))

@@ -65,6 +65,8 @@ func _play_turn(c, careful: bool) -> void:
 
 func _run() -> void:
 	var data = root.get_node("GameData")
+	if OS.get_cmdline_user_args().size() > 1:   # 둘째 값: 가상 역사 (goguryeo)
+		data.variant = OS.get_cmdline_user_args()[1]
 	data.load_era("contemporary")
 	var Corp = load("res://scripts/core/corp.gd")
 	Corp.save_path = "user://save_corp_test.save"
@@ -81,9 +83,9 @@ func _run() -> void:
 		_check(e["city"] in cities, "단지 도시 " + e["city"])
 		for i in e["inds"]:
 			_check(i in ids, "단지 업종 " + i)
-	for r in Corp._read("corp.json")["rivals"]:
-		_check(r["home"] in cities and r["start"] in ids, "경쟁 기업 " + r["id"])
-		for i in r["likes"]:
+	for r in Corp._read("corp.json")["rivals"] + data.variant_data.get("corp", {}).get("rivals", []):
+		_check(r.get("home", "seoul") in cities and r.get("start", "food") in ids, "경쟁 기업 " + r["id"])
+		for i in r.get("likes", []):
 			_check(i in ids, "좋아하는 업종 " + i)
 	for e in c0.event_defs:
 		_check(int(e["year"]) >= 1953 and int(e["year"]) <= 2000, "사건 해 " + e["id"])

@@ -51,11 +51,32 @@ func _run() -> void:
 	for run in 2:
 		load("res://scripts/ui/corp_screen.gd").found(main, Corp.origins()[run])
 		await process_frame
+		# 시작 설정: 둘째 판은 가상 역사를 켜고 시작한다
+		if run == 1:
+			_dialogs()[-1].find_children("*", "CheckBox", true, false)[0].button_pressed = true
 		_dialogs()[-1].get_ok_button().pressed.emit()
-		for i in 3:
+		for i in 4:
+			await process_frame
+		_dialogs()[-1].get_ok_button().pressed.emit()
+		for i in 4:
 			await process_frame
 		var s = main.ui.get_children().filter(func(x): return x.has_method("_side_firm"))[-1]
 		await _settle()
+		_check(s.c.variant == ("goguryeo" if run == 1 else ""), "가상 역사 설정")
+		_check(("pyeongyang" in s.c.open_cities()) == (run == 1), "평양이 열리는 것은 가상 역사뿐이다")
+		if run == 1:
+			# 저장하고 나갔다가 이어 해도 같은 세상이어야 한다
+			s.c.save_game()
+			s.close()
+			for i in 3:
+				await process_frame
+			_check(root.get_node("GameData").variant == "", "나가면 가상 역사가 꺼진다")
+			main.title_screen.find_children("*", "Button", true, false).filter(func(b): return b.text == "저장된 기업 이어하기")[0].pressed.emit()
+			for i in 4:
+				await process_frame
+			s = main.ui.get_children().filter(func(x): return x.has_method("_side_firm"))[-1]
+			_check(s.c.variant == "goguryeo" and "pyeongyang" in s.c.open_cities() and s.c.city_def("seoul")["name"] == "한성", "이어 하기")
+			await _settle()
 		var bot = load("res://tests/corp_test.gd").new()
 		var ends := 0
 		while is_instance_valid(s) and not s.is_queued_for_deletion() and ends < 260:

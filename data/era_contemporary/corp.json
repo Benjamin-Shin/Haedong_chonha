@@ -41,8 +41,8 @@
   {"id": "byeokpa", "name": "벽파", "chair": "배태산", "color": "#3f7fa6", "home": "busan", "start": "trade", "likes": ["trade", "ship", "refine", "fin"], "risk": 0.6, "rd": 1, "desc": "부산항의 무역상. 바다 건너 물건이라면 무엇이든 다룬다."},
   {"id": "haeoreum", "name": "해오름", "chair": "석만호", "color": "#c98a2e", "home": "incheon", "start": "food", "likes": ["food", "retail", "chem"], "risk": 0.35, "rd": 1, "desc": "인천 제분소에서 출발했다. 빚을 싫어한다."},
   {"id": "cheongram", "name": "청람", "chair": "표동혁", "color": "#4f8f5a", "home": "daegu", "start": "textile", "likes": ["textile", "chem", "elec", "telecom"], "risk": 0.5, "rd": 2, "desc": "대구 방직의 터줏대감. 기술에 돈을 아끼지 않는다."},
-  {"id": "uram", "name": "우람", "chair": "마정길", "color": "#a8503c", "home": "seoul", "start": "build", "likes": ["build", "auto", "ship", "machine"], "risk": 0.9, "rd": 0, "desc": "전후 복구 공사로 일어섰다. 일단 짓고 본다."},
+  {"id": "uram", "name": "우람", "chair": "마정길", "color": "#b0568a", "home": "seoul", "start": "build", "likes": ["build", "auto", "ship", "machine"], "risk": 0.9, "rd": 0, "desc": "전후 복구 공사로 일어섰다. 일단 짓고 본다."},
   {"id": "eungaram", "name": "은가람", "chair": "선우진", "color": "#7d63a8", "home": "suwon", "start": "food", "likes": ["elec", "semi", "fin", "telecom"], "risk": 0.55, "rd": 3, "desc": "라디오 수리점에서 시작한 전기 가문."},
-  {"id": "cheolma", "name": "철마", "chair": "탁일문", "color": "#6f7580", "home": "masan", "start": "textile", "likes": ["machine", "auto", "refine", "textile"], "risk": 0.7, "rd": 1, "desc": "마산에서 쇠를 만지던 집안. 중공업을 꿈꾼다."}
+  {"id": "cheolma", "name": "철마", "chair": "탁일문", "color": "#2c4a7c", "home": "masan", "start": "textile", "likes": ["machine", "auto", "refine", "textile"], "risk": 0.7, "rd": 1, "desc": "마산에서 쇠를 만지던 집안. 중공업을 꿈꾼다."}
  ]
 }

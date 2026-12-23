@@ -37,16 +37,21 @@ static func title_cards(h: Node, grid: GridContainer) -> void:
 		lb.text = "저장된 기업 이어하기"
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
+			Corp.use_world(Corp.saved_variant())
 			var g := Corp.new()
 			if g.load_game():
 				CorpScreen.open(h, g)
 			else:
+				Corp.use_world("")
 				h._message("이어하기", "저장된 기업을 읽지 못했습니다."))
 		grid.add_child(lb)
 
 
 ## 창업하기: 회사 이름, 창업주, 도시
 static func found(h: Node, o: Dictionary) -> void:
+	if not await h._pick_options():
+		return
+	Corp.use_world(GameData.variant)
 	var g := Corp.new()
 	var box := GridContainer.new()
 	box.columns = 2
@@ -89,6 +94,7 @@ static func found(h: Node, o: Dictionary) -> void:
 	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 하나와 %s으로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], g.iname(o["ind"]), Corp.money(o["cash"])]))
 	v.add_child(box)
 	if not await h._wait(h._dialog("1953년, 창업", v, "문을 연다", "취소")):
+		Corp.use_world("")
 		return
 	g.new_game({"name": nm.text.strip_edges() if nm.text.strip_edges() != "" else "새벽상회", "surname": Corp.SURNAMES[sur.selected],
 		"given": given.text.strip_edges() if given.text.strip_edges() != "" else "길수", "sex": "f" if sex.selected == 1 else "m", "origin": o["id"], "city": cs[city.selected]})
@@ -126,8 +132,11 @@ func _ready() -> void:
 
 
 func _center() -> void:
-	host.camera.zoom = Vector2(1.28, 1.28)
-	host.camera.position = GameData.project(127.75, 35.95) + Vector2(PANEL_W / 2.0 / 1.28, -20)
+	# 가상 역사에서는 요동과 부여까지 한눈에 보이게 물러난다
+	var z := 1.28 if c.variant == "" else 0.64
+	var mid: Vector2 = GameData.project(127.75, 35.95) if c.variant == "" else GameData.project(126.0, 38.6)
+	host.camera.zoom = Vector2(z, z)
+	host.camera.position = mid + Vector2(PANEL_W / 2.0 / z, -20 if c.variant == "" else -36)
 	map.queue_redraw()
 
 
@@ -600,6 +609,7 @@ func _on_leave() -> void:
 
 func close() -> void:
 	map.queue_free()
+	Corp.use_world("")
 	host.map_view.set_process_unhandled_input(true)
 	host._show_title()
 	queue_free()

@@ -44,6 +44,7 @@ var _open: Array = []            # 기업이 들어갈 수 있는 도시 id
 # ── 저장하는 값 ──
 var t := 0
 var start_year := 1953
+var variant := ""                # 가상 역사 (GameData.variant). ""이면 실제 역사
 var end_year := 2000
 var me := ""                     # 플레이어 기업 id
 var firms: Dictionary = {}
@@ -63,7 +64,7 @@ var next_id := 0
 var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
 var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 내수 전체
 
-const SAVED := ["t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
+const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
 	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share"]
 
 
@@ -75,6 +76,10 @@ func _init() -> void:
 	rate_pts = d["rate"]
 	estates = d["estates"]
 	event_defs = _read("corp_events.json")["events"]
+	variant = GameData.variant
+	if variant != "":
+		estates = GameData.variant_data["corp"]["estates"]
+		event_defs = GameData.variant_data["events"]
 	for c in GameData.map["cities"]:
 		_cities[c["id"]] = c
 		if not c.get("closed", false):
@@ -189,14 +194,16 @@ func new_game(o: Dictionary, seed_n: int = -1) -> void:
 	_found(me, o["name"], o["surname"], o["given"], o.get("sex", "m"), "#c94f3d", o["city"], org["ind"], float(org["cash"]), s, {"risk": 0.5, "rd": 1, "likes": []})
 	if org["id"] == "mill":
 		firms[me]["rel"]["textile"] = 0.95
+	if variant != "":
+		GameData._merge_by_id(d["rivals"], GameData.variant_data["corp"]["rivals"])
 	for r in d["rivals"]:
 		var nm: String = r["chair"]
 		var sur := "선우" if nm.begins_with("선우") else nm.substr(0, 1)
 		_found(r["id"], r["name"], sur, nm.trim_prefix(sur), "m", r["color"], r["home"], r["start"], 12.0,
 			[0, 0, 0, 0, 0].map(func(_v): return rng.randi_range(55, 80)), r)
 	_chron("%s, %s에서 %s을(를) 세우다." % [person(firm()["chair"])["name"], city_def(firm()["home"])["name"], firm()["name"]], "turn")
-	stories.append({"id": "corp_intro", "title": "폐허에서", "date": date_str(), "lines": [
-		"1953년 봄. 전쟁은 아직 끝나지 않았지만, 사람들은 벌써 장터로 돌아오고 있습니다.",
+	var intro: Array = GameData.variant_data.get("intro", ["1953년 봄. 전쟁은 아직 끝나지 않았지만, 사람들은 벌써 장터로 돌아오고 있습니다."])
+	stories.append({"id": "corp_intro", "title": "폐허에서", "date": date_str(), "lines": intro + [
 		"%s의 작은 공장에 간판이 걸렸습니다. '%s'. 창업주 %s의 손에 남은 돈은 %s." % [city_def(firm()["home"])["name"], firm()["name"], person(firm()["chair"])["name"], money(firm()["cash"])],
 		"이 가게를 키워 자식에게, 다시 그 자식에게 물려주는 것. 그것이 이 이야기의 전부입니다."]})
 	_log("지도에서 도시를 눌러 공장을 짓고, 오른쪽 패널에서 사업을 다스리십시오. 다 했으면 '다음 계절'을 누릅니다.")
@@ -1148,7 +1155,7 @@ func _yearly() -> void:
 			if over != "":
 				return
 	_scandals()
-	if rivals().size() < MIN_RIVALS:
+	if rivals().size() < MIN_RIVALS + (2 if variant != "" else 0):   # 넓은 나라에는 둘이 더 있다
 		_newcomer()
 
 ## 무너진 자리에 새 기업이 일어선다. 크기는 그 해의 경제에 맞춘다.
@@ -1647,11 +1654,11 @@ func _ai_event(f: Dictionary, e: Dictionary) -> void:
 		"imf":
 			if debt(f) > limit(f) * 0.9 and rng.randf() > f["ai"]["risk"]:
 				_trim(f, 0.4)
-		"labor87":
+		"labor87", "g_labor":
 			f["labor"] = maxf(0, f["labor"] - 10)
 			if f["labor"] < 50:
 				f["strike"] = t + 1
-		"hci":
+		"hci", "g_plan":
 			for i in ["machine", "ship", "auto"]:
 				if i in f["ai"]["likes"]:
 					f["lic"][i] = true
@@ -1721,5 +1728,19 @@ func load_game() -> bool:
 	if not d is Dictionary or d.get("v", 0) != SAVE_VERSION:
 		return false
 	for k in SAVED:
-		set(k, d[k])
+		if d.has(k):
+			set(k, d[k])
 	return true
+
+## 저장된 판의 가상 역사. 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
+static func saved_variant() -> String:
+	var f := FileAccess.open(save_path, FileAccess.READ)
+	if f == null:
+		return ""
+	var d = f.get_var()
+	return d.get("variant", "") if d is Dictionary else ""
+
+## 현대의 지도와 자료를 이 가상 역사로 맞춘다. ""이면 실제 역사
+static func use_world(v: String) -> void:
+	GameData.variant = v
+	GameData.load_era("contemporary")
