@@ -331,7 +331,11 @@
    "year": 728,
    "role": "무왕의 태자. 당에서 죽음",
    "sources": [
-    "구당서 북적전 발해말갈"
+    "구당서 북적전 발해말갈",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn563"
    ]
   },
   {
@@ -360,7 +364,11 @@
    "year": 760,
    "role": "문왕의 태자. 일찍 죽음",
    "sources": [
-    "신당서 북적전 발해"
+    "신당서 북적전 발해",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "north_south:hn566"
    ]
   },
   {
@@ -405,9 +413,13 @@
    "year": 798,
    "role": "일본에 간 사신",
    "sources": [
-    "일본후기"
+    "일본후기",
+    "일본후기 권8"
    ],
-   "note": "大昌台로 적은 곳도 있다"
+   "note": "大昌台로 적은 곳도 있다",
+   "people": [
+    "north_south:hn674"
+   ]
   },
   {
    "id": "balhae_026",
@@ -419,7 +431,11 @@
    "year": 897,
    "role": "당에서 신라와 자리 다툼을 벌인 왕자",
    "sources": [
-    "최치원 사불허북국거상표"
+    "최치원 사불허북국거상표",
+    "동문선 사불허북국거상표"
+   ],
+   "people": [
+    "north_south:hn724"
    ]
   },
   {
@@ -448,7 +464,11 @@
    "year": 925,
    "role": "발해 장군. 고려에 귀부",
    "sources": [
-    "고려사 세가 태조 8년"
+    "고려사 세가 태조 8년",
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn545"
    ]
   },
   {
@@ -461,7 +481,11 @@
    "year": 925,
    "role": "발해 장군. 오백 명을 이끌고 고려에 귀부",
    "sources": [
-    "고려사 세가 태조 8년"
+    "고려사 세가 태조 8년",
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn544"
    ]
   },
   {
@@ -506,7 +530,11 @@
    "year": 739,
    "role": "일본 사신. 바다에서 죽음",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권13"
+   ],
+   "people": [
+    "north_south:hn607"
    ]
   },
   {
@@ -519,7 +547,11 @@
    "year": 739,
    "role": "일본 사신. 기진몽(己珍蒙)으로 읽기도 한다",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권13"
+   ],
+   "people": [
+    "north_south:hn608"
    ]
   },
   {
@@ -532,7 +564,12 @@
    "year": 752,
    "role": "일본 사신",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권18",
+    "속일본기 권19"
+   ],
+   "people": [
+    "north_south:hn609"
    ]
   },
   {
@@ -561,7 +598,11 @@
    "year": 758,
    "role": "일본 사신. 시를 남김",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권22"
+   ],
+   "people": [
+    "north_south:hn610"
    ]
   },
   {
@@ -574,7 +615,12 @@
    "year": 759,
    "role": "일본 사신",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권22",
+    "속일본기 권23"
+   ],
+   "people": [
+    "north_south:hn612"
    ]
   },
   {
@@ -587,7 +633,11 @@
    "year": 762,
    "role": "일본 사신. 안사의 난 소식을 전함",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권24"
+   ],
+   "people": [
+    "north_south:hn614"
    ]
   },
   {
@@ -600,7 +650,12 @@
    "year": 771,
    "role": "일본 사신",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권31",
+    "속일본기 권32"
+   ],
+   "people": [
+    "north_south:hn616"
    ]
   },
   {
@@ -613,7 +668,11 @@
    "year": 773,
    "role": "일본 사신",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권32"
+   ],
+   "people": [
+    "north_south:hn618"
    ]
   },
   {
@@ -626,7 +685,11 @@
    "year": 776,
    "role": "일본 사신",
    "sources": [
-    "속일본기"
+    "속일본기",
+    "속일본기 권34"
+   ],
+   "people": [
+    "north_south:hn619"
    ]
   },
   {
@@ -639,7 +702,11 @@
    "year": 795,
    "role": "일본 사신",
    "sources": [
-    "일본후기"
+    "일본후기",
+    "일본후기 권5"
+   ],
+   "people": [
+    "north_south:hn725"
    ]
   },
   {
@@ -652,7 +719,11 @@
    "year": 810,
    "role": "일본 사신",
    "sources": [
-    "일본후기"
+    "일본후기",
+    "일본후기 권21"
+   ],
+   "people": [
+    "north_south:hn675"
    ]
   },
   {
@@ -682,7 +753,11 @@
    "year": 814,
    "role": "왕효렴과 함께 간 승려. 시를 남김",
    "sources": [
-    "문화수려집"
+    "문화수려집",
+    "일본후기 권24"
+   ],
+   "people": [
+    "north_south:hn678"
    ]
   },
   {
@@ -697,6 +772,9 @@
    "sources": [
     "유취국사",
     "속일본후기"
+   ],
+   "people": [
+    "north_south:hn726"
    ]
   },
   {
@@ -709,7 +787,12 @@
    "year": 859,
    "role": "일본 사신",
    "sources": [
-    "일본삼대실록"
+    "일본삼대실록",
+    "일본삼대실록 권5",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn683"
    ]
   },
   {
@@ -722,7 +805,12 @@
    "year": 859,
    "role": "일본 사신. 장경선명력을 전함",
    "sources": [
-    "일본삼대실록"
+    "일본삼대실록",
+    "일본삼대실록 권2",
+    "일본삼대실록 권5"
+   ],
+   "people": [
+    "north_south:hn681"
    ]
   },
   {
@@ -751,7 +839,11 @@
    "year": 906,
    "role": "오소도의 아들. 빈공과에서 최언위 뒤에 급제",
    "sources": [
-    "고려사 열전 최언위"
+    "고려사 열전 최언위",
+    "고려사 최언위전"
+   ],
+   "people": [
+    "north_south:hn727"
    ]
   },
   {
@@ -786,6 +878,1339 @@
    ],
    "people": [
     "north_south:h23"
+   ]
+  },
+  {
+   "id": "balhae_053",
+   "name": "고자라",
+   "hanja": "高子羅",
+   "gender": "m",
+   "country": "malgal",
+   "surname": null,
+   "year": 921,
+   "role": "흑수의 추장. 921년 170명을 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn465"
+   ]
+  },
+  {
+   "id": "balhae_054",
+   "name": "아어한",
+   "hanja": "阿於閒",
+   "gender": "m",
+   "country": "malgal",
+   "surname": null,
+   "year": 921,
+   "role": "흑수의 우두머리. 921년 200명을 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn466"
+   ]
+  },
+  {
+   "id": "balhae_055",
+   "name": "균로",
+   "hanja": "均老",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 925,
+   "role": "예부경. 925년 고려에 귀부했다. 대균로로 보기도 한다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn546"
+   ]
+  },
+  {
+   "id": "balhae_056",
+   "name": "대원균",
+   "hanja": "大元鈞",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 925,
+   "role": "사정. 925년 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn547"
+   ]
+  },
+  {
+   "id": "balhae_057",
+   "name": "대복모",
+   "hanja": "大福謨",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 925,
+   "role": "공부경. 925년 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn548"
+   ]
+  },
+  {
+   "id": "balhae_058",
+   "name": "대심리",
+   "hanja": "大審理",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 925,
+   "role": "좌우위장군. 925년 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn549"
+   ]
+  },
+  {
+   "id": "balhae_059",
+   "name": "모두간",
+   "hanja": "冒豆干",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 925,
+   "role": "좌수위소장. 925년 1천 호를 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn550"
+   ]
+  },
+  {
+   "id": "balhae_060",
+   "name": "재웅",
+   "hanja": "載雄",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 927,
+   "role": "승려. 927년 60명을 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn553"
+   ]
+  },
+  {
+   "id": "balhae_061",
+   "name": "김신",
+   "hanja": "金神",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 928,
+   "role": "928년 60호를 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn554"
+   ]
+  },
+  {
+   "id": "balhae_062",
+   "name": "대유범",
+   "hanja": "大儒範",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 928,
+   "role": "928년 백성을 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn555"
+   ]
+  },
+  {
+   "id": "balhae_063",
+   "name": "은계종",
+   "hanja": "隱繼宗",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 928,
+   "role": "928년 고려에 귀부하며 세 번 절했다. 함홍은 나라 잃은 사람의 예법이라고 풀이했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn556"
+   ]
+  },
+  {
+   "id": "balhae_064",
+   "name": "홍견",
+   "hanja": "洪見",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 929,
+   "role": "929년 배 20척에 사람과 물건을 싣고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn557"
+   ]
+  },
+  {
+   "id": "balhae_065",
+   "name": "정근",
+   "hanja": "正近",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 929,
+   "role": "929년 300여 명을 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn558"
+   ]
+  },
+  {
+   "id": "balhae_066",
+   "name": "진림",
+   "hanja": "陳林",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 934,
+   "role": "934년 160명을 이끌고 고려에 귀부했다",
+   "sources": [
+    "고려사 권2"
+   ],
+   "people": [
+    "north_south:hn559"
+   ]
+  },
+  {
+   "id": "balhae_067",
+   "name": "임아",
+   "hanja": "任雅",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 732,
+   "role": "대무예의 외숙. 대문예와 함께 흑수말갈을 치러 갔다",
+   "sources": [
+    "구당서 권199",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "north_south:hn561"
+   ]
+  },
+  {
+   "id": "balhae_068",
+   "name": "대일하",
+   "hanja": "大一夏",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 732,
+   "role": "대무예의 사촌 형. 대문예를 대신해 흑수말갈을 치는 군대를 맡았다",
+   "sources": [
+    "신당서 권219·220",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn562"
+   ]
+  },
+  {
+   "id": "balhae_069",
+   "name": "마문궤",
+   "hanja": "馬文軌",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 732,
+   "role": "732년 대무예의 표문을 가지고 당나라에 가서 대문예를 죽이라고 청한 사신",
+   "sources": [
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn564"
+   ]
+  },
+  {
+   "id": "balhae_070",
+   "name": "총물아",
+   "hanja": "葱勿雅",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 732,
+   "role": "732년 마문궤와 함께 당나라에 간 사신",
+   "sources": [
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn565"
+   ]
+  },
+  {
+   "id": "balhae_071",
+   "name": "대정한",
+   "hanja": "大貞翰",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 791,
+   "role": "왕자. 791년 당나라에 가서 숙위했다",
+   "sources": [
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn567"
+   ]
+  },
+  {
+   "id": "balhae_072",
+   "name": "대청윤",
+   "hanja": "大淸允",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 792,
+   "role": "왕자로 전하는 사신. 794년 당나라에 가서 우위장군 벼슬을 받았다",
+   "sources": [
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn568"
+   ]
+  },
+  {
+   "id": "balhae_073",
+   "name": "대능신",
+   "hanja": "大能信",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 798,
+   "role": "대숭린의 조카. 798년 당나라에서 좌효기위중랑장 벼슬을 받았다",
+   "sources": [
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn569"
+   ]
+  },
+  {
+   "id": "balhae_074",
+   "name": "여부구",
+   "hanja": "茹富仇",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 798,
+   "role": "우후번장이자 도독. 798년 당나라에서 우무위장군 벼슬을 받았다",
+   "sources": [
+    "구당서 권199",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn570"
+   ]
+  },
+  {
+   "id": "balhae_075",
+   "name": "대명준",
+   "hanja": "大明俊",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 832,
+   "role": "왕자. 832년 당나라에 갔다",
+   "sources": [
+    "구당서 권199",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn571"
+   ]
+  },
+  {
+   "id": "balhae_076",
+   "name": "대신덕",
+   "hanja": "大新德",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 820,
+   "role": "대인수의 아들. 일찍 죽어 그 아들 이진이 왕위를 이었다",
+   "sources": [
+    "신당서 권219·220"
+   ],
+   "people": [
+    "north_south:hn572"
+   ]
+  },
+  {
+   "id": "balhae_077",
+   "name": "고상영",
+   "hanja": "高賞英",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 833,
+   "role": "833년 당나라에 감사 사신으로 갔다",
+   "sources": [
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn573"
+   ]
+  },
+  {
+   "id": "balhae_078",
+   "name": "풍방례",
+   "hanja": "馮方禮",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 758,
+   "role": "758년 양승경과 함께 일본에 간 판관",
+   "sources": [
+    "속일본기 권22"
+   ],
+   "people": [
+    "north_south:hn611"
+   ]
+  },
+  {
+   "id": "balhae_079",
+   "name": "고흥복",
+   "hanja": "高興福",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 759,
+   "role": "759년 부사로 일본에 갔다",
+   "sources": [
+    "속일본기 권22"
+   ],
+   "people": [
+    "north_south:hn613"
+   ]
+  },
+  {
+   "id": "balhae_080",
+   "name": "이능본",
+   "hanja": "李能本",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.i",
+   "year": 758,
+   "role": "758년과 762년 일본에 사신으로 간 관리",
+   "sources": [
+    "속일본기 권24"
+   ],
+   "people": [
+    "north_south:hn615"
+   ]
+  },
+  {
+   "id": "balhae_081",
+   "name": "모창록",
+   "hanja": "慕昌祿",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 771,
+   "role": "771년 부사로 일본에 갔다가 그곳에서 죽었다",
+   "sources": [
+    "속일본기 권32"
+   ],
+   "people": [
+    "north_south:hn617"
+   ]
+  },
+  {
+   "id": "balhae_082",
+   "name": "고녹사",
+   "hanja": "高祿思",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 776,
+   "role": "776년 사도몽과 함께 일본에 간 대판관",
+   "sources": [
+    "속일본기 권34"
+   ],
+   "people": [
+    "north_south:hn620"
+   ]
+  },
+  {
+   "id": "balhae_083",
+   "name": "고반죽",
+   "hanja": "高泮粥",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 779,
+   "role": "779년 일본에 사신으로 갔으나 국서가 무례하다는 이유로 받아들여지지 않았다",
+   "sources": [
+    "속일본기 권35"
+   ],
+   "people": [
+    "north_south:hn622"
+   ]
+  },
+  {
+   "id": "balhae_084",
+   "name": "고열창",
+   "hanja": "高說昌",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 779,
+   "role": "779년 고반죽과 함께 일본에 간 통역. 자리 순서를 두고 고반죽과 다투었다",
+   "sources": [
+    "속일본기 권35"
+   ],
+   "people": [
+    "north_south:hn623"
+   ]
+  },
+  {
+   "id": "balhae_085",
+   "name": "미발계",
+   "hanja": "味勃計",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 722,
+   "role": "대신. 722년 당나라에 매를 바치고 대장군 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn625"
+   ]
+  },
+  {
+   "id": "balhae_086",
+   "name": "하조경",
+   "hanja": "賀作慶",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 724,
+   "role": "724년 당나라에 하정사로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn626"
+   ]
+  },
+  {
+   "id": "balhae_087",
+   "name": "오차지몽",
+   "hanja": "烏借芝蒙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.o",
+   "year": 725,
+   "role": "대수령. 725년 당나라에 하정사로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn627"
+   ]
+  },
+  {
+   "id": "balhae_088",
+   "name": "대창발가",
+   "hanja": "大昌勃價",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 725,
+   "role": "대무예의 아우. 725년 당나라에 가서 숙위했고 727년 양평현 개국남에 봉해져 돌아왔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn628"
+   ]
+  },
+  {
+   "id": "balhae_089",
+   "name": "대의신",
+   "hanja": "大義信",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 726,
+   "role": "대무예의 아들. 726년 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn629"
+   ]
+  },
+  {
+   "id": "balhae_090",
+   "name": "대보방",
+   "hanja": "大寶方",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 727,
+   "role": "대무예의 아우. 727년 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn630"
+   ]
+  },
+  {
+   "id": "balhae_091",
+   "name": "어부수계",
+   "hanja": "菸夫須計",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 728,
+   "role": "728년 당나라에 가서 과의 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn631"
+   ]
+  },
+  {
+   "id": "balhae_092",
+   "name": "대호아",
+   "hanja": "大胡雅",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 729,
+   "role": "대무예의 아우. 729년 당나라에 가서 유격장군 벼슬을 받고 숙위했다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn632"
+   ]
+  },
+  {
+   "id": "balhae_093",
+   "name": "대림",
+   "hanja": "大琳",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 729,
+   "role": "대무예의 아우. 729년 당나라에 가서 중랑장 벼슬을 받고 숙위했다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn633"
+   ]
+  },
+  {
+   "id": "balhae_094",
+   "name": "대랑아",
+   "hanja": "大郞雅",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 730,
+   "role": "대무예의 아우. 730년 당나라에 하정사로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn634"
+   ]
+  },
+  {
+   "id": "balhae_095",
+   "name": "지몽",
+   "hanja": "智蒙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 730,
+   "role": "대수령. 730년 당나라에 말 30필을 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn635"
+   ]
+  },
+  {
+   "id": "balhae_096",
+   "name": "오나달리",
+   "hanja": "烏那達利",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.o",
+   "year": 730,
+   "role": "730년 당나라에 바다표범 가죽과 담비 가죽을 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn636"
+   ]
+  },
+  {
+   "id": "balhae_097",
+   "name": "대취진",
+   "hanja": "取珍",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 731,
+   "role": "731년 120명을 이끌고 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn637"
+   ]
+  },
+  {
+   "id": "balhae_098",
+   "name": "대번",
+   "hanja": "大蕃",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 735,
+   "role": "대무예의 아우. 735년 당나라에 가서 태자사인원외 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn638"
+   ]
+  },
+  {
+   "id": "balhae_099",
+   "name": "목지몽",
+   "hanja": "木智蒙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 737,
+   "role": "대수령. 737년 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn639"
+   ]
+  },
+  {
+   "id": "balhae_100",
+   "name": "공백계",
+   "hanja": "公伯計",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 737,
+   "role": "737년 당나라에 매와 송골매를 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn640"
+   ]
+  },
+  {
+   "id": "balhae_101",
+   "name": "다몽고",
+   "hanja": "多蒙固",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 737,
+   "role": "대수령. 737년 당나라에 가서 좌무위장군 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn641"
+   ]
+  },
+  {
+   "id": "balhae_102",
+   "name": "대욱진",
+   "hanja": "大勖進",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 739,
+   "role": "대흠무의 아우. 739년 당나라에 가서 좌무위대장군 벼슬을 받고 숙위했다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn642"
+   ]
+  },
+  {
+   "id": "balhae_103",
+   "name": "우복자",
+   "hanja": "優福子",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 739,
+   "role": "739년 당나라에 감사 사신으로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn643"
+   ]
+  },
+  {
+   "id": "balhae_104",
+   "name": "실아리",
+   "hanja": "失阿利",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 741,
+   "role": "741년 당나라에 하정사로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn644"
+   ]
+  },
+  {
+   "id": "balhae_105",
+   "name": "대상정",
+   "hanja": "太常靖",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 791,
+   "role": "791년 하정사로 당나라에 가서 위위경 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn645"
+   ]
+  },
+  {
+   "id": "balhae_106",
+   "name": "고재남",
+   "hanja": "高才南",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 810,
+   "role": "810년 당나라에 사신으로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn646"
+   ]
+  },
+  {
+   "id": "balhae_107",
+   "name": "대연진",
+   "hanja": "大延眞",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 810,
+   "role": "대원유의 아들. 810년 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn647"
+   ]
+  },
+  {
+   "id": "balhae_108",
+   "name": "신문덕",
+   "hanja": "辛文德",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 812,
+   "role": "왕자로 기록된 사신. 812년 97명을 이끌고 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn648"
+   ]
+  },
+  {
+   "id": "balhae_109",
+   "name": "고예진",
+   "hanja": "高禮進",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 814,
+   "role": "814년 37명을 이끌고 당나라에 가서 금은 불상을 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn649"
+   ]
+  },
+  {
+   "id": "balhae_110",
+   "name": "대효진",
+   "hanja": "大孝眞",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 814,
+   "role": "814년 59명을 이끌고 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn650"
+   ]
+  },
+  {
+   "id": "balhae_111",
+   "name": "대정준",
+   "hanja": "大庭俊",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 815,
+   "role": "왕자. 815년 101명을 이끌고 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn651"
+   ]
+  },
+  {
+   "id": "balhae_112",
+   "name": "대여경",
+   "hanja": "大呂慶",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 815,
+   "role": "815년 당나라에서 벼슬을 받고 돌아갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn652"
+   ]
+  },
+  {
+   "id": "balhae_113",
+   "name": "고숙만",
+   "hanja": "高宿滿",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 816,
+   "role": "816년 당나라에 가서 일행 20명이 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn653"
+   ]
+  },
+  {
+   "id": "balhae_114",
+   "name": "대성신",
+   "hanja": "大誠愼",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 817,
+   "role": "817년 당나라에 가서 비단을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn654"
+   ]
+  },
+  {
+   "id": "balhae_115",
+   "name": "대광성",
+   "hanja": "大光晟",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 833,
+   "role": "왕자. 833년 당나라에 가서 인덕전에서 황제를 만났다",
+   "sources": [
+    "책부원구",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn655"
+   ]
+  },
+  {
+   "id": "balhae_116",
+   "name": "대연광",
+   "hanja": "大延廣",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 839,
+   "role": "왕자. 839년 당나라에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn656"
+   ]
+  },
+  {
+   "id": "balhae_117",
+   "name": "대소순",
+   "hanja": "大昭順",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 907,
+   "role": "대인선의 아들. 907년 후량에 가서 바다의 산물을 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn657"
+   ]
+  },
+  {
+   "id": "balhae_118",
+   "name": "최예광",
+   "hanja": "崔禮光",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 908,
+   "role": "전중소령. 908년 후량에 가서 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn658"
+   ]
+  },
+  {
+   "id": "balhae_119",
+   "name": "대성악",
+   "hanja": "大誠諤",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 909,
+   "role": "재상. 909년 후량에 가서 가죽과 사람을 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn659"
+   ]
+  },
+  {
+   "id": "balhae_120",
+   "name": "대광찬",
+   "hanja": "大光贊",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 912,
+   "role": "대인선의 아들. 912년 후량에 표문과 방물을 바쳤다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn660"
+   ]
+  },
+  {
+   "id": "balhae_121",
+   "name": "대우모",
+   "hanja": "大禹謨",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 924,
+   "role": "왕자. 924년 후당에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn661"
+   ]
+  },
+  {
+   "id": "balhae_122",
+   "name": "대원양",
+   "hanja": "大元讓",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 924,
+   "role": "대인선의 조카. 924년 후당에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn662"
+   ]
+  },
+  {
+   "id": "balhae_123",
+   "name": "대원겸",
+   "hanja": "大元謙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 924,
+   "role": "대인선의 조카로 학당친위. 924년 후당에서 국자감승 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn663"
+   ]
+  },
+  {
+   "id": "balhae_124",
+   "name": "대진림",
+   "hanja": "大陳林",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 926,
+   "role": "926년 116명을 이끌고 후당에 갔다. 934년 고려에 온 진림과 같은 사람으로 보기도 한다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn664"
+   ]
+  },
+  {
+   "id": "balhae_125",
+   "name": "대소좌",
+   "hanja": "大昭佐",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 926,
+   "role": "926년 후당에 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn665"
+   ]
+  },
+  {
+   "id": "balhae_126",
+   "name": "고정사",
+   "hanja": "高正詞",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 927,
+   "role": "927년 후당에 사신으로 가서 태자세마 벼슬을 받았다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn666"
+   ]
+  },
+  {
+   "id": "balhae_127",
+   "name": "문성각",
+   "hanja": "文成角",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 931,
+   "role": "931년 후당에 사신으로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn667"
+   ]
+  },
+  {
+   "id": "balhae_128",
+   "name": "열주의",
+   "hanja": "列周義",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 935,
+   "role": "935년 후당에 사신으로 갔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn668"
+   ]
+  },
+  {
+   "id": "balhae_129",
+   "name": "고경수",
+   "hanja": "高景秀",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 814,
+   "role": "814년 왕효렴의 부사로 일본에 갔다",
+   "sources": [
+    "일본후기 권24"
+   ],
+   "people": [
+    "north_south:hn676"
+   ]
+  },
+  {
+   "id": "balhae_130",
+   "name": "고영선",
+   "hanja": "高英善",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 814,
+   "role": "814년 왕효렴과 함께 일본에 간 판관",
+   "sources": [
+    "일본후기 권24"
+   ],
+   "people": [
+    "north_south:hn677"
+   ]
+  },
+  {
+   "id": "balhae_131",
+   "name": "하복연",
+   "hanja": "賀福延",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 841,
+   "role": "정당성 좌윤. 841년 105명을 이끌고 일본에 갔다",
+   "sources": [
+    "속일본후기 권11"
+   ],
+   "people": [
+    "north_south:hn679"
+   ]
+  },
+  {
+   "id": "balhae_132",
+   "name": "주원백",
+   "hanja": "周元伯",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 859,
+   "role": "859년 오효신의 부사로 일본에 가서 문인들과 시를 주고받았다",
+   "sources": [
+    "일본삼대실록 권2"
+   ],
+   "people": [
+    "north_south:hn682"
+   ]
+  },
+  {
+   "id": "balhae_133",
+   "name": "양성규",
+   "hanja": "楊成規",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.yang",
+   "year": 871,
+   "role": "정당성 좌윤. 871년 105명을 이끌고 일본에 갔다",
+   "sources": [
+    "일본삼대실록 권21"
+   ],
+   "people": [
+    "north_south:hn684"
+   ]
+  },
+  {
+   "id": "balhae_134",
+   "name": "이흥성",
+   "hanja": "李興晟",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.i",
+   "year": 871,
+   "role": "871년 양성규의 부사로 일본에 갔다",
+   "sources": [
+    "일본삼대실록 권21"
+   ],
+   "people": [
+    "north_south:hn685"
+   ]
+  },
+  {
+   "id": "balhae_135",
+   "name": "양중원",
+   "hanja": "楊中遠",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.yang",
+   "year": 876,
+   "role": "정당성 공목관. 876년 일본에 갔으나 기한을 어겼다는 이유로 돌려보내졌다",
+   "sources": [
+    "일본삼대실록 권31"
+   ],
+   "people": [
+    "north_south:hn686"
    ]
   }
  ]

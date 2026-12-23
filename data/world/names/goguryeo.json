@@ -1340,7 +1340,12 @@
    "year": 666,
    "role": "연남생의 아들",
    "sources": [
-    "천헌성 묘지명"
+    "천헌성 묘지명",
+    "삼국사기 권49",
+    "신당서 권110"
+   ],
+   "people": [
+    "four_kingdoms:hr496"
    ]
   },
   {
@@ -1531,6 +1536,9 @@
    "role": "고자의 아버지. 당의 장수",
    "sources": [
     "고질 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:hr492"
    ]
   },
   {
@@ -1544,6 +1552,9 @@
    "role": "고구려 유민. 당의 장수",
    "sources": [
     "고족유 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:hr493"
    ]
   },
   {
@@ -1557,6 +1568,9 @@
    "role": "고구려 귀족. 당에 들어감",
    "sources": [
     "고을덕 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:hr494"
    ]
   },
   {
@@ -1570,6 +1584,9 @@
    "role": "책성 욕살. 당에 항복",
    "sources": [
     "이타인 묘지명"
+   ],
+   "people": [
+    "four_kingdoms:hr495"
    ]
   },
   {
@@ -1717,6 +1734,724 @@
    "role": "해부루의 재상",
    "sources": [
     "삼국사기 고구려본기 동명성왕"
+   ]
+  },
+  {
+   "id": "goguryeo_122",
+   "name": "고흘",
+   "hanja": "高紇",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 551,
+   "role": "장군. 551년 군사 1만을 이끌고 돌궐의 침입을 막아 천여 명을 베었다",
+   "sources": [
+    "삼국사기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr309"
+   ]
+  },
+  {
+   "id": "goguryeo_123",
+   "name": "주리",
+   "hanja": "朱理",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 557,
+   "role": "환도성의 간. 557년 반란을 일으켰다가 처형되었다",
+   "sources": [
+    "삼국사기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr310"
+   ]
+  },
+  {
+   "id": "goguryeo_124",
+   "name": "고환권",
+   "hanja": "桓權",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 640,
+   "role": "영류왕의 태자. 640년 당나라에 조공하러 갔다",
+   "sources": [
+    "삼국사기 권20",
+    "구당서 권199",
+    "신당서 권219·220",
+    "책부원구"
+   ],
+   "people": [
+    "four_kingdoms:hr312"
+   ]
+  },
+  {
+   "id": "goguryeo_125",
+   "name": "고대양",
+   "hanja": "大陽",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 620,
+   "role": "영류왕의 아우이자 보장왕의 아버지",
+   "sources": [
+    "삼국사기 권21"
+   ],
+   "people": [
+    "four_kingdoms:hr313"
+   ]
+  },
+  {
+   "id": "goguryeo_126",
+   "name": "선도해",
+   "hanja": "先道解",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 642,
+   "role": "보장왕의 총신. 갇힌 김춘추에게 토끼와 거북 이야기를 들려주어 달아날 길을 일러 주었다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr314"
+   ]
+  },
+  {
+   "id": "goguryeo_127",
+   "name": "덕창",
+   "hanja": "德昌",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 642,
+   "role": "승려이자 첩자. 김유신이 군사를 모은 일을 보장왕에게 알렸다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr315"
+   ]
+  },
+  {
+   "id": "goguryeo_128",
+   "name": "소부손",
+   "hanja": "所夫孫",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 648,
+   "role": "박작성 성주. 648년 만여 명을 이끌고 설만철의 당군과 싸웠다",
+   "sources": [
+    "삼국사기 권22",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr316"
+   ]
+  },
+  {
+   "id": "goguryeo_129",
+   "name": "고문",
+   "hanja": "高文",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 648,
+   "role": "장군. 648년 오골·안지성의 군사 3만으로 박작성을 구원했다",
+   "sources": [
+    "삼국사기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr317"
+   ]
+  },
+  {
+   "id": "goguryeo_130",
+   "name": "고복남",
+   "hanja": "福男",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 666,
+   "role": "보장왕의 태자. 666년 당나라 황제의 태산 제사에 참석했다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권22",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr319"
+   ]
+  },
+  {
+   "id": "goguryeo_131",
+   "name": "고덕남",
+   "hanja": "德男",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 668,
+   "role": "보장왕의 아들. 668년 당나라로 끌려갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr320"
+   ]
+  },
+  {
+   "id": "goguryeo_132",
+   "name": "고덕무",
+   "hanja": "德武",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 670,
+   "role": "보장왕의 아들. 699년 안동도독이 되어 옛 고구려 땅을 맡았다",
+   "sources": [
+    "삼국사기 권22",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr321"
+   ]
+  },
+  {
+   "id": "goguryeo_133",
+   "name": "고보원",
+   "hanja": "寶元",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 686,
+   "role": "보장왕의 손자. 686년 조선군왕에 봉해졌다",
+   "sources": [
+    "삼국사기 권22",
+    "구당서 권199",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "four_kingdoms:hr322"
+   ]
+  },
+  {
+   "id": "goguryeo_134",
+   "name": "신성",
+   "hanja": "信誠",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 668,
+   "role": "남건의 군사를 맡은 승려. 668년 몰래 이적과 내통해 평양성 문을 열었다",
+   "sources": [
+    "삼국사기 권22",
+    "구당서 권199",
+    "신당서 권219·220",
+    "자치통감 권201"
+   ],
+   "people": [
+    "four_kingdoms:hr323"
+   ]
+  },
+  {
+   "id": "goguryeo_135",
+   "name": "오사",
+   "hanja": "烏沙",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 668,
+   "role": "신성과 함께 이적에게 평양성 문을 열어 주겠다고 알린 장수",
+   "sources": [
+    "삼국사기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr324"
+   ]
+  },
+  {
+   "id": "goguryeo_136",
+   "name": "요묘",
+   "hanja": "饒苗",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 668,
+   "role": "신성과 함께 평양성 문을 열어 준 장수. 당나라에서 벼슬한 묘지명이 전한다",
+   "sources": [
+    "삼국사기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr325"
+   ]
+  },
+  {
+   "id": "goguryeo_137",
+   "name": "사부구",
+   "hanja": "師夫仇",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 667,
+   "role": "신성 사람. 667년 성주를 묶고 당군에 문을 열었다",
+   "sources": [
+    "삼국사기 권22",
+    "자치통감 권201"
+   ],
+   "people": [
+    "four_kingdoms:hr326"
+   ]
+  },
+  {
+   "id": "goguryeo_138",
+   "name": "술탈",
+   "hanja": "述脫",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 668,
+   "role": "평양성 안의 군주. 신라의 박경한에게 죽었다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr327"
+   ]
+  },
+  {
+   "id": "goguryeo_139",
+   "name": "아달혜",
+   "hanja": "阿達兮",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 662,
+   "role": "소형. 662년 김유신의 군대를 뒤쫓다 붙잡혔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr328"
+   ]
+  },
+  {
+   "id": "goguryeo_140",
+   "name": "연헌충",
+   "hanja": "獻忠",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 665,
+   "role": "남생의 아들. 숙부 남건에게 죽었다",
+   "sources": [
+    "삼국사기 권49",
+    "신당서 권110"
+   ],
+   "people": [
+    "four_kingdoms:hr329"
+   ]
+  },
+  {
+   "id": "goguryeo_141",
+   "name": "두무리야폐",
+   "hanja": "頭霧唎耶陛",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 565,
+   "role": "565년 왜의 쓰쿠시로 건너가 야마시로에 살았다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr330"
+   ]
+  },
+  {
+   "id": "goguryeo_142",
+   "name": "혜편",
+   "hanja": "惠便",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 584,
+   "role": "승려. 왜에서 환속해 살다가 소가노 우마코의 스승이 되어 세 비구니를 가르쳤다",
+   "sources": [
+    "일본서기 권20"
+   ],
+   "people": [
+    "four_kingdoms:hr331"
+   ]
+  },
+  {
+   "id": "goguryeo_143",
+   "name": "승륭",
+   "hanja": "僧隆",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 602,
+   "role": "승려. 602년 왜로 건너갔다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr332"
+   ]
+  },
+  {
+   "id": "goguryeo_144",
+   "name": "운총",
+   "hanja": "雲聰",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 602,
+   "role": "승려. 602년 승륭과 함께 왜로 건너갔다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr333"
+   ]
+  },
+  {
+   "id": "goguryeo_145",
+   "name": "법정",
+   "hanja": "法定",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 610,
+   "role": "승려. 610년 담징과 함께 왜로 건너갔다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr334"
+   ]
+  },
+  {
+   "id": "goguryeo_146",
+   "name": "안자발",
+   "hanja": "宴子拔",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 630,
+   "role": "630년 대사로 왜에 갔다",
+   "sources": [
+    "일본서기 권23"
+   ],
+   "people": [
+    "four_kingdoms:hr335"
+   ]
+  },
+  {
+   "id": "goguryeo_147",
+   "name": "약덕",
+   "hanja": "若德",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 630,
+   "role": "630년 소사로 왜에 갔다",
+   "sources": [
+    "일본서기 권23"
+   ],
+   "people": [
+    "four_kingdoms:hr336"
+   ]
+  },
+  {
+   "id": "goguryeo_148",
+   "name": "모치",
+   "hanja": "毛治",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 650,
+   "role": "왜 조정에서 일한 고구려 의사",
+   "sources": [
+    "일본서기 권25"
+   ],
+   "people": [
+    "four_kingdoms:hr337"
+   ]
+  },
+  {
+   "id": "goguryeo_149",
+   "name": "달사",
+   "hanja": "達沙",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 656,
+   "role": "656년 대사로 왜에 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr338"
+   ]
+  },
+  {
+   "id": "goguryeo_150",
+   "name": "이리지",
+   "hanja": "伊利之",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 656,
+   "role": "656년 부사로 왜에 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr339"
+   ]
+  },
+  {
+   "id": "goguryeo_151",
+   "name": "하취문",
+   "hanja": "賀取文",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 660,
+   "role": "을상. 660년 백여 명을 이끌고 왜에 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr340"
+   ]
+  },
+  {
+   "id": "goguryeo_152",
+   "name": "자마려",
+   "hanja": "子麻呂",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 659,
+   "role": "왜에서 일한 고구려 출신 화가. 고구려 사신을 집에 불러 대접했다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr341"
+   ]
+  },
+  {
+   "id": "goguryeo_153",
+   "name": "능루",
+   "hanja": "能婁",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 666,
+   "role": "전부 사람. 666년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr342"
+   ]
+  },
+  {
+   "id": "goguryeo_154",
+   "name": "현무약광",
+   "hanja": "玄武若光",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 666,
+   "role": "666년 왜에 간 사신. 703년 왕(고마노코니키시) 성을 받은 고려약광과 같은 사람으로 보기도 한다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr343"
+   ]
+  },
+  {
+   "id": "goguryeo_155",
+   "name": "가루",
+   "hanja": "可婁",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 671,
+   "role": "상부 대상. 671년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr344"
+   ]
+  },
+  {
+   "id": "goguryeo_156",
+   "name": "한자",
+   "hanja": "邯子",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 673,
+   "role": "상부 위두대형. 673년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr345"
+   ]
+  },
+  {
+   "id": "goguryeo_157",
+   "name": "석간",
+   "hanja": "碩干",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 673,
+   "role": "전부 대형. 673년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr346"
+   ]
+  },
+  {
+   "id": "goguryeo_158",
+   "name": "부간",
+   "hanja": "富干",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 675,
+   "role": "대형. 675년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr347"
+   ]
+  },
+  {
+   "id": "goguryeo_159",
+   "name": "다무",
+   "hanja": "多武",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 675,
+   "role": "대형. 675년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr348"
+   ]
+  },
+  {
+   "id": "goguryeo_160",
+   "name": "아우",
+   "hanja": "阿于",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 676,
+   "role": "후부 주박. 676년 보덕국 대사로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr349"
+   ]
+  },
+  {
+   "id": "goguryeo_161",
+   "name": "덕부",
+   "hanja": "德富",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 676,
+   "role": "전부 대형. 676년 보덕국 부사로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr350"
+   ]
+  },
+  {
+   "id": "goguryeo_162",
+   "name": "환부",
+   "hanja": "桓父",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 679,
+   "role": "상부 대상. 679년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr351"
+   ]
+  },
+  {
+   "id": "goguryeo_163",
+   "name": "사수루",
+   "hanja": "師需婁",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 679,
+   "role": "하부 대상. 679년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr352"
+   ]
+  },
+  {
+   "id": "goguryeo_164",
+   "name": "묘문",
+   "hanja": "卯問",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 680,
+   "role": "남부 대사. 680년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr353"
+   ]
+  },
+  {
+   "id": "goguryeo_165",
+   "name": "준덕",
+   "hanja": "俊德",
+   "gender": "m",
+   "country": "goguryeo",
+   "surname": null,
+   "year": 680,
+   "role": "서부 대형. 680년 보덕국 사신으로 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr354"
    ]
   }
  ]

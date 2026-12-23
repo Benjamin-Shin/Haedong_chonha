@@ -557,7 +557,14 @@
    "year": 799,
    "role": "왕",
    "sources": [
-    "삼국사기 신라본기 소성왕"
+    "삼국사기 신라본기 소성왕",
+    "삼국사기 권10",
+    "삼국유사 권1",
+    "구당서 권199",
+    "신당서 권219·220"
+   ],
+   "people": [
+    "north_south:hn085"
    ]
   },
   {
@@ -680,7 +687,12 @@
    "year": 857,
    "role": "왕",
    "sources": [
-    "삼국사기 신라본기 헌안왕"
+    "삼국사기 신라본기 헌안왕",
+    "삼국사기 권11",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "north_south:hn176"
    ]
   },
   {
@@ -726,7 +738,12 @@
    "year": 886,
    "role": "왕",
    "sources": [
-    "삼국사기 신라본기 정강왕"
+    "삼국사기 신라본기 정강왕",
+    "삼국사기 권11",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "north_south:hn202"
    ]
   },
   {
@@ -1214,7 +1231,11 @@
    "year": 600,
    "role": "진평왕의 딸. 김춘추의 어머니",
    "sources": [
-    "삼국사기 신라본기 태종무열왕"
+    "삼국사기 신라본기 태종무열왕",
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr486"
    ]
   },
   {
@@ -1243,7 +1264,13 @@
    "year": 580,
    "role": "진평왕의 왕비",
    "sources": [
-    "삼국사기 신라본기 진평왕"
+    "삼국사기 신라본기 진평왕",
+    "삼국사기 권4",
+    "삼국사기 권5",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "four_kingdoms:hr023"
    ]
   },
   {
@@ -1256,9 +1283,13 @@
    "year": 600,
    "role": "진평왕의 딸. 서동과 혼인",
    "sources": [
-    "삼국유사 기이 무왕"
+    "삼국유사 기이 무왕",
+    "삼국유사 권2"
    ],
-   "note": "삼국유사 설화. 사리봉영기의 왕후는 사택씨"
+   "note": "삼국유사 설화. 사리봉영기의 왕후는 사택씨",
+   "people": [
+    "four_kingdoms:hr487"
+   ]
   },
   {
    "id": "silla_087",
@@ -1318,7 +1349,11 @@
    "year": 645,
    "role": "당에 건너가 고구려 원정에서 전사",
    "sources": [
-    "삼국사기 열전 설계두"
+    "삼국사기 열전 설계두",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr210"
    ]
   },
   {
@@ -1711,7 +1746,11 @@
    "year": 770,
    "role": "김유신의 현손. 김유신 행록을 지음",
    "sources": [
-    "삼국사기 열전 김유신"
+    "삼국사기 열전 김유신",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "north_south:hn249"
    ]
   },
   {
@@ -1804,7 +1843,13 @@
    "year": 647,
    "role": "비령자의 아들. 아버지를 따라 전사",
    "sources": [
-    "삼국사기 열전 비령자"
+    "삼국사기 열전 비령자",
+    "삼국사기 권5",
+    "삼국사기 권41",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr193"
    ]
   },
   {
@@ -1817,7 +1862,12 @@
    "year": 647,
    "role": "비령자의 종. 함께 전사",
    "sources": [
-    "삼국사기 열전 비령자"
+    "삼국사기 열전 비령자",
+    "삼국사기 권41",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr194"
    ]
   },
   {
@@ -1910,7 +1960,12 @@
    "year": 692,
    "role": "죽지랑의 낭도. 모죽지랑가",
    "sources": [
-    "삼국유사 기이 효소왕대 죽지랑"
+    "삼국유사 기이 효소왕대 죽지랑",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "four_kingdoms:hr242",
+    "north_south:hn326"
    ]
   },
   {
@@ -1939,7 +1994,12 @@
    "year": 681,
    "role": "신문왕의 장인. 반란",
    "sources": [
-    "삼국사기 신라본기 신문왕"
+    "삼국사기 신라본기 신문왕",
+    "삼국사기 권6",
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr089"
    ]
   },
   {
@@ -2033,7 +2093,11 @@
    "year": 660,
    "role": "원효와 혼인한 공주",
    "sources": [
-    "삼국유사 의해 원효불기"
+    "삼국유사 의해 원효불기",
+    "삼국유사 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr488"
    ]
   },
   {
@@ -2046,7 +2110,12 @@
    "year": 670,
    "role": "문두루비법으로 당 수군을 막았다는 승려",
    "sources": [
-    "삼국유사 기이 문무왕 법민"
+    "삼국유사 기이 문무왕 법민",
+    "삼국유사 권2",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr232"
    ]
   },
   {
@@ -2059,7 +2128,11 @@
    "year": 660,
    "role": "당에서 활동한 유식학 승려",
    "sources": [
-    "송고승전"
+    "송고승전",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "four_kingdoms:hr489"
    ]
   },
   {
@@ -2072,7 +2145,11 @@
    "year": 627,
    "role": "뇌물을 거부하다 죽은 사지",
    "sources": [
-    "삼국사기 열전 검군"
+    "삼국사기 열전 검군",
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr215"
    ]
   },
   {
@@ -2085,7 +2162,11 @@
    "year": 630,
    "role": "모함으로 귀양 간 대사",
    "sources": [
-    "삼국사기 열전 실혜"
+    "삼국사기 열전 실혜",
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr212"
    ]
   },
   {
@@ -2111,7 +2192,11 @@
    "year": 693,
    "role": "말갈에 잡혀갔다 돌아온 국선",
    "sources": [
-    "삼국유사 탑상 백률사"
+    "삼국유사 탑상 백률사",
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn266"
    ]
   },
   {
@@ -2157,7 +2242,12 @@
    "year": 745,
    "role": "상대등",
    "sources": [
-    "삼국사기 신라본기 경덕왕"
+    "삼국사기 신라본기 경덕왕",
+    "삼국사기 권8",
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn041"
    ]
   },
   {
@@ -2170,7 +2260,12 @@
    "year": 719,
    "role": "감산사를 지은 중아찬",
    "sources": [
-    "감산사 미륵보살 조상기"
+    "감산사 미륵보살 조상기",
+    "책부원구",
+    "감산사 석조미륵보살입상 조상기"
+   ],
+   "people": [
+    "north_south:hn718"
    ]
   },
   {
@@ -2200,7 +2295,12 @@
    "role": "원가의 주인공. 상대등",
    "sources": [
     "삼국유사 피은 신충괘관",
-    "삼국사기 신라본기 경덕왕"
+    "삼국사기 신라본기 경덕왕",
+    "삼국사기 권9",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn051"
    ]
   },
   {
@@ -2245,7 +2345,11 @@
    "year": 594,
    "role": "혜성가를 지은 승려",
    "sources": [
-    "삼국유사 감통 융천사 혜성가 진평왕대"
+    "삼국유사 감통 융천사 혜성가 진평왕대",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr236"
    ]
   },
   {
@@ -2258,7 +2362,12 @@
    "year": 760,
    "role": "경덕왕 때 대덕",
    "sources": [
-    "삼국유사 기이 경덕왕 충담사 표훈대덕"
+    "삼국유사 기이 경덕왕 충담사 표훈대덕",
+    "삼국유사 권2",
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn275"
    ]
   },
   {
@@ -2271,7 +2380,11 @@
    "year": 760,
    "role": "점찰법을 편 승려",
    "sources": [
-    "삼국유사 의해 진표전간"
+    "삼국유사 의해 진표전간",
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn276"
    ]
   },
   {
@@ -2316,7 +2429,11 @@
    "year": 750,
    "role": "황룡사 벽에 노송을 그린 화가",
    "sources": [
-    "삼국사기 열전 솔거"
+    "삼국사기 열전 솔거",
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn720"
    ]
   },
   {
@@ -2329,7 +2446,11 @@
    "year": 755,
    "role": "허벅지 살을 베어 부모를 봉양한 효자",
    "sources": [
-    "삼국사기 열전 향덕"
+    "삼국사기 열전 향덕",
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn721"
    ]
   },
   {
@@ -2342,7 +2463,11 @@
    "year": 780,
    "role": "부모를 봉양한 효자",
    "sources": [
-    "삼국사기 열전 성각"
+    "삼국사기 열전 성각",
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn255"
    ]
   },
   {
@@ -2371,7 +2496,11 @@
    "year": 830,
    "role": "아이를 묻으려다 돌종을 얻은 효자",
    "sources": [
-    "삼국유사 효선 손순매아"
+    "삼국유사 효선 손순매아",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn303"
    ]
   },
   {
@@ -2398,7 +2527,11 @@
    "year": 590,
    "role": "설씨녀의 약혼자",
    "sources": [
-    "삼국사기 열전 설씨"
+    "삼국사기 열전 설씨",
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr219"
    ]
   },
   {
@@ -2411,10 +2544,14 @@
    "year": 580,
    "role": "진지왕의 혼령과 비형을 낳은 여인",
    "sources": [
-    "삼국유사 기이 도화녀 비형랑"
+    "삼국유사 기이 도화녀 비형랑",
+    "삼국유사 권1(원문 대조 못 함)"
    ],
    "alias": "도화랑(桃花娘)",
-   "note": "설화"
+   "note": "설화",
+   "people": [
+    "four_kingdoms:hr240"
+   ]
   },
   {
    "id": "silla_164",
@@ -2426,9 +2563,13 @@
    "year": 600,
    "role": "귀신을 부렸다는 사람",
    "sources": [
-    "삼국유사 기이 도화녀 비형랑"
+    "삼국유사 기이 도화녀 비형랑",
+    "삼국유사 권1(원문 대조 못 함)"
    ],
-   "note": "설화"
+   "note": "설화",
+   "people": [
+    "four_kingdoms:hr241"
+   ]
   },
   {
    "id": "silla_165",
@@ -2440,7 +2581,11 @@
    "year": 705,
    "role": "헌화가의 주인공",
    "sources": [
-    "삼국유사 기이 수로부인"
+    "삼국유사 기이 수로부인",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn081"
    ]
   },
   {
@@ -2453,7 +2598,14 @@
    "year": 705,
    "role": "수로부인의 남편. 강릉 태수",
    "sources": [
-    "삼국유사 기이 수로부인"
+    "삼국유사 기이 수로부인",
+    "삼국사기 권9",
+    "삼국유사 권2",
+    "속일본기 권9",
+    "한국민족문화대백과사전 '김순정'"
+   ],
+   "people": [
+    "north_south:hn079"
    ]
   },
   {
@@ -2483,7 +2635,12 @@
    "year": 768,
    "role": "일길찬. 반란",
    "sources": [
-    "삼국사기 신라본기 혜공왕 4년"
+    "삼국사기 신라본기 혜공왕 4년",
+    "삼국사기 권9",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn063"
    ]
   },
   {
@@ -2608,7 +2765,13 @@
    "year": 839,
    "role": "민애왕 편에서 싸운 장군",
    "sources": [
-    "삼국사기 열전 김양 부 김흔"
+    "삼국사기 열전 김양 부 김흔",
+    "삼국사기 권10",
+    "삼국사기 권44",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn140"
    ]
   },
   {
@@ -2671,9 +2834,14 @@
    "year": 821,
    "role": "당 빈공과에 급제한 문사",
    "sources": [
-    "삼국사기 열전 설총"
+    "삼국사기 열전 설총",
+    "삼국사기 권11",
+    "구당서 권199"
    ],
-   "note": "열전 설총 끝에 '글만 전하고 행적은 잃었다'는 문사로 이름만 보인다"
+   "note": "열전 설총 끝에 '글만 전하고 행적은 잃었다'는 문사로 이름만 보인다",
+   "people": [
+    "north_south:hn171"
+   ]
   },
   {
    "id": "silla_181",
@@ -2685,9 +2853,14 @@
    "year": 880,
    "role": "당 빈공과에 급제한 문사",
    "sources": [
-    "삼국사기 열전 설총"
+    "삼국사기 열전 설총",
+    "삼국사기 권46",
+    "한국민족문화대백과사전 '박인범'"
    ],
-   "note": "이름만 전하는 문사"
+   "note": "이름만 전하는 문사",
+   "people": [
+    "north_south:hn251"
+   ]
   },
   {
    "id": "silla_182",
@@ -2699,9 +2872,13 @@
    "year": 880,
    "role": "문사",
    "sources": [
-    "삼국사기 열전 설총"
+    "삼국사기 열전 설총",
+    "삼국사기 권46"
    ],
-   "note": "이름만 전하는 문사"
+   "note": "이름만 전하는 문사",
+   "people": [
+    "north_south:hn252"
+   ]
   },
   {
    "id": "silla_183",
@@ -2713,9 +2890,13 @@
    "year": 880,
    "role": "문사",
    "sources": [
-    "삼국사기 열전 설총"
+    "삼국사기 열전 설총",
+    "삼국사기 권46"
    ],
-   "note": "이름만 전하는 문사"
+   "note": "이름만 전하는 문사",
+   "people": [
+    "north_south:hn253"
+   ]
   },
   {
    "id": "silla_184",
@@ -2794,7 +2975,12 @@
    "year": 888,
    "role": "향가집 삼대목을 엮은 승려",
    "sources": [
-    "삼국사기 신라본기 진성왕 2년"
+    "삼국사기 신라본기 진성왕 2년",
+    "삼국사기 권11",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn208"
    ]
   },
   {
@@ -2807,7 +2993,12 @@
    "year": 888,
    "role": "억울하게 갇혀 원망의 시를 쓴 사람",
    "sources": [
-    "삼국사기 신라본기 진성왕 2년"
+    "삼국사기 신라본기 진성왕 2년",
+    "삼국사기 권11",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn207"
    ]
   },
   {
@@ -2884,7 +3075,12 @@
    "year": 930,
    "role": "경순왕의 큰아버지. 딸이 왕건의 왕비가 됨",
    "sources": [
-    "고려사 후비전 신성왕태후"
+    "고려사 후비전 신성왕태후",
+    "삼국사기 권12",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn240"
    ]
   },
   {
@@ -2897,7 +3093,13 @@
    "year": 935,
    "role": "시랑. 고려에 항복하는 국서를 전함",
    "sources": [
-    "삼국사기 신라본기 경순왕 9년"
+    "삼국사기 신라본기 경순왕 9년",
+    "삼국사기 권12",
+    "삼국유사 권2",
+    "고려사 권2"
+   ],
+   "people": [
+    "north_south:hn238"
    ]
   },
   {
@@ -2910,9 +3112,14 @@
    "year": 935,
    "role": "경순왕의 태자. 항복을 반대하고 개골산으로 들어감",
    "sources": [
-    "삼국사기 신라본기 경순왕 9년"
+    "삼국사기 신라본기 경순왕 9년",
+    "삼국사기 권12",
+    "삼국유사 권2"
    ],
-   "note": "이름은 전하지 않는다. '김일'이라는 이름은 후대 전승"
+   "note": "이름은 전하지 않는다. '김일'이라는 이름은 후대 전승",
+   "people": [
+    "north_south:hn722"
+   ]
   },
   {
    "id": "silla_197",
@@ -2924,7 +3131,11 @@
    "year": 935,
    "role": "경순왕의 막내아들. 화엄사에서 승려가 됨",
    "sources": [
-    "삼국사기 신라본기 경순왕 9년"
+    "삼국사기 신라본기 경순왕 9년",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn723"
    ]
   },
   {
@@ -2940,6 +3151,9220 @@
     "화랑세기(필사본)"
    ],
    "note": "필사본 화랑세기에만 나오며 위작 논란이 있다"
+  },
+  {
+   "id": "silla_199",
+   "name": "비차부",
+   "hanja": "比次夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "대아찬. 거칠부와 함께 고구려의 한강 상류 10군을 빼앗은 여덟 장군의 한 사람",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr001"
+   ]
+  },
+  {
+   "id": "silla_200",
+   "name": "구진",
+   "hanja": "仇珍",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "대각찬. 551년 고구려의 한강 상류를 친 여덟 장군의 한 사람",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr002"
+   ]
+  },
+  {
+   "id": "silla_201",
+   "name": "비태",
+   "hanja": "比台",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "각찬. 551년 고구려의 한강 상류를 친 여덟 장군의 한 사람",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr003"
+   ]
+  },
+  {
+   "id": "silla_202",
+   "name": "탐지",
+   "hanja": "耽知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "잡찬. 551년 한강 상류 공략에 나섰고, 554년 관산성에서 백제군과 싸웠다",
+   "sources": [
+    "삼국사기 권4",
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr004"
+   ]
+  },
+  {
+   "id": "silla_203",
+   "name": "비서",
+   "hanja": "非西",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "잡찬. 551년 고구려의 한강 상류를 친 여덟 장군의 한 사람",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr005"
+   ]
+  },
+  {
+   "id": "silla_204",
+   "name": "서력부",
+   "hanja": "西力夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "파진찬. 551년 고구려의 한강 상류를 친 여덟 장군의 한 사람",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr006"
+   ]
+  },
+  {
+   "id": "silla_205",
+   "name": "미진부",
+   "hanja": "未珍夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 551,
+   "role": "아찬. 551년 고구려의 한강 상류를 친 여덟 장군의 한 사람",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "four_kingdoms:hr007"
+   ]
+  },
+  {
+   "id": "silla_206",
+   "name": "주진",
+   "hanja": "朱珍",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 548,
+   "role": "장군. 548년 군사 3천을 이끌고 백제 독산성을 구원해 고구려군을 깨뜨렸다",
+   "sources": [
+    "삼국사기 권4",
+    "삼국사기 권26",
+    "삼국사기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr008"
+   ]
+  },
+  {
+   "id": "silla_207",
+   "name": "우덕",
+   "hanja": "于德",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 554,
+   "role": "군주이자 각간. 554년 관산성에서 백제 성왕의 군대를 맞아 싸웠다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr009"
+   ]
+  },
+  {
+   "id": "silla_208",
+   "name": "도도",
+   "hanja": "都刀",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 554,
+   "role": "삼년산군의 고간. 관산성 싸움에서 백제 성왕을 죽였다. 일본서기에는 말먹이꾼 고도(苦都)로 나온다",
+   "sources": [
+    "삼국사기 권4",
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr010"
+   ]
+  },
+  {
+   "id": "silla_209",
+   "name": "성종",
+   "hanja": "成宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 557,
+   "role": "사찬. 557년 비열홀주를 두고 군주가 되었다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr011"
+   ]
+  },
+  {
+   "id": "silla_210",
+   "name": "기종",
+   "hanja": "起宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 557,
+   "role": "사찬. 557년 감문주를 두고 군주가 되었다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr012"
+   ]
+  },
+  {
+   "id": "silla_211",
+   "name": "신득",
+   "hanja": "身得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 558,
+   "role": "나마. 포와 쇠뇌를 만들어 바쳐 성 위에 두게 했다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr013"
+   ]
+  },
+  {
+   "id": "silla_212",
+   "name": "춘부",
+   "hanja": "春賦",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 565,
+   "role": "아찬. 565년 국원에 나가 지켰다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr014"
+   ]
+  },
+  {
+   "id": "silla_213",
+   "name": "세종",
+   "hanja": "世宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 577,
+   "role": "이찬. 577년 일선 북쪽에서 백제군을 깨뜨려 3,700명을 베었다",
+   "sources": [
+    "삼국사기 권4",
+    "삼국사기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr015"
+   ]
+  },
+  {
+   "id": "silla_214",
+   "name": "남모",
+   "hanja": "南毛",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 576,
+   "role": "진흥왕 때 원화로 뽑힌 여성. 준정의 시샘을 사 북천에서 목숨을 잃었다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr016"
+   ]
+  },
+  {
+   "id": "silla_215",
+   "name": "준정",
+   "hanja": "俊貞",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 576,
+   "role": "진흥왕 때 원화로 뽑힌 여성. 남모를 죽인 죄로 처형되었다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr017"
+   ]
+  },
+  {
+   "id": "silla_216",
+   "name": "안홍",
+   "hanja": "安弘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 576,
+   "role": "승려. 수나라(기록에는 진흥왕 37년)에 유학하고 호승과 함께 능가경·승만경과 사리를 가져왔다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr018"
+   ]
+  },
+  {
+   "id": "silla_217",
+   "name": "숙흘종",
+   "hanja": "肅訖宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 580,
+   "role": "입종 갈문왕의 아들이자 진흥왕의 아우. 딸 만명이 김서현과 맺어지는 것을 막으려 했다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr019"
+   ]
+  },
+  {
+   "id": "silla_218",
+   "name": "백반",
+   "hanja": "伯飯",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 579,
+   "role": "진평왕의 아우. 진정갈문왕에 봉해졌다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr020"
+   ]
+  },
+  {
+   "id": "silla_219",
+   "name": "국반",
+   "hanja": "國飯",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 579,
+   "role": "진평왕의 아우이자 진덕여왕의 아버지. 진안갈문왕에 봉해졌다",
+   "sources": [
+    "삼국사기 권4",
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr021"
+   ]
+  },
+  {
+   "id": "silla_220",
+   "name": "복승",
+   "hanja": "福勝",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 579,
+   "role": "갈문왕. 진평왕의 왕비 마야부인의 아버지",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr022"
+   ]
+  },
+  {
+   "id": "silla_221",
+   "name": "월명부인",
+   "hanja": "月明夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 620,
+   "role": "국반 갈문왕의 부인이자 진덕여왕의 어머니. 박씨",
+   "sources": [
+    "삼국사기 권5",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "four_kingdoms:hr024"
+   ]
+  },
+  {
+   "id": "silla_222",
+   "name": "지도부인",
+   "hanja": "知道夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 576,
+   "role": "진지왕의 왕비",
+   "sources": [
+    "삼국사기 권4",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "four_kingdoms:hr025"
+   ]
+  },
+  {
+   "id": "silla_223",
+   "name": "지명",
+   "hanja": "智明",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 585,
+   "role": "승려. 585년 진나라에 유학해 602년에 돌아왔고, 진평왕이 대덕으로 높였다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr026"
+   ]
+  },
+  {
+   "id": "silla_224",
+   "name": "담육",
+   "hanja": "曇育",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 596,
+   "role": "승려. 596년 수나라에 유학해 605년 사신 혜문을 따라 돌아왔다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr027"
+   ]
+  },
+  {
+   "id": "silla_225",
+   "name": "담수",
+   "hanja": "淡水",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 587,
+   "role": "승려. 바다 건너 떠나자는 대세의 권유를 받아들이지 않았다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr028"
+   ]
+  },
+  {
+   "id": "silla_226",
+   "name": "동대",
+   "hanja": "冬臺",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 575,
+   "role": "이찬. 내물왕의 후손으로, 바다로 떠난 대세의 아버지",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr029"
+   ]
+  },
+  {
+   "id": "silla_227",
+   "name": "수을부",
+   "hanja": "首乙夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 588,
+   "role": "이찬. 588년 노리부의 뒤를 이어 상대등이 되었다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr030"
+   ]
+  },
+  {
+   "id": "silla_228",
+   "name": "제문",
+   "hanja": "諸文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "나마. 수나라에 사신으로 갔다가 600년 원광과 함께 돌아왔다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr031"
+   ]
+  },
+  {
+   "id": "silla_229",
+   "name": "횡천",
+   "hanja": "橫川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "대사. 수나라에 사신으로 갔다가 600년 원광과 함께 돌아왔다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr032"
+   ]
+  },
+  {
+   "id": "silla_230",
+   "name": "상군",
+   "hanja": "上軍",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "대나마. 602년 수나라에 사신으로 가 토산물을 바쳤다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr033"
+   ]
+  },
+  {
+   "id": "silla_231",
+   "name": "만세",
+   "hanja": "萬世",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 604,
+   "role": "대나마. 604년 수나라에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr034"
+   ]
+  },
+  {
+   "id": "silla_232",
+   "name": "혜문",
+   "hanja": "惠文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 604,
+   "role": "대나마. 604년 수나라에 사신으로 갔다가 이듬해 승려 담육과 함께 돌아왔다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr035"
+   ]
+  },
+  {
+   "id": "silla_233",
+   "name": "일부",
+   "hanja": "日夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 614,
+   "role": "일길찬. 614년 일선주의 군주가 되었다",
+   "sources": [
+    "삼국사기 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr036"
+   ]
+  },
+  {
+   "id": "silla_234",
+   "name": "건품",
+   "hanja": "乾品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "파진간 장군. 602년 아막성에서 백제 해수의 군대를 막았다",
+   "sources": [
+    "삼국사기 권27",
+    "삼국사기 권45"
+   ],
+   "people": [
+    "four_kingdoms:hr037"
+   ]
+  },
+  {
+   "id": "silla_235",
+   "name": "무리굴",
+   "hanja": "武梨屈",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "장군. 602년 아막성 싸움에 나갔다",
+   "sources": [
+    "삼국사기 권45"
+   ],
+   "people": [
+    "four_kingdoms:hr038"
+   ]
+  },
+  {
+   "id": "silla_236",
+   "name": "이리벌",
+   "hanja": "伊梨伐",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "장군. 602년 아막성 싸움에 나갔다",
+   "sources": [
+    "삼국사기 권45"
+   ],
+   "people": [
+    "four_kingdoms:hr039"
+   ]
+  },
+  {
+   "id": "silla_237",
+   "name": "무은",
+   "hanja": "武殷",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "급간 장군. 귀산의 아버지. 아막성 싸움에서 말에서 떨어졌으나 아들이 구했다",
+   "sources": [
+    "삼국사기 권27",
+    "삼국사기 권45"
+   ],
+   "people": [
+    "four_kingdoms:hr040"
+   ]
+  },
+  {
+   "id": "silla_238",
+   "name": "비리야",
+   "hanja": "比梨耶",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 602,
+   "role": "급간 장군. 602년 아막성 싸움에 나갔다",
+   "sources": [
+    "삼국사기 권45"
+   ],
+   "people": [
+    "four_kingdoms:hr041"
+   ]
+  },
+  {
+   "id": "silla_239",
+   "name": "변품",
+   "hanja": "邊品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 618,
+   "role": "한산주 도독. 618년 해론과 함께 가잠성을 되찾았다",
+   "sources": [
+    "삼국사기 권27",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr042"
+   ]
+  },
+  {
+   "id": "silla_240",
+   "name": "동소",
+   "hanja": "東所",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 626,
+   "role": "주재성 성주. 626년 백제군에 맞서다 전사했다",
+   "sources": [
+    "삼국사기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr043"
+   ]
+  },
+  {
+   "id": "silla_241",
+   "name": "임말리",
+   "hanja": "任末里",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 629,
+   "role": "이찬. 629년 고구려 낭비성을 치는 군대를 이끌었다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr044"
+   ]
+  },
+  {
+   "id": "silla_242",
+   "name": "백룡",
+   "hanja": "白龍",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 629,
+   "role": "파진찬. 629년 낭비성 싸움에 나갔다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr045"
+   ]
+  },
+  {
+   "id": "silla_243",
+   "name": "대인",
+   "hanja": "大因",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 629,
+   "role": "소판. 629년 낭비성 싸움에 나갔다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr046"
+   ]
+  },
+  {
+   "id": "silla_244",
+   "name": "필탄",
+   "hanja": "弼呑",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 636,
+   "role": "장군. 636년 알천과 함께 옥문곡에 숨은 백제군을 무찔렀다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr047"
+   ]
+  },
+  {
+   "id": "silla_245",
+   "name": "사진",
+   "hanja": "思眞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 637,
+   "role": "이찬. 637년 서불한에 올랐다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr048"
+   ]
+  },
+  {
+   "id": "silla_246",
+   "name": "훈신",
+   "hanja": "訓信",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 642,
+   "role": "사간. 642년 김춘추를 따라 고구려에 갔다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr049"
+   ]
+  },
+  {
+   "id": "silla_247",
+   "name": "두사지",
+   "hanja": "豆斯支",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 642,
+   "role": "대매현 사람. 고구려로 가는 김춘추에게 청포 300보를 주었다",
+   "sources": [
+    "삼국사기 권41"
+   ],
+   "people": [
+    "four_kingdoms:hr050"
+   ]
+  },
+  {
+   "id": "silla_248",
+   "name": "온군해",
+   "hanja": "溫君解",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 648,
+   "role": "김춘추의 종자. 당나라에서 돌아오는 바다에서 고구려군을 만나자 김춘추로 꾸미고 대신 죽었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr051"
+   ]
+  },
+  {
+   "id": "silla_249",
+   "name": "질허",
+   "hanja": "帙許",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 648,
+   "role": "당나라에 간 사신. 신라가 따로 연호를 쓰는 까닭을 묻는 태종에게 답했다. 성을 붙여 한질허라고도 한다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr052"
+   ]
+  },
+  {
+   "id": "silla_250",
+   "name": "수승",
+   "hanja": "守勝",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 647,
+   "role": "대아찬. 647년 우두주 군주가 되었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr053"
+   ]
+  },
+  {
+   "id": "silla_251",
+   "name": "진춘",
+   "hanja": "陳春",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 649,
+   "role": "장군. 649년 도살성에서 김유신과 함께 백제군을 깨뜨렸고, 668년 고구려 원정에도 나갔다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6",
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr054"
+   ]
+  },
+  {
+   "id": "silla_252",
+   "name": "천효",
+   "hanja": "天曉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 652,
+   "role": "파진찬. 652년 좌이방부령이 되었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr055"
+   ]
+  },
+  {
+   "id": "silla_253",
+   "name": "금강",
+   "hanja": "金剛",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "이찬. 655년 상대등이 되어 660년까지 자리를 지켰다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr056"
+   ]
+  },
+  {
+   "id": "silla_254",
+   "name": "문충",
+   "hanja": "文忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "655년 중시가 되었고, 661년과 668년 백제·고구려 싸움에 총관으로 나갔다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr057"
+   ]
+  },
+  {
+   "id": "silla_255",
+   "name": "노단",
+   "hanja": "老旦",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "태종무열왕의 아들. 해찬에 올랐다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr059"
+   ]
+  },
+  {
+   "id": "silla_256",
+   "name": "개지문",
+   "hanja": "皆知文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "태종무열왕의 서자. 급간",
+   "sources": [
+    "삼국유사 권1(원문 대조 못 함)"
+   ],
+   "people": [
+    "four_kingdoms:hr060"
+   ],
+   "note": "삼국유사 기이 제1의 원문은 대조하지 못했다"
+  },
+  {
+   "id": "silla_257",
+   "name": "거득공",
+   "hanja": "車得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "태종무열왕의 서자. 문무왕의 명으로 거사 차림을 하고 나라 안을 돌아본 뒤 재상이 되었다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "four_kingdoms:hr061"
+   ]
+  },
+  {
+   "id": "silla_258",
+   "name": "마득공",
+   "hanja": "馬得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 665,
+   "role": "태종무열왕의 서자. 아간",
+   "sources": [
+    "삼국유사 권1(원문 대조 못 함)"
+   ],
+   "people": [
+    "four_kingdoms:hr062"
+   ],
+   "note": "삼국유사 기이 제1의 원문은 대조하지 못했다"
+  },
+  {
+   "id": "silla_259",
+   "name": "지소부인",
+   "hanja": "智照",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "태종무열왕의 딸이자 김유신의 부인",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr063"
+   ]
+  },
+  {
+   "id": "silla_260",
+   "name": "장춘",
+   "hanja": "長春",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 648,
+   "role": "백제와 싸우다 죽은 신하. 659년 태종무열왕 앞에 넋으로 나타나 당군이 온다고 알렸다는 이야기가 전한다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국유사 권1(원문 대조 못 함)"
+   ],
+   "people": [
+    "four_kingdoms:hr064"
+   ],
+   "note": "삼국유사 기이 제1의 원문은 대조하지 못했다"
+  },
+  {
+   "id": "silla_261",
+   "name": "파랑",
+   "hanja": "罷郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 648,
+   "role": "백제와 싸우다 죽은 신하. 장춘과 함께 넋으로 나타났다는 이야기가 전한다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국유사 권1(원문 대조 못 함)"
+   ],
+   "people": [
+    "four_kingdoms:hr065"
+   ],
+   "note": "삼국유사 기이 제1의 원문은 대조하지 못했다"
+  },
+  {
+   "id": "silla_262",
+   "name": "문천",
+   "hanja": "文泉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "당나라 소정방의 진영을 오가며 말을 전했다",
+   "sources": [
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr066"
+   ]
+  },
+  {
+   "id": "silla_263",
+   "name": "천복",
+   "hanja": "天福",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "제감. 660년 백제의 항복을 알리러 당나라에 갔다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr067"
+   ]
+  },
+  {
+   "id": "silla_264",
+   "name": "모척",
+   "hanja": "毛尺",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 642,
+   "role": "백제로 달아나 검일과 짜고 대야성을 무너뜨렸다. 660년 붙잡혀 처형되었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr068"
+   ]
+  },
+  {
+   "id": "silla_265",
+   "name": "검일",
+   "hanja": "黔日",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 642,
+   "role": "대야성의 사지",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr069"
+   ]
+  },
+  {
+   "id": "silla_266",
+   "name": "유돈",
+   "hanja": "儒敦",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "660년 김인문을 따라 당나라에 다녀왔고, 670년 웅진도독부에 화친을 청하러 갔다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6",
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr070"
+   ]
+  },
+  {
+   "id": "silla_267",
+   "name": "중지",
+   "hanja": "中知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "대나마. 660년 김인문을 따라 당나라에 갔다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr071"
+   ]
+  },
+  {
+   "id": "silla_268",
+   "name": "일원",
+   "hanja": "日原",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "사찬. 660년 사비성을 지켰고, 668년 고구려 원정에 총관으로 나갔다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr072"
+   ]
+  },
+  {
+   "id": "silla_269",
+   "name": "길나",
+   "hanja": "吉那",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "급찬. 660년 김인태를 도와 사비성을 지켰다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr073"
+   ]
+  },
+  {
+   "id": "silla_270",
+   "name": "선복",
+   "hanja": "宣服",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "계금졸. 백제를 친 공으로 급찬에 올랐다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr074"
+   ]
+  },
+  {
+   "id": "silla_271",
+   "name": "두질",
+   "hanja": "豆迭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "군사(軍師). 백제를 친 공으로 고간에 올랐다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr075"
+   ]
+  },
+  {
+   "id": "silla_272",
+   "name": "유사지",
+   "hanja": "儒史知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "660년 백제와의 싸움에서 전사해 벼슬이 내려졌다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr076"
+   ]
+  },
+  {
+   "id": "silla_273",
+   "name": "미지활",
+   "hanja": "未知活",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "660년 백제와의 싸움에서 전사해 벼슬이 내려졌다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr077"
+   ]
+  },
+  {
+   "id": "silla_274",
+   "name": "보홍이",
+   "hanja": "寶弘伊",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "660년 백제와의 싸움에서 전사해 벼슬이 내려졌다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr078"
+   ]
+  },
+  {
+   "id": "silla_275",
+   "name": "설유",
+   "hanja": "屑儒",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "660년 백제와의 싸움에서 전사해 벼슬이 내려졌다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr079"
+   ]
+  },
+  {
+   "id": "silla_276",
+   "name": "진왕",
+   "hanja": "眞王",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "661년 상주장군을 도와 싸웠고, 671년 소부리주 도독이 되었다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr080"
+   ]
+  },
+  {
+   "id": "silla_277",
+   "name": "의복",
+   "hanja": "義服",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "661년 하주장군과 상주총관으로 백제 부흥군과 싸웠다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr081"
+   ]
+  },
+  {
+   "id": "silla_278",
+   "name": "무훌",
+   "hanja": "武欻",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "남천대감. 661년 사비성을 구원하러 나갔다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr082"
+   ]
+  },
+  {
+   "id": "silla_279",
+   "name": "욱천",
+   "hanja": "旭川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "남천대감. 661년 사비성을 구원하러 나갔다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr083"
+   ]
+  },
+  {
+   "id": "silla_280",
+   "name": "문품",
+   "hanja": "文品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "서당장군. 661년 사비성을 구원하러 나갔다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr084"
+   ]
+  },
+  {
+   "id": "silla_281",
+   "name": "의광",
+   "hanja": "義光",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "낭당장군. 661년 백제와 고구려를 치는 군대를 이끌었다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr085"
+   ]
+  },
+  {
+   "id": "silla_282",
+   "name": "진흠",
+   "hanja": "眞欽",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "661년 하주총관으로 나갔으나, 이듬해 병을 핑계로 나랏일을 돌보지 않은 죄로 처형되었다",
+   "sources": [
+    "삼국사기 권5",
+    "삼국사기 권6",
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr086"
+   ]
+  },
+  {
+   "id": "silla_283",
+   "name": "동타천",
+   "hanja": "冬陁川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "북한산성 성주. 661년 백성 2,800명과 함께 고구려·말갈군의 포위를 스무 날 넘게 버텼다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr087"
+   ]
+  },
+  {
+   "id": "silla_284",
+   "name": "종정",
+   "hanja": "宗貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "아찬. 661년 대야로 옮긴 압독주의 도독이 되었다",
+   "sources": [
+    "삼국사기 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr088"
+   ]
+  },
+  {
+   "id": "silla_285",
+   "name": "천품",
+   "hanja": "天品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "661년과 668년 고구려 원정에 귀당총관으로 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr090"
+   ]
+  },
+  {
+   "id": "silla_286",
+   "name": "중신",
+   "hanja": "衆臣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "하주총관. 670년 백제 땅의 성 63곳을 빼앗는 데 나섰다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr091"
+   ]
+  },
+  {
+   "id": "silla_287",
+   "name": "수세",
+   "hanja": "藪世",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "남천주총관으로 고구려 원정에 나갔고, 이적을 따라 당나라에 다녀왔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr092"
+   ]
+  },
+  {
+   "id": "silla_288",
+   "name": "고순",
+   "hanja": "高純",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "남천주총관. 661년 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr093"
+   ]
+  },
+  {
+   "id": "silla_289",
+   "name": "술실",
+   "hanja": "述實",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "수약주총관. 661년 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr094"
+   ]
+  },
+  {
+   "id": "silla_290",
+   "name": "달관",
+   "hanja": "達官",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "수약주총관. 670년 백제 땅 싸움에서 물러난 죄를 용서받고 벼슬에서 물러났다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr095"
+   ]
+  },
+  {
+   "id": "silla_291",
+   "name": "문훈",
+   "hanja": "文訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "662년 중시가 되었고, 675년 천성에서 설인귀의 당군을 크게 깨뜨렸다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권7",
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr096"
+   ]
+  },
+  {
+   "id": "silla_292",
+   "name": "진순",
+   "hanja": "眞純",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "하서주총관. 661년 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr097"
+   ]
+  },
+  {
+   "id": "silla_293",
+   "name": "진복",
+   "hanja": "眞福",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "665년 중시가 되었고 고구려 원정에 나갔다. 681년 상대등에 올랐다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권8",
+    "삼국사기 권42"
+   ],
+   "people": [
+    "four_kingdoms:hr098"
+   ]
+  },
+  {
+   "id": "silla_294",
+   "name": "위지",
+   "hanja": "慰知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "계금대감. 661년 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr099"
+   ]
+  },
+  {
+   "id": "silla_295",
+   "name": "철천",
+   "hanja": "哲川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "사시산군 태수. 673년 배 백 척을 이끌고 서해를 지켰다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr100"
+   ]
+  },
+  {
+   "id": "silla_296",
+   "name": "조복",
+   "hanja": "助服",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "백제의 달솔. 661년 우술성에서 항복해 신라의 급찬과 고타야군 태수가 되었다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr101"
+   ]
+  },
+  {
+   "id": "silla_297",
+   "name": "파가",
+   "hanja": "波伽",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "백제의 은솔. 661년 우술성에서 항복해 신라의 급찬이 되었다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr102"
+   ]
+  },
+  {
+   "id": "silla_298",
+   "name": "성천",
+   "hanja": "星川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 662,
+   "role": "귀당제감. 662년 이현에서 고구려군을 물리쳤고, 664년 당악을 배웠다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr103"
+   ]
+  },
+  {
+   "id": "silla_299",
+   "name": "술천",
+   "hanja": "述川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 662,
+   "role": "군사(軍師). 662년 이현에서 고구려군을 물리쳤다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr104"
+   ]
+  },
+  {
+   "id": "silla_300",
+   "name": "인선",
+   "hanja": "仁仙",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 662,
+   "role": "대감. 662년 평양의 소정방에게 군량을 전했다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr105"
+   ]
+  },
+  {
+   "id": "silla_301",
+   "name": "선품",
+   "hanja": "善品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 643,
+   "role": "파진찬. 문무왕의 왕비 자의왕후의 아버지",
+   "sources": [
+    "삼국사기 권6",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "four_kingdoms:hr106"
+   ]
+  },
+  {
+   "id": "silla_302",
+   "name": "자의왕후",
+   "hanja": "慈儀",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 654,
+   "role": "문무왕의 왕비이자 신문왕의 어머니",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr107"
+   ]
+  },
+  {
+   "id": "silla_303",
+   "name": "구일",
+   "hanja": "丘日",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 664,
+   "role": "664년 웅진부성에 가서 당나라 음악을 배웠다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr108"
+   ]
+  },
+  {
+   "id": "silla_304",
+   "name": "한림",
+   "hanja": "漢林",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 666,
+   "role": "천존의 아들. 666년 삼광과 함께 당나라에 들어가 숙위했다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr109"
+   ]
+  },
+  {
+   "id": "silla_305",
+   "name": "즙항세",
+   "hanja": "汁恒世",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 667,
+   "role": "대나마. 667년 당나라에 조공하러 갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr110"
+   ]
+  },
+  {
+   "id": "silla_306",
+   "name": "강심",
+   "hanja": "江深",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 667,
+   "role": "이동혜 촌주. 거란 기병을 이끌고 이적의 편지를 전해 급찬에 올랐다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr111"
+   ]
+  },
+  {
+   "id": "silla_307",
+   "name": "원기",
+   "hanja": "元器",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "668년 연정토와 함께 당나라에 갔다가 혼자 돌아왔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr112"
+   ]
+  },
+  {
+   "id": "silla_308",
+   "name": "용문",
+   "hanja": "龍文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "파진찬. 668년 비열홀주 총관이 되었다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr113"
+   ]
+  },
+  {
+   "id": "silla_309",
+   "name": "용장",
+   "hanja": "龍長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "아찬. 고구려 원정에 나갔고, 돌아오는 문무왕을 위해 욕돌역에서 잔치를 열었다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr115"
+   ]
+  },
+  {
+   "id": "silla_310",
+   "name": "숭신",
+   "hanja": "崇信",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "영찬. 668년 비열성주 행군총관으로 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr116"
+   ]
+  },
+  {
+   "id": "silla_311",
+   "name": "복세",
+   "hanja": "福世",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "668년 고구려 원정에 나갔고, 685년 청주 총관이 되었다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr117"
+   ]
+  },
+  {
+   "id": "silla_312",
+   "name": "선광",
+   "hanja": "宣光",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "파진찬. 668년 하서주 행군총관으로 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr118"
+   ]
+  },
+  {
+   "id": "silla_313",
+   "name": "장순",
+   "hanja": "長順",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "아찬. 668년 하서주 행군총관으로 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr119"
+   ]
+  },
+  {
+   "id": "silla_314",
+   "name": "순장",
+   "hanja": "純長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "아찬. 668년 하서주 행군총관으로 고구려 원정에 나갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr120"
+   ]
+  },
+  {
+   "id": "silla_315",
+   "name": "김의복",
+   "hanja": "宜福",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "파진찬. 668년 서당총관으로 고구려 원정에 나갔고, 672년 석문에서 당군과 싸웠다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr121"
+   ]
+  },
+  {
+   "id": "silla_316",
+   "name": "천광",
+   "hanja": "天光",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "668년 고구려 원정에 나갔고, 673년 중시가 되었다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr122"
+   ]
+  },
+  {
+   "id": "silla_317",
+   "name": "흥원",
+   "hanja": "興元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "계금당총관으로 고구려 원정에 나갔다. 681년 김흠돌의 난에 가담해 처형되었다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr123"
+   ]
+  },
+  {
+   "id": "silla_318",
+   "name": "진공",
+   "hanja": "眞功",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "671년 옹포에서 당군을 막았다. 681년 김흠돌의 난에 가담해 처형되었다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권7",
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr124"
+   ]
+  },
+  {
+   "id": "silla_319",
+   "name": "조주",
+   "hanja": "助州",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "대아찬. 668년 이적을 따라 당나라에 갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr125"
+   ]
+  },
+  {
+   "id": "silla_320",
+   "name": "선극",
+   "hanja": "宣極",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "흑악 현령. 평양성 대문 싸움에서 첫째 공을 세웠다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr127"
+   ]
+  },
+  {
+   "id": "silla_321",
+   "name": "김둔산",
+   "hanja": "金遁山",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 668,
+   "role": "서당 당주. 평양 군영 싸움에서 첫째 공을 세웠다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr128"
+   ]
+  },
+  {
+   "id": "silla_322",
+   "name": "북거",
+   "hanja": "北渠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "군사(軍師). 평양성 북문 싸움에서 첫째 공을 세웠다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr129"
+   ]
+  },
+  {
+   "id": "silla_323",
+   "name": "부양",
+   "hanja": "斧壤",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "군사(軍師). 평양 남교 싸움에서 첫째 공을 세웠다. 부양의 구기라는 한 사람으로 읽는 견해도 있다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr130"
+   ]
+  },
+  {
+   "id": "silla_324",
+   "name": "세활",
+   "hanja": "世活",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "비열홀의 군사. 평양 소성 싸움에서 첫째 공을 세웠다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr131"
+   ]
+  },
+  {
+   "id": "silla_325",
+   "name": "김상경",
+   "hanja": "金相京",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 668,
+   "role": "한산주 소감. 사천 싸움에서 첫째 공을 세우고 전사했다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr132"
+   ]
+  },
+  {
+   "id": "silla_326",
+   "name": "구율",
+   "hanja": "求律",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "아술의 사찬. 사천 싸움에서 큰 공을 세웠으나 군령 없이 움직였다 하여 상을 받지 못했다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr133"
+   ]
+  },
+  {
+   "id": "silla_327",
+   "name": "긴주",
+   "hanja": "緊周",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "나마. 가야 춤을 춘 능안의 아버지",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr134"
+   ]
+  },
+  {
+   "id": "silla_328",
+   "name": "능안",
+   "hanja": "能晏",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 668,
+   "role": "열다섯 살에 문무왕 앞에서 가야의 춤을 추어 금잔에 술을 받았다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr135"
+   ]
+  },
+  {
+   "id": "silla_329",
+   "name": "신혜",
+   "hanja": "信惠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 669,
+   "role": "승려. 669년 정관대서성이 되었다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr136"
+   ]
+  },
+  {
+   "id": "silla_330",
+   "name": "지진산",
+   "hanja": "祇珍山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 669,
+   "role": "급찬. 669년 당나라에 자석 두 상자를 바쳤다. 일본서기의 사신 김지산과 같은 사람인지는 알 수 없다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr137"
+   ]
+  },
+  {
+   "id": "silla_331",
+   "name": "구진천",
+   "hanja": "仇珍山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 669,
+   "role": "쇠뇌 장인. 당나라에 불려 갔으나 천 보를 나가는 쇠뇌의 비밀을 끝내 알려 주지 않았다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr138"
+   ]
+  },
+  {
+   "id": "silla_332",
+   "name": "복한",
+   "hanja": "福漢",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 669,
+   "role": "대나마. 669년 쇠뇌를 만들 나무를 당나라에 바쳤다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr139"
+   ]
+  },
+  {
+   "id": "silla_333",
+   "name": "김수미산",
+   "hanja": "須彌山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "사찬. 670년 안승을 고구려왕으로 책봉하러 갔다",
+   "sources": [
+    "삼국사기 권6"
+   ],
+   "people": [
+    "four_kingdoms:hr140"
+   ]
+  },
+  {
+   "id": "silla_334",
+   "name": "김의관",
+   "hanja": "義官",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "670년 백제 땅 싸움에서 물러난 죄로 벼슬에서 물러났다. 딸이 보덕왕 안승과 혼인했다는 기록이 있다",
+   "sources": [
+    "삼국사기 권6",
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr141"
+   ]
+  },
+  {
+   "id": "silla_335",
+   "name": "예원",
+   "hanja": "禮元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 671,
+   "role": "이찬. 671년 중시가 되었다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr142"
+   ]
+  },
+  {
+   "id": "silla_336",
+   "name": "임윤",
+   "hanja": "琳潤",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 671,
+   "role": "승려. 671년 설인귀의 편지를 문무왕에게 전했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr143"
+   ]
+  },
+  {
+   "id": "silla_337",
+   "name": "당천",
+   "hanja": "當千",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 671,
+   "role": "급찬. 671년 당나라 조운선 70여 척을 친 싸움에서 첫째 공을 세웠다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr144"
+   ]
+  },
+  {
+   "id": "silla_338",
+   "name": "효천",
+   "hanja": "曉川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "대아찬. 672년 석문에서 당군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr145"
+   ]
+  },
+  {
+   "id": "silla_339",
+   "name": "의문",
+   "hanja": "義文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "사찬. 672년 석문에서 당군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr146"
+   ]
+  },
+  {
+   "id": "silla_340",
+   "name": "산세",
+   "hanja": "山世",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "672년 석문에서 당군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr147"
+   ]
+  },
+  {
+   "id": "silla_341",
+   "name": "능신",
+   "hanja": "能申",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "아찬. 672년 석문에서 당군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr148"
+   ]
+  },
+  {
+   "id": "silla_342",
+   "name": "두선",
+   "hanja": "豆善",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "672년 석문에서 당군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr149"
+   ]
+  },
+  {
+   "id": "silla_343",
+   "name": "양신",
+   "hanja": "良臣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "672년 석문에서 당군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr151"
+   ]
+  },
+  {
+   "id": "silla_344",
+   "name": "아진함",
+   "hanja": "阿珍含",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "거열주 대감. 석문 싸움에서 물러나는 군대를 지키려 아들과 함께 적진에 뛰어들어 전사했다",
+   "sources": [
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr152"
+   ]
+  },
+  {
+   "id": "silla_345",
+   "name": "담릉",
+   "hanja": "淡凌",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "김원술의 부관. 석문에서 죽으려는 원술의 말고삐를 잡고 말렸다",
+   "sources": [
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr153"
+   ]
+  },
+  {
+   "id": "silla_346",
+   "name": "원천",
+   "hanja": "原川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "급찬. 672년 당나라에 사죄하는 표문을 가져갔다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr154"
+   ]
+  },
+  {
+   "id": "silla_347",
+   "name": "변산",
+   "hanja": "邊山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "나마. 672년 원천과 함께 당나라에 갔다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr155"
+   ]
+  },
+  {
+   "id": "silla_348",
+   "name": "대토",
+   "hanja": "大吐",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 673,
+   "role": "아찬. 673년 당나라에 붙으려다 들켜 처형되었다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr156"
+   ]
+  },
+  {
+   "id": "silla_349",
+   "name": "덕복",
+   "hanja": "德福",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 674,
+   "role": "대나마. 당나라에서 역술을 배워 와 새 역법을 쓰게 했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr157"
+   ]
+  },
+  {
+   "id": "silla_350",
+   "name": "의안",
+   "hanja": "義安",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 674,
+   "role": "승려. 674년 대서성이 되었다",
+   "sources": [
+    "삼국사기 권7",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr158"
+   ]
+  },
+  {
+   "id": "silla_351",
+   "name": "설수진",
+   "hanja": "薛秀眞",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 674,
+   "role": "아찬. 674년 영묘사 앞에서 육진병법을 펼쳐 보였다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr159"
+   ]
+  },
+  {
+   "id": "silla_352",
+   "name": "풍훈",
+   "hanja": "風訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 675,
+   "role": "처형된 김진주의 아들. 당나라에 숙위하다가 675년 설인귀의 길잡이로 천성을 쳤다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr160"
+   ]
+  },
+  {
+   "id": "silla_353",
+   "name": "탈기",
+   "hanja": "脫起",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 675,
+   "role": "적목성 현령. 말갈군에 맞서 백성과 함께 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr161"
+   ]
+  },
+  {
+   "id": "silla_354",
+   "name": "시득",
+   "hanja": "施得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 676,
+   "role": "사찬. 676년 기벌포에서 설인귀와 스물두 번 싸워 끝내 이겼다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr162"
+   ]
+  },
+  {
+   "id": "silla_355",
+   "name": "오기",
+   "hanja": "吳起",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 678,
+   "role": "대아찬. 678년 북원소경을 지켰다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr163"
+   ]
+  },
+  {
+   "id": "silla_356",
+   "name": "춘장",
+   "hanja": "春長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "672년 석문에서 당군과 싸웠고, 678년 중시가 되었다",
+   "sources": [
+    "삼국사기 권7",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr164"
+   ]
+  },
+  {
+   "id": "silla_357",
+   "name": "천훈",
+   "hanja": "天訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 678,
+   "role": "아찬. 678년 무진주 도독이 되었다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr165"
+   ]
+  },
+  {
+   "id": "silla_358",
+   "name": "무선",
+   "hanja": "武仙",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 681,
+   "role": "사찬. 681년 정예군 3천으로 비열홀을 지켰다",
+   "sources": [
+    "삼국사기 권7"
+   ],
+   "people": [
+    "four_kingdoms:hr167"
+   ]
+  },
+  {
+   "id": "silla_359",
+   "name": "순지",
+   "hanja": "順知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "683년 중시가 되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr168"
+   ]
+  },
+  {
+   "id": "silla_360",
+   "name": "지상",
+   "hanja": "智常",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "대아찬. 683년 신문왕의 혼인 때 납채를 맡았다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr169",
+    "north_south:hn048"
+   ]
+  },
+  {
+   "id": "silla_361",
+   "name": "대상",
+   "hanja": "大常",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "파진찬. 683년 신목왕후를 맞으러 갔다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr170"
+   ]
+  },
+  {
+   "id": "silla_362",
+   "name": "손문",
+   "hanja": "孫文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "683년 신목왕후를 맞으러 갔다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr171"
+   ]
+  },
+  {
+   "id": "silla_363",
+   "name": "좌야",
+   "hanja": "坐耶",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "아찬. 683년 신목왕후를 맞으러 갔다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr172"
+   ]
+  },
+  {
+   "id": "silla_364",
+   "name": "길숙",
+   "hanja": "吉叔",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "683년 신목왕후를 맞으러 갔다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr173"
+   ]
+  },
+  {
+   "id": "silla_365",
+   "name": "대문",
+   "hanja": "大文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 684,
+   "role": "안승의 조카뻘 되는 보덕국 장군. 684년 금마저에서 난을 꾀하다 처형되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr174"
+   ]
+  },
+  {
+   "id": "silla_366",
+   "name": "수덕개",
+   "hanja": "首德皆",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 681,
+   "role": "보덕국의 소형. 681년 신라가 난을 평정한 것을 축하하러 왔다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr175"
+   ]
+  },
+  {
+   "id": "silla_367",
+   "name": "취복",
+   "hanja": "聚福",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "사량부 사람 나마. 부과·취도·핍실 세 형제의 아버지",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr176"
+   ]
+  },
+  {
+   "id": "silla_368",
+   "name": "부과",
+   "hanja": "夫果",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 671,
+   "role": "취도의 형. 671년 웅진 남쪽에서 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr177"
+   ]
+  },
+  {
+   "id": "silla_369",
+   "name": "취도",
+   "hanja": "驟徒",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "승려 도옥. 법복을 벗고 이름을 취도로 바꾼 뒤 조천성에서 백제군과 싸우다 전사했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr178"
+   ]
+  },
+  {
+   "id": "silla_370",
+   "name": "핍실",
+   "hanja": "逼實",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 684,
+   "role": "취도의 아우. 684년 보덕성의 난을 평정하다 전사했다",
+   "sources": [
+    "삼국사기 권8",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr179"
+   ]
+  },
+  {
+   "id": "silla_371",
+   "name": "용원",
+   "hanja": "龍元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 685,
+   "role": "685년 완산주 총관이 되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr180"
+   ]
+  },
+  {
+   "id": "silla_372",
+   "name": "대장",
+   "hanja": "大莊",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 686,
+   "role": "이찬. 686년 중시가 되어 688년에 죽었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr182"
+   ]
+  },
+  {
+   "id": "silla_373",
+   "name": "원사",
+   "hanja": "元師",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 688,
+   "role": "이찬. 688년 중시가 되었다가 690년 병으로 물러났다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr183"
+   ]
+  },
+  {
+   "id": "silla_374",
+   "name": "선원",
+   "hanja": "仙元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "아찬. 690년 중시가 되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr184"
+   ]
+  },
+  {
+   "id": "silla_375",
+   "name": "신목왕후",
+   "hanja": "神穆",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 683,
+   "role": "김흠운의 딸이자 신문왕의 왕비. 효소왕과 성덕왕의 어머니",
+   "sources": [
+    "삼국사기 권8",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "four_kingdoms:hr185"
+   ]
+  },
+  {
+   "id": "silla_376",
+   "name": "도증",
+   "hanja": "道證",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 692,
+   "role": "승려. 692년 당나라에서 돌아와 천문도를 바쳤다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "four_kingdoms:hr186"
+   ]
+  },
+  {
+   "id": "silla_377",
+   "name": "김원정",
+   "hanja": "元貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 665,
+   "role": "김유신의 셋째 아들. 해간. 서원술성을 쌓았다",
+   "sources": [
+    "삼국사기 권43",
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr187"
+   ]
+  },
+  {
+   "id": "silla_378",
+   "name": "김장이",
+   "hanja": "長耳",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "김유신의 넷째 아들. 대아찬",
+   "sources": [
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr188"
+   ]
+  },
+  {
+   "id": "silla_379",
+   "name": "김원망",
+   "hanja": "元望",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 672,
+   "role": "김유신의 다섯째 아들. 대아찬",
+   "sources": [
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr189"
+   ]
+  },
+  {
+   "id": "silla_380",
+   "name": "김군승",
+   "hanja": "軍勝",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 662,
+   "role": "김유신의 서자. 662년 당나라 군영에 군량을 전할 때 통역으로 갔다",
+   "sources": [
+    "삼국사기 권42",
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr190"
+   ]
+  },
+  {
+   "id": "silla_381",
+   "name": "백산",
+   "hanja": "伯山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 664,
+   "role": "664년 백제 부흥군이 사비성에서 일어나자 김유신에게 계책을 물으러 갔다",
+   "sources": [
+    "삼국사기 권43"
+   ],
+   "people": [
+    "four_kingdoms:hr191"
+   ]
+  },
+  {
+   "id": "silla_382",
+   "name": "존대",
+   "hanja": "尊臺",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 630,
+   "role": "사량부 사람 아찬. 칠중성을 지킨 필부의 아버지",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr195"
+   ]
+  },
+  {
+   "id": "silla_383",
+   "name": "비삽",
+   "hanja": "比歃",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "대나마. 칠중성에서 고구려군과 내통하다 필부에게 목이 베였다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr196"
+   ]
+  },
+  {
+   "id": "silla_384",
+   "name": "본숙",
+   "hanja": "本宿",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "상간. 필부와 함께 칠중성에서 고구려군에 맞섰다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr197"
+   ]
+  },
+  {
+   "id": "silla_385",
+   "name": "모지",
+   "hanja": "謀支",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "필부와 함께 칠중성에서 고구려군에 맞섰다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr198"
+   ]
+  },
+  {
+   "id": "silla_386",
+   "name": "미제",
+   "hanja": "美齊",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 660,
+   "role": "필부와 함께 칠중성에서 고구려군에 맞섰다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr199"
+   ]
+  },
+  {
+   "id": "silla_387",
+   "name": "학열",
+   "hanja": "郝勢",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 610,
+   "role": "대야주 사람 찬간. 대야성에서 전사한 죽죽의 아버지",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr200"
+   ]
+  },
+  {
+   "id": "silla_388",
+   "name": "서천",
+   "hanja": "西川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 642,
+   "role": "아찬. 품석을 도와 대야성을 지키다 백제 윤충의 말을 믿고 항복을 권했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr201"
+   ]
+  },
+  {
+   "id": "silla_389",
+   "name": "도비",
+   "hanja": "都非",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "사량부 사람 대나마. 눌최의 아버지",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr202"
+   ]
+  },
+  {
+   "id": "silla_390",
+   "name": "김달복",
+   "hanja": "達福",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "잡찬. 김흠운의 아버지",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr203"
+   ]
+  },
+  {
+   "id": "silla_391",
+   "name": "전밀",
+   "hanja": "轉密",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "승려. 김흠운이 전장에서 돌아오지 않을 사람임을 알아보았다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr204"
+   ]
+  },
+  {
+   "id": "silla_392",
+   "name": "전지",
+   "hanja": "詮知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "대사. 양산에서 김흠운에게 물러나기를 권했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr205"
+   ]
+  },
+  {
+   "id": "silla_393",
+   "name": "예파",
+   "hanja": "穢破",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "대감. 김흠운과 함께 양산에서 전사했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr206"
+   ]
+  },
+  {
+   "id": "silla_394",
+   "name": "적득",
+   "hanja": "狄得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "소감. 김흠운과 함께 양산에서 전사했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr207"
+   ]
+  },
+  {
+   "id": "silla_395",
+   "name": "보용나",
+   "hanja": "寶用那",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "보기당주. 김흠운의 전사 소식을 듣고 적진에 뛰어들어 죽었다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr208"
+   ]
+  },
+  {
+   "id": "silla_396",
+   "name": "순덕",
+   "hanja": "純德",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 590,
+   "role": "대사. 실혜의 아버지",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr211"
+   ]
+  },
+  {
+   "id": "silla_397",
+   "name": "진제",
+   "hanja": "珍堤",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 615,
+   "role": "하사인. 진평왕에게 아첨하여 실혜를 헐뜯었다",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr213"
+   ]
+  },
+  {
+   "id": "silla_398",
+   "name": "구문",
+   "hanja": "仇文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "대사. 검군의 아버지",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr214"
+   ]
+  },
+  {
+   "id": "silla_399",
+   "name": "대일",
+   "hanja": "大日",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "이찬. 화랑 근랑의 아버지",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr216"
+   ]
+  },
+  {
+   "id": "silla_400",
+   "name": "근랑",
+   "hanja": "近郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 627,
+   "role": "화랑. 검군이 그 낭도였다",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr217"
+   ]
+  },
+  {
+   "id": "silla_401",
+   "name": "설씨녀",
+   "hanja": "薛氏女",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 600,
+   "role": "율리의 여성. 아버지 대신 수자리를 간 가실을 6년 동안 기다려 거울 조각을 맞추고 혼인했다",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "four_kingdoms:hr218"
+   ]
+  },
+  {
+   "id": "silla_402",
+   "name": "순경",
+   "hanja": "順憬",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "승려. 열기의 청을 들어 김삼광을 설득했다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr220"
+   ]
+  },
+  {
+   "id": "silla_403",
+   "name": "한선",
+   "hanja": "漢宣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 675,
+   "role": "급찬. 675년 아달성 태수였다",
+   "sources": [
+    "삼국사기 권47"
+   ],
+   "people": [
+    "four_kingdoms:hr221"
+   ]
+  },
+  {
+   "id": "silla_404",
+   "name": "임종",
+   "hanja": "林宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "각간. 진덕여왕 때 알천·술종·호림·염장·유신과 함께 우지암에서 나랏일을 의논했다",
+   "sources": [
+    "삼국유사 권1(원문 대조 못 함)"
+   ],
+   "people": [
+    "four_kingdoms:hr222"
+   ],
+   "note": "삼국유사 기이 제1의 원문은 대조하지 못했다"
+  },
+  {
+   "id": "silla_405",
+   "name": "김호림",
+   "hanja": "虎林",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 620,
+   "role": "진덕여왕 때 우지암에서 나랏일을 의논한 여섯 대신의 한 사람. 자장의 아버지 무림이라고 전한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr223"
+   ]
+  },
+  {
+   "id": "silla_406",
+   "name": "염장",
+   "hanja": "廉長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "진덕여왕 때 우지암에서 나랏일을 의논한 여섯 대신의 한 사람",
+   "sources": [
+    "삼국유사 권1(원문 대조 못 함)"
+   ],
+   "people": [
+    "four_kingdoms:hr224"
+   ],
+   "note": "삼국유사 기이 제1의 원문은 대조하지 못했다"
+  },
+  {
+   "id": "silla_407",
+   "name": "혜숙",
+   "hanja": "惠宿",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 600,
+   "role": "승려. 화랑 호세랑의 무리에 있다가 숨어 살며 이적을 보였다고 전한다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr225"
+   ]
+  },
+  {
+   "id": "silla_408",
+   "name": "혜공",
+   "hanja": "惠空",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "승려. 천진공의 집 종의 아들로 태어나 삼태기를 지고 춤추며 다녔고 원효가 자주 물었다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr226"
+   ]
+  },
+  {
+   "id": "silla_409",
+   "name": "대안",
+   "hanja": "大安",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 665,
+   "role": "승려. 저잣거리에서 구리 바리때를 두드리며 교화했다고 전한다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr227"
+   ]
+  },
+  {
+   "id": "silla_410",
+   "name": "밀본",
+   "hanja": "密本",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "승려. 선덕여왕의 병을 고쳤다고 전한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr228"
+   ]
+  },
+  {
+   "id": "silla_411",
+   "name": "양지",
+   "hanja": "良志",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 640,
+   "role": "승려이자 조각가. 영묘사 장륙삼존상과 천왕상을 빚었다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "four_kingdoms:hr229"
+   ]
+  },
+  {
+   "id": "silla_412",
+   "name": "낭지",
+   "hanja": "朗智",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "승려. 영취산에 살며 원효와 지통을 가르쳤다고 전한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr230"
+   ]
+  },
+  {
+   "id": "silla_413",
+   "name": "지통",
+   "hanja": "智通",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 661,
+   "role": "승려. 낭지에게 배우고 뒤에 의상의 제자가 되었다",
+   "sources": [
+    "삼국유사 권4",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr231",
+    "north_south:hn287"
+   ]
+  },
+  {
+   "id": "silla_414",
+   "name": "혜통",
+   "hanja": "惠通",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 665,
+   "role": "승려. 당나라에서 밀교를 배워 왔다고 전한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr233"
+   ]
+  },
+  {
+   "id": "silla_415",
+   "name": "광덕",
+   "hanja": "廣德",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "승려. 분황사 서쪽에서 신을 삼으며 살다 먼저 극락에 갔다고 전한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr234"
+   ]
+  },
+  {
+   "id": "silla_416",
+   "name": "엄장",
+   "hanja": "嚴莊",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 670,
+   "role": "승려. 광덕의 벗",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr235"
+   ]
+  },
+  {
+   "id": "silla_417",
+   "name": "거열랑",
+   "hanja": "居烈郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 594,
+   "role": "화랑. 풍악에 놀러 가려다 혜성을 보고 멈추었다고 전한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr237"
+   ]
+  },
+  {
+   "id": "silla_418",
+   "name": "실처랑",
+   "hanja": "實處郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 594,
+   "role": "화랑. 융천사의 혜성가 이야기에 나온다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr238"
+   ]
+  },
+  {
+   "id": "silla_419",
+   "name": "보동랑",
+   "hanja": "寶同郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 594,
+   "role": "화랑. 융천사의 혜성가 이야기에 나온다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "four_kingdoms:hr239"
+   ]
+  },
+  {
+   "id": "silla_420",
+   "name": "구례질",
+   "hanja": "久禮叱",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 561,
+   "role": "급벌간. 561년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr243"
+   ]
+  },
+  {
+   "id": "silla_421",
+   "name": "미지기지",
+   "hanja": "彌至己知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 560,
+   "role": "나말. 560년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr244"
+   ]
+  },
+  {
+   "id": "silla_422",
+   "name": "미질자실소",
+   "hanja": "未叱子失消",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 571,
+   "role": "571년 왜의 긴메이 천황이 죽자 조문하러 갔다",
+   "sources": [
+    "일본서기 권19"
+   ],
+   "people": [
+    "four_kingdoms:hr245"
+   ]
+  },
+  {
+   "id": "silla_423",
+   "name": "지질정",
+   "hanja": "枳叱政",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 579,
+   "role": "나말. 579년 왜에 불상을 가지고 갔다",
+   "sources": [
+    "일본서기 권20"
+   ],
+   "people": [
+    "four_kingdoms:hr246"
+   ]
+  },
+  {
+   "id": "silla_424",
+   "name": "죽세사",
+   "hanja": "竹世士",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 610,
+   "role": "사훼부 사람 나말. 610년과 616년 왜에 사신으로 가 불상을 전했다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr248"
+   ]
+  },
+  {
+   "id": "silla_425",
+   "name": "북질지",
+   "hanja": "北叱智",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 611,
+   "role": "사훼부 사람 나말. 611년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr249"
+   ]
+  },
+  {
+   "id": "silla_426",
+   "name": "이미매",
+   "hanja": "伊彌買",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 621,
+   "role": "나말. 621년 왜에 처음으로 표문을 가지고 갔다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr250"
+   ]
+  },
+  {
+   "id": "silla_427",
+   "name": "지세이",
+   "hanja": "智洗爾",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 623,
+   "role": "나말. 623년 왜에 불상·금탑·사리를 전했다",
+   "sources": [
+    "일본서기 권22"
+   ],
+   "people": [
+    "four_kingdoms:hr251"
+   ]
+  },
+  {
+   "id": "silla_428",
+   "name": "김다수",
+   "hanja": "金多遂",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 649,
+   "role": "사훼부 사람 사찬. 649년 왜에 볼모로 갔다",
+   "sources": [
+    "일본서기 권25"
+   ],
+   "people": [
+    "four_kingdoms:hr252"
+   ]
+  },
+  {
+   "id": "silla_429",
+   "name": "지만",
+   "hanja": "知萬",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 651,
+   "role": "사찬. 651년 당나라 옷을 입고 왜에 갔다가 쫓겨났다",
+   "sources": [
+    "일본서기 권25"
+   ],
+   "people": [
+    "four_kingdoms:hr253"
+   ]
+  },
+  {
+   "id": "silla_430",
+   "name": "미무",
+   "hanja": "彌武",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 655,
+   "role": "급찬. 655년 왜에 볼모로 갔다",
+   "sources": [
+    "일본서기 권26"
+   ],
+   "people": [
+    "four_kingdoms:hr254"
+   ]
+  },
+  {
+   "id": "silla_431",
+   "name": "김동엄",
+   "hanja": "金東嚴",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 668,
+   "role": "급찬. 668년 왜에 사신으로 가 오랫동안 끊긴 사이를 이었다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr255"
+   ]
+  },
+  {
+   "id": "silla_432",
+   "name": "독유",
+   "hanja": "督儒",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 669,
+   "role": "사찬. 669년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr256"
+   ]
+  },
+  {
+   "id": "silla_433",
+   "name": "김만물",
+   "hanja": "金萬物",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 671,
+   "role": "사찬. 671년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권27"
+   ],
+   "people": [
+    "four_kingdoms:hr257"
+   ]
+  },
+  {
+   "id": "silla_434",
+   "name": "김승원",
+   "hanja": "金承元",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 673,
+   "role": "한아찬. 673년 덴무 천황의 즉위를 축하하러 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr258"
+   ]
+  },
+  {
+   "id": "silla_435",
+   "name": "김지산",
+   "hanja": "金祇山",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 673,
+   "role": "아찬. 673년 김승원과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr259"
+   ]
+  },
+  {
+   "id": "silla_436",
+   "name": "상설",
+   "hanja": "霜雪",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 673,
+   "role": "대사. 673년 김승원과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr260"
+   ]
+  },
+  {
+   "id": "silla_437",
+   "name": "김이익",
+   "hanja": "金利益",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 673,
+   "role": "한나말. 673년 고구려 사신을 왜까지 데려다주었다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr261"
+   ]
+  },
+  {
+   "id": "silla_438",
+   "name": "김충원",
+   "hanja": "忠元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 675,
+   "role": "신라 왕자. 675년 왜에 사신으로 갔다. 삼국유사의 재상 충원공과 같은 사람으로 보기도 한다",
+   "sources": [
+    "일본서기 권29",
+    "삼국유사 권3"
+   ],
+   "people": [
+    "four_kingdoms:hr262"
+   ]
+  },
+  {
+   "id": "silla_439",
+   "name": "김비소",
+   "hanja": "金比蘇",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 675,
+   "role": "급찬. 675년 왕자 충원을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr263"
+   ]
+  },
+  {
+   "id": "silla_440",
+   "name": "김천충",
+   "hanja": "金天沖",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 675,
+   "role": "나말. 675년 왕자 충원을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr264"
+   ]
+  },
+  {
+   "id": "silla_441",
+   "name": "박무마",
+   "hanja": "朴武麻",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 675,
+   "role": "대마. 675년 왕자 충원을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr265"
+   ]
+  },
+  {
+   "id": "silla_442",
+   "name": "김낙수",
+   "hanja": "金洛水",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 675,
+   "role": "대사. 675년 왕자 충원을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr266"
+   ]
+  },
+  {
+   "id": "silla_443",
+   "name": "박근수",
+   "hanja": "朴勤修",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 675,
+   "role": "급찬. 675년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr267"
+   ]
+  },
+  {
+   "id": "silla_444",
+   "name": "김미하",
+   "hanja": "金美賀",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 675,
+   "role": "대나말. 675년 박근수와 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr268"
+   ]
+  },
+  {
+   "id": "silla_445",
+   "name": "김청평",
+   "hanja": "金清平",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 676,
+   "role": "사찬. 676년 나라의 정사를 알리러 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr269"
+   ]
+  },
+  {
+   "id": "silla_446",
+   "name": "김호유",
+   "hanja": "金好儒",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 676,
+   "role": "급찬. 676년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr270"
+   ]
+  },
+  {
+   "id": "silla_447",
+   "name": "김흠길",
+   "hanja": "金欽吉",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 676,
+   "role": "대사. 676년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr271"
+   ]
+  },
+  {
+   "id": "silla_448",
+   "name": "김양원",
+   "hanja": "金楊原",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 676,
+   "role": "대나말. 676년 고구려 사신을 왜까지 데려다주었다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr272"
+   ]
+  },
+  {
+   "id": "silla_449",
+   "name": "박자파",
+   "hanja": "朴刺破",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 677,
+   "role": "아찬. 677년 배가 표류해 왜의 지카섬에 닿았다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr273"
+   ]
+  },
+  {
+   "id": "silla_450",
+   "name": "김소물",
+   "hanja": "金消勿",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 678,
+   "role": "급찬. 678년 왜로 가다 바다에서 폭풍을 만나 흩어졌다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr274"
+   ]
+  },
+  {
+   "id": "silla_451",
+   "name": "김세세",
+   "hanja": "金世世",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 678,
+   "role": "대나말. 678년 왜로 가다 바다에서 폭풍을 만나 흩어졌다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr275"
+   ]
+  },
+  {
+   "id": "silla_452",
+   "name": "가량정산",
+   "hanja": "加良井山",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 678,
+   "role": "나말. 678년 사신을 데려다주러 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr276"
+   ]
+  },
+  {
+   "id": "silla_453",
+   "name": "김홍세",
+   "hanja": "金紅世",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 678,
+   "role": "나말. 678년 사신을 데려다주러 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr277"
+   ]
+  },
+  {
+   "id": "silla_454",
+   "name": "감물나",
+   "hanja": "甘勿那",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 679,
+   "role": "나말. 679년 고구려 사신 환부를 왜까지 데려다주었다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr278"
+   ]
+  },
+  {
+   "id": "silla_455",
+   "name": "김항나",
+   "hanja": "金項那",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 679,
+   "role": "아찬. 679년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr279"
+   ]
+  },
+  {
+   "id": "silla_456",
+   "name": "살류생",
+   "hanja": "薩虆生",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 679,
+   "role": "사찬. 679년 김항나와 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr280"
+   ]
+  },
+  {
+   "id": "silla_457",
+   "name": "고나",
+   "hanja": "考那",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 680,
+   "role": "대나말. 680년 고구려 사신 묘문을 왜까지 데려다주었다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr281"
+   ]
+  },
+  {
+   "id": "silla_458",
+   "name": "김약필",
+   "hanja": "金若弼",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 680,
+   "role": "사찬. 680년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr282"
+   ]
+  },
+  {
+   "id": "silla_459",
+   "name": "김원승",
+   "hanja": "金原升",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 680,
+   "role": "대나말. 680년 김약필과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr283"
+   ]
+  },
+  {
+   "id": "silla_460",
+   "name": "김충평",
+   "hanja": "金忠平",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 681,
+   "role": "사훼부 사람 일길찬. 681년 왜에 가 문무왕의 죽음을 알렸다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr284"
+   ]
+  },
+  {
+   "id": "silla_461",
+   "name": "김일세",
+   "hanja": "金壹世",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 681,
+   "role": "대나말. 681년 김충평과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr285"
+   ]
+  },
+  {
+   "id": "silla_462",
+   "name": "김석기",
+   "hanja": "金釋起",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 682,
+   "role": "대나말. 682년 고구려 사신을 왜까지 데려다주었다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr286"
+   ]
+  },
+  {
+   "id": "silla_463",
+   "name": "김주산",
+   "hanja": "金主山",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 683,
+   "role": "사찬. 683년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr287"
+   ]
+  },
+  {
+   "id": "silla_464",
+   "name": "김장지",
+   "hanja": "金長志",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 683,
+   "role": "대나말. 683년 김주산과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr288"
+   ]
+  },
+  {
+   "id": "silla_465",
+   "name": "김물유",
+   "hanja": "金物儒",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 684,
+   "role": "대나말. 684년 당나라에 갔던 왜의 유학생을 데려다주었다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr289"
+   ]
+  },
+  {
+   "id": "silla_466",
+   "name": "김지상",
+   "hanja": "金智祥",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 685,
+   "role": "파진찬. 685년 나라의 정사를 알리러 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr290"
+   ]
+  },
+  {
+   "id": "silla_467",
+   "name": "김건훈",
+   "hanja": "金健勳",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 685,
+   "role": "대아찬. 685년 김지상과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권29"
+   ],
+   "people": [
+    "four_kingdoms:hr291"
+   ]
+  },
+  {
+   "id": "silla_468",
+   "name": "김상림",
+   "hanja": "金霜林",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 687,
+   "role": "신라 왕자. 687년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr292"
+   ]
+  },
+  {
+   "id": "silla_469",
+   "name": "김살모",
+   "hanja": "金薩慕",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 687,
+   "role": "급찬. 687년 왕자 김상림을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr293"
+   ]
+  },
+  {
+   "id": "silla_470",
+   "name": "김인술",
+   "hanja": "金仁述",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 687,
+   "role": "급찬. 687년 왕자 김상림을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr294"
+   ]
+  },
+  {
+   "id": "silla_471",
+   "name": "소양신",
+   "hanja": "蘇陽信",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 687,
+   "role": "대사. 687년 왕자 김상림을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr295"
+   ]
+  },
+  {
+   "id": "silla_472",
+   "name": "김도나",
+   "hanja": "金道那",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 689,
+   "role": "급찬. 689년 덴무 천황을 조문하러 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr296"
+   ]
+  },
+  {
+   "id": "silla_473",
+   "name": "전길",
+   "hanja": "詮吉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "승려. 690년 쉰 명과 함께 왜로 건너갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr297"
+   ]
+  },
+  {
+   "id": "silla_474",
+   "name": "북조지",
+   "hanja": "北助知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "급찬. 690년 전길과 함께 왜로 건너갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr298"
+   ]
+  },
+  {
+   "id": "silla_475",
+   "name": "허만",
+   "hanja": "許滿",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "한나말. 690년 왜로 건너가 무사시에 살았다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr299"
+   ]
+  },
+  {
+   "id": "silla_476",
+   "name": "김고훈",
+   "hanja": "金高訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 690,
+   "role": "대나말. 690년 당나라에 갔던 왜의 유학승을 데려다주었다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr300"
+   ]
+  },
+  {
+   "id": "silla_477",
+   "name": "박억덕",
+   "hanja": "朴憶德",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.park",
+   "year": 692,
+   "role": "급찬. 692년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr301"
+   ]
+  },
+  {
+   "id": "silla_478",
+   "name": "김심살",
+   "hanja": "金深薩",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 692,
+   "role": "급찬. 692년 박억덕과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr302"
+   ]
+  },
+  {
+   "id": "silla_479",
+   "name": "김강남",
+   "hanja": "金江南",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 693,
+   "role": "사찬. 693년 신문왕의 죽음을 알리러 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr303"
+   ]
+  },
+  {
+   "id": "silla_480",
+   "name": "김양원",
+   "hanja": "金陽元",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 693,
+   "role": "한나마. 693년 김강남과 함께 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr304"
+   ]
+  },
+  {
+   "id": "silla_481",
+   "name": "김양림",
+   "hanja": "金良琳",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 695,
+   "role": "신라 왕자. 695년 왜에 사신으로 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr305"
+   ]
+  },
+  {
+   "id": "silla_482",
+   "name": "김주한",
+   "hanja": "金周漢",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 695,
+   "role": "한나마. 695년 왕자 김양림을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr307"
+   ]
+  },
+  {
+   "id": "silla_483",
+   "name": "김충선",
+   "hanja": "金忠仙",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 695,
+   "role": "695년 왕자 김양림을 따라 왜에 갔다",
+   "sources": [
+    "일본서기 권30"
+   ],
+   "people": [
+    "four_kingdoms:hr308"
+   ]
+  },
+  {
+   "id": "silla_484",
+   "name": "원선",
+   "hanja": "元宣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 695,
+   "role": "대아찬. 695년 중시가 되었고 702년 나이가 많아 물러났다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn001"
+   ]
+  },
+  {
+   "id": "silla_485",
+   "name": "당원",
+   "hanja": "幢元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 696,
+   "role": "이찬. 696년 중시가 되어 698년까지 지냈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn002"
+   ]
+  },
+  {
+   "id": "silla_486",
+   "name": "체원",
+   "hanja": "體元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 698,
+   "role": "이찬. 698년 우두주 총관이 되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn003"
+   ]
+  },
+  {
+   "id": "silla_487",
+   "name": "경영",
+   "hanja": "慶永",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "이찬. 700년 모반하다 처형되었고, 중시 순원이 연루되어 파직되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn004"
+   ]
+  },
+  {
+   "id": "silla_488",
+   "name": "원문",
+   "hanja": "元文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 703,
+   "role": "아찬. 703년 중시가 되어 재임 중에 죽었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn006"
+   ]
+  },
+  {
+   "id": "silla_489",
+   "name": "신정",
+   "hanja": "信貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 705,
+   "role": "아찬. 705년 중시가 되었고 706년 병으로 물러났다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn007"
+   ]
+  },
+  {
+   "id": "silla_490",
+   "name": "인품",
+   "hanja": "仁品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 706,
+   "role": "이찬. 706년 상대등이 되어 720년 죽을 때까지 지냈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn008"
+   ]
+  },
+  {
+   "id": "silla_491",
+   "name": "의관",
+   "hanja": "義寬",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "이찬. 원성왕의 증조할아버지로, 뒤에 신영대왕에 추존되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn011"
+   ]
+  },
+  {
+   "id": "silla_492",
+   "name": "법선",
+   "hanja": "法宣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 680,
+   "role": "대아찬. 원성왕의 고조할아버지로, 뒤에 현성대왕에 추존되었다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn012"
+   ]
+  },
+  {
+   "id": "silla_493",
+   "name": "효양",
+   "hanja": "孝讓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 740,
+   "role": "일길찬. 원성왕의 아버지로, 뒤에 명덕대왕에 추존되었다. 삼국유사는 만파식적을 아들에게 전했다고 적었다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn013"
+   ]
+  },
+  {
+   "id": "silla_494",
+   "name": "김사양",
+   "hanja": "金思讓",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 703,
+   "role": "아찬. 703년 당나라에 사신으로 다녀왔고 이듬해 최승왕경을 바쳤다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn014"
+   ]
+  },
+  {
+   "id": "silla_495",
+   "name": "효정",
+   "hanja": "孝貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 714,
+   "role": "이찬. 714년 중시가 되었다. 삼국유사에는 황룡사 종의 시주로 나온다",
+   "sources": [
+    "삼국사기 권8",
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn016"
+   ]
+  },
+  {
+   "id": "silla_496",
+   "name": "김수충",
+   "hanja": "金守忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 714,
+   "role": "왕자. 714년 당나라에 들어가 숙위했고, 717년 공자와 제자들의 초상을 가져와 태학에 두었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn017"
+   ]
+  },
+  {
+   "id": "silla_497",
+   "name": "김풍후",
+   "hanja": "金楓厚",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 715,
+   "role": "715년 당나라에 사신으로 가서 벼슬을 받고 돌아왔다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn019"
+   ]
+  },
+  {
+   "id": "silla_498",
+   "name": "중경",
+   "hanja": "重慶",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 715,
+   "role": "성덕왕의 맏아들. 715년 태자가 되었으나 717년에 죽었다. 시호는 효상",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn020"
+   ]
+  },
+  {
+   "id": "silla_499",
+   "name": "사공",
+   "hanja": "思恭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 718,
+   "role": "파진찬. 718년 중시, 728년 상대등이 되었다. 732년 장군이 되었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn021"
+   ]
+  },
+  {
+   "id": "silla_500",
+   "name": "문림",
+   "hanja": "文林",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 720,
+   "role": "파진찬. 720년 중시가 되어 재임 중에 죽었다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn022"
+   ]
+  },
+  {
+   "id": "silla_501",
+   "name": "선종",
+   "hanja": "宣宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 722,
+   "role": "이찬. 722년 중시가 되어 725년까지 지냈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn023"
+   ]
+  },
+  {
+   "id": "silla_502",
+   "name": "배부",
+   "hanja": "裴賦",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 720,
+   "role": "대아찬. 720년 상대등이 되어 728년 나이가 많아 물러났다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn024"
+   ]
+  },
+  {
+   "id": "silla_503",
+   "name": "김인일",
+   "hanja": "金仁壹",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 722,
+   "role": "대나마. 722년 당나라에 하정사로 갔다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn025"
+   ]
+  },
+  {
+   "id": "silla_504",
+   "name": "포정",
+   "hanja": "抱貞",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 723,
+   "role": "723년 당나라에 보내진 여성. 나마 천승의 딸로, 현종이 돌려보냈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn026"
+   ]
+  },
+  {
+   "id": "silla_505",
+   "name": "정완",
+   "hanja": "貞菀",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 723,
+   "role": "723년 당나라에 보내진 여성. 대사 충훈의 딸로, 현종이 돌려보냈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn027"
+   ]
+  },
+  {
+   "id": "silla_506",
+   "name": "천승",
+   "hanja": "天承",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 723,
+   "role": "나마. 당나라에 보내진 포정의 아버지",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn028"
+   ]
+  },
+  {
+   "id": "silla_507",
+   "name": "충훈",
+   "hanja": "忠訓",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 723,
+   "role": "대사. 당나라에 보내진 정완의 아버지",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn029"
+   ]
+  },
+  {
+   "id": "silla_508",
+   "name": "김무훈",
+   "hanja": "金武勳",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 724,
+   "role": "724년 당나라에 하정사로 갔고, 돌아올 때 현종의 글을 받아 왔다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn030"
+   ]
+  },
+  {
+   "id": "silla_509",
+   "name": "성정왕후",
+   "hanja": "成貞王后",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 704,
+   "role": "성덕왕의 왕비. 엄정이라고도 한다. 716년 궁에서 나갔다. 소판 김원태의 딸로 본다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn031"
+   ]
+  },
+  {
+   "id": "silla_510",
+   "name": "소덕왕후",
+   "hanja": "炤德王后",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 720,
+   "role": "성덕왕의 둘째 왕비. 이찬 순원의 딸로, 효성왕과 경덕왕의 어머니",
+   "sources": [
+    "삼국사기 권8",
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn033"
+   ]
+  },
+  {
+   "id": "silla_511",
+   "name": "김충신",
+   "hanja": "金忠臣",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 726,
+   "role": "726년 당나라에 하정사로 갔고, 734년 숙위로 있으면서 발해를 치겠다는 표문을 올렸다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn034"
+   ]
+  },
+  {
+   "id": "silla_512",
+   "name": "김흔질",
+   "hanja": "金釿質",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 726,
+   "role": "성덕왕의 아우. 726년 당나라에 가서 낭장 벼슬을 받았다. 책부원구 등에는 흠질로도 나온다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn035"
+   ]
+  },
+  {
+   "id": "silla_513",
+   "name": "김사종",
+   "hanja": "金嗣宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 728,
+   "role": "성덕왕의 아우. 728년 당나라에 가서 신라 자제의 국학 입학을 청했다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn036"
+   ]
+  },
+  {
+   "id": "silla_514",
+   "name": "김지만",
+   "hanja": "金志滿",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 730,
+   "role": "성덕왕의 조카. 730년 당나라에 가서 작은 말과 개, 금과 머리털을 바치고 숙위했다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn037"
+   ]
+  },
+  {
+   "id": "silla_515",
+   "name": "김지량",
+   "hanja": "金志良",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 731,
+   "role": "731년 당나라에 하정사로 가서 태복소경원외치 벼슬을 받았다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn038"
+   ]
+  },
+  {
+   "id": "silla_516",
+   "name": "윤충",
+   "hanja": "允忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 725,
+   "role": "이찬. 725년 중시가 되었고 732년 장군이 되었다. 736년 평양과 우두주의 지세를 살폈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn039"
+   ]
+  },
+  {
+   "id": "silla_517",
+   "name": "김지렴",
+   "hanja": "金志廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 733,
+   "role": "성덕왕의 조카. 733년 당나라에 가서 은혜에 감사하고 숙위했다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn042"
+   ]
+  },
+  {
+   "id": "silla_518",
+   "name": "김효방",
+   "hanja": "金孝方",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 734,
+   "role": "왕의 종질로 숙위하다 죽어 김지렴이 대신했다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn043"
+   ]
+  },
+  {
+   "id": "silla_519",
+   "name": "김단갈단",
+   "hanja": "金端竭丹",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 734,
+   "role": "대신. 734년 당나라에 하정사로 가서 위위소경 벼슬을 받았다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn044"
+   ]
+  },
+  {
+   "id": "silla_520",
+   "name": "김상",
+   "hanja": "金相",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 735,
+   "role": "성덕왕의 종제. 대아찬으로 당나라에 가다 길에서 죽어 위위경에 추증되었다",
+   "sources": [
+    "삼국사기 권8",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn045"
+   ]
+  },
+  {
+   "id": "silla_521",
+   "name": "영술",
+   "hanja": "英述",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 736,
+   "role": "이찬. 736년 사인·윤충과 함께 평양주와 우두주의 지세를 살폈다",
+   "sources": [
+    "삼국사기 권8"
+   ],
+   "people": [
+    "north_south:hn046"
+   ]
+  },
+  {
+   "id": "silla_522",
+   "name": "김포질",
+   "hanja": "金抱質",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 737,
+   "role": "사찬. 737년 당나라에 하정사로 갔다",
+   "sources": [
+    "삼국사기 권8",
+    "삼국사기 권9",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn047"
+   ]
+  },
+  {
+   "id": "silla_523",
+   "name": "김원현",
+   "hanja": "金元玄",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 738,
+   "role": "738년 당나라에 하정사로 갔다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn050"
+   ]
+  },
+  {
+   "id": "silla_524",
+   "name": "혜명왕후",
+   "hanja": "惠明",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 739,
+   "role": "효성왕의 왕비. 이찬 순원의 딸. 740년 왕의 사랑을 받던 후궁을 죽였다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn052"
+   ]
+  },
+  {
+   "id": "silla_525",
+   "name": "영종",
+   "hanja": "永宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 740,
+   "role": "파진찬. 딸이 후궁으로 들어가 사랑받다 왕비에게 죽자, 원한을 품고 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn053"
+   ]
+  },
+  {
+   "id": "silla_526",
+   "name": "유정",
+   "hanja": "惟正",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 744,
+   "role": "이찬. 744년 중시가 되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn054"
+   ]
+  },
+  {
+   "id": "silla_527",
+   "name": "대정",
+   "hanja": "大正",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 745,
+   "role": "이찬. 745년 중시가 되어 750년까지 지냈다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn055"
+   ]
+  },
+  {
+   "id": "silla_528",
+   "name": "조량",
+   "hanja": "朝良",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 750,
+   "role": "이찬. 750년 시중이 되어 755년까지 지냈다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn056"
+   ]
+  },
+  {
+   "id": "silla_529",
+   "name": "염상",
+   "hanja": "廉相",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 758,
+   "role": "이찬. 758년 시중이 되었고, 775년 시중 정문과 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn058"
+   ]
+  },
+  {
+   "id": "silla_530",
+   "name": "정절",
+   "hanja": "貞節",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 748,
+   "role": "아찬. 748년 북쪽 변방을 살피고 대곡성 등 14군현을 두었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn059"
+   ]
+  },
+  {
+   "id": "silla_531",
+   "name": "만종",
+   "hanja": "萬宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 764,
+   "role": "이찬. 764년 상대등이 되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn061"
+   ]
+  },
+  {
+   "id": "silla_532",
+   "name": "대렴",
+   "hanja": "大廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 768,
+   "role": "아찬. 768년 형 대공과 함께 난을 일으켰다가 처형되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn064"
+   ]
+  },
+  {
+   "id": "silla_533",
+   "name": "신유",
+   "hanja": "神猷",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 768,
+   "role": "이찬. 768년 상대등이 되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn065"
+   ]
+  },
+  {
+   "id": "silla_534",
+   "name": "김융",
+   "hanja": "金融",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 770,
+   "role": "대아찬. 770년 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn066"
+   ]
+  },
+  {
+   "id": "silla_535",
+   "name": "정문",
+   "hanja": "正門",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 770,
+   "role": "이찬. 770년 시중이 되었고, 775년 염상과 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn067"
+   ]
+  },
+  {
+   "id": "silla_536",
+   "name": "김표석",
+   "hanja": "金標石",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 772,
+   "role": "이찬. 772년 당나라에 하정사로 가서 위위원외소경 벼슬을 받았다",
+   "sources": [
+    "삼국사기 권9",
+    "구당서 권199",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn068"
+   ]
+  },
+  {
+   "id": "silla_537",
+   "name": "의공",
+   "hanja": "義恭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 780,
+   "role": "아찬. 780년 시중이 되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn070"
+   ]
+  },
+  {
+   "id": "silla_538",
+   "name": "유성",
+   "hanja": "維誠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 775,
+   "role": "이찬. 혜공왕의 왕비 신보왕후의 아버지",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn072"
+   ]
+  },
+  {
+   "id": "silla_539",
+   "name": "신보왕후",
+   "hanja": "新寶王后",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 776,
+   "role": "혜공왕의 왕비. 780년 김지정의 난 때 왕과 함께 살해되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn073"
+   ]
+  },
+  {
+   "id": "silla_540",
+   "name": "김장",
+   "hanja": "金璋",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 775,
+   "role": "이찬. 혜공왕의 둘째 왕비의 아버지",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn074"
+   ]
+  },
+  {
+   "id": "silla_541",
+   "name": "사소부인",
+   "hanja": "四炤夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 750,
+   "role": "성덕왕의 딸이자 선덕왕의 어머니. 정의태후에 추봉되었다",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn075"
+   ]
+  },
+  {
+   "id": "silla_542",
+   "name": "구족부인",
+   "hanja": "具足夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 780,
+   "role": "선덕왕의 왕비. 각간 양품의 딸. 원성왕이 즉위한 뒤 바깥 궁으로 나갔다",
+   "sources": [
+    "삼국사기 권9",
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn077"
+   ]
+  },
+  {
+   "id": "silla_543",
+   "name": "양품",
+   "hanja": "良品",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 770,
+   "role": "각간. 선덕왕의 왕비 구족부인의 아버지",
+   "sources": [
+    "삼국사기 권9"
+   ],
+   "people": [
+    "north_south:hn078"
+   ]
+  },
+  {
+   "id": "silla_544",
+   "name": "삼모부인",
+   "hanja": "三毛夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 742,
+   "role": "경덕왕의 첫 왕비. 아들이 없어 궁에서 나갔고, 황룡사 종을 시주했다",
+   "sources": [
+    "삼국유사 권2",
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn080"
+   ]
+  },
+  {
+   "id": "silla_545",
+   "name": "의영",
+   "hanja": "義英",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 792,
+   "role": "원성왕의 아들. 792년 태자가 되었으나 794년에 죽었다. 시호는 헌평",
+   "sources": [
+    "삼국사기 권10",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn083"
+   ]
+  },
+  {
+   "id": "silla_546",
+   "name": "예영",
+   "hanja": "禮英",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "원성왕의 아들. 균정과 헌정의 아버지로, 희강왕과 신무왕의 할아버지다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn084"
+   ]
+  },
+  {
+   "id": "silla_547",
+   "name": "계화부인",
+   "hanja": "桂花夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 799,
+   "role": "소성왕의 왕비. 대아찬 숙명의 딸로, 애장왕의 어머니",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn086"
+   ]
+  },
+  {
+   "id": "silla_548",
+   "name": "숙명",
+   "hanja": "叔明",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "대아찬. 소성왕의 왕비 계화부인의 아버지",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn087"
+   ]
+  },
+  {
+   "id": "silla_549",
+   "name": "충렴",
+   "hanja": "忠廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 785,
+   "role": "이찬. 785년 상대등이 되어 792년에 죽었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn088"
+   ]
+  },
+  {
+   "id": "silla_550",
+   "name": "세강",
+   "hanja": "世强",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 785,
+   "role": "이찬. 785년 시중, 792년 상대등이 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn090"
+   ]
+  },
+  {
+   "id": "silla_551",
+   "name": "김원전",
+   "hanja": "金元全",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 786,
+   "role": "786년 당나라에 사신으로 가서 방물을 바쳤다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn091"
+   ]
+  },
+  {
+   "id": "silla_552",
+   "name": "무오",
+   "hanja": "武烏",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 786,
+   "role": "대사. 786년 병법 15권과 화령도 2권을 바쳐 굴압현령이 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn092"
+   ]
+  },
+  {
+   "id": "silla_553",
+   "name": "자옥",
+   "hanja": "子玉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 789,
+   "role": "789년 양근현 소수가 되었다. 문적 출신이 아니라는 반대가 있었으나 당나라 유학 경력을 인정받았다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn093"
+   ]
+  },
+  {
+   "id": "silla_554",
+   "name": "모초",
+   "hanja": "毛肖",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 789,
+   "role": "집사부의 관리. 자옥이 문적 출신이 아니라며 지방관 임명에 반대했다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn094"
+   ]
+  },
+  {
+   "id": "silla_555",
+   "name": "백어",
+   "hanja": "伯魚",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "일길찬. 790년 발해에 사신으로 갔다. 신라가 발해에 사신을 보낸 드문 기록의 주인공이다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn096"
+   ]
+  },
+  {
+   "id": "silla_556",
+   "name": "김정란",
+   "hanja": "金井蘭",
+   "gender": "f",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 792,
+   "role": "792년 당나라에 보내진 여성. 온 나라에서 가장 아름답고 몸에서 향기가 났다고 한다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn099"
+   ]
+  },
+  {
+   "id": "silla_557",
+   "name": "김뇌",
+   "hanja": "金惱",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 793,
+   "role": "나마. 793년 흰 꿩을 바쳤다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn100"
+   ]
+  },
+  {
+   "id": "silla_558",
+   "name": "충분",
+   "hanja": "忠芬",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 798,
+   "role": "이찬. 798년 상대등이 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn103"
+   ]
+  },
+  {
+   "id": "silla_559",
+   "name": "김역기",
+   "hanja": "金力奇",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 808,
+   "role": "808년 당나라에 가서 소성왕의 책봉 문서를 받아 왔다",
+   "sources": [
+    "삼국사기 권10",
+    "구당서 권199",
+    "신당서 권219·220",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn105"
+   ]
+  },
+  {
+   "id": "silla_560",
+   "name": "제옹",
+   "hanja": "悌邕",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 809,
+   "role": "이찬. 809년 언승과 함께 군사를 이끌고 궁에 들어가 애장왕을 죽였다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn108"
+   ]
+  },
+  {
+   "id": "silla_561",
+   "name": "김창남",
+   "hanja": "金昌南",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 809,
+   "role": "이찬. 809년 당나라에 가서 애장왕의 죽음을 알렸다",
+   "sources": [
+    "삼국사기 권10",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn109"
+   ]
+  },
+  {
+   "id": "silla_562",
+   "name": "김사신",
+   "hanja": "金士信",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 809,
+   "role": "당나라에서 벼슬하던 신라 사람. 809년 헌덕왕 책봉사의 부사로 신라에 왔다",
+   "sources": [
+    "삼국사기 권10",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn110"
+   ]
+  },
+  {
+   "id": "silla_563",
+   "name": "귀승부인",
+   "hanja": "貴勝夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 809,
+   "role": "헌덕왕의 왕비. 각간 예영의 딸",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn111"
+   ]
+  },
+  {
+   "id": "silla_564",
+   "name": "김헌장",
+   "hanja": "金憲章",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 810,
+   "role": "왕자. 810년 당나라에 금은 불상과 불경을 바쳤다",
+   "sources": [
+    "삼국사기 권10",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn113"
+   ]
+  },
+  {
+   "id": "silla_565",
+   "name": "원흥",
+   "hanja": "元興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 811,
+   "role": "이찬. 811년 시중이 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn114"
+   ]
+  },
+  {
+   "id": "silla_566",
+   "name": "충영",
+   "hanja": "忠永",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 811,
+   "role": "이찬. 811년 나이 일흔에 궤장을 받았다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn116"
+   ]
+  },
+  {
+   "id": "silla_567",
+   "name": "숭정",
+   "hanja": "崇正",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 812,
+   "role": "급찬. 812년 발해에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn117"
+   ]
+  },
+  {
+   "id": "silla_568",
+   "name": "충영",
+   "hanja": "忠榮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 814,
+   "role": "이찬. 814년 숭례전 잔치에서 일어나 춤을 추었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn118"
+   ]
+  },
+  {
+   "id": "silla_569",
+   "name": "김장렴",
+   "hanja": "金張廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 817,
+   "role": "왕자. 817년 당나라에 가다 바람을 만나 명주에 닿았고, 절동의 관리가 도성으로 보내 주었다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국사기 권46"
+   ],
+   "people": [
+    "north_south:hn121"
+   ]
+  },
+  {
+   "id": "silla_570",
+   "name": "진원",
+   "hanja": "眞元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 818,
+   "role": "이찬. 818년 나이 일흔에 궤장을 받았다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn122"
+   ]
+  },
+  {
+   "id": "silla_571",
+   "name": "향영",
+   "hanja": "向榮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "청주 도독. 822년 김헌창이 난을 일으키자 몸을 빼 추화군으로 달아났다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn125"
+   ]
+  },
+  {
+   "id": "silla_572",
+   "name": "영충",
+   "hanja": "令忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "아찬 정련의 아들. 최웅과 함께 김헌창의 난을 왕경에 알렸다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn127"
+   ]
+  },
+  {
+   "id": "silla_573",
+   "name": "정련",
+   "hanja": "正連",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "아찬. 영충의 아버지",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn128"
+   ]
+  },
+  {
+   "id": "silla_574",
+   "name": "위공",
+   "hanja": "衛恭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "잡찬. 822년 김헌창 토벌에 나서 삼년산성을 함락했다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn130"
+   ]
+  },
+  {
+   "id": "silla_575",
+   "name": "제릉",
+   "hanja": "悌凌",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "파진찬. 822년 김헌창 토벌에 나서 장웅과 함께 삼년산성을 쳤다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn131"
+   ]
+  },
+  {
+   "id": "silla_576",
+   "name": "윤응",
+   "hanja": "允膺",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "잡찬. 822년 문화관문을 지켰다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn132"
+   ]
+  },
+  {
+   "id": "silla_577",
+   "name": "명기",
+   "hanja": "明基",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "화랑. 822년 낭도를 이끌고 김헌창 토벌에 나섰다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn133"
+   ]
+  },
+  {
+   "id": "silla_578",
+   "name": "정교",
+   "hanja": "貞嬌",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 822,
+   "role": "각간 충공의 딸. 822년 태자비가 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn135"
+   ]
+  },
+  {
+   "id": "silla_579",
+   "name": "김주필",
+   "hanja": "金柱弼",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 822,
+   "role": "822년 당나라에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권10",
+    "구당서 권199"
+   ],
+   "people": [
+    "north_south:hn136"
+   ]
+  },
+  {
+   "id": "silla_580",
+   "name": "원순",
+   "hanja": "元順",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 823,
+   "role": "각간. 823년 나이 일흔에 궤장을 받았다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn137"
+   ]
+  },
+  {
+   "id": "silla_581",
+   "name": "평원",
+   "hanja": "平原",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 823,
+   "role": "823년 나이 일흔에 궤장을 받았다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn138"
+   ]
+  },
+  {
+   "id": "silla_582",
+   "name": "장화부인",
+   "hanja": "章和夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 826,
+   "role": "흥덕왕의 왕비. 소성왕의 딸. 왕은 그가 죽은 뒤 다시 왕비를 맞지 않았다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn139"
+   ]
+  },
+  {
+   "id": "silla_583",
+   "name": "김숙정",
+   "hanja": "金叔貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 825,
+   "role": "825년 당나라 태학에서 돌아온 유학생",
+   "sources": [
+    "삼국사기 권10",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn142"
+   ]
+  },
+  {
+   "id": "silla_584",
+   "name": "김윤부",
+   "hanja": "金允夫",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 825,
+   "role": "825년 당나라 국자감에 새로 들어간 유학생",
+   "sources": [
+    "삼국사기 권10",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn144"
+   ]
+  },
+  {
+   "id": "silla_585",
+   "name": "김대렴",
+   "hanja": "金大廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 828,
+   "role": "828년 당나라에서 차 씨앗을 가져왔다. 왕이 지리산에 심게 하여 차가 널리 퍼졌다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn147"
+   ]
+  },
+  {
+   "id": "silla_586",
+   "name": "구덕",
+   "hanja": "丘德",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 827,
+   "role": "고구려 출신 승려. 827년 당나라에서 불경을 가져왔다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn148"
+   ]
+  },
+  {
+   "id": "silla_587",
+   "name": "윤분",
+   "hanja": "允芬",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 831,
+   "role": "이찬. 831년 시중이 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn149"
+   ]
+  },
+  {
+   "id": "silla_588",
+   "name": "문목부인",
+   "hanja": "文穆夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 836,
+   "role": "희강왕의 왕비. 갈문왕 충공의 딸",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn152"
+   ]
+  },
+  {
+   "id": "silla_589",
+   "name": "귀보부인",
+   "hanja": "貴寶夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 826,
+   "role": "민애왕의 어머니로 선의태후에 추봉되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn153"
+   ]
+  },
+  {
+   "id": "silla_590",
+   "name": "윤용왕후",
+   "hanja": "允容王后",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 838,
+   "role": "민애왕의 왕비",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn154"
+   ]
+  },
+  {
+   "id": "silla_591",
+   "name": "이홍",
+   "hanja": "利弘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 836,
+   "role": "아찬. 김명과 함께 희강왕을 죽음으로 몰았고, 신무왕이 즉위하자 달아나다 잡혀 처형되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn155"
+   ]
+  },
+  {
+   "id": "silla_592",
+   "name": "배훤백",
+   "hanja": "裴萱伯",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 836,
+   "role": "김명의 무리. 836년 김양을 활로 쏘아 다리를 맞혔다. 뒤에 김양이 제 주인을 위한 일이라며 용서했다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국사기 권44"
+   ],
+   "people": [
+    "north_south:hn156"
+   ]
+  },
+  {
+   "id": "silla_593",
+   "name": "양순",
+   "hanja": "良順",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 837,
+   "role": "아찬. 우징을 따라 청해진에 갔고 시중까지 올랐다. 847년 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn158"
+   ]
+  },
+  {
+   "id": "silla_594",
+   "name": "헌숭",
+   "hanja": "憲崇",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 838,
+   "role": "아찬. 838년 시중이 되었다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn160"
+   ]
+  },
+  {
+   "id": "silla_595",
+   "name": "낙금",
+   "hanja": "駱金",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 838,
+   "role": "장보고의 부하 장수. 838년 우징을 돕는 군사를 이끌었다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국사기 권44"
+   ],
+   "people": [
+    "north_south:hn161"
+   ]
+  },
+  {
+   "id": "silla_596",
+   "name": "김민주",
+   "hanja": "金敏周",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 838,
+   "role": "대감. 838년 무주 철야현에서 김양의 군대와 싸우다 졌다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국사기 권44"
+   ],
+   "people": [
+    "north_south:hn165"
+   ]
+  },
+  {
+   "id": "silla_597",
+   "name": "대흔",
+   "hanja": "大昕",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 839,
+   "role": "이찬. 839년 민애왕의 군사를 이끌고 달벌에서 싸우다 졌고, 849년 반역하다 처형되었다",
+   "sources": [
+    "삼국사기 권10",
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn166"
+   ]
+  },
+  {
+   "id": "silla_598",
+   "name": "윤린",
+   "hanja": "允璘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 839,
+   "role": "대아찬. 839년 민애왕의 군사를 이끌고 달벌에서 싸웠다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn167"
+   ]
+  },
+  {
+   "id": "silla_599",
+   "name": "의훈",
+   "hanja": "嶷勛",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 839,
+   "role": "839년 민애왕의 군사를 이끌고 달벌에서 싸웠다",
+   "sources": [
+    "삼국사기 권10"
+   ],
+   "people": [
+    "north_south:hn168"
+   ]
+  },
+  {
+   "id": "silla_600",
+   "name": "정계부인",
+   "hanja": "貞繼夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 839,
+   "role": "신무왕의 왕비이자 문성왕의 어머니. 정종태후라고도 한다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn169"
+   ]
+  },
+  {
+   "id": "silla_601",
+   "name": "홍필",
+   "hanja": "弘弼",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 841,
+   "role": "일길찬. 841년 모반이 드러나자 바다 섬으로 달아났다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn170"
+   ]
+  },
+  {
+   "id": "silla_602",
+   "name": "계홍",
+   "hanja": "啓弘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 844,
+   "role": "아찬. 844년 혈구진의 진두가 되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn173"
+   ]
+  },
+  {
+   "id": "silla_603",
+   "name": "흥종",
+   "hanja": "興宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 847,
+   "role": "파진찬. 847년 양순과 함께 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn174"
+   ]
+  },
+  {
+   "id": "silla_604",
+   "name": "김이",
+   "hanja": "金貳",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 849,
+   "role": "이찬. 849년 대흔과 함께 반역하다 처형되었다. 김식으로도 적는다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn177"
+   ]
+  },
+  {
+   "id": "silla_605",
+   "name": "흔린",
+   "hanja": "昕鄰",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 849,
+   "role": "대아찬. 849년 대흔의 반역에 연루되어 벌을 받았다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn178"
+   ]
+  },
+  {
+   "id": "silla_606",
+   "name": "원홍",
+   "hanja": "元弘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 851,
+   "role": "아찬. 851년 당나라에서 불경과 부처의 어금니를 가져왔다",
+   "sources": [
+    "삼국사기 권11",
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn179"
+   ]
+  },
+  {
+   "id": "silla_607",
+   "name": "진량",
+   "hanja": "眞亮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 853,
+   "role": "파진찬. 853년 웅주 도독이 되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn180"
+   ]
+  },
+  {
+   "id": "silla_608",
+   "name": "광화부인",
+   "hanja": "光和夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 848,
+   "role": "경문왕의 어머니. 신무왕의 딸로도 전하며, 광의왕태후에 추봉되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn182"
+   ]
+  },
+  {
+   "id": "silla_609",
+   "name": "조명부인",
+   "hanja": "照明夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 830,
+   "role": "김균정의 부인이자 헌안왕의 어머니. 충공의 딸",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn183"
+   ]
+  },
+  {
+   "id": "silla_610",
+   "name": "위진",
+   "hanja": "魏珍",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 862,
+   "role": "아찬. 862년 시중, 874년 상대등이 되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn185"
+   ]
+  },
+  {
+   "id": "silla_611",
+   "name": "부량",
+   "hanja": "富良",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 862,
+   "role": "아찬. 862년 당나라에 사신으로 가다 일행과 함께 바다에 빠져 죽었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn186"
+   ]
+  },
+  {
+   "id": "silla_612",
+   "name": "윤흥",
+   "hanja": "允興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 866,
+   "role": "이찬. 거문고를 전하는 일로 남원에 부임했던 인물",
+   "sources": [
+    "삼국사기 권11",
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn187"
+   ]
+  },
+  {
+   "id": "silla_613",
+   "name": "숙흥",
+   "hanja": "叔興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 866,
+   "role": "윤흥의 아우. 866년 함께 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn188"
+   ]
+  },
+  {
+   "id": "silla_614",
+   "name": "계흥",
+   "hanja": "季興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 866,
+   "role": "윤흥의 아우. 866년 함께 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn189"
+   ]
+  },
+  {
+   "id": "silla_615",
+   "name": "김예",
+   "hanja": "金銳",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 868,
+   "role": "이찬. 868년 김현과 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn190"
+   ]
+  },
+  {
+   "id": "silla_616",
+   "name": "김현",
+   "hanja": "金鉉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 868,
+   "role": "이찬. 868년 김예와 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn191"
+   ]
+  },
+  {
+   "id": "silla_617",
+   "name": "김윤",
+   "hanja": "金胤",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 869,
+   "role": "소판. 왕자로 869년 당나라에 사은사로 갔다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn192"
+   ]
+  },
+  {
+   "id": "silla_618",
+   "name": "김인",
+   "hanja": "金因",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 870,
+   "role": "사찬. 870년 당나라에 가서 숙위했다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn194"
+   ]
+  },
+  {
+   "id": "silla_619",
+   "name": "인흥",
+   "hanja": "藺興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 874,
+   "role": "874년 시중이 되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn195"
+   ]
+  },
+  {
+   "id": "silla_620",
+   "name": "근종",
+   "hanja": "近宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 874,
+   "role": "이찬. 874년 대궐을 침범했다가 금군에 패해 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn196"
+   ]
+  },
+  {
+   "id": "silla_621",
+   "name": "예겸",
+   "hanja": "乂謙",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 875,
+   "role": "대아찬. 875년 시중이 되었다. 신덕왕의 아버지로 선성대왕에 추존되었다",
+   "sources": [
+    "삼국사기 권11",
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn197"
+   ]
+  },
+  {
+   "id": "silla_622",
+   "name": "신홍",
+   "hanja": "信弘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 879,
+   "role": "일길찬. 879년 모반하다 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn198"
+   ]
+  },
+  {
+   "id": "silla_623",
+   "name": "민공",
+   "hanja": "敏恭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 880,
+   "role": "이찬. 880년 시중이 되었다. 월상루에서 헌강왕과 태평성대를 이야기했다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn199"
+   ]
+  },
+  {
+   "id": "silla_624",
+   "name": "준흥",
+   "hanja": "俊興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 886,
+   "role": "이찬. 886년 시중이 되었다. 정강왕에게 누이 만을 후계로 삼으라는 유언을 들었다",
+   "sources": [
+    "삼국사기 권11",
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn200"
+   ]
+  },
+  {
+   "id": "silla_625",
+   "name": "김요",
+   "hanja": "金蕘",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 887,
+   "role": "이찬. 887년 한주에서 반란을 일으켰다가 처형되었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn201"
+   ]
+  },
+  {
+   "id": "silla_626",
+   "name": "의명부인",
+   "hanja": "懿明夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 875,
+   "role": "헌강왕의 왕비",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn203"
+   ]
+  },
+  {
+   "id": "silla_627",
+   "name": "영화부인",
+   "hanja": "寧花夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 860,
+   "role": "경문왕의 왕비. 헌안왕의 맏딸로 문의왕후에 봉해졌다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn204"
+   ]
+  },
+  {
+   "id": "silla_628",
+   "name": "우련",
+   "hanja": "祐連",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 889,
+   "role": "촌주. 889년 원종과 애노의 난에 맞서 힘써 싸우다 죽었다. 어린 아들이 뒤를 이었다",
+   "sources": [
+    "삼국사기 권11"
+   ],
+   "people": [
+    "north_south:hn206"
+   ]
+  },
+  {
+   "id": "silla_629",
+   "name": "김처회",
+   "hanja": "金處誨",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 893,
+   "role": "병부시랑. 893년 당나라에 정절을 바치러 가다 바다에 빠져 죽었다",
+   "sources": [
+    "삼국사기 권11",
+    "삼국사기 권46"
+   ],
+   "people": [
+    "north_south:hn209"
+   ]
+  },
+  {
+   "id": "silla_630",
+   "name": "김준",
+   "hanja": "金峻",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 893,
+   "role": "추성군 태수. 893년 당나라에 가는 고주사가 되었다",
+   "sources": [
+    "삼국사기 권46"
+   ],
+   "people": [
+    "north_south:hn210"
+   ]
+  },
+  {
+   "id": "silla_631",
+   "name": "계강",
+   "hanja": "繼康",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 898,
+   "role": "아찬. 898년 시중, 912년 상대등이 되었다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn211"
+   ]
+  },
+  {
+   "id": "silla_632",
+   "name": "인경",
+   "hanja": "仁慶",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 880,
+   "role": "서발한. 김효종의 아버지",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn213"
+   ]
+  },
+  {
+   "id": "silla_633",
+   "name": "김문울",
+   "hanja": "金文蔚",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 906,
+   "role": "당나라 과거에 합격해 벼슬하다 906년 책봉사로 돌아왔다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn215"
+   ]
+  },
+  {
+   "id": "silla_634",
+   "name": "은영",
+   "hanja": "殷影",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 911,
+   "role": "대신. 911년 효공왕이 천한 첩에 빠져 정사를 돌보지 않자 간했으나 듣지 않으니 그 첩을 죽였다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn216"
+   ]
+  },
+  {
+   "id": "silla_635",
+   "name": "현승",
+   "hanja": "玄昇",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 918,
+   "role": "일길찬. 918년 반역하다 처형되었다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn218"
+   ]
+  },
+  {
+   "id": "silla_636",
+   "name": "언옹",
+   "hanja": "彦邕",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 919,
+   "role": "919년 시중이 되었다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn219"
+   ]
+  },
+  {
+   "id": "silla_637",
+   "name": "김률",
+   "hanja": "金律",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 920,
+   "role": "아찬. 920년 고려에 사신으로 가서, 태조가 신라의 세 가지 보물을 묻자 답하지 못했다",
+   "sources": [
+    "삼국사기 권12",
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn221"
+   ]
+  },
+  {
+   "id": "silla_638",
+   "name": "김낙",
+   "hanja": "金樂",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 923,
+   "role": "창부시랑. 923년 후당에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권12",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn226"
+   ]
+  },
+  {
+   "id": "silla_639",
+   "name": "김유경",
+   "hanja": "金幼卿",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 923,
+   "role": "녹사참군. 923년 후당에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn227"
+   ]
+  },
+  {
+   "id": "silla_640",
+   "name": "김악",
+   "hanja": "金岳",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 924,
+   "role": "창부시랑. 924년 후당에 조공 사신으로 갔다",
+   "sources": [
+    "삼국사기 권12",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn230"
+   ]
+  },
+  {
+   "id": "silla_641",
+   "name": "이충식",
+   "hanja": "李忠式",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 927,
+   "role": "창부원외랑. 927년 후당에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권12",
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn234"
+   ]
+  },
+  {
+   "id": "silla_642",
+   "name": "유문",
+   "hanja": "有文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 928,
+   "role": "강주 장군. 928년 견훤에게 항복했다",
+   "sources": [
+    "삼국사기 권12",
+    "삼국사기 권50"
+   ],
+   "people": [
+    "north_south:hn235"
+   ]
+  },
+  {
+   "id": "silla_643",
+   "name": "김불",
+   "hanja": "金昢",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 932,
+   "role": "집사시랑. 932년 후당에 사신으로 갔다",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn236"
+   ]
+  },
+  {
+   "id": "silla_644",
+   "name": "계아태후",
+   "hanja": "桂娥太后",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 900,
+   "role": "경순왕의 어머니. 헌강왕의 딸",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn241"
+   ]
+  },
+  {
+   "id": "silla_645",
+   "name": "정화부인",
+   "hanja": "貞和夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 890,
+   "role": "신덕왕의 어머니",
+   "sources": [
+    "삼국사기 권12"
+   ],
+   "people": [
+    "north_south:hn242"
+   ]
+  },
+  {
+   "id": "silla_646",
+   "name": "의성왕후",
+   "hanja": "義成王后",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 912,
+   "role": "신덕왕의 왕비. 헌강왕의 딸로, 경명왕과 경애왕의 어머니",
+   "sources": [
+    "삼국사기 권12",
+    "삼국유사 권1"
+   ],
+   "people": [
+    "north_south:hn243"
+   ]
+  },
+  {
+   "id": "silla_647",
+   "name": "죽방부인",
+   "hanja": "竹房夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 927,
+   "role": "경순왕의 왕비",
+   "sources": [
+    "고려사 권2"
+   ],
+   "people": [
+    "north_south:hn244"
+   ]
+  },
+  {
+   "id": "silla_648",
+   "name": "효렴",
+   "hanja": "孝廉",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 927,
+   "role": "경애왕 때의 재상. 견훤이 왕도에 들어와 신라 왕의 아우 효렴과 재상 영경을 데려갔다",
+   "sources": [
+    "삼국사기 권50"
+   ],
+   "people": [
+    "north_south:hn246"
+   ]
+  },
+  {
+   "id": "silla_649",
+   "name": "영경",
+   "hanja": "英景",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 927,
+   "role": "재상. 927년 견훤이 왕도를 침범하고 돌아갈 때 끌려갔다",
+   "sources": [
+    "삼국사기 권50"
+   ],
+   "people": [
+    "north_south:hn247"
+   ]
+  },
+  {
+   "id": "silla_650",
+   "name": "김윤문",
+   "hanja": "金允文",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 733,
+   "role": "김유신의 손자. 733년 형 윤중 등과 함께 당나라 군대와 만나 발해를 치러 갔다",
+   "sources": [
+    "삼국사기 권43"
+   ],
+   "people": [
+    "north_south:hn248"
+   ]
+  },
+  {
+   "id": "silla_651",
+   "name": "정여",
+   "hanja": "貞茹",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 800,
+   "role": "파진찬. 김양의 아버지로, 집안이 대대로 장수와 재상을 냈다",
+   "sources": [
+    "삼국사기 권44"
+   ],
+   "people": [
+    "north_south:hn250"
+   ]
+  },
+  {
+   "id": "silla_652",
+   "name": "요극일",
+   "hanja": "姚克一",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 872,
+   "role": "시중 겸 시서학사. 구양순의 필법을 익힌 명필로, 황룡사 구층목탑 찰주본기의 글씨를 썼다",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn254"
+   ]
+  },
+  {
+   "id": "silla_653",
+   "name": "번길",
+   "hanja": "善",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 755,
+   "role": "웅천주 사람. 효자 향덕의 아버지로, 온순하고 착해 고을에서 칭찬받았다. 이름은 선, 자는 번길",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn256"
+   ]
+  },
+  {
+   "id": "silla_654",
+   "name": "연권",
+   "hanja": "連權",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 850,
+   "role": "한기부 사람. 효녀 지은의 아버지",
+   "sources": [
+    "삼국사기 권48"
+   ],
+   "people": [
+    "north_south:hn257"
+   ]
+  },
+  {
+   "id": "silla_655",
+   "name": "설중업",
+   "hanja": "薛仲業",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.seol",
+   "year": 779,
+   "role": "설총의 아들로 원효의 손자",
+   "sources": [
+    "속일본기 권36"
+   ],
+   "people": [
+    "north_south:hn258"
+   ]
+  },
+  {
+   "id": "silla_656",
+   "name": "극종",
+   "hanja": "克宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 850,
+   "role": "거문고의 명인. 안장의 아들로 일곱 곡을 지었다",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn259"
+   ]
+  },
+  {
+   "id": "silla_657",
+   "name": "안장",
+   "hanja": "安長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 830,
+   "role": "거문고의 명인. 지리산에서 귀금에게 비법을 배워 아들에게 전했다",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn260"
+   ]
+  },
+  {
+   "id": "silla_658",
+   "name": "청장",
+   "hanja": "淸長",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 830,
+   "role": "거문고의 명인. 안장과 함께 귀금에게 비법을 배웠다",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn261"
+   ]
+  },
+  {
+   "id": "silla_659",
+   "name": "귀금",
+   "hanja": "貴金",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 820,
+   "role": "거문고의 명인. 지리산에 들어가 나오지 않자 왕이 비법이 끊길까 걱정했다",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn262"
+   ]
+  },
+  {
+   "id": "silla_660",
+   "name": "속명득",
+   "hanja": "續命得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "거문고의 명인. 옥보고의 곡을 귀금에게 전했다",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn263"
+   ]
+  },
+  {
+   "id": "silla_661",
+   "name": "옥보고",
+   "hanja": "玉寶高",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 760,
+   "role": "거문고의 명인. 경덕왕 때 지리산 운상원에서 50년 동안 거문고를 익혀 새 가락 30곡을 지었다",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn264"
+   ]
+  },
+  {
+   "id": "silla_662",
+   "name": "공영",
+   "hanja": "恭永",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 742,
+   "role": "사찬. 옥보고의 아버지",
+   "sources": [
+    "삼국사기 권32"
+   ],
+   "people": [
+    "north_south:hn265"
+   ]
+  },
+  {
+   "id": "silla_663",
+   "name": "대현",
+   "hanja": "大玄",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 693,
+   "role": "살찬. 국선 부례랑의 아버지로, 아들이 돌아온 뒤 태대각간에 올랐다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn267"
+   ]
+  },
+  {
+   "id": "silla_664",
+   "name": "용보부인",
+   "hanja": "龍寶夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 693,
+   "role": "국선 부례랑의 어머니. 사량부 경정궁주에 봉해졌다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn268"
+   ]
+  },
+  {
+   "id": "silla_665",
+   "name": "김정고",
+   "hanja": "金貞高",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 693,
+   "role": "왕실 창고를 지키던 관리. 만파식적이 사라져 옥에 갇혔다가 풀려났다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn270"
+   ]
+  },
+  {
+   "id": "silla_666",
+   "name": "보개",
+   "hanja": "寶開",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 745,
+   "role": "우금리의 가난한 여성. 바다로 장사 나간 아들 장춘을 위해 민장사 관음에게 빌었다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn271"
+   ]
+  },
+  {
+   "id": "silla_667",
+   "name": "장춘",
+   "hanja": "長春",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 745,
+   "role": "보개의 아들. 바람을 만나 오나라 땅까지 흘러갔다가 745년 돌아왔다고 한다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn272"
+   ]
+  },
+  {
+   "id": "silla_668",
+   "name": "강고",
+   "hanja": "强古",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 755,
+   "role": "본피부의 나마. 755년 분황사 약사여래 동상을 만들었다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn274"
+   ]
+  },
+  {
+   "id": "silla_669",
+   "name": "영심",
+   "hanja": "永深",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 780,
+   "role": "속리산의 승려. 진표에게 법을 이어받아 길상사를 세웠다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn277"
+   ]
+  },
+  {
+   "id": "silla_670",
+   "name": "융종",
+   "hanja": "融宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 780,
+   "role": "승려. 영심, 불타와 함께 진표를 찾아가 법을 받았다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn278"
+   ]
+  },
+  {
+   "id": "silla_671",
+   "name": "순제",
+   "hanja": "順濟",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 740,
+   "role": "금산수의 승려. 진표를 가르쳤다. 숭제로도 나온다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn279"
+   ]
+  },
+  {
+   "id": "silla_672",
+   "name": "심지",
+   "hanja": "心地",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 820,
+   "role": "헌덕왕의 아들로 전하는 승려. 영심에게 진표의 간자를 받아 팔공산 동화사를 열었다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn280"
+   ]
+  },
+  {
+   "id": "silla_673",
+   "name": "승전",
+   "hanja": "勝詮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "승려. 당나라 법장에게 배우고 그 글을 의상에게 전했다. 돌해골을 상대로 화엄경을 강의했다고 한다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn281"
+   ]
+  },
+  {
+   "id": "silla_674",
+   "name": "효충",
+   "hanja": "孝忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "승려. 의상이 법장에게 보낸 금을 전했다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn282"
+   ]
+  },
+  {
+   "id": "silla_675",
+   "name": "태현",
+   "hanja": "大賢",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 753,
+   "role": "유가종의 고승 태현. 남산 용장사에 살았고, 753년 가뭄에 경을 강의하자 우물물이 솟았다고 한다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn283"
+   ]
+  },
+  {
+   "id": "silla_676",
+   "name": "법해",
+   "hanja": "法海",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 754,
+   "role": "황룡사의 승려. 754년 화엄경을 강의해 동해를 기울였다고 한다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn284"
+   ]
+  },
+  {
+   "id": "silla_677",
+   "name": "범수",
+   "hanja": "梵修",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 799,
+   "role": "승려. 당나라에서 화엄경 의소를 구해 와 799년 강의했다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn285"
+   ]
+  },
+  {
+   "id": "silla_678",
+   "name": "오진",
+   "hanja": "悟眞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 720,
+   "role": "의상의 제자 열 대덕의 한 사람. 당나라 요원과 편지로 교리를 논했다",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn286"
+   ]
+  },
+  {
+   "id": "silla_679",
+   "name": "진정",
+   "hanja": "眞定",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "의상의 제자. 가난한 군졸로 홀어머니를 모시다 어머니의 권유로 출가했다",
+   "sources": [
+    "삼국유사 권4",
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn288"
+   ]
+  },
+  {
+   "id": "silla_680",
+   "name": "상원",
+   "hanja": "相源",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "의상의 제자 열 대덕의 한 사람",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn289"
+   ]
+  },
+  {
+   "id": "silla_681",
+   "name": "능인",
+   "hanja": "能仁",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "의상의 제자 열 대덕의 한 사람",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn290"
+   ]
+  },
+  {
+   "id": "silla_682",
+   "name": "의적",
+   "hanja": "義寂",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "의상의 제자 열 대덕의 한 사람",
+   "sources": [
+    "삼국유사 권4"
+   ],
+   "people": [
+    "north_south:hn291"
+   ]
+  },
+  {
+   "id": "silla_683",
+   "name": "경흥",
+   "hanja": "憬興",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "웅천주 출신 승려. 문무왕의 유언으로 신문왕 때 국로가 되었고 많은 경전 주석을 남겼다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn292"
+   ]
+  },
+  {
+   "id": "silla_684",
+   "name": "욱면",
+   "hanja": "郁面",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 755,
+   "role": "아간 귀진의 여종. 손바닥을 꿰어 가며 염불해 지붕을 뚫고 극락으로 갔다고 한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn293"
+   ]
+  },
+  {
+   "id": "silla_685",
+   "name": "귀진",
+   "hanja": "貴珍",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 755,
+   "role": "아간. 염불한 여종 욱면의 주인으로, 뒤에 집을 내놓아 절을 삼았다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn294"
+   ]
+  },
+  {
+   "id": "silla_686",
+   "name": "회경",
+   "hanja": "懷鏡",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 808,
+   "role": "승려. 욱면이 살던 절을 고쳐 지었다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn295"
+   ]
+  },
+  {
+   "id": "silla_687",
+   "name": "선율",
+   "hanja": "善律",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 750,
+   "role": "망덕사의 승려. 반야경을 만들다 죽어 저승에 갔다가 돌아왔다고 한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn296"
+   ]
+  },
+  {
+   "id": "silla_688",
+   "name": "김현",
+   "hanja": "金現",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "화랑",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn297"
+   ]
+  },
+  {
+   "id": "silla_689",
+   "name": "정수",
+   "hanja": "正秀",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 805,
+   "role": "황룡사의 승려. 눈 내린 밤 얼어 죽어 가던 여성과 아기에게 옷을 벗어 주어 국사가 되었다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn298"
+   ]
+  },
+  {
+   "id": "silla_690",
+   "name": "연회",
+   "hanja": "緣會",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "영취산에 숨어 살던 고승. 원성왕이 불러 국사로 삼았다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn299"
+   ]
+  },
+  {
+   "id": "silla_691",
+   "name": "영재",
+   "hanja": "永才",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "승려. 향가를 잘 지었고, 지리산으로 가다 만난 도적 60여 명을 노래로 감화했다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn300"
+   ]
+  },
+  {
+   "id": "silla_692",
+   "name": "영여",
+   "hanja": "迎如",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 750,
+   "role": "실제사의 승려. 경덕왕이 궁으로 불러 공양했고 국사로 추봉되었다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn301"
+   ]
+  },
+  {
+   "id": "silla_693",
+   "name": "경조",
+   "hanja": "大城母",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 720,
+   "role": "모량리의 가난한 여성. 김대성의 전생 어머니로, 이생의 어머니와 함께 모셔졌다고 한다",
+   "sources": [
+    "삼국유사 권5"
+   ],
+   "people": [
+    "north_south:hn302"
+   ]
+  },
+  {
+   "id": "silla_694",
+   "name": "희명",
+   "hanja": "希明",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 750,
+   "role": "한기리의 여성. 눈먼 아이를 위해 분황사 천수관음 앞에서 도천수관음가를 부르게 해 눈을 뜨게 했다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn304"
+   ]
+  },
+  {
+   "id": "silla_695",
+   "name": "노힐부득",
+   "hanja": "努肹夫得",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 709,
+   "role": "백월산의 수도자. 해산하러 온 여인을 도와 미륵이 되었다고 한다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn305"
+   ]
+  },
+  {
+   "id": "silla_696",
+   "name": "달달박박",
+   "hanja": "怛怛朴朴",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 709,
+   "role": "백월산의 수도자. 노힐부득과 함께 수도해 아미타가 되었다고 한다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn306"
+   ]
+  },
+  {
+   "id": "silla_697",
+   "name": "월장",
+   "hanja": "月藏",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 680,
+   "role": "노힐부득의 아버지",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn307"
+   ]
+  },
+  {
+   "id": "silla_698",
+   "name": "수범",
+   "hanja": "修梵",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 680,
+   "role": "달달박박의 아버지",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn308"
+   ]
+  },
+  {
+   "id": "silla_699",
+   "name": "보천",
+   "hanja": "寶川",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "신문왕의 아들로 전하는 왕자. 오대산에 들어가 평생 수도했다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn309"
+   ]
+  },
+  {
+   "id": "silla_700",
+   "name": "조신",
+   "hanja": "調信",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 850,
+   "role": "세규사의 승려. 태수의 딸을 사모하다 꿈속에서 한평생의 괴로움을 겪고 깨달았다고 한다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn310"
+   ]
+  },
+  {
+   "id": "silla_701",
+   "name": "신효",
+   "hanja": "信孝",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 700,
+   "role": "공주 출신의 거사. 고기를 드시는 어머니를 위해 제 살을 베어 드렸고, 오대산 월정사 터에 살았다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn311"
+   ]
+  },
+  {
+   "id": "silla_702",
+   "name": "신의",
+   "hanja": "信義",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 850,
+   "role": "범일의 제자. 오대산 월정사 터에 암자를 지었다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn312"
+   ]
+  },
+  {
+   "id": "silla_703",
+   "name": "유연",
+   "hanja": "有緣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 900,
+   "role": "수다사의 장로. 오대산 월정사를 다시 일으켰다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn313"
+   ]
+  },
+  {
+   "id": "silla_704",
+   "name": "준영랑",
+   "hanja": "俊永郞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 690,
+   "role": "화랑. 안상이 그의 낭도였다",
+   "sources": [
+    "삼국유사 권3"
+   ],
+   "people": [
+    "north_south:hn314"
+   ]
+  },
+  {
+   "id": "silla_705",
+   "name": "요원랑",
+   "hanja": "邀元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 870,
+   "role": "화랑. 경문왕 때 금란을 유람하며 왕을 도와 나라를 다스릴 뜻을 노래에 담았다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn315"
+   ]
+  },
+  {
+   "id": "silla_706",
+   "name": "예흔랑",
+   "hanja": "譽昕",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 870,
+   "role": "화랑. 요원랑 등과 함께 금란을 유람했다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn316"
+   ]
+  },
+  {
+   "id": "silla_707",
+   "name": "계원",
+   "hanja": "桂元",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 870,
+   "role": "화랑. 요원랑 등과 함께 금란을 유람했다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn317"
+   ]
+  },
+  {
+   "id": "silla_708",
+   "name": "숙종랑",
+   "hanja": "叔宗",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 870,
+   "role": "화랑. 요원랑 등과 함께 금란을 유람했다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn318"
+   ]
+  },
+  {
+   "id": "silla_709",
+   "name": "범교",
+   "hanja": "範敎",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 860,
+   "role": "화랑 응렴의 낭도 가운데 우두머리. 헌안왕의 맏공주와 혼인하라고 권해 응렴이 왕위에 오르게 했다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn319"
+   ]
+  },
+  {
+   "id": "silla_710",
+   "name": "부호부인",
+   "hanja": "鳧好夫人",
+   "gender": "f",
+   "country": "silla",
+   "surname": null,
+   "year": 888,
+   "role": "진성여왕의 유모이자 위홍의 부인. 총신들과 함께 권세를 부렸다고 한다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn320"
+   ]
+  },
+  {
+   "id": "silla_711",
+   "name": "양패",
+   "hanja": "良貝",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 890,
+   "role": "아찬. 진성여왕의 막내아들로 전하며, 거타지와 함께 당나라에 사신으로 갔다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn321"
+   ]
+  },
+  {
+   "id": "silla_712",
+   "name": "거타지",
+   "hanja": "居陀知",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 890,
+   "role": "활 잘 쏘는 군사",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn322"
+   ]
+  },
+  {
+   "id": "silla_713",
+   "name": "여삼",
+   "hanja": "餘三",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 780,
+   "role": "아찬. 원성왕의 꿈을 풀이해 왕위에 오를 것을 알려 주었다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn323"
+   ]
+  },
+  {
+   "id": "silla_714",
+   "name": "묘정",
+   "hanja": "妙正",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 790,
+   "role": "사미승. 금광정의 자라에게 구슬을 얻어 사랑받았다는 이야기가 전한다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn324"
+   ]
+  },
+  {
+   "id": "silla_715",
+   "name": "원진",
+   "hanja": "元眞",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 722,
+   "role": "각간. 성덕왕 때 모화군에 관문을 쌓는 일을 맡았다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn325"
+   ]
+  },
+  {
+   "id": "silla_716",
+   "name": "익선",
+   "hanja": "益宣",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 695,
+   "role": "모량부의 아간. 죽지랑의 낭도 득오를 마음대로 부리다 온 고을이 벌을 받게 했다",
+   "sources": [
+    "삼국유사 권2"
+   ],
+   "people": [
+    "north_south:hn327"
+   ]
+  },
+  {
+   "id": "silla_717",
+   "name": "연식",
+   "hanja": "連式",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 927,
+   "role": "927년 고려에 구원을 청하러 간 신라 사신",
+   "sources": [
+    "고려사 권1"
+   ],
+   "people": [
+    "north_south:hn488"
+   ]
+  },
+  {
+   "id": "silla_718",
+   "name": "겸용",
+   "hanja": "謙用",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 931,
+   "role": "태수. 931년 고려에 가서 왕건에게 만나기를 청했다",
+   "sources": [
+    "고려사 권2"
+   ],
+   "people": [
+    "north_south:hn507"
+   ]
+  },
+  {
+   "id": "silla_719",
+   "name": "예문",
+   "hanja": "禮文",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 931,
+   "role": "잡간. 931년 왕건이 신라 왕도를 찾았을 때 선물을 받은 신하",
+   "sources": [
+    "고려사 권2"
+   ],
+   "people": [
+    "north_south:hn508"
+   ]
+  },
+  {
+   "id": "silla_720",
+   "name": "책궁",
+   "hanja": "策宮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 931,
+   "role": "파진찬. 931년 왕건이 신라 왕도를 찾았을 때 선물을 받은 신하",
+   "sources": [
+    "고려사 권2"
+   ],
+   "people": [
+    "north_south:hn509"
+   ]
+  },
+  {
+   "id": "silla_721",
+   "name": "김필덕",
+   "hanja": "金弼德",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 697,
+   "role": "일길찬. 697년 일본에 사신으로 갔다",
+   "sources": [
+    "속일본기 권1"
+   ],
+   "people": [
+    "north_south:hn574"
+   ]
+  },
+  {
+   "id": "silla_722",
+   "name": "김임상",
+   "hanja": "金任想",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 697,
+   "role": "나마. 697년 부사로 일본에 갔다",
+   "sources": [
+    "속일본기 권1"
+   ],
+   "people": [
+    "north_south:hn575"
+   ]
+  },
+  {
+   "id": "silla_723",
+   "name": "김소모",
+   "hanja": "金所毛",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 700,
+   "role": "살찬. 700년 일본에 왕모의 상을 알리러 갔다가 이듬해 그곳에서 죽었다",
+   "sources": [
+    "속일본기 권1",
+    "속일본기 권2"
+   ],
+   "people": [
+    "north_south:hn576"
+   ]
+  },
+  {
+   "id": "silla_724",
+   "name": "김순경",
+   "hanja": "金順慶",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 700,
+   "role": "급찬. 700년 김소모와 함께 일본에 갔다",
+   "sources": [
+    "속일본기 권2"
+   ],
+   "people": [
+    "north_south:hn577"
+   ]
+  },
+  {
+   "id": "silla_725",
+   "name": "김복호",
+   "hanja": "金福護",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 703,
+   "role": "살찬. 703년 일본에 효소왕의 죽음을 알렸다",
+   "sources": [
+    "속일본기 권3"
+   ],
+   "people": [
+    "north_south:hn578"
+   ]
+  },
+  {
+   "id": "silla_726",
+   "name": "김효원",
+   "hanja": "金孝元",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 703,
+   "role": "급찬. 703년 김복호와 함께 일본에 갔다",
+   "sources": [
+    "속일본기 권3"
+   ],
+   "people": [
+    "north_south:hn579"
+   ]
+  },
+  {
+   "id": "silla_727",
+   "name": "김유길",
+   "hanja": "金儒吉",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 705,
+   "role": "일길찬. 705년 일본에 사신으로 가 이듬해 정월 조회에 참석했다",
+   "sources": [
+    "속일본기 권3"
+   ],
+   "people": [
+    "north_south:hn580"
+   ]
+  },
+  {
+   "id": "silla_728",
+   "name": "김금고",
+   "hanja": "金今古",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 705,
+   "role": "살찬. 705년 김유길과 함께 일본에 갔다",
+   "sources": [
+    "속일본기 권3"
+   ],
+   "people": [
+    "north_south:hn581"
+   ]
+  },
+  {
+   "id": "silla_729",
+   "name": "김신복",
+   "hanja": "金信福",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 709,
+   "role": "709년 일본에 사신으로 가 우대신 후지와라노 후히토를 만났다",
+   "sources": [
+    "속일본기 권4"
+   ],
+   "people": [
+    "north_south:hn582"
+   ]
+  },
+  {
+   "id": "silla_730",
+   "name": "김원정",
+   "hanja": "金元靜",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 714,
+   "role": "중아찬. 714년 일본에 사신으로 갔다",
+   "sources": [
+    "속일본기 권6"
+   ],
+   "people": [
+    "north_south:hn583"
+   ]
+  },
+  {
+   "id": "silla_731",
+   "name": "김장언",
+   "hanja": "金長言",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 719,
+   "role": "급찬. 719년 일본에 사신으로 갔다",
+   "sources": [
+    "속일본기 권8"
+   ],
+   "people": [
+    "north_south:hn584"
+   ]
+  },
+  {
+   "id": "silla_732",
+   "name": "김건안",
+   "hanja": "金乾安",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 721,
+   "role": "일길찬. 721년 일본에 사신으로 갔으나 천황의 어머니가 죽어 돌아왔다",
+   "sources": [
+    "속일본기 권8"
+   ],
+   "people": [
+    "north_south:hn585"
+   ]
+  },
+  {
+   "id": "silla_733",
+   "name": "김필",
+   "hanja": "金弼",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 721,
+   "role": "살찬. 721년 김건안과 함께 일본에 갔다",
+   "sources": [
+    "속일본기 권8"
+   ],
+   "people": [
+    "north_south:hn586"
+   ]
+  },
+  {
+   "id": "silla_734",
+   "name": "김정숙",
+   "hanja": "金貞宿",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 723,
+   "role": "한나마. 723년 일본에 사신으로 갔다",
+   "sources": [
+    "속일본기 권9"
+   ],
+   "people": [
+    "north_south:hn587"
+   ]
+  },
+  {
+   "id": "silla_735",
+   "name": "석양절",
+   "hanja": "昔楊節",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 723,
+   "role": "한나마. 723년 부사로 일본에 갔다",
+   "sources": [
+    "속일본기 권9"
+   ],
+   "people": [
+    "north_south:hn588"
+   ]
+  },
+  {
+   "id": "silla_736",
+   "name": "김조근",
+   "hanja": "金造近",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 726,
+   "role": "살찬. 726년 일본에 사신으로 갔다",
+   "sources": [
+    "속일본기 권9"
+   ],
+   "people": [
+    "north_south:hn589"
+   ]
+  },
+  {
+   "id": "silla_737",
+   "name": "김주훈",
+   "hanja": "金奏勳",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 726,
+   "role": "대나마. 726년 부사로 일본에 갔다",
+   "sources": [
+    "속일본기 권9"
+   ],
+   "people": [
+    "north_south:hn590"
+   ]
+  },
+  {
+   "id": "silla_738",
+   "name": "김상정",
+   "hanja": "金相貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 734,
+   "role": "급벌찬. 735년 일본에서 신라를 왕성국이라 불렀다가 돌려보내졌다",
+   "sources": [
+    "속일본기 권11",
+    "속일본기 권12"
+   ],
+   "people": [
+    "north_south:hn592"
+   ]
+  },
+  {
+   "id": "silla_739",
+   "name": "김상순",
+   "hanja": "金想純",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 738,
+   "role": "급찬. 738년 일본에 갔으나 다자이후에서 돌려보내졌다",
+   "sources": [
+    "속일본기 권13"
+   ],
+   "people": [
+    "north_south:hn593"
+   ]
+  },
+  {
+   "id": "silla_740",
+   "name": "김흠영",
+   "hanja": "金欽英",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 742,
+   "role": "사찬. 742년 일본에 갔으나 수도가 완성되지 않아 다자이후에서 돌려보내졌다",
+   "sources": [
+    "속일본기 권14"
+   ],
+   "people": [
+    "north_south:hn594"
+   ]
+  },
+  {
+   "id": "silla_741",
+   "name": "김서정",
+   "hanja": "金序貞",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 743,
+   "role": "살찬. 743년 일본에 갔으나 물건의 이름을 바꾸어 적었다는 이유로 돌려보내졌다",
+   "sources": [
+    "속일본기 권15"
+   ],
+   "people": [
+    "north_south:hn595"
+   ]
+  },
+  {
+   "id": "silla_742",
+   "name": "김훤",
+   "hanja": "金暄",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 752,
+   "role": "752년 김태렴과 함께 일본에 간 공조사",
+   "sources": [
+    "속일본기 권18"
+   ],
+   "people": [
+    "north_south:hn597"
+   ]
+  },
+  {
+   "id": "silla_743",
+   "name": "김필언",
+   "hanja": "金弼言",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 752,
+   "role": "752년 왕자 김태렴을 배웅해 일본에 간 사신",
+   "sources": [
+    "속일본기 권18"
+   ],
+   "people": [
+    "north_south:hn598"
+   ]
+  },
+  {
+   "id": "silla_744",
+   "name": "김재백",
+   "hanja": "金才伯",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 764,
+   "role": "대나마. 764년 일본에 가서 승려 계융의 행방을 물었다",
+   "sources": [
+    "속일본기 권25"
+   ],
+   "people": [
+    "north_south:hn601"
+   ]
+  },
+  {
+   "id": "silla_745",
+   "name": "김초정",
+   "hanja": "金初正",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 769,
+   "role": "급찬. 769년 187명을 이끌고 일본에 가 당나라에 있는 후지와라노 기요카와의 편지를 전했다",
+   "sources": [
+    "속일본기 권30"
+   ],
+   "people": [
+    "north_south:hn602"
+   ]
+  },
+  {
+   "id": "silla_746",
+   "name": "김난손",
+   "hanja": "金蘭蓀",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 779,
+   "role": "살찬. 779년 일본에 사신으로 가 이듬해 정월 조회에 참석했다",
+   "sources": [
+    "속일본기 권35"
+   ],
+   "people": [
+    "north_south:hn604"
+   ]
+  },
+  {
+   "id": "silla_747",
+   "name": "김정락",
+   "hanja": "金貞樂",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 779,
+   "role": "대나마. 779년 김난손과 함께 일본에 갔다",
+   "sources": [
+    "속일본기 권36"
+   ],
+   "people": [
+    "north_south:hn605"
+   ]
+  },
+  {
+   "id": "silla_748",
+   "name": "김소충",
+   "hanja": "金蘇忠",
+   "gender": "m",
+   "country": "silla",
+   "surname": "silla.kim",
+   "year": 779,
+   "role": "한나마. 779년 김난손과 함께 일본에 갔다",
+   "sources": [
+    "속일본기 권36"
+   ],
+   "people": [
+    "north_south:hn606"
+   ]
+  },
+  {
+   "id": "silla_749",
+   "name": "김면",
+   "hanja": "金沔",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 812,
+   "role": "당나라에서 숙위하던 볼모. 812년 헌덕왕 책봉사의 부사가 되어 돌아왔다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn669"
+   ]
+  },
+  {
+   "id": "silla_750",
+   "name": "김영",
+   "hanja": "金榮",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 734,
+   "role": "하정부사로 당나라에 갔다가 735년에 죽어 광록소경에 추증되었다",
+   "sources": [
+    "책부원구"
+   ],
+   "people": [
+    "north_south:hn670"
+   ]
+  },
+  {
+   "id": "silla_751",
+   "name": "김원",
+   "hanja": "金薳",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 884,
+   "role": "무주 곤미현령. 보림사 보조선사탑비의 앞부분 글씨를 썼다",
+   "sources": [
+    "보림사 보조선사창성탑비"
+   ],
+   "people": [
+    "north_south:hn689"
+   ]
+  },
+  {
+   "id": "silla_752",
+   "name": "김영",
+   "hanja": "金穎",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 884,
+   "role": "당나라에 사신으로 다녀온 학자. 보림사 보조선사탑비의 글을 지었다",
+   "sources": [
+    "보림사 보조선사창성탑비"
+   ],
+   "people": [
+    "north_south:hn690"
+   ]
+  },
+  {
+   "id": "silla_753",
+   "name": "도의",
+   "hanja": "道義",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 821,
+   "role": "가지산문의 시조. 821년 당나라에서 돌아와 남종선을 처음 전했으나 받아들여지지 않아 설악산에 숨었다",
+   "sources": [
+    "봉암사 지증대사탑비"
+   ],
+   "people": [
+    "north_south:hn697"
+   ]
+  },
+  {
+   "id": "silla_754",
+   "name": "염거",
+   "hanja": "廉居",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 830,
+   "role": "도의의 제자. 설악산 억성사에서 선을 전했다",
+   "sources": [
+    "흥법사 염거화상탑지"
+   ],
+   "people": [
+    "north_south:hn698"
+   ]
+  },
+  {
+   "id": "silla_755",
+   "name": "체징",
+   "hanja": "體澄",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 840,
+   "role": "가지산문을 세운 보조선사. 보림사를 열었다",
+   "sources": [
+    "보림사 보조선사창성탑비"
+   ],
+   "people": [
+    "north_south:hn699"
+   ]
+  },
+  {
+   "id": "silla_756",
+   "name": "혜소",
+   "hanja": "慧昭",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 830,
+   "role": "쌍계사를 연 진감선사. 불교 음악인 범패를 널리 가르쳤다",
+   "sources": [
+    "쌍계사 진감선사탑비"
+   ],
+   "people": [
+    "north_south:hn700"
+   ]
+  },
+  {
+   "id": "silla_757",
+   "name": "현욱",
+   "hanja": "玄昱",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 837,
+   "role": "봉림산문의 시조. 네 왕의 스승으로 대우받았다",
+   "sources": [
+    "조당집"
+   ],
+   "people": [
+    "north_south:hn701"
+   ]
+  },
+  {
+   "id": "silla_758",
+   "name": "혜철",
+   "hanja": "惠哲",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 839,
+   "role": "동리산문을 연 적인선사. 태안사에서 도선 등을 가르쳤다",
+   "sources": [
+    "태안사 적인선사탑비"
+   ],
+   "people": [
+    "north_south:hn702"
+   ]
+  },
+  {
+   "id": "silla_759",
+   "name": "도윤",
+   "hanja": "道允",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 847,
+   "role": "사자산문의 시조 철감선사. 쌍봉사에 살았다",
+   "sources": [
+    "조당집"
+   ],
+   "people": [
+    "north_south:hn703"
+   ]
+  },
+  {
+   "id": "silla_760",
+   "name": "절중",
+   "hanja": "折中",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 880,
+   "role": "사자산문을 일으킨 징효대사. 흥녕사에서 선을 펼쳤다",
+   "sources": [
+    "흥녕사 징효대사탑비"
+   ],
+   "people": [
+    "north_south:hn704"
+   ]
+  },
+  {
+   "id": "silla_761",
+   "name": "도헌",
+   "hanja": "道憲",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 864,
+   "role": "희양산문을 연 지증대사. 봉암사를 세웠다",
+   "sources": [
+    "봉암사 지증대사탑비"
+   ],
+   "people": [
+    "north_south:hn705"
+   ]
+  },
+  {
+   "id": "silla_762",
+   "name": "심희",
+   "hanja": "審希",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 900,
+   "role": "봉림산문을 연 진경대사. 김해의 호족들이 후원했다",
+   "sources": [
+    "봉림사 진경대사탑비"
+   ],
+   "people": [
+    "north_south:hn706"
+   ]
+  },
+  {
+   "id": "silla_763",
+   "name": "수철",
+   "hanja": "秀澈",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 870,
+   "role": "홍척의 제자로 실상산문을 이은 승려",
+   "sources": [
+    "실상사 수철화상탑비"
+   ],
+   "people": [
+    "north_south:hn707"
+   ]
+  },
+  {
+   "id": "silla_764",
+   "name": "행적",
+   "hanja": "行寂",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 900,
+   "role": "범일의 제자 낭공대사. 효공왕과 신덕왕의 스승이 되었다",
+   "sources": [
+    "태자사 낭공대사탑비"
+   ],
+   "people": [
+    "north_south:hn708"
+   ]
+  },
+  {
+   "id": "silla_765",
+   "name": "개청",
+   "hanja": "開淸",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 900,
+   "role": "범일의 제자 낭원대사. 명주 보현산사에서 선을 펼쳤다",
+   "sources": [
+    "보현사 낭원대사탑비"
+   ],
+   "people": [
+    "north_south:hn709"
+   ]
+  },
+  {
+   "id": "silla_766",
+   "name": "무상",
+   "hanja": "無相",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 728,
+   "role": "신라 왕자 출신으로 전하는 승려. 당나라 성도에서 정중종을 열어 이름을 떨쳤다",
+   "sources": [
+    "송고승전"
+   ],
+   "people": [
+    "north_south:hn715"
+   ]
+  },
+  {
+   "id": "silla_767",
+   "name": "김교각",
+   "hanja": "地藏",
+   "gender": "m",
+   "country": "silla",
+   "surname": null,
+   "year": 720,
+   "role": "신라 왕족 출신으로 전하는 승려. 당나라 구화산에서 수도해 지장보살의 화신으로 존경받았다",
+   "sources": [
+    "송고승전"
+   ],
+   "people": [
+    "north_south:hn716"
+   ]
   }
  ]
 }
