@@ -18,11 +18,7 @@ static func run(game, f: String) -> void:
 	var attacks = 0
 	var max_attacks = 1
 	# 재야 인물 등용
-	for c in game.cities_of(f):
-		for g in game.free_in(c["id"]):
-			if randf() < 0.35:
-				g["st"] = "act"; g["f"] = f; g["loy"] = 70
-				game.add_log("%s이(가) %s에 등용되었다." % [g["name"], F["name"]])
+	Talent.ai_hire(game, f)
 	var mine: Array = game.cities_of(f)
 	mine.shuffle()
 	for c in mine:

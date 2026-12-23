@@ -893,6 +893,10 @@ func _refresh_side() -> void:
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
+	_cmd("수소문\n금 %d" % Talent.SEEK_COST, can and F["gold"] >= Talent.SEEK_COST, _on_seek, "hire", "가까운 다른 성에 있는 재야를 찾아 이 성으로 부른다")
+	if Talent.eligible(Game):
+		var tw: int = Talent.wait(Game)
+		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "hire", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
 
 
 ## 옆 패널의 인물 카드. 사람이 많으면 앞의 몇 명만 보이고 나머지는 성 안 사람들 화면에서 본다. 카드를 누르면 그 사람을 연다.
@@ -1118,6 +1122,14 @@ func _hero_panel() -> void:
 		side_box.add_child(_party_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
+	if Talent.eligible(Game):
+		var ab = Button.new()
+		var tw: int = Talent.wait(Game)
+		ab.text = "왕에게 인재를 청한다" + ("" if tw == 0 else " · %d계절 뒤" % tw)
+		ab.tooltip_text = "%s에서 일할 사람을 보내 달라고 청한다. 계절의 할 일 횟수는 쓰지 않는다" % where
+		ab.disabled = busy or tw > 0
+		ab.pressed.connect(_on_ask_talent)
+		side_box.add_child(ab)
 	var tb = Button.new()
 	tb.text = "관직표 보기"
 	tb.add_theme_font_size_override("font_size", 13)
@@ -1646,6 +1658,38 @@ func _on_hire() -> void:
 	if i >= 0:
 		var msg = Game.cmd_hire(c, fr[i]["id"])
 		_do(msg, "hire" if fr[i]["st"] == "act" else "deny")
+
+
+## 수소문: 가까운 성의 재야를 골라 이 성으로 부른다.
+func _on_seek() -> void:
+	var c: Dictionary = Game.cities[selected]
+	var found: Array = Talent.seekable(Game, c)
+	if found.is_empty():
+		await _message("재야 수소문", "지금은 가까운 성에 재야 인물이 없습니다. 재야는 계절마다 성 사이를 떠도니 나중에 다시 알아볼 수 있습니다.")
+		return
+	var i = await _pick_list("재야 수소문", "누구를 %s에 부를까요? 금 %d과 명령 하나를 씁니다. 부름에 응해 온 사람은 한 해쯤 머물고, 등용은 따로 해야 합니다." % [c["name"], Talent.SEEK_COST],
+		found.map(func(x):
+			var g: Dictionary = x["g"]
+			return "%s (%d%%) · %s에 있음 · 통%d 무%d 지%d 정%d 매%d" % ([g["name"], x["p"], Game.cities[g["c"]]["name"]] + g["s"])))
+	if i >= 0:
+		var gid: String = found[i]["g"]["id"]
+		var msg := Talent.cmd_seek(Game, c, gid)
+		_do(msg, "hire" if Game.people[gid]["c"] == c["id"] else "deny")
+
+
+## 성주가 왕에게 인재를 청한다.
+func _on_ask_talent() -> void:
+	var ks: Array = Talent.KINDS.keys()
+	var c: Dictionary = Game.cities[Game.people[Game.hero]["c"]]
+	var i = await _pick_list("왕에게 인재를 청한다", "%s에는 지금 주인공 말고 %d명이 있습니다. 사람이 모자란 성일수록, 공적이 높고 왕과 가까울수록 잘 들어줍니다. 누구를 보낼지는 왕이 고릅니다." % [c["name"], Talent.weigh(Game, ks[0])["others"]],
+		ks.map(func(k):
+			var w: Dictionary = Talent.weigh(Game, k)
+			return "%s · %s · %s" % [Talent.KINDS[k][0], Talent.KINDS[k][1], "들어줄 가망 %d%% (보낼 만한 사람 %d명)" % [w["sum"], w["spare"]] if w["spare"] > 0 else "보낼 만한 사람이 없음"]))
+	if i < 0:
+		return
+	Sfx.play("page")
+	await _message("왕의 대답", Talent.ask(Game, ks[i]))
+	_refresh()
 
 
 func _attack_dialog(src_id: String, tgt_id: String) -> void:
