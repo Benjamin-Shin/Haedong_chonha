@@ -9,7 +9,7 @@
 
 왕은 누구에게나 "그대", "~하라"로 말하고 자신을 "과인"이라 한다. 왕의 부름 글(`court.gd`)도 같은 말투다.
 
-때: `cold`(꺼림) `new`(서먹함) `known` `close` `devoted` `sour`(충성 60 미만) `gift` `order_ok` `order_bad` `learn` `recommend` `hire_yes` `hire_no`.
+때: `cold`(꺼림) `new`(서먹함) `known` `close` `devoted` `sour`(충성 60 미만) `gift` `order_ok` `order_bad` `learn` `recommend` `hire_yes` `hire_no` `party_yes` `party_no` `party_take` `swayed`(이간질에 흔들림) `caught`(계략을 들켰을 때).
 임금 앞에서는 `sour` 대신 `sour_king`을 쓴다.
 
 개인마다 다른 말투를 더할 때는 `speech.json`에 새 갈래를 넣고 `Speech.kinds()`가 그 갈래를 맨 앞에 돌려주게 한다.

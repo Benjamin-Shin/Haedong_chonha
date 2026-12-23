@@ -52,6 +52,7 @@ func _run() -> void:
 		if c is AcceptDialog and c.visible:
 			c.hide()
 	# 사람이 가장 많은 경우: 조선 전체 인물의 도읍에서, 벼슬이 낮은 사람
+	main.selected = ""
 	Game.new_game("joseon", "joseon")
 	Game.t = (1590 - Game.start_year) * 4
 	Game._yearly()
@@ -104,6 +105,37 @@ func _run() -> void:
 			c.hide()
 	main._on_party()
 	await _snap("user://shot_party.png")
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
+	# 계략 고르기와 상대의 계략
+	var S = load("res://scripts/core/scheme.gd")
+	Game.people[boss]["gold"] = 600
+	var foe: String = load("res://scripts/core/party.gd").parties(Game, "joseon").filter(func(p): return p["lead"] != boss)[0]["lead"]
+	Game.people[foe]["probed_t"] = Game.t
+	main._on_party()
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			for b in c.find_children("*", "Button", true, false):
+				if b.text == "계략을 쓴다":
+					b.pressed.emit()
+					break
+	await _snap("user://shot_scheme_pick.png")
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
+	S.start(Game, "rift", foe)
+	Game.plot["known"] = true
+	main._plot_dialog()
+	await _snap("user://shot_scheme_plot.png")
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
+	for i in 5:
+		await process_frame
+	for c in main.ui.get_children():
+		if c is AcceptDialog and c.visible:
+			c.hide()
 	Game.hero = was
 	# 왕과 이야기한다
 	for c in main.ui.get_children():
