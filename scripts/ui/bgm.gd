@@ -1,0 +1,279 @@
+extends Node
+## 배경 음악 (자동 로드 `Bgm`). assets/music/ 에 넣은 곡을 파일 이름으로 알아본다. 약속은 docs/music.md.
+##   김_1.ogg 성씨 곡 · 김_경주_1.ogg 본관 곡 · 공통_1.ogg · 시작_1.ogg · 전투_1.ogg
+## 가문 모드는 주인공, 나라 모드는 왕의 성씨 곡을 번호 순서로 번갈아 튼다. 곡이 하나도 없으면 조용하다.
+
+const DIR := "res://assets/music/"
+const EXTS := ["ogg", "mp3", "wav"]
+const COMMON := "공통"
+const TITLE := "시작"
+const BATTLE := "전투"
+const FADE := 2.0              # 곡이 바뀔 때 겹치는 초
+const DEFAULT_VOLUME := 0.6
+
+var dir := DIR                 # 시험에서 바꾼다
+var songs: Dictionary = {}     # "김" 또는 "김_경주" → [{n, path, label}] (번호 순서)
+var strange: Array = []        # 성씨를 알아볼 수 없는 파일 이름
+var volume := DEFAULT_VOLUME
+var muted := false
+var key := ""                  # 지금 트는 묶음
+var now := ""                  # 지금 나오는 곡 이름
+
+var _scene := ""               # "" | "title" | "game" | "battle"
+var _asked := false
+var _players: Array[AudioStreamPlayer] = []
+var _fades: Array = [null, null]
+var _cur := 0
+var _memory: Dictionary = {}   # 묶음 → [곡 번호, 멈춘 자리]. 전투가 끝나면 듣던 곳부터 잇는다
+var _idx := 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for i in 2:
+		var p = AudioStreamPlayer.new()
+		p.bus = Sfx.BUS_MUSIC
+		add_child(p)
+		p.finished.connect(_on_finished.bind(i))
+		_players.append(p)
+	var cf = ConfigFile.new()
+	if cf.load(Sfx.SETTINGS) == OK:
+		volume = clampf(float(cf.get_value("sound", "music", DEFAULT_VOLUME)), 0.0, 1.0)
+		muted = bool(cf.get_value("sound", "music_muted", false))
+	_apply()
+	scan()
+	Game.changed.connect(refresh)
+
+
+# ───────────── 곡 찾기 ─────────────
+func scan() -> void:
+	songs.clear()
+	strange.clear()
+	var names := {}
+	# 내보낸 게임에는 원본 이름이 폴더에 없으므로 ResourceLoader로 찾고, 편집기가 아직 가져오지 않은 파일은 폴더에서 찾는다
+	for f in ResourceLoader.list_directory(dir):
+		names[f] = true
+	if DirAccess.dir_exists_absolute(dir):
+		for f in DirAccess.get_files_at(dir):
+			names[f] = true
+	var known := {COMMON: true, TITLE: true, BATTLE: true}
+	for s in GameData.surnames:
+		known[s["surname"]] = true
+	for f in names:
+		if not f.get_extension().to_lower() in EXTS:
+			continue
+		var p = parse(f)
+		if p.is_empty():
+			strange.append(f)
+			continue
+		if not known.has(p["key"].get_slice("_", 0)):
+			strange.append(f)     # 외국 성씨일 수도 있으니 쓰기는 한다
+		if not songs.has(p["key"]):
+			songs[p["key"]] = []
+		songs[p["key"]].append({"n": p["n"], "path": dir.path_join(f), "label": compose(f.get_basename())})
+	for k in songs:
+		songs[k].sort_custom(func(a, b): return a["n"] < b["n"] or (a["n"] == b["n"] and a["label"] < b["label"]))
+
+
+## "김_경주_1.ogg" → {key: "김_경주", n: 1}. 번호가 없으면 1번으로 본다. 알아볼 수 없으면 빈 사전.
+static func parse(file: String) -> Dictionary:
+	var parts: Array = Array(compose(file.get_basename()).split("_")).map(func(x): return x.strip_edges())
+	var n := 1
+	if parts.size() > 1 and parts.back().is_valid_int():
+		n = int(parts.pop_back())
+	if parts.size() > 2 or parts.has("") or parts[0].is_valid_int():
+		return {}
+	return {"key": "_".join(parts), "n": n}
+
+
+## 맥에서 만든 파일 이름은 한글이 자모로 풀려 있기도 하다. 완성된 글자로 모은다.
+static func compose(s: String) -> String:
+	var out := ""
+	var i := 0
+	while i < s.length():
+		var l = s.unicode_at(i) - 0x1100
+		var v = s.unicode_at(i + 1) - 0x1161 if i + 1 < s.length() else -1
+		if l >= 0 and l < 19 and v >= 0 and v < 21:
+			var t = s.unicode_at(i + 2) - 0x11A7 if i + 2 < s.length() else 0
+			var has_t = t > 0 and t < 28
+			out += String.chr(0xAC00 + (l * 21 + v) * 28 + (t if has_t else 0))
+			i += 3 if has_t else 2
+		else:
+			out += s[i]
+			i += 1
+	return out
+
+
+## 이 가문의 곡을 찾을 이름들: 본관 곡이 먼저, 그다음 성씨 곡.
+func clan_keys(clan) -> Array:
+	var c: Dictionary = GameData.clans.get(clan, {}) if clan != null else {}
+	var sur: String = c.get("surname", "").strip_edges()
+	if sur == "":
+		return []
+	var bons: Array = []
+	# 가문 이름의 앞말: "경주 김씨" → 경주. 새로 세운 가문은 고향 성 이름이다
+	var words: PackedStringArray = str(c["name"]).split(" ")
+	if words.size() > 1 and words[1].begins_with(sur + "씨"):
+		bons.append(words[0])
+	for s in GameData.surnames:
+		if s.get("bon") != null and s["surname"] == sur and clan in s.get("clans", {}).values():
+			# "경원(인주)"처럼 옛 이름이 함께 적힌 본관은 둘 다 된다
+			for b in s["bon"].replace(")", "").split("("):
+				bons.append(b)
+	var out: Array = []
+	for b in bons:
+		if not (sur + "_" + b) in out:
+			out.append(sur + "_" + b)
+	out.append(sur)
+	return out
+
+
+## 지금 장면에서 틀 묶음. 없으면 "".
+func wanted() -> String:
+	var keys: Array = []
+	if _scene == "title":
+		keys = [TITLE]
+	elif _scene in ["game", "battle"]:
+		if _scene == "battle":
+			keys.append(BATTLE)
+		var who: String = Game.hero if Game.mode != "nation" else Game.facs.get(Game.player, {}).get("ruler", "")
+		keys.append_array(clan_keys(Game.people.get(who, {}).get("clan")))
+	else:
+		return ""
+	keys.append(COMMON)
+	for k in keys:
+		if songs.has(k):
+			return k
+	return ""
+
+
+# ───────────── 틀기 ─────────────
+## 장면이 바뀔 때 화면 코드가 부른다: "title" | "game" | "battle"
+func scene(s: String) -> void:
+	_scene = s
+	refresh()
+
+
+## 프레임 끝에 한 번만 고른다. 전투가 잇달아 나와도 곡이 들락날락하지 않는다.
+func refresh() -> void:
+	if not _asked:
+		_asked = true
+		_choose.call_deferred()
+
+
+func _choose() -> void:
+	_asked = false
+	var k = wanted()
+	if k == key:
+		return
+	if key != "" and _players[_cur].playing:
+		_memory[key] = [_idx, _players[_cur].get_playback_position()]
+	key = k
+	if k == "":
+		_fade_out(_cur)
+		now = ""
+		return
+	var m: Array = _memory.get(k, [0, 0.0])
+	_start(m[0], m[1])
+
+
+## 묶음의 i번째 곡을 새로 틀고, 나오던 곡은 줄인다. 읽히지 않는 파일은 건너뛴다.
+func _start(i: int, from: float = 0.0) -> void:
+	var list: Array = songs[key]
+	for step in list.size():
+		var j: int = (i + step) % list.size()
+		var st = _load(list[j]["path"])
+		if st == null:
+			continue
+		_fade_out(_cur)
+		_cur = 1 - _cur
+		_idx = j
+		now = list[j]["label"]
+		var p = _players[_cur]
+		if _fades[_cur] != null:
+			_fades[_cur].kill()
+		p.stream = st
+		p.volume_db = -40.0
+		p.play(from if step == 0 and from < st.get_length() - FADE * 2 else 0.0)
+		_fades[_cur] = create_tween()
+		_fades[_cur].tween_property(p, "volume_db", 0.0, FADE).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		return
+	now = ""
+	_fade_out(_cur)
+
+
+func _fade_out(i: int) -> void:
+	var p = _players[i]
+	if not p.playing:
+		return
+	if _fades[i] != null:
+		_fades[i].kill()
+	_fades[i] = create_tween()
+	_fades[i].tween_property(p, "volume_db", -40.0, FADE).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	_fades[i].tween_callback(p.stop)
+
+
+func next() -> void:
+	if key != "":
+		_start(_idx + 1)
+
+
+func _process(_dt: float) -> void:
+	# 곡이 끝나기 조금 전에 다음 곡을 겹쳐 시작한다
+	var p = _players[_cur]
+	if key != "" and p.playing and p.stream.get_length() > FADE * 3 and p.get_playback_position() > p.stream.get_length() - FADE:
+		next()
+
+
+func _on_finished(i: int) -> void:
+	if i == _cur and key != "":     # 아주 짧은 곡
+		next()
+
+
+func _load(path: String) -> AudioStream:
+	var st: AudioStream = null
+	if ResourceLoader.exists(path):
+		st = load(path)
+	elif FileAccess.file_exists(path):
+		match path.get_extension().to_lower():
+			"ogg": st = AudioStreamOggVorbis.load_from_file(path)
+			"mp3": st = AudioStreamMP3.load_from_file(path)
+			"wav": st = AudioStreamWAV.load_from_file(path)
+	if st == null or st.get_length() <= 0.0:
+		push_warning("배경 음악을 읽지 못했습니다: " + path)
+		return null
+	if st is AudioStreamWAV:
+		st.loop_mode = AudioStreamWAV.LOOP_DISABLED
+	else:
+		st.loop = false     # 반복은 여기서 번갈아 틀며 한다
+	return st
+
+
+# ───────────── 음량 ─────────────
+func set_volume(v: float) -> void:
+	volume = clampf(v, 0.0, 1.0)
+	_apply()
+
+
+func set_muted(m: bool) -> void:
+	muted = m
+	_apply()
+
+
+func _apply() -> void:
+	var i = AudioServer.get_bus_index(Sfx.BUS_MUSIC)
+	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(volume, 0.0001)))
+	AudioServer.set_bus_mute(i, muted or volume <= 0.0)
+
+
+## 소리 설정 창에 보일 한 줄 안내
+func status() -> String:
+	if songs.is_empty():
+		return "넣은 곡이 없습니다. assets/music 폴더에 김_1.ogg처럼 넣으면 나옵니다."
+	var n := 0
+	for k in songs:
+		n += songs[k].size()
+	var t = "지금 나오는 곡: %s  ·  찾은 곡 %d개" % [now if now != "" else "없음", n]
+	if not strange.is_empty():
+		t += "\n이름을 확인해 주세요: " + ", ".join(strange)
+	return t

@@ -24,7 +24,7 @@ func _initialize() -> void:
 				Game.resolve_fork(fk, 0)
 		var alive = GameData.faction_ids().filter(func(x): return Game.facs[x]["alive"])
 		print("%s: %s, 도시 %d, 생존 세력 %s, 연표 %d줄" % [f["name"], Game.date_str(), Game.cities_of(f["id"]).size(), ",".join(alive), Game.chron.size()])
-		if Game.cities.size() != 38:
+		if Game.cities.size() != GameData.map["cities"].size():
 			failed = true
 	# 초상화: 등록된 그림은 파일·출처·라이선스가 모두 있어야 한다
 	for e in GameData.portraits["entries"]:

@@ -1,0 +1,792 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "balhae_001",
+   "name": "고왕",
+   "hanja": "高王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 698,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대조영(大祚榮)",
+   "people": [
+    "four_kingdoms:g15",
+    "north_south:g15"
+   ]
+  },
+  {
+   "id": "balhae_002",
+   "name": "무왕",
+   "hanja": "武王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 719,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대무예(大武藝)",
+   "people": [
+    "four_kingdoms:g34",
+    "north_south:g34"
+   ]
+  },
+  {
+   "id": "balhae_003",
+   "name": "문왕",
+   "hanja": "文王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 737,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대흠무(大欽茂)",
+   "people": [
+    "north_south:h02"
+   ]
+  },
+  {
+   "id": "balhae_004",
+   "name": "폐왕",
+   "hanja": "廢王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 793,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대원의(大元義)",
+   "people": [
+    "north_south:h03"
+   ]
+  },
+  {
+   "id": "balhae_005",
+   "name": "성왕",
+   "hanja": "成王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 793,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대화여(大華璵)",
+   "people": [
+    "north_south:h04"
+   ]
+  },
+  {
+   "id": "balhae_006",
+   "name": "강왕",
+   "hanja": "康王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 794,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대숭린(大嵩璘)",
+   "people": [
+    "north_south:h05"
+   ]
+  },
+  {
+   "id": "balhae_007",
+   "name": "정왕",
+   "hanja": "定王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 809,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대원유(大元瑜)",
+   "people": [
+    "north_south:h06"
+   ]
+  },
+  {
+   "id": "balhae_008",
+   "name": "희왕",
+   "hanja": "僖王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 812,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대언의(大言義)",
+   "people": [
+    "north_south:h07"
+   ]
+  },
+  {
+   "id": "balhae_009",
+   "name": "간왕",
+   "hanja": "簡王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 817,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대명충(大明忠)",
+   "people": [
+    "north_south:h08"
+   ]
+  },
+  {
+   "id": "balhae_010",
+   "name": "선왕",
+   "hanja": "宣王",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 818,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대인수(大仁秀)",
+   "people": [
+    "north_south:h09"
+   ]
+  },
+  {
+   "id": "balhae_011",
+   "name": "대이진",
+   "hanja": "大彝震",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 830,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "north_south:h10"
+   ]
+  },
+  {
+   "id": "balhae_012",
+   "name": "대건황",
+   "hanja": "大虔晃",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 857,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "north_south:h11"
+   ]
+  },
+  {
+   "id": "balhae_013",
+   "name": "대현석",
+   "hanja": "大玄錫",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 871,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "north_south:h12"
+   ]
+  },
+  {
+   "id": "balhae_014",
+   "name": "대위해",
+   "hanja": "大瑋瑎",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 894,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "note": "대위해는 신당서에 없고 당회요 등에 보인다",
+   "people": [
+    "north_south:h13"
+   ]
+  },
+  {
+   "id": "balhae_015",
+   "name": "대인선",
+   "hanja": "大諲譔",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 906,
+   "role": "발해 왕",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "north_south:h14"
+   ]
+  },
+  {
+   "id": "balhae_016",
+   "name": "걸걸중상",
+   "hanja": "乞乞仲象",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 696,
+   "role": "대조영의 아버지",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "alias": "대중상",
+   "people": [
+    "four_kingdoms:g32"
+   ]
+  },
+  {
+   "id": "balhae_017",
+   "name": "걸사비우",
+   "hanja": "乞四比羽",
+   "gender": "m",
+   "country": "malgal",
+   "surname": null,
+   "year": 696,
+   "role": "말갈 추장. 걸걸중상과 함께 동쪽으로 감",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "four_kingdoms:m03"
+   ]
+  },
+  {
+   "id": "balhae_018",
+   "name": "대야발",
+   "hanja": "大野勃",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 698,
+   "role": "대조영의 아우. 선왕 대인수의 4대조",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "four_kingdoms:g33",
+    "north_south:g33"
+   ]
+  },
+  {
+   "id": "balhae_019",
+   "name": "대문예",
+   "hanja": "大門藝",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 726,
+   "role": "무왕의 아우. 흑수말갈 정벌에 반대해 당으로 망명",
+   "sources": [
+    "신당서 북적전 발해",
+    "구당서 북적전 발해말갈"
+   ],
+   "people": [
+    "north_south:h01"
+   ]
+  },
+  {
+   "id": "balhae_020",
+   "name": "대도리행",
+   "hanja": "大都利行",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 728,
+   "role": "무왕의 태자. 당에서 죽음",
+   "sources": [
+    "구당서 북적전 발해말갈"
+   ]
+  },
+  {
+   "id": "balhae_021",
+   "name": "장문휴",
+   "hanja": "張文休",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.jang",
+   "year": 732,
+   "role": "등주를 친 장수",
+   "sources": [
+    "신당서 북적전 발해"
+   ],
+   "people": [
+    "north_south:h16"
+   ]
+  },
+  {
+   "id": "balhae_022",
+   "name": "대굉림",
+   "hanja": "大宏臨",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 760,
+   "role": "문왕의 태자. 일찍 죽음",
+   "sources": [
+    "신당서 북적전 발해"
+   ]
+  },
+  {
+   "id": "balhae_023",
+   "name": "정혜공주",
+   "hanja": "貞惠公主",
+   "gender": "f",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 777,
+   "role": "문왕의 둘째 딸",
+   "sources": [
+    "정혜공주 묘지명"
+   ],
+   "people": [
+    "north_south:h24"
+   ]
+  },
+  {
+   "id": "balhae_024",
+   "name": "정효공주",
+   "hanja": "貞孝公主",
+   "gender": "f",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 792,
+   "role": "문왕의 넷째 딸",
+   "sources": [
+    "정효공주 묘지명"
+   ],
+   "people": [
+    "north_south:h25"
+   ]
+  },
+  {
+   "id": "balhae_025",
+   "name": "대창태",
+   "hanja": "大昌泰",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 798,
+   "role": "일본에 간 사신",
+   "sources": [
+    "일본후기"
+   ],
+   "note": "大昌台로 적은 곳도 있다"
+  },
+  {
+   "id": "balhae_026",
+   "name": "대봉예",
+   "hanja": "大封裔",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 897,
+   "role": "당에서 신라와 자리 다툼을 벌인 왕자",
+   "sources": [
+    "최치원 사불허북국거상표"
+   ]
+  },
+  {
+   "id": "balhae_027",
+   "name": "대광현",
+   "hanja": "大光顯",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 934,
+   "role": "발해 세자. 무리를 이끌고 고려에 귀부",
+   "sources": [
+    "고려사 세가 태조 17년"
+   ],
+   "people": [
+    "north_south:h15"
+   ]
+  },
+  {
+   "id": "balhae_028",
+   "name": "대화균",
+   "hanja": "大和鈞",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.dae",
+   "year": 925,
+   "role": "발해 장군. 고려에 귀부",
+   "sources": [
+    "고려사 세가 태조 8년"
+   ]
+  },
+  {
+   "id": "balhae_029",
+   "name": "신덕",
+   "hanja": "申德",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 925,
+   "role": "발해 장군. 오백 명을 이끌고 고려에 귀부",
+   "sources": [
+    "고려사 세가 태조 8년"
+   ]
+  },
+  {
+   "id": "balhae_030",
+   "name": "고인의",
+   "hanja": "高仁義",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 727,
+   "role": "첫 일본 사신. 표류해 죽음",
+   "sources": [
+    "속일본기"
+   ],
+   "people": [
+    "north_south:h17"
+   ]
+  },
+  {
+   "id": "balhae_031",
+   "name": "고제덕",
+   "hanja": "高齊德",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 727,
+   "role": "첫 일본 사행에서 살아남아 국서를 전함",
+   "sources": [
+    "속일본기"
+   ],
+   "people": [
+    "north_south:h18"
+   ]
+  },
+  {
+   "id": "balhae_032",
+   "name": "서요덕",
+   "hanja": "胥要德",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 739,
+   "role": "일본 사신. 바다에서 죽음",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_033",
+   "name": "이진몽",
+   "hanja": "已珍蒙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 739,
+   "role": "일본 사신. 기진몽(己珍蒙)으로 읽기도 한다",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_034",
+   "name": "모시몽",
+   "hanja": "慕施蒙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 752,
+   "role": "일본 사신",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_035",
+   "name": "양승경",
+   "hanja": "楊承慶",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.yang",
+   "year": 758,
+   "role": "일본 사신",
+   "sources": [
+    "속일본기"
+   ],
+   "people": [
+    "north_south:h19"
+   ]
+  },
+  {
+   "id": "balhae_036",
+   "name": "양태사",
+   "hanja": "楊泰師",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.yang",
+   "year": 758,
+   "role": "일본 사신. 시를 남김",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_037",
+   "name": "고남신",
+   "hanja": "高南申",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 759,
+   "role": "일본 사신",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_038",
+   "name": "왕신복",
+   "hanja": "王新福",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.wang",
+   "year": 762,
+   "role": "일본 사신. 안사의 난 소식을 전함",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_039",
+   "name": "일만복",
+   "hanja": "壹萬福",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 771,
+   "role": "일본 사신",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_040",
+   "name": "오수불",
+   "hanja": "烏須弗",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.o",
+   "year": 773,
+   "role": "일본 사신",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_041",
+   "name": "사도몽",
+   "hanja": "史都蒙",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.sa",
+   "year": 776,
+   "role": "일본 사신",
+   "sources": [
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae_042",
+   "name": "여정림",
+   "hanja": "呂定琳",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.yeo",
+   "year": 795,
+   "role": "일본 사신",
+   "sources": [
+    "일본후기"
+   ]
+  },
+  {
+   "id": "balhae_043",
+   "name": "고남용",
+   "hanja": "高南容",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.go",
+   "year": 810,
+   "role": "일본 사신",
+   "sources": [
+    "일본후기"
+   ]
+  },
+  {
+   "id": "balhae_044",
+   "name": "왕효렴",
+   "hanja": "王孝廉",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.wang",
+   "year": 814,
+   "role": "일본 사신. 시를 남김",
+   "sources": [
+    "일본후기",
+    "문화수려집"
+   ],
+   "people": [
+    "north_south:h20"
+   ]
+  },
+  {
+   "id": "balhae_045",
+   "name": "석인정",
+   "hanja": "釋仁貞",
+   "gender": "m",
+   "country": "balhae",
+   "surname": null,
+   "year": 814,
+   "role": "왕효렴과 함께 간 승려. 시를 남김",
+   "sources": [
+    "문화수려집"
+   ]
+  },
+  {
+   "id": "balhae_046",
+   "name": "왕문구",
+   "hanja": "王文矩",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.wang",
+   "year": 821,
+   "role": "일본 사신",
+   "sources": [
+    "유취국사",
+    "속일본후기"
+   ]
+  },
+  {
+   "id": "balhae_047",
+   "name": "이거정",
+   "hanja": "李居正",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.i",
+   "year": 859,
+   "role": "일본 사신",
+   "sources": [
+    "일본삼대실록"
+   ]
+  },
+  {
+   "id": "balhae_048",
+   "name": "오효신",
+   "hanja": "烏孝慎",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.o",
+   "year": 859,
+   "role": "일본 사신. 장경선명력을 전함",
+   "sources": [
+    "일본삼대실록"
+   ]
+  },
+  {
+   "id": "balhae_049",
+   "name": "오소도",
+   "hanja": "烏炤度",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.o",
+   "year": 872,
+   "role": "당 빈공과에서 신라인보다 앞서 급제",
+   "sources": [
+    "고려사 열전 최언위"
+   ],
+   "people": [
+    "north_south:h21"
+   ]
+  },
+  {
+   "id": "balhae_050",
+   "name": "오광찬",
+   "hanja": "烏光贊",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.o",
+   "year": 906,
+   "role": "오소도의 아들. 빈공과에서 최언위 뒤에 급제",
+   "sources": [
+    "고려사 열전 최언위"
+   ]
+  },
+  {
+   "id": "balhae_051",
+   "name": "배정",
+   "hanja": "裵頲",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.bae",
+   "year": 882,
+   "role": "일본 사신. 문사로 이름남",
+   "sources": [
+    "일본삼대실록",
+    "일본기략"
+   ],
+   "people": [
+    "north_south:h22"
+   ]
+  },
+  {
+   "id": "balhae_052",
+   "name": "배구",
+   "hanja": "裵璆",
+   "gender": "m",
+   "country": "balhae",
+   "surname": "balhae.bae",
+   "year": 908,
+   "role": "배정의 아들. 일본 사신",
+   "sources": [
+    "일본기략",
+    "부상략기"
+   ],
+   "people": [
+    "north_south:h23"
+   ]
+  }
+ ]
+}

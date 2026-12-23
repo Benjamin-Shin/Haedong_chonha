@@ -5,91 +5,110 @@
    "id": "goguryeo_go",
    "name": "고구려 고씨",
    "desc": "고구려 왕실",
-   "sources": []
+   "sources": [],
+   "surname": "고"
   },
   {
    "id": "yeon",
    "name": "연씨",
    "desc": "연개소문 가문. 일본서기에는 이리(伊梨)씨로 적힌다",
-   "sources": []
+   "sources": [],
+   "surname": "연"
   },
   {
    "id": "dae",
    "name": "대씨",
    "desc": "발해 왕실",
-   "sources": []
+   "sources": [],
+   "surname": "대"
   },
   {
    "id": "buyeo",
    "name": "부여씨",
    "desc": "백제 왕실",
-   "sources": []
+   "sources": [],
+   "surname": "부여"
   },
   {
    "id": "heukchi",
    "name": "흑치씨",
    "desc": "백제 귀족 가문",
-   "sources": []
+   "sources": [],
+   "surname": "흑치"
   },
   {
    "id": "silla_kim",
    "name": "신라 김씨",
    "desc": "신라 왕실과 진골 김씨",
-   "sources": []
+   "sources": [],
+   "surname": "김"
   },
   {
    "id": "gaya_kim",
-   "name": "가야계 김씨",
-   "desc": "금관가야 왕실 후손. 김무력·김서현·김유신으로 이어진다",
-   "sources": []
+   "name": "김해 김씨",
+   "desc": "금관가야 수로왕의 후손. 김무력·김서현·김유신으로 이어진다",
+   "sources": [],
+   "surname": "김"
   },
   {
    "id": "yamato_royal",
    "name": "야마토 왕실",
    "desc": "왜 왕가",
-   "sources": []
+   "sources": [],
+   "surname": "",
+   "name_style": "jp_royal"
   },
   {
    "id": "soga",
    "name": "소가씨",
    "desc": "야마토의 대신 가문",
-   "sources": []
+   "sources": [],
+   "surname": "소가노 ",
+   "name_style": "jp"
   },
   {
    "id": "mononobe",
    "name": "모노노베씨",
    "desc": "야마토의 군사 씨족",
-   "sources": []
+   "sources": [],
+   "surname": "모노노베노 ",
+   "name_style": "jp"
   },
   {
    "id": "bohai_gao",
    "name": "발해 고씨(북제 황실)",
    "desc": "북제 황실",
-   "sources": []
+   "sources": [],
+   "surname": "고"
   },
   {
    "id": "hulu",
    "name": "곡률씨",
    "desc": "북제의 무장 가문",
-   "sources": []
+   "sources": [],
+   "surname": "곡률"
   },
   {
    "id": "yang",
    "name": "홍농 양씨",
    "desc": "수 황실",
-   "sources": []
+   "sources": [],
+   "surname": "양"
   },
   {
    "id": "li",
    "name": "농서 이씨",
    "desc": "당 황실",
-   "sources": []
+   "sources": [],
+   "surname": "이"
   },
   {
    "id": "ashina",
    "name": "아사나씨",
    "desc": "돌궐 가한 가문",
-   "sources": []
+   "sources": [],
+   "surname": "아사나 ",
+   "name_style": "steppe"
   }
  ]
 }

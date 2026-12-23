@@ -1,0 +1,19 @@
+{
+ "_note": "시대 목록. status가 ready인 시대만 고를 수 있다. 앞 시대가 끝날 때의 판도는 next_era로 이어진다 (각 era.json의 carryover). 자세한 계획은 docs/eras.md.",
+ "eras": [
+  {"id": "four_kingdoms", "name": "사국시대", "dir": "era_four", "years": "551–700", "status": "ready",
+   "tagline": "551년, 한강을 둘러싼 네 나라. 한 나라를 골라 역사를 다시 쓰십시오."},
+  {"id": "north_south", "name": "남북국시대", "dir": "era_north_south", "years": "698–936", "status": "ready",
+   "tagline": "698년, 남쪽의 신라와 북쪽의 발해. 해동의 주인은 누가 될 것인가."},
+  {"id": "goryeo", "name": "고려", "dir": "era_goryeo", "years": "936–1392", "status": "ready",
+   "tagline": "936년, 후삼국을 하나로 묶은 고려. 거란·여진·몽골이 차례로 밀려온다."},
+  {"id": "joseon", "name": "조선", "dir": "era_joseon", "years": "1392–1897", "status": "ready",
+   "tagline": "1392년, 사대부의 나라 조선. 두 번의 왜란과 두 번의 호란, 그리고 개항의 물결."},
+  {"id": "modern", "name": "근대", "dir": "era_modern", "years": "1876–1945", "status": "planned",
+   "tagline": "개항과 제국, 국권을 되찾기 위한 싸움."},
+  {"id": "contemporary", "name": "현대", "dir": "era_contemporary", "years": "1945–2030", "status": "planned",
+   "tagline": "분단과 전쟁, 그리고 압축 성장."},
+  {"id": "future", "name": "미래", "dir": "era_future", "years": "2030–", "status": "planned",
+   "tagline": "이어 온 판도 위에서 쓰는 가상의 내일."}
+ ]
+}

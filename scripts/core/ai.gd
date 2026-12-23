@@ -3,6 +3,7 @@ extends RefCounted
 ## 컴퓨터 세력의 한 계절 행동. 플레이어 외의 모든 세력은 이 규칙으로 움직인다.
 
 const GRACE_TURNS := 8   # 시작 후 2년은 플레이어를 공격하지 않는다
+const ARMY_SHARE := 0.2  # 나라 전체 병력이 인구의 이 비율을 넘으면 더 뽑지 않는다
 
 
 static func run(game, f: String) -> void:
@@ -25,6 +26,8 @@ static func run(game, f: String) -> void:
 	var mine: Array = game.cities_of(f)
 	mine.shuffle()
 	for c in mine:
+		if c.has("store"):
+			continue   # 주인공이 성주로 다스리는 성은 주인공이 명령한다
 		var guard = 0
 		while c["f"] == f and c["used"] < game.max_act(c) and guard < 5:
 			guard += 1
@@ -32,7 +35,7 @@ static func run(game, f: String) -> void:
 			if not foes.is_empty() and attacks < max_attacks and randf() < agg:
 				var pick = _choose_target(game, f, c, foes, agg)
 				if not pick.is_empty():
-					game.attack(c, pick["city"], pick["gen"], pick["n"])
+					await game.attack(c, pick["city"], pick["gen"], pick["n"], pick.get("tactic", "front"))
 					attacks += 1
 					continue
 			develop(game, F, c, foes)
@@ -42,36 +45,85 @@ static func run(game, f: String) -> void:
 
 
 ## 공격 대상 고르기. 호전적인 세력일수록 낮은 승산에도 출진한다 (공격성 0.5 → 승산 72% 이상).
+## 컴퓨터 장수의 전술: 쓸 수 있는 것 중 먹힐 확률이 가장 높은 것. 반반도 안 되면 정면 공격
+static func _pick_tactic(game, g: String, dg: String, ter: Dictionary) -> String:
+	var best := "front"
+	var bp := 0.5
+	for t in Battle.tactics_for(game, g, ter):
+		if t == "front":
+			continue
+		var p: float = Battle.tactic_chance(game, g, dg, t)
+		if p > bp:
+			best = t; bp = p
+	return best
+
+
+## 컴퓨터 나라의 성은 바다 건너 군락을 먼저 치지 않는다. 삼국이 일본열도로 쳐들어간 일이 없고, 성벽 낮은 군락이 금세 사라지지 않게.
+static func _far_village(from: String, to: String) -> bool:
+	return GameData.is_village(to) and not GameData.is_village(from) and GameData.sea.has(from + "|" + to)
+
+
 static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: float) -> Dictionary:
-	var n = int(c["tr"] * 0.7)
+	var full = int(c["tr"] * 0.7)
 	var need = 0.80 - agg * 0.16
-	if n < 3000:
+	if full < 3000:
 		return {}
 	var best = {}
 	for o in foes:
-		if game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35:
+		if game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+			continue
+		if _far_village(c["id"], o["id"]):
 			continue
 		if o["f"] == game.player and game.t < GRACE_TURNS:
 			continue
+		# 바다 건너 노략질은 배에 실을 만큼만, 몇 해에 한 번 나선다 (era.json rules.sea_raid)
+		var n: int = full
+		var raid: Dictionary = game.sea_raid(f, c["id"], o["id"])
+		if not raid.is_empty():
+			if not game.raid_ready(raid):
+				continue
+			n = mini(full, int(raid["troops"]))
 		var g: String = game.best_gen(c["id"], f)
-		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"]},
-			{"g": game.best_gen(o["id"], o["f"]), "tr": o["tr"], "train": o["train"], "def": o["def"]}, 16)
-		if p > need and (best.is_empty() or p > best["p"]):
-			best = {"city": o, "gen": g, "n": n, "p": p}
+		var dg: String = game.best_gen(o["id"], o["f"])
+		var ter: Dictionary = GameData.terrain(c["id"], o["id"])
+		var tac: String = _pick_tactic(game, g, dg, ter)
+		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"], "tactic": tac},
+			{"g": dg, "tr": o["tr"] + game.aid_total(game.aid_for(o, f)), "train": o["train"], "def": o["def"], "terrain": ter}, 16)
+		var bonus: float = game.dammul_bonus(f, o["id"])
+		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
+			best = {"city": o, "gen": g, "n": n, "p": p + bonus, "tactic": tac}
 	return best
+
+
+## 나라 병력이 인구에서 차지할 수 있는 몫. 시대 규칙 army_share에 적힌 나라는 그 값을 쓴다 ([[해, 몫], ...]이면 지난 해 가운데 마지막 것).
+static func _army_share(game, f: String) -> float:
+	var v = GameData.rule("army_share").get(f, ARMY_SHARE)
+	if not v is Array:
+		return float(v)
+	var out := ARMY_SHARE
+	for st in v:
+		if game.year() >= int(st[0]):
+			out = float(st[1])
+	return out
 
 
 ## 도시 하나의 명령 하나를 내정에 쓴다. 플레이어의 자동 내정(위임)도 이 규칙을 쓴다.
 static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 	var threat = 0
 	for o in foes:
-		if not game.allied(c["f"], o["f"]):
-			threat += o["tr"]
+		if not game.bonded(c["f"], o["f"]):
+			# 오랜 평화로 먼저 쳐들어오지 않는 이웃은 덜 두려워한다 (평화로운 국경에서 끝없이 군비를 늘리지 않게)
+			threat += o["tr"] * (0.3 if game.at_peace(o["f"], c["f"]) else 1.0)
 	var r = ""
 	# 군량: 지금 병력을 6계절 이상 먹일 수 있을 때만 징병한다. 모자라면 농업부터.
 	var upkeep: float = game.total_troops(c["f"]) / game.UPKEEP_DIV
 	var fed: bool = F["food"] > upkeep * 6
-	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and F["gold"] >= 300 and c["pop"] > 20000:
+	# 나라 전체 병력은 인구의 일정한 몫(_army_share)을 넘지 않는다 (후방에서 뽑아 전선으로 보내고 또 뽑는 펌프를 막는다)
+	var pop_total = 0
+	for x in game.cities_of(c["f"]):
+		pop_total += x["pop"]
+	var room: bool = game.total_troops(c["f"]) < pop_total * _army_share(game, c["f"])
+	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and room and F["gold"] >= 300 and c["pop"] > 20000:
 		r = game.cmd_recruit(c, mini(5000, game.recruit_max(c)))
 	if r == "" and c["train"] < 70:
 		r = game.cmd_train(c)
@@ -89,7 +141,7 @@ static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 ## 적과 맞닿지 않은 후방 도시의 병력을 전선으로 보낸다.
 static func _reinforce_front(game, f: String) -> void:
 	for c in game.cities_of(f):
-		if c["tr"] < 4000 or game.neighbors(c["id"]).any(func(o): return o["f"] != f):
+		if c.has("store") or c["tr"] < 4000 or game.neighbors(c["id"]).any(func(o): return o["f"] != f):
 			continue
 		var front: Array = game.neighbors(c["id"]).filter(func(o):
 			return o["f"] == f and game.neighbors(o["id"]).any(func(x): return x["f"] != f))
@@ -107,9 +159,11 @@ static func _stage(game, f: String) -> void:
 	var best = {}
 	for c in game.cities_of(f):
 		for o in game.neighbors(c["id"]):
-			if o["f"] == f or game.allied(f, o["f"]) or game.get_rel(f, o["f"]) >= 35:
+			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
 				continue
 			if o["f"] == game.player and game.t < GRACE_TURNS:
+				continue
+			if _far_village(c["id"], o["id"]):
 				continue
 			var ratio: float = float(o["tr"]) * (1.0 + o["def"] / 1000.0) / maxf(1.0, c["tr"])
 			if best.is_empty() or ratio < best["ratio"]:
@@ -122,7 +176,7 @@ static func _stage(game, f: String) -> void:
 			continue
 		var threat = 0
 		for x in game.neighbors(o["id"]):
-			if x["f"] != f and not game.allied(f, x["f"]):
+			if x["f"] != f and not game.bonded(f, x["f"]):
 				threat += x["tr"]
 		var keep = maxi(5000, int(threat * 0.45))
 		if o["tr"] > keep + 2000:

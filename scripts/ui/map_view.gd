@@ -16,8 +16,14 @@ const PLATE := Color(0.10, 0.07, 0.05, 0.78)
 const PAPER_HI := Color("fbf3e0")
 const GOLD := Color("e8b64a")
 
-var font: Font = preload("res://assets/fonts/NanumGothic-Bold.ttf")
-var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
+# 지도 글씨는 확대해도 번지지 않게 MSDF(거리장)로 그린다. 화면 UI의 글꼴 설정은 그대로 둔다
+var font: Font = _msdf(preload("res://assets/fonts/NanumGothic-Bold.ttf"))
+var serif: Font = _msdf(preload("res://assets/fonts/GowunBatang-Bold.ttf"))
+
+static func _msdf(f: FontFile) -> FontFile:
+	var d: FontFile = f.duplicate()
+	d.multichannel_signed_distance_field = true
+	return d
 var camera: Camera2D
 var land_polys: Array = []      # Array[PackedVector2Array]
 var cells: Dictionary = {}      # city id -> Array[PackedVector2Array]
@@ -37,6 +43,8 @@ var _pulse = 0.0
 var _drag = false
 var _moved = false
 var _press_pos = Vector2.ZERO
+var _touches: Dictionary = {}   # 손가락 index -> 화면 위치 (두 손가락으로 벌리고 오므려 확대·축소)
+var _pinch_d = 0.0
 
 
 func setup(cam: Camera2D) -> void:
@@ -46,11 +54,22 @@ func setup(cam: Camera2D) -> void:
 		land_polys.append(_proj(poly))
 	for isle in GameData.map.get("isles", []):
 		land_polys.append(_ellipse(GameData.project(isle[0], isle[1]), isle[2] / 2.0, isle[3] / 2.0))
-	rivers = GameData.map["rivers"].map(func(r): return _smooth(_proj(r), 4))
+	# 지형 자료는 가장 넓은 시대에 맞춰 있으므로, 이 시대의 지도 범위 밖 강과 산은 그리지 않는다
+	_bounds = _map_bounds()
+	var frame := PackedVector2Array([_bounds.position, Vector2(_bounds.end.x, _bounds.position.y), _bounds.end, Vector2(_bounds.position.x, _bounds.end.y)])
+	rivers.clear()
+	for r in GameData.map["rivers"]:
+		rivers.append_array(Geometry2D.intersect_polyline_with_polygon(_smooth(_proj(r), 4), frame))
 	_build_cells()
 	_build_peaks()
 	_build_layers()
 	queue_redraw()
+
+
+## 그리는 범위: 투영 범위에 margin만큼 둘레를 더한다. 육지 자료는 이 폭 안까지만 있다.
+func _map_bounds() -> Rect2:
+	var p: Dictionary = GameData.map["projection"]
+	return Rect2(0, 0, p["width"], p["height"]).grow(p.get("margin", 260))
 
 
 func _proj(points: Array) -> PackedVector2Array:
@@ -140,14 +159,12 @@ func _build_peaks() -> void:
 				if rng.randf() < 0.3:
 					peaks.append([pos + nrm * rng.randf_range(8.0, 14.0) * (1 if rng.randf() < 0.5 else -1), rng.randf_range(4.5, 6.5), rng.randf_range(-0.2, 0.2)])
 				d += rng.randf_range(12.0, 17.0)
+	peaks = peaks.filter(func(x): return _bounds.has_point(x[0]))
 	peaks.sort_custom(func(x, y): return x[0].y < y[0].y)
 
 
 ## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.
 func _build_layers() -> void:
-	var w: float = GameData.map["projection"]["width"]
-	var h: float = GameData.map["projection"]["height"]
-	_bounds = Rect2(-260, -260, w + 520, h + 520)
 	var size = Vector2i(int(_bounds.size.x * MASK_SCALE), int(_bounds.size.y * MASK_SCALE))
 	for ch in get_children():
 		ch.queue_free()
@@ -249,13 +266,43 @@ func _draw() -> void:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
 			_dotted(a, b, ROAD, 1.0 / sqrt(z) + 0.4)
+	# 길 위의 지형: 강을 건너는 곳(물결 두 줄)과 산을 넘는 고갯길(봉우리 꺾쇠). 전투에서 수비 측이 유리하다
+	var seen := {}
+	for k in GameData.edge_terrain:
+		var t: Dictionary = GameData.edge_terrain[k]
+		var pk: String = str(t["at"])
+		if seen.has(pk):
+			continue
+		seen[pk] = true
+		var m: Vector2 = t["at"]
+		var u: float = 9.0 / z + 1.5
+		if t["river"] != "":
+			# 나루: 파란 동그라미 안에 물결 두 줄
+			draw_circle(m, u * 1.25, Color(0.08, 0.22, 0.34, 0.85))
+			draw_arc(m, u * 1.25, 0, TAU, 24, Color(0.75, 0.9, 1.0, 0.9), 1.2 / z + 0.3, true)
+			for dy in [-0.35, 0.35]:
+				var pts := PackedVector2Array()
+				for i in 7:
+					var x: float = -u * 0.8 + i * u * 0.8 / 3.0
+					pts.append(m + Vector2(x, dy * u + sin(i * 1.6) * u * 0.18))
+				draw_polyline(pts, Color(0.8, 0.94, 1.0), 1.6 / z + 0.4, true)
+		if t["pass"] != "":
+			# 고개: 갈색 동그라미 안에 봉우리 꺾쇠
+			var o := Vector2(u * 2.4, 0) if t["river"] != "" else Vector2.ZERO
+			draw_circle(m + o, u * 1.25, Color(0.36, 0.25, 0.15, 0.9))
+			draw_arc(m + o, u * 1.25, 0, TAU, 24, Color(0.95, 0.85, 0.65, 0.9), 1.2 / z + 0.3, true)
+			draw_polyline(PackedVector2Array([m + o + Vector2(-u * 0.75, u * 0.45), m + o + Vector2(0, -u * 0.55), m + o + Vector2(u * 0.75, u * 0.45)]),
+				Color(0.98, 0.92, 0.78), 2.0 / z + 0.5, true)
 	for s in GameData.map["sea_labels"]:
 		var p = GameData.project(s[0], s[1])
+		if not _bounds.has_point(p):
+			continue
 		_spaced(p, s[2], 18, Color(0.82, 0.90, 0.92, 0.55))
 	if Game.cities.is_empty():
 		return
 	var k = 1.0 / sqrt(z)
-	var fs = clampi(int(14.0 * k + 3), 8, 16)
+	# 이름표는 확대해도 화면에서 거의 같은 크기로 보인다: 확대하면 성 사이가 벌어져 이름이 덜 겹친다
+	var fs = clampi(roundi(17.0 / z), 3, 16)
 	# 도시: 기호를 먼저 다 그리고, 이름표는 겹치지 않게 중요한 것부터 놓는다
 	var order: Array = Game.cities.keys()
 	order.sort_custom(func(a, b): return _label_rank(a) > _label_rank(b))
@@ -274,23 +321,39 @@ func _draw() -> void:
 			var t2 = 0.5 + 0.5 * sin(_pulse * 4.0)
 			draw_circle(pos, s * 2.2, Color(1, 0.95, 0.8, 0.10 + 0.08 * t2))
 			draw_arc(pos, s * 1.75, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 2.0 / z + 0.5, true)
-		_draw_castle(pos, s, Game.color_of(c["f"]), is_cap)
+		if GameData.is_village(id):
+			_draw_village(pos, s, Game.color_of(c["f"]), is_cap)
+		else:
+			_draw_castle(pos, s, Game.color_of(c["f"]), is_cap)
+	# 이름을 모두 놓은 뒤 남는 자리에 병력을 적는다. 이름은 성 위에, 막히면 성 아래에 놓는다
+	var below = {}
 	for id in order:
 		var c: Dictionary = Game.cities[id]
 		var pos: Vector2 = GameData.city_pos[id]
-		var is_cap: bool = Game.facs[c["f"]]["cap"] == id
-		var s = (11.0 if is_cap else 8.0) * k + 1.5
-		var name_r = _plate_rect(Vector2(pos.x, pos.y - s * 1.35 - 3.0 * k), c["name"], fs, serif)
-		var force = id == selected or id in targets
-		if not force and placed.any(func(r): return r.intersects(name_r)):
-			continue
+		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
+		var up = _plate_rect(Vector2(pos.x, pos.y - s * 1.35 - 3.0 * k), c["name"], fs, serif)
+		var down = _plate_rect(Vector2(pos.x, pos.y + s * 1.05 + fs * 0.95), c["name"], fs, serif)
+		var name_r = up
+		if placed.any(func(r): return r.intersects(up)):
+			if not placed.any(func(r): return r.intersects(down)):
+				name_r = down
+			elif not (id == selected or id in targets):
+				continue
+		below[id] = name_r == down
 		placed.append(name_r)
 		_plate(name_r, c["name"], fs, PAPER_HI, serif, PLATE)
-		if show_troops or force:
-			var tr_r = _plate_rect(Vector2(pos.x, pos.y + s * 1.05 + fs * 0.75), _fmt(c["tr"]), int(fs * 0.78), font)
-			if force or not placed.any(func(r): return r.intersects(tr_r)):
-				placed.append(tr_r)
-				_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+	for id in order:
+		var force = id == selected or id in targets
+		if not below.has(id) or not (show_troops or force):
+			continue
+		var c: Dictionary = Game.cities[id]
+		var pos: Vector2 = GameData.city_pos[id]
+		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
+		var ty = pos.y + s * 1.05 + fs * (1.95 if below[id] else 0.75)
+		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), int(fs * 0.78), font)
+		if force or not placed.any(func(r): return r.intersects(tr_r)):
+			placed.append(tr_r)
+			_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
 
 
 func _label_rank(id: String) -> float:
@@ -354,6 +417,36 @@ func _draw_castle(p: Vector2, s: float, col: Color, cap: bool) -> void:
 	draw_colored_polygon(PackedVector2Array([pole, pole + Vector2(s * 0.75, s * 0.18), pole + Vector2(0, s * 0.4)]), col.lightened(0.1))
 
 
+## 군락 기호: 풀로 이은 움집 세 채와 나무 울타리. 우두머리 마을은 가운데 집이 높은 다락집이다. 깃발은 세력 색.
+func _draw_village(p: Vector2, s: float, col: Color, cap: bool) -> void:
+	var dark = Color("2a1d12")
+	draw_circle(p + Vector2(0, s * 0.35), s * 1.0, Color(0, 0, 0, 0.24))
+	_draw_hut(p + Vector2(-s * 0.55, s * 0.18), s * 0.62)
+	_draw_hut(p + Vector2(s * 0.55, s * 0.18), s * 0.62)
+	if cap:
+		for x in [-0.3, 0.3]:
+			draw_line(p + Vector2(s * x, 0), p + Vector2(s * x, s * 0.5), dark, maxf(1.0, s * 0.12))
+		_draw_hut(p + Vector2(0, -s * 0.02), s * 0.9)
+	else:
+		_draw_hut(p + Vector2(0, s * 0.42), s * 0.72)
+	for i in 7:
+		var x = p.x + lerpf(-s * 1.0, s * 1.0, i / 6.0)
+		draw_line(Vector2(x, p.y + s * 0.5), Vector2(x, p.y + s * 0.78), Color("6b4a2a"), maxf(0.8, s * 0.09))
+	draw_line(p + Vector2(-s, s * 0.62), p + Vector2(s, s * 0.62), Color("6b4a2a"), maxf(0.7, s * 0.07))
+	var pole = p + Vector2(s * 0.5, -s * (1.35 if cap else 0.85))
+	draw_line(pole, pole + Vector2(0, s * 0.8), dark, 1.0, true)
+	draw_colored_polygon(PackedVector2Array([pole, pole + Vector2(s * 0.7, s * 0.17), pole + Vector2(0, s * 0.38)]), col.lightened(0.1))
+
+## 움집 하나 (p는 지붕 밑변 가운데)
+func _draw_hut(p: Vector2, s: float) -> void:
+	var dark = Color("2a1d12")
+	var roof = PackedVector2Array([p + Vector2(-s * 0.72, 0), p + Vector2(-s * 0.12, -s * 0.8), p + Vector2(s * 0.12, -s * 0.8), p + Vector2(s * 0.72, 0)])
+	draw_rect(Rect2(p.x - s * 0.5, p.y - 0.5, s, s * 0.32), Color("a98a5c"))
+	draw_colored_polygon(roof, Color("c9a35a"))
+	draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[3], roof[0]]), dark, maxf(0.7, s * 0.08), true)
+	draw_rect(Rect2(p.x - s * 0.13, p.y - s * 0.12, s * 0.26, s * 0.44), dark)
+
+
 func _plate_rect(center: Vector2, text: String, size: int, f: Font) -> Rect2:
 	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	return Rect2(center.x - tw / 2 - size * 0.35, center.y - size * 0.95, tw + size * 0.7, size * 1.25)
@@ -415,6 +508,29 @@ func city_at(world: Vector2) -> String:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# 휴대폰·태블릿: 두 손가락 핀치로 확대·축소. 두 손가락이 닿아 있는 동안은 끌기·누르기를 하지 않는다
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touches[event.index] = event.position
+		else:
+			_touches.erase(event.index)
+		if _touches.size() == 2:
+			var p: Array = _touches.values()
+			_pinch_d = p[0].distance_to(p[1])
+			_drag = false
+			_moved = true
+		return
+	if event is InputEventScreenDrag:
+		_touches[event.index] = event.position
+		if _touches.size() == 2:
+			var p: Array = _touches.values()
+			var d: float = p[0].distance_to(p[1])
+			if _pinch_d > 10.0 and d > 10.0:
+				zoom_by(d / _pinch_d)
+			_pinch_d = d
+		return
+	if _touches.size() >= 2:
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:

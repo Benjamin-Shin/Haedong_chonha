@@ -1,0 +1,805 @@
+{
+ "events": [
+  {
+   "id": "illicheon_936",
+   "year": 936,
+   "season": 2,
+   "type": "annex",
+   "faction": "hubaekje",
+   "to": "goryeo",
+   "chron": "일리천 싸움. 왕건의 8만 7천 군사에 신검이 항복하고 후백제가 무너지다. 후삼국이 하나가 되다.",
+   "script": "illicheon_936"
+  },
+  {
+   "id": "later_han_947",
+   "year": 947,
+   "season": 1,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "후한",
+   "ruler": "cn02",
+   "chron": "유지원이 후한을 세우다.",
+   "region": "중원",
+   "depose": true
+  },
+  {
+   "id": "later_zhou_951",
+   "year": 951,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "후주",
+   "ruler": "cn03",
+   "chron": "곽위가 후주를 세우다.",
+   "region": "중원",
+   "depose": true
+  },
+  {
+   "id": "gwageo_958",
+   "year": 958,
+   "season": 1,
+   "type": "story",
+   "script": "gwageo_958"
+  },
+  {
+   "id": "song_960",
+   "year": 960,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "송",
+   "ruler": "cn05",
+   "chron": "조광윤이 진교에서 추대되어 송을 세우다.",
+   "region": "중원",
+   "depose": true,
+   "script": "song_960"
+  },
+  {
+   "id": "simu_982",
+   "year": 982,
+   "season": 2,
+   "type": "story",
+   "script": "simu_982"
+  },
+  {
+   "id": "khitan_1010",
+   "year": 1010,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "khitan",
+   "target": "goryeo",
+   "army": 80000,
+   "waves": 4,
+   "attrition": 0.75,
+   "train": 70,
+   "generals": [
+    "kt05",
+    "kt06"
+   ],
+   "script": "khitan_1010",
+   "name": "거란의 2차 침입",
+   "withdraw": true,
+   "requires_facts": [
+    "gj_coup"
+   ],
+   "lost": "강조의 정변이 없어 거란은 2차 침입의 구실을 찾지 못했다."
+  },
+  {
+   "id": "khitan_1018",
+   "year": 1018,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "khitan",
+   "target": "goryeo",
+   "army": 100000,
+   "waves": 4,
+   "attrition": 0.8,
+   "train": 70,
+   "generals": [
+    "kt07"
+   ],
+   "script": "khitan_1018",
+   "name": "거란의 3차 침입",
+   "withdraw": true
+  },
+  {
+   "id": "cheolli_1044",
+   "year": 1044,
+   "season": 0,
+   "type": "story",
+   "script": "cheolli_1044"
+  },
+  {
+   "id": "jin_1115",
+   "year": 1115,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "jurchen",
+   "name": "금",
+   "ruler": "jr03",
+   "chron": "완안부의 아골타가 황제를 칭하고 금을 세우다.",
+   "keep_dynasty": true,
+   "script": "jin_1115"
+  },
+  {
+   "id": "jin_rise_1116",
+   "year": 1116,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "dongmo",
+     "from": "khitan",
+     "to": "jurchen"
+    },
+    {
+     "type": "transfer_city",
+     "city": "sanggyeong",
+     "from": "khitan",
+     "to": "jurchen"
+    },
+    {
+     "type": "transfer_city",
+     "city": "buyeo",
+     "from": "khitan",
+     "to": "jurchen"
+    },
+    {
+     "type": "transfer_city",
+     "city": "yodong",
+     "from": "khitan",
+     "to": "jurchen"
+    }
+   ],
+   "chron": "금이 요의 동경 요양부와 황룡부를 빼앗다. 요의 동쪽이 무너지다."
+  },
+  {
+   "id": "liao_fall_1125",
+   "year": 1125,
+   "season": 0,
+   "type": "annex",
+   "faction": "khitan",
+   "to": "jurchen",
+   "chron": "요의 천조제가 금에 사로잡히다. 거란의 요가 무너지고 그 땅이 금에 들어가다.",
+   "script": "liao_fall_1125"
+  },
+  {
+   "id": "jingkang_1127",
+   "year": 1127,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "deungju",
+     "from": "china",
+     "to": "jurchen"
+    }
+   ],
+   "chron": "금이 송의 도읍 개봉을 함락하고 휘종·흠종을 끌고 가다(정강의 변). 송이 강남으로 내려가다.",
+   "script": "jingkang_1127"
+  },
+  {
+   "id": "southern_song_1127",
+   "year": 1127,
+   "season": 1,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "남송",
+   "ruler": "cn12",
+   "chron": "고종이 임안에서 송을 다시 세우다.",
+   "keep_dynasty": true
+  },
+  {
+   "id": "mangi_1176",
+   "year": 1176,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "revolt",
+     "cities": [
+      "ungju"
+     ],
+     "from": "goryeo",
+     "to": "minran"
+    },
+    {
+     "type": "make_ruler",
+     "person": "gr71",
+     "faction": "minran"
+    }
+   ],
+   "chron": "공주 명학소의 망이·망소이가 소의 차별에 맞서 일어나다.",
+   "script": "mangi_1176",
+   "requires_facts": [
+    "musin"
+   ],
+   "lost": "무신정변이 없어 수탈에 맞선 민란이 일어나지 않았다."
+  },
+  {
+   "id": "gimsami_1193",
+   "year": 1193,
+   "season": 2,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "revolt",
+     "cities": [
+      "dalgubeol"
+     ],
+     "from": "goryeo",
+     "to": "minran"
+    },
+    {
+     "type": "make_ruler",
+     "person": "gr72",
+     "faction": "minran"
+    }
+   ],
+   "chron": "운문의 김사미와 초전의 효심이 경상도에서 일어나다.",
+   "requires_facts": [
+    "musin"
+   ]
+  },
+  {
+   "id": "manjeok_1198",
+   "year": 1198,
+   "season": 1,
+   "type": "story",
+   "script": "manjeok_1198",
+   "requires_facts": [
+    "choe_regime"
+   ]
+  },
+  {
+   "id": "choe_king_1197",
+   "year": 1197,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "make_ruler",
+     "person": "gr18",
+     "faction": "goryeo"
+    }
+   ],
+   "chron": "최충헌이 명종을 폐하고 그 아우 신종을 세우다.",
+   "requires_facts": [
+    "choe_regime"
+   ]
+  },
+  {
+   "id": "mongol_1206",
+   "year": 1206,
+   "season": 1,
+   "type": "rename_faction",
+   "faction": "mongol",
+   "name": "몽골",
+   "ruler": "mg02",
+   "chron": "테무친이 쿠릴타이에서 칭기즈 칸으로 추대되어 몽골 고원을 하나로 묶다.",
+   "keep_dynasty": true,
+   "script": "mongol_1206"
+  },
+  {
+   "id": "choe_king_1211",
+   "year": 1211,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "make_ruler",
+     "person": "gr20",
+     "faction": "goryeo"
+    }
+   ],
+   "chron": "희종이 최충헌을 없애려다 실패하고 폐위되다. 최충헌이 강종을 세우다.",
+   "requires_facts": [
+    "choe_regime"
+   ]
+  },
+  {
+   "id": "yehuling_1211",
+   "year": 1211,
+   "season": 2,
+   "type": "calamity",
+   "faction": "jurchen",
+   "chron": "칭기즈 칸이 금을 치다. 야호령에서 금의 40만 대군이 무너지다.",
+   "troops": 0.55,
+   "loyalty": -10,
+   "food": 0.7
+  },
+  {
+   "id": "zhongdu_1215",
+   "year": 1215,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "youju",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "yeongju",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "songmak",
+     "from": "jurchen",
+     "to": "mongol"
+    }
+   ],
+   "chron": "몽골이 금의 중도(연경)를 함락하다. 금이 개봉으로 도읍을 옮기다.",
+   "script": "zhongdu_1215"
+  },
+  {
+   "id": "jin_south_1215",
+   "year": 1215,
+   "season": 2,
+   "type": "calamity",
+   "faction": "jurchen",
+   "chron": "도읍을 버린 금의 북쪽 땅에서 군사가 흩어지다.",
+   "troops": 0.6,
+   "loyalty": -10
+  },
+  {
+   "id": "liaodong_1231",
+   "year": 1231,
+   "season": 2,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "yodong",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "ansi",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "bisa",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "sinseong",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "ogol",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "gungnae",
+     "from": "jurchen",
+     "to": "mongol"
+    },
+    {
+     "type": "transfer_city",
+     "city": "buyeo",
+     "from": "jurchen",
+     "to": "mongol"
+    }
+   ],
+   "chron": "몽골이 요동을 휩쓸다. 압록강 너머가 모두 몽골의 땅이 되다."
+  },
+  {
+   "id": "mongol_1231",
+   "year": 1231,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "mongol",
+   "target": "goryeo",
+   "army": 60000,
+   "waves": 4,
+   "attrition": 0.75,
+   "train": 80,
+   "generals": [
+    "mg04"
+   ],
+   "script": "mongol_1231",
+   "name": "몽골의 1차 침입",
+   "withdraw": true
+  },
+  {
+   "id": "mongol_1235",
+   "year": 1235,
+   "season": 2,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "mongol",
+   "target": "goryeo",
+   "army": 70000,
+   "waves": 8,
+   "attrition": 0.85,
+   "train": 80,
+   "generals": [
+    "mg04",
+    "mg05"
+   ],
+   "script": "mongol_1235",
+   "name": "몽골의 3차 침입",
+   "withdraw": true
+  },
+  {
+   "id": "jin_fall_1234",
+   "year": 1234,
+   "season": 0,
+   "type": "annex",
+   "faction": "jurchen",
+   "to": "mongol",
+   "chron": "몽골과 남송의 협공 속에 금 애종이 채주에서 목숨을 끊다. 금이 무너지다.",
+   "script": "jin_fall_1234"
+  },
+  {
+   "id": "mongol_1253",
+   "year": 1253,
+   "season": 2,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "mongol",
+   "target": "goryeo",
+   "army": 80000,
+   "waves": 8,
+   "attrition": 0.85,
+   "train": 80,
+   "generals": [
+    "mg05"
+   ],
+   "script": "mongol_1253",
+   "name": "몽골의 5차 침입",
+   "withdraw": true
+  },
+  {
+   "id": "dongnyeong_1270",
+   "year": 1270,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "pyeongyang",
+     "from": "goryeo",
+     "to": "mongol"
+    },
+    {
+     "type": "capital",
+     "faction": "goryeo",
+     "city": "songak"
+    }
+   ],
+   "chron": "고려가 개경으로 돌아오다. 서경에 원의 동녕부가 서다.",
+   "requires_facts": [
+    "fork:mongol_1259:history"
+   ]
+  },
+  {
+   "id": "yuan_1271",
+   "year": 1271,
+   "season": 3,
+   "type": "rename_faction",
+   "faction": "mongol",
+   "name": "원",
+   "ruler": "mg07",
+   "chron": "쿠빌라이가 나라 이름을 원이라 하다.",
+   "keep_dynasty": true
+  },
+  {
+   "id": "yuan_capital_1272",
+   "year": 1272,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "capital",
+     "faction": "mongol",
+     "city": "youju"
+    }
+   ],
+   "chron": "원이 연경을 대도라 하고 도읍으로 삼다."
+  },
+  {
+   "id": "japan_1274",
+   "year": 1274,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "goryeo",
+     "troops": 0.85,
+     "food": 0.6
+    }
+   ],
+   "chron": "여몽 연합군이 일본을 치러 합포를 떠났으나 태풍을 만나 돌아오다. 고려는 배 900척과 군사 8천을 댔다.",
+   "script": "japan_1274",
+   "requires_facts": [
+    "fork:mongol_1259:history"
+   ]
+  },
+  {
+   "id": "song_fall_1279",
+   "year": 1279,
+   "season": 0,
+   "type": "annex",
+   "faction": "china",
+   "to": "mongol",
+   "chron": "애산 싸움에서 남송이 무너지다. 원이 중원을 모두 차지하다.",
+   "script": "song_fall_1279"
+  },
+  {
+   "id": "japan_1281",
+   "year": 1281,
+   "season": 2,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "goryeo",
+     "troops": 0.85,
+     "food": 0.6
+    }
+   ],
+   "chron": "여몽 연합군이 다시 일본을 쳤으나 태풍으로 무너지다.",
+   "requires_facts": [
+    "fork:mongol_1259:history"
+   ]
+  },
+  {
+   "id": "dongnyeong_back_1290",
+   "year": 1290,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "pyeongyang",
+     "from": "mongol",
+     "to": "goryeo"
+    }
+   ],
+   "chron": "원이 동녕부를 거두고 서경을 고려에 돌려주다."
+  },
+  {
+   "id": "heonjong_1095",
+   "year": 1095,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "make_ruler",
+     "person": "gr13",
+     "faction": "goryeo"
+    }
+   ],
+   "chron": "이자의의 난을 누른 계림공 왕옹이 조카 헌종에게서 왕위를 넘겨받다(숙종)."
+  },
+  {
+   "id": "abdicate_1313",
+   "year": 1313,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "make_ruler",
+     "person": "gr25",
+     "faction": "goryeo"
+    }
+   ],
+   "chron": "충선왕이 원의 연경에 머물며 왕위를 아들 충숙왕에게 넘기다."
+  },
+  {
+   "id": "wokou_1350",
+   "year": 1350,
+   "season": 1,
+   "type": "calamity",
+   "faction": "goryeo",
+   "chron": "경인년 왜구. 왜구가 고려 남쪽 바닷가를 휩쓸기 시작하다.",
+   "script": "wokou_1350",
+   "cities": [
+    "geumgwan",
+    "gangju",
+    "mujin",
+    "cheonghae",
+    "jindo",
+    "tamna"
+   ],
+   "loyalty": -10,
+   "pop": 0.92,
+   "agri": 0.9
+  },
+  {
+   "id": "chungjeong_1351",
+   "year": 1351,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "make_ruler",
+     "person": "gr29",
+     "faction": "goryeo",
+     "kill_prev": true,
+     "why": "폐위되어 강화도에서 독살되었다"
+    }
+   ],
+   "chron": "원이 충정왕을 폐하고 공민왕을 세우다."
+  },
+  {
+   "id": "redturban_1361",
+   "year": 1361,
+   "season": 3,
+   "type": "calamity",
+   "faction": "goryeo",
+   "chron": "홍건적 10만이 압록강을 건너 개경을 함락하다. 공민왕이 복주(안동)로 피난하다.",
+   "script": "redturban_1361",
+   "cities": [
+    "songak",
+    "pyeongyang",
+    "hanseong"
+   ],
+   "loyalty": -15,
+   "troops": 0.5,
+   "pop": 0.85,
+   "food": 0.7
+  },
+  {
+   "id": "ming_1368",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "ming",
+   "when": {
+    "year_min": 1368,
+    "year_max": 1370
+   },
+   "cities_pref": [
+    "milju",
+    "deungju"
+   ],
+   "take": [
+    "deungju"
+   ],
+   "troops": 30000,
+   "founder": "cn17",
+   "chron": "주원장이 남경에서 황제를 칭하고 명을 세우다.",
+   "script": "ming_1368"
+  },
+  {
+   "id": "dadu_1368",
+   "year": 1368,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "youju",
+     "from": "mongol",
+     "to": "ming"
+    },
+    {
+     "type": "transfer_city",
+     "city": "yeongju",
+     "from": "mongol",
+     "to": "ming"
+    }
+   ],
+   "chron": "명의 서달이 대도를 함락하다. 원의 순제가 북쪽으로 달아나다(북원)."
+  },
+  {
+   "id": "ming_liaodong_1371",
+   "year": 1371,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "yodong",
+     "from": "mongol",
+     "to": "ming"
+    },
+    {
+     "type": "transfer_city",
+     "city": "ansi",
+     "from": "mongol",
+     "to": "ming"
+    },
+    {
+     "type": "transfer_city",
+     "city": "bisa",
+     "from": "mongol",
+     "to": "ming"
+    },
+    {
+     "type": "transfer_city",
+     "city": "sinseong",
+     "from": "mongol",
+     "to": "ming"
+    }
+   ],
+   "chron": "명이 요동에 정료위를 두다."
+  },
+  {
+   "id": "wokou_1376",
+   "year": 1376,
+   "season": 2,
+   "type": "calamity",
+   "faction": "goryeo",
+   "chron": "왜구가 공주·부여까지 들어와 노략질하다. 최영이 홍산에서 무찌르다.",
+   "cities": [
+    "ungju",
+    "wansan",
+    "goryong",
+    "gangju",
+    "geumgwan"
+   ],
+   "loyalty": -8,
+   "pop": 0.92,
+   "agri": 0.9
+  },
+  {
+   "id": "hwangsan_1380",
+   "year": 1380,
+   "season": 2,
+   "type": "story",
+   "script": "hwangsan_1380"
+  },
+  {
+   "id": "chang_1389",
+   "year": 1389,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "make_ruler",
+     "person": "gr32",
+     "faction": "goryeo",
+     "kill_prev": true,
+     "why": "폐위되어 죽었다"
+    }
+   ],
+   "chron": "이성계 일파가 '폐가입진'을 내걸고 창왕을 폐한 뒤 공양왕을 세우다.",
+   "requires_facts": [
+    "lsg_hoegun"
+   ]
+  },
+  {
+   "id": "joseon_1392",
+   "year": 1392,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "goryeo",
+   "name": "조선",
+   "ruler": "gr95",
+   "chron": "이성계가 공양왕에게 왕위를 물려받아 새 왕조를 열다. 이듬해 나라 이름을 조선이라 하다.",
+   "requires_ruler": true,
+   "depose": true,
+   "depose_why": "왕위에서 물러나 원주로 쫓겨났다",
+   "requires_facts": [
+    "lsg_hoegun"
+   ],
+   "blocked_by_facts": [
+    "jmj_strike"
+   ],
+   "lost": "정몽주가 살아남아 고려의 사직이 이어졌다.",
+   "script": "joseon_1392"
+  }
+ ]
+}

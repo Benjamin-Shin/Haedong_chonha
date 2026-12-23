@@ -1,0 +1,224 @@
+{
+ "forks": [
+  {
+   "id": "saro_1619",
+   "year": 1619,
+   "season": 0,
+   "requires": {
+    "faction_alive": [
+     "joseon",
+     "jurchen",
+     "ming"
+    ]
+   },
+   "history": {
+    "label": "강홍립을 보내되 형세를 보아 항복하게 한다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "joseon",
+      "b": "jurchen",
+      "add": 20
+     },
+     {
+      "type": "relation",
+      "a": "joseon",
+      "b": "ming",
+      "add": -10
+     }
+    ],
+    "chron": "광해군이 명의 요청으로 강홍립의 1만 3천 군사를 보내다. 사르후에서 명군이 무너지자 강홍립이 후금에 항복하다(중립 외교)."
+   },
+   "alts": [
+    {
+     "label": "명을 도와 끝까지 싸운다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "joseon",
+       "b": "jurchen",
+       "add": -40
+      },
+      {
+       "type": "relation",
+       "a": "joseon",
+       "b": "ming",
+       "add": 30
+      },
+      {
+       "type": "calamity",
+       "faction": "joseon",
+       "cities": [
+        "heunghwa",
+        "pyeongyang"
+       ],
+       "troops": 0.7
+      }
+     ],
+     "chron": "조선군이 명과 함께 끝까지 싸우다 사르후에서 크게 잃다. 후금이 조선을 원수로 여기다."
+    }
+   ],
+   "chooser": "joseon",
+   "ai_history_chance": 0.8,
+   "script": "saro_1619_intro"
+  },
+  {
+   "id": "byeongja_1637",
+   "year": 1637,
+   "season": 0,
+   "requires": {
+    "faction_alive": [
+     "joseon",
+     "jurchen"
+    ],
+    "phase": "byeongja_1636"
+   },
+   "history": {
+    "label": "삼전도에서 청 태종에게 항복한다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "joseon",
+      "b": "jurchen",
+      "add": 40
+     },
+     {
+      "type": "relation",
+      "a": "joseon",
+      "b": "ming",
+      "add": -40
+     },
+     {
+      "type": "fact",
+      "name": "samjeondo"
+     }
+    ],
+    "chron": "인조가 남한산성을 나와 삼전도에서 세 번 절하고 아홉 번 머리를 조아리다. 소현세자와 봉림대군이 볼모로 심양에 가다."
+   },
+   "alts": [
+    {
+     "label": "남한산성에서 끝까지 버틴다",
+     "effects": [
+      {
+       "type": "invasion",
+       "id": "byeongja_1637b",
+       "attacker": "jurchen",
+       "target": "joseon",
+       "army": 70000,
+       "waves": 4,
+       "attrition": 0.8,
+       "train": 75,
+       "generals": [
+        "ju06",
+        "ju07"
+       ],
+       "script": "byeongja_1637b",
+       "name": "청의 재침",
+       "withdraw": false
+      }
+     ],
+     "chron": "인조가 척화파의 뜻을 따라 끝까지 버티다. 청군이 다시 몰려오다."
+    }
+   ],
+   "chooser": "joseon",
+   "ai_history_chance": 0.85,
+   "script": "byeongja_1637_intro",
+   "lost": "청군이 이미 물러가거나 오지 않아, 삼전도의 항복은 일어나지 않았다."
+  },
+  {
+   "id": "imo_1762",
+   "year": 1762,
+   "season": 1,
+   "requires": {
+    "faction_alive": [
+     "joseon"
+    ],
+    "alive": [
+     "js23"
+    ]
+   },
+   "history": {
+    "label": "세자를 뒤주에 가둔다",
+    "effects": [
+     {
+      "type": "kill_people",
+      "people": [
+       "js23"
+      ],
+      "why": "뒤주에 갇힌 지 8일 만에 죽었다(임오화변)"
+     }
+    ],
+    "chron": "영조가 사도세자를 뒤주에 가두다. 8일 만에 세자가 죽다."
+   },
+   "alts": [
+    {
+     "label": "세자를 용서하고 대리청정을 잇게 한다",
+     "effects": [
+      {
+       "type": "live_on",
+       "person": "js23",
+       "to": 1795
+      }
+     ],
+     "chron": "영조가 사도세자를 용서하다. 세자가 살아 왕위를 잇게 되다."
+    }
+   ],
+   "chooser": "joseon",
+   "ai_history_chance": 0.8,
+   "script": "imo_1762_intro"
+  },
+  {
+   "id": "cheokhwa_1871",
+   "year": 1871,
+   "season": 2,
+   "requires": {
+    "faction_alive": [
+     "joseon"
+    ]
+   },
+   "history": {
+    "label": "전국에 척화비를 세운다",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "joseon",
+      "add": 5
+     }
+    ],
+    "chron": "흥선대원군이 '양이가 쳐들어오는데 싸우지 않으면 화친이요, 화친을 주장함은 나라를 파는 것'이라 새긴 척화비를 세우다."
+   },
+   "alts": [
+    {
+     "label": "문호를 열고 서양과 조약을 맺는다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "joseon",
+       "add": 1500
+      },
+      {
+       "type": "fact",
+       "name": "early_open"
+      }
+     ],
+     "chron": "조선이 신미양요 뒤 미국과 먼저 조약을 맺고 문호를 열다."
+    }
+   ],
+   "chooser": "joseon",
+   "ai_history_chance": 0.8,
+   "script": "cheokhwa_1871_intro"
+  }
+ ],
+ "checkpoints": [
+  {
+   "year": 1500,
+   "text_if": "alive:joseon",
+   "text": "1500년, 조선이 건국 100년을 넘기다. 경국대전이 나라의 틀이 되었다."
+  },
+  {
+   "year": 1700,
+   "text_if": "alive:joseon",
+   "text": "1700년, 두 번의 왜란과 두 번의 호란을 지나 조선은 다시 일어서고 있다."
+  }
+ ]
+}

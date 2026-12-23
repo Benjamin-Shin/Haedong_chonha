@@ -1,0 +1,337 @@
+{
+ "events": [
+  {
+   "id": "dynasty_tang_705",
+   "year": 705,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "당",
+   "ruler": "c101",
+   "region": "중원",
+   "keep_dynasty": true,
+   "chron": "정변으로 측천무후가 물러나고 중종이 국호를 당으로 되돌리다.",
+   "script": "dynasty_tang_705"
+  },
+  {
+   "id": "anshi_755",
+   "year": 755,
+   "season": 3,
+   "type": "story",
+   "script": "anshi_755"
+  },
+  {
+   "id": "jangan_822",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "jangan",
+   "when": {
+    "year_min": 822,
+    "year_max": 823,
+    "faction_alive": "silla",
+    "max_loyalty": 75
+   },
+   "cities_pref": [
+    "ungju"
+   ],
+   "take": [
+    "wansan",
+    "seowon"
+   ],
+   "troops": 9000,
+   "founder": "s110",
+   "chron": "김헌창이 웅천주에서 나라 이름을 장안이라 하고 일어나다.",
+   "script": "jangan_822",
+   "requires_facts": [
+    "hc_revolt"
+   ]
+  },
+  {
+   "id": "cheonghae_828",
+   "year": 828,
+   "season": 2,
+   "type": "story",
+   "script": "cheonghae_828",
+   "requires_facts": [
+    "jbg_cheonghae"
+   ],
+   "lost": "장보고가 청해진을 세우지 않았다."
+  },
+  {
+   "id": "famine_821",
+   "year": 821,
+   "season": 0,
+   "type": "calamity",
+   "faction": "silla",
+   "loyalty": -12,
+   "pop": 0.93,
+   "food": 0.5,
+   "chron": "봄에 큰 기근이 들어 백성들이 자손을 팔아 살아가다.",
+   "script": "famine_821",
+   "sources": [
+    "삼국사기 신라본기 헌덕왕 13년"
+   ]
+  },
+  {
+   "id": "famine_832",
+   "year": 832,
+   "season": 1,
+   "type": "calamity",
+   "faction": "silla",
+   "loyalty": -10,
+   "pop": 0.95,
+   "agri": 0.9,
+   "food": 0.6,
+   "chron": "봄부터 여름까지 가물어 땅이 붉게 타고, 흉년이 들어 곳곳에서 도적이 일어나다.",
+   "script": "famine_832",
+   "sources": [
+    "삼국사기 신라본기 흥덕왕 7년"
+   ]
+  },
+  {
+   "id": "plague_833",
+   "year": 833,
+   "season": 3,
+   "type": "calamity",
+   "faction": "silla",
+   "loyalty": -8,
+   "pop": 0.9,
+   "troops": 0.85,
+   "chron": "나라 안에 큰 기근이 들고, 겨울에는 역병이 돌다.",
+   "sources": [
+    "삼국사기 신라본기 흥덕왕 8년"
+   ]
+  },
+  {
+   "id": "wonjong_889",
+   "year": 889,
+   "season": 1,
+   "type": "story",
+   "script": "wonjong_889",
+   "requires_facts": [
+    "fork:jinseong_889:history"
+   ],
+   "lost": "진성여왕이 세금을 덜어 주어, 사벌주에서 원종과 애노가 일어나는 일은 없었다."
+  },
+  {
+   "id": "bandits_896",
+   "year": 896,
+   "season": 1,
+   "type": "calamity",
+   "faction": "silla",
+   "loyalty": -12,
+   "troops": 0.6,
+   "spare_capital": true,
+   "chron": "붉은 바지를 입은 도적 떼(적고적)가 서남쪽에서 일어나 서울 서쪽 모량리까지 노략질하다.",
+   "script": "bandits_896",
+   "sources": [
+    "삼국사기 신라본기 진성왕 10년"
+   ]
+  },
+  {
+   "id": "hubaekje_892",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "hubaekje",
+   "when": {
+    "year_min": 892,
+    "year_max": 930,
+    "max_loyalty": 60
+   },
+   "cities_pref": [
+    "mujin",
+    "wansan",
+    "goryong",
+    "gangju"
+   ],
+   "take": [
+    "wansan",
+    "goryong",
+    "cheonghae",
+    "gangju"
+   ],
+   "troops": 18000,
+   "founder": "hb01",
+   "chron": "견훤이 무진주에서 일어나 후백제를 세우다.",
+   "script": "hubaekje_892",
+   "requires_facts": [
+    "gh_rise"
+   ],
+   "absorb": {
+    "from": "hojok",
+    "cities": [
+     "mujin",
+     "wansan",
+     "goryong",
+     "gangju",
+     "cheonghae",
+     "ungju"
+    ],
+    "_doc": "서남쪽 호족과 도적 무리가 견훤 밑으로 모인다"
+   }
+  },
+  {
+   "id": "taebong_901",
+   "type": "spawn_faction",
+   "check": "every_spring",
+   "faction": "taebong",
+   "when": {
+    "year_min": 901,
+    "year_max": 930,
+    "max_loyalty": 65
+   },
+   "cities_pref": [
+    "songak",
+    "cheorwon",
+    "bugwon",
+    "hanseong"
+   ],
+   "take": [
+    "cheorwon",
+    "bugwon",
+    "hanseong",
+    "biyeol",
+    "haseulla",
+    "gugwon"
+   ],
+   "troops": 30000,
+   "founder": "t01",
+   "absorb_free_people_of": "hojok",
+   "chron": "궁예가 송악에서 후고구려를 세우다.",
+   "script": "taebong_901",
+   "absorb": {
+    "from": "hojok",
+    "cities": [
+     "songak",
+     "cheorwon",
+     "bugwon",
+     "hanseong",
+     "biyeol",
+     "haseulla",
+     "gugwon"
+    ],
+    "_doc": "궁예가 양길·기훤 등 북쪽 호족의 무리를 거두어 일어선다"
+   }
+  },
+  {
+   "id": "dynasty_liang_907",
+   "year": 907,
+   "season": 1,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "후량",
+   "ruler": "c128",
+   "region": "중원",
+   "depose": true,
+   "chron": "주온이 당을 무너뜨리고 후량을 세우다.",
+   "script": "dynasty_liang_907"
+  },
+  {
+   "id": "liaodong_907",
+   "year": 907,
+   "season": 2,
+   "type": "calamity",
+   "faction": "china",
+   "cities": [
+    "ogol",
+    "sinseong",
+    "yodong",
+    "ansi",
+    "bisa",
+    "pyeongyang"
+   ],
+   "troops": 0.2,
+   "loyalty": -15,
+   "chron": "당이 무너지자 요동을 지키던 군사들이 중원의 난리 속으로 빠져나가다. 요동은 주인 없는 땅이 되어 간다.",
+   "sources": [
+    "요사 지리지 동경도"
+   ]
+  },
+  {
+   "id": "taebong_911",
+   "year": 911,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "taebong",
+   "name": "태봉",
+   "ruler": "t01",
+   "keep_dynasty": true,
+   "chron": "궁예가 나라 이름을 태봉으로 고치다."
+  },
+  {
+   "id": "liao_916",
+   "year": 916,
+   "season": 0,
+   "type": "rename_faction",
+   "faction": "khitan",
+   "name": "요",
+   "ruler": "k03",
+   "keep_dynasty": true,
+   "chron": "야율아보기가 황제를 칭하고 요를 세우다.",
+   "script": "liao_916"
+  },
+  {
+   "id": "goryeo_918",
+   "year": 918,
+   "season": 2,
+   "type": "rename_faction",
+   "faction": "taebong",
+   "name": "고려",
+   "ruler": "t02",
+   "requires_ruler": true,
+   "depose": true,
+   "chron": "왕건이 궁예를 몰아내고 고려를 세우다.",
+   "script": "goryeo_918",
+   "requires_facts": [
+    "wg_coup"
+   ],
+   "lost": "왕건이 추대되지 않아 고려는 세워지지 않았다."
+  },
+  {
+   "id": "dynasty_later_tang_923",
+   "year": 923,
+   "season": 2,
+   "type": "rename_faction",
+   "faction": "china",
+   "name": "후당",
+   "ruler": "c130",
+   "region": "중원",
+   "depose": true,
+   "chron": "이존욱이 후량을 무너뜨리고 후당을 세우다."
+  },
+  {
+   "id": "khitan_926",
+   "year": 925,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "khitan",
+   "target": "balhae",
+   "army": 90000,
+   "waves": 4,
+   "attrition": 0.75,
+   "train": 60,
+   "generals": [
+    "k03",
+    "k07",
+    "k06"
+   ],
+   "script": "khitan_926",
+   "name": "거란의 발해 원정"
+  },
+  {
+   "id": "silla_annex_935",
+   "year": 935,
+   "season": 3,
+   "type": "annex",
+   "faction": "silla",
+   "to": "taebong",
+   "chron": "신라 경순왕 김부가 천 년 사직을 고려에 넘기다.",
+   "script": "silla_annex_935",
+   "requires_name": "고려",
+   "requires_facts": [
+    "kb_submit"
+   ]
+  }
+ ]
+}

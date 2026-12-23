@@ -1,34 +1,84 @@
 extends Node
 ## 시대 팩(data/<era>/*.json)을 읽어 정적 데이터를 제공한다.
 ## 게임 진행 중 바뀌는 값은 Game(game_state.gd)이 가진다.
+##
+## 시대 목록은 data/eras.json, 모든 시대가 함께 쓰는 지형은 data/world/geo.json에 있다.
+## 시대 팩의 map.json은 도시·길·통일 대상만 두고, 지형 키(land, rivers 등)가 있으면 그 시대만 덮어쓴다.
 
-const DEFAULT_ERA := "res://data/era_four"
+const ERAS_PATH := "res://data/eras.json"
+const GEO_PATH := "res://data/world/geo.json"
+const SURNAMES_PATH := "res://data/world/surnames.json"
+## 인명 목록 파일 (data/world/names/<id>.json)
+const NAME_BOOKS := ["goguryeo", "baekje", "silla", "gaya", "balhae", "later_three", "tamna", "goryeo", "joseon", "modern", "contemporary", "encyclopedia"]
+const KIN_PATH := "res://data/world/kin.json"
+## 인물 규모: 핵심 = people.json만, 표준·전체 = people_more.json에서 tier가 2 이하·3 이하인 인물까지 더한다.
+const ROSTER := {1: ["핵심", "이름난 인물 위주. 신하 한 사람 한 사람이 귀하다."],
+	2: ["표준", "장수와 재상까지. 나라마다 인재가 넉넉하다."],
+	3: ["전체", "역사서와 백과사전에서 모은 인물 모두. 성마다 신하가 매우 많다."]}
+const DEFAULT_ERA := "four_kingdoms"
 
+var eras: Array = []             # 시대 목록 (eras.json): 순서대로
+var era_id = ""
 var era: Dictionary = {}
 var factions: Array = []
 var relations: Array = []
 var map: Dictionary = {}
 var people: Array = []
+var roster := 1                  # 인물 규모 (ROSTER의 열쇠). load_era가 읽을 인물 수를 정한다
+var variant := ""                # 시작 판도 (era.json variants의 id). ""이면 사료를 따른 기본 판도
+var start_vassals: Array = []    # 시작할 때의 속국 [{vassal, to}] (시작 판도에서 온다)
 var forks: Dictionary = {}
 var forced_events: Array = []
+var life_events: Array = []      # 생애 사건 (life_events.json의 events)
+var life_scenarios: Array = []   # 인물의 일생 시작점 (life_events.json의 scenarios)
 var scripts: Dictionary = {}     # 사건 설명 스크립트: id -> 조건별 판본 목록 (event_scripts.json)
 var clans: Dictionary = {}       # clan id -> {name, desc, sources}
 var portraits: Dictionary = {}   # 초상화 출처 목록 (data/portraits.json)
+var extra_factions: Array = []   # 이전 시대에서 이어져 온 세력 정의 (이 시대 팩에는 없는 세력)
+var surnames: Array = []         # 나라별 성씨·본관 (data/world/surnames.json). 모든 시대가 함께 쓴다
 
 var adj: Dictionary = {}        # city id -> Array[String]
 var sea: Dictionary = {}        # "a|b" -> true (바닷길)
 var city_pos: Dictionary = {}   # city id -> Vector2 (지도 좌표)
+var edge_terrain: Dictionary = {}   # "a|b" -> {river: 강 이름 또는 "", pass: 산맥 이름 또는 "", at: 지도 좌표(건너는 곳)}
+
+var _geo: Dictionary = {}
+var _villages: Dictionary = {}  # 군락인 도시 id -> true
 
 
-func load_era(dir: String = DEFAULT_ERA) -> void:
+func _init() -> void:
+	eras = _read(ERAS_PATH)["eras"]
+	surnames = _read(SURNAMES_PATH)["surnames"]
+
+
+## 시대 팩을 읽는다. id를 비우면 첫 시대(사국시대).
+func load_era(id: String = DEFAULT_ERA) -> void:
+	if id == "":
+		id = DEFAULT_ERA
+	var def := era_def(id)
+	assert(not def.is_empty(), "없는 시대입니다: " + id)
+	var dir: String = "res://data/" + def["dir"]
+	era_id = id
 	era = _read(dir + "/era.json")
 	var f: Dictionary = _read(dir + "/factions.json")
 	factions = f["factions"]
 	relations = f["relations"]
+	extra_factions.clear()
+	if _geo.is_empty():
+		_geo = _read(GEO_PATH)
 	map = _read(dir + "/map.json")
-	people = _read(dir + "/people.json")["people"]
+	for k in _geo:
+		if not map.has(k):
+			map[k] = _geo[k]
+	people = _read(dir + "/people.json")["people"] + _more_people(dir, roster)
 	forks = _read(dir + "/forks.json")
 	forced_events = _read(dir + "/forced_events.json")["events"]
+	life_events = []
+	life_scenarios = []
+	if FileAccess.file_exists(dir + "/life_events.json"):
+		var le: Dictionary = _read(dir + "/life_events.json")
+		life_events = le.get("events", [])
+		life_scenarios = le.get("scenarios", [])
 	scripts.clear()
 	if FileAccess.file_exists(dir + "/event_scripts.json"):
 		for sc in _read(dir + "/event_scripts.json")["scripts"]:
@@ -38,11 +88,15 @@ func load_era(dir: String = DEFAULT_ERA) -> void:
 	clans.clear()
 	for c in _read(dir + "/clans.json")["clans"]:
 		clans[c["id"]] = c
+	_apply_variant(dir)
 	portraits = _read("res://data/portraits.json")
 	adj.clear()
 	sea.clear()
 	city_pos.clear()
+	_villages.clear()
 	for c in map["cities"]:
+		if c.get("kind", "") == "village":
+			_villages[c["id"]] = true
 		adj[c["id"]] = []
 		city_pos[c["id"]] = project(c["lon"], c["lat"])
 	for e in map["edges"]:
@@ -51,11 +105,243 @@ func load_era(dir: String = DEFAULT_ERA) -> void:
 		if e["sea"]:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
+	_build_terrain()
+
+
+## 시작 판도(variant)를 시대 팩 위에 덮어쓴다. 이 시대에 없는 판도면 기본 판도로 되돌린다.
+## 세력·인물·가문은 같은 id면 적힌 항목만 바꾸고 없으면 더한다. 규칙은 같은 이름을 통째로 바꾼다.
+func _apply_variant(dir: String) -> void:
+	start_vassals = []
+	var def := {}
+	for v in era.get("variants", []):
+		if v["id"] == variant:
+			def = v
+	if def.is_empty():
+		variant = ""
+		return
+	var d: Dictionary = _read(dir + "/" + def["file"])
+	for c in map["cities"]:
+		c["owner"] = d.get("owners", {}).get(c["id"], c["owner"])
+	_merge_by_id(factions, d.get("factions", []))
+	_merge_by_id(people, d.get("people", []))
+	relations.append_array(d.get("relations", []))
+	for c in d.get("clans", []):
+		clans[c["id"]] = c
+	for sc in d.get("scripts", []):
+		scripts[sc["id"]] = [sc]
+	var rules: Dictionary = era.get("rules", {})
+	rules.merge(d.get("rules", {}), true)
+	for k in d.get("rules_add", {}):
+		rules[k] = rules.get(k, []) + d["rules_add"][k]
+	era["rules"] = rules
+	start_vassals = d.get("vassals", [])
+
+
+static func _merge_by_id(base: Array, extra: Array) -> void:
+	for x in extra:
+		var hit := false
+		for b in base:
+			if b["id"] == x["id"]:
+				b.merge(x, true)
+				hit = true
+				break
+		if not hit:
+			base.append(x)
+
+
+## 시대 팩의 더 많은 인물 (people_more.json). 규모가 핵심이거나 파일이 없으면 빈 배열.
+func _more_people(dir: String, tier: int) -> Array:
+	if tier < 2 or not FileAccess.file_exists(dir + "/people_more.json"):
+		return []
+	return _read(dir + "/people_more.json")["people"].filter(func(p): return int(p["tier"]) <= tier)
+
+
+## 이 시대에서 규모마다 나오는 인물 수: {1: n, 2: n, 3: n}
+func roster_counts() -> Dictionary:
+	var dir: String = "res://data/" + era_def(era_id)["dir"]
+	var base: int = _read(dir + "/people.json")["people"].size()
+	var more: Array = _more_people(dir, 3)
+	return {1: base, 2: base + more.filter(func(p): return int(p["tier"]) <= 2).size(), 3: base + more.size()}
+
+
+## 길마다 지형을 정한다: 지도의 강 줄기를 가로지르면 강 건너기, 산맥 능선을 넘으면 산길.
+## 모든 시대가 같은 지형(geo.json)을 쓰므로 시대 팩마다 따로 적지 않아도 된다. map.json의 길에 terrain을 적으면 그것을 따른다.
+func _build_terrain() -> void:
+	edge_terrain.clear()
+	var rnames: Array = map.get("river_names", [])
+	for e in map["edges"]:
+		if e["sea"]:
+			continue
+		var ca: Dictionary = city_def(e["a"])
+		var cb: Dictionary = city_def(e["b"])
+		var a := Vector2(ca["lon"], ca["lat"])
+		var b := Vector2(cb["lon"], cb["lat"])
+		var t := {"river": "", "pass": "", "at": (city_pos[e["a"]] + city_pos[e["b"]]) / 2.0}
+		var rivers: Array = map.get("rivers", [])
+		for i in rivers.size():
+			var hit = _crosses(a, b, rivers[i])
+			if hit != null:
+				t["river"] = rnames[i] if i < rnames.size() else "강"
+				t["at"] = project(hit.x, hit.y)
+				break
+		for rg in map.get("ranges", []):
+			var hit2 = _crosses(a, b, rg["pts"])
+			if hit2 != null:
+				t["pass"] = rg["name"]
+				if t["river"] == "":
+					t["at"] = project(hit2.x, hit2.y)
+				break
+		if e.has("terrain"):
+			t["river"] = e["terrain"].get("river", t["river"])
+			t["pass"] = e["terrain"].get("pass", t["pass"])
+		if t["river"] != "" or t["pass"] != "":
+			edge_terrain[e["a"] + "|" + e["b"]] = t
+			edge_terrain[e["b"] + "|" + e["a"]] = t
+
+
+## 선분 a-b가 꺾은선 pts([[경도, 위도], ...])와 만나는 첫 점. 없으면 null
+static func _crosses(a: Vector2, b: Vector2, pts: Array) -> Variant:
+	for i in pts.size() - 1:
+		var p := Vector2(pts[i][0], pts[i][1])
+		var q := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var hit = Geometry2D.segment_intersects_segment(a, b, p, q)
+		if hit != null:
+			return hit
+	return null
+
+
+## 두 성 사이 길의 지형. 지형이 없으면 빈 사전
+func terrain(a: String, b: String) -> Dictionary:
+	return edge_terrain.get(a + "|" + b, {})
+
+
+func era_def(id: String) -> Dictionary:
+	for e in eras:
+		if e["id"] == id:
+			return e
+	return {}
+
+
+## 플레이할 수 있는 시대인지 (시대 팩이 들어 있는지).
+func era_ready(id: String) -> bool:
+	var e := era_def(id)
+	return not e.is_empty() and e.get("status", "") == "ready"
+
+
+## 이 시대의 특수 규칙 하나. 없으면 빈 사전 (era.json의 rules).
+func rule(name: String) -> Dictionary:
+	return era.get("rules", {}).get(name, {})
+
+
+## 이전 시대에서 이어져 온 세력을 이 시대의 세력 목록에 더한다.
+func add_faction(def: Dictionary) -> void:
+	if not faction_def(def["id"]).is_empty():
+		return
+	factions.append(def)
+	extra_factions.append(def)
+
+
+## 새 가문이 고를 수 있는 성씨: 이 세력·이 시대에 기록된 성씨 (pick이 true인 것). [{surname, label}] 목록.
+## 같은 성(한자까지 같은)이 여러 갈래로 있으면 하나로 묶는다.
+func surnames_for(fid: String) -> Array:
+	var out: Array = []
+	var seen := {}
+	for s in surnames:
+		if not s.get("pick", true) or not fid in s["factions"] or not era_id in s["eras"]:
+			continue
+		var hj: String = s.get("hanja", "")
+		if seen.has(s["surname"] + hj):
+			continue
+		seen[s["surname"] + hj] = true
+		out.append({"surname": s["surname"], "label": "%s%s · %s" % [s["surname"], "(%s)" % hj if hj != "" else "", s["rank"]]})
+	return out
+
+
+var _book_links: Dictionary = {}  # "시대:인물 id" -> 인명 목록 항목
+var _packs: Dictionary = {}       # 시대 id -> {people, clans, factions} (백과가 지난 시대 인물을 찾을 때)
+
+
+## 게임 인물과 이어진 인명 목록 항목 (없으면 빈 사전). 인명 목록은 처음 부를 때 한 번 읽는다.
+func name_entry_for(era: String, pid: String) -> Dictionary:
+	if _book_links.is_empty():
+		for b in NAME_BOOKS:
+			for e in _read("res://data/world/names/%s.json" % b)["names"]:
+				for link in e.get("people", []):
+					_book_links[link] = e
+	return _book_links.get(era + ":" + pid, {})
+
+
+## 어느 시대든 그 시대 팩의 인물·가문·세력 정의를 id로 찾는다. 지금 시대를 바꾸지 않는다.
+func pack_def(era: String, kind: String, id) -> Dictionary:
+	if not _packs.has(era):
+		var def := era_def(era)
+		if def.is_empty() or not era_ready(era):
+			return {}
+		var pack := {}
+		for k in ["people", "clans", "factions"]:
+			pack[k] = {}
+			for x in _read("res://data/%s/%s.json" % [def["dir"], k])[k]:
+				pack[k][x["id"]] = x
+		for x in _more_people("res://data/" + def["dir"], 3):
+			pack["people"][x["id"]] = x
+		_packs[era] = pack
+	return _packs[era][kind].get(id, {})
+
+
+var _kin: Dictionary = {}         # 가족 관계 마디 id -> {n, h, y, f, b, p} (data/world/kin.json)
+var _kin_of: Dictionary = {}      # "시대:인물 id" -> 마디 id
+var _kin_sons: Dictionary = {}    # 마디 id -> 자녀 마디 id 목록
+
+func _load_kin() -> void:
+	if not _kin.is_empty() or not FileAccess.file_exists(KIN_PATH):
+		return
+	_kin = _read(KIN_PATH)["nodes"]
+	for id in _kin:
+		for link in _kin[id].get("p", []):
+			_kin_of[link] = id
+		var f = _kin[id].get("f")
+		if f != null:
+			if not _kin_sons.has(f):
+				_kin_sons[f] = []
+			_kin_sons[f].append(id)
+	for f in _kin_sons:
+		_kin_sons[f].sort_custom(func(a, b): return _birth(a) < _birth(b))
+
+
+func _birth(id: String) -> int:
+	var y = _kin[id].get("y", [null, null])[0]
+	return 9999 if y == null else int(y)
+
+
+## 기록에 나오는 가족 관계 마디 (없으면 "").
+func kin_id(era: String, pid: String) -> String:
+	_load_kin()
+	return _kin_of.get(era + ":" + pid, "")
+
+func kin_node(id: String) -> Dictionary:
+	return _kin.get(id, {})
+
+func kin_children(id: String) -> Array:
+	return _kin_sons.get(id, [])
+
+
+func surname_def(id) -> Dictionary:
+	if id == null or str(id) == "":
+		return {}
+	for s in surnames:
+		if s["id"] == id:
+			return s
+	return {}
 
 
 func project(lon: float, lat: float) -> Vector2:
 	var p: Dictionary = map["projection"]
 	return Vector2((lon - p["lon0"]) * p["sx"], (p["lat0"] - lat) * p["sy"])
+
+
+## 성이 아니라 군락(마을)인 곳인가 (map.json 도시의 kind가 "village")
+func is_village(id: String) -> bool:
+	return _villages.has(id)
 
 
 func faction_def(id: String) -> Dictionary:
@@ -67,6 +353,13 @@ func faction_def(id: String) -> Dictionary:
 
 func faction_ids() -> Array:
 	return factions.map(func(f): return f["id"])
+
+
+func city_def(id: String) -> Dictionary:
+	for c in map["cities"]:
+		if c["id"] == id:
+			return c
+	return {}
 
 
 func _read(path: String) -> Variant:
@@ -82,3 +375,17 @@ func portrait_path(person_id: String, gender: String) -> String:
 		if e["person"] == person_id:
 			return e["file"]
 	return portraits["defaults"]["f" if gender == "f" else "m"]
+
+
+## 성터가 어디로 알려져 있는지와 얼마나 확실한지 (map.json의 site, site_certainty). 적지 않은 성은 "".
+const SITE_CERTAINTY := {
+	"likely": "학계에서 유력하게 보는 자리",
+	"area": "일대로만 짐작하는 자리",
+	"site_only": "성터는 확인되지만 옛 이름은 몰라 오늘날 이름으로 적음",
+}
+
+func site_text(id: String) -> String:
+	for c in map["cities"]:
+		if c["id"] == id and c.has("site"):
+			return "성터: %s (%s)" % [c["site"], SITE_CERTAINTY[c["site_certainty"]]]
+	return ""

@@ -1,0 +1,118 @@
+{
+ "note": "남북국시대 가문. 사국시대와 같은 가문은 같은 id를 쓴다.",
+ "clans": [
+  {
+   "id": "silla_kim",
+   "name": "신라 김씨",
+   "desc": "신라 왕실과 진골 김씨",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "silla_park",
+   "name": "신라 박씨",
+   "desc": "신덕왕·경명왕·경애왕의 박씨 왕통",
+   "sources": [],
+   "surname": "박"
+  },
+  {
+   "id": "gaya_kim",
+   "name": "김해 김씨",
+   "desc": "김유신의 후손",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "gangneung_kim",
+   "name": "강릉 김씨",
+   "desc": "명주군왕 김주원의 후손 (김주원은 신라 김씨로 둔다)",
+   "sources": [],
+   "surname": "김"
+  },
+  {
+   "id": "gyeongju_choi",
+   "name": "경주 최씨",
+   "desc": "최치원·최언위 등 6두품 문사 가문",
+   "sources": [],
+   "surname": "최"
+  },
+  {
+   "id": "gyeon",
+   "name": "견씨",
+   "desc": "견훤과 그 아들들. 견훤의 본래 성은 이씨라고도 한다",
+   "sources": [],
+   "surname": "견"
+  },
+  {
+   "id": "kaesong_wang",
+   "name": "개성 왕씨",
+   "desc": "송악 호족 왕륭·왕건의 가문. 고려 왕실",
+   "sources": [],
+   "surname": "왕"
+  },
+  {
+   "id": "dae",
+   "name": "대씨",
+   "desc": "발해 왕실",
+   "sources": [],
+   "surname": "대"
+  },
+  {
+   "id": "li",
+   "name": "농서 이씨",
+   "desc": "당 황실",
+   "sources": [],
+   "surname": "이"
+  },
+  {
+   "id": "yamato_royal",
+   "name": "야마토 왕실",
+   "desc": "일본 천황가",
+   "sources": [],
+   "surname": "",
+   "name_style": "jp_royal"
+  },
+  {
+   "id": "fujiwara",
+   "name": "후지와라씨",
+   "desc": "일본의 섭관 가문",
+   "sources": [],
+   "surname": "후지와라노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "yelu",
+   "name": "야율씨",
+   "desc": "거란 질라부. 요 황실",
+   "sources": [],
+   "surname": "야율",
+   "name_style": "steppe"
+  },
+  {
+   "id": "shulu",
+   "name": "술률씨",
+   "desc": "거란 황후 가문",
+   "sources": [],
+   "surname": "술률",
+   "name_style": "steppe"
+  },
+  {
+   "id": "jang_bogo",
+   "name": "장보고 집안",
+   "desc": "청해진 대사 장보고와 그 후손. 본관은 전하지 않는다",
+   "sources": [
+    "삼국사기 열전 장보고"
+   ],
+   "surname": "장"
+  },
+  {
+   "id": "pyeongsan_sin",
+   "name": "평산 신씨",
+   "desc": "왕건을 대신해 죽은 개국공신 신숭겸이 시조",
+   "sources": [
+    "고려사 열전 신숭겸"
+   ],
+   "surname": "신"
+  }
+ ]
+}

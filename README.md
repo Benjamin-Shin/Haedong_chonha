@@ -6,15 +6,22 @@
 
 ## 현재 상태 (뼈대)
 
-- 551년 사국시대 시나리오 하나: 세력 8개, 도시 38개, 실존 인물 296명 (역사서 출처 표기)
+- 시대 시나리오 둘 (시작 화면에서 고름, 시대 계획은 `docs/eras.md`)
+  - 551년 사국시대: 세력 11개, 도시 84곳(한반도·만주에 중국과 일본까지), 실존 인물 322명 (역사서 출처 표기)
+  - 698년 남북국시대: 신라·발해, 도시 42개, 인물 194명, 후삼국과 고려 건국, 거란의 발해 원정
+- 시대가 끝나면(통일 또는 마지막 해) 결산 뒤 그 판도와 살아 있는 인물을 안고 다음 시대로 넘어감 (사국 → 남북국)
+- 가문 모드(기본, `docs/clan_mode.md`): 가문을 고르고 그 가문의 한 사람이 주인공. 왕·권신·충신·대신·성주·장수·상인·기술자·평민·하인·노예 가운데 지금 처지에 맞는 일을 계절마다 두 가지 한다. 나라들은 컴퓨터가 움직이고, 목표는 가문을 일으켜 오래 살아남는 것. "나라로 시작"은 나라 하나를 맡는 자유 모드
+- 대물림과 족보: 가문 있는 인물이 죽으면 자녀가 뒤를 잇고(역사 기록에 자녀가 없으면 가상 후손), 「족보」 화면에서 가계도를 봄
+- 시대마다 다른 규칙: 남북국시대는 해상 무역(청해진), 호족 이반(신라 하대), 오랜 평화
 - 플레이어는 한반도 세력(고구려·백제·신라·가야) 중 하나를 고르고, 나머지 세력은 모두 AI
-- 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·항복 권고)
-- 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 2개(우륵 망명, 나제동맹), 중원 왕조 교체(수·당)
+- 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·속국·항복 권고)
+- 직접 지휘하는 싸움(`docs/skirmish.md`): 플레이어가 공격하거나 공격받으면 칸 위에서 부대를 움직여 싸운다 (이동, 공격, 책략, 일기토, 성문, 구원군, 후퇴). 자동으로 처리할 수도 있고, 컴퓨터끼리는 늘 자동이다
+- 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
 
-아직 없는 것: 특수 국면(수·당 원정, 몽골 속국 등), 시대 결산과 다음 시대, 인물 300명 규모 데이터, 중국·일본 전역 지도.
+아직 없는 것: 근대 이후의 시대 팩, 중국·일본 전역 지도(중기 확장팩).
 
 ## 실행
 
@@ -25,19 +32,32 @@ Godot 4.3 이상에서 이 폴더를 프로젝트로 열고 실행(F5)합니다.
 godot --headless --path . --script res://tests/smoke_test.gd -- 60
 # 밸런스 측정: 세력마다 6판씩 100년(400턴), 플레이어 자리도 AI가 둔다 (auto면 자동 내정만)
 godot --headless --path . --script res://tests/balance_test.gd -- 6 400 ai
+# 시대 테스트: 남북국시대 시작, 후삼국·고려·거란 원정, 사국 → 남북국 이어하기, 저장
+godot --headless --path . --script res://tests/era_test.gd -- 80
+# 직접 지휘하는 싸움: 모든 길의 전장, 병력 비율별 승률, 행동, 맡는 몫, 턴 멈춤
+godot --headless --path . --script res://tests/skirmish_test.gd -- 120
+# 시대별 판도 흐름: 20년마다 세력별 성 수
+godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```
 
 ## 구조
 
 | 경로 | 내용 |
 | --- | --- |
+| `data/eras.json` | 시대 목록과 상태 |
+| `data/world/geo.json` | 모든 시대가 함께 쓰는 지형 (해안선·강·산) |
 | `data/era_four/` | 사국시대 시대 팩 (era, map, factions, people, forks, forced_events JSON) |
+| `data/era_north_south/` | 남북국시대 시대 팩 |
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
-| `scripts/core/battle.gd` | 공성전 판정 |
+| `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
+| `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/main.gd` | 화면 구성과 대화 상자 |
+| `scripts/ui/skirmish_scene.gd` | 직접 지휘하는 싸움의 화면 (`skirmish_board.gd` 격자 전장 그림과 연출) |
+| `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |
+| `scripts/ui/bgm.gd` | 배경 음악 (자동 로드 `Bgm`). 곡 넣는 법은 `docs/music.md` |
 | `tests/` | 스모크 테스트, 밸런스 측정, 화면 캡처 스크립트 |
 
 규칙은 화면과 분리되어 있어서 새 시대를 더할 때는 `data/<시대>/` 폴더를 만들고 엔진 코드는 최소한으로 고칩니다.
@@ -51,4 +71,14 @@ godot --headless --path . --script res://tests/balance_test.gd -- 6 400 ai
 
 ## 글꼴
 
-`assets/fonts/`의 나눔고딕과 고운바탕은 SIL Open Font License 1.1을 따릅니다 (같은 폴더의 OFL 파일).
+| 파일 | 쓰는 곳 |
+| --- | --- |
+| `NotoSansKR-Medium.ttf` | 본문 (본고딕) |
+| `HanjaFallback-Medium.ttf` | 본고딕 한국어판에 없는 한자 9,944자. Noto Sans TC·JP·SC에서 뽑아 합친 파일 |
+| `GowunBatang-Bold.ttf` | 제목, 나라·성·인물 이름 (고운바탕) |
+| `NanumGothic-Bold.ttf` | 지도 위 병력 숫자 (나눔고딕) |
+| `HanjaRare-Regular.ttf` | 본고딕과 HanjaFallback에도 없는 인명 한자. 하나조노 명조에서 뽑은 파일 (`tools/make_rare_hanja.py`) |
+
+`assets/fonts/`의 글꼴은 모두 SIL Open Font License 1.1을 따릅니다 (같은 폴더의 OFL 파일). 게임에 넣어 팔 수 있지만, 글꼴 파일만 따로 팔 수는 없습니다.
+
+본문 글꼴은 `scripts/ui/ui_theme.gd`의 `body_font()`와 `project.godot`의 `theme/custom_font`에서 바꿉니다. 화면은 1600×900 기준으로 그리고 창 크기에 맞춰 글자와 함께 커집니다 (`window/stretch`).

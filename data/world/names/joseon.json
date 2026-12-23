@@ -1,0 +1,3016 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "joseon_001",
+   "name": "태조",
+   "hanja": "太祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1392,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ],
+   "alias": "이성계(李成桂)",
+   "people": [
+    "joseon:gr95"
+   ]
+  },
+  {
+   "id": "joseon_002",
+   "name": "정종",
+   "hanja": "定宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1398,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 정종실록"
+   ],
+   "alias": "이방과(李芳果)",
+   "people": [
+    "joseon:js02"
+   ]
+  },
+  {
+   "id": "joseon_003",
+   "name": "태종",
+   "hanja": "太宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1400,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ],
+   "alias": "이방원(李芳遠)",
+   "people": [
+    "joseon:gr96"
+   ]
+  },
+  {
+   "id": "joseon_004",
+   "name": "세종",
+   "hanja": "世宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1418,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "alias": "이도(李祹)",
+   "people": [
+    "joseon:js04"
+   ]
+  },
+  {
+   "id": "joseon_005",
+   "name": "문종",
+   "hanja": "文宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1450,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 문종실록"
+   ],
+   "alias": "이향(李珦)",
+   "people": [
+    "joseon:js05"
+   ]
+  },
+  {
+   "id": "joseon_006",
+   "name": "단종",
+   "hanja": "端宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1452,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 단종실록"
+   ],
+   "alias": "이홍위(李弘暐)",
+   "people": [
+    "joseon:js06"
+   ]
+  },
+  {
+   "id": "joseon_007",
+   "name": "세조",
+   "hanja": "世祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1455,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ],
+   "alias": "이유(李瑈)",
+   "people": [
+    "joseon:js07"
+   ]
+  },
+  {
+   "id": "joseon_008",
+   "name": "예종",
+   "hanja": "睿宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1468,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 예종실록"
+   ],
+   "people": [
+    "joseon:js08"
+   ]
+  },
+  {
+   "id": "joseon_009",
+   "name": "성종",
+   "hanja": "成宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1469,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 성종실록"
+   ],
+   "alias": "이혈(李娎)",
+   "people": [
+    "joseon:js09"
+   ]
+  },
+  {
+   "id": "joseon_010",
+   "name": "연산군",
+   "hanja": "燕山君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1494,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 연산군일기"
+   ],
+   "alias": "이융(李㦕)",
+   "people": [
+    "joseon:js10"
+   ]
+  },
+  {
+   "id": "joseon_011",
+   "name": "중종",
+   "hanja": "中宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1506,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ],
+   "alias": "이역(李懌)",
+   "people": [
+    "joseon:js11"
+   ]
+  },
+  {
+   "id": "joseon_012",
+   "name": "인종",
+   "hanja": "仁宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1544,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 인종실록"
+   ],
+   "people": [
+    "joseon:js12"
+   ]
+  },
+  {
+   "id": "joseon_013",
+   "name": "명종",
+   "hanja": "明宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1545,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ],
+   "people": [
+    "joseon:js13"
+   ]
+  },
+  {
+   "id": "joseon_014",
+   "name": "선조",
+   "hanja": "宣祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1567,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "alias": "이연(李昖)",
+   "people": [
+    "joseon:js14"
+   ]
+  },
+  {
+   "id": "joseon_015",
+   "name": "광해군",
+   "hanja": "光海君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1608,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ],
+   "alias": "이혼(李琿)",
+   "people": [
+    "joseon:js15"
+   ]
+  },
+  {
+   "id": "joseon_016",
+   "name": "인조",
+   "hanja": "仁祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1623,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "alias": "이종(李倧)",
+   "people": [
+    "joseon:js16"
+   ]
+  },
+  {
+   "id": "joseon_017",
+   "name": "효종",
+   "hanja": "孝宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1649,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 효종실록"
+   ],
+   "alias": "이호(李淏)",
+   "people": [
+    "joseon:js18"
+   ]
+  },
+  {
+   "id": "joseon_018",
+   "name": "현종",
+   "hanja": "顯宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1659,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 현종실록"
+   ],
+   "people": [
+    "joseon:js19"
+   ]
+  },
+  {
+   "id": "joseon_019",
+   "name": "숙종",
+   "hanja": "肅宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1674,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ],
+   "alias": "이순(李焞)",
+   "people": [
+    "joseon:js20"
+   ]
+  },
+  {
+   "id": "joseon_020",
+   "name": "경종",
+   "hanja": "景宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1720,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 경종실록"
+   ],
+   "people": [
+    "joseon:js21"
+   ]
+  },
+  {
+   "id": "joseon_021",
+   "name": "영조",
+   "hanja": "英祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1724,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 영조실록"
+   ],
+   "alias": "이금(李昑)",
+   "people": [
+    "joseon:js22"
+   ]
+  },
+  {
+   "id": "joseon_022",
+   "name": "정조",
+   "hanja": "正祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1776,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 정조실록"
+   ],
+   "alias": "이산(李祘)",
+   "people": [
+    "joseon:js24"
+   ]
+  },
+  {
+   "id": "joseon_023",
+   "name": "순조",
+   "hanja": "純祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1800,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ],
+   "people": [
+    "joseon:js25"
+   ]
+  },
+  {
+   "id": "joseon_024",
+   "name": "헌종",
+   "hanja": "憲宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1834,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 헌종실록"
+   ],
+   "people": [
+    "joseon:js26"
+   ]
+  },
+  {
+   "id": "joseon_025",
+   "name": "철종",
+   "hanja": "哲宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1849,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 철종실록"
+   ],
+   "alias": "이원범(李元範)",
+   "people": [
+    "joseon:js27"
+   ]
+  },
+  {
+   "id": "joseon_026",
+   "name": "고종",
+   "hanja": "高宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1863,
+   "role": "왕",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "alias": "이재황(李載晃)",
+   "note": "고종은 1897년 대한제국 황제가 되었다",
+   "people": [
+    "joseon:js28"
+   ]
+  },
+  {
+   "id": "joseon_027",
+   "name": "정도전",
+   "hanja": "鄭道傳",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.bonghwa_jeong",
+   "year": 1392,
+   "role": "개국공신. 조선경국전",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ],
+   "people": [
+    "joseon:gr98"
+   ]
+  },
+  {
+   "id": "joseon_028",
+   "name": "조준",
+   "hanja": "趙浚",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1392,
+   "role": "개국공신. 과전법",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ],
+   "people": [
+    "joseon:gr104"
+   ]
+  },
+  {
+   "id": "joseon_029",
+   "name": "남은",
+   "hanja": "南誾",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.uiryeong_nam",
+   "year": 1392,
+   "role": "개국공신",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "joseon_030",
+   "name": "무학",
+   "hanja": "無學",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1392,
+   "role": "한양 천도를 도운 왕사",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ],
+   "alias": "자초(自超)"
+  },
+  {
+   "id": "joseon_031",
+   "name": "하륜",
+   "hanja": "河崙",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jinju_ha",
+   "year": 1400,
+   "role": "태종의 책사. 영의정",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ],
+   "people": [
+    "joseon:js40"
+   ]
+  },
+  {
+   "id": "joseon_032",
+   "name": "이숙번",
+   "hanja": "李叔蕃",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1400,
+   "role": "왕자의 난 공신",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ],
+   "people": [
+    "joseon:js41"
+   ]
+  },
+  {
+   "id": "joseon_033",
+   "name": "원경왕후",
+   "hanja": "元敬王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.yeoheung_min",
+   "year": 1400,
+   "role": "태종의 왕비",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ]
+  },
+  {
+   "id": "joseon_034",
+   "name": "민무구",
+   "hanja": "閔無咎",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yeoheung_min",
+   "year": 1407,
+   "role": "원경왕후의 동생. 사사",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ]
+  },
+  {
+   "id": "joseon_035",
+   "name": "이방번",
+   "hanja": "李芳蕃",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1398,
+   "role": "태조의 아들. 1차 왕자의 난에 죽음",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "joseon_036",
+   "name": "이방석",
+   "hanja": "李芳碩",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1398,
+   "role": "태조의 세자. 1차 왕자의 난에 죽음",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "joseon_037",
+   "name": "이방간",
+   "hanja": "李芳幹",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1400,
+   "role": "2차 왕자의 난을 일으킴",
+   "sources": [
+    "조선왕조실록 정종실록"
+   ]
+  },
+  {
+   "id": "joseon_038",
+   "name": "신덕왕후",
+   "hanja": "神德王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1392,
+   "role": "태조의 계비",
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "joseon_039",
+   "name": "양녕대군",
+   "hanja": "讓寧大君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1418,
+   "role": "태종의 맏아들. 세자에서 폐위",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ]
+  },
+  {
+   "id": "joseon_040",
+   "name": "효령대군",
+   "hanja": "孝寧大君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1418,
+   "role": "태종의 둘째 아들",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ]
+  },
+  {
+   "id": "joseon_041",
+   "name": "심온",
+   "hanja": "沈溫",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.cheongsong_sim",
+   "year": 1418,
+   "role": "세종의 장인. 사사",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ]
+  },
+  {
+   "id": "joseon_042",
+   "name": "소헌왕후",
+   "hanja": "昭憲王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.cheongsong_sim",
+   "year": 1418,
+   "role": "세종의 왕비",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ]
+  },
+  {
+   "id": "joseon_043",
+   "name": "황희",
+   "hanja": "黃喜",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jangsu_hwang",
+   "year": 1431,
+   "role": "세종 때 영의정",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "people": [
+    "joseon:js43"
+   ]
+  },
+  {
+   "id": "joseon_044",
+   "name": "맹사성",
+   "hanja": "孟思誠",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1430,
+   "role": "세종 때 좌의정",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "people": [
+    "joseon:js44"
+   ]
+  },
+  {
+   "id": "joseon_045",
+   "name": "장영실",
+   "hanja": "蔣英實",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1434,
+   "role": "관노 출신 과학자. 자격루·측우기",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "note": "본관 아산은 후대 족보",
+   "people": [
+    "joseon:js45"
+   ]
+  },
+  {
+   "id": "joseon_046",
+   "name": "이천",
+   "hanja": "李蕆",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1434,
+   "role": "앙부일구·갑인자 제작을 이끈 무신",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ]
+  },
+  {
+   "id": "joseon_047",
+   "name": "박연",
+   "hanja": "朴堧",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1430,
+   "role": "아악을 정리한 음악가",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "people": [
+    "joseon:js48"
+   ]
+  },
+  {
+   "id": "joseon_048",
+   "name": "정인지",
+   "hanja": "鄭麟趾",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.hadong_jeong",
+   "year": 1446,
+   "role": "훈민정음 해례 서문",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "people": [
+    "joseon:js49"
+   ]
+  },
+  {
+   "id": "joseon_049",
+   "name": "성삼문",
+   "hanja": "成三問",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "사육신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ],
+   "people": [
+    "joseon:js51"
+   ]
+  },
+  {
+   "id": "joseon_050",
+   "name": "박팽년",
+   "hanja": "朴彭年",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "사육신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ],
+   "people": [
+    "joseon:js52"
+   ]
+  },
+  {
+   "id": "joseon_051",
+   "name": "하위지",
+   "hanja": "河緯地",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "사육신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_052",
+   "name": "이개",
+   "hanja": "李塏",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "사육신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_053",
+   "name": "유성원",
+   "hanja": "柳誠源",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "사육신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_054",
+   "name": "유응부",
+   "hanja": "兪應孚",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "사육신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_055",
+   "name": "김시습",
+   "hanja": "金時習",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1456,
+   "role": "생육신. 금오신화",
+   "sources": [
+    "매월당집"
+   ]
+  },
+  {
+   "id": "joseon_056",
+   "name": "최윤덕",
+   "hanja": "崔潤德",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1433,
+   "role": "4군을 개척",
+   "sources": [
+    "조선왕조실록 세종실록"
+   ],
+   "people": [
+    "joseon:js46"
+   ]
+  },
+  {
+   "id": "joseon_057",
+   "name": "김종서",
+   "hanja": "金宗瑞",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.suncheon_kim",
+   "year": 1453,
+   "role": "6진을 개척. 계유정난에 죽음",
+   "sources": [
+    "조선왕조실록 세종실록",
+    "조선왕조실록 단종실록"
+   ],
+   "people": [
+    "joseon:js47"
+   ]
+  },
+  {
+   "id": "joseon_058",
+   "name": "황보인",
+   "hanja": "皇甫仁",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1453,
+   "role": "영의정. 계유정난에 죽음",
+   "sources": [
+    "조선왕조실록 단종실록"
+   ]
+  },
+  {
+   "id": "joseon_059",
+   "name": "안평대군",
+   "hanja": "安平大君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1453,
+   "role": "세종의 아들. 계유정난에 죽음",
+   "sources": [
+    "조선왕조실록 단종실록"
+   ]
+  },
+  {
+   "id": "joseon_060",
+   "name": "금성대군",
+   "hanja": "錦城大君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1457,
+   "role": "단종 복위를 꾀하다 죽음",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_061",
+   "name": "한명회",
+   "hanja": "韓明澮",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.cheongju_han",
+   "year": 1453,
+   "role": "계유정난의 책사",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ],
+   "people": [
+    "joseon:js53"
+   ]
+  },
+  {
+   "id": "joseon_062",
+   "name": "권람",
+   "hanja": "權擥",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.andong_kwon",
+   "year": 1453,
+   "role": "계유정난 공신",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_063",
+   "name": "신숙주",
+   "hanja": "申叔舟",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.goryeong_sin",
+   "year": 1460,
+   "role": "해동제국기",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ],
+   "people": [
+    "joseon:js50"
+   ]
+  },
+  {
+   "id": "joseon_064",
+   "name": "이징옥",
+   "hanja": "李澄玉",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1453,
+   "role": "함길도에서 반란",
+   "sources": [
+    "조선왕조실록 단종실록"
+   ]
+  },
+  {
+   "id": "joseon_065",
+   "name": "이시애",
+   "hanja": "李施愛",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1467,
+   "role": "함길도에서 반란",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ],
+   "people": [
+    "joseon:js54"
+   ]
+  },
+  {
+   "id": "joseon_066",
+   "name": "남이",
+   "hanja": "南怡",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.uiryeong_nam",
+   "year": 1468,
+   "role": "이시애의 난 진압. 역모로 죽음",
+   "sources": [
+    "조선왕조실록 예종실록"
+   ],
+   "people": [
+    "joseon:js55"
+   ]
+  },
+  {
+   "id": "joseon_067",
+   "name": "정희왕후",
+   "hanja": "貞熹王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.papyeong_yun",
+   "year": 1468,
+   "role": "세조의 왕비. 수렴청정",
+   "sources": [
+    "조선왕조실록 예종실록"
+   ]
+  },
+  {
+   "id": "joseon_068",
+   "name": "소혜왕후",
+   "hanja": "昭惠王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.cheongju_han",
+   "year": 1470,
+   "role": "성종의 어머니. 내훈",
+   "sources": [
+    "조선왕조실록 성종실록"
+   ],
+   "alias": "인수대비"
+  },
+  {
+   "id": "joseon_069",
+   "name": "서거정",
+   "hanja": "徐居正",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.daegu_seo",
+   "year": 1478,
+   "role": "동문선",
+   "sources": [
+    "조선왕조실록 성종실록"
+   ]
+  },
+  {
+   "id": "joseon_070",
+   "name": "강희맹",
+   "hanja": "姜希孟",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jinju_gang",
+   "year": 1480,
+   "role": "금양잡록",
+   "sources": [
+    "조선왕조실록 성종실록"
+   ]
+  },
+  {
+   "id": "joseon_071",
+   "name": "강희안",
+   "hanja": "姜希顔",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jinju_gang",
+   "year": 1450,
+   "role": "화가. 고사관수도",
+   "sources": [
+    "조선왕조실록 세조실록"
+   ]
+  },
+  {
+   "id": "joseon_072",
+   "name": "김종직",
+   "hanja": "金宗直",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.seonsan_kim",
+   "year": 1480,
+   "role": "사림의 영수. 조의제문",
+   "sources": [
+    "조선왕조실록 성종실록"
+   ],
+   "people": [
+    "joseon:js56"
+   ]
+  },
+  {
+   "id": "joseon_073",
+   "name": "김일손",
+   "hanja": "金馹孫",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1498,
+   "role": "무오사화에 죽은 사관",
+   "sources": [
+    "조선왕조실록 연산군일기"
+   ]
+  },
+  {
+   "id": "joseon_074",
+   "name": "유자광",
+   "hanja": "柳子光",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1498,
+   "role": "무오사화를 일으킴",
+   "sources": [
+    "조선왕조실록 연산군일기"
+   ]
+  },
+  {
+   "id": "joseon_075",
+   "name": "폐비 윤씨",
+   "hanja": null,
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1479,
+   "role": "연산군의 어머니. 사사",
+   "sources": [
+    "조선왕조실록 성종실록"
+   ],
+   "note": "함안 윤씨 윤기견의 딸"
+  },
+  {
+   "id": "joseon_076",
+   "name": "김굉필",
+   "hanja": "金宏弼",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1504,
+   "role": "갑자사화에 죽은 사림",
+   "sources": [
+    "조선왕조실록 연산군일기"
+   ],
+   "people": [
+    "joseon:js57"
+   ]
+  },
+  {
+   "id": "joseon_077",
+   "name": "정여창",
+   "hanja": "鄭汝昌",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.hadong_jeong",
+   "year": 1504,
+   "role": "사림",
+   "sources": [
+    "조선왕조실록 연산군일기"
+   ]
+  },
+  {
+   "id": "joseon_078",
+   "name": "홍길동",
+   "hanja": "洪吉同",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1500,
+   "role": "충청도 일대 도적의 우두머리",
+   "sources": [
+    "조선왕조실록 연산군일기"
+   ],
+   "alias": "洪吉童(소설 표기)",
+   "note": "허균의 소설 주인공의 모델"
+  },
+  {
+   "id": "joseon_079",
+   "name": "박원종",
+   "hanja": "朴元宗",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1506,
+   "role": "중종반정의 주도자",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon_080",
+   "name": "성희안",
+   "hanja": "成希顔",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1506,
+   "role": "중종반정의 주도자",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon_081",
+   "name": "조광조",
+   "hanja": "趙光祖",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.hanyang_jo",
+   "year": 1519,
+   "role": "현량과를 연 개혁가. 기묘사화에 죽음",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ],
+   "people": [
+    "joseon:js58"
+   ]
+  },
+  {
+   "id": "joseon_082",
+   "name": "정광필",
+   "hanja": "鄭光弼",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.dongnae_jeong",
+   "year": 1519,
+   "role": "영의정. 조광조를 변호",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon_083",
+   "name": "남곤",
+   "hanja": "南袞",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1519,
+   "role": "기묘사화를 일으킴",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon_084",
+   "name": "심정",
+   "hanja": "沈貞",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1519,
+   "role": "기묘사화를 일으킴",
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon_085",
+   "name": "문정왕후",
+   "hanja": "文定王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.papyeong_yun",
+   "year": 1545,
+   "role": "중종의 계비. 수렴청정",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ]
+  },
+  {
+   "id": "joseon_086",
+   "name": "윤임",
+   "hanja": "尹任",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.papyeong_yun",
+   "year": 1545,
+   "role": "대윤. 을사사화에 죽음",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ]
+  },
+  {
+   "id": "joseon_087",
+   "name": "윤원형",
+   "hanja": "尹元衡",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.papyeong_yun",
+   "year": 1545,
+   "role": "소윤. 을사사화를 일으킴",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ],
+   "people": [
+    "joseon:js62"
+   ]
+  },
+  {
+   "id": "joseon_088",
+   "name": "정난정",
+   "hanja": "鄭蘭貞",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1560,
+   "role": "윤원형의 첩",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ]
+  },
+  {
+   "id": "joseon_089",
+   "name": "보우",
+   "hanja": "普雨",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1550,
+   "role": "문정왕후의 신임을 받은 승려",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ]
+  },
+  {
+   "id": "joseon_090",
+   "name": "임꺽정",
+   "hanja": "林巨正",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1559,
+   "role": "황해도 일대의 도적 우두머리",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ],
+   "people": [
+    "joseon:js63"
+   ]
+  },
+  {
+   "id": "joseon_091",
+   "name": "서경덕",
+   "hanja": "徐敬德",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1540,
+   "role": "화담. 기 철학",
+   "sources": [
+    "화담집"
+   ]
+  },
+  {
+   "id": "joseon_092",
+   "name": "황진이",
+   "hanja": "黃眞伊",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1530,
+   "role": "개성의 기생 시인",
+   "sources": [
+    "어우야담",
+    "송도기이"
+   ],
+   "note": "이름과 행적은 야사에 전한다"
+  },
+  {
+   "id": "joseon_093",
+   "name": "이언적",
+   "hanja": "李彦迪",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1540,
+   "role": "회재. 동방 오현",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ]
+  },
+  {
+   "id": "joseon_094",
+   "name": "이황",
+   "hanja": "李滉",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jinseong_lee",
+   "year": 1560,
+   "role": "퇴계. 성학십도",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js59"
+   ]
+  },
+  {
+   "id": "joseon_095",
+   "name": "조식",
+   "hanja": "曺植",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.changnyeong_jo",
+   "year": 1560,
+   "role": "남명",
+   "sources": [
+    "조선왕조실록 명종실록"
+   ],
+   "people": [
+    "joseon:js61"
+   ]
+  },
+  {
+   "id": "joseon_096",
+   "name": "기대승",
+   "hanja": "奇大升",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1560,
+   "role": "이황과 사단칠정 논쟁",
+   "sources": [
+    "고봉집"
+   ]
+  },
+  {
+   "id": "joseon_097",
+   "name": "이이",
+   "hanja": "李珥",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.deoksu_lee",
+   "year": 1580,
+   "role": "율곡. 성학집요",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js60"
+   ]
+  },
+  {
+   "id": "joseon_098",
+   "name": "신사임당",
+   "hanja": "申師任堂",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1540,
+   "role": "이이의 어머니. 서화가",
+   "sources": [
+    "율곡전서"
+   ]
+  },
+  {
+   "id": "joseon_099",
+   "name": "성혼",
+   "hanja": "成渾",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1580,
+   "role": "우계. 이이의 벗",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_100",
+   "name": "심의겸",
+   "hanja": "沈義謙",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.cheongsong_sim",
+   "year": 1575,
+   "role": "동서 분당의 서인 쪽",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_101",
+   "name": "김효원",
+   "hanja": "金孝元",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1575,
+   "role": "동서 분당의 동인 쪽",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_102",
+   "name": "정여립",
+   "hanja": "鄭汝立",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1589,
+   "role": "역모 사건(기축옥사)",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_103",
+   "name": "정철",
+   "hanja": "鄭澈",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yeonil_jeong",
+   "year": 1589,
+   "role": "관동별곡. 기축옥사를 다스림",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_104",
+   "name": "이순신",
+   "hanja": "李舜臣",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.deoksu_lee",
+   "year": 1592,
+   "role": "삼도수군통제사",
+   "sources": [
+    "조선왕조실록 선조실록",
+    "난중일기"
+   ],
+   "people": [
+    "joseon:js65"
+   ]
+  },
+  {
+   "id": "joseon_105",
+   "name": "원균",
+   "hanja": "元均",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1597,
+   "role": "칠천량에서 패한 수군 장수",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js76"
+   ]
+  },
+  {
+   "id": "joseon_106",
+   "name": "권율",
+   "hanja": "權慄",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.andong_kwon",
+   "year": 1593,
+   "role": "행주대첩",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js66"
+   ]
+  },
+  {
+   "id": "joseon_107",
+   "name": "신효창",
+   "hanja": "申孝昌",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.pyeongsan_sin",
+   "year": 1394,
+   "role": "호조전서·대사헌·충청도도관찰사. 고려 어사대부 신군평의 손자",
+   "sources": [
+    "조선왕조실록 태종실록"
+   ],
+   "people": [
+    "joseon:js201"
+   ]
+  },
+  {
+   "id": "joseon_108",
+   "name": "신립",
+   "hanja": "申砬",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.pyeongsan_sin",
+   "year": 1592,
+   "role": "탄금대에서 전사",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js68"
+   ]
+  },
+  {
+   "id": "joseon_109",
+   "name": "김시민",
+   "hanja": "金時敏",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "진주성 1차 전투",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js69"
+   ]
+  },
+  {
+   "id": "joseon_110",
+   "name": "곽재우",
+   "hanja": "郭再祐",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "홍의장군. 의병장",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js67"
+   ]
+  },
+  {
+   "id": "joseon_111",
+   "name": "조헌",
+   "hanja": "趙憲",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "금산에서 전사한 의병장",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_112",
+   "name": "고경명",
+   "hanja": "高敬命",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "금산에서 전사한 의병장",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_113",
+   "name": "김천일",
+   "hanja": "金千鎰",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1593,
+   "role": "진주성 2차 전투에서 전사",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_114",
+   "name": "휴정",
+   "hanja": "休靜",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "서산대사. 승병장",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "alias": "서산대사",
+   "people": [
+    "joseon:js70"
+   ]
+  },
+  {
+   "id": "joseon_115",
+   "name": "유정",
+   "hanja": "惟政",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "사명대사. 승병장",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "alias": "사명대사",
+   "people": [
+    "joseon:js71"
+   ]
+  },
+  {
+   "id": "joseon_116",
+   "name": "논개",
+   "hanja": "論介",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1593,
+   "role": "진주성에서 왜장을 안고 투신",
+   "sources": [
+    "어우야담"
+   ],
+   "note": "야사에 전한다"
+  },
+  {
+   "id": "joseon_117",
+   "name": "류성룡",
+   "hanja": "柳成龍",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.pungsan_ryu",
+   "year": 1592,
+   "role": "영의정. 징비록",
+   "sources": [
+    "조선왕조실록 선조실록",
+    "징비록"
+   ],
+   "people": [
+    "joseon:js64"
+   ]
+  },
+  {
+   "id": "joseon_118",
+   "name": "이항복",
+   "hanja": "李恒福",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gyeongju_lee",
+   "year": 1592,
+   "role": "병조판서. 오성",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js74"
+   ]
+  },
+  {
+   "id": "joseon_119",
+   "name": "이덕형",
+   "hanja": "李德馨",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1592,
+   "role": "한음. 명에 원군을 청함",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ],
+   "people": [
+    "joseon:js73"
+   ]
+  },
+  {
+   "id": "joseon_120",
+   "name": "윤두수",
+   "hanja": "尹斗壽",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.haepyeong_yun",
+   "year": 1592,
+   "role": "좌의정",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_121",
+   "name": "김성일",
+   "hanja": "金誠一",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.uiseong_kim",
+   "year": 1590,
+   "role": "통신부사",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_122",
+   "name": "황윤길",
+   "hanja": "黃允吉",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1590,
+   "role": "통신정사",
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon_123",
+   "name": "허준",
+   "hanja": "許浚",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yangcheon_heo",
+   "year": 1610,
+   "role": "동의보감",
+   "sources": [
+    "조선왕조실록 광해군일기",
+    "동의보감"
+   ],
+   "people": [
+    "joseon:js75"
+   ]
+  },
+  {
+   "id": "joseon_124",
+   "name": "허균",
+   "hanja": "許筠",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yangcheon_heo",
+   "year": 1618,
+   "role": "홍길동전. 역모로 죽음",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ]
+  },
+  {
+   "id": "joseon_125",
+   "name": "허난설헌",
+   "hanja": "許蘭雪軒",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.yangcheon_heo",
+   "year": 1580,
+   "role": "여성 시인",
+   "sources": [
+    "난설헌집"
+   ],
+   "alias": "허초희"
+  },
+  {
+   "id": "joseon_126",
+   "name": "인목대비",
+   "hanja": "仁穆大妃",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1613,
+   "role": "선조의 계비. 서궁에 유폐",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ],
+   "alias": "인목왕후"
+  },
+  {
+   "id": "joseon_127",
+   "name": "영창대군",
+   "hanja": "永昌大君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1613,
+   "role": "선조의 적자. 계축옥사로 죽음",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ]
+  },
+  {
+   "id": "joseon_128",
+   "name": "이이첨",
+   "hanja": "李爾瞻",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1613,
+   "role": "광해군 때 대북파",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ]
+  },
+  {
+   "id": "joseon_129",
+   "name": "정인홍",
+   "hanja": "鄭仁弘",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1613,
+   "role": "대북파 영수",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ]
+  },
+  {
+   "id": "joseon_130",
+   "name": "강홍립",
+   "hanja": "姜弘立",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1619,
+   "role": "사르후 전투에서 후금에 항복",
+   "sources": [
+    "조선왕조실록 광해군일기"
+   ],
+   "people": [
+    "joseon:js77"
+   ]
+  },
+  {
+   "id": "joseon_131",
+   "name": "이귀",
+   "hanja": "李貴",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1623,
+   "role": "인조반정 공신",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_132",
+   "name": "김류",
+   "hanja": "金瑬",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1623,
+   "role": "인조반정 공신",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_133",
+   "name": "이괄",
+   "hanja": "李适",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1624,
+   "role": "반란",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "people": [
+    "joseon:js78"
+   ]
+  },
+  {
+   "id": "joseon_134",
+   "name": "최명길",
+   "hanja": "崔鳴吉",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1636,
+   "role": "주화파",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "people": [
+    "joseon:js80"
+   ]
+  },
+  {
+   "id": "joseon_135",
+   "name": "김상헌",
+   "hanja": "金尙憲",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.andong_kim",
+   "year": 1636,
+   "role": "척화파. 청에 끌려감",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "people": [
+    "joseon:js79"
+   ]
+  },
+  {
+   "id": "joseon_136",
+   "name": "홍익한",
+   "hanja": "洪翼漢",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1637,
+   "role": "삼학사",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_137",
+   "name": "윤집",
+   "hanja": "尹集",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1637,
+   "role": "삼학사",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_138",
+   "name": "오달제",
+   "hanja": "吳達濟",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1637,
+   "role": "삼학사",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_139",
+   "name": "임경업",
+   "hanja": "林慶業",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1636,
+   "role": "백마산성을 지킨 장수",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "people": [
+    "joseon:js81"
+   ]
+  },
+  {
+   "id": "joseon_140",
+   "name": "김준룡",
+   "hanja": "金俊龍",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1637,
+   "role": "광교산 전투",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_141",
+   "name": "소현세자",
+   "hanja": "昭顯世子",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1645,
+   "role": "청에서 볼모 생활 후 귀국해 죽음",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "people": [
+    "joseon:js17"
+   ]
+  },
+  {
+   "id": "joseon_142",
+   "name": "강빈",
+   "hanja": "姜嬪",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1646,
+   "role": "소현세자빈. 사사",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ],
+   "alias": "민회빈"
+  },
+  {
+   "id": "joseon_143",
+   "name": "박연(벨테브레이)",
+   "hanja": "朴淵",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1628,
+   "role": "표류해 귀화한 네덜란드인",
+   "sources": [
+    "하멜표류기",
+    "연려실기술"
+   ],
+   "alias": "얀 얀스 벨테브레이"
+  },
+  {
+   "id": "joseon_144",
+   "name": "송시열",
+   "hanja": "宋時烈",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.eunjin_song",
+   "year": 1660,
+   "role": "노론의 영수",
+   "sources": [
+    "조선왕조실록 현종실록",
+    "조선왕조실록 숙종실록"
+   ],
+   "people": [
+    "joseon:js83"
+   ]
+  },
+  {
+   "id": "joseon_145",
+   "name": "송준길",
+   "hanja": "宋浚吉",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.eunjin_song",
+   "year": 1660,
+   "role": "서인 학자",
+   "sources": [
+    "조선왕조실록 현종실록"
+   ]
+  },
+  {
+   "id": "joseon_146",
+   "name": "윤휴",
+   "hanja": "尹鑴",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1675,
+   "role": "남인 학자",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon_147",
+   "name": "허목",
+   "hanja": "許穆",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yangcheon_heo",
+   "year": 1660,
+   "role": "남인 영수. 예송",
+   "sources": [
+    "조선왕조실록 현종실록"
+   ]
+  },
+  {
+   "id": "joseon_148",
+   "name": "윤선도",
+   "hanja": "尹善道",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.haenam_yun",
+   "year": 1660,
+   "role": "어부사시사. 예송",
+   "sources": [
+    "조선왕조실록 현종실록"
+   ]
+  },
+  {
+   "id": "joseon_149",
+   "name": "김장생",
+   "hanja": "金長生",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gwangsan_kim",
+   "year": 1620,
+   "role": "예학",
+   "sources": [
+    "조선왕조실록 인조실록"
+   ]
+  },
+  {
+   "id": "joseon_150",
+   "name": "김만중",
+   "hanja": "金萬重",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gwangsan_kim",
+   "year": 1689,
+   "role": "구운몽·사씨남정기",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon_151",
+   "name": "윤증",
+   "hanja": "尹拯",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.papyeong_yun",
+   "year": 1680,
+   "role": "소론의 영수",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon_152",
+   "name": "허적",
+   "hanja": "許積",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1680,
+   "role": "남인 영의정. 경신환국에 죽음",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ],
+   "people": [
+    "joseon:js84"
+   ]
+  },
+  {
+   "id": "joseon_153",
+   "name": "인현왕후",
+   "hanja": "仁顯王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.yeoheung_min",
+   "year": 1689,
+   "role": "숙종의 계비",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon_154",
+   "name": "희빈 장씨",
+   "hanja": "禧嬪 張氏",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.indong_jang",
+   "year": 1689,
+   "role": "경종의 어머니",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ],
+   "alias": "장옥정",
+   "people": [
+    "joseon:js85"
+   ]
+  },
+  {
+   "id": "joseon_155",
+   "name": "숙빈 최씨",
+   "hanja": "淑嬪 崔氏",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1694,
+   "role": "영조의 어머니",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon_156",
+   "name": "안용복",
+   "hanja": "安龍福",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1693,
+   "role": "울릉도·독도 문제로 일본에 감",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ],
+   "people": [
+    "joseon:js86"
+   ]
+  },
+  {
+   "id": "joseon_157",
+   "name": "박세당",
+   "hanja": "朴世堂",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.bannam_park",
+   "year": 1680,
+   "role": "사변록",
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon_158",
+   "name": "박문수",
+   "hanja": "朴文秀",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.goryeong_park",
+   "year": 1728,
+   "role": "이인좌의 난 진압. 어사",
+   "sources": [
+    "조선왕조실록 영조실록"
+   ]
+  },
+  {
+   "id": "joseon_159",
+   "name": "이인좌",
+   "hanja": "李麟佐",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1728,
+   "role": "무신란",
+   "sources": [
+    "조선왕조실록 영조실록"
+   ],
+   "people": [
+    "joseon:js87"
+   ]
+  },
+  {
+   "id": "joseon_160",
+   "name": "사도세자",
+   "hanja": "思悼世子",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1762,
+   "role": "영조의 아들. 뒤주에서 죽음",
+   "sources": [
+    "조선왕조실록 영조실록",
+    "한중록"
+   ],
+   "alias": "장헌세자",
+   "people": [
+    "joseon:js23"
+   ]
+  },
+  {
+   "id": "joseon_161",
+   "name": "혜경궁 홍씨",
+   "hanja": "惠慶宮 洪氏",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.pungsan_hong",
+   "year": 1762,
+   "role": "사도세자빈. 한중록",
+   "sources": [
+    "한중록"
+   ]
+  },
+  {
+   "id": "joseon_162",
+   "name": "홍봉한",
+   "hanja": "洪鳳漢",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.pungsan_hong",
+   "year": 1762,
+   "role": "혜경궁의 아버지",
+   "sources": [
+    "조선왕조실록 영조실록"
+   ]
+  },
+  {
+   "id": "joseon_163",
+   "name": "정순왕후",
+   "hanja": "貞純王后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.gyeongju_kim",
+   "year": 1800,
+   "role": "영조의 계비. 순조 때 수렴청정",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ]
+  },
+  {
+   "id": "joseon_164",
+   "name": "홍국영",
+   "hanja": "洪國榮",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.pungsan_hong",
+   "year": 1777,
+   "role": "정조 초기 세도",
+   "sources": [
+    "조선왕조실록 정조실록"
+   ],
+   "people": [
+    "joseon:js92"
+   ]
+  },
+  {
+   "id": "joseon_165",
+   "name": "채제공",
+   "hanja": "蔡濟恭",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1790,
+   "role": "남인 영의정. 신해통공",
+   "sources": [
+    "조선왕조실록 정조실록"
+   ],
+   "people": [
+    "joseon:js91"
+   ]
+  },
+  {
+   "id": "joseon_166",
+   "name": "정약용",
+   "hanja": "丁若鏞",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.naju_jeong",
+   "year": 1800,
+   "role": "목민심서. 수원 화성 설계",
+   "sources": [
+    "조선왕조실록 정조실록",
+    "여유당전서"
+   ],
+   "people": [
+    "joseon:js90"
+   ]
+  },
+  {
+   "id": "joseon_167",
+   "name": "정약전",
+   "hanja": "丁若銓",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.naju_jeong",
+   "year": 1801,
+   "role": "자산어보",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ]
+  },
+  {
+   "id": "joseon_168",
+   "name": "정약종",
+   "hanja": "丁若鍾",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.naju_jeong",
+   "year": 1801,
+   "role": "신유박해에 순교",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ]
+  },
+  {
+   "id": "joseon_169",
+   "name": "이승훈",
+   "hanja": "李承薰",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1784,
+   "role": "조선 최초의 천주교 영세자",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ]
+  },
+  {
+   "id": "joseon_170",
+   "name": "이익",
+   "hanja": "李瀷",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yeoju_lee",
+   "year": 1740,
+   "role": "성호사설",
+   "sources": [
+    "성호사설"
+   ]
+  },
+  {
+   "id": "joseon_171",
+   "name": "유형원",
+   "hanja": "柳馨遠",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1670,
+   "role": "반계수록",
+   "sources": [
+    "반계수록"
+   ]
+  },
+  {
+   "id": "joseon_172",
+   "name": "박지원",
+   "hanja": "朴趾源",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.bannam_park",
+   "year": 1780,
+   "role": "열하일기",
+   "sources": [
+    "열하일기"
+   ],
+   "people": [
+    "joseon:js88"
+   ]
+  },
+  {
+   "id": "joseon_173",
+   "name": "박제가",
+   "hanja": "朴齊家",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1778,
+   "role": "북학의",
+   "sources": [
+    "북학의"
+   ],
+   "people": [
+    "joseon:js89"
+   ]
+  },
+  {
+   "id": "joseon_174",
+   "name": "홍대용",
+   "hanja": "洪大容",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1765,
+   "role": "의산문답",
+   "sources": [
+    "담헌서"
+   ]
+  },
+  {
+   "id": "joseon_175",
+   "name": "이덕무",
+   "hanja": "李德懋",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1779,
+   "role": "규장각 검서관",
+   "sources": [
+    "청장관전서"
+   ]
+  },
+  {
+   "id": "joseon_176",
+   "name": "유득공",
+   "hanja": "柳得恭",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1784,
+   "role": "발해고",
+   "sources": [
+    "발해고"
+   ]
+  },
+  {
+   "id": "joseon_177",
+   "name": "김홍도",
+   "hanja": "金弘道",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1780,
+   "role": "화원. 풍속화",
+   "sources": [
+    "조선왕조실록 정조실록"
+   ],
+   "people": [
+    "joseon:js93"
+   ]
+  },
+  {
+   "id": "joseon_178",
+   "name": "신윤복",
+   "hanja": "申潤福",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1800,
+   "role": "풍속화가",
+   "sources": [
+    "혜원전신첩"
+   ]
+  },
+  {
+   "id": "joseon_179",
+   "name": "정선",
+   "hanja": "鄭敾",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1740,
+   "role": "진경산수화",
+   "sources": [
+    "인왕제색도"
+   ]
+  },
+  {
+   "id": "joseon_180",
+   "name": "김만덕",
+   "hanja": "金萬德",
+   "gender": "f",
+   "country": "joseon",
+   "surname": null,
+   "year": 1795,
+   "role": "제주의 상인. 구휼",
+   "sources": [
+    "조선왕조실록 정조실록"
+   ]
+  },
+  {
+   "id": "joseon_181",
+   "name": "임상옥",
+   "hanja": "林尙沃",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1810,
+   "role": "의주 상인",
+   "sources": [
+    "가포집"
+   ]
+  },
+  {
+   "id": "joseon_182",
+   "name": "김조순",
+   "hanja": "金祖淳",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.andong_kim",
+   "year": 1802,
+   "role": "순조의 장인. 안동 김씨 세도",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ],
+   "people": [
+    "joseon:js95"
+   ]
+  },
+  {
+   "id": "joseon_183",
+   "name": "홍경래",
+   "hanja": "洪景來",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1811,
+   "role": "평안도 농민 봉기",
+   "sources": [
+    "조선왕조실록 순조실록"
+   ],
+   "people": [
+    "joseon:js96"
+   ]
+  },
+  {
+   "id": "joseon_184",
+   "name": "김정희",
+   "hanja": "金正喜",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gyeongju_kim",
+   "year": 1840,
+   "role": "추사체. 세한도",
+   "sources": [
+    "조선왕조실록 헌종실록"
+   ],
+   "people": [
+    "joseon:js98"
+   ]
+  },
+  {
+   "id": "joseon_185",
+   "name": "김정호",
+   "hanja": "金正浩",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1861,
+   "role": "대동여지도",
+   "sources": [
+    "대동여지도"
+   ],
+   "people": [
+    "joseon:js97"
+   ]
+  },
+  {
+   "id": "joseon_186",
+   "name": "최제우",
+   "hanja": "崔濟愚",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gyeongju_choi",
+   "year": 1860,
+   "role": "동학 창시",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js99"
+   ]
+  },
+  {
+   "id": "joseon_187",
+   "name": "최시형",
+   "hanja": "崔時亨",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gyeongju_choi",
+   "year": 1880,
+   "role": "동학 2대 교주",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js107"
+   ]
+  },
+  {
+   "id": "joseon_188",
+   "name": "김대건",
+   "hanja": "金大建",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1846,
+   "role": "첫 조선인 신부. 순교",
+   "sources": [
+    "조선왕조실록 헌종실록"
+   ]
+  },
+  {
+   "id": "joseon_189",
+   "name": "흥선대원군",
+   "hanja": "興宣大院君",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.jeonju_lee",
+   "year": 1864,
+   "role": "고종의 아버지. 섭정",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "alias": "이하응(李昰應)",
+   "people": [
+    "joseon:js29"
+   ]
+  },
+  {
+   "id": "joseon_190",
+   "name": "명성황후",
+   "hanja": "明成皇后",
+   "gender": "f",
+   "country": "joseon",
+   "surname": "joseon.yeoheung_min",
+   "year": 1873,
+   "role": "고종의 왕비. 을미사변에 죽음",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js30"
+   ]
+  },
+  {
+   "id": "joseon_191",
+   "name": "박규수",
+   "hanja": "朴珪壽",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.bannam_park",
+   "year": 1866,
+   "role": "제너럴셔먼호 사건. 개화사상",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ]
+  },
+  {
+   "id": "joseon_192",
+   "name": "최익현",
+   "hanja": "崔益鉉",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1876,
+   "role": "개항 반대 상소",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js111"
+   ]
+  },
+  {
+   "id": "joseon_193",
+   "name": "이항로",
+   "hanja": "李恒老",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1866,
+   "role": "위정척사",
+   "sources": [
+    "화서집"
+   ]
+  },
+  {
+   "id": "joseon_194",
+   "name": "양헌수",
+   "hanja": "梁憲洙",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1866,
+   "role": "병인양요 정족산성",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js101"
+   ]
+  },
+  {
+   "id": "joseon_195",
+   "name": "어재연",
+   "hanja": "魚在淵",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1871,
+   "role": "신미양요 광성보에서 전사",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js102"
+   ]
+  },
+  {
+   "id": "joseon_196",
+   "name": "김옥균",
+   "hanja": "金玉均",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.andong_kim",
+   "year": 1884,
+   "role": "갑신정변",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js103"
+   ]
+  },
+  {
+   "id": "joseon_197",
+   "name": "박영효",
+   "hanja": "朴泳孝",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.bannam_park",
+   "year": 1884,
+   "role": "갑신정변",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js104"
+   ]
+  },
+  {
+   "id": "joseon_198",
+   "name": "홍영식",
+   "hanja": "洪英植",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.namyang_hong",
+   "year": 1884,
+   "role": "우정총국. 갑신정변",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ]
+  },
+  {
+   "id": "joseon_199",
+   "name": "서재필",
+   "hanja": "徐載弼",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.daegu_seo",
+   "year": 1884,
+   "role": "갑신정변. 독립신문",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js105"
+   ]
+  },
+  {
+   "id": "joseon_200",
+   "name": "김홍집",
+   "hanja": "金弘集",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gyeongju_kim",
+   "year": 1894,
+   "role": "갑오개혁 총리대신",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js109"
+   ]
+  },
+  {
+   "id": "joseon_201",
+   "name": "유길준",
+   "hanja": "兪吉濬",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.gigye_yu",
+   "year": 1895,
+   "role": "서유견문",
+   "sources": [
+    "서유견문"
+   ],
+   "people": [
+    "joseon:js110"
+   ]
+  },
+  {
+   "id": "joseon_202",
+   "name": "전봉준",
+   "hanja": "全琫準",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.cheonan_jeon",
+   "year": 1894,
+   "role": "동학 농민군 지도자",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js106"
+   ]
+  },
+  {
+   "id": "joseon_203",
+   "name": "김개남",
+   "hanja": "金開南",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1894,
+   "role": "동학 농민군 지도자",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ]
+  },
+  {
+   "id": "joseon_204",
+   "name": "손화중",
+   "hanja": "孫華仲",
+   "gender": "m",
+   "country": "joseon",
+   "surname": null,
+   "year": 1894,
+   "role": "동학 농민군 지도자",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ]
+  },
+  {
+   "id": "joseon_205",
+   "name": "민영환",
+   "hanja": "閔泳煥",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.yeoheung_min",
+   "year": 1905,
+   "role": "을사늑약에 자결",
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "people": [
+    "joseon:js108"
+   ]
+  }
+ ]
+}

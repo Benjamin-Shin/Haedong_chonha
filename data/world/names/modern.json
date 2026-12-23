@@ -1,0 +1,1316 @@
+{
+ "note": "역사 기록에 이름이 남은 사람들. 게임 능력치가 없는 이름 목록이다. year는 활동 연도(대략), surname은 data/world/surnames.json의 id, people은 시대 팩 people.json에 같은 사람이 있으면 '시대:인물 id'. docs/names.md 참고.",
+ "names": [
+  {
+   "id": "modern_001",
+   "name": "순종",
+   "hanja": "純宗",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.jeonju_lee",
+   "year": 1907,
+   "role": "대한제국 마지막 황제",
+   "sources": [
+    "순종실록"
+   ],
+   "alias": "이척(李坧)"
+  },
+  {
+   "id": "modern_002",
+   "name": "영친왕",
+   "hanja": "英親王",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.jeonju_lee",
+   "year": 1907,
+   "role": "고종의 아들. 황태자",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "alias": "이은(李垠)"
+  },
+  {
+   "id": "modern_003",
+   "name": "의친왕",
+   "hanja": "義親王",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.jeonju_lee",
+   "year": 1919,
+   "role": "고종의 아들. 상하이 망명을 꾀함",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "alias": "이강(李堈)"
+  },
+  {
+   "id": "modern_004",
+   "name": "덕혜옹주",
+   "hanja": "德惠翁主",
+   "gender": "f",
+   "country": "korea",
+   "surname": "modern.jeonju_lee",
+   "year": 1925,
+   "role": "고종의 딸",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_005",
+   "name": "민영환",
+   "hanja": "閔泳煥",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1905,
+   "role": "을사늑약에 항의해 자결",
+   "sources": [
+    "고종실록",
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "people": [
+    "joseon:js108"
+   ]
+  },
+  {
+   "id": "modern_006",
+   "name": "민영익",
+   "hanja": "閔泳翊",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1884,
+   "role": "보빙사. 갑신정변 때 부상",
+   "sources": [
+    "고종실록"
+   ]
+  },
+  {
+   "id": "modern_007",
+   "name": "민영휘",
+   "hanja": "閔泳徽",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1910,
+   "role": "척족 출신 갑부. 친일",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_008",
+   "name": "이완용",
+   "hanja": "李完用",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.ubong_lee",
+   "year": 1905,
+   "role": "을사오적. 한일병합 조약 서명",
+   "sources": [
+    "친일인명사전",
+    "순종실록"
+   ]
+  },
+  {
+   "id": "modern_009",
+   "name": "박제순",
+   "hanja": "朴齊純",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "을사오적. 외부대신",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_010",
+   "name": "이지용",
+   "hanja": "李址鎔",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "을사오적. 내부대신",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_011",
+   "name": "이근택",
+   "hanja": "李根澤",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "을사오적. 군부대신",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_012",
+   "name": "권중현",
+   "hanja": "權重顯",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "을사오적. 농상공부대신",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_013",
+   "name": "송병준",
+   "hanja": "宋秉畯",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "일진회. 친일",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_014",
+   "name": "이용구",
+   "hanja": "李容九",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1909,
+   "role": "일진회 회장",
+   "sources": [
+    "친일인명사전"
+   ]
+  },
+  {
+   "id": "modern_015",
+   "name": "박영효",
+   "hanja": "朴泳孝",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.bannam_park",
+   "year": 1910,
+   "role": "갑신정변의 주역. 병합 뒤 후작",
+   "sources": [
+    "친일인명사전"
+   ],
+   "people": [
+    "joseon:js104"
+   ]
+  },
+  {
+   "id": "modern_016",
+   "name": "윤치호",
+   "hanja": "尹致昊",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.haepyeong_yun",
+   "year": 1896,
+   "role": "독립협회 회장. 일기를 남김",
+   "sources": [
+    "윤치호 일기",
+    "친일인명사전"
+   ],
+   "note": "친일인명사전에 올라 있다"
+  },
+  {
+   "id": "modern_017",
+   "name": "이상재",
+   "hanja": "李商在",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1898,
+   "role": "독립협회. 신간회 회장",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_018",
+   "name": "주시경",
+   "hanja": "周時經",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "국어학자. 한글 연구",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_019",
+   "name": "지석영",
+   "hanja": "池錫永",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1880,
+   "role": "종두법을 보급",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_020",
+   "name": "장지연",
+   "hanja": "張志淵",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "시일야방성대곡",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "친일 행적 논란이 있다"
+  },
+  {
+   "id": "modern_021",
+   "name": "양기탁",
+   "hanja": "梁起鐸",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "대한매일신보. 신민회",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_022",
+   "name": "베델",
+   "hanja": "裵說",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1904,
+   "role": "대한매일신보를 창간한 영국인 언론인",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "어니스트 베델(Ernest Bethell)"
+  },
+  {
+   "id": "modern_023",
+   "name": "헐버트",
+   "hanja": "訖法",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1905,
+   "role": "고종의 밀사로 활동한 미국인",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "호머 헐버트(Homer Hulbert)"
+  },
+  {
+   "id": "modern_024",
+   "name": "최익현",
+   "hanja": "崔益鉉",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1906,
+   "role": "태인에서 의병을 일으킴",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "people": [
+    "joseon:js111"
+   ]
+  },
+  {
+   "id": "modern_025",
+   "name": "신돌석",
+   "hanja": "申乭石",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.pyeongsan_sin",
+   "year": 1906,
+   "role": "평민 의병장. 태백산의 호랑이. 1896년 영해에서 처음 봉기",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "신태호(申泰浩, 본명)",
+   "people": [
+    "joseon:js202"
+   ]
+  },
+  {
+   "id": "modern_026",
+   "name": "유인석",
+   "hanja": "柳麟錫",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1896,
+   "role": "을미의병장. 13도의군 도총재",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_027",
+   "name": "이인영",
+   "hanja": "李麟榮",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "13도 창의군 총대장",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_028",
+   "name": "허위",
+   "hanja": "許蔿",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1908,
+   "role": "서울 진공 작전의 군사장",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_029",
+   "name": "민긍호",
+   "hanja": "閔肯鎬",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "원주 진위대 출신 의병장",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_030",
+   "name": "윤희순",
+   "hanja": "尹熙順",
+   "gender": "f",
+   "country": "korea",
+   "surname": null,
+   "year": 1895,
+   "role": "여성 의병. 안사람 의병가",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_031",
+   "name": "이준",
+   "hanja": "李儁",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "헤이그 특사",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_032",
+   "name": "이상설",
+   "hanja": "李相卨",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "헤이그 특사. 대한광복군정부",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_033",
+   "name": "이위종",
+   "hanja": "李瑋鍾",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1907,
+   "role": "헤이그 특사",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_034",
+   "name": "장인환",
+   "hanja": "張仁煥",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1908,
+   "role": "샌프란시스코에서 스티븐스를 저격",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_035",
+   "name": "전명운",
+   "hanja": "田明雲",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1908,
+   "role": "스티븐스 저격",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_036",
+   "name": "안중근",
+   "hanja": "安重根",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.sunheung_an",
+   "year": 1909,
+   "role": "하얼빈에서 이토 히로부미를 저격",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_037",
+   "name": "이재명",
+   "hanja": "李在明",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1909,
+   "role": "이완용을 칼로 찔러 처형됨",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_038",
+   "name": "안창호",
+   "hanja": "安昌浩",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.sunheung_an",
+   "year": 1907,
+   "role": "신민회. 흥사단",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_039",
+   "name": "이승훈",
+   "hanja": "李昇薰",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "오산학교. 3·1운동 민족대표",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "note": "조선 후기 천주교인 이승훈과 다른 사람"
+  },
+  {
+   "id": "modern_040",
+   "name": "손병희",
+   "hanja": "孫秉熙",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "천도교 교주. 3·1운동 민족대표",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_041",
+   "name": "한용운",
+   "hanja": "韓龍雲",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.cheongju_han",
+   "year": 1919,
+   "role": "승려. 님의 침묵. 민족대표",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_042",
+   "name": "최남선",
+   "hanja": "崔南善",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "기미독립선언서 기초",
+   "sources": [
+    "친일인명사전"
+   ],
+   "note": "뒤에 친일 행적"
+  },
+  {
+   "id": "modern_043",
+   "name": "최린",
+   "hanja": "崔麟",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "천도교. 민족대표",
+   "sources": [
+    "친일인명사전"
+   ],
+   "note": "뒤에 친일 행적"
+  },
+  {
+   "id": "modern_044",
+   "name": "길선주",
+   "hanja": "吉善宙",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "장로교 목사. 민족대표",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_045",
+   "name": "유관순",
+   "hanja": "柳寬順",
+   "gender": "f",
+   "country": "korea",
+   "surname": "modern.goheung_ryu",
+   "year": 1919,
+   "role": "아우내 장터 만세운동",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_046",
+   "name": "이회영",
+   "hanja": "李會榮",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.gyeongju_lee",
+   "year": 1911,
+   "role": "신흥무관학교를 세움",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_047",
+   "name": "이시영",
+   "hanja": "李始榮",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.gyeongju_lee",
+   "year": 1919,
+   "role": "임시정부 재무총장. 초대 부통령",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_048",
+   "name": "이석영",
+   "hanja": "李石榮",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.gyeongju_lee",
+   "year": 1911,
+   "role": "재산을 내어 신흥무관학교를 도움",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_049",
+   "name": "이상룡",
+   "hanja": "李相龍",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.goseong_lee",
+   "year": 1925,
+   "role": "임시정부 국무령",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_050",
+   "name": "김동삼",
+   "hanja": "金東三",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1920,
+   "role": "서로군정서",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_051",
+   "name": "서일",
+   "hanja": "徐一",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1920,
+   "role": "북로군정서 총재",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_052",
+   "name": "김좌진",
+   "hanja": "金佐鎭",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.andong_kim",
+   "year": 1920,
+   "role": "청산리 전투",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_053",
+   "name": "홍범도",
+   "hanja": "洪範圖",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.namyang_hong",
+   "year": 1920,
+   "role": "봉오동 전투",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_054",
+   "name": "이범석",
+   "hanja": "李範奭",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1920,
+   "role": "청산리 전투. 해방 뒤 초대 국무총리",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_055",
+   "name": "지청천",
+   "hanja": "池靑天",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1940,
+   "role": "한국광복군 총사령관",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "이청천"
+  },
+  {
+   "id": "modern_056",
+   "name": "박은식",
+   "hanja": "朴殷植",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.miryang_park",
+   "year": 1925,
+   "role": "한국통사. 임시정부 대통령",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_057",
+   "name": "신채호",
+   "hanja": "申采浩",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.goryeong_sin",
+   "year": 1923,
+   "role": "조선혁명선언. 조선상고사",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_058",
+   "name": "신규식",
+   "hanja": "申圭植",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.goryeong_sin",
+   "year": 1912,
+   "role": "동제사",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_059",
+   "name": "이동휘",
+   "hanja": "李東輝",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "임시정부 국무총리",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_060",
+   "name": "김규식",
+   "hanja": "金奎植",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "파리강화회의 대표",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_061",
+   "name": "조소앙",
+   "hanja": "趙素昻",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1930,
+   "role": "삼균주의",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_062",
+   "name": "여운형",
+   "hanja": "呂運亨",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "신한청년당. 해방 뒤 건국준비위원회",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_063",
+   "name": "안재홍",
+   "hanja": "安在鴻",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1927,
+   "role": "신간회",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_064",
+   "name": "조만식",
+   "hanja": "曺晩植",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1922,
+   "role": "물산장려운동",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_065",
+   "name": "김구",
+   "hanja": "金九",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.andong_kim",
+   "year": 1926,
+   "role": "임시정부 주석. 한인애국단",
+   "sources": [
+    "백범일지",
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_066",
+   "name": "이봉창",
+   "hanja": "李奉昌",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1932,
+   "role": "도쿄에서 일왕에게 폭탄을 던짐",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_067",
+   "name": "윤봉길",
+   "hanja": "尹奉吉",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.papyeong_yun",
+   "year": 1932,
+   "role": "훙커우 공원 의거",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_068",
+   "name": "김원봉",
+   "hanja": "金元鳳",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.gimhae_kim",
+   "year": 1919,
+   "role": "의열단장. 조선의용대",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_069",
+   "name": "나석주",
+   "hanja": "羅錫疇",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1926,
+   "role": "동양척식주식회사에 폭탄 투척",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_070",
+   "name": "김상옥",
+   "hanja": "金相玉",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1923,
+   "role": "종로경찰서 폭탄 투척",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_071",
+   "name": "김지섭",
+   "hanja": "金祉燮",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1924,
+   "role": "도쿄 니주바시 폭탄 투척",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_072",
+   "name": "강우규",
+   "hanja": "姜宇奎",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "사이토 총독에게 폭탄 투척",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_073",
+   "name": "남자현",
+   "hanja": "南慈賢",
+   "gender": "f",
+   "country": "korea",
+   "surname": null,
+   "year": 1933,
+   "role": "만주의 여성 독립운동가",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_074",
+   "name": "김마리아",
+   "hanja": "金瑪利亞",
+   "gender": "f",
+   "country": "korea",
+   "surname": null,
+   "year": 1919,
+   "role": "대한민국애국부인회",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_075",
+   "name": "권기옥",
+   "hanja": "權基玉",
+   "gender": "f",
+   "country": "korea",
+   "surname": null,
+   "year": 1925,
+   "role": "최초의 여성 비행사. 독립운동",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_076",
+   "name": "박차정",
+   "hanja": "朴次貞",
+   "gender": "f",
+   "country": "korea",
+   "surname": null,
+   "year": 1939,
+   "role": "조선의용대 부녀복무단",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_077",
+   "name": "이육사",
+   "hanja": "李陸史",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1935,
+   "role": "시인. 광야",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "이원록(李源祿)"
+  },
+  {
+   "id": "modern_078",
+   "name": "윤동주",
+   "hanja": "尹東柱",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1941,
+   "role": "시인. 서시",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_079",
+   "name": "방정환",
+   "hanja": "方定煥",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1923,
+   "role": "어린이날을 만든 아동문학가",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_080",
+   "name": "심훈",
+   "hanja": "沈熏",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1935,
+   "role": "상록수",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_081",
+   "name": "김소월",
+   "hanja": "金素月",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1925,
+   "role": "시인. 진달래꽃",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "alias": "김정식"
+  },
+  {
+   "id": "modern_082",
+   "name": "이상",
+   "hanja": "李箱",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1934,
+   "role": "소설가·시인. 날개",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "alias": "김해경"
+  },
+  {
+   "id": "modern_083",
+   "name": "현진건",
+   "hanja": "玄鎭健",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1924,
+   "role": "소설가. 운수 좋은 날",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_084",
+   "name": "김유정",
+   "hanja": "金裕貞",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1935,
+   "role": "소설가. 동백꽃",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_085",
+   "name": "나혜석",
+   "hanja": "羅蕙錫",
+   "gender": "f",
+   "country": "korea",
+   "surname": null,
+   "year": 1921,
+   "role": "서양화가. 여성 운동",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_086",
+   "name": "이광수",
+   "hanja": "李光洙",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1917,
+   "role": "무정",
+   "sources": [
+    "친일인명사전"
+   ],
+   "note": "뒤에 친일 행적"
+  },
+  {
+   "id": "modern_087",
+   "name": "홍난파",
+   "hanja": "洪蘭坡",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1920,
+   "role": "작곡가. 봉선화",
+   "sources": [
+    "친일인명사전"
+   ],
+   "note": "친일인명사전에 올라 있다"
+  },
+  {
+   "id": "modern_088",
+   "name": "안익태",
+   "hanja": "安益泰",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1936,
+   "role": "애국가 작곡",
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "친일 행적 논란이 있다"
+  },
+  {
+   "id": "modern_089",
+   "name": "손기정",
+   "hanja": "孫基禎",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1936,
+   "role": "베를린 올림픽 마라톤 우승",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_090",
+   "name": "전형필",
+   "hanja": "全鎣弼",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1938,
+   "role": "간송. 문화재를 지킨 수집가",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_091",
+   "name": "송진우",
+   "hanja": "宋鎭禹",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1925,
+   "role": "동아일보 사장",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_092",
+   "name": "김성수",
+   "hanja": "金性洙",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1920,
+   "role": "동아일보 창간. 경성방직",
+   "sources": [
+    "친일인명사전"
+   ],
+   "note": "친일인명사전에 올라 있다"
+  },
+  {
+   "id": "modern_093",
+   "name": "박헌영",
+   "hanja": "朴憲永",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1925,
+   "role": "조선공산당",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_094",
+   "name": "이재유",
+   "hanja": "李載裕",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1933,
+   "role": "경성트로이카",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_095",
+   "name": "장지락",
+   "hanja": "張志樂",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1930,
+   "role": "아리랑의 주인공 김산",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ],
+   "alias": "김산"
+  },
+  {
+   "id": "modern_096",
+   "name": "주기철",
+   "hanja": "朱基徹",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1938,
+   "role": "신사참배 거부로 순국한 목사",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록"
+   ]
+  },
+  {
+   "id": "modern_097",
+   "name": "이중섭",
+   "hanja": "李仲燮",
+   "gender": "m",
+   "country": "korea",
+   "surname": null,
+   "year": 1940,
+   "role": "화가. 소",
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern_098",
+   "name": "이승만",
+   "hanja": "李承晩",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.jeonju_lee",
+   "year": 1919,
+   "role": "임시정부 초대 대통령",
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "대통령기록관"
+   ]
+  }
+ ]
+}

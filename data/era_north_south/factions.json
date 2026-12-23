@@ -1,0 +1,282 @@
+{
+ "factions": [
+  {
+   "id": "silla",
+   "name": "신라",
+   "color": "#2f6fd4",
+   "aggression": 0.4,
+   "capital": "seorabeol",
+   "gold": 3200,
+   "food": 28000,
+   "playable": true,
+   "difficulty": "보통",
+   "desc": "삼국을 통일한 신라. 천 년 사직을 지키며 북쪽의 발해와 맞선다. 하대에는 호족이 일어선다.",
+   "playable_eras": [
+    "north_south"
+   ],
+   "spawn_only": false
+  },
+  {
+   "id": "balhae",
+   "name": "발해",
+   "color": "#2f8f7a",
+   "aggression": 0.5,
+   "capital": "dongmo",
+   "gold": 2400,
+   "food": 20000,
+   "playable": true,
+   "difficulty": "어려움",
+   "desc": "고구려를 이은 대조영의 나라. 당·신라·말갈에 둘러싸여 갓 일어섰다.",
+   "playable_eras": [
+    "north_south"
+   ],
+   "spawn_only": false
+  },
+  {
+   "id": "china",
+   "name": "주",
+   "color": "#1f9e8c",
+   "aggression": 0.15,
+   "capital": "youju",
+   "gold": 3500,
+   "food": 30000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "external": true,
+   "emblem": "china_tang",
+   "desc": "측천무후의 주. 705년 당으로 돌아가고 755년 안사의 난으로 기운다.",
+   "hinterland": [
+    {
+     "from": 698,
+     "troops": 3000,
+     "gold": 500,
+     "food": 4000,
+     "cap": 18000
+    },
+    {
+     "from": 756,
+     "troops": 1500,
+     "gold": 200,
+     "food": 2000,
+     "cap": 12000
+    },
+    {
+     "from": 880,
+     "troops": 1000,
+     "gold": 100,
+     "food": 1000,
+     "cap": 10000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "wa",
+   "name": "일본",
+   "color": "#d8679b",
+   "aggression": 0.08,
+   "capital": "yamato",
+   "gold": 2000,
+   "food": 16000,
+   "playable": false,
+   "difficulty": "어려움",
+   "external": true,
+   "desc": "대보율령을 갓 반포한 일본. 바다 건너 신라·발해와 사신을 주고받는다.",
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "khitan",
+   "name": "거란",
+   "color": "#93622f",
+   "aggression": 0.35,
+   "capital": "songmak",
+   "gold": 1200,
+   "food": 10000,
+   "playable": false,
+   "difficulty": "어려움",
+   "external": true,
+   "emblem": "turk",
+   "desc": "요하 상류의 유목 부족 연맹. 916년 요를 세우고 동쪽의 발해를 노린다.",
+   "hinterland": [
+    {
+     "from": 698,
+     "troops": 2500,
+     "gold": 150,
+     "food": 1500,
+     "cap": 14000
+    },
+    {
+     "from": 907,
+     "troops": 7000,
+     "gold": 600,
+     "food": 5000,
+     "cap": 40000
+    }
+   ],
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "malgal",
+   "name": "말갈",
+   "color": "#66756f",
+   "aggression": 0.2,
+   "capital": "heuksu",
+   "gold": 600,
+   "food": 5000,
+   "playable": false,
+   "difficulty": "매우 어려움",
+   "external": true,
+   "desc": "흑수말갈과 백산말갈. 발해의 북쪽과 동쪽에 흩어진 부족들.",
+   "spawn_only": false,
+   "playable_eras": []
+  },
+  {
+   "id": "hojok",
+   "name": "호족",
+   "color": "#8a7f6a",
+   "aggression": 0.3,
+   "capital": "",
+   "gold": 600,
+   "food": 6000,
+   "playable": false,
+   "difficulty": "어려움",
+   "spawn_only": true,
+   "desc": "중앙의 힘이 약해지자 지방에서 스스로 성주·장군을 칭한 세력들.",
+   "playable_eras": []
+  },
+  {
+   "id": "jangan",
+   "name": "장안",
+   "color": "#6a4c93",
+   "aggression": 0.6,
+   "capital": "",
+   "gold": 800,
+   "food": 6000,
+   "playable": false,
+   "difficulty": "어려움",
+   "spawn_only": true,
+   "emblem": "silla",
+   "desc": "822년 김헌창이 웅천주에서 세운 나라.",
+   "playable_eras": []
+  },
+  {
+   "id": "hubaekje",
+   "name": "후백제",
+   "color": "#e2a823",
+   "aggression": 0.6,
+   "capital": "",
+   "gold": 1500,
+   "food": 12000,
+   "playable": false,
+   "difficulty": "보통",
+   "spawn_only": true,
+   "emblem": "baekje",
+   "desc": "견훤이 백제를 잇는다며 세운 나라. 후삼국시대 시나리오에서 고를 수 있게 된다.",
+   "playable_eras": []
+  },
+  {
+   "id": "taebong",
+   "name": "후고구려",
+   "color": "#b0413e",
+   "aggression": 0.55,
+   "capital": "",
+   "gold": 1500,
+   "food": 12000,
+   "playable": false,
+   "difficulty": "보통",
+   "spawn_only": true,
+   "emblem": "goguryeo",
+   "desc": "궁예가 고구려를 잇는다며 세운 나라. 태봉을 거쳐 왕건의 고려가 된다.",
+   "playable_eras": []
+  }
+ ],
+ "relations": [
+  {
+   "a": "silla",
+   "b": "balhae",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "silla",
+   "b": "china",
+   "value": 60,
+   "allied": true
+  },
+  {
+   "a": "balhae",
+   "b": "china",
+   "value": -30,
+   "allied": false
+  },
+  {
+   "a": "balhae",
+   "b": "malgal",
+   "value": -10,
+   "allied": false
+  },
+  {
+   "a": "china",
+   "b": "malgal",
+   "value": 30,
+   "allied": false
+  },
+  {
+   "a": "china",
+   "b": "khitan",
+   "value": -20,
+   "allied": false
+  },
+  {
+   "a": "silla",
+   "b": "wa",
+   "value": 10,
+   "allied": false
+  },
+  {
+   "a": "balhae",
+   "b": "wa",
+   "value": 20,
+   "allied": false
+  },
+  {
+   "a": "balhae",
+   "b": "khitan",
+   "value": 0,
+   "allied": false
+  },
+  {
+   "a": "silla",
+   "b": "hojok",
+   "value": -40,
+   "allied": false
+  },
+  {
+   "a": "silla",
+   "b": "hubaekje",
+   "value": -50,
+   "allied": false
+  },
+  {
+   "a": "silla",
+   "b": "taebong",
+   "value": -30,
+   "allied": false
+  },
+  {
+   "a": "hubaekje",
+   "b": "taebong",
+   "value": -40,
+   "allied": false
+  },
+  {
+   "a": "silla",
+   "b": "jangan",
+   "value": -60,
+   "allied": false
+  }
+ ]
+}

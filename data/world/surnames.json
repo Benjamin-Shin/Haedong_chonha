@@ -1,0 +1,4782 @@
+{
+ "note": "나라별 성씨·본관. country는 나라, factions는 그 성씨를 새 가문으로 고를 수 있는 세력 id, eras는 쓰이는 시대. clans는 시대별로 그 시대 clans.json의 가문 id를 가리킨다. 족보 전승은 역사서와 어긋나면 note에 적는다. 자세한 규칙은 docs/names.md.",
+ "surnames": [
+  {
+   "id": "goguryeo.go",
+   "surname": "고",
+   "hanja": "高",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "four_kingdoms": "goguryeo_go"
+   },
+   "pick": false,
+   "desc": "고구려 왕실의 성. 주몽이 나라 이름을 따 고씨를 성으로 삼았다고 한다. 왕실 밖 귀족에도 고씨가 많다",
+   "examples": [
+    "동명성왕(고주몽)",
+    "고연수",
+    "고혜진",
+    "고노자",
+    "고자"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 동명성왕",
+    "삼국유사 기이 고구려"
+   ]
+  },
+  {
+   "id": "goguryeo.hae",
+   "surname": "해",
+   "hanja": "解",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕성(초기)",
+   "clans": {},
+   "pick": false,
+   "desc": "유리왕~모본왕 무렵 왕실 이름에 보이는 성. 부여 왕실 해부루와 이어진다고 본다",
+   "examples": [
+    "해명",
+    "해우(모본왕)",
+    "해색주(민중왕)"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 유리왕·모본왕"
+   ],
+   "note": "초기 왕의 성 해씨는 부여계 전승으로 보는 견해가 많다"
+  },
+  {
+   "id": "goguryeo.song",
+   "surname": "송",
+   "hanja": "松",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕비족",
+   "clans": {},
+   "pick": true,
+   "desc": "비류국 송양의 딸이 유리왕의 왕비가 되었다",
+   "examples": [
+    "송양",
+    "송씨 왕비(유리왕비)"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 동명성왕·유리왕"
+   ]
+  },
+  {
+   "id": "goguryeo.yeon_na",
+   "surname": "연",
+   "hanja": "椽",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕비족",
+   "clans": {},
+   "pick": true,
+   "desc": "연나부 출신 왕비 가문. 중천왕 왕후 연씨",
+   "examples": [
+    "연씨 왕후(중천왕비)"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 중천왕"
+   ],
+   "note": "淵(연개소문)과는 다른 성"
+  },
+  {
+   "id": "goguryeo.u",
+   "surname": "우",
+   "hanja": "于",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕비족",
+   "clans": {},
+   "pick": true,
+   "desc": "고국천왕·산상왕의 왕후 우씨, 서천왕의 왕후(서부 대사자 우수의 딸)",
+   "examples": [
+    "우씨 왕후",
+    "우수"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 고국천왕·산상왕·서천왕"
+   ]
+  },
+  {
+   "id": "goguryeo.myeongnim",
+   "surname": "명림",
+   "hanja": "明臨",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "연나부의 명림씨. 신대왕 때 국상 명림답부를 냈다",
+   "examples": [
+    "명림답부",
+    "명림어수",
+    "명림홀도"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 신대왕·차대왕·서천왕",
+    "삼국사기 열전 명림답부"
+   ]
+  },
+  {
+   "id": "goguryeo.eul",
+   "surname": "을",
+   "hanja": "乙",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "고국천왕 때 국상 을파소, 대무신왕 때 을두지",
+   "examples": [
+    "을파소",
+    "을두지"
+   ],
+   "sources": [
+    "삼국사기 열전 을파소",
+    "삼국사기 고구려본기 대무신왕"
+   ]
+  },
+  {
+   "id": "goguryeo.eulji",
+   "surname": "을지",
+   "hanja": "乙支",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "살수대첩의 을지문덕. 성이 을지인지 을인지 학설이 갈린다",
+   "examples": [
+    "을지문덕"
+   ],
+   "sources": [
+    "삼국사기 열전 을지문덕"
+   ],
+   "note": "을지를 복성으로 보는 설과 을씨+지문덕으로 보는 설이 있다"
+  },
+  {
+   "id": "goguryeo.yeon",
+   "surname": "연",
+   "hanja": "淵",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {
+    "four_kingdoms": "yeon"
+   },
+   "pick": true,
+   "desc": "연개소문 가문. 당 기록에서는 당 고조의 이름을 피해 천(泉)씨로 적는다. 일본서기는 이리(伊梨)",
+   "examples": [
+    "연개소문",
+    "연남생",
+    "연남건",
+    "연남산",
+    "연정토",
+    "천헌성",
+    "천비"
+   ],
+   "sources": [
+    "삼국사기 열전 개소문",
+    "천남생 묘지명",
+    "천헌성 묘지명",
+    "일본서기 고교쿠 원년"
+   ]
+  },
+  {
+   "id": "goguryeo.geuk",
+   "surname": "극",
+   "hanja": "克",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "사성",
+   "clans": {},
+   "pick": true,
+   "desc": "동명성왕이 모둔곡에서 만난 재사에게 내린 성",
+   "examples": [
+    "재사"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 동명성왕 원년"
+   ],
+   "note": "건국 설화 속 사성"
+  },
+  {
+   "id": "goguryeo.jungsil",
+   "surname": "중실",
+   "hanja": "仲室",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "사성",
+   "clans": {},
+   "pick": true,
+   "desc": "동명성왕이 무골에게 내린 성",
+   "examples": [
+    "무골"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 동명성왕 원년"
+   ],
+   "note": "건국 설화 속 사성"
+  },
+  {
+   "id": "goguryeo.sosil",
+   "surname": "소실",
+   "hanja": "少室",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "사성",
+   "clans": {},
+   "pick": true,
+   "desc": "동명성왕이 묵거에게 내린 성",
+   "examples": [
+    "묵거"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 동명성왕 원년"
+   ],
+   "note": "건국 설화 속 사성"
+  },
+  {
+   "id": "goguryeo.bujeong",
+   "surname": "부정",
+   "hanja": "負鼎",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "사성",
+   "clans": {},
+   "pick": true,
+   "desc": "대무신왕이 부여 원정 길에 솥을 지고 온 사람에게 내린 성",
+   "examples": [],
+   "sources": [
+    "삼국사기 고구려본기 대무신왕 4년"
+   ],
+   "note": "설화 속 사성"
+  },
+  {
+   "id": "goguryeo.nak",
+   "surname": "낙",
+   "hanja": "絡",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "사성",
+   "clans": {},
+   "pick": true,
+   "desc": "대무신왕 때 귀순한 부여 왕의 사촌에게 내린 성. 연나부에 두었다",
+   "examples": [],
+   "sources": [
+    "삼국사기 고구려본기 대무신왕 5년"
+   ]
+  },
+  {
+   "id": "goguryeo.son",
+   "surname": "손",
+   "hanja": "孫",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "645년 백암성주 손대음",
+   "examples": [
+    "손대음"
+   ],
+   "sources": [
+    "삼국사기 고구려본기 보장왕 4년"
+   ]
+  },
+  {
+   "id": "goguryeo.i",
+   "surname": "이",
+   "hanja": "李",
+   "bon": null,
+   "country": "goguryeo",
+   "factions": [
+    "goguryeo"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "유민",
+   "clans": {},
+   "pick": false,
+   "desc": "당에 들어간 고구려 유민의 성. 이타인·이정기 등",
+   "examples": [
+    "이타인",
+    "이정기"
+   ],
+   "sources": [
+    "이타인 묘지명",
+    "구당서 이정기전"
+   ],
+   "note": "당에서 받은 성일 가능성이 있다"
+  },
+  {
+   "id": "baekje.buyeo",
+   "surname": "부여",
+   "hanja": "扶餘",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "four_kingdoms": "buyeo"
+   },
+   "pick": false,
+   "desc": "백제 왕실의 성. 중국 기록에는 줄여서 여(餘)씨로 적는다",
+   "examples": [
+    "부여융",
+    "부여풍",
+    "부여태",
+    "여례"
+   ],
+   "sources": [
+    "삼국사기 백제본기 온조왕",
+    "송서 이만전 백제국",
+    "부여융 묘지명"
+   ]
+  },
+  {
+   "id": "baekje.sa",
+   "surname": "사",
+   "hanja": "沙",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "백제 대성팔족의 으뜸. 사택(沙宅·砂宅)씨로도 적는다",
+   "examples": [
+    "사택지적",
+    "사택적덕",
+    "사택천복"
+   ],
+   "sources": [
+    "수서 동이전 백제",
+    "통전 변방 백제",
+    "사택지적비",
+    "미륵사지 사리봉영기"
+   ],
+   "note": "사씨·사택씨를 같은 성으로 보는 견해가 많다"
+  },
+  {
+   "id": "baekje.yeon",
+   "surname": "연",
+   "hanja": "燕",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "대성팔족의 하나",
+   "examples": [
+    "연신",
+    "연돌",
+    "연모"
+   ],
+   "sources": [
+    "수서 동이전 백제",
+    "삼국사기 백제본기 비유왕·동성왕"
+   ]
+  },
+  {
+   "id": "baekje.hyeop",
+   "surname": "협",
+   "hanja": "刕",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "대성팔족의 하나. 목협(木刕)씨와 같다고 보기도 한다",
+   "examples": [],
+   "sources": [
+    "수서 동이전 백제"
+   ],
+   "note": "협씨와 목협씨의 관계는 학설이 갈린다"
+  },
+  {
+   "id": "baekje.hae",
+   "surname": "해",
+   "hanja": "解",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "초기 왕비족이자 대성팔족. 온조와 함께 남하한 부여계로 본다",
+   "examples": [
+    "해루",
+    "해구",
+    "해충",
+    "해수"
+   ],
+   "sources": [
+    "수서 동이전 백제",
+    "삼국사기 백제본기 온조왕·문주왕·전지왕"
+   ]
+  },
+  {
+   "id": "baekje.jin",
+   "surname": "진",
+   "hanja": "眞",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "근초고왕 이후 왕비를 낸 가문. 병관좌평을 여럿 냈다",
+   "examples": [
+    "진정",
+    "진고도",
+    "진가모",
+    "진로"
+   ],
+   "sources": [
+    "수서 동이전 백제",
+    "삼국사기 백제본기 근초고왕·진사왕·동성왕"
+   ]
+  },
+  {
+   "id": "baekje.guk",
+   "surname": "국",
+   "hanja": "國",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "대성팔족의 하나",
+   "examples": [],
+   "sources": [
+    "수서 동이전 백제"
+   ]
+  },
+  {
+   "id": "baekje.mok",
+   "surname": "목",
+   "hanja": "木",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "대성팔족의 하나. 목협(木刕)씨로도 적는다. 일본서기에 목라근자·목만치가 보인다",
+   "examples": [
+    "목라근자",
+    "목만치",
+    "목협문차"
+   ],
+   "sources": [
+    "수서 동이전 백제",
+    "일본서기 진구기·오진기·긴메이기",
+    "삼국사기 백제본기 개로왕"
+   ]
+  },
+  {
+   "id": "baekje.baek",
+   "surname": "백",
+   "hanja": "苩",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "대성팔족",
+   "clans": {},
+   "pick": true,
+   "desc": "대성팔족의 하나. 동성왕을 죽인 위사좌평 백가",
+   "examples": [
+    "백가"
+   ],
+   "sources": [
+    "수서 동이전 백제",
+    "삼국사기 백제본기 동성왕·무령왕"
+   ]
+  },
+  {
+   "id": "baekje.heukchi",
+   "surname": "흑치",
+   "hanja": "黑齒",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {
+    "four_kingdoms": "heukchi"
+   },
+   "pick": true,
+   "desc": "흑치 땅을 봉토로 받아 성으로 삼았다는 가문",
+   "examples": [
+    "흑치상지",
+    "흑치준"
+   ],
+   "sources": [
+    "삼국사기 열전 흑치상지",
+    "흑치상지 묘지명",
+    "흑치준 묘지명"
+   ]
+  },
+  {
+   "id": "baekje.gwisil",
+   "surname": "귀실",
+   "hanja": "鬼室",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "부흥군을 이끈 귀실복신. 무왕의 조카라 한다",
+   "examples": [
+    "귀실복신",
+    "귀실집사"
+   ],
+   "sources": [
+    "일본서기 사이메이기·덴지기"
+   ],
+   "note": "복신은 왕족이라는 기록이 있어 부여씨의 갈래로 보기도 한다"
+  },
+  {
+   "id": "baekje.ye",
+   "surname": "예",
+   "hanja": "禰",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족(유민)",
+   "clans": {},
+   "pick": true,
+   "desc": "웅진 사람. 예식진·예군 형제가 당에 들어가 높은 벼슬을 했다",
+   "examples": [
+    "예식진",
+    "예군",
+    "예소사",
+    "예인수"
+   ],
+   "sources": [
+    "예식진 묘지명",
+    "예군 묘지명"
+   ]
+  },
+  {
+   "id": "baekje.nan",
+   "surname": "난",
+   "hanja": "難",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족(유민)",
+   "clans": {},
+   "pick": true,
+   "desc": "백제 유민 난원경의 집안",
+   "examples": [
+    "난원경"
+   ],
+   "sources": [
+    "난원경 묘지명"
+   ]
+  },
+  {
+   "id": "baekje.goi",
+   "surname": "고이",
+   "hanja": "古尒",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "개로왕 때 사람 고이만년. 고구려로 달아나 한성 함락에 앞장섰다",
+   "examples": [
+    "고이만년"
+   ],
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ]
+  },
+  {
+   "id": "baekje.jemi",
+   "surname": "조미",
+   "hanja": "祖彌",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "개로왕 21년 문주와 목협만치와 함께 남쪽으로 간 조미걸취",
+   "examples": [
+    "조미걸취"
+   ],
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ]
+  },
+  {
+   "id": "baekje.jaejeung",
+   "surname": "재증",
+   "hanja": "再曾",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "재증걸루. 고구려로 망명해 개로왕을 잡았다",
+   "examples": [
+    "재증걸루"
+   ],
+   "sources": [
+    "삼국사기 백제본기 개로왕 21년"
+   ]
+  },
+  {
+   "id": "baekje.wang",
+   "surname": "왕",
+   "hanja": "王",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "도래계",
+   "clans": {},
+   "pick": true,
+   "desc": "일본에 학문을 전한 왕인, 왕진이 등",
+   "examples": [
+    "왕인",
+    "왕진이",
+    "왕유귀",
+    "왕보손"
+   ],
+   "sources": [
+    "고사기 오진기",
+    "일본서기 오진기·긴메이기"
+   ],
+   "note": "일본 기록에만 전한다"
+  },
+  {
+   "id": "baekje.go",
+   "surname": "고",
+   "hanja": "高",
+   "bon": null,
+   "country": "baekje",
+   "factions": [
+    "baekje"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "백제에도 고씨 관인이 보인다",
+   "examples": [
+    "고흥"
+   ],
+   "sources": [
+    "삼국사기 백제본기 근초고왕 30년"
+   ],
+   "note": "박사 고흥이 서기를 지었다"
+  },
+  {
+   "id": "silla.park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "north_south": "silla_park"
+   },
+   "pick": false,
+   "desc": "시조 혁거세의 성. 박처럼 생긴 알에서 나와 박씨라 했다",
+   "examples": [
+    "박혁거세",
+    "남해차차웅",
+    "박제상",
+    "박영규"
+   ],
+   "sources": [
+    "삼국사기 신라본기 혁거세거서간",
+    "삼국유사 기이 신라시조 혁거세왕"
+   ]
+  },
+  {
+   "id": "silla.seok",
+   "surname": "석",
+   "hanja": "昔",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms"
+   ],
+   "rank": "왕성",
+   "clans": {},
+   "pick": false,
+   "desc": "탈해 이사금의 성. 까치(鵲) 덕분에 궤를 열었다 하여 까치 작 자에서 새 조를 떼어 석씨라 했다",
+   "examples": [
+    "석탈해",
+    "석우로",
+    "석이음"
+   ],
+   "sources": [
+    "삼국사기 신라본기 탈해이사금",
+    "삼국유사 기이 제4탈해왕"
+   ]
+  },
+  {
+   "id": "silla.kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "경주",
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "four_kingdoms": "silla_kim",
+    "north_south": "silla_kim"
+   },
+   "pick": false,
+   "desc": "김알지의 후손. 미추이사금 이후, 내물마립간부터 왕위를 이었다",
+   "examples": [
+    "김알지",
+    "김춘추",
+    "김인문",
+    "김양",
+    "김주원"
+   ],
+   "sources": [
+    "삼국사기 신라본기 탈해이사금 9년·미추이사금",
+    "삼국유사 기이 김알지 탈해왕대"
+   ]
+  },
+  {
+   "id": "silla.i",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "6부 사성",
+   "clans": {},
+   "pick": true,
+   "desc": "급량부(알천 양산촌)에 내렸다는 성. 촌장 알평",
+   "examples": [
+    "알평"
+   ],
+   "sources": [
+    "삼국사기 신라본기 유리이사금 9년",
+    "삼국유사 기이 신라시조 혁거세왕"
+   ],
+   "note": "유리이사금 때 사성 기록은 후대 정리로 보는 견해가 많다. 실제 한자 성 사용은 7세기 이후"
+  },
+  {
+   "id": "silla.choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "경주",
+   "country": "silla",
+   "factions": [
+    "silla",
+    "hubaekje",
+    "taebong"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "6부 사성",
+   "clans": {
+    "north_south": "gyeongju_choi"
+   },
+   "pick": true,
+   "desc": "사량부(돌산 고허촌)에 내렸다는 성. 6두품 문사 최치원·최승우·최언위",
+   "examples": [
+    "소벌도리",
+    "최치원",
+    "최승우",
+    "최언위"
+   ],
+   "sources": [
+    "삼국사기 신라본기 유리이사금 9년",
+    "삼국사기 열전 최치원"
+   ],
+   "note": "사성 시기는 학설이 갈린다"
+  },
+  {
+   "id": "silla.son",
+   "surname": "손",
+   "hanja": "孫",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "6부 사성",
+   "clans": {},
+   "pick": true,
+   "desc": "모량부(무산 대수촌)에 내렸다는 성. 촌장 구례마",
+   "examples": [
+    "구례마",
+    "손순"
+   ],
+   "sources": [
+    "삼국사기 신라본기 유리이사금 9년",
+    "삼국유사 효선 손순매아"
+   ],
+   "note": "사성 시기는 학설이 갈린다"
+  },
+  {
+   "id": "silla.jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "6부 사성",
+   "clans": {},
+   "pick": true,
+   "desc": "본피부(취산 진지촌)에 내렸다는 성. 촌장 지백호. 장보고와 함께한 정년",
+   "examples": [
+    "지백호",
+    "정년"
+   ],
+   "sources": [
+    "삼국사기 신라본기 유리이사금 9년",
+    "삼국사기 열전 장보고 정년"
+   ],
+   "note": "사성 시기는 학설이 갈린다"
+  },
+  {
+   "id": "silla.bae",
+   "surname": "배",
+   "hanja": "裵",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "6부 사성",
+   "clans": {},
+   "pick": true,
+   "desc": "한기부(금산 가리촌)에 내렸다는 성. 촌장 지타",
+   "examples": [
+    "지타"
+   ],
+   "sources": [
+    "삼국사기 신라본기 유리이사금 9년"
+   ],
+   "note": "사성 시기는 학설이 갈린다"
+  },
+  {
+   "id": "silla.seol",
+   "surname": "설",
+   "hanja": "薛",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "6부 사성",
+   "clans": {},
+   "pick": true,
+   "desc": "습비부(명활산 고야촌)에 내렸다는 성. 6두품 설씨. 설총·설계두",
+   "examples": [
+    "호진",
+    "설총",
+    "설계두",
+    "설오유",
+    "설씨녀"
+   ],
+   "sources": [
+    "삼국사기 신라본기 유리이사금 9년",
+    "삼국사기 열전 설총·설계두·설씨"
+   ],
+   "note": "사성 시기는 학설이 갈린다"
+  },
+  {
+   "id": "silla.gangneung_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "강릉",
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "진골 갈래",
+   "clans": {
+    "north_south": "gangneung_kim"
+   },
+   "pick": false,
+   "desc": "명주군왕 김주원의 후손. 왕위에서 밀려나 명주(강릉)에 자리 잡았다",
+   "examples": [
+    "김주원",
+    "김헌창",
+    "김범문"
+   ],
+   "sources": [
+    "삼국사기 신라본기 원성왕 원년·헌덕왕 14년"
+   ]
+  },
+  {
+   "id": "silla.jang",
+   "surname": "장",
+   "hanja": "張",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "해상 세력",
+   "clans": {},
+   "pick": true,
+   "desc": "청해진의 장보고(궁복·궁파). 성은 당에 건너가서 썼다고 본다",
+   "examples": [
+    "장보고"
+   ],
+   "sources": [
+    "삼국사기 열전 장보고",
+    "신당서 동이전 신라",
+    "입당구법순례행기"
+   ],
+   "note": "본래 성이 없던 평민 출신으로 본다"
+  },
+  {
+   "id": "silla.gang",
+   "surname": "강",
+   "hanja": "强",
+   "bon": null,
+   "country": "silla",
+   "factions": [
+    "silla",
+    "gaya"
+   ],
+   "eras": [
+    "four_kingdoms"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "중원경 사량 사람 강수(본명 자두). 본래 임나가량 사람",
+   "examples": [
+    "강수"
+   ],
+   "sources": [
+    "삼국사기 열전 강수"
+   ],
+   "note": "강수는 이름(머리가 강하다)에서 온 것이라 성으로 보기 어렵다는 견해도 있다"
+  },
+  {
+   "id": "gaya.kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "김해",
+   "country": "gaya",
+   "factions": [
+    "gaya"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "four_kingdoms": "gaya_kim",
+    "north_south": "gaya_kim"
+   },
+   "pick": false,
+   "desc": "금관가야 왕실. 수로왕이 금빛 알에서 나와 김씨라 했다. 신라에 투항한 뒤 진골이 되어 김유신을 냈다",
+   "examples": [
+    "김수로",
+    "김구해",
+    "김무력",
+    "김서현",
+    "김유신"
+   ],
+   "sources": [
+    "삼국유사 기이 가락국기",
+    "삼국사기 열전 김유신"
+   ]
+  },
+  {
+   "id": "gaya.heo",
+   "surname": "허",
+   "hanja": "許",
+   "bon": "김해",
+   "country": "gaya",
+   "factions": [
+    "gaya"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕비족",
+   "clans": {},
+   "pick": true,
+   "desc": "수로왕비 허황옥. 아유타국 공주라 전한다. 후손 일부가 허씨를 이었다는 족보 전승",
+   "examples": [
+    "허황옥"
+   ],
+   "sources": [
+    "삼국유사 기이 가락국기",
+    "김해 허씨 족보"
+   ],
+   "note": "성씨 분화는 족보 전승. 가락국기 외 사료로 확인되지 않는다"
+  },
+  {
+   "id": "gaya.daegaya",
+   "surname": "(대가야 왕실)",
+   "hanja": "",
+   "bon": null,
+   "country": "gaya",
+   "factions": [
+    "gaya"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "왕실",
+   "clans": {},
+   "pick": false,
+   "desc": "대가야 왕실. 시조 이진아시왕. 왕실 성은 전하지 않는다. 남제서는 가라국왕 하지(荷知)를 적었다",
+   "examples": [
+    "이진아시",
+    "하지",
+    "이뇌왕",
+    "도설지"
+   ],
+   "sources": [
+    "신증동국여지승람 고령현 (최치원 석이정전 인용)",
+    "남제서 동남이전 가라국",
+    "삼국사기 신라본기 법흥왕 9년"
+   ],
+   "note": "성이 전하지 않아 새 가문 성씨로는 고르지 않는다"
+  },
+  {
+   "id": "balhae.dae",
+   "surname": "대",
+   "hanja": "大",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae",
+    "goguryeo"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "north_south": "dae"
+   },
+   "pick": false,
+   "desc": "발해 왕실. 대조영의 아버지 걸걸중상(대중상)",
+   "examples": [
+    "대조영",
+    "대무예",
+    "대흠무",
+    "대인선"
+   ],
+   "sources": [
+    "구당서 북적전 발해말갈",
+    "신당서 북적전 발해",
+    "송막기문"
+   ]
+  },
+  {
+   "id": "balhae.go",
+   "surname": "고",
+   "hanja": "高",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "우성(右姓)",
+   "clans": {},
+   "pick": true,
+   "desc": "발해 6대 우성의 하나. 고구려 왕성을 이었다고 보는 고씨. 사신을 많이 냈다",
+   "examples": [
+    "고인의",
+    "고제덕",
+    "고남신"
+   ],
+   "sources": [
+    "송막기문",
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae.jang",
+   "surname": "장",
+   "hanja": "張",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "우성(右姓)",
+   "clans": {},
+   "pick": true,
+   "desc": "발해 6대 우성의 하나",
+   "examples": [
+    "장문휴"
+   ],
+   "sources": [
+    "송막기문",
+    "신당서 북적전 발해"
+   ],
+   "note": "장문휴는 732년 등주를 친 장수"
+  },
+  {
+   "id": "balhae.yang",
+   "surname": "양",
+   "hanja": "楊",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "우성(右姓)",
+   "clans": {},
+   "pick": true,
+   "desc": "발해 6대 우성의 하나. 양승경·양태사 사신",
+   "examples": [
+    "양승경",
+    "양태사"
+   ],
+   "sources": [
+    "송막기문",
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae.du",
+   "surname": "두",
+   "hanja": "竇",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "우성(右姓)",
+   "clans": {},
+   "pick": true,
+   "desc": "발해 6대 우성의 하나",
+   "examples": [],
+   "sources": [
+    "송막기문"
+   ]
+  },
+  {
+   "id": "balhae.o",
+   "surname": "오",
+   "hanja": "烏",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "우성(右姓)",
+   "clans": {},
+   "pick": true,
+   "desc": "발해 6대 우성의 하나. 당 빈공과에 급제한 오소도·오광찬 부자",
+   "examples": [
+    "오소도",
+    "오광찬"
+   ],
+   "sources": [
+    "송막기문",
+    "고려사 열전 최언위"
+   ]
+  },
+  {
+   "id": "balhae.i",
+   "surname": "이",
+   "hanja": "李",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "우성(右姓)",
+   "clans": {},
+   "pick": true,
+   "desc": "발해 6대 우성의 하나",
+   "examples": [
+    "이거정"
+   ],
+   "sources": [
+    "송막기문",
+    "속일본기"
+   ]
+  },
+  {
+   "id": "balhae.bae",
+   "surname": "배",
+   "hanja": "裵",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "일본에 사신으로 가 시를 남긴 배정·배구 부자",
+   "examples": [
+    "배정",
+    "배구"
+   ],
+   "sources": [
+    "일본기략",
+    "부상략기"
+   ]
+  },
+  {
+   "id": "balhae.wang",
+   "surname": "왕",
+   "hanja": "王",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "일본에 사신으로 간 왕신복·왕효렴",
+   "examples": [
+    "왕신복",
+    "왕효렴",
+    "왕문구"
+   ],
+   "sources": [
+    "속일본기",
+    "일본후기"
+   ]
+  },
+  {
+   "id": "balhae.sa",
+   "surname": "사",
+   "hanja": "史",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "사신 사도몽",
+   "examples": [
+    "사도몽"
+   ],
+   "sources": [
+    "속일본기 호키 7년"
+   ]
+  },
+  {
+   "id": "balhae.yeo",
+   "surname": "여",
+   "hanja": "呂",
+   "bon": null,
+   "country": "balhae",
+   "factions": [
+    "balhae"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "사신 여정림",
+   "examples": [
+    "여정림"
+   ],
+   "sources": [
+    "일본후기"
+   ]
+  },
+  {
+   "id": "hubaekje.gyeon",
+   "surname": "견",
+   "hanja": "甄",
+   "bon": null,
+   "country": "hubaekje",
+   "factions": [
+    "hubaekje"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "north_south": "gyeon"
+   },
+   "pick": false,
+   "desc": "견훤의 성. 본래 이(李)씨인데 견을 성으로 삼았다고 한다",
+   "examples": [
+    "견훤",
+    "신검",
+    "양검",
+    "용검",
+    "금강"
+   ],
+   "sources": [
+    "삼국사기 열전 견훤",
+    "삼국유사 기이 후백제 견훤"
+   ],
+   "note": "아버지 아자개는 상주 가은현 사람"
+  },
+  {
+   "id": "hubaekje.park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "순천",
+   "country": "hubaekje",
+   "factions": [
+    "hubaekje",
+    "silla"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "호족",
+   "clans": {},
+   "pick": true,
+   "desc": "견훤의 사위 승주(순천) 장군 박영규",
+   "examples": [
+    "박영규"
+   ],
+   "sources": [
+    "고려사 열전 박영규"
+   ]
+  },
+  {
+   "id": "taebong.gung",
+   "surname": "궁",
+   "hanja": "弓",
+   "bon": null,
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "왕실",
+   "clans": {},
+   "pick": false,
+   "desc": "궁예의 성. 신라 왕자였다는 전승이 있다",
+   "examples": [
+    "궁예"
+   ],
+   "sources": [
+    "삼국사기 열전 궁예"
+   ],
+   "note": "삼국사기는 헌안왕 또는 경문왕의 아들이라 한다"
+  },
+  {
+   "id": "taebong.hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "부계(의성)",
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "홍유. 태봉의 기장으로 왕건을 왕으로 세웠다",
+   "examples": [
+    "홍유"
+   ],
+   "sources": [
+    "고려사 열전 홍유"
+   ],
+   "note": "본관은 후대 족보 전승"
+  },
+  {
+   "id": "taebong.bae",
+   "surname": "배",
+   "hanja": "裵",
+   "bon": "경주",
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "배현경. 태봉의 기장, 고려 개국 일등공신",
+   "examples": [
+    "배현경"
+   ],
+   "sources": [
+    "고려사 열전 배현경"
+   ]
+  },
+  {
+   "id": "taebong.sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "개국공신",
+   "clans": {
+    "north_south": "pyeongsan_sin"
+   },
+   "pick": true,
+   "desc": "신숭겸. 공산 전투에서 왕건을 대신해 죽었다. 평산 신씨의 시조",
+   "examples": [
+    "신숭겸"
+   ],
+   "sources": [
+    "고려사 열전 신숭겸",
+    "신증동국여지승람"
+   ],
+   "note": "신숭겸의 출신은 기록이 갈린다. 고려사 열전은 광해주(춘천) 사람, 신증동국여지승람은 곡성 출신으로 태조가 평산에서 성을 내렸다고 한다"
+  },
+  {
+   "id": "taebong.bok",
+   "surname": "복",
+   "hanja": "卜",
+   "bon": "면천",
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "복지겸. 면천 복씨",
+   "examples": [
+    "복지겸"
+   ],
+   "sources": [
+    "고려사 열전 복지겸"
+   ]
+  },
+  {
+   "id": "taebong.wang",
+   "surname": "왕",
+   "hanja": "王",
+   "bon": "개성",
+   "country": "taebong",
+   "factions": [
+    "taebong",
+    "hojok"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "호족→왕실",
+   "clans": {
+    "north_south": "kaesong_wang"
+   },
+   "pick": false,
+   "desc": "송악 호족 왕륭과 왕건. 고려 왕실",
+   "examples": [
+    "왕륭",
+    "왕건",
+    "왕무"
+   ],
+   "sources": [
+    "고려사 세가 태조",
+    "고려사 고려세계"
+   ]
+  },
+  {
+   "id": "taebong.yu",
+   "surname": "유",
+   "hanja": "庾",
+   "bon": null,
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "유금필. 평주 사람. 후백제와의 싸움에서 큰 공을 세웠다",
+   "examples": [
+    "유금필"
+   ],
+   "sources": [
+    "고려사 열전 유금필"
+   ],
+   "note": "평주 사람"
+  },
+  {
+   "id": "taebong.ryu",
+   "surname": "류",
+   "hanja": "柳",
+   "bon": "정주",
+   "country": "taebong",
+   "factions": [
+    "taebong",
+    "hojok"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "호족",
+   "clans": {},
+   "pick": true,
+   "desc": "정주 호족 유천궁. 딸이 왕건의 첫 왕비 신혜왕후",
+   "examples": [
+    "유천궁"
+   ],
+   "sources": [
+    "고려사 후비전 신혜왕후"
+   ]
+  },
+  {
+   "id": "hojok.yu_chungju",
+   "surname": "유",
+   "hanja": "劉",
+   "bon": "충주",
+   "country": "hojok",
+   "factions": [
+    "hojok",
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "호족",
+   "clans": {},
+   "pick": true,
+   "desc": "충주 호족 유긍달. 딸이 왕건의 왕비 신명순성왕태후(광종·정종의 어머니)",
+   "examples": [
+    "유긍달"
+   ],
+   "sources": [
+    "고려사 후비전 신명순성왕태후"
+   ]
+  },
+  {
+   "id": "taebong.park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": null,
+   "country": "taebong",
+   "factions": [
+    "taebong",
+    "hojok"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "박술희(혜성 사람), 박수경(평주 호족)",
+   "examples": [
+    "박술희",
+    "박수경",
+    "박지윤"
+   ],
+   "sources": [
+    "고려사 열전 박술희·박수경"
+   ]
+  },
+  {
+   "id": "taebong.choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": null,
+   "country": "taebong",
+   "factions": [
+    "taebong"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "문사",
+   "clans": {},
+   "pick": true,
+   "desc": "최응. 궁예와 왕건을 섬긴 문신",
+   "examples": [
+    "최응"
+   ],
+   "sources": [
+    "고려사 열전 최응"
+   ]
+  },
+  {
+   "id": "hojok.kim_myeongju",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "강릉",
+   "country": "hojok",
+   "factions": [
+    "hojok"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "호족",
+   "clans": {
+    "north_south": "gangneung_kim"
+   },
+   "pick": true,
+   "desc": "명주(강릉) 호족 김순식(왕순식). 김주원의 후손이라 한다",
+   "examples": [
+    "김순식"
+   ],
+   "sources": [
+    "고려사 열전 왕순식"
+   ],
+   "note": "고려사는 왕순식으로 적는다(귀부 뒤 사성). 김주원 후손이라는 것은 강릉 김씨 족보 전승"
+  },
+  {
+   "id": "hojok.a",
+   "surname": "아",
+   "hanja": "阿",
+   "bon": null,
+   "country": "hojok",
+   "factions": [
+    "hojok"
+   ],
+   "eras": [
+    "north_south"
+   ],
+   "rank": "호족",
+   "clans": {},
+   "pick": false,
+   "desc": "상주 호족 아자개. 견훤의 아버지",
+   "examples": [
+    "아자개"
+   ],
+   "sources": [
+    "삼국사기 열전 견훤",
+    "고려사 세가 태조 원년"
+   ],
+   "note": "아자개를 성+이름으로 나누기 어렵다"
+  },
+  {
+   "id": "tamna.go",
+   "surname": "고",
+   "hanja": "高",
+   "bon": "제주",
+   "country": "tamna",
+   "factions": [
+    "tamna"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "시조 성",
+   "clans": {},
+   "pick": false,
+   "desc": "탐라 삼성 설화의 고을나. 고씨가 성주(星主)를 이었다",
+   "examples": [
+    "고을나",
+    "고후"
+   ],
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "tamna.yang",
+   "surname": "양",
+   "hanja": "良",
+   "bon": "제주",
+   "country": "tamna",
+   "factions": [
+    "tamna"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "시조 성",
+   "clans": {},
+   "pick": false,
+   "desc": "탐라 삼성 설화의 양을나. 뒤에 梁으로 고쳤다",
+   "examples": [
+    "양을나"
+   ],
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "tamna.bu",
+   "surname": "부",
+   "hanja": "夫",
+   "bon": "제주",
+   "country": "tamna",
+   "factions": [
+    "tamna"
+   ],
+   "eras": [
+    "four_kingdoms",
+    "north_south"
+   ],
+   "rank": "시조 성",
+   "clans": {},
+   "pick": false,
+   "desc": "탐라 삼성 설화의 부을나",
+   "examples": [
+    "부을나"
+   ],
+   "sources": [
+    "고려사 지리지 탐라현"
+   ],
+   "note": "설화"
+  },
+  {
+   "id": "goryeo.wang",
+   "surname": "왕",
+   "hanja": "王",
+   "bon": "개성",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "왕성",
+   "clans": {
+    "goryeo": "kaesong_wang"
+   },
+   "pick": false,
+   "desc": "고려 왕실. 송악 호족 왕륭·왕건의 가문",
+   "examples": [
+    "태조 왕건",
+    "광종",
+    "현종",
+    "공민왕"
+   ],
+   "sources": [
+    "고려사 세가"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongwon_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경원(인주)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "gyeongwon_lee"
+   },
+   "pick": true,
+   "desc": "문종부터 인종까지 왕비를 잇달아 낸 외척 가문. 이자겸의 난. 재상지종",
+   "examples": [
+    "이자연",
+    "이자겸",
+    "이자의"
+   ],
+   "sources": [
+    "고려사 열전 이자연·이자겸",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.haeju_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "해주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "haeju_choi"
+   },
+   "pick": true,
+   "desc": "해동공자 최충의 가문. 재상지종",
+   "examples": [
+    "최충",
+    "최유선"
+   ],
+   "sources": [
+    "고려사 열전 최충",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongju_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "silla_kim"
+   },
+   "pick": true,
+   "desc": "신라 왕실의 후손. 김부식 형제. 재상지종의 '신라 왕손 김혼 일가'",
+   "examples": [
+    "김부식",
+    "김부일",
+    "김부철",
+    "김돈중"
+   ],
+   "sources": [
+    "고려사 열전 김부식",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.papyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "파평",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "papyeong_yun"
+   },
+   "pick": true,
+   "desc": "여진 정벌의 윤관 가문. 재상지종",
+   "examples": [
+    "윤관",
+    "윤언이",
+    "윤소종"
+   ],
+   "sources": [
+    "고려사 열전 윤관",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.ansan_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안산",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "현종의 장인 김은부의 가문. 세 딸이 현종의 왕비가 되었다. 재상지종",
+   "examples": [
+    "김은부"
+   ],
+   "sources": [
+    "고려사 열전 김은부",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.icheon_seo",
+   "surname": "서",
+   "hanja": "徐",
+   "bon": "이천",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "icheon_seo"
+   },
+   "pick": true,
+   "desc": "거란과 담판한 서희의 가문",
+   "examples": [
+    "서필",
+    "서희",
+    "서눌"
+   ],
+   "sources": [
+    "고려사 열전 서필·서희"
+   ]
+  },
+  {
+   "id": "goryeo.jeongan_im",
+   "surname": "임",
+   "hanja": "任",
+   "bon": "정안",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "인종의 왕비 공예태후 임씨의 가문. 재상지종",
+   "examples": [
+    "임원후",
+    "공예태후"
+   ],
+   "sources": [
+    "고려사 후비전 공예태후",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.cheorwon_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "철원(동주)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "dongju_choi"
+   },
+   "pick": true,
+   "desc": "재상지종. 여말 최영의 가문",
+   "examples": [
+    "최영"
+   ],
+   "sources": [
+    "고려사 열전 최영",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.eonyang_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "언양",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {},
+   "pick": true,
+   "desc": "거란 유종을 막은 김취려의 가문. 재상지종",
+   "examples": [
+    "김취려"
+   ],
+   "sources": [
+    "고려사 열전 김취려",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.gongam_heo",
+   "surname": "허",
+   "hanja": "許",
+   "bon": "공암",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [
+    "허공"
+   ],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.pyeonggang_chae",
+   "surname": "채",
+   "hanja": "蔡",
+   "bon": "평강",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [
+    "채홍철"
+   ],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.cheongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "청주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.dangseong_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "당성(남양)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ],
+   "note": "원에 붙은 홍복원 가문(당성 홍씨)과 같은 갈래인지는 학설이 갈린다"
+  },
+  {
+   "id": "goryeo.hwangryeo_min",
+   "surname": "민",
+   "hanja": "閔",
+   "bon": "황려(여흥)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.hoengcheon_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "횡천",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "재상지종",
+   "examples": [],
+   "sources": [
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.pyeongyang_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "평양",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "몽골어 통역으로 출세한 조인규의 가문. 재상지종",
+   "examples": [
+    "조인규"
+   ],
+   "sources": [
+    "고려사 열전 조인규",
+    "고려사 세가 충선왕 복위년 11월(재상지종 교서)"
+   ]
+  },
+  {
+   "id": "goryeo.ubong_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "우봉",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신정권",
+   "clans": {
+    "goryeo": "ubong_choi"
+   },
+   "pick": true,
+   "desc": "최충헌부터 최의까지 4대 60년 집권",
+   "examples": [
+    "최충헌",
+    "최우",
+    "최항",
+    "최의"
+   ],
+   "sources": [
+    "고려사 열전 반역 최충헌"
+   ]
+  },
+  {
+   "id": "goryeo.haeju_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "해주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신",
+   "clans": {
+    "goryeo": "haeju_jeong"
+   },
+   "pick": true,
+   "desc": "무신정변을 일으킨 정중부",
+   "examples": [
+    "정중부",
+    "정균"
+   ],
+   "sources": [
+    "고려사 열전 반역 정중부"
+   ],
+   "note": "본관은 후대 족보 기준"
+  },
+  {
+   "id": "goryeo.cheongju_gyeong",
+   "surname": "경",
+   "hanja": "慶",
+   "bon": "청주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신",
+   "clans": {},
+   "pick": true,
+   "desc": "정중부를 제거한 경대승",
+   "examples": [
+    "경대승",
+    "경진"
+   ],
+   "sources": [
+    "고려사 열전 경대승"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongju_lee_uimin",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신",
+   "clans": {},
+   "pick": false,
+   "desc": "천민 출신으로 집권한 이의민",
+   "examples": [
+    "이의민"
+   ],
+   "sources": [
+    "고려사 열전 반역 이의민"
+   ],
+   "note": "본관은 출신지 기준"
+  },
+  {
+   "id": "goryeo.jeonju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "전주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무신→왕실",
+   "clans": {
+    "goryeo": "jeonju_lee"
+   },
+   "pick": true,
+   "desc": "이의방의 집안. 이성계의 고조 이안사가 삼척·의주로 옮겨 갔다. 조선 왕실",
+   "examples": [
+    "이의방",
+    "이자춘",
+    "이성계"
+   ],
+   "sources": [
+    "고려사 열전 반역 이의방",
+    "태조실록 총서"
+   ]
+  },
+  {
+   "id": "goryeo.andong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안동",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {
+    "goryeo": "andong_kim"
+   },
+   "pick": true,
+   "desc": "삼별초 진압과 일본 원정의 김방경",
+   "examples": [
+    "김방경"
+   ],
+   "sources": [
+    "고려사 열전 김방경"
+   ]
+  },
+  {
+   "id": "goryeo.andong_kwon",
+   "surname": "권",
+   "hanja": "權",
+   "bon": "안동",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족·사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "권부, 권근",
+   "examples": [
+    "권부",
+    "권근"
+   ],
+   "sources": [
+    "고려사 열전 권부·권근"
+   ]
+  },
+  {
+   "id": "goryeo.gyeongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {
+    "goryeo": "gyeongju_lee"
+   },
+   "pick": true,
+   "desc": "이제현의 가문",
+   "examples": [
+    "이제현"
+   ],
+   "sources": [
+    "고려사 열전 이제현"
+   ]
+  },
+  {
+   "id": "goryeo.hansan_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "한산",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {
+    "goryeo": "hansan_lee"
+   },
+   "pick": true,
+   "desc": "이곡·이색 부자",
+   "examples": [
+    "이곡",
+    "이색"
+   ],
+   "sources": [
+    "고려사 열전 이곡·이색"
+   ]
+  },
+  {
+   "id": "goryeo.seongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "성주(경산)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {},
+   "pick": true,
+   "desc": "이조년, 이인임",
+   "examples": [
+    "이조년",
+    "이인임"
+   ],
+   "sources": [
+    "고려사 열전 이조년·이인임"
+   ]
+  },
+  {
+   "id": "goryeo.yeonil_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "영일(연일)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {
+    "goryeo": "yeongil_jeong"
+   },
+   "pick": true,
+   "desc": "정몽주",
+   "examples": [
+    "정몽주"
+   ],
+   "sources": [
+    "고려사 열전 정몽주"
+   ]
+  },
+  {
+   "id": "goryeo.bonghwa_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "봉화",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {
+    "goryeo": "bonghwa_jeong"
+   },
+   "pick": true,
+   "desc": "정도전",
+   "examples": [
+    "정도전"
+   ],
+   "sources": [
+    "태조실록",
+    "삼봉집"
+   ],
+   "note": "고려사에는 열전이 없고 조선왕조실록에 행적이 전한다"
+  },
+  {
+   "id": "goryeo.sunheung_an",
+   "surname": "안",
+   "hanja": "安",
+   "bon": "순흥",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "사대부",
+   "clans": {
+    "goryeo": "sunheung_an"
+   },
+   "pick": true,
+   "desc": "성리학을 들여온 안향",
+   "examples": [
+    "안향"
+   ],
+   "sources": [
+    "고려사 열전 안향"
+   ]
+  },
+  {
+   "id": "goryeo.nampyeong_mun",
+   "surname": "문",
+   "hanja": "文",
+   "bon": "남평",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문신·사대부",
+   "clans": {},
+   "pick": true,
+   "desc": "문극겸, 목화를 들여온 문익점",
+   "examples": [
+    "문극겸",
+    "문익점"
+   ],
+   "sources": [
+    "고려사 열전 문극겸·문익점"
+   ]
+  },
+  {
+   "id": "goryeo.pyeongsan_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌",
+   "clans": {
+    "goryeo": "pyeongsan_sin"
+   },
+   "pick": true,
+   "desc": "신숭겸의 후손",
+   "examples": [
+    "신숭겸"
+   ],
+   "sources": [
+    "고려사 열전 신숭겸"
+   ]
+  },
+  {
+   "id": "goryeo.yeongcheon_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "영천",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "무관",
+   "clans": {
+    "goryeo": "yeongcheon_choi"
+   },
+   "pick": true,
+   "desc": "화약을 만든 최무선",
+   "examples": [
+    "최무선"
+   ],
+   "sources": [
+    "고려사 열전 최무선"
+   ]
+  },
+  {
+   "id": "goryeo.haengju_gi",
+   "surname": "기",
+   "hanja": "奇",
+   "bon": "행주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "권문세족",
+   "clans": {
+    "goryeo": "haengju_gi"
+   },
+   "pick": true,
+   "desc": "원 순제의 황후가 된 기황후와 그 오빠 기철",
+   "examples": [
+    "기철",
+    "기황후"
+   ],
+   "sources": [
+    "고려사 열전 기철"
+   ]
+  },
+  {
+   "id": "goryeo.gangneung_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "강릉",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문벌귀족",
+   "clans": {
+    "goryeo": "gangneung_kim"
+   },
+   "pick": true,
+   "desc": "김주원의 후손. 김인존 등",
+   "examples": [
+    "김인존"
+   ],
+   "sources": [
+    "고려사 열전 김인존"
+   ],
+   "note": "김인존의 본관은 족보 기준"
+  },
+  {
+   "id": "goryeo.gyeongju_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "경주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문신",
+   "clans": {
+    "goryeo": "gyeongju_choi"
+   },
+   "pick": true,
+   "desc": "시무 28조의 최승로. 신라 6두품 출신",
+   "examples": [
+    "최승로"
+   ],
+   "sources": [
+    "고려사 열전 최승로"
+   ]
+  },
+  {
+   "id": "goryeo.gangjin_gang",
+   "surname": "강",
+   "hanja": "姜",
+   "bon": "금주(衿州)",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "귀주대첩의 강감찬",
+   "examples": [
+    "강감찬"
+   ],
+   "sources": [
+    "고려사 열전 강감찬"
+   ]
+  },
+  {
+   "id": "goryeo.tamna",
+   "surname": "고",
+   "hanja": "高",
+   "bon": "제주",
+   "country": "goryeo",
+   "factions": [
+    "goryeo"
+   ],
+   "eras": [
+    "goryeo"
+   ],
+   "rank": "탐라 성주",
+   "clans": {},
+   "pick": false,
+   "desc": "탐라의 고씨 성주. 고려에 복속",
+   "examples": [],
+   "sources": [
+    "고려사 지리지 탐라현"
+   ]
+  },
+  {
+   "id": "joseon.jeonju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "전주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "왕성",
+   "clans": {},
+   "pick": false,
+   "desc": "조선 왕실. 태조 이성계의 가문",
+   "examples": [
+    "이성계",
+    "이방원",
+    "이도(세종)",
+    "이하응"
+   ],
+   "sources": [
+    "조선왕조실록",
+    "선원계보기략"
+   ]
+  },
+  {
+   "id": "joseon.cheongju_han",
+   "surname": "한",
+   "hanja": "韓",
+   "bon": "청주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "훈구·외척",
+   "clans": {},
+   "pick": true,
+   "desc": "계유정난의 한명회, 왕비를 여럿 낸 외척",
+   "examples": [
+    "한명회",
+    "한확",
+    "소혜왕후"
+   ],
+   "sources": [
+    "조선왕조실록 세조실록·성종실록"
+   ]
+  },
+  {
+   "id": "joseon.papyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "파평",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "정희왕후·문정왕후의 가문. 대윤·소윤",
+   "examples": [
+    "윤임",
+    "윤원형",
+    "정희왕후",
+    "문정왕후",
+    "윤증"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록·명종실록"
+   ]
+  },
+  {
+   "id": "joseon.andong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "노론·세도",
+   "clans": {},
+   "pick": true,
+   "desc": "김상헌의 후손(신안동 김씨). 순조 이후 세도정치",
+   "examples": [
+    "김상헌",
+    "김수항",
+    "김창협",
+    "김조순",
+    "김좌근",
+    "김옥균"
+   ],
+   "sources": [
+    "조선왕조실록 인조실록·순조실록"
+   ]
+  },
+  {
+   "id": "joseon.andong_kwon",
+   "surname": "권",
+   "hanja": "權",
+   "bon": "안동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "권근, 행주대첩의 권율",
+   "examples": [
+    "권근",
+    "권람",
+    "권율"
+   ],
+   "sources": [
+    "조선왕조실록"
+   ]
+  },
+  {
+   "id": "joseon.yeoheung_min",
+   "surname": "민",
+   "hanja": "閔",
+   "bon": "여흥",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "원경왕후·인현왕후·명성황후의 가문",
+   "examples": [
+    "원경왕후",
+    "민무구",
+    "인현왕후",
+    "명성황후",
+    "민영환"
+   ],
+   "sources": [
+    "조선왕조실록 태종실록·숙종실록·고종실록"
+   ]
+  },
+  {
+   "id": "joseon.pungyang_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "풍양",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "세도",
+   "clans": {},
+   "pick": true,
+   "desc": "헌종 때 세도. 신정왕후의 가문",
+   "examples": [
+    "조만영",
+    "조인영",
+    "신정왕후"
+   ],
+   "sources": [
+    "조선왕조실록 헌종실록"
+   ]
+  },
+  {
+   "id": "joseon.bannam_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "반남",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "박세당, 박지원, 박규수, 박영효",
+   "examples": [
+    "박세당",
+    "박지원",
+    "박규수",
+    "박영효"
+   ],
+   "sources": [
+    "조선왕조실록",
+    "연암집"
+   ]
+  },
+  {
+   "id": "joseon.gwangsan_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "광산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인·노론",
+   "clans": {},
+   "pick": true,
+   "desc": "예학의 김장생·김집, 구운몽의 김만중",
+   "examples": [
+    "김장생",
+    "김집",
+    "김만중"
+   ],
+   "sources": [
+    "조선왕조실록 숙종실록",
+    "사계전서"
+   ]
+  },
+  {
+   "id": "joseon.eunjin_song",
+   "surname": "송",
+   "hanja": "宋",
+   "bon": "은진",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인·노론",
+   "clans": {},
+   "pick": true,
+   "desc": "송시열·송준길",
+   "examples": [
+    "송시열",
+    "송준길"
+   ],
+   "sources": [
+    "조선왕조실록 숙종실록",
+    "송자대전"
+   ]
+  },
+  {
+   "id": "joseon.deoksu_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "덕수",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "이이와 이순신",
+   "examples": [
+    "이이",
+    "이순신"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "율곡전서",
+    "난중일기"
+   ]
+  },
+  {
+   "id": "joseon.jinseong_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "진성",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림·남인",
+   "clans": {},
+   "pick": true,
+   "desc": "퇴계 이황",
+   "examples": [
+    "이황"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "퇴계집"
+   ]
+  },
+  {
+   "id": "joseon.gyeongju_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "경주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "노론·외척",
+   "clans": {},
+   "pick": true,
+   "desc": "영조의 계비 정순왕후, 추사 김정희, 김홍집",
+   "examples": [
+    "정순왕후",
+    "김정희",
+    "김홍집"
+   ],
+   "sources": [
+    "조선왕조실록 영조실록·순조실록"
+   ]
+  },
+  {
+   "id": "joseon.gyeongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "이항복",
+   "examples": [
+    "이항복"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.pungsan_ryu",
+   "surname": "류",
+   "hanja": "柳",
+   "bon": "풍산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인",
+   "clans": {},
+   "pick": true,
+   "desc": "징비록의 류성룡",
+   "examples": [
+    "류성룡",
+    "류운룡"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "징비록"
+   ]
+  },
+  {
+   "id": "joseon.pungsan_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "풍산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "혜경궁 홍씨와 홍봉한, 홍국영",
+   "examples": [
+    "홍봉한",
+    "혜경궁 홍씨",
+    "홍인한",
+    "홍국영"
+   ],
+   "sources": [
+    "조선왕조실록 영조실록·정조실록",
+    "한중록"
+   ]
+  },
+  {
+   "id": "joseon.namyang_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "남양",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "홍언필·홍섬 부자, 개화파 홍영식",
+   "examples": [
+    "홍언필",
+    "홍섬",
+    "홍영식"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록·명종실록"
+   ]
+  },
+  {
+   "id": "joseon.haepyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "해평",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인",
+   "clans": {},
+   "pick": true,
+   "desc": "윤두수·윤근수 형제",
+   "examples": [
+    "윤두수",
+    "윤근수"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.dongnae_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "동래",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "정광필, 정태화",
+   "examples": [
+    "정광필",
+    "정태화"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록·현종실록"
+   ]
+  },
+  {
+   "id": "joseon.jinju_gang",
+   "surname": "강",
+   "hanja": "姜",
+   "bon": "진주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "강희안·강희맹 형제",
+   "examples": [
+    "강희안",
+    "강희맹"
+   ],
+   "sources": [
+    "조선왕조실록 세조실록·성종실록"
+   ]
+  },
+  {
+   "id": "joseon.changnyeong_jo",
+   "surname": "조",
+   "hanja": "曺",
+   "bon": "창녕",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림",
+   "clans": {},
+   "pick": true,
+   "desc": "남명 조식",
+   "examples": [
+    "조식"
+   ],
+   "sources": [
+    "조선왕조실록 명종실록",
+    "남명집"
+   ]
+  },
+  {
+   "id": "joseon.hanyang_jo",
+   "surname": "조",
+   "hanja": "趙",
+   "bon": "한양",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림",
+   "clans": {},
+   "pick": true,
+   "desc": "기묘사화의 조광조",
+   "examples": [
+    "조광조"
+   ],
+   "sources": [
+    "조선왕조실록 중종실록"
+   ]
+  },
+  {
+   "id": "joseon.jinju_ha",
+   "surname": "하",
+   "hanja": "河",
+   "bon": "진주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "하륜",
+   "examples": [
+    "하륜"
+   ],
+   "sources": [
+    "조선왕조실록 태종실록"
+   ]
+  },
+  {
+   "id": "joseon.bonghwa_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "봉화",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "개국공신",
+   "clans": {},
+   "pick": true,
+   "desc": "정도전",
+   "examples": [
+    "정도전"
+   ],
+   "sources": [
+    "조선왕조실록 태조실록"
+   ]
+  },
+  {
+   "id": "joseon.uiryeong_nam",
+   "surname": "남",
+   "hanja": "南",
+   "bon": "의령",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "공신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "남은, 남이",
+   "examples": [
+    "남은",
+    "남이"
+   ],
+   "sources": [
+    "조선왕조실록 태조실록·예종실록"
+   ]
+  },
+  {
+   "id": "joseon.goryeong_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "고령",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "훈구",
+   "clans": {},
+   "pick": true,
+   "desc": "신숙주",
+   "examples": [
+    "신숙주"
+   ],
+   "sources": [
+    "조선왕조실록 세조실록·성종실록"
+   ]
+  },
+  {
+   "id": "joseon.yeonil_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "연일",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "서인",
+   "clans": {},
+   "pick": true,
+   "desc": "관동별곡의 정철",
+   "examples": [
+    "정철"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록",
+    "송강가사"
+   ]
+  },
+  {
+   "id": "joseon.haenam_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "해남",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인",
+   "clans": {},
+   "pick": true,
+   "desc": "윤선도, 윤두서",
+   "examples": [
+    "윤선도",
+    "윤두서"
+   ],
+   "sources": [
+    "조선왕조실록 효종실록",
+    "고산유고"
+   ]
+  },
+  {
+   "id": "joseon.naju_jeong",
+   "surname": "정",
+   "hanja": "丁",
+   "bon": "나주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인·실학",
+   "clans": {},
+   "pick": true,
+   "desc": "정약용 형제",
+   "examples": [
+    "정약용",
+    "정약전",
+    "정약종"
+   ],
+   "sources": [
+    "조선왕조실록 정조실록·순조실록",
+    "여유당전서"
+   ]
+  },
+  {
+   "id": "joseon.yeoju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "여주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인·실학",
+   "clans": {},
+   "pick": true,
+   "desc": "성호 이익",
+   "examples": [
+    "이익",
+    "이가환"
+   ],
+   "sources": [
+    "성호사설",
+    "조선왕조실록 정조실록"
+   ]
+  },
+  {
+   "id": "joseon.indong_jang",
+   "surname": "장",
+   "hanja": "張",
+   "bon": "인동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "희빈 장씨와 그 집안",
+   "examples": [
+    "희빈 장씨",
+    "장희재"
+   ],
+   "sources": [
+    "조선왕조실록 숙종실록"
+   ]
+  },
+  {
+   "id": "joseon.jangsu_hwang",
+   "surname": "황",
+   "hanja": "黃",
+   "bon": "장수",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "황희",
+   "examples": [
+    "황희"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록"
+   ]
+  },
+  {
+   "id": "joseon.cheongsong_sim",
+   "surname": "심",
+   "hanja": "沈",
+   "bon": "청송",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "외척",
+   "clans": {},
+   "pick": true,
+   "desc": "소헌왕후의 아버지 심온, 동서 분당의 심의겸",
+   "examples": [
+    "심온",
+    "소헌왕후",
+    "심의겸"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록·선조실록"
+   ]
+  },
+  {
+   "id": "joseon.daegu_seo",
+   "surname": "서",
+   "hanja": "徐",
+   "bon": "대구",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "서거정, 서유구, 서재필",
+   "examples": [
+    "서거정",
+    "서유구",
+    "서재필"
+   ],
+   "sources": [
+    "조선왕조실록 성종실록",
+    "임원경제지"
+   ]
+  },
+  {
+   "id": "joseon.seonsan_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "선산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림",
+   "clans": {},
+   "pick": true,
+   "desc": "김종직",
+   "examples": [
+    "김종직"
+   ],
+   "sources": [
+    "조선왕조실록 성종실록·연산군일기"
+   ]
+  },
+  {
+   "id": "joseon.hadong_jeong",
+   "surname": "정",
+   "hanja": "鄭",
+   "bon": "하동",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·사림",
+   "clans": {},
+   "pick": true,
+   "desc": "정인지, 정여창",
+   "examples": [
+    "정인지",
+    "정여창"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록·연산군일기"
+   ]
+  },
+  {
+   "id": "joseon.suncheon_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "순천",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·무신",
+   "clans": {},
+   "pick": true,
+   "desc": "김종서",
+   "examples": [
+    "김종서"
+   ],
+   "sources": [
+    "조선왕조실록 세종실록·단종실록"
+   ]
+  },
+  {
+   "id": "joseon.pyeongsan_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "무신·문신",
+   "clans": {
+    "joseon": "pyeongsan_sin"
+   },
+   "pick": true,
+   "desc": "신효창, 신립, 신흠",
+   "examples": [
+    "신효창",
+    "신립",
+    "신흠"
+   ],
+   "sources": [
+    "조선왕조실록 태종실록",
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.uiseong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "의성",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "남인",
+   "clans": {},
+   "pick": true,
+   "desc": "김성일",
+   "examples": [
+    "김성일"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록"
+   ]
+  },
+  {
+   "id": "joseon.yangcheon_heo",
+   "surname": "허",
+   "hanja": "許",
+   "bon": "양천",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신·의관",
+   "clans": {},
+   "pick": true,
+   "desc": "허준, 허균, 허난설헌, 허목",
+   "examples": [
+    "허준",
+    "허균",
+    "허난설헌",
+    "허목"
+   ],
+   "sources": [
+    "조선왕조실록 선조실록·광해군일기",
+    "동의보감"
+   ]
+  },
+  {
+   "id": "joseon.gyeongju_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "경주",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "동학",
+   "clans": {},
+   "pick": true,
+   "desc": "동학을 세운 최제우, 최시형",
+   "examples": [
+    "최제우",
+    "최시형"
+   ],
+   "sources": [
+    "조선왕조실록 철종실록·고종실록"
+   ]
+  },
+  {
+   "id": "joseon.goryeong_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "고령",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "문신",
+   "clans": {},
+   "pick": true,
+   "desc": "암행어사 박문수",
+   "examples": [
+    "박문수"
+   ],
+   "sources": [
+    "조선왕조실록 영조실록"
+   ]
+  },
+  {
+   "id": "joseon.gigye_yu",
+   "surname": "유",
+   "hanja": "兪",
+   "bon": "기계",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "개화파",
+   "clans": {},
+   "pick": true,
+   "desc": "서유견문의 유길준",
+   "examples": [
+    "유길준"
+   ],
+   "sources": [
+    "서유견문",
+    "조선왕조실록 고종실록"
+   ]
+  },
+  {
+   "id": "joseon.cheonan_jeon",
+   "surname": "전",
+   "hanja": "全",
+   "bon": "천안",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "동학 농민군",
+   "clans": {},
+   "pick": true,
+   "desc": "전봉준",
+   "examples": [
+    "전봉준"
+   ],
+   "sources": [
+    "조선왕조실록 고종실록"
+   ],
+   "note": "본관은 통설"
+  },
+  {
+   "id": "modern.jeonju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "전주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "황실",
+   "clans": {},
+   "pick": false,
+   "desc": "대한제국 황실. 해방 뒤 이승만도 전주 이씨(양녕대군 후손)",
+   "examples": [
+    "고종",
+    "순종",
+    "영친왕 이은",
+    "덕혜옹주",
+    "이승만"
+   ],
+   "sources": [
+    "순종실록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.gyeongju_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "이회영·이시영 등 6형제가 재산을 팔아 만주로 가 신흥무관학교를 세웠다",
+   "examples": [
+    "이건영",
+    "이석영",
+    "이철영",
+    "이회영",
+    "이시영",
+    "이호영"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.goseong_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "고성",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "안동 임청각의 이상룡. 임시정부 국무령",
+   "examples": [
+    "이상룡"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.haepyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "해평",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "개화·정치 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "윤치호, 윤보선",
+   "examples": [
+    "윤치호",
+    "윤보선"
+   ],
+   "sources": [
+    "윤치호 일기",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.yeoheung_min",
+   "surname": "민",
+   "hanja": "閔",
+   "bon": "여흥",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "척족",
+   "clans": {},
+   "pick": true,
+   "desc": "민영환, 민영익, 민영휘",
+   "examples": [
+    "민영환",
+    "민영익",
+    "민영휘"
+   ],
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.andong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "안동",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "김구, 김좌진",
+   "examples": [
+    "김구",
+    "김좌진"
+   ],
+   "sources": [
+    "백범일지",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.sunheung_an",
+   "surname": "안",
+   "hanja": "安",
+   "bon": "순흥",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "안중근, 안창호",
+   "examples": [
+    "안중근",
+    "안창호"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.ubong_lee",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "우봉",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "친일",
+   "clans": {},
+   "pick": false,
+   "desc": "을사오적 이완용",
+   "examples": [
+    "이완용"
+   ],
+   "sources": [
+    "친일인명사전",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.goryeong_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "고령",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "신채호, 신규식",
+   "examples": [
+    "신채호",
+    "신규식"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.namyang_hong",
+   "surname": "홍",
+   "hanja": "洪",
+   "bon": "남양",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "봉오동 전투의 홍범도",
+   "examples": [
+    "홍범도"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.pyeongsan_sin",
+   "surname": "신",
+   "hanja": "申",
+   "bon": "평산",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "의병·정치",
+   "clans": {},
+   "pick": true,
+   "desc": "의병장 신돌석, 국회의장 신익희",
+   "examples": [
+    "신돌석",
+    "신익희"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.cheongju_han",
+   "surname": "한",
+   "hanja": "韓",
+   "bon": "청주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "한용운",
+   "examples": [
+    "한용운"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.miryang_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "밀양",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "박은식",
+   "examples": [
+    "박은식"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.papyeong_yun",
+   "surname": "윤",
+   "hanja": "尹",
+   "bon": "파평",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "윤봉길",
+   "examples": [
+    "윤봉길"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.gimhae_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "김해",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "김원봉",
+   "examples": [
+    "김원봉",
+    "김대중"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "한국에서 가장 큰 본관"
+  },
+  {
+   "id": "modern.goheung_ryu",
+   "surname": "류",
+   "hanja": "柳",
+   "bon": "고흥",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "독립운동",
+   "clans": {},
+   "pick": true,
+   "desc": "유관순",
+   "examples": [
+    "유관순"
+   ],
+   "sources": [
+    "국가보훈부 독립유공자 공훈록",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.bannam_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "반남",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "modern",
+    "contemporary"
+   ],
+   "rank": "개화·친일",
+   "clans": {},
+   "pick": true,
+   "desc": "박영효",
+   "examples": [
+    "박영효"
+   ],
+   "sources": [
+    "친일인명사전",
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.goryeong_park",
+   "surname": "박",
+   "hanja": "朴",
+   "bon": "고령",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "박정희",
+   "examples": [
+    "박정희"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gimnyeong_kim",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "김녕",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "김영삼",
+   "examples": [
+    "김영삼"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gyeongju_lee_samsung",
+   "surname": "이",
+   "hanja": "李",
+   "bon": "경주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "기업 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "삼성 창업자 이병철의 가문",
+   "examples": [
+    "이병철",
+    "이건희"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.neungseong_gu",
+   "surname": "구",
+   "hanja": "具",
+   "bon": "능성",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "기업 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "LG 창업자 구인회의 가문",
+   "examples": [
+    "구인회"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.suwon_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "수원",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "기업 가문",
+   "clans": {},
+   "pick": true,
+   "desc": "SK 최종건·최종현 형제의 가문",
+   "examples": [
+    "최종건",
+    "최종현"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.gwangju_no",
+   "surname": "노",
+   "hanja": "盧",
+   "bon": "광주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "노무현",
+   "examples": [
+    "노무현"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gyoha_no",
+   "surname": "노",
+   "hanja": "盧",
+   "bon": "교하",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "노태우",
+   "examples": [
+    "노태우"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.wansan_jeon",
+   "surname": "전",
+   "hanja": "全",
+   "bon": "완산",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "전두환",
+   "examples": [
+    "전두환"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.gangneung_choi",
+   "surname": "최",
+   "hanja": "崔",
+   "bon": "강릉",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "최규하",
+   "examples": [
+    "최규하"
+   ],
+   "sources": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern.indong_jang",
+   "surname": "장",
+   "hanja": "張",
+   "bon": "인동",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "현대 정치",
+   "clans": {},
+   "pick": true,
+   "desc": "장면",
+   "examples": [
+    "장면"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ]
+  },
+  {
+   "id": "modern.jeonju_kim_il",
+   "surname": "김",
+   "hanja": "金",
+   "bon": "전주",
+   "country": "korea",
+   "factions": [
+    "korea"
+   ],
+   "eras": [
+    "contemporary"
+   ],
+   "rank": "북한 지도자",
+   "clans": {},
+   "pick": false,
+   "desc": "김일성 일가. 북한 세습 권력",
+   "examples": [
+    "김일성",
+    "김정일"
+   ],
+   "sources": [
+    "한국민족문화대백과사전"
+   ],
+   "note": "본관은 북한 공식 서술 기준"
+  }
+ ]
+}
