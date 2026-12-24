@@ -3,11 +3,64 @@ extends SceneTree
 ## 실행: godot --headless --path . --script res://tests/corp_test.gd -- 6     (판 수)
 
 var bad := 0
+var most := 0   # 한 기업에 함께 사는 같은 성별 사람 수의 최대
 
 func _check(ok: bool, what: String) -> void:
 	if not ok:
 		bad += 1
 		print("FAIL ", what)
+
+## 얼굴: 그림이 다 있고, 저장해도 그대로이고, 얼굴이 없는 예전 저장도 읽고, 한 기업의 산 사람끼리는 되도록 겹치지 않는다.
+func _faces(a, b) -> void:
+	var fs: Dictionary = root.get_node("GameData").portraits["faces"]
+	for sex in ["m", "f"]:
+		for id in fs[sex]:
+			for band in ["child", "young", "mid", "senior", "old"]:
+				_check(ResourceLoader.exists("res://assets/portraits/corp/%s_%s.webp" % [id, band]), "얼굴 그림이 없다 %s %s" % [id, band])
+	for p in b.people.values():
+		p.erase("face")
+	var rng_state: int = b.rng.state
+	for p in b.people.values():
+		_check(b.face(p) in fs[p["sex"]], "얼굴이 정해지지 않았다 " + p["name"])
+	_check(b.rng.state == rng_state, "얼굴을 고르며 놀이의 난수를 썼다")
+	for p in a.people.values():
+		a.face(p)
+	a.save_game()
+	_check(b.load_game() and b.people == a.people, "얼굴이 저장에 남지 않는다")
+
+## 스물일곱에 혼인해 마흔여덟까지 낳는 아이의 평균이 시대에 맞는지 센다.
+func _births() -> void:
+	var Corp = load("res://scripts/core/corp.gd")
+	var c = Corp.new()
+	for w in [[1953, 3.2, 4.2], [1975, 2.0, 3.0], [1992, 1.2, 1.8]]:
+		var sum := 0
+		for k in 2000:
+			var n := 0
+			var last := -9
+			for i in 22:
+				c.t = (w[0] + i - c.start_year) * 4
+				if i - last >= 2 and randf() < c.birth_p(n):
+					n += 1
+					last = i
+			sum += n
+		var mean: float = sum / 2000.0
+		print("%d년에 혼인하면 자녀 평균 %.2f명" % [w[0], mean])
+		_check(mean > w[1] and mean < w[2], "%d년 혼인 자녀 평균 %.2f" % [w[0], mean])
+
+## 오래 놀아 사람이 늘어난 판에서 겹치는 얼굴
+func _overlap(a) -> void:
+	var fs: Dictionary = root.get_node("GameData").portraits["faces"]
+	for p in a.people.values():
+		a.face(p)
+	for f in a.alive_firms():
+		for sex in ["m", "f"]:
+			var of: Array = a.people.values().filter(func(p): return p["firm"] == f["id"] and p["alive"] and p["sex"] == sex).map(func(p): return p["face"])
+			var kinds := {}
+			for x in of:
+				kinds[x] = true
+			most = maxi(most, of.size())
+			if of.size() * 2 <= fs[sex].size():
+				_check(kinds.size() == of.size(), "%s에서 얼굴이 겹친다 (%d명 가운데 %d가지)" % [f["name"], of.size(), kinds.size()])
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -118,15 +171,29 @@ func _run() -> void:
 			for f in c.alive_firms():
 				_check(is_finite(f["cash"]) and f["cash"] >= -0.01, "%s 자금 %f" % [f["id"], f["cash"]])
 				_check(c.people.has(f["chair"]) and c.person(f["chair"])["alive"] or not c.prompts.is_empty() or c.over != "", "%s 회장 없음 %d" % [f["id"], c.year()])
+		_overlap(c)
 		var r: Dictionary = c.result()
 		print("%s %s %s 끝 %s: %s | %s" % [org["name"], "조심" if n % 2 == 0 else "공격", c.date_str(), c.over, r, marks])
 		print("   ", c.ranking().map(func(f): return "%s %s(%s)" % [f["name"], Corp.money(c.value(f)), ",".join(c.businesses(f))]))
 		print("   물음 ", asked)
+	# 추진: 높은 회장이 같은 공장을 싸게 짓는다
+	var d = Corp.new()
+	d.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "mill", "city": "daegu"}, 7)
+	var paid: Array = []
+	for v in [50, 80, 95]:
+		d.person(d.firm()["chair"])["s"][1] = v
+		d.firm()["cash"] = 100.0
+		d.act_build("daegu", "textile", 1)
+		paid.append(100.0 - d.firm()["cash"])
+	_check(is_equal_approx(paid[1] / paid[0], 0.9) and is_equal_approx(paid[2] / paid[0], 0.85), "추진이 깎는 공장 값 %s" % [paid])
 	# 저장
 	var a = Corp.new()
 	a.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "mill", "city": "daegu"}, 7)
 	_check(a.save_game(), "저장")
 	var b = Corp.new()
 	_check(b.load_game() and b.firms == a.firms and b.people == a.people and b.t == a.t, "불러오기")
+	_faces(a, b)
+	print("한 기업의 같은 성별 가족과 직원 최대 %d명" % most)
+	_births()
 	print("CORP_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
 	quit(0 if bad == 0 else 1)

@@ -20,7 +20,9 @@ const AI_EDGE := 0.015           # 컴퓨터 기업의 이익률 덤 (플레이�
 const MIN_RIVALS := 5            # 경쟁 기업이 이보다 적으면 새 기업이 일어선다
 const NEWCOMERS := ["가온누리", "두레박", "먼동", "솔바람", "미리내", "너울가지", "한마루터", "샛별돌"]
 const ADULT := 20
-const MAX_KIDS := 5
+## 해마다 아이가 태어날 확률: [이 해 전까지, 이미 있는 자녀 수 차례의 확률]. 끝을 넘으면 더 낳지 않는다.
+## 평생 낳는 수가 1950·60년대에 혼인하면 서넛, 70·80년대는 둘이나 셋, 90년대는 1.5명쯤이 되게 맞췄다.
+const BIRTH_P := [[1970, [0.45, 0.4, 0.3, 0.15, 0.05]], [1990, [0.45, 0.25, 0.06, 0.02]], [9999, [0.35, 0.04, 0.01]]]
 const PRICE := {-1: "싸게", 0: "보통", 1: "비싸게"}
 const RD := ["안 함", "조금", "넉넉히", "전력"]
 const RD_COST := [0.0, 0.015, 0.035, 0.06]
@@ -63,9 +65,10 @@ var gen := 1                     # 몇 대 회장인가
 var next_id := 0
 var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
 var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 내수 전체
+var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide"]
 
 
 func _init() -> void:
@@ -150,8 +153,13 @@ func demand(id: String) -> float:
 func unit(id: String) -> float:
 	return at(ind(id)["demand"], now()) * UNIT
 
-func unit_cost(id: String, city: String = "") -> float:
-	return unit(id) * float(ind(id)["k"]) * (0.85 if estate(city, id) != "" else 1.0)
+## f를 주면 그 회장의 추진만큼 깎은 값
+func unit_cost(id: String, city: String = "", f: Dictionary = {}) -> float:
+	return unit(id) * float(ind(id)["k"]) * (0.85 if estate(city, id) != "" else 1.0) * (1.0 - (drive_cut(f) if not f.is_empty() else 0.0))
+
+## 회장의 추진이 깎아 주는 공장 값의 비율: 50을 넘는 3마다 1%, 많아야 15%
+func drive_cut(f: Dictionary) -> float:
+	return clampf((chair_stat(f, 1) - 50) / 300.0, 0.0, 0.15)
 
 ## 이 도시가 이 업종을 밀어주는 단지면 단지 이름
 func estate(city: String, id: String) -> String:
@@ -247,6 +255,29 @@ func _person(sur: String, given: String, sex: String, born: int, fid: String, s:
 	people[p["id"]] = p
 	return p
 
+## 얼굴: portraits.json의 faces 가운데 하나. 한 번 정해지면 평생 같은 얼굴로 나이가 든다 (저장에 함께 남는다).
+## 같은 기업 사람끼리, 그다음으로 살아 있는 사람끼리 겹치지 않게 고른다. 놀이의 난수는 쓰지 않는다.
+func face(p: Dictionary) -> String:
+	if not p.has("face"):
+		for q in people.values():
+			if not q.has("face"):
+				q["face"] = _free_face(q)
+	return p.get("face", "")
+
+func _free_face(p: Dictionary) -> String:
+	var pool: Array = GameData.portraits["faces"][p["sex"]]
+	var load_of := {}
+	for q in people.values():
+		if q.has("face") and q["sex"] == p["sex"]:
+			load_of[q["face"]] = load_of.get(q["face"], 0) + (100 if q["firm"] == p["firm"] else 0) + (10 if q["alive"] else 1)
+	var start := absi(hash(str(p["name"], p["born"]))) % pool.size()
+	var best: String = pool[start]
+	for i in pool.size():
+		var x: String = pool[(start + i) % pool.size()]
+		if load_of.get(x, 0) < load_of.get(best, 0):
+			best = x
+	return best
+
 func _given(sex: String) -> String:
 	return _pick(Game.GIVEN_A) + _pick(Game.GIVEN_F if sex == "f" else Game.GIVEN_B)
 
@@ -268,6 +299,12 @@ func _child(p: Dictionary, born: int) -> Dictionary:
 	k["parent"] = p["id"]
 	p["born_y"] = born
 	return k
+
+func birth_p(n: int) -> float:
+	for row in BIRTH_P:
+		if year() < row[0]:
+			return row[1][n] if n < row[1].size() else 0.0
+	return 0.0
 
 func kids(pid: String) -> Array:
 	return people.values().filter(func(p): return p["parent"] == pid)
@@ -567,7 +604,7 @@ func act_build(city: String, id: String, n: int) -> Dictionary:
 		return _r(false, "이번 계절의 결재를 다 썼다.")
 	if why != "":
 		return _r(false, "%s 열 수 있다." % why)
-	var cost := unit_cost(id, city) * n
+	var cost := unit_cost(id, city, f) * n
 	if cost > means(f):
 		return _r(false, "돈이 모자란다. 필요한 돈 %s, 쓸 수 있는 돈 %s." % [money(cost), money(means(f))])
 	_spend_ap()
@@ -578,7 +615,7 @@ func act_build(city: String, id: String, n: int) -> Dictionary:
 	return _r(true, "%s에 %s 설비를 짓는다 (%s). 두 계절 뒤에 돌아간다." % [city_def(city)["name"], iname(id), money(cost)])
 
 func _build(f: Dictionary, city: String, id: String, n: int) -> void:
-	_pay(f, unit_cost(id, city) * n)
+	_pay(f, unit_cost(id, city, f) * n)
 	f["plants"].append({"city": city, "ind": id, "cap": unit(id) * n, "at": t + 2})
 	if not f["rel"].has(id):
 		f["rel"][id] = 0.55 + (chair_stat(f, 2) - 60) / 200.0
@@ -1139,7 +1176,7 @@ func _yearly() -> void:
 			var i := rng.randi() % 5
 			p["s"][i] = mini(95, p["s"][i] + 1)
 		# 출생
-		if p["spouse"] != "" and not p.get("wed_out", false) and a <= (45 if p["sex"] == "f" else 50) and year() - int(p["born_y"]) >= 2 and kids(p["id"]).size() < MAX_KIDS and rng.randf() < (0.33 if year() < 1975 else 0.2):
+		if p["spouse"] != "" and not p.get("wed_out", false) and a <= (42 if p["sex"] == "f" else 48) and year() - int(p["born_y"]) >= 2 and rng.randf() < birth_p(kids(p["id"]).size()):
 			var k := _child(p, year())
 			if f["id"] == me:
 				_log("%s에게 %s %s이(가) 태어났다." % [p["name"], "딸" if k["sex"] == "f" else "아들", k["name"]], "good")
@@ -1614,11 +1651,11 @@ func _ai(f: Dictionary) -> void:
 		elif not id in ai["likes"] and rng.randf() > 0.004:
 			continue
 		var v: float = (margin(f, id) * full - FIXED) / float(d["k"]) * (1.4 if id in ai["likes"] else 1.0) * rng.randf_range(0.7, 1.3)
-		if v > best_v and unit_cost(id) < room:
+		if v > best_v and unit_cost(id, "", f) < room:
 			best = id
 			best_v = v
 	if best != "" and best_v > rate() / 8.0:
-		_build(f, _ai_city(f, best), best, clampi(int(room / unit_cost(best) / 2.0), 1, 2))
+		_build(f, _ai_city(f, best), best, clampi(int(room / unit_cost(best, "", f) / 2.0), 1, 2))
 	if rng.randf() < 0.02:
 		_ai_war(f)
 

@@ -3,6 +3,7 @@
  "cities": [
   {
    "id": "hanseong",
+   "look": "joseon",
    "name": "한양",
    "owner": "joseon",
    "lon": 126.98,
@@ -16,6 +17,7 @@
   },
   {
    "id": "songak",
+   "look": "joseon",
    "name": "개성",
    "owner": "joseon",
    "lon": 126.55,
@@ -29,6 +31,7 @@
   },
   {
    "id": "pyeongyang",
+   "look": "joseon",
    "name": "평양",
    "owner": "joseon",
    "lon": 125.75,
@@ -42,6 +45,7 @@
   },
   {
    "id": "seorabeol",
+   "look": "joseon",
    "name": "경주",
    "owner": "joseon",
    "lon": 129.21,
@@ -55,6 +59,7 @@
   },
   {
    "id": "ganghwa",
+   "look": "joseon",
    "name": "강화",
    "owner": "joseon",
    "lon": 126.49,
@@ -68,6 +73,7 @@
   },
   {
    "id": "geumgwan",
+   "look": "joseon",
    "name": "동래",
    "owner": "joseon",
    "lon": 129.06,
@@ -81,6 +87,7 @@
   },
   {
    "id": "tongyeong",
+   "look": "joseon",
    "name": "통영",
    "owner": "joseon",
    "lon": 128.43,
@@ -94,6 +101,7 @@
   },
   {
    "id": "dalgubeol",
+   "look": "joseon",
    "name": "대구",
    "owner": "joseon",
    "lon": 128.6,
@@ -107,6 +115,7 @@
   },
   {
    "id": "gangju",
+   "look": "joseon",
    "name": "진주",
    "owner": "joseon",
    "lon": 128.08,
@@ -120,6 +129,7 @@
   },
   {
    "id": "sabeol",
+   "look": "joseon",
    "name": "상주",
    "owner": "joseon",
    "lon": 128.16,
@@ -133,6 +143,7 @@
   },
   {
    "id": "seowon",
+   "look": "joseon",
    "name": "청주",
    "owner": "joseon",
    "lon": 127.49,
@@ -146,6 +157,7 @@
   },
   {
    "id": "ungju",
+   "look": "joseon",
    "name": "공주",
    "owner": "joseon",
    "lon": 127.12,
@@ -159,6 +171,7 @@
   },
   {
    "id": "wansan",
+   "look": "joseon",
    "name": "전주",
    "owner": "joseon",
    "lon": 127.15,
@@ -172,6 +185,7 @@
   },
   {
    "id": "goryong",
+   "look": "joseon",
    "name": "남원",
    "owner": "joseon",
    "lon": 127.39,
@@ -185,6 +199,7 @@
   },
   {
    "id": "mujin",
+   "look": "joseon",
    "name": "나주",
    "owner": "joseon",
    "lon": 126.71,
@@ -198,6 +213,7 @@
   },
   {
    "id": "cheonghae",
+   "look": "joseon",
    "name": "강진",
    "owner": "joseon",
    "lon": 126.77,
@@ -211,6 +227,7 @@
   },
   {
    "id": "jindo",
+   "look": "joseon",
    "name": "진도",
    "owner": "joseon",
    "lon": 126.26,
@@ -224,6 +241,7 @@
   },
   {
    "id": "tamna",
+   "look": "joseon",
    "name": "제주",
    "owner": "joseon",
    "lon": 126.53,
@@ -237,6 +255,7 @@
   },
   {
    "id": "gugwon",
+   "look": "joseon",
    "name": "충주",
    "owner": "joseon",
    "lon": 127.93,
@@ -250,6 +269,7 @@
   },
   {
    "id": "bugwon",
+   "look": "joseon",
    "name": "원주",
    "owner": "joseon",
    "lon": 127.95,
@@ -263,6 +283,7 @@
   },
   {
    "id": "cheorwon",
+   "look": "joseon",
    "name": "철원",
    "owner": "joseon",
    "lon": 127.31,
@@ -276,6 +297,7 @@
   },
   {
    "id": "haseulla",
+   "look": "joseon",
    "name": "강릉",
    "owner": "joseon",
    "lon": 128.9,
@@ -289,6 +311,7 @@
   },
   {
    "id": "usan",
+   "look": "joseon",
    "name": "울릉도",
    "owner": "joseon",
    "lon": 130.87,
@@ -302,6 +325,7 @@
   },
   {
    "id": "biyeol",
+   "look": "joseon",
    "name": "안변",
    "owner": "joseon",
    "lon": 127.5,
@@ -315,6 +339,7 @@
   },
   {
    "id": "ssangseong",
+   "look": "joseon",
    "name": "영흥",
    "owner": "joseon",
    "lon": 127.4,
@@ -328,6 +353,7 @@
   },
   {
    "id": "namgyeong",
+   "look": "joseon",
    "name": "함흥",
    "owner": "joseon",
    "lon": 127.53,
@@ -341,6 +367,7 @@
   },
   {
    "id": "gilju",
+   "look": "joseon",
    "name": "길주",
    "owner": "joseon",
    "lon": 129.2,
@@ -354,6 +381,7 @@
   },
   {
    "id": "guju",
+   "look": "joseon",
    "name": "정주",
    "owner": "joseon",
    "lon": 125.25,
@@ -367,6 +395,7 @@
   },
   {
    "id": "heunghwa",
+   "look": "joseon",
    "name": "의주",
    "owner": "joseon",
    "lon": 124.55,
@@ -380,6 +409,7 @@
   },
   {
    "id": "suwon",
+   "look": "joseon",
    "name": "수원",
    "owner": "joseon",
    "lon": 127.01,
@@ -393,6 +423,7 @@
   },
   {
    "id": "incheon",
+   "look": "joseon",
    "name": "인천",
    "owner": "joseon",
    "lon": 126.63,
@@ -406,6 +437,7 @@
   },
   {
    "id": "haeju",
+   "look": "joseon",
    "name": "해주",
    "owner": "joseon",
    "lon": 125.72,
@@ -419,6 +451,7 @@
   },
   {
    "id": "hwangju",
+   "look": "joseon",
    "name": "황주",
    "owner": "joseon",
    "lon": 125.75,
@@ -432,6 +465,7 @@
   },
   {
    "id": "anju",
+   "look": "joseon",
    "name": "안주",
    "owner": "joseon",
    "lon": 125.67,
@@ -445,6 +479,7 @@
   },
   {
    "id": "hongju",
+   "look": "joseon",
    "name": "홍주",
    "owner": "joseon",
    "lon": 126.66,
@@ -458,6 +493,7 @@
   },
   {
    "id": "andong",
+   "look": "joseon",
    "name": "안동",
    "owner": "joseon",
    "lon": 128.73,
@@ -471,6 +507,7 @@
   },
   {
    "id": "gimhae",
+   "look": "joseon",
    "name": "김해",
    "owner": "joseon",
    "lon": 128.88,
@@ -484,6 +521,7 @@
   },
   {
    "id": "ulsan",
+   "look": "joseon",
    "name": "울산",
    "owner": "joseon",
    "lon": 129.31,
@@ -497,6 +535,7 @@
   },
   {
    "id": "suncheon",
+   "look": "joseon",
    "name": "순천",
    "owner": "joseon",
    "lon": 127.49,
@@ -510,6 +549,7 @@
   },
   {
    "id": "gwangju",
+   "look": "joseon",
    "name": "광주",
    "owner": "joseon",
    "lon": 126.85,
@@ -523,6 +563,7 @@
   },
   {
    "id": "samcheok",
+   "look": "joseon",
    "name": "삼척",
    "owner": "joseon",
    "lon": 129.17,
@@ -536,6 +577,7 @@
   },
   {
    "id": "bukcheong",
+   "look": "joseon",
    "name": "북청",
    "owner": "joseon",
    "lon": 128.33,
@@ -549,6 +591,7 @@
   },
   {
    "id": "gyeongseong",
+   "look": "joseon",
    "name": "경성",
    "owner": "joseon",
    "lon": 129.6,
@@ -562,6 +605,7 @@
   },
   {
    "id": "gangye",
+   "look": "joseon",
    "name": "강계",
    "owner": "jurchen",
    "lon": 126.6,
@@ -575,6 +619,7 @@
   },
   {
    "id": "hoeryeong",
+   "look": "joseon",
    "name": "회령",
    "owner": "jurchen",
    "lon": 129.75,
@@ -588,6 +633,7 @@
   },
   {
    "id": "chaek",
+   "look": "jurchen",
    "name": "훈춘",
    "owner": "jurchen",
    "lon": 130.35,
@@ -601,6 +647,7 @@
   },
   {
    "id": "gungnae",
+   "look": "jurchen",
    "name": "국내성",
    "owner": "jurchen",
    "lon": 126.19,
@@ -614,6 +661,7 @@
   },
   {
    "id": "hetuala",
+   "look": "jurchen",
    "name": "허투알라",
    "owner": "jurchen",
    "lon": 124.85,
@@ -627,6 +675,7 @@
   },
   {
    "id": "dongmo",
+   "look": "jurchen",
    "name": "돈화",
    "owner": "jurchen",
    "lon": 128.23,
@@ -640,6 +689,7 @@
   },
   {
    "id": "sanggyeong",
+   "look": "jurchen",
    "name": "영고탑",
    "owner": "jurchen",
    "lon": 129.6,
@@ -653,6 +703,7 @@
   },
   {
    "id": "sokmal",
+   "look": "jurchen",
    "name": "울라",
    "owner": "jurchen",
    "lon": 126.6,
@@ -666,6 +717,7 @@
   },
   {
    "id": "heuksu",
+   "look": "jurchen",
    "name": "야인",
    "owner": "jurchen",
    "lon": 131.0,
@@ -679,6 +731,7 @@
   },
   {
    "id": "ogol",
+   "look": "china",
    "name": "봉황성",
    "owner": "ming",
    "lon": 124.07,
@@ -692,6 +745,7 @@
   },
   {
    "id": "yodong",
+   "look": "china",
    "name": "요양",
    "owner": "ming",
    "lon": 123.17,
@@ -705,6 +759,7 @@
   },
   {
    "id": "sinseong",
+   "look": "china",
    "name": "심양",
    "owner": "ming",
    "lon": 123.43,
@@ -718,6 +773,7 @@
   },
   {
    "id": "ansi",
+   "look": "china",
    "name": "해성",
    "owner": "ming",
    "lon": 122.6,
@@ -731,6 +787,7 @@
   },
   {
    "id": "bisa",
+   "look": "china",
    "name": "금주",
    "owner": "ming",
    "lon": 121.6,
@@ -744,6 +801,7 @@
   },
   {
    "id": "buyeo",
+   "look": "china",
    "name": "개원",
    "owner": "ming",
    "lon": 124.05,
@@ -757,6 +815,7 @@
   },
   {
    "id": "yeongju",
+   "look": "china",
    "name": "광녕",
    "owner": "ming",
    "lon": 121.8,
@@ -770,6 +829,7 @@
   },
   {
    "id": "sanhai",
+   "look": "china",
    "name": "산해관",
    "owner": "ming",
    "lon": 119.75,
@@ -783,6 +843,7 @@
   },
   {
    "id": "youju",
+   "look": "china",
    "name": "북경",
    "owner": "ming",
    "lon": 116.4,
@@ -796,6 +857,7 @@
   },
   {
    "id": "deungju",
+   "look": "china",
    "name": "등주",
    "owner": "ming",
    "lon": 120.75,
@@ -809,6 +871,7 @@
   },
   {
    "id": "milju",
+   "look": "china",
    "name": "산동",
    "owner": "ming",
    "lon": 119.0,
@@ -822,6 +885,7 @@
   },
   {
    "id": "songmak",
+   "look": "steppe",
    "name": "차하르",
    "owner": "mongol",
    "lon": 119.5,
@@ -835,6 +899,7 @@
   },
   {
    "id": "mongol",
+   "look": "steppe",
    "name": "몽골 초원",
    "owner": "mongol",
    "lon": 116.6,
@@ -848,6 +913,7 @@
   },
   {
    "id": "tsushima",
+   "look": "japan_castle",
    "name": "대마도",
    "owner": "wa",
    "lon": 129.3,
@@ -861,6 +927,7 @@
   },
   {
    "id": "tsukushi",
+   "look": "japan_castle",
    "name": "규슈",
    "owner": "wa",
    "lon": 130.4,
@@ -874,6 +941,7 @@
   },
   {
    "id": "izumo",
+   "look": "japan_castle",
    "name": "이즈모",
    "owner": "wa",
    "lon": 132.75,
@@ -887,6 +955,7 @@
   },
   {
    "id": "kibi",
+   "look": "japan_castle",
    "name": "산요",
    "owner": "wa",
    "lon": 133.9,
@@ -900,6 +969,7 @@
   },
   {
    "id": "yamato",
+   "look": "japan_castle",
    "name": "교토",
    "owner": "wa",
    "lon": 135.75,
