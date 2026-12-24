@@ -1,13 +1,18 @@
 extends Node
 ## 배경 음악 (자동 로드 `Bgm`). assets/music/ 에 넣은 곡을 파일 이름으로 알아본다. 약속은 docs/music.md.
-##   김_1.ogg 성씨 곡 · 김_경주_1.ogg 본관 곡 · 공통_1.ogg · 시작_1.ogg · 전투_1.ogg
-## 가문 모드는 주인공, 나라 모드는 왕의 성씨 곡을 번호 순서로 번갈아 튼다. 곡이 하나도 없으면 조용하다.
+##   김_1.ogg 성씨 곡 · 김_경주_1.ogg 본관 곡 · 고려_1.ogg 시대 곡 · 공통_1.ogg · 시작_1.ogg · 전투_1.ogg
+##   "04.고려 — 청자의 시대.mp3"처럼 제목이 붙은 이름도 시대 곡으로 안다.
+## 가문 모드는 주인공, 나라 모드는 왕, 현대와 미래는 회사 가문의 성씨 곡을 번호 순서로 번갈아 튼다.
+## 성씨 곡이 없으면 시대 곡, 그것도 없으면 공통 곡. 곡이 하나도 없으면 조용하다.
 
 const DIR := "res://assets/music/"
 const EXTS := ["ogg", "mp3", "wav"]
 const COMMON := "공통"
 const TITLE := "시작"
 const BATTLE := "전투"
+# 시대 곡 이름. "사국시대"처럼 뒤에 시대를 붙여도 된다. 근대에는 두 묶음이 있다 (era_keys)
+const ERAS := {"four_kingdoms": "사국", "north_south": "남북국", "goryeo": "고려", "joseon": "조선", "modern": "근대", "contemporary": "현대", "future": "미래"}
+const EMPIRE := "대한제국"
 const FADE := 2.0              # 곡이 바뀔 때 겹치는 초
 const DEFAULT_VOLUME := 0.6
 
@@ -19,6 +24,7 @@ var muted := false
 var key := ""                  # 지금 트는 묶음
 var now := ""                  # 지금 나오는 곡 이름
 
+var _corp: Corp = null         # 현대·미래의 판. 옛 시대에는 없다
 var _scene := ""               # "" | "title" | "game" | "battle"
 var _asked := false
 var _players: Array[AudioStreamPlayer] = []
@@ -71,6 +77,8 @@ func scan() -> void:
 	var known := {COMMON: true, TITLE: true, BATTLE: true}
 	for s in GameData.surnames:
 		known[s["surname"]] = true
+	for e in ERAS.values() + [EMPIRE]:
+		known[e] = true
 	for f in names:
 		if not f.get_extension().to_lower() in EXTS:
 			continue
@@ -88,14 +96,30 @@ func scan() -> void:
 
 
 ## "김_경주_1.ogg" → {key: "김_경주", n: 1}. 번호가 없으면 1번으로 본다. 알아볼 수 없으면 빈 사전.
+## "04.고려 — 청자의 시대.mp3" → {key: "고려", n: 4}. 앞 번호와 줄표 뒤의 제목은 떼고 읽는다.
 static func parse(file: String) -> Dictionary:
-	var parts: Array = Array(compose(file.get_basename()).split("_")).map(func(x): return x.strip_edges())
+	var stem := compose(file.get_basename())
 	var n := 1
+	var dot := stem.find(".")
+	if dot > 0 and stem.left(dot).strip_edges().is_valid_int():
+		n = int(stem.left(dot))
+		stem = stem.substr(dot + 1)
+	for dash in [" — ", " – ", " - "]:
+		stem = stem.get_slice(dash, 0)
+	var parts: Array = Array(stem.split("_")).map(func(x): return x.strip_edges())
 	if parts.size() > 1 and parts.back().is_valid_int():
 		n = int(parts.pop_back())
 	if parts.size() > 2 or parts.has("") or parts[0].is_valid_int():
 		return {}
-	return {"key": "_".join(parts), "n": n}
+	return {"key": era_name("_".join(parts)), "n": n}
+
+
+## 시대 곡의 다른 이름을 하나로: "사국시대" → "사국", "근현대" → "근대". 시대가 아니면 그대로.
+static func era_name(s: String) -> String:
+	var e := s.trim_suffix("시대").strip_edges()
+	if e == "근현대":
+		e = ERAS["modern"]
+	return e if e in ERAS.values() or e == EMPIRE else s
 
 
 ## 맥에서 만든 파일 이름은 한글이 자모로 풀려 있기도 하다. 완성된 글자로 모은다.
@@ -140,6 +164,15 @@ func clan_keys(clan) -> Array:
 	return out
 
 
+## 지금 시대의 곡을 찾을 이름들. 근대는 나라를 빼앗기기 전에는 대한제국, 뒤에는 근대 곡이고, 한쪽만 있으면 그 곡을 내내 쓴다.
+func era_keys() -> Array:
+	var id: String = _corp.stage if _corp != null else Game.era_id
+	if id != "modern":
+		return [ERAS[id]] if ERAS.has(id) else []
+	var lost: bool = Game.facts.has("annexed") or Game.cities.get("hanseong", {}).get("f", "") == "wa"
+	return [ERAS[id], EMPIRE] if lost else [EMPIRE, ERAS[id]]
+
+
 ## 지금 장면에서 틀 묶음. 없으면 "".
 func wanted() -> String:
 	var keys: Array = []
@@ -148,8 +181,12 @@ func wanted() -> String:
 	elif _scene in ["game", "battle"]:
 		if _scene == "battle":
 			keys.append(BATTLE)
-		var who: String = Game.hero if Game.mode != "nation" else Game.facs.get(Game.player, {}).get("ruler", "")
-		keys.append_array(clan_keys(Game.people.get(who, {}).get("clan")))
+		if _corp != null:
+			keys.append(_corp.firm()["surname"])     # 회사 가문에는 본관이 없다
+		else:
+			var who: String = Game.hero if Game.mode != "nation" else Game.facs.get(Game.player, {}).get("ruler", "")
+			keys.append_array(clan_keys(Game.people.get(who, {}).get("clan")))
+		keys.append_array(era_keys())
 	else:
 		return ""
 	keys.append(COMMON)
@@ -160,9 +197,10 @@ func wanted() -> String:
 
 
 # ───────────── 틀기 ─────────────
-## 장면이 바뀔 때 화면 코드가 부른다: "title" | "game" | "battle"
-func scene(s: String) -> void:
+## 장면이 바뀔 때 화면 코드가 부른다: "title" | "game" | "battle". 현대와 미래는 판(Corp)도 함께 준다.
+func scene(s: String, corp: Corp = null) -> void:
 	_scene = s
+	_corp = corp
 	refresh()
 
 
