@@ -254,9 +254,11 @@ static func _bar(part: float, col: String, n: int = 20) -> String:
 static func _pct(v: float) -> String:
 	return "%d%%" % roundi(v * 100)
 
-static func portrait(p: Dictionary, age: int) -> String:
-	var f: String = "modern_child" if age < 16 else ("modern_" + p["sex"] + ("_old" if age >= 60 else ""))
-	return "res://assets/portraits/%s.svg" % f
+## 그 사람의 얼굴에서 지금 나이에 맞는 그림
+func portrait(p: Dictionary) -> String:
+	var age := c.age(p)
+	var band := "child" if age < 16 else ("young" if age < 34 else ("mid" if age < 50 else ("senior" if age < 65 else "old")))
+	return "res://assets/portraits/corp/%s_%s.webp" % [c.face(p), band]
 
 
 # ───────────── 새로 그리기 ─────────────
@@ -296,7 +298,7 @@ func _side_firm(f: Dictionary) -> void:
 	var p := c.person(f["chair"])
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
-	h.add_child(PortraitFrame.new(portrait(p, c.age(p)), Vector2(76, 95), Color(f["color"])))
+	h.add_child(PortraitFrame.new(portrait(p), Vector2(100, 125), Color(f["color"])))
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(_label(p["name"], 26, Color("f6e7c4"), true))
@@ -462,7 +464,7 @@ func _pick_head(id: String) -> void:
 	var labels: Array = ps.map(func(p): return "%s (%d세, %s)%s\n%s" % [p["name"], c.age(p), "전문경영인" if p["pro"] else "가족", " · 지금 %s 사장" % c.iname(c.job(p)) if c.job(p) != "" else "", Corp.stat_line(p)])
 	labels.append("새 전문경영인을 모셔 온다 · 결재 1, %s" % Corp.money(c.hire_cost()))
 	labels.append("자리를 비운다")
-	var i: int = await host._pick_list("%s 사장" % c.iname(id), "사장의 경영은 이익률을, 안목은 기술을 올립니다. 사장이 없는 사업은 회장이 둘까지 직접 챙기고, 그보다 많으면 이익률이 5%p 깎입니다.", labels)
+	var i: int = await host._pick_list("%s 사장" % c.iname(id), "사장의 경영은 이익률을, 안목은 기술을 올립니다. 사장이 없는 사업은 회장이 둘까지 직접 챙기고, 그보다 많으면 이익률이 5%p 깎입니다.", labels, ps.map(portrait))
 	if i < 0:
 		return
 	if i < ps.size():
@@ -501,7 +503,7 @@ func _on_rivals() -> void:
 	var n := rk.size()
 	for s in c.sale:
 		labels.append("[매물] 무너진 %s의 %s 공장 · %s" % [s["from"], c.iname(s["ind"]), Corp.money(c.sale_price(s))])
-	var i: int = await host._pick_list("재계 순위", "기업을 누르면 그 사업을 사들이는 인수전을 걸 수 있습니다.", labels)
+	var i: int = await host._pick_list("재계 순위", "기업을 누르면 그 사업을 사들이는 인수전을 걸 수 있습니다.", labels, rk.map(func(r): return portrait(c.person(r["chair"]))))
 	if i < 0:
 		return
 	if i >= n:
@@ -650,8 +652,9 @@ func _on_family() -> void:
 			tag.append("배우자 " + p["spouse"] + (" (%s 가문)" % c.firm(p["kin_firm"])["name"] if p["kin_firm"] != "" else ""))
 		labels.append("%s%s %s %s%s%s" % ["　".repeat(x[1]), "└" if x[1] > 0 else "", p["name"], ("%d세" % c.age(p)) if p["alive"] else "† %d–%d" % [int(p["born"]), int(p["died"])],
 			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), "   우애 %d" % p["bond"] if p["id"] != f["chair"] else ""] if p["alive"] and c.age(p) >= 15 else ""])
+	# 어린이 그림은 열 살 남짓이라 여섯 살이 안 된 아이는 글만 둔다
 	labels.append("회장 자리를 물려준다 · 후계자가 서른을 넘어야 한다 (결재 1)")
-	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 우애가 낮은 형제는 대가 바뀔 때 사업을 들고 갈라설 수 있습니다.", labels)
+	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 우애가 낮은 형제는 대가 바뀔 때 사업을 들고 갈라설 수 있습니다.", labels, ps.map(func(x): return portrait(x[0]) if c.age(x[0]) >= 6 else ""))
 	if i < 0:
 		return
 	if i == ps.size():

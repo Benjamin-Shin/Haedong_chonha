@@ -247,6 +247,29 @@ func _person(sur: String, given: String, sex: String, born: int, fid: String, s:
 	people[p["id"]] = p
 	return p
 
+## 얼굴: portraits.json의 faces 가운데 하나. 한 번 정해지면 평생 같은 얼굴로 나이가 든다 (저장에 함께 남는다).
+## 같은 기업 사람끼리, 그다음으로 살아 있는 사람끼리 겹치지 않게 고른다. 놀이의 난수는 쓰지 않는다.
+func face(p: Dictionary) -> String:
+	if not p.has("face"):
+		for q in people.values():
+			if not q.has("face"):
+				q["face"] = _free_face(q)
+	return p.get("face", "")
+
+func _free_face(p: Dictionary) -> String:
+	var pool: Array = GameData.portraits["faces"][p["sex"]]
+	var load_of := {}
+	for q in people.values():
+		if q.has("face") and q["sex"] == p["sex"]:
+			load_of[q["face"]] = load_of.get(q["face"], 0) + (100 if q["firm"] == p["firm"] else 0) + (10 if q["alive"] else 1)
+	var start := absi(hash(str(p["name"], p["born"]))) % pool.size()
+	var best: String = pool[start]
+	for i in pool.size():
+		var x: String = pool[(start + i) % pool.size()]
+		if load_of.get(x, 0) < load_of.get(best, 0):
+			best = x
+	return best
+
 func _given(sex: String) -> String:
 	return _pick(Game.GIVEN_A) + _pick(Game.GIVEN_F if sex == "f" else Game.GIVEN_B)
 
