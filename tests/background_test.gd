@@ -61,6 +61,10 @@ func _check_data() -> void:
 			known[ev["id"]] = true
 			if ev.has("script"):
 				known[ev["script"]] = true
+		# 갈림길에서 이어지는 원정은 사건 목록에 없고 이벤트 글만 있다 (예: liaodong_1388_start)
+		for id in GameData.scripts:
+			for suffix in ["_start", "_end"]:
+				known[str(id).trim_suffix(suffix)] = true
 		var ids: Array = GameData.people.map(func(p): return p["id"])
 		var wrong: Array = []
 		for b in GameData.backgrounds.values():

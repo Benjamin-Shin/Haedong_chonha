@@ -19,4 +19,4 @@
 - 기록에 있는 일은 그대로, 해석은 "보는 견해가 있다"처럼 구별해서 쓴다. 후대의 전설은 전설이라고 밝힌다.
 - 이벤트 글을 되풀이하지 않고 까닭과 결과를 쓴다. 한 편은 500~1,200자.
 
-지금은 사국시대 17편, 남북국시대 26편이 있다. 시험: `godot --headless --path . --script res://tests/background_test.gd`
+지금은 사국시대 17편, 남북국시대 26편, 고려 46편이 있다. 시험: `godot --headless --path . --script res://tests/background_test.gd`
