@@ -70,7 +70,8 @@
     "국가보훈부 독립유공자 공훈록"
    ],
    "people": [
-    "joseon:js108"
+    "joseon:js108",
+    "modern:js108"
    ]
   },
   {
@@ -84,6 +85,9 @@
    "role": "보빙사. 갑신정변 때 부상",
    "sources": [
     "고종실록"
+   ],
+   "people": [
+    "modern:md200"
    ]
   },
   {
@@ -97,6 +101,9 @@
    "role": "척족 출신 갑부. 친일",
    "sources": [
     "친일인명사전"
+   ],
+   "people": [
+    "modern:md201"
    ]
   },
   {
@@ -145,11 +152,14 @@
    "hanja": "李根澤",
    "gender": "m",
    "country": "korea",
-   "surname": null,
+   "surname": "modern.jeonju_lee",
    "year": 1905,
    "role": "을사오적. 군부대신",
    "sources": [
     "친일인명사전"
+   ],
+   "people": [
+    "modern:md13"
    ]
   },
   {
@@ -394,11 +404,14 @@
    "hanja": "閔肯鎬",
    "gender": "m",
    "country": "korea",
-   "surname": null,
+   "surname": "modern.yeoheung_min",
    "year": 1907,
    "role": "원주 진위대 출신 의병장",
    "sources": [
     "국가보훈부 독립유공자 공훈록"
+   ],
+   "people": [
+    "modern:md25"
    ]
   },
   {
@@ -420,11 +433,14 @@
    "hanja": "李儁",
    "gender": "m",
    "country": "korea",
-   "surname": null,
+   "surname": "modern.jeonju_lee",
    "year": 1907,
    "role": "헤이그 특사",
    "sources": [
     "국가보훈부 독립유공자 공훈록"
+   ],
+   "people": [
+    "modern:md30"
    ]
   },
   {
@@ -446,11 +462,14 @@
    "hanja": "李瑋鍾",
    "gender": "m",
    "country": "korea",
-   "surname": null,
+   "surname": "modern.jeonju_lee",
    "year": 1907,
    "role": "헤이그 특사",
    "sources": [
     "국가보훈부 독립유공자 공훈록"
+   ],
+   "people": [
+    "modern:md32"
    ]
   },
   {
@@ -722,11 +741,14 @@
    "hanja": "李範奭",
    "gender": "m",
    "country": "korea",
-   "surname": null,
+   "surname": "modern.jeonju_lee",
    "year": 1920,
    "role": "청산리 전투. 해방 뒤 초대 국무총리",
    "sources": [
     "국가보훈부 독립유공자 공훈록"
+   ],
+   "people": [
+    "modern:md58"
    ]
   },
   {
@@ -1310,6 +1332,120 @@
    "sources": [
     "국가보훈부 독립유공자 공훈록",
     "대통령기록관"
+   ]
+  },
+  {
+   "id": "modern_099",
+   "name": "민형식",
+   "hanja": "閔衡植",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1907,
+   "role": "민영휘의 양자",
+   "sources": [
+    "한국민족문화대백과사전 '민형식'"
+   ],
+   "people": [
+    "modern:md202"
+   ]
+  },
+  {
+   "id": "modern_100",
+   "name": "민영상",
+   "hanja": "閔泳商",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1897,
+   "role": "이조판서와 내무아문대신을 지낸 원로",
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전 '민영상'"
+   ],
+   "people": [
+    "modern:md203"
+   ]
+  },
+  {
+   "id": "modern_101",
+   "name": "민종식",
+   "hanja": "閔宗植",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1906,
+   "role": "이조참판을 지냈다",
+   "sources": [
+    "한국민족문화대백과사전 '민종식'"
+   ],
+   "people": [
+    "modern:md204"
+   ]
+  },
+  {
+   "id": "modern_102",
+   "name": "민영기",
+   "hanja": "閔泳綺",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1900,
+   "role": "무과로 벼슬에 올라 탁지부와 농상공부 대신을 지냈다",
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전 '민영기'"
+   ],
+   "people": [
+    "modern:md205"
+   ]
+  },
+  {
+   "id": "modern_103",
+   "name": "민영찬",
+   "hanja": "閔泳瓚",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1902,
+   "role": "민영환의 아우",
+   "sources": [
+    "한국민족문화대백과사전 '민영찬'"
+   ],
+   "people": [
+    "modern:md206"
+   ]
+  },
+  {
+   "id": "modern_104",
+   "name": "민영달",
+   "hanja": "閔泳達",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1895,
+   "role": "명성황후의 친척",
+   "sources": [
+    "한국민족문화대백과사전 '민영달'"
+   ],
+   "people": [
+    "modern:md207"
+   ]
+  },
+  {
+   "id": "modern_105",
+   "name": "민필호",
+   "hanja": "閔弼鎬",
+   "gender": "m",
+   "country": "korea",
+   "surname": "modern.yeoheung_min",
+   "year": 1935,
+   "role": "열세 살 무렵 상하이로 건너가 신규식에게 배웠다",
+   "sources": [
+    "한국민족문화대백과사전 '민필호'"
+   ],
+   "people": [
+    "modern:md208"
    ]
   }
  ]
