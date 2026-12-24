@@ -156,6 +156,8 @@
 
 ## 지형과 전술
 
+- 화면에 보이는 강과 호수는 `geo.json`의 `river_art`(이름, 상류·하류의 폭, 물길)와 `lakes`다. 길의 규칙은 아래의 `rivers`를 쓰고, 나루 표시는 같은 이름의 `river_art` 위로 옮겨 그린다.
+- 명산과 명소는 `data/world/landmarks.json`에 적는다. 그림은 `assets/art/scenery/<id>.webp`이고, 명소는 `from`(세운 해)부터 `to`(사라진 해) 앞까지만 보인다.
 - 길의 지형은 시대 팩에 적지 않는다. `data/world/geo.json`의 강 줄기(`rivers`, 이름은 `river_names`)나 산맥 능선(`ranges`)을 가로지르는 길이 저절로 강 건너기·고갯길이 된다 (GameData.terrain). 바로잡을 때만 map.json의 길에 `"terrain": {"river": "압록강"}`처럼 적는다.
 - 수비 측 이점: 강 건너 ×1.25, 고갯길 ×1.2 (Battle.RIVER_DEF, PASS_DEF). 둘 다면 곱한다.
 - 전술(Battle.TACTICS): 정면 공격, 산길 기습(고갯길, 지력 50), 야간 도하(강, 지력 50), 수공(강, 지력 75), 유인책(지력 60, 성벽 없이 싸움). 성공 확률은 공격 장수와 수비 장수의 지력 차이로 정해진다. 컴퓨터 나라는 성공 확률이 반을 넘는 전술 가운데 가장 높은 것을 쓴다.

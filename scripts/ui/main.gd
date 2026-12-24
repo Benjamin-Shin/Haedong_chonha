@@ -34,7 +34,6 @@ var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
 var auto_battles = false  # 이번 계절의 싸움은 묻지 않고 자동으로 처리한다
-const MAP_ZOOM = 2.6                  # 게임을 시작할 때 도읍을 비추는 배율 (예전 1.8)
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
@@ -127,9 +126,7 @@ func _build_ui() -> void:
 			if f > 0.0:
 				map_view.zoom_by(f)
 			else:
-				camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
-				map_view.focus(Game.capital(Game.player))
-				map_view.queue_redraw())
+				_go_home())
 		zb.add_child(b)
 	var snd = Button.new()
 	snd.text = "" if Art.icon("sound") != null else "♪"
@@ -141,6 +138,8 @@ func _build_ui() -> void:
 	snd.pressed.connect(_on_sound)
 	zb.add_child(snd)
 	hud.add_child(zb)
+	map_view.cover_right = PANEL_W
+	hud.add_child(Minimap.new(map_view))
 
 	# 상단 바: 문장, 나라 이름, 자원, 버튼
 	var top = PanelContainer.new()
@@ -767,11 +766,15 @@ func _enter_game() -> void:
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
-	var cap: String = Game.capital(Game.player)
-	camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
-	map_view.focus(cap)
+	_go_home()
 	Game.note_circle()
 	_refresh()
+
+
+## 우리 도읍을 시작 배율로 비춘다.
+func _go_home() -> void:
+	map_view.set_zoom(map_view.home_zoom())
+	map_view.focus(Game.capital(Game.player))
 
 
 # ───────────── 갱신 ─────────────
@@ -801,7 +804,7 @@ func _refresh() -> void:
 	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
 	# 이번 계절에 명령이 남은 성이 없으면 자동 내정을 누를 수 없다
 	auto_btn.disabled = busy or not Game.can_auto_develop()
-	auto_btn.tooltip_text = "명령이 남은 성의 내정을 컴퓨터에게 맡긴다" if not auto_btn.disabled else "이번 계절에 명령이 남은 성이 없다"
+	auto_btn.tooltip_text = "이번 계절에 명령이 남은 성의 내정을 컴퓨터에게 맡긴다. 성주에게 맡긴 성은 성주가 하므로 뺀다" if not auto_btn.disabled else "이번 계절에 직접 명령할 성이 남아 있지 않다"
 	end_btn.disabled = busy
 	end_btn.text = "진행 중…" if busy else "턴 종료"
 	map_view.selected = selected
@@ -832,9 +835,12 @@ func _refresh_side() -> void:
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
 			side_box.add_child(_section("명령할 수 있는 성"))
+			if Game.commands_nation():
+				side_box.add_child(_steward_button())
 		for c in ctl:
 			var b = Button.new()
-			b.text = "%s   병력 %s   민심 %d   명령 %d/%d" % [c["name"], map_view._fmt(c["tr"]), c["loy"], maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)]
+			b.text = "%s   병력 %s   민심 %d   %s" % [c["name"], map_view._fmt(c["tr"]), c["loy"], "맡김 · " + Steward.PLANS[c["steward"]["plan"]]["name"] if Steward.on(Game, c)
+				else "명령 %d/%d" % [maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)]]
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.custom_minimum_size = Vector2(0, 34)
 			b.add_theme_font_size_override("font_size", 14)
@@ -911,6 +917,8 @@ func _refresh_side() -> void:
 	var F: Dictionary = Game.purse(c)
 	var foes: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] != Game.player)
 	var friends: bool = GameData.adj[selected].any(func(id): return Game.cities[id]["f"] == Game.player)
+	if Game.commands_nation():
+		_steward_section(c)
 	side_box.add_child(_section("명령"))
 	_cmd("개간\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "agri"), "farm"), "agri")
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
@@ -930,6 +938,168 @@ func _refresh_side() -> void:
 	if Talent.eligible(Game):
 		var tw: int = Talent.wait(Game)
 		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
+
+
+# ───────────── 성주에게 맡기기 (steward.gd) ─────────────
+func _steward_button() -> Button:
+	var mine: Array = Game.controlled_cities()
+	var n: int = mine.filter(func(c): return Steward.on(Game, c)).size()
+	var b = Button.new()
+	b.text = "성주에게 성 맡기기 · %d곳 중 %d곳 맡김" % [mine.size(), n]
+	Art.set_icon(b, "offices", 26)
+	b.tooltip_text = "맡긴 성은 계절이 끝날 때 성주가 내정, 훈련, 징병을 알아서 한다. 언제든 되찾을 수 있다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(_on_stewards)
+	return b
+
+
+## 고른 성의 맡기기: 맡은 성주와 방침, 지난 계절에 한 일, 되찾기
+func _steward_section(c: Dictionary) -> void:
+	var why := Steward.block(Game, c)
+	side_box.add_child(_section("성주에게 맡기기"))
+	if why != "":
+		side_box.add_child(_hint(why))
+		return
+	var given: bool = Steward.on(Game, c)
+	var who: String = Steward.who(Game, c)
+	if given:
+		side_box.add_child(_hint("%s에게 맡긴 성입니다. 방침: %s\n지난 계절에 한 일: %s\n남은 명령은 계절이 끝날 때 알아서 씁니다. 그 전에 직접 명령할 수도 있습니다." % [who, Steward.PLANS[c["steward"]["plan"]]["name"], _steward_did(c)]))
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	side_box.add_child(row)
+	var add = func(text: String, cb: Callable):
+		var b = Button.new()
+		b.text = text
+		b.disabled = busy
+		b.custom_minimum_size = Vector2(0, 36)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 14)
+		b.pressed.connect(cb)
+		row.add_child(b)
+	add.call("방침 바꾸기" if given else "%s에게 맡기기" % who, func(): _on_steward_plan(c))
+	if given:
+		add.call("직접 다스리기", func():
+			Steward.take(c)
+			_refresh())
+	else:
+		add.call("여러 성 맡기기", _on_stewards)
+
+
+func _steward_did(c: Dictionary) -> String:
+	var st: Dictionary = c["steward"]
+	if not st["did"].is_empty():
+		return ", ".join(st["did"])
+	return st["idle"] if st["idle"] != "" else "아직 없음"
+
+
+func _on_steward_plan(c: Dictionary) -> void:
+	var ks: Array = Steward.PLANS.keys()
+	var i = await _pick_list("%s 맡기기" % c["name"], "%s에게 어떤 방침으로 맡길까요? 내정, 훈련, 징병을 맡습니다. 출진, 이동, 등용은 직접 명령해야 합니다." % Steward.who(Game, c),
+		ks.map(func(k): return "%s · %s" % [Steward.PLANS[k]["name"], Steward.PLANS[k]["desc"]]))
+	if i >= 0 and Steward.give(Game, c, ks[i]):
+		Sfx.play("stamp")
+	_refresh()
+
+
+## 모든 성을 한 창에서 맡기고 되찾는다. 고르는 대로 바로 바뀐다.
+func _on_stewards() -> void:
+	if busy:
+		return
+	var ks: Array = Steward.PLANS.keys()
+	var root = VBoxContainer.new()
+	root.add_theme_constant_override("separation", 10)
+	var top := _hint("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다.")
+	top.custom_minimum_size = Vector2(860, 0)
+	root.add_child(top)
+	var bulk = HBoxContainer.new()
+	bulk.add_theme_constant_override("separation", 8)
+	root.add_child(bulk)
+	var scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(860, 420)
+	root.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 6)
+	scroll.add_child(list)
+	var fill = func():
+		for ch in list.get_children():
+			list.remove_child(ch)
+			ch.queue_free()
+		for c in Game.controlled_cities():
+			list.add_child(_steward_row(c, ks))
+	for a in [["모두 알아서 맡기기", func(): Steward.give_all(Game, "auto"), "맡길 수 있는 성을 모두 「알아서」로 맡긴다"],
+			["국경은 방어, 안쪽은 성장", func(): Steward.give_all(Game, "split"), "맡길 수 있는 성을 모두 맡기되, 남의 나라와 맞닿은 성은 방어, 나머지는 성장으로 한다"],
+			["모두 되찾기", func(): Steward.take_all(Game), "맡긴 성을 모두 직접 다스린다"]]:
+		var b = Button.new()
+		b.text = a[0]
+		b.tooltip_text = a[2]
+		b.custom_minimum_size = Vector2(0, 38)
+		b.pressed.connect(func():
+			a[1].call()
+			fill.call())
+		bulk.add_child(b)
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bulk.add_child(gap)
+	var kl = Label.new()
+	kl.text = "창고에 남길 금"
+	bulk.add_child(kl)
+	var keep = OptionButton.new()
+	keep.tooltip_text = "성주들은 나라 창고의 금이 이만큼 남으면 더 쓰지 않는다"
+	for v in Steward.KEEPS:
+		keep.add_item(str(v))
+	keep.select(maxi(0, Steward.KEEPS.find(Game.steward_keep)))
+	keep.item_selected.connect(func(i): Game.steward_keep = Steward.KEEPS[i])
+	bulk.add_child(keep)
+	fill.call()
+	await _wait(_dialog("성주에게 성 맡기기", root, "닫기"))
+	_refresh()
+
+
+## 맡기기 창의 한 줄: 성, 성주, 지난 계절에 한 일, 방침 고르기 (첫 칸은 직접 다스리기)
+func _steward_row(c: Dictionary, ks: Array) -> Control:
+	var p = PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("140f0b"), Color("3a2f22"), 1, 3, 8))
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	p.add_child(h)
+	var nm = Label.new()
+	nm.text = c["name"]
+	nm.custom_minimum_size = Vector2(110, 0)
+	nm.add_theme_font_override("font", serif)
+	nm.add_theme_font_size_override("font_size", 18)
+	nm.add_theme_color_override("font_color", Color("f6e7c4"))
+	h.add_child(nm)
+	var why := Steward.block(Game, c)
+	var text := why
+	if why == "":
+		var g: Array = Steward.stats(Game, c)
+		text = "%s · %s · 통%d 지%d 정%d 매%d" % ["국경" if Steward.border(Game, c) else "안쪽", Steward.who(Game, c), g[0], g[2], g[3], g[4]]
+	var l := _hint(text)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	if why != "":
+		return p
+	var did = func(): l.text = text + ("\n지난 계절: " + _steward_did(c) if Steward.on(Game, c) else "")
+	did.call()
+	var o = OptionButton.new()
+	o.custom_minimum_size = Vector2(140, 0)
+	o.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	o.add_item("직접")
+	for k in ks:
+		o.add_item("맡김 · " + Steward.PLANS[k]["name"])
+		o.set_item_tooltip(o.item_count - 1, Steward.PLANS[k]["desc"])
+	o.select(ks.find(c["steward"]["plan"]) + 1 if Steward.on(Game, c) else 0)
+	o.item_selected.connect(func(i):
+		if i == 0:
+			Steward.take(c)
+		else:
+			Steward.give(Game, c, ks[i - 1])
+		did.call())
+	h.add_child(o)
+	return p
 
 
 ## 옆 패널의 인물 카드. 사람이 많으면 앞의 몇 명만 보이고 나머지는 성 안 사람들 화면에서 본다. 카드를 누르면 그 사람을 연다.
@@ -2005,6 +2175,10 @@ func _after_events() -> void:
 	await _show_crowns()
 	await _show_posting()
 	await _show_births()
+	if not Game.steward_news.is_empty() and not Game.over:
+		var news := "\n".join(Game.steward_news)
+		Game.steward_news.clear()
+		await _message("직접 다스릴 성", news)
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
 	if not Game.plot.is_empty() and not Game.over:

@@ -103,22 +103,35 @@ static func _army_share(game, f: String) -> float:
 	return out
 
 
-## 도시 하나의 명령 하나를 내정에 쓴다. 플레이어의 자동 내정(위임)도 이 규칙을 쓴다.
-static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
+## 이웃한 남의 성들이 이 성에 주는 위협 (병력). 한편인 나라는 세지 않는다.
+static func threat_to(game, c: Dictionary, foes: Array) -> int:
 	var threat = 0
 	for o in foes:
 		if not game.bonded(c["f"], o["f"]):
 			# 오랜 평화로 먼저 쳐들어오지 않는 이웃은 덜 두려워한다 (평화로운 국경에서 끝없이 군비를 늘리지 않게)
 			threat += o["tr"] * (0.3 if game.at_peace(o["f"], c["f"]) else 1.0)
-	var r = ""
-	# 군량: 지금 병력을 6계절 이상 먹일 수 있을 때만 징병한다. 모자라면 농업부터.
-	var upkeep: float = game.total_troops(c["f"]) / game.UPKEEP_DIV
-	var fed: bool = F["food"] > upkeep * 6
-	# 나라 전체 병력은 인구의 일정한 몫(_army_share)을 넘지 않는다 (후방에서 뽑아 전선으로 보내고 또 뽑는 펌프를 막는다)
+	return int(threat)
+
+
+## 군량: 지금 병력을 6계절 이상 먹일 수 있는가. 그럴 때만 징병하고, 모자라면 농업부터.
+static func well_fed(game, F: Dictionary, f: String) -> bool:
+	return F["food"] > game.total_troops(f) / game.UPKEEP_DIV * 6
+
+
+## 병력을 더 뽑아도 되는가. 나라 전체 병력은 인구의 일정한 몫(_army_share)을 넘지 않는다 (후방에서 뽑아 전선으로 보내고 또 뽑는 펌프를 막는다)
+static func army_room(game, f: String) -> bool:
 	var pop_total = 0
-	for x in game.cities_of(c["f"]):
+	for x in game.cities_of(f):
 		pop_total += x["pop"]
-	var room: bool = game.total_troops(c["f"]) < pop_total * _army_share(game, c["f"])
+	return game.total_troops(f) < pop_total * _army_share(game, f)
+
+
+## 도시 하나의 명령 하나를 내정에 쓴다. 플레이어의 자동 내정도 이 규칙을 쓴다. 성주에게 맡긴 성은 steward.gd를 따른다.
+static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
+	var threat := threat_to(game, c, foes)
+	var r = ""
+	var fed := well_fed(game, F, c["f"])
+	var room := army_room(game, c["f"])
 	if c["tr"] < maxi(6000, int(threat * 0.8)) and fed and room and F["gold"] >= 300 and c["pop"] > 20000:
 		r = game.cmd_recruit(c, mini(5000, game.recruit_max(c)))
 	if r == "" and c["train"] < 70:

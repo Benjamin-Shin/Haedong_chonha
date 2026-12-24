@@ -1160,6 +1160,510 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "사건 삽화: 현대의 출생"
+    },
+    {
+      "file": "scenery/aso.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 아소산"
+    },
+    {
+      "file": "scenery/b63.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 63빌딩"
+    },
+    {
+      "file": "scenery/baekdu.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 백두산"
+    },
+    {
+      "file": "scenery/bukhan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 북한산"
+    },
+    {
+      "file": "scenery/bulguksa.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 불국사"
+    },
+    {
+      "file": "scenery/buseoksa.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 부석사"
+    },
+    {
+      "file": "scenery/cheomseongdae.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 첨성대"
+    },
+    {
+      "file": "scenery/chokseongnu.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 진주 촉석루"
+    },
+    {
+      "file": "scenery/daewangam.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 문무대왕릉"
+    },
+    {
+      "file": "scenery/dayanta.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 대안탑"
+    },
+    {
+      "file": "scenery/dokdo.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 독도"
+    },
+    {
+      "file": "scenery/dolmen.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 강화 고인돌"
+    },
+    {
+      "file": "scenery/dongnimmun.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 독립문"
+    },
+    {
+      "file": "scenery/dry_a.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/fuji.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 후지산"
+    },
+    {
+      "file": "scenery/geumgang.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 금강산"
+    },
+    {
+      "file": "scenery/greatwall.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 만리장성"
+    },
+    {
+      "file": "scenery/haeinsa.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 해인사"
+    },
+    {
+      "file": "scenery/hahoe.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 하회마을"
+    },
+    {
+      "file": "scenery/halla.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 한라산"
+    },
+    {
+      "file": "scenery/hanbit.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 한빛탑"
+    },
+    {
+      "file": "scenery/harubang.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 돌하르방"
+    },
+    {
+      "file": "scenery/hill_a.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/hill_b.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/horyuji.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 호류지"
+    },
+    {
+      "file": "scenery/huanghelou.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 황학루"
+    },
+    {
+      "file": "scenery/huashan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 화산"
+    },
+    {
+      "file": "scenery/hwangnyongsa.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 황룡사 구층목탑"
+    },
+    {
+      "file": "scenery/hwaseong.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 수원 화성"
+    },
+    {
+      "file": "scenery/itsukushima.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 이쓰쿠시마 신사"
+    },
+    {
+      "file": "scenery/janggun.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 장군총"
+    },
+    {
+      "file": "scenery/jeongnimsa.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 정림사지 오층석탑"
+    },
+    {
+      "file": "scenery/jiri.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 지리산"
+    },
+    {
+      "file": "scenery/karst_a.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/lighthouse.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 팔미도 등대"
+    },
+    {
+      "file": "scenery/longmen.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 용문석굴"
+    },
+    {
+      "file": "scenery/lushan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 여산"
+    },
+    {
+      "file": "scenery/mireuksa.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 미륵사지 석탑"
+    },
+    {
+      "file": "scenery/myeongdong.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 명동성당"
+    },
+    {
+      "file": "scenery/myohyang.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 묘향산"
+    },
+    {
+      "file": "scenery/namhansan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 남한산성"
+    },
+    {
+      "file": "scenery/namsan_tower.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 남산 타워"
+    },
+    {
+      "file": "scenery/olympic.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 올림픽 주경기장"
+    },
+    {
+      "file": "scenery/panmunjom.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 판문점"
+    },
+    {
+      "file": "scenery/peak_a.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/peak_b.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/peak_c.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/sanxia.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 장강삼협"
+    },
+    {
+      "file": "scenery/seohae_bridge.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 서해대교"
+    },
+    {
+      "file": "scenery/seongsan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 성산일출봉"
+    },
+    {
+      "file": "scenery/seorak.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 설악산"
+    },
+    {
+      "file": "scenery/shipyard.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 울산 조선소"
+    },
+    {
+      "file": "scenery/snow_a.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/snow_b.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 산줄기"
+    },
+    {
+      "file": "scenery/songshan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 숭산"
+    },
+    {
+      "file": "scenery/soyang_dam.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 소양강댐"
+    },
+    {
+      "file": "scenery/steelworks.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 포항 제철소"
+    },
+    {
+      "file": "scenery/stele.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 광개토대왕릉비"
+    },
+    {
+      "file": "scenery/taebaek.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 태백산"
+    },
+    {
+      "file": "scenery/taishan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 태산"
+    },
+    {
+      "file": "scenery/todaiji.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 도다이지"
+    },
+    {
+      "file": "scenery/ulleung.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 울릉도"
+    },
+    {
+      "file": "scenery/yalu_bridge.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 풍경: 압록강 철교"
     }
   ],
   "assets": [
