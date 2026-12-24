@@ -60,6 +60,17 @@ func _run() -> void:
 	var s = main.ui.get_children().filter(func(x): return x.has_method("_side_firm"))[0]
 	await _shut()
 	await _snap("4_game")
+	# 길잡이의 걸음과 도움말
+	s.guide.next_btn.pressed.emit()
+	await _snap("4a_guide_business")
+	s.guide.next_btn.pressed.emit()
+	await _snap("4b_guide_city")
+	s._on_help()
+	await _snap("4c_help")
+	await _shut()
+	s.guide.open_help("industry")
+	await _snap("4d_help_industry")
+	await _shut()
 	s._select("daegu")
 	await _snap("5_city")
 	s._on_build("daegu")
@@ -79,7 +90,11 @@ func _run() -> void:
 	c.prompts.clear()
 	bot.free()
 	print(c.over, " ", c.date_str())
+	c.firm()["name"] = "해동천하무역상사그룹"   # 가장 긴 이름에서도 위쪽 단추가 밀리지 않는지
 	s._select("")
+	s.guide.restart()
+	s.guide.next_btn.pressed.emit()
+	s.guide.next_btn.pressed.emit()
 	await _snap("7_1985")
 	for w in [["8_rivals", s._on_rivals], ["9_market", s._on_market], ["10_money", s._on_money], ["11_family", s._on_family], ["12_gov", s._on_gov], ["13_biz", s._on_business.bind(c.businesses(c.firm())[0])]]:
 		w[1].call()
