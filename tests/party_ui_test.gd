@@ -113,16 +113,16 @@ func _run() -> void:
 	for p in pics:
 		_check(p.size.is_equal_approx(p.custom_minimum_size), "사진이 늘어났다: %s (원래 %s)" % [p.size, p.custom_minimum_size])
 
-	# 흩기: 그만두면 그대로, 하겠다고 하면 흩어진다
-	_check(await _press("계파를 흩는다"), "「계파를 흩는다」 단추가 없다")
-	_check(await _press("그만둔다"), "흩기 전에 묻지 않는다")
-	_check(P.leader_of(Game, me) == me, "그만두었는데 흩어졌다")
+	# 해산: 그만두면 그대로, 하겠다고 하면 해산된다
+	_check(await _press("계파를 해산한다"), "「계파를 해산한다」 단추가 없다")
+	_check(await _press("그만둔다"), "해산하기 전에 묻지 않는다")
+	_check(P.leader_of(Game, me) == me, "그만두었는데 해산되었다")
 	await _close()
 	main._on_party()
 	await _frames()
-	await _press("계파를 흩는다")
+	await _press("계파를 해산한다")
 	await _press("그렇게 한다")
-	_check(P.leader_of(Game, me) == "", "계파가 흩어지지 않았다")
+	_check(P.leader_of(Game, me) == "", "계파가 해산되지 않았다")
 
 	# 나오기
 	await _setup(false)

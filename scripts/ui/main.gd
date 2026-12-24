@@ -1253,7 +1253,7 @@ func _on_party() -> void:
 		list.add_child(row)
 	if mine != "" and Party.members(Game, mine).size() >= 2:
 		var b = Button.new()
-		b.text = "계파를 흩는다" if mine == my else "계파에서 나온다"
+		b.text = "계파를 해산한다" if mine == my else "계파에서 나온다"
 		Art.set_icon(b, "leave")
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		b.pressed.connect(func():
@@ -1266,7 +1266,7 @@ func _on_party() -> void:
 	if against[0] != "":
 		await _on_scheme(against[0])
 	if out[0]:
-		var ask := "따르던 사람들과 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
+		var ask := "계파를 해산하면 따르던 사람들이 모두 나가고, 나와의 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
 		if await _choose("계파", ask + " 그렇게 하시겠습니까?", ["그만둔다", "그렇게 한다"]) == 1:
 			await _message("계파", Party.leave(Game))
 	_refresh()
