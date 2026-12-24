@@ -106,6 +106,15 @@ func _run() -> void:
 	var r := _rich(h)
 	_check(r.get_parsed_text().contains("게임 속 전개와 다를 수 있습니다"), "결말 전에는 다를 수 있다고만 알린다")
 	await _snap("window")
+	var bar := r.get_v_scroll_bar()
+	_check(bar.visible and bar.size.x >= 8, "글이 길면 스크롤 막대가 보인다")
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	wheel.pressed = true
+	wheel.position = r.get_global_rect().get_center()
+	h.push_input(wheel)
+	await _frames()
+	_check(bar.value > 0, "마우스 휠로 글이 내려간다")
 	r.scroll_to_line(r.get_line_count() - 1)
 	await _frames()
 	await _snap("window_end")
