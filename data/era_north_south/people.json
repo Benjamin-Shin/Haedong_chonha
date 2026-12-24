@@ -5460,6 +5460,64 @@
    ],
    "bio": "이름이 전하지 않는 후대 흑수말갈의 수령들. 발해 선왕 때 한때 복속되었다.",
    "approx_years": true
+  },
+  {
+   "id": "gr111",
+   "name": "신능길",
+   "gender": "m",
+   "clan": "pyeongsan_sin",
+   "father": null,
+   "faction": "taebong",
+   "home": "cheorwon",
+   "stats": {
+    "lead": 66,
+    "war": 66,
+    "int": 52,
+    "pol": 54,
+    "cha": 64
+   },
+   "appear": 915,
+   "death": 950,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 권92 열전5 홍유 부 신숭겸",
+    "한국민족문화대백과사전 '신숭겸'"
+   ],
+   "bio": "신숭겸의 아우. 927년 형이 공산에서 전사하자 태조가 원윤으로 삼았다.",
+   "approx_years": true
+  },
+  {
+   "id": "gr112",
+   "name": "신보",
+   "gender": "m",
+   "clan": "pyeongsan_sin",
+   "father": "t06",
+   "faction": "taebong",
+   "home": "cheorwon",
+   "stats": {
+    "lead": 68,
+    "war": 70,
+    "int": 58,
+    "pol": 60,
+    "cha": 68
+   },
+   "appear": 920,
+   "death": 960,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사 권92 열전5 홍유 부 신숭겸",
+    "한국민족문화대백과사전 '신숭겸'"
+   ],
+   "bio": "신숭겸의 아들. 927년 아버지가 왕건을 대신해 죽자 태조가 원윤으로 삼았다. 족보에는 신보장으로 적혀 있다.",
+   "approx_years": true
   }
  ]
 }

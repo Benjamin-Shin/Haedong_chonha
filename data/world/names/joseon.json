@@ -3011,6 +3011,57 @@
    "people": [
     "joseon:js108"
    ]
+  },
+  {
+   "id": "joseon_206",
+   "name": "서문한",
+   "hanja": "徐文翰",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.dalseong_seo",
+   "year": 1430,
+   "role": "광흥창 부승·현감",
+   "sources": [
+    "달성 서씨 족보 (한국학중앙연구원 디지털인문학 위키 '달성 서씨')"
+   ],
+   "note": "족보에만 전한다. 같은 자료의 가계도에는 서침의 손자로 적힌 곳도 있다",
+   "people": [
+    "joseon:js203"
+   ]
+  },
+  {
+   "id": "joseon_207",
+   "name": "서문간",
+   "hanja": "徐文幹",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.dalseong_seo",
+   "year": 1435,
+   "role": "중시에 오른 뒤 현감",
+   "sources": [
+    "달성 서씨 족보 (한국학중앙연구원 디지털인문학 위키 '달성 서씨')"
+   ],
+   "note": "족보에만 전한다. 같은 자료의 가계도에는 서침의 손자로 적힌 곳도 있다",
+   "people": [
+    "joseon:js204"
+   ]
+  },
+  {
+   "id": "joseon_208",
+   "name": "서문덕",
+   "hanja": "徐文德",
+   "gender": "m",
+   "country": "joseon",
+   "surname": "joseon.dalseong_seo",
+   "year": 1440,
+   "role": "이조정랑·만경현감",
+   "sources": [
+    "달성 서씨 족보 (한국학중앙연구원 디지털인문학 위키 '달성 서씨')"
+   ],
+   "note": "족보에만 전한다. 같은 자료의 가계도에는 서침의 손자로 적힌 곳도 있다",
+   "people": [
+    "joseon:js205"
+   ]
   }
  ]
 }

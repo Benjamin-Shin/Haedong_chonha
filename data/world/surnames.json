@@ -2838,10 +2838,15 @@
    "pick": true,
    "desc": "신숭겸의 후손",
    "examples": [
-    "신숭겸"
+    "신숭겸",
+    "신보",
+    "신능길",
+    "신집",
+    "신군평"
    ],
    "sources": [
-    "고려사 열전 신숭겸"
+    "고려사 권92 열전5 홍유 부 신숭겸",
+    "고려사 권109 열전22 신군평"
    ]
   },
   {
@@ -3835,7 +3840,40 @@
    "sources": [
     "조선왕조실록 성종실록",
     "임원경제지"
-   ]
+   ],
+   "note": "시조는 군기소윤 서한. 달성 서씨(시조 판도판서 서진)와 뿌리가 같다고 보지만 계보로 확인되지 않는다. 1702년에는 족보를 함께 냈고, 대구 서씨를 달성 서씨라고 부르기도 해 백과사전에도 본관이 섞여 적혀 있다"
+  },
+  {
+   "id": "joseon.dalseong_seo",
+   "surname": "서",
+   "hanja": "徐",
+   "bon": "달성",
+   "country": "joseon",
+   "factions": [
+    "joseon"
+   ],
+   "eras": [
+    "joseon"
+   ],
+   "rank": "사림·의병",
+   "clans": {
+    "goryeo": "dalseong_seo",
+    "joseon": "dalseong_seo"
+   },
+   "pick": true,
+   "desc": "서침, 서사원, 서재겸",
+   "examples": [
+    "서균형",
+    "서침",
+    "서한정",
+    "서사원",
+    "서재겸"
+   ],
+   "sources": [
+    "세종실록",
+    "한국민족문화대백과사전"
+   ],
+   "note": "시조는 판도판서 서진. 서거정·서성의 대구 서씨(시조 군기소윤 서한)와는 족보가 다르다"
   },
   {
    "id": "joseon.seonsan_kim",
@@ -4094,7 +4132,9 @@
     "contemporary"
    ],
    "rank": "황실",
-   "clans": {},
+   "clans": {
+    "modern": "jeonju_lee"
+   },
    "pick": false,
    "desc": "대한제국 황실. 해방 뒤 이승만도 전주 이씨(양녕대군 후손)",
    "examples": [
@@ -4204,13 +4244,18 @@
     "contemporary"
    ],
    "rank": "척족",
-   "clans": {},
+   "clans": {
+    "modern": "yeoheung_min"
+   },
    "pick": true,
    "desc": "민영환, 민영익, 민영휘",
    "examples": [
     "민영환",
     "민영익",
-    "민영휘"
+    "민영휘",
+    "민종식",
+    "민긍호",
+    "민필호"
    ],
    "sources": [
     "고종실록",
@@ -4359,7 +4404,9 @@
     "contemporary"
    ],
    "rank": "의병·정치",
-   "clans": {},
+   "clans": {
+    "modern": "pyeongsan_sin"
+   },
    "pick": true,
    "desc": "의병장 신돌석, 국회의장 신익희",
    "examples": [

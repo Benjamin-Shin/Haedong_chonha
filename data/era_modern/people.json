@@ -368,7 +368,7 @@
    "id": "md13",
    "name": "이근택",
    "gender": "m",
-   "clan": null,
+   "clan": "jeonju_lee",
    "father": null,
    "faction": "joseon",
    "home": "hanseong",
@@ -760,7 +760,7 @@
    "id": "md30",
    "name": "이준",
    "gender": "m",
-   "clan": null,
+   "clan": "jeonju_lee",
    "father": null,
    "faction": "joseon",
    "home": "bukcheong",
@@ -816,8 +816,8 @@
    "id": "md32",
    "name": "이위종",
    "gender": "m",
-   "clan": null,
-   "father": null,
+   "clan": "jeonju_lee",
+   "father": "ek44375",
    "faction": "joseon",
    "home": "hanseong",
    "stats": {
@@ -1321,7 +1321,7 @@
    "id": "md58",
    "name": "이범석",
    "gender": "m",
-   "clan": null,
+   "clan": "jeonju_lee",
    "father": null,
    "faction": "joseon",
    "home": "hanseong",
@@ -3023,6 +3023,500 @@
     "Mongolian Records"
    ],
    "bio": "1911년 청에서 독립한 몽골의 군주.",
+   "approx_years": false
+  },
+  {
+   "id": "md200",
+   "name": "민영익",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 50,
+    "war": 36,
+    "int": 76,
+    "pol": 70,
+    "cha": 70
+   },
+   "appear": 1880,
+   "death": 1914,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전 '민영익'"
+   ],
+   "bio": "1883년 보빙사로 미국을 다녀왔다. 갑신정변 때 칼에 크게 다쳤고, 뒤에 상하이에 머물며 난초 그림으로 이름을 얻었다.",
+   "approx_years": false
+  },
+  {
+   "id": "md201",
+   "name": "민영휘",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 44,
+    "war": 24,
+    "int": 68,
+    "pol": 76,
+    "cha": 40
+   },
+   "appear": 1872,
+   "death": 1935,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전 '민영휘'"
+   ],
+   "bio": "민씨 척족의 중심인물. 처음 이름은 민영준이다. 휘문의숙을 세웠다. 1907년 고종의 양위를 요구했고, 병합 뒤 일본의 자작 작위를 받았다.",
+   "approx_years": false
+  },
+  {
+   "id": "md202",
+   "name": "민형식",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": "md201",
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 40,
+    "war": 28,
+    "int": 68,
+    "pol": 66,
+    "cha": 68
+   },
+   "appear": 1895,
+   "death": 1947,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '민형식'"
+   ],
+   "bio": "민영휘의 양자. 1907년 을사오적을 없애려는 계획에 돈을 대었다가 유배되었다. 신민회에 들어 민족운동을 도왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "md203",
+   "name": "민영상",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 40,
+    "war": 24,
+    "int": 66,
+    "pol": 74,
+    "cha": 56
+   },
+   "appear": 1849,
+   "death": 1910,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전 '민영상'"
+   ],
+   "bio": "이조판서와 내무아문대신을 지낸 원로. 의병장 민종식의 아버지.",
+   "approx_years": false
+  },
+  {
+   "id": "md204",
+   "name": "민종식",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": "md203",
+   "faction": "joseon",
+   "home": "hongju",
+   "stats": {
+    "lead": 78,
+    "war": 66,
+    "int": 66,
+    "pol": 60,
+    "cha": 78
+   },
+   "appear": 1881,
+   "death": 1917,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '민종식'"
+   ],
+   "bio": "이조참판을 지냈다. 1905년 을사늑약이 맺어지자 의병을 일으켰고, 1906년 연합의병의 대장이 되어 홍주성을 빼앗았다.",
+   "approx_years": false
+  },
+  {
+   "id": "md205",
+   "name": "민영기",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 56,
+    "war": 54,
+    "int": 58,
+    "pol": 62,
+    "cha": 42
+   },
+   "appear": 1878,
+   "death": 1927,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록",
+    "한국민족문화대백과사전 '민영기'"
+   ],
+   "bio": "무과로 벼슬에 올라 탁지부와 농상공부 대신을 지냈다. 병합 뒤 일본의 남작 작위를 받았다.",
+   "approx_years": false
+  },
+  {
+   "id": "md206",
+   "name": "민영찬",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 42,
+    "war": 28,
+    "int": 72,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1894,
+   "death": 1948,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '민영찬'"
+   ],
+   "bio": "민영환의 아우. 파리 만국박람회 일을 맡았고 프랑스 주재 공사를 지냈다. 뒤에 중추원 참의가 되어 일제에 협력했다.",
+   "approx_years": false
+  },
+  {
+   "id": "md207",
+   "name": "민영달",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 46,
+    "war": 28,
+    "int": 74,
+    "pol": 76,
+    "cha": 66
+   },
+   "appear": 1879,
+   "death": 1924,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '민영달'"
+   ],
+   "bio": "명성황후의 친척. 1894년 내부대신이 되었다가 이듬해 을미사변이 일어나자 물러났다. 병합 뒤 일본이 주려던 남작 작위를 거절했다.",
+   "approx_years": true
+  },
+  {
+   "id": "md208",
+   "name": "민필호",
+   "gender": "m",
+   "clan": "yeoheung_min",
+   "father": null,
+   "faction": "joseon",
+   "home": "shanghai",
+   "stats": {
+    "lead": 52,
+    "war": 46,
+    "int": 74,
+    "pol": 68,
+    "cha": 70
+   },
+   "appear": 1918,
+   "death": 1963,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '민필호'"
+   ],
+   "bio": "열세 살 무렵 상하이로 건너가 신규식에게 배웠다. 임시정부 외무차장과 한국독립당 선전부장을 지냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "ek45730",
+   "name": "이재면",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": "js29",
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 47,
+    "war": 36,
+    "int": 78,
+    "pol": 72,
+    "cha": 58
+   },
+   "appear": 1865,
+   "death": 1912,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "친일인명사전",
+    "한국민족문화대백과사전 '이재면'"
+   ],
+   "bio": "흥선대원군의 맏아들이자 고종의 형 흥친왕. 병합 조약을 맺는 자리에 황족 대표로 나갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "ek45997",
+   "name": "이준용",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": "ek45730",
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 37,
+    "war": 34,
+    "int": 77,
+    "pol": 80,
+    "cha": 65
+   },
+   "appear": 1890,
+   "death": 1917,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "친일인명사전",
+    "한국민족문화대백과사전 '이준용'"
+   ],
+   "bio": "이재면의 아들, 흥선대원군의 손자. 고종을 대신할 임금으로 여러 차례 거론되었다. 병합에 협력했다.",
+   "approx_years": false
+  },
+  {
+   "id": "ek44375",
+   "name": "이범진",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 40,
+    "war": 27,
+    "int": 75,
+    "pol": 70,
+    "cha": 56
+   },
+   "appear": 1872,
+   "death": 1911,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1911,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '이범진'"
+   ],
+   "bio": "아관파천을 이끈 대신. 러시아 주재 공사로 있다가 나라를 빼앗긴 뒤 1911년 스스로 목숨을 끊었다.",
+   "approx_years": false
+  },
+  {
+   "id": "ek44372",
+   "name": "이범윤",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 37,
+    "war": 31,
+    "int": 80,
+    "pol": 80,
+    "cha": 64
+   },
+   "appear": 1876,
+   "death": 1940,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "한국민족문화대백과사전 '이범윤'"
+   ],
+   "bio": "간도 관리사로 한인을 지켰고, 연해주에서 의병을 이끌었다. 이범진의 아우.",
+   "approx_years": false
+  },
+  {
+   "id": "ek43493",
+   "name": "이강년",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "joseon",
+   "home": "andong",
+   "stats": {
+    "lead": 69,
+    "war": 78,
+    "int": 56,
+    "pol": 49,
+    "cha": 64
+   },
+   "appear": 1878,
+   "death": 1908,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "기려수필",
+    "한국민족문화대백과사전 '이강년'"
+   ],
+   "bio": "의병장. 1907년 고종이 물러나고 군대가 해산되자 문경에서 의병을 일으켜 강원도와 충청도에서 싸웠다. 1908년 붙잡혀 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "ek44797",
+   "name": "이소응",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "joseon",
+   "home": "bugwon",
+   "stats": {
+    "lead": 75,
+    "war": 71,
+    "int": 58,
+    "pol": 46,
+    "cha": 60
+   },
+   "appear": 1872,
+   "death": 1930,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "습재문집",
+    "독립유공자공훈록",
+    "한국민족문화대백과사전 '이소응'"
+   ],
+   "bio": "을미사변 뒤 춘천에서 추대된 의병장. 유인석과 함께 만주로 건너갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "ek46033",
+   "name": "이중하",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 36,
+    "war": 35,
+    "int": 67,
+    "pol": 75,
+    "cha": 52
+   },
+   "appear": 1866,
+   "death": 1917,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록",
+    "승정원일기",
+    "일성록",
+    "매천야록",
+    "역주 감계사등록",
+    "한국민족문화대백과사전 '이중하'"
+   ],
+   "bio": "토문감계사로 청과 두만강 국경을 따질 때 조선의 뜻을 굽히지 않은 관리.",
+   "approx_years": false
+  },
+  {
+   "id": "ek45739",
+   "name": "이재순",
+   "gender": "m",
+   "clan": "jeonju_lee",
+   "father": null,
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 41,
+    "war": 29,
+    "int": 64,
+    "pol": 64,
+    "cha": 50
+   },
+   "appear": 1871,
+   "death": 1904,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록",
+    "국조방목",
+    "윤치호일기",
+    "뮈텔주교일기",
+    "한국민족문화대백과사전 '이재순'"
+   ],
+   "bio": "궁내부대신을 지낸 종친. 고종을 가까이에서 모셨다.",
    "approx_years": false
   }
  ]
