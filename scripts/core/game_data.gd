@@ -29,6 +29,7 @@ var variant := ""                # 시작 판도 (era.json variants의 id). ""�
 var _base := ""                    # 이 시대가 빌려 쓰는 시대 팩의 자리 (era.json의 base). 없으면 ""
 var variant_data: Dictionary = {}  # 고른 시작 판도의 자료 파일. 현대(corp.gd)가 단지·경쟁 기업·사건을 여기서 읽는다
 var start_vassals: Array = []    # 시작할 때의 속국 [{vassal, to}] (시작 판도에서 온다)
+var worlds: Array = []           # 이 시대의 가상 세계 자료 (era.json의 worlds)
 var forks: Dictionary = {}
 var forced_events: Array = []
 var life_events: Array = []      # 생애 사건 (life_events.json의 events)
@@ -97,6 +98,7 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			backgrounds[b["id"]] = b
 			for k in b.get("for", [b["id"]]):
 				_background_of[k] = b["id"]
+	_add_worlds(dir)
 	clans.clear()
 	for c in _read(_file(dir, "/clans.json"))["clans"]:
 		clans[c["id"]] = c
@@ -118,6 +120,40 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
 	_build_terrain()
+
+
+## 가상 역사의 사건 (era.json의 worlds, docs/worlds.md): 그 세계의 조건(needs)이 맞을 때만 일어나는 지어낸 사건·갈림길·글을 더한다.
+## 모두 fiction 표시를 달아 화면과 연표에서 가상 역사로 보이게 한다.
+func _add_worlds(dir: String) -> void:
+	worlds = []
+	for file in era.get("worlds", []):
+		var w: Dictionary = _read(dir + "/" + file)
+		worlds.append(w)
+		era["rules"]["peace"] = era["rules"].get("peace", []) + w["peace"]
+		for ev in w["events"] + w["forks"]:
+			var needs: Dictionary = w["needs"].duplicate(true)
+			needs.merge(ev.get("needs", {}), true)
+			ev["needs"] = needs
+			ev["fiction"] = true
+		forced_events = forced_events + w["events"]
+		forks["forks"] = forks["forks"] + w["forks"]
+		for sc in w["scripts"]:
+			sc["fiction"] = true
+			if scripts.has(sc["id"]) and not str(sc["id"]).begins_with("gg_"):
+				# 본디 있는 글(예: intro_carry)은 이 세계일 때만 앞서 쓴다
+				sc["when"] = w["needs"].merged(sc.get("when", {}), true)
+				scripts[sc["id"]].push_front(sc)
+			else:
+				scripts[sc["id"]] = scripts.get(sc["id"], []) + [sc]
+
+
+## 그 시대의 가상 세계 자료 목록 (era.json의 worlds). 지금 읽어 둔 시대가 아니어도 된다
+func worlds_of(id: String) -> Array:
+	var def := era_def(id)
+	if def.is_empty():
+		return []
+	var dir: String = "res://data/" + def["dir"]
+	return _read(dir + "/era.json").get("worlds", []).map(func(f): return _read(dir + "/" + f))
 
 
 ## 시대 팩의 파일 자리. 이 팩에 없으면 era.json의 base에 적힌 시대의 것을 함께 쓴다 (미래는 현대의 지도를 쓴다).

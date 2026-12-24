@@ -15,6 +15,9 @@
   "year_limit"
  ],
  "next_era": "modern",
+ "worlds": [
+  "goguryeo.json"
+ ],
  "unify_label": "북방 고토 회복",
  "goal_text": "조선 땅에 더해 4군 6진(강계·회령)과 두만강·압록강 너머 훈춘·국내성, 요동(봉황성·요양)까지 차지하면 북방의 옛 땅을 되찾습니다.",
  "rules": {

@@ -4,6 +4,11 @@
    "id": "illicheon_936",
    "year": 936,
    "season": 2,
+   "needs": {
+    "alive": [
+     "hubaekje"
+    ]
+   },
    "type": "annex",
    "faction": "hubaekje",
    "to": "goryeo",
@@ -14,6 +19,11 @@
    "id": "later_han_947",
    "year": 947,
    "season": 1,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "후한",
@@ -26,6 +36,11 @@
    "id": "later_zhou_951",
    "year": 951,
    "season": 0,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "후주",
@@ -38,6 +53,11 @@
    "id": "gwageo_958",
    "year": 958,
    "season": 1,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "story",
    "script": "gwageo_958"
   },
@@ -45,6 +65,11 @@
    "id": "song_960",
    "year": 960,
    "season": 0,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "송",
@@ -58,6 +83,11 @@
    "id": "simu_982",
    "year": 982,
    "season": 2,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "story",
    "script": "simu_982"
   },
@@ -65,6 +95,12 @@
    "id": "khitan_1010",
    "year": 1010,
    "season": 3,
+   "needs": {
+    "alive": [
+     "khitan",
+     "goryeo"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "khitan",
@@ -89,6 +125,12 @@
    "id": "khitan_1018",
    "year": 1018,
    "season": 3,
+   "needs": {
+    "alive": [
+     "khitan",
+     "goryeo"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "khitan",
@@ -108,6 +150,11 @@
    "id": "cheolli_1044",
    "year": 1044,
    "season": 0,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "story",
    "script": "cheolli_1044"
   },
@@ -115,6 +162,11 @@
    "id": "jin_1115",
    "year": 1115,
    "season": 0,
+   "needs": {
+    "alive": [
+     "jurchen"
+    ]
+   },
    "type": "rename_faction",
    "faction": "jurchen",
    "name": "금",
@@ -127,6 +179,12 @@
    "id": "jin_rise_1116",
    "year": 1116,
    "season": 1,
+   "needs": {
+    "alive": [
+     "khitan",
+     "jurchen"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -160,6 +218,11 @@
    "id": "liao_fall_1125",
    "year": 1125,
    "season": 0,
+   "needs": {
+    "alive": [
+     "khitan"
+    ]
+   },
    "type": "annex",
    "faction": "khitan",
    "to": "jurchen",
@@ -170,6 +233,12 @@
    "id": "jingkang_1127",
    "year": 1127,
    "season": 0,
+   "needs": {
+    "alive": [
+     "china",
+     "jurchen"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -186,6 +255,12 @@
    "id": "southern_song_1127",
    "year": 1127,
    "season": 1,
+   "needs": {
+    "alive": [
+     "china",
+     "jurchen"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "남송",
@@ -197,6 +272,11 @@
    "id": "mangi_1176",
    "year": 1176,
    "season": 0,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -224,6 +304,11 @@
    "id": "gimsami_1193",
    "year": 1193,
    "season": 2,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -249,6 +334,11 @@
    "id": "manjeok_1198",
    "year": 1198,
    "season": 1,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "story",
    "script": "manjeok_1198",
    "requires_facts": [
@@ -259,6 +349,11 @@
    "id": "choe_king_1197",
    "year": 1197,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -276,6 +371,11 @@
    "id": "mongol_1206",
    "year": 1206,
    "season": 1,
+   "needs": {
+    "alive": [
+     "mongol"
+    ]
+   },
    "type": "rename_faction",
    "faction": "mongol",
    "name": "몽골",
@@ -288,6 +388,11 @@
    "id": "choe_king_1211",
    "year": 1211,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -305,6 +410,12 @@
    "id": "yehuling_1211",
    "year": 1211,
    "season": 2,
+   "needs": {
+    "alive": [
+     "jurchen",
+     "mongol"
+    ]
+   },
    "type": "calamity",
    "faction": "jurchen",
    "chron": "칭기즈 칸이 금을 치다. 야호령에서 금의 40만 대군이 무너지다.",
@@ -316,6 +427,12 @@
    "id": "zhongdu_1215",
    "year": 1215,
    "season": 1,
+   "needs": {
+    "alive": [
+     "jurchen",
+     "mongol"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -344,6 +461,12 @@
    "id": "jin_south_1215",
    "year": 1215,
    "season": 2,
+   "needs": {
+    "alive": [
+     "jurchen",
+     "mongol"
+    ]
+   },
    "type": "calamity",
    "faction": "jurchen",
    "chron": "도읍을 버린 금의 북쪽 땅에서 군사가 흩어지다.",
@@ -354,6 +477,12 @@
    "id": "liaodong_1231",
    "year": 1231,
    "season": 2,
+   "needs": {
+    "alive": [
+     "jurchen",
+     "mongol"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -405,6 +534,12 @@
    "id": "mongol_1231",
    "year": 1231,
    "season": 3,
+   "needs": {
+    "alive": [
+     "mongol",
+     "goryeo"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "mongol",
@@ -424,6 +559,12 @@
    "id": "mongol_1235",
    "year": 1235,
    "season": 2,
+   "needs": {
+    "alive": [
+     "mongol",
+     "goryeo"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "mongol",
@@ -444,6 +585,11 @@
    "id": "jin_fall_1234",
    "year": 1234,
    "season": 0,
+   "needs": {
+    "alive": [
+     "jurchen"
+    ]
+   },
    "type": "annex",
    "faction": "jurchen",
    "to": "mongol",
@@ -454,6 +600,12 @@
    "id": "mongol_1253",
    "year": 1253,
    "season": 2,
+   "needs": {
+    "alive": [
+     "mongol",
+     "goryeo"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "mongol",
@@ -473,6 +625,12 @@
    "id": "dongnyeong_1270",
    "year": 1270,
    "season": 0,
+   "needs": {
+    "alive": [
+     "mongol",
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -496,6 +654,11 @@
    "id": "yuan_1271",
    "year": 1271,
    "season": 3,
+   "needs": {
+    "alive": [
+     "mongol"
+    ]
+   },
    "type": "rename_faction",
    "faction": "mongol",
    "name": "원",
@@ -507,6 +670,13 @@
    "id": "yuan_capital_1272",
    "year": 1272,
    "season": 0,
+   "needs": {
+    "holds": {
+     "mongol": [
+      "youju"
+     ]
+    }
+   },
    "type": "effects",
    "effects": [
     {
@@ -521,6 +691,13 @@
    "id": "japan_1274",
    "year": 1274,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo",
+     "mongol",
+     "wa"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -540,6 +717,11 @@
    "id": "song_fall_1279",
    "year": 1279,
    "season": 0,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "annex",
    "faction": "china",
    "to": "mongol",
@@ -550,6 +732,13 @@
    "id": "japan_1281",
    "year": 1281,
    "season": 2,
+   "needs": {
+    "alive": [
+     "goryeo",
+     "mongol",
+     "wa"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -568,6 +757,12 @@
    "id": "dongnyeong_back_1290",
    "year": 1290,
    "season": 0,
+   "needs": {
+    "alive": [
+     "mongol",
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -583,6 +778,11 @@
    "id": "heonjong_1095",
    "year": 1095,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -597,6 +797,14 @@
    "id": "abdicate_1313",
    "year": 1313,
    "season": 1,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "facts": [
+     "fork:mongol_1259:history"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -611,6 +819,11 @@
    "id": "wokou_1350",
    "year": 1350,
    "season": 1,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "calamity",
    "faction": "goryeo",
    "chron": "경인년 왜구. 왜구가 고려 남쪽 바닷가를 휩쓸기 시작하다.",
@@ -631,6 +844,14 @@
    "id": "chungjeong_1351",
    "year": 1351,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "facts": [
+     "fork:mongol_1259:history"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -647,6 +868,11 @@
    "id": "redturban_1361",
    "year": 1361,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "calamity",
    "faction": "goryeo",
    "chron": "홍건적 10만이 압록강을 건너 개경을 함락하다. 공민왕이 복주(안동)로 피난하다.",
@@ -663,6 +889,7 @@
   },
   {
    "id": "ming_1368",
+   "needs": {},
    "type": "spawn_faction",
    "check": "every_spring",
    "faction": "ming",
@@ -686,6 +913,12 @@
    "id": "dadu_1368",
    "year": 1368,
    "season": 3,
+   "needs": {
+    "alive": [
+     "mongol",
+     "ming"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -707,6 +940,12 @@
    "id": "ming_liaodong_1371",
    "year": 1371,
    "season": 1,
+   "needs": {
+    "alive": [
+     "mongol",
+     "ming"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -740,6 +979,11 @@
    "id": "wokou_1376",
    "year": 1376,
    "season": 2,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "calamity",
    "faction": "goryeo",
    "chron": "왜구가 공주·부여까지 들어와 노략질하다. 최영이 홍산에서 무찌르다.",
@@ -758,6 +1002,11 @@
    "id": "hwangsan_1380",
    "year": 1380,
    "season": 2,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "story",
    "script": "hwangsan_1380"
   },
@@ -765,6 +1014,11 @@
    "id": "chang_1389",
    "year": 1389,
    "season": 3,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -784,6 +1038,11 @@
    "id": "joseon_1392",
    "year": 1392,
    "season": 0,
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
    "type": "rename_faction",
    "faction": "goryeo",
    "name": "조선",

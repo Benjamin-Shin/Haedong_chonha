@@ -201,7 +201,7 @@ static func money(v: float) -> String:
 
 
 # ───────────── 새 게임 ─────────────
-## o: {name(회사 이름), surname, given, sex, origin(출신 id), city}
+## o: {name(회사 이름), surname, given, sex, origin(출신 id), city}, 근대에서 이어 오면 legacy(Legacy.of)도
 func new_game(o: Dictionary, seed_n: int = -1) -> void:
 	if seed_n >= 0:
 		rng.seed = seed_n
@@ -227,6 +227,10 @@ func new_game(o: Dictionary, seed_n: int = -1) -> void:
 	stories.append({"id": "corp_intro", "title": "폐허에서", "date": date_str(), "lines": intro + [
 		"%s의 작은 공장에 간판이 걸렸습니다. '%s'. 창업주 %s의 손에 남은 돈은 %s." % [city_def(firm()["home"])["name"], firm()["name"], person(firm()["chair"])["name"], money(firm()["cash"])],
 		"이 가게를 키워 자식에게, 다시 그 자식에게 물려주는 것. 그것이 이 이야기의 전부입니다."]})
+	if o.has("legacy"):
+		var past := Legacy.grant(self, o["legacy"], GameData.variant_data.get("legacy", []))
+		if not past.is_empty():
+			stories.append({"id": "corp_legacy", "title": "앞 시대가 남긴 것", "date": date_str(), "lines": past})
 	_log("지도에서 도시를 눌러 공장을 짓고, 오른쪽 패널에서 사업을 다스리십시오. 다 했으면 '다음 계절'을 누릅니다.")
 	_run_events()
 	_market()

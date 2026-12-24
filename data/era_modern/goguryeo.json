@@ -1,0 +1,807 @@
+{
+ "_note": "가상 역사: 고구려가 삼국을 하나로 묶은 세계의 사건. 모두 지어낸 것이라 역사 배경 글을 달지 않는다. needs의 leads는 고구려가 한반도 성의 6할 넘게 쥐고 있을 때만 일어난다는 뜻이다. 규칙은 docs/worlds.md",
+ "needs": {
+  "leads": "goguryeo"
+ },
+ "era_name": "근대 고구려",
+ "peace": [
+  {
+   "_doc": "한반도를 하나로 묶은 고구려와 바깥 나라의 큰 전쟁은 사건으로 일어난다 (고려·조선의 평화 규칙과 같은 뜻). 플레이어가 먼저 치면 깨진다",
+   "a": "goguryeo",
+   "b": "*",
+   "until": 1945,
+   "except": [
+    "silla",
+    "baekje",
+    "gaya",
+    "balhae",
+    "hubaekje",
+    "hojok",
+    "jangan",
+    "taebong",
+    "goryeo",
+    "daewi",
+    "sambyeolcho",
+    "minran",
+    "joseon"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "gg_rail_1908",
+   "year": 1908,
+   "season": 2,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "grow",
+     "faction": "goguryeo",
+     "comm": 35
+    },
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 5
+    },
+    {
+     "type": "gold",
+     "faction": "goguryeo",
+     "add": -400
+    },
+    {
+     "type": "fact",
+     "name": "gg_rail"
+    }
+   ],
+   "chron": "부산에서 한성과 평양을 지나 요동까지 고구려 종단 철도가 이어지다.",
+   "script": "gg_rail_1908",
+   "needs": {
+    "holds": {
+     "goguryeo": [
+      "pyeongyang",
+      "hanseong",
+      "geumgwan"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gg_congress_1919",
+   "year": 1919,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 5
+    },
+    {
+     "type": "fact",
+     "name": "gg_congress"
+    }
+   ],
+   "chron": "큰 전쟁이 끝난 뒤, 나라를 잃은 여러 민족의 대표가 평양에 모여 자유를 선언하다.",
+   "script": "gg_congress_1919"
+  },
+  {
+   "id": "gg_eve_1944",
+   "year": 1944,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 3
+    }
+   ],
+   "chron": "고구려가 삼국을 하나로 묶은 긴 역사를 돌아보며 새 시대를 맞다.",
+   "script": "gg_eve_1944"
+  }
+ ],
+ "forks": [
+  {
+   "id": "gg_parliament_1898",
+   "year": 1898,
+   "season": 1,
+   "chooser": "goguryeo",
+   "title": "1898년, 광장에 모인 사람들",
+   "desc": "평양 대동문 앞에 상인과 농부, 학생이 날마다 모인다. 귀족 회의에 백성의 자리를 달라는 것이다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "백성이 뽑는 의회를 연다",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 12
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -300
+     }
+    ],
+    "facts": [
+     "gg_parliament"
+    ],
+    "chron": "고구려가 백성이 뽑는 의회를 열다. 임금과 의회가 함께 나라를 다스리다."
+   },
+   "alts": [
+    {
+     "label": "임금의 이름으로 개혁한다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 1200
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": -4
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 20
+      }
+     ],
+     "facts": [
+      "gg_crown_reform"
+     ],
+     "chron": "고구려의 임금이 의회를 미루고 스스로 개혁을 이끌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_between_1904",
+   "year": 1904,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "1904년, 두 제국 사이",
+   "desc": "북쪽에서는 러시아의 철도가 내려오고, 남쪽 바다에는 일본의 군함이 늘었다. 두 나라 모두 고구려의 항구를 빌리자고 한다.",
+   "ai_history_chance": 0.6,
+   "history": {
+    "label": "어느 쪽에도 항구를 내주지 않는다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -700
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "def": 35
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 6
+     }
+    ],
+    "facts": [
+     "gg_neutral_1904"
+    ],
+    "chron": "고구려가 무장 중립을 선언하고 러시아와 일본 모두에게 항구를 내주지 않다."
+   },
+   "alts": [
+    {
+     "label": "일본과 통상 조약을 맺는다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "wa",
+       "add": 40
+      },
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "russia",
+       "add": -30
+      },
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 900
+      }
+     ],
+     "facts": [
+      "gg_wa_trade"
+     ],
+     "chron": "고구려가 일본과 대등한 통상 조약을 맺다."
+    },
+    {
+     "label": "러시아와 철도를 잇는다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "russia",
+       "add": 40
+      },
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "wa",
+       "add": -30
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "comm": 50,
+       "cities": [
+        "harbin",
+        "changchun",
+        "sinseong",
+        "yodong",
+        "buyeo"
+       ]
+      }
+     ],
+     "facts": [
+      "gg_russia_rail"
+     ],
+     "chron": "고구려가 러시아의 철도와 부여의 철도를 잇다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "russia",
+     "wa"
+    ]
+   }
+  },
+  {
+   "id": "gg_school_1912",
+   "year": 1912,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "1912년, 어디에 돈을 쓸까",
+   "desc": "나라 살림에 여유가 생겼다. 군부는 새 군함을, 의원들은 마을마다 학교를 원한다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "마을마다 학교를 세운다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -800
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 8
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "agri": 15,
+      "comm": 25
+     }
+    ],
+    "facts": [
+     "gg_school"
+    ],
+    "chron": "고구려가 모든 아이를 학교에 보내는 법을 만들다."
+   },
+   "alts": [
+    {
+     "label": "새 군함과 무기 공장을 짓는다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -800
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 45,
+       "comm": 10
+      }
+     ],
+     "facts": [
+      "gg_army"
+     ],
+     "chron": "고구려가 군함과 무기 공장에 나라 살림을 쏟다."
+    }
+   ]
+  },
+  {
+   "id": "gg_quake_1923",
+   "year": 1923,
+   "season": 2,
+   "chooser": "goguryeo",
+   "title": "1923년, 바다 건너의 지진",
+   "desc": "도쿄와 요코하마가 큰 지진으로 무너졌다. 고구려에서 건너가 사는 상인과 학생도 많다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "구호선을 보내 모두를 돕는다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -600
+     },
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "wa",
+      "add": 40
+     },
+     {
+      "type": "calamity",
+      "faction": "wa",
+      "cities": [
+       "tokyo"
+      ],
+      "pop": 0.88
+     }
+    ],
+    "facts": [
+     "gg_rescue"
+    ],
+    "chron": "도쿄에 큰 지진이 나다. 고구려가 구호선을 보내다."
+   },
+   "alts": [
+    {
+     "label": "우리 백성부터 데려온다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -200
+      },
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "wa",
+       "add": 5
+      },
+      {
+       "type": "calamity",
+       "faction": "wa",
+       "cities": [
+        "tokyo"
+       ],
+       "pop": 0.85
+      }
+     ],
+     "facts": [
+      "gg_rescue_own"
+     ],
+     "chron": "도쿄에 큰 지진이 나다. 고구려가 배를 보내 제 백성을 데려오다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "wa"
+    ]
+   }
+  },
+  {
+   "id": "gg_slump_1930",
+   "year": 1930,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "1930년, 멈춘 공장",
+   "desc": "바다 건너에서 시작된 불황이 고구려에 닿았다. 요동의 공장이 문을 닫고 항구에 빈 배가 늘어선다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "나라가 길과 둑을 놓아 일자리를 만든다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -1200
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 8
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "agri": 25,
+      "comm": 20
+     }
+    ],
+    "facts": [
+     "gg_works"
+    ],
+    "chron": "고구려가 불황에 맞서 길과 둑을 놓는 큰 공사를 벌이다."
+   },
+   "alts": [
+    {
+     "label": "씀씀이를 줄이고 버틴다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 600
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": -10
+      }
+     ],
+     "facts": [
+      "gg_austerity"
+     ],
+     "chron": "고구려가 나라 씀씀이를 줄이며 불황을 견디다."
+    }
+   ]
+  },
+  {
+   "id": "gg_refuge_1937",
+   "year": 1937,
+   "season": 2,
+   "chooser": "goguryeo",
+   "title": "1937년, 국경의 피란민",
+   "desc": "중원에서 큰 전쟁이 일어났다. 산해관 길을 따라 피란민이 끝없이 올라온다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "국경을 열어 받아들인다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -800
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": -2
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "comm": 20,
+      "agri": 15
+     },
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "jurchen",
+      "add": 30
+     }
+    ],
+    "facts": [
+     "gg_refuge"
+    ],
+    "chron": "고구려가 국경을 열어 중원의 피란민을 받아들이다."
+   },
+   "alts": [
+    {
+     "label": "국경을 닫고 구호품만 보낸다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -200
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": 3
+      },
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "jurchen",
+       "add": -10
+      }
+     ],
+     "facts": [
+      "gg_border_shut"
+     ],
+     "chron": "고구려가 국경을 닫고 피란민에게 구호품만 보내다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "jurchen"
+    ]
+   }
+  }
+ ],
+ "scripts": [
+  {
+   "id": "intro_carry",
+   "title": "증기와 전신의 시대",
+   "art": "intro_gg_modern",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양 대동문 밖에 전신주가 섰다. 대동강에는 돛배와 증기선이 나란히 떠 있다."
+    },
+    {
+     "who": "narr",
+     "text": "실제 역사에서는 이때 대한제국이 서고, 끝내 나라를 빼앗겼습니다. 이 세계의 고구려는 요동과 한반도를 함께 쥔 채 제국들의 시대를 맞습니다. 어떤 나라로 남을지는 이제부터의 선택에 달렸습니다."
+    }
+   ]
+  },
+  {
+   "id": "gg_parliament_1898_result",
+   "title": "1898년, 광장에 모인 사람들",
+   "when": {
+    "facts": [
+     "gg_parliament"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "귀족 회의의 둥근 탁자 옆에 긴 의자 이백 개가 놓였다. 첫날 연단에 오른 이는 부산에서 온 백정의 아들이었다."
+    },
+    {
+     "who": "ruler:goguryeo",
+     "text": "내 조상은 다섯 부와 의논해 나라를 다스렸다. 이제 온 백성과 의논할 때가 되었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_parliament_1898_result",
+   "title": "1898년, 광장에 모인 사람들",
+   "when": {
+    "facts": [
+     "gg_crown_reform"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "광장은 조용히 흩어졌다. 임금은 그해에 우편과 전신, 새 군대를 한꺼번에 만들었다."
+    },
+    {
+     "who": "narr",
+     "text": "의회를 열라는 글은 해마다 봄이면 다시 올라왔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_between_1904_result",
+   "title": "1904년, 두 제국 사이",
+   "when": {
+    "facts": [
+     "gg_neutral_1904"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "고구려는 모든 항구의 등대를 끄고 포대에 불을 밝혔다. 두 나라의 함대는 서로를 보며 며칠을 서성이다 돌아갔다."
+    },
+    {
+     "who": "narr",
+     "text": "전쟁은 일어나지 않았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_between_1904_result",
+   "title": "1904년, 두 제국 사이",
+   "when": {
+    "facts": [
+     "gg_wa_trade"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "두 나라는 같은 높이의 의자에 앉아 이름을 적었다. 비사항의 부두가 두 배로 늘었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_between_1904_result",
+   "title": "1904년, 두 제국 사이",
+   "when": {
+    "facts": [
+     "gg_russia_rail"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "부여 벌판에서 두 나라의 선로가 만났다. 궤의 너비가 달라 짐은 모두 옮겨 실어야 했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_rail_1908",
+   "title": "1908년, 부산에서 요동까지",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "부산을 떠난 기관차가 이틀 만에 요동에 닿았다. 삼국의 군사가 석 달을 걷던 길이다."
+    },
+    {
+     "who": "narr",
+     "text": "역마다 이름을 새 글자로 적었다. 사람들은 그 글자를 읽으며 제 나라가 얼마나 긴지를 처음 알았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_school_1912_result",
+   "title": "1912년, 어디에 돈을 쓸까",
+   "when": {
+    "facts": [
+     "gg_school"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "옛 경당 터마다 학교가 섰다. 첫 수업에서 아이들은 제 이름을 쓰고, 그다음에 광개토왕비의 첫 줄을 읽었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_school_1912_result",
+   "title": "1912년, 어디에 돈을 쓸까",
+   "when": {
+    "facts": [
+     "gg_army"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "비사항에서 첫 군함이 미끄러져 내려왔다. 요동의 굴뚝에서는 밤낮없이 연기가 올랐다."
+    }
+   ]
+  },
+  {
+   "id": "gg_congress_1919",
+   "title": "1919년 봄, 평양에 모인 사람들",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "유럽의 큰 전쟁이 끝났다. 나라를 빼앗긴 여러 민족의 대표가 평양에 모였다. 강대국의 회의장에 들어가지 못한 이들이었다."
+    },
+    {
+     "who": "narr",
+     "text": "삼월의 첫날, 그들은 대동강 가에서 선언문을 읽었다. '모든 민족은 제 운명을 스스로 정한다.'"
+    },
+    {
+     "who": "narr",
+     "text": "이 세계의 고구려는 나라를 잃은 적이 없다. 그래서 잃은 이들의 말을 들어줄 수 있었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_quake_1923_result",
+   "title": "1923년, 바다 건너의 지진",
+   "when": {
+    "facts": [
+     "gg_rescue"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "비사와 부산에서 쌀과 의사를 실은 배 서른 척이 떠났다. 무너진 부두에서 두 나라 말이 뒤섞였다."
+    },
+    {
+     "who": "narr",
+     "text": "몇 해 뒤 도쿄의 새 공원에는 고구려 소나무가 심겼다."
+    }
+   ]
+  },
+  {
+   "id": "gg_quake_1923_result",
+   "title": "1923년, 바다 건너의 지진",
+   "when": {
+    "facts": [
+     "gg_rescue_own"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "배가 돌아왔을 때 갑판에는 고구려 사람만 있지 않았다. 선장은 셀 수가 없어 모두 태웠다고 보고했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_slump_1930_result",
+   "title": "1930년, 멈춘 공장",
+   "when": {
+    "facts": [
+     "gg_works"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "압록강에 둑이 서고 부여까지 길이 닦였다. 삽을 든 이들은 품삯보다 아침에 갈 곳이 생긴 것을 더 기뻐했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_slump_1930_result",
+   "title": "1930년, 멈춘 공장",
+   "when": {
+    "facts": [
+     "gg_austerity"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "나라 창고는 지켰다. 문 닫은 공장 앞에는 이른 아침부터 사람들이 서 있었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_refuge_1937_result",
+   "title": "1937년, 국경의 피란민",
+   "when": {
+    "facts": [
+     "gg_refuge"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요동의 학교와 절이 피란민의 숙소가 되었다. 그 가운데 있던 기술자와 의사들이 뒷날 고구려의 공장과 병원을 세웠다."
+    }
+   ]
+  },
+  {
+   "id": "gg_refuge_1937_result",
+   "title": "1937년, 국경의 피란민",
+   "when": {
+    "facts": [
+     "gg_border_shut"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "산해관 앞에 천막 마을이 생겼다. 고구려의 구호 수레는 아침마다 갔다가 빈 채로 돌아왔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_eve_1944",
+   "title": "1944년 겨울, 한 시대의 끝",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양 대동문 앞에 눈이 내린다. 활을 메고 이 문을 나선 사람도, 책을 안고 들어온 사람도 모두 지나간 사람이 되었다."
+    },
+    {
+     "who": "narr",
+     "text": "의회의 불은 늦도록 꺼지지 않는다. 새 헌장을 만들자는 이야기가 오간다.",
+     "when": {
+      "facts": [
+       "gg_parliament"
+      ]
+     }
+    },
+    {
+     "who": "narr",
+     "text": "궁궐의 불은 늦도록 꺼지지 않는다. 문밖에는 올해도 의회를 열라는 글이 쌓였다.",
+     "when": {
+      "no_facts": [
+       "gg_parliament"
+      ]
+     }
+    },
+    {
+     "who": "narr",
+     "text": "이제 나라를 움직이는 것은 성벽이 아니라 공장과 가게다. 대륙의 하늘은 아직 어둡지만, 사람들은 다음 봄에 무엇을 팔지를 이야기한다."
+    }
+   ]
+  }
+ ]
+}

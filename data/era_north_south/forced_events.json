@@ -4,6 +4,11 @@
    "id": "dynasty_tang_705",
    "year": 705,
    "season": 0,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "당",
@@ -17,11 +22,21 @@
    "id": "anshi_755",
    "year": 755,
    "season": 3,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "story",
    "script": "anshi_755"
   },
   {
    "id": "jangan_822",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "spawn_faction",
    "check": "every_spring",
    "faction": "jangan",
@@ -50,6 +65,11 @@
    "id": "cheonghae_828",
    "year": 828,
    "season": 2,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "story",
    "script": "cheonghae_828",
    "requires_facts": [
@@ -61,6 +81,11 @@
    "id": "famine_821",
    "year": 821,
    "season": 0,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "calamity",
    "faction": "silla",
    "loyalty": -12,
@@ -76,6 +101,11 @@
    "id": "famine_832",
    "year": 832,
    "season": 1,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "calamity",
    "faction": "silla",
    "loyalty": -10,
@@ -92,6 +122,11 @@
    "id": "plague_833",
    "year": 833,
    "season": 3,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "calamity",
    "faction": "silla",
    "loyalty": -8,
@@ -106,6 +141,11 @@
    "id": "wonjong_889",
    "year": 889,
    "season": 1,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "story",
    "script": "wonjong_889",
    "requires_facts": [
@@ -117,6 +157,11 @@
    "id": "bandits_896",
    "year": 896,
    "season": 1,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "calamity",
    "faction": "silla",
    "loyalty": -12,
@@ -130,6 +175,11 @@
   },
   {
    "id": "hubaekje_892",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "spawn_faction",
    "check": "every_spring",
    "faction": "hubaekje",
@@ -172,6 +222,12 @@
   },
   {
    "id": "taebong_901",
+   "needs": {
+    "alive_any": [
+     "silla",
+     "hubaekje"
+    ]
+   },
    "type": "spawn_faction",
    "check": "every_spring",
    "faction": "taebong",
@@ -217,6 +273,11 @@
    "id": "dynasty_liang_907",
    "year": 907,
    "season": 1,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "후량",
@@ -230,6 +291,11 @@
    "id": "liaodong_907",
    "year": 907,
    "season": 2,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "calamity",
    "faction": "china",
    "cities": [
@@ -251,6 +317,11 @@
    "id": "taebong_911",
    "year": 911,
    "season": 0,
+   "needs": {
+    "alive": [
+     "taebong"
+    ]
+   },
    "type": "rename_faction",
    "faction": "taebong",
    "name": "태봉",
@@ -262,6 +333,11 @@
    "id": "liao_916",
    "year": 916,
    "season": 0,
+   "needs": {
+    "alive": [
+     "khitan"
+    ]
+   },
    "type": "rename_faction",
    "faction": "khitan",
    "name": "요",
@@ -274,6 +350,11 @@
    "id": "goryeo_918",
    "year": 918,
    "season": 2,
+   "needs": {
+    "alive": [
+     "taebong"
+    ]
+   },
    "type": "rename_faction",
    "faction": "taebong",
    "name": "고려",
@@ -291,6 +372,11 @@
    "id": "dynasty_later_tang_923",
    "year": 923,
    "season": 2,
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
    "type": "rename_faction",
    "faction": "china",
    "name": "후당",
@@ -303,6 +389,12 @@
    "id": "khitan_926",
    "year": 925,
    "season": 3,
+   "needs": {
+    "alive": [
+     "khitan",
+     "balhae"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "khitan",
@@ -323,6 +415,11 @@
    "id": "silla_annex_935",
    "year": 935,
    "season": 3,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
    "type": "annex",
    "faction": "silla",
    "to": "taebong",

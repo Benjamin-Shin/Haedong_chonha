@@ -4,6 +4,11 @@
    "id": "hanyang_1394",
    "year": 1394,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -19,6 +24,11 @@
    "id": "second_prince_1400",
    "year": 1400,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -36,6 +46,11 @@
    "id": "sejong_1418",
    "year": 1418,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -53,6 +68,12 @@
    "id": "tsushima_1419",
    "year": 1419,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "joseon",
@@ -72,6 +93,12 @@
    "id": "sagun_1433",
    "year": 1433,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon",
+     "jurchen"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -88,6 +115,11 @@
    "id": "hunmin_1446",
    "year": 1446,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "hunmin_1446"
   },
@@ -95,6 +127,11 @@
    "id": "sejo_1455",
    "year": 1455,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -112,6 +149,11 @@
    "id": "isiae_1467",
    "year": 1467,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -135,6 +177,11 @@
    "id": "isiae_1467s",
    "year": 1467,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -156,6 +203,11 @@
    "id": "muo_1498",
    "year": 1498,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "muo_1498"
   },
@@ -163,6 +215,11 @@
    "id": "jungjong_1506",
    "year": 1506,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -180,6 +237,11 @@
    "id": "eulmyo_1555",
    "year": 1555,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "calamity",
    "faction": "joseon",
    "chron": "을묘왜변. 왜구가 전라도 달량포에 쳐들어오다.",
@@ -195,6 +257,11 @@
    "id": "nobunaga_1568",
    "year": 1568,
    "season": 2,
+   "needs": {
+    "alive": [
+     "wa"
+    ]
+   },
    "type": "rename_faction",
    "faction": "wa",
    "name": "일본",
@@ -208,6 +275,11 @@
    "id": "hideyoshi_1582",
    "year": 1582,
    "season": 2,
+   "needs": {
+    "alive": [
+     "wa"
+    ]
+   },
    "type": "rename_faction",
    "faction": "wa",
    "name": "일본",
@@ -219,6 +291,11 @@
    "id": "bungdang_1575",
    "year": 1575,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "bungdang_1575"
   },
@@ -226,6 +303,12 @@
    "id": "imjin_1592",
    "year": 1592,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "wa",
@@ -247,6 +330,12 @@
    "id": "ming_aid_1593",
    "year": 1593,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon",
+     "ming"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -270,6 +359,12 @@
    "id": "jeongyu_1597",
    "year": 1597,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "wa",
@@ -290,6 +385,12 @@
    "id": "chilcheon_1597",
    "year": 1597,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -305,12 +406,18 @@
      "mult": 1.2
     }
    ],
-   "chron": "원균의 조선 수군이 칠천량에서 무너지다."
+   "chron": "원균의 조선 수군이 칠천량에서 무너지다.",
+   "requires_phase": "jeongyu_1597"
   },
   {
    "id": "ieyasu_1603",
    "year": 1603,
    "season": 0,
+   "needs": {
+    "alive": [
+     "wa"
+    ]
+   },
    "type": "rename_faction",
    "faction": "wa",
    "name": "일본",
@@ -325,6 +432,12 @@
    "id": "tongsinsa_1607",
    "year": 1607,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "story",
    "script": "tongsinsa_1607"
   },
@@ -332,6 +445,11 @@
    "id": "houjin_1616",
    "year": 1616,
    "season": 0,
+   "needs": {
+    "alive": [
+     "jurchen"
+    ]
+   },
    "type": "rename_faction",
    "faction": "jurchen",
    "name": "후금",
@@ -344,6 +462,12 @@
    "id": "liaodong_1621",
    "year": 1621,
    "season": 1,
+   "needs": {
+    "alive": [
+     "ming",
+     "jurchen"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -383,6 +507,11 @@
    "id": "injo_1623",
    "year": 1623,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -398,6 +527,11 @@
    "id": "igwal_1624",
    "year": 1624,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -420,6 +554,11 @@
    "id": "igwal_1624s",
    "year": 1624,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -441,6 +580,12 @@
    "id": "jeongmyo_1627",
    "year": 1627,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon",
+     "jurchen"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "jurchen",
@@ -460,6 +605,12 @@
    "id": "chahar_1635",
    "year": 1635,
    "season": 0,
+   "needs": {
+    "alive": [
+     "jurchen",
+     "mongol"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -475,6 +626,11 @@
    "id": "qing_1636",
    "year": 1636,
    "season": 1,
+   "needs": {
+    "alive": [
+     "jurchen"
+    ]
+   },
    "type": "rename_faction",
    "faction": "jurchen",
    "name": "청",
@@ -486,6 +642,12 @@
    "id": "byeongja_1636",
    "year": 1636,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon",
+     "jurchen"
+    ]
+   },
    "type": "special_phase",
    "phase": "invasion",
    "attacker": "jurchen",
@@ -506,6 +668,11 @@
    "id": "beijing_1644",
    "year": 1644,
    "season": 1,
+   "needs": {
+    "alive": [
+     "ming"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -527,6 +694,11 @@
    "id": "qing_enter_1644",
    "year": 1644,
    "season": 2,
+   "needs": {
+    "alive": [
+     "ming"
+    ]
+   },
    "type": "annex",
    "faction": "ming",
    "to": "jurchen",
@@ -537,6 +709,13 @@
    "id": "capital_qing_1645",
    "year": 1645,
    "season": 0,
+   "needs": {
+    "holds": {
+     "jurchen": [
+      "youju"
+     ]
+    }
+   },
    "type": "effects",
    "effects": [
     {
@@ -551,6 +730,12 @@
    "id": "naseon_1654",
    "year": 1654,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon",
+     "jurchen"
+    ]
+   },
    "type": "story",
    "script": "naseon_1654"
   },
@@ -558,6 +743,11 @@
    "id": "hwanguk_1689",
    "year": 1689,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "hwanguk_1689"
   },
@@ -565,6 +755,11 @@
    "id": "lee_injwa_1728",
    "year": 1728,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -587,6 +782,11 @@
    "id": "lee_injwa_1728s",
    "year": 1728,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -608,6 +808,11 @@
    "id": "hwaseong_1796",
    "year": 1796,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "hwaseong_1796"
   },
@@ -615,6 +820,11 @@
    "id": "sinyu_1801",
    "year": 1801,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "sinyu_1801"
   },
@@ -622,6 +832,11 @@
    "id": "jeongju_1812",
    "year": 1812,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -646,6 +861,11 @@
    "id": "imsul_1862",
    "year": 1862,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "calamity",
    "faction": "joseon",
    "chron": "임술농민봉기. 진주에서 시작된 농민 봉기가 삼남 70여 고을로 번지다.",
@@ -664,6 +884,11 @@
    "id": "byeongin_1866",
    "year": 1866,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "calamity",
    "faction": "joseon",
    "chron": "병인양요. 프랑스 함대가 강화도를 점령했다가 정족산성에서 지고 물러가다. 외규장각 의궤를 빼앗기다.",
@@ -678,6 +903,11 @@
    "id": "meiji_1868",
    "year": 1868,
    "season": 0,
+   "needs": {
+    "alive": [
+     "wa"
+    ]
+   },
    "type": "rename_faction",
    "faction": "wa",
    "name": "일본",
@@ -691,6 +921,11 @@
    "id": "sinmi_1871",
    "year": 1871,
    "season": 1,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "calamity",
    "faction": "joseon",
    "chron": "신미양요. 미국 함대가 강화도 광성보를 함락했다가 물러가다.",
@@ -703,6 +938,12 @@
    "id": "ganghwa_1876",
    "year": 1876,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -728,6 +969,11 @@
    "id": "imo_1882",
    "year": 1882,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "story",
    "script": "imo_1882"
   },
@@ -735,6 +981,13 @@
    "id": "sino_japan_1894",
    "year": 1894,
    "season": 2,
+   "needs": {
+    "alive": [
+     "joseon",
+     "jurchen",
+     "wa"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -755,6 +1008,11 @@
    "id": "ugeumchi_1894",
    "year": 1894,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -780,6 +1038,12 @@
    "id": "eulmi_1895",
    "year": 1895,
    "season": 3,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "effects",
    "effects": [
     {
@@ -797,6 +1061,12 @@
    "id": "agwan_1896",
    "year": 1896,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
    "type": "story",
    "script": "agwan_1896"
   },
@@ -804,6 +1074,11 @@
    "id": "korean_empire_1897",
    "year": 1897,
    "season": 0,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
    "type": "rename_faction",
    "faction": "joseon",
    "name": "대한제국",

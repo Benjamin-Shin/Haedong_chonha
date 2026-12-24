@@ -34,6 +34,7 @@
 | `start_year`, `end_year` | 시작·끝 해. 끝 해 봄이 되면 시대 결산을 띄운다 |
 | `next_era` | 다음 시대 id |
 | `unify_label`, `goal_text` | 통일의 이름과 목표 설명 (`map.json`의 `peninsula`가 통일 대상 성) |
+| `worlds` | 가상 세계 자료 파일 목록 (docs/worlds.md). 그 세계일 때만 일어나는 지어낸 사건 |
 | `carryover.faction_map` | 앞 시대 세력 id → 이 시대 세력 id |
 | `rules` | 시대만의 규칙. 아래 참고 |
 

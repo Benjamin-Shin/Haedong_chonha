@@ -2229,6 +2229,8 @@ func _on_end_turn() -> void:
 		await _show_battle(res)
 	busy = false
 	await _after_events()
+	if gone_modern():
+		return
 	Game.save_game()
 	_refresh()
 
@@ -2245,7 +2247,11 @@ func _after_events() -> void:
 			opts.append(a["label"])
 		var head = "역사의 분기점 · %d년" % int(fk["year"])
 		var body = "실제 역사에서는 이렇게 흘러갔습니다: %s.\n어느 길을 가시겠습니까?" % fk["history"]["label"]
-		if fk.has("person"):
+		if fk.get("fiction", false):
+			opts[0] = fk["history"]["label"]
+			head = "가상 역사의 갈림길 · %d년" % int(fk["year"])
+			body = "%s\n\n지어낸 역사이므로 정해진 답이 없습니다. 어느 길을 가시겠습니까?" % Game.fill_text(fk["desc"], {})
+		elif fk.has("person"):
 			var who: Dictionary = Game.people.get(Game.life_person(fk), {})
 			head = "%s · %d년 · %s" % [fk["title"], int(fk["year"]), who.get("name", "")]
 			body = "%s\n\n실제 역사에서는: %s.\n어느 길을 가시겠습니까?" % [fk["desc"], fk["history"]["label"]]
@@ -2267,6 +2273,8 @@ func _after_events() -> void:
 	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
 		Game.fired["_era_prompt_" + Game.era_end] = true
 		await _era_end_dialog()
+		if gone_modern():
+			return
 	if Game.over:
 		if Game.over_reason == "line":
 			await _message("대가 끊겼다", "%s, %s의 이야기가 여기서 끝납니다. 뒤를 이을 사람이 남지 않았습니다.\n이어 온 해 %d년, 가장 컸던 가문 위세 %d." % [Game.date_str(),
@@ -2275,6 +2283,11 @@ func _after_events() -> void:
 			await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
 		_show_title()
 	_refresh()
+
+
+## 근대의 판을 마치고 현대의 기업 화면으로 넘어갔는가. 이때 GameData는 이미 현대를 읽고 있어 나라 화면을 그리거나 저장하면 안 된다
+func gone_modern() -> bool:
+	return GameData.era_id != Game.era_id
 
 
 ## 왕의 부름: 까닭을 알아보면 같은 창을 다시 띄우고, 답하면 결과를 보여 준다. 창을 닫으면 사양한 것으로 본다.
@@ -2316,8 +2329,8 @@ func _era_end_dialog() -> void:
 	var text = "%s\n\n판도: %s\n실제 역사와 갈라진 순간: %d번" % [head, ", ".join(board), forks]
 	var nxt: Dictionary = GameData.era_def(GameData.era.get("next_era", ""))
 	if Game.can_advance():
-		text += "\n\n지금의 판도와 살아 있는 인물을 그대로 안고 %s(%s)로 넘어갈 수 있습니다." % [nxt["name"], nxt["years"]]
-		var i = await _choose("시대 결산 · %s" % era_name, text, ["%s로 넘어간다" % nxt["name"], "이 시대를 계속한다"])
+		text += "\n\n지금의 판도와 살아 있는 인물을 그대로 안고 %s(%s)로 넘어갈 수 있습니다." % [Game.next_era_name(), nxt["years"]]
+		var i = await _choose("시대 결산 · %s" % era_name, text, ["%s로 넘어간다" % Game.next_era_name(), "이 시대를 계속한다"])
 		if i == 0:
 			Game.advance_era()
 			Sfx.play("unify")
@@ -2327,7 +2340,11 @@ func _era_end_dialog() -> void:
 			await _show_posting()
 	else:
 		if nxt.get("kind", "") == "corp":
-			text += "\n\n다음 시대(%s)는 나라가 아니라 기업 가문의 이야기입니다. 시작 화면에서 새로 시작할 수 있고, 이 시대를 계속 이어 갈 수도 있습니다." % nxt["name"]
+			text += "\n\n다음 시대(%s)는 나라가 아니라 기업 가문의 이야기입니다. %s" % [nxt["name"], Legacy.describe(Legacy.of(Game))]
+			if await _choose("시대 결산 · %s" % era_name, text, ["%s로 넘어간다" % nxt["name"], "이 시대를 계속한다"]) == 0 and await CorpScreen.inherit(self):
+				return
+			_refresh()
+			return
 		elif not nxt.is_empty():
 			text += "\n\n다음 시대(%s)는 아직 준비 중입니다. 이 시대를 계속 이어 갈 수 있습니다." % nxt["name"]
 		await _message("시대 결산 · %s" % era_name, text)
@@ -2493,7 +2510,7 @@ func _story_dialog(st: Dictionary) -> void:
 	for l in st["lines"]:
 		Game.meet(l.get("who", ""), "사건 「%s」" % st["title"])
 	var d = AcceptDialog.new()
-	d.title = "%s · %s" % [st["date"], st["title"]]
+	d.title = "%s%s · %s" % ["가상 역사 · " if st.get("fiction", false) else "", st["date"], st["title"]]
 	d.min_size = Vector2i(820, 320)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
@@ -2697,13 +2714,13 @@ func _on_chronicle() -> void:
 	var t = ""
 	for i in range(Game.chron.size() - 1, -1, -1):
 		var e: Dictionary = Game.chron[i]
-		var c = {"fork": "f0a48f", "turn": "e8b64a", "lost": "a9b8c8"}.get(e["k"], "f1e8d8")
+		var c = {"fork": "f0a48f", "turn": "e8b64a", "lost": "a9b8c8", "fiction": "c7a6e0"}.get(e["k"], "f1e8d8")
 		# 한 사건이 여러 줄을 남기면 마지막 줄에만 역사 배경을 단다
 		var link := ""
 		if GameData.backgrounds.has(e.get("bg", "")) and (i == Game.chron.size() - 1 or Game.chron[i + 1].get("bg", "") != e["bg"]):
 			link = "  [url=%s|%s][color=#9fc5d8]역사 배경[/color][/url]" % [e["bg"], "none" if e["k"] in ["fork", "lost"] else ""]
 		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]%s\n" % [e["d"], c, e["t"], link]
-	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점입니다.[/color]\n\n" + t)
+	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점, 보랏빛 줄은 이 세계에서만 있는 가상 역사입니다.[/color]\n\n" + t)
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(620, 480)
 	var d = _dialog("연표 · 내가 쓴 역사", r)

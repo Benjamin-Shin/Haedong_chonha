@@ -60,10 +60,28 @@ static func title_cards(h: Node, grid: GridContainer) -> void:
 		grid.add_child(lb)
 
 
-## 창업하기: 회사 이름, 창업주, 도시
-static func found(h: Node, o: Dictionary) -> void:
-	if not await h._pick_options():
-		return
+## 근대에서 현대로 넘어가기: 세계와 가문을 안고 출신을 고른 뒤 창업한다. 그만두면 false (근대의 판은 저장에서 되살린다)
+static func inherit(h: Node) -> bool:
+	var past := Legacy.of(Game)
+	var orgs := Corp.origins()
+	var i: int = await h._choose("현대로 · 1953년", Legacy.describe(past) + "\n\n창업주는 어떤 일을 하던 사람입니까?", orgs.map(func(o): return "%s · %s" % [o["name"], o["desc"]]) + ["그만둔다"])
+	if i < 0 or i >= orgs.size():
+		return false
+	Game.save_game()
+	h.sel_era = "contemporary"
+	if await found(h, orgs[i], past):
+		return true
+	h.sel_era = Game.era_id
+	Game.load_game()
+	return false
+
+
+## 창업하기: 회사 이름, 창업주, 도시. past는 근대에서 이어 온 유산(Legacy.of). 문을 열었으면 true
+static func found(h: Node, o: Dictionary, past: Dictionary = {}) -> bool:
+	if not past.is_empty():
+		GameData.variant = past["variant"]
+	elif not await h._pick_options():
+		return false
 	var era := era_of(h)
 	var future := era == "future"
 	Corp.use_world(GameData.variant, era)
@@ -89,7 +107,12 @@ static func found(h: Node, o: Dictionary) -> void:
 	var sur := OptionButton.new()
 	for s in Corp.SURNAMES:
 		sur.add_item(s + "씨")
-	sur.select(Corp.SURNAMES.find("한"))
+	var surs: Array = Corp.SURNAMES.duplicate()
+	var kin: String = past.get("surname", "")
+	if kin != "" and not kin in surs:
+		surs.append(kin)
+		sur.add_item(kin + "씨")
+	sur.select(surs.find(kin if kin != "" else "한"))
 	row.call("성씨", sur)
 	var given := LineEdit.new()
 	given.text = "길수"
@@ -115,15 +138,18 @@ static func found(h: Node, o: Dictionary) -> void:
 	v.add_child(box)
 	if not await h._wait(h._dialog("%d년, 창업" % g.start_year, v, "문을 연다", "취소")):
 		Corp.use_world("", era)
-		return
-	var who := {"name": nm.text.strip_edges() if nm.text.strip_edges() != "" else "새벽상회", "surname": Corp.SURNAMES[sur.selected],
+		return false
+	var who := {"name": nm.text.strip_edges() if nm.text.strip_edges() != "" else "새벽상회", "surname": surs[sur.selected],
 		"given": given.text.strip_edges() if given.text.strip_edges() != "" else "길수", "sex": "f" if sex.selected == 1 else "m", "origin": o["id"], "city": cs[city.selected]}
+	if not past.is_empty():
+		who["legacy"] = past
 	if future:
 		g = Corp.new()
 		g.new_future(who)
 	else:
 		g.new_game(who)
 	CorpScreen.open(h, g)
+	return true
 
 
 static func open(h: Node, g: Corp) -> CorpScreen:
