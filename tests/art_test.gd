@@ -20,7 +20,7 @@ func _run() -> void:
 		var f: String = e["file"]
 		if not f.begins_with("events/"):
 			continue
-		var t: Texture2D = Art.tex(f)
+		var t: Texture2D = Art.tex(f.get_basename())
 		_check(t != null, "삽화가 열리지 않는다 " + f)
 		if t != null:
 			_check(absf(t.get_size().aspect() - 2.4) < 0.05, "삽화 비율이 12:5가 아니다 " + f)
@@ -32,7 +32,7 @@ func _run() -> void:
 		for p in GameData.people:
 			seen[p["id"]] = true
 		if era in ["four_kingdoms", "north_south", "goryeo"]:
-			var own: bool = GameData.portrait_path("t02", "m") == "res://assets/portraits/t02.png"
+			var own: bool = GameData.portrait_path("t02", "m") == "res://assets/portraits/t02.webp"
 			_check(own == (era != "four_kingdoms"), "왕건의 얼굴이 시대에 맞지 않는다 " + era)
 			var yu: bool = GameData.portrait_path("t08", "m").ends_with("t08_ns.webp")
 			_check(yu == (era != "four_kingdoms"), "유금필의 얼굴이 시대에 맞지 않는다 " + era)
@@ -45,15 +45,18 @@ func _run() -> void:
 		var looks: Array = GameData.map["cities"].filter(func(c): return c.has("look"))
 		_check(looks.size() == GameData.map["cities"].size(), "look이 없는 도시가 있다 " + era)
 		for c in looks:
-			_check(Art.tex("map/castle_%s.webp" % c["look"]) != null, "지도 표시 그림이 없다 " + c["id"])
+			_check(Art.tex("map/castle_%s" % c["look"]) != null, "지도 표시 그림이 없다 " + c["id"])
 	for f in ["village", "ferry", "pass", "town_1", "town_2", "town_3", "town_4", "town_5", "plant", "plant_site", "branch"]:
-		_check(Art.tex("map/%s.webp" % f) != null, "지도 표시 그림이 없다 " + f)
+		_check(Art.tex("map/%s" % f) != null, "지도 표시 그림이 없다 " + f)
+
+	# 확장자를 적어도 같은 그림을 찾는다
+	_check(Art.tex("ui/frame.webp") != null and Art.tex("ui/frame.webp") == Art.tex("ui/frame"), "확장자를 적으면 그림을 못 찾는다")
 
 	# 나라 이름이 바뀌면 문장도 바뀐다
 	Game.new_game("goryeo", "goryeo")
 	for pair in [["송", "china_song"], ["명", "china_ming"], ["청", "china_qing"]]:
 		Game.facs["china"]["name"] = pair[0]
-		_check(Art.emblem("china") == Art.tex("emblems/%s.png" % pair[1]), "문장이 다르다 " + pair[0])
+		_check(Art.emblem("china") == Art.tex("emblems/%s" % pair[1]), "문장이 다르다 " + pair[0])
 
 	# 성이 짓밟힌 결말은 삽화를 보여 준다
 	Game.stories.clear()
@@ -66,10 +69,10 @@ func _run() -> void:
 	for f in ["corp_intro", "zhou_unify_577"]:
 		_check(Art.event(f) != null, "삽화가 없다 " + f)
 	Game.new_game("joseon", "modern")
-	_check(Art.emblem("joseon") == Art.tex("emblems/joseon_empire.png"), "대한제국 문장이 다르다")
+	_check(Art.emblem("joseon") == Art.tex("emblems/joseon_empire"), "대한제국 문장이 다르다")
 	_check(Game.stories.is_empty() or "intro_modern" in Game.stories[0]["art"], "근대의 첫 장면이 다르다")
 	Game.new_game("joseon", "joseon")
-	_check(Art.emblem("joseon") == Art.tex("emblems/joseon.png"), "조선 문장이 다르다")
+	_check(Art.emblem("joseon") == Art.tex("emblems/joseon"), "조선 문장이 다르다")
 
 	# 단추 아이콘: 묶음마다 아홉 개, 주인공의 할 일과 성 안 명령에 모두 그림이 있다
 	for sheet in Art.SHEETS:

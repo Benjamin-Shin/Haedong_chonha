@@ -431,7 +431,7 @@ func _city_art(id: String) -> Texture2D:
 
 func _mark(name: String) -> Texture2D:
 	if not _marks.has(name):
-		var t := Art.tex("map/%s.webp" % name)
+		var t := Art.tex("map/%s" % name)
 		var img: Image = t.get_image() if t != null else null
 		if img != null and not img.is_empty():
 			if img.is_compressed():
