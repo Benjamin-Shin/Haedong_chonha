@@ -39,6 +39,16 @@ func _run() -> void:
 	for e in GameData.portraits["entries"]:
 		_check(seen.has(e["person"]), "초상화의 인물이 없다 " + e["person"])
 
+	# 지도 표시: look을 적은 시대는 모든 도시에 그림이 있어야 한다 (섞이면 기호와 그림이 한 지도에 나온다)
+	for era in ["four_kingdoms", "north_south", "goryeo", "joseon", "modern"]:
+		GameData.load_era(era)
+		var looks: Array = GameData.map["cities"].filter(func(c): return c.has("look"))
+		_check(looks.is_empty() or looks.size() == GameData.map["cities"].size(), "look이 없는 도시가 있다 " + era)
+		for c in looks:
+			_check(Art.tex("map/castle_%s.webp" % c["look"]) != null, "지도 표시 그림이 없다 " + c["id"])
+	for f in ["village", "ferry", "pass", "capital_korea", "capital_china"]:
+		_check(Art.tex("map/%s.webp" % f) != null, "지도 표시 그림이 없다 " + f)
+
 	# 나라 이름이 바뀌면 문장도 바뀐다
 	Game.new_game("goryeo", "goryeo")
 	for pair in [["송", "china_song"], ["명", "china_ming"], ["청", "china_qing"]]:

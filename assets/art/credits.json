@@ -864,6 +864,78 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "단추 아이콘 3×3: 현대 기업 화면"
+    },
+    {
+      "file": "map/capital_korea.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 한국의 도읍"
+    },
+    {
+      "file": "map/castle_korea.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 한국의 성"
+    },
+    {
+      "file": "map/village.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 마을(군락)"
+    },
+    {
+      "file": "map/capital_china.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 중국의 도읍"
+    },
+    {
+      "file": "map/castle_china.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 중국의 성"
+    },
+    {
+      "file": "map/castle_japan.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 고대 일본 우두머리의 거처"
+    },
+    {
+      "file": "map/castle_steppe.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 초원의 천막촌"
+    },
+    {
+      "file": "map/ferry.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 나루"
+    },
+    {
+      "file": "map/pass.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 고갯길"
     }
   ],
   "assets": [
