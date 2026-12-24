@@ -23,7 +23,7 @@ var spots: Dictionary = {}       # 길잡이가 가리킬 단추와 칸 {이름:
 
 const LOAD_HIGH := 0.9           # 가동이 이 위면 물건이 모자란다
 const LOAD_LOW := 0.7            # 이 아래면 설비가 논다
-const STAT_TIP := "경영: 맡은 사업의 이익률\n추진: 지금은 게임에 영향을 주지 않는다\n안목: 품질과 외국 기술\n협상: 인수, 뒷길 인가, 영향력\n인망: 노사와 광고 효과"
+const STAT_TIP := "경영: 맡은 사업의 이익률\n추진: 공장 짓는 값을 깎는다\n안목: 품질과 외국 기술\n협상: 인수, 뒷길 인가, 영향력\n인망: 노사와 광고 효과"
 
 
 # ───────────── 시작 화면에서 부르는 것 ─────────────
@@ -450,15 +450,15 @@ func _on_build(city: String) -> void:
 			full = " · 지금 가동 %s" % _pct(f["sales"].get(id, 0.0) / c.cap(f, id))
 		var e := c.estate(city, id)
 		ids.append(id)
-		labels.append("%s · 한 단위 %s%s%s\n%s" % [c.iname(id), Corp.money(c.unit_cost(id, city)), " · " + e if e != "" else "", full, d["desc"] if why == "" else "[%s 열 수 있음]" % why])
-	var i: int = await host._pick_list("%s에 짓기" % c.city_def(city)["name"], "쓸 수 있는 돈 %s (자금 %s + 대출). 한 단위는 전국 시장의 %d%%를 만들 수 있습니다." % [Corp.money(c.means(f)), Corp.money(f["cash"]), roundi(Corp.UNIT * 100)], labels)
+		labels.append("%s · 한 단위 %s%s%s\n%s" % [c.iname(id), Corp.money(c.unit_cost(id, city, f)), " · " + e if e != "" else "", full, d["desc"] if why == "" else "[%s 열 수 있음]" % why])
+	var i: int = await host._pick_list("%s에 짓기" % c.city_def(city)["name"], "쓸 수 있는 돈 %s (자금 %s + 대출). 한 단위는 전국 시장의 %d%%를 만들 수 있습니다.%s" % [Corp.money(c.means(f)), Corp.money(f["cash"]), roundi(Corp.UNIT * 100), " 회장의 추진으로 %.1f%% 싸게 짓습니다." % (c.drive_cut(f) * 100) if c.drive_cut(f) > 0 else ""], labels)
 	if i < 0:
 		return
 	var id: String = ids[i]
 	if c.build_block(f, city, id) != "":
 		_done(c.act_build(city, id, 1))
 		return
-	var cost := c.unit_cost(id, city)
+	var cost := c.unit_cost(id, city, f)
 	var most := clampi(int(c.means(f) / cost), 1, 6)
 	var s: Array = host._slider(1, most, 1, 1, func(v): return "%d단위 · %s%s" % [v, Corp.money(cost * v), "" if cost * v <= f["cash"] else " (빚 %s)" % Corp.money(cost * v - f["cash"])])
 	if await host._wait(host._dialog("%s · %s" % [c.city_def(city)["name"], c.iname(id)], s[0], "짓는다", "취소")):

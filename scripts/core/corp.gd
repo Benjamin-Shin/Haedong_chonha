@@ -151,8 +151,13 @@ func demand(id: String) -> float:
 func unit(id: String) -> float:
 	return at(ind(id)["demand"], now()) * UNIT
 
-func unit_cost(id: String, city: String = "") -> float:
-	return unit(id) * float(ind(id)["k"]) * (0.85 if estate(city, id) != "" else 1.0)
+## f를 주면 그 회장의 추진만큼 깎은 값
+func unit_cost(id: String, city: String = "", f: Dictionary = {}) -> float:
+	return unit(id) * float(ind(id)["k"]) * (0.85 if estate(city, id) != "" else 1.0) * (1.0 - (drive_cut(f) if not f.is_empty() else 0.0))
+
+## 회장의 추진이 깎아 주는 공장 값의 비율: 50을 넘는 3마다 1%, 많아야 15%
+func drive_cut(f: Dictionary) -> float:
+	return clampf((chair_stat(f, 1) - 50) / 300.0, 0.0, 0.15)
 
 ## 이 도시가 이 업종을 밀어주는 단지면 단지 이름
 func estate(city: String, id: String) -> String:
@@ -568,7 +573,7 @@ func act_build(city: String, id: String, n: int) -> Dictionary:
 		return _r(false, "이번 계절의 결재를 다 썼다.")
 	if why != "":
 		return _r(false, "%s 열 수 있다." % why)
-	var cost := unit_cost(id, city) * n
+	var cost := unit_cost(id, city, f) * n
 	if cost > means(f):
 		return _r(false, "돈이 모자란다. 필요한 돈 %s, 쓸 수 있는 돈 %s." % [money(cost), money(means(f))])
 	_spend_ap()
@@ -579,7 +584,7 @@ func act_build(city: String, id: String, n: int) -> Dictionary:
 	return _r(true, "%s에 %s 설비를 짓는다 (%s). 두 계절 뒤에 돌아간다." % [city_def(city)["name"], iname(id), money(cost)])
 
 func _build(f: Dictionary, city: String, id: String, n: int) -> void:
-	_pay(f, unit_cost(id, city) * n)
+	_pay(f, unit_cost(id, city, f) * n)
 	f["plants"].append({"city": city, "ind": id, "cap": unit(id) * n, "at": t + 2})
 	if not f["rel"].has(id):
 		f["rel"][id] = 0.55 + (chair_stat(f, 2) - 60) / 200.0
@@ -1615,11 +1620,11 @@ func _ai(f: Dictionary) -> void:
 		elif not id in ai["likes"] and rng.randf() > 0.004:
 			continue
 		var v: float = (margin(f, id) * full - FIXED) / float(d["k"]) * (1.4 if id in ai["likes"] else 1.0) * rng.randf_range(0.7, 1.3)
-		if v > best_v and unit_cost(id) < room:
+		if v > best_v and unit_cost(id, "", f) < room:
 			best = id
 			best_v = v
 	if best != "" and best_v > rate() / 8.0:
-		_build(f, _ai_city(f, best), best, clampi(int(room / unit_cost(best) / 2.0), 1, 2))
+		_build(f, _ai_city(f, best), best, clampi(int(room / unit_cost(best, "", f) / 2.0), 1, 2))
 	if rng.randf() < 0.02:
 		_ai_war(f)
 
