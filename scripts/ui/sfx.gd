@@ -263,7 +263,7 @@ func _volume_row(title: String, target: Node) -> HBoxContainer:
 
 
 ## 소리 설정 창의 내용: 효과음과 배경 음악 음량, 지금 나오는 곡, 소리마다 듣기 단추.
-func settings_panel() -> Control:
+func settings_panel(list_h: float = 350.0) -> Control:
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	box.add_child(_volume_row("효과음", self))
@@ -290,7 +290,7 @@ func settings_panel() -> Control:
 		nx.disabled = Bgm.key == "")
 	box.add_child(tick)
 	var scroll = ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(620, 350)
+	scroll.custom_minimum_size = Vector2(620, list_h)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
 	var list = VBoxContainer.new()

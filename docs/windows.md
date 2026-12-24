@@ -11,3 +11,5 @@
 
 저장과 설정은 `user://`(`%APPDATA%\Godot\app_userdata\해동천하`)라 편집기로 돌린 게임과 함께 쓴다.
 배경 음악은 실행 파일 옆 `music` 폴더에서 읽는다 (`Bgm.beside()`).
+
+내보낸 게임은 전체 화면으로 시작한다. 옵션 창(시작 화면이나 ESC 메뉴)이나 F11로 바꾸고, 고른 대로 다음에도 켜진다 (`scripts/ui/screen_mode.gd`).
