@@ -208,8 +208,8 @@ func marks(id: String) -> Array:
 		if k.begins_with("@"):
 			out.append(_city_mark(k.substr(1)))
 			continue
-		var w: Control = host.spots.get(k)
-		if not is_instance_valid(w) or not w.is_visible_in_tree():
+		var w := alive(host.spots, k)
+		if w == null or not w.is_visible_in_tree():
 			continue
 		var r := w.get_global_rect()
 		if host.side_scroll.is_ancestor_of(w):
@@ -241,8 +241,8 @@ func _reveal(id: String) -> void:
 			return
 	host.side_scroll.scroll_vertical = 0   # 앞 화면에서 굴린 자리에 머물지 않게
 	for k in _keys(id):
-		var w: Control = host.spots.get(k)
-		if is_instance_valid(w) and host.side_scroll.is_ancestor_of(w):
+		var w := alive(host.spots, k)
+		if w != null and host.side_scroll.is_ancestor_of(w):
 			host.side_scroll.ensure_control_visible(w)
 
 

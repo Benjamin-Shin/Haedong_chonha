@@ -3,8 +3,17 @@ extends SceneTree
 ## 실행: godot --headless --path . --script res://tests/corp_guide_test.gd
 
 var bad := 0
+var errors := Errors.new()
+
+## 스크립트 오류는 편집기에서 놀이를 멈추지만, 시험은 그냥 지나가므로 따로 센다
+class Errors extends Logger:
+	var list: Array = []
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor: bool, type: int, _traces: Array[ScriptBacktrace]) -> void:
+		if type == ERROR_TYPE_SCRIPT:
+			list.append("%s:%d %s %s %s" % [file, line, function, code, rationale])
 
 func _initialize() -> void:
+	OS.add_logger(errors)
 	change_scene_to_file("res://scenes/main.tscn")
 	_run.call_deferred()
 
@@ -49,8 +58,16 @@ func _run() -> void:
 		await _frames()
 		var g = s.guide
 		_at(g, "goal")
+		# 도시를 보다가 넘기면 사업 단추는 이미 지워졌다. 가리킬 곳이 없을 뿐 멈추지 않아야 한다
+		s._on_city(org["city"])
+		await _frames()
 		g.next_btn.pressed.emit()
 		_at(g, "business")
+		_check(g.marks("business") is Array and g.marks("business").is_empty(), "지워진 단추는 가리키지 않는다")
+		await _frames()
+		s._select("")
+		await _frames()
+		_check(g.marks("business").size() == 1, "그룹 화면으로 돌아오면 사업을 가리킨다")
 		g.next_btn.pressed.emit()
 		_at(g, "city")
 		_check(not g.next_btn.visible, "누를 것이 있는 걸음에는 다음 단추가 없다")
@@ -121,5 +138,7 @@ func _run() -> void:
 	s2.guide.next_btn.pressed.emit()
 	s2.guide.next_btn.pressed.emit()
 	_at(s2.guide, "judge")
+	_check(errors.list.is_empty(), "스크립트 오류 %d번: %s" % [errors.list.size(), errors.list.slice(0, 2)])
+	OS.remove_logger(errors)
 	print("CORP_GUIDE_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
 	quit(0 if bad == 0 else 1)
