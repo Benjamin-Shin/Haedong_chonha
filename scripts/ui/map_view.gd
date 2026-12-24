@@ -15,6 +15,9 @@ const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
 const PLATE := Color(0.10, 0.07, 0.05, 0.78)
 const PAPER_HI := Color("fbf3e0")
 const GOLD := Color("e8b64a")
+const HOME_SCALE := 200.0   # 시작 축척: 경도 1도가 화면에서 차지하는 폭 (예전 130)
+const ZOOM_MIN := 0.6
+const ZOOM_MAX := 8.0
 
 # 지도 글씨는 확대해도 번지지 않게 MSDF(거리장)로 그린다. 화면 UI의 글꼴 설정은 그대로 둔다
 var font: Font = _msdf(preload("res://assets/fonts/NanumGothic-Bold.ttf"))
@@ -31,6 +34,10 @@ var rivers: Array = []          # 부드럽게 다듬은 강 줄기
 var peaks: Array = []           # 산 기호: [위치, 크기, 기울기]
 var selected = ""
 var targets: Array = []
+
+# 지도를 가리는 화면 요소의 폭: 위쪽 바와 오른쪽 패널. 화면을 만드는 쪽에서 맞춰 준다
+var cover_top := 58.0
+var cover_right := 0.0
 
 var _bounds: Rect2
 var _land_vp: SubViewport
@@ -554,18 +561,74 @@ func _unhandled_input(event: InputEvent) -> void:
 			_moved = true
 		if _moved:
 			camera.position -= event.relative / camera.zoom
+			_keep_inside()
 	elif event is InputEventMagnifyGesture:
 		zoom_by(event.factor)
 	elif event is InputEventPanGesture:
 		camera.position += event.delta * 8 / camera.zoom
+		_keep_inside()
 
 
 func zoom_by(f: float) -> void:
-	var z = clampf(camera.zoom.x * f, 0.6, 6.0)
+	set_zoom(clampf(camera.zoom.x * f, ZOOM_MIN, ZOOM_MAX))
+
+
+## 배율을 바꾼다. 패널에 가리지 않은 부분의 한가운데는 그 자리에 둔다.
+func set_zoom(z: float) -> void:
+	var mid: Vector2 = view_rect().get_center()
 	camera.zoom = Vector2(z, z)
+	move_to(mid)
 	queue_redraw()
+
+
+## 게임을 시작할 때의 배율. 시대마다 지도 좌표의 크기가 달라서, 어느 시대든 실제 거리로 같은 축척이 되게 맞춘다.
+func home_zoom() -> float:
+	return HOME_SCALE / float(GameData.map["projection"]["sx"])
+
+
+func bounds() -> Rect2:
+	return _bounds
+
+
+func land_texture() -> Texture2D:
+	return _land_vp.get_texture() if _land_vp else null
+
+
+func territory_texture() -> Texture2D:
+	return _terr_vp.get_texture() if _terr_vp else null
+
+
+## 위쪽 바와 오른쪽 패널에 가리지 않고 보이는 부분 (지도 좌표)
+func view_rect() -> Rect2:
+	var full: Vector2 = get_viewport_rect().size
+	var seen := Rect2(0, cover_top, full.x - cover_right, full.y - cover_top)
+	return Rect2(camera.position + (seen.position - full / 2.0) / camera.zoom, seen.size / camera.zoom)
+
+
+## world가 보이는 부분의 한가운데에 오게 옮긴다.
+func move_to(world: Vector2) -> void:
+	camera.position += world - view_rect().get_center()
+	_keep_inside()
+
+
+## 끌다가 지도 밖으로 나가 버리지 않게, 보이는 부분의 한가운데를 지도 안에 둔다.
+func _keep_inside() -> void:
+	var mid: Vector2 = view_rect().get_center()
+	camera.position += mid.clamp(_bounds.position, _bounds.end) - mid
+
+
+## 미니맵에 찍을 점: [지도 좌표, 색, 반지름]. 우리 도읍과 지금 고른 성.
+func mini_marks() -> Array:
+	var out: Array = []
+	if Game.facs.has(Game.player):
+		var cap: String = Game.facs[Game.player]["cap"]
+		if GameData.city_pos.has(cap):
+			out.append([GameData.city_pos[cap], GOLD, 3.5])
+	if GameData.city_pos.has(selected):
+		out.append([GameData.city_pos[selected], Color.WHITE, 2.5])
+	return out
 
 
 func focus(id: String) -> void:
 	if GameData.city_pos.has(id):
-		camera.position = GameData.city_pos[id]
+		move_to(GameData.city_pos[id])

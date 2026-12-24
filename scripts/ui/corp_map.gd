@@ -98,3 +98,17 @@ func _draw_factory(p: Vector2, s: float, col: Color, building: bool) -> void:
 	if not building:
 		for i in 3:
 			draw_circle(p + Vector2(0.45 + i * 0.22, -1.1 - i * 0.18) * s, s * (0.13 + i * 0.05), Color(0.95, 0.93, 0.88, 0.7 - i * 0.18))
+
+
+## 미니맵에 찍을 점: 우리 공장이 있는 도시와 지금 고른 도시
+func mini_marks() -> Array:
+	var out: Array = []
+	if corp != null:
+		var cities := {}
+		for p in corp.firm()["plants"]:
+			cities[p["city"]] = true
+		for id in cities:
+			out.append([GameData.city_pos[id], GOLD, 3.0])
+	if GameData.city_pos.has(selected):
+		out.append([GameData.city_pos[selected], Color.WHITE, 2.5])
+	return out

@@ -32,7 +32,6 @@ var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
 var auto_battles = false  # 이번 계절의 싸움은 묻지 않고 자동으로 처리한다
-const MAP_ZOOM = 2.6                  # 게임을 시작할 때 도읍을 비추는 배율 (예전 1.8)
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
@@ -125,9 +124,7 @@ func _build_ui() -> void:
 			if f > 0.0:
 				map_view.zoom_by(f)
 			else:
-				camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
-				map_view.focus(Game.capital(Game.player))
-				map_view.queue_redraw())
+				_go_home())
 		zb.add_child(b)
 	var snd = Button.new()
 	snd.text = "" if Art.icon("sound") != null else "♪"
@@ -139,6 +136,8 @@ func _build_ui() -> void:
 	snd.pressed.connect(_on_sound)
 	zb.add_child(snd)
 	hud.add_child(zb)
+	map_view.cover_right = PANEL_W
+	hud.add_child(Minimap.new(map_view))
 
 	# 상단 바: 문장, 나라 이름, 자원, 버튼
 	var top = PanelContainer.new()
@@ -745,11 +744,15 @@ func _enter_game() -> void:
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
-	var cap: String = Game.capital(Game.player)
-	camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
-	map_view.focus(cap)
+	_go_home()
 	Game.note_circle()
 	_refresh()
+
+
+## 우리 도읍을 시작 배율로 비춘다.
+func _go_home() -> void:
+	map_view.set_zoom(map_view.home_zoom())
+	map_view.focus(Game.capital(Game.player))
 
 
 # ───────────── 갱신 ─────────────

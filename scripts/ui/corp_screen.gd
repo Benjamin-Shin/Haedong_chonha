@@ -124,6 +124,7 @@ func _ready() -> void:
 	host.move_child(map, 0)
 	map.corp = c
 	map.setup(host.camera)
+	map.cover_right = PANEL_W
 	map.city_clicked.connect(_on_city)
 	map.empty_clicked.connect(func(): _select(""))
 	_center()
@@ -133,12 +134,8 @@ func _ready() -> void:
 
 
 func _center() -> void:
-	# 가상 역사에서는 요동과 부여까지 한눈에 보이게 물러난다
-	var z := 1.28 if c.variant == "" else 0.64
-	var mid: Vector2 = GameData.project(127.75, 35.95) if c.variant == "" else GameData.project(126.0, 38.6)
-	host.camera.zoom = Vector2(z, z)
-	host.camera.position = mid + Vector2(PANEL_W / 2.0 / z, -20 if c.variant == "" else -36)
-	map.queue_redraw()
+	map.set_zoom(map.home_zoom())
+	map.focus(c.firm()["home"])
 
 
 func _build() -> void:
@@ -219,6 +216,7 @@ func _build() -> void:
 			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		zb.add_child(b)
 	add_child(zb)
+	add_child(Minimap.new(map))
 
 
 func _label(t: String, fs: int, col: Color, big: bool = false) -> Label:
