@@ -90,6 +90,7 @@ func _reset() -> void:
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
 	births.clear()
+	guide = {}
 	steward_keep = Steward.KEEP; steward_news.clear()
 	posting = {}; posting_why.clear()
 	crowns.clear(); crown_why.clear()
@@ -740,6 +741,7 @@ var recall_t = 0                             # 마지막 부름이 있었던 계
 var posting: Dictionary = {}                 # 마지막으로 알린 주인공의 자리 (posting.gd)
 var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까닭
 var steward_keep := Steward.KEEP             # 성을 맡은 성주들이 건드리지 않고 나라 창고에 남겨 둘 금 (steward.gd)
+var guide: Dictionary = {}                    # 길잡이가 어디까지 왔는지 (scripts/ui/era_guide.gd)
 var steward_news: Array = []                 # 왕이 머물게 되어 플레이어에게 돌아온 성: 아직 창으로 알리지 않은 글
 var births: Array = []                       # 이번 계절에 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}
 var crowns: Dictionary = {}                  # 마지막으로 알린 나라마다의 군주 (crown.gd)
@@ -2500,8 +2502,10 @@ func advance_era() -> bool:
 	era_id = GameData.era_id
 	start_year = maxi(int(GameData.era["start_year"]), int(prev["year"]))
 	var was := posting
+	var told := guide
 	_reset()
 	posting = was
+	guide = told
 	recall = {}
 	recall_t = 0
 	plot = {}
@@ -3057,8 +3061,8 @@ func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
-		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "trail": trail, "trail_who": trail_who, "over": over, "unified": unified, "fired": fired,
-		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
+		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
+		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3099,6 +3103,10 @@ func load_game() -> bool:
 	for ph in phases:
 		for k in ["army", "max", "waves", "train"]:
 			ph[k] = int(ph[k])
+	guide = data.get("guide", {})
+	for k in ["step", "t0"]:
+		if guide.has(k):
+			guide[k] = int(guide[k])
 	stories.clear()
 	births.clear()
 	_add_new_cities()
