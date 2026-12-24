@@ -130,7 +130,9 @@ func _build_ui() -> void:
 				map_view.queue_redraw())
 		zb.add_child(b)
 	var snd = Button.new()
-	snd.text = "♪"
+	snd.text = "" if Art.icon("sound") != null else "♪"
+	Art.set_icon(snd, "sound", 30)
+	snd.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	snd.tooltip_text = "소리 설정"
 	snd.custom_minimum_size = Vector2(56, 52)
 	snd.add_theme_font_size_override("font_size", 24)
@@ -168,7 +170,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, ""], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, ""], ["백과", _on_encyclopedia, ""], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -293,7 +295,12 @@ func _show_title(force_bg: String = "") -> void:
 	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
 	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
-	var bgs: Array = Art.pool("ui", "title_bg")
+	# 근대·현대처럼 그 시대의 그림(ui/title_<시대>*.png)이 있으면 그것을 쓴다
+	var bgs: Array = Art.pool("ui", "title_" + sel_era)
+	if bgs.is_empty():
+		bgs = Art.pool("ui", "title_bg")
+	elif not force_bg in bgs:
+		force_bg = ""
 	var bg_path: String = (force_bg if force_bg != "" else bgs.pick_random()) if not bgs.is_empty() else ""
 	var bg_tex: Texture2D = Art.tex(bg_path) if bg_path != "" else null
 	if bg_tex != null:
@@ -383,7 +390,7 @@ func _show_title(force_bg: String = "") -> void:
 		eb.pressed.connect(func():
 			if e["id"] != sel_era:
 				sel_era = e["id"]
-				_show_title(force_bg if force_bg != "" else bg_path))
+				_show_title(bg_path if bg_path.begins_with("ui/title_bg") else ""))
 		era_row.add_child(eb)
 	v.add_child(era_row)
 	# 시작 방식: 국가 / 가문 / 인물
@@ -478,11 +485,13 @@ func _show_title(force_bg: String = "") -> void:
 	v.add_child(note)
 	var eb = Button.new()
 	eb.text = "인물 백과 · 사료로 보는 실제 역사"
+	Art.set_icon(eb, "book")
 	eb.custom_minimum_size = Vector2(0, 40)
 	eb.pressed.connect(_on_encyclopedia)
 	v.add_child(eb)
 	var sb2 = Button.new()
-	sb2.text = "♪ 소리 설정"
+	sb2.text = "소리 설정" if Art.icon("sound") != null else "♪ 소리 설정"
+	Art.set_icon(sb2, "sound")
 	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	sb2.offset_left = -170
 	sb2.offset_right = -20
@@ -493,6 +502,7 @@ func _show_title(force_bg: String = "") -> void:
 	if FileAccess.file_exists(Game.SAVE_PATH) and not corp:
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"
+		Art.set_icon(lb, "save")
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
 			if Game.load_game():
@@ -846,6 +856,7 @@ func _refresh_side() -> void:
 		side_box.add_child(_hint("이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.TRIBUTE[tk][1]]))
 		var tb = Button.new()
 		tb.text = "상납 몫 바꾸기"
+		Art.set_icon(tb, "tribute")
 		tb.disabled = busy
 		tb.pressed.connect(func():
 			var keys: Array = Game.TRIBUTE.keys()
@@ -893,10 +904,10 @@ func _refresh_side() -> void:
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
 	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
-	_cmd("수소문\n금 %d" % Talent.SEEK_COST, can and F["gold"] >= Talent.SEEK_COST, _on_seek, "hire", "가까운 다른 성에 있는 재야를 찾아 이 성으로 부른다")
+	_cmd("수소문\n금 %d" % Talent.SEEK_COST, can and F["gold"] >= Talent.SEEK_COST, _on_seek, "seek", "가까운 다른 성에 있는 재야를 찾아 이 성으로 부른다")
 	if Talent.eligible(Game):
 		var tw: int = Talent.wait(Game)
-		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "hire", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
+		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
 
 
 ## 옆 패널의 인물 카드. 사람이 많으면 앞의 몇 명만 보이고 나머지는 성 안 사람들 화면에서 본다. 카드를 누르면 그 사람을 연다.
@@ -917,6 +928,7 @@ func _add_cards(gs: Array, cid: String) -> void:
 func _people_button(cid: String, label: String) -> Button:
 	var b = Button.new()
 	b.text = label
+	Art.set_icon(b, "people", 26)
 	b.disabled = busy
 	b.custom_minimum_size = Vector2(0, 38)
 	b.pressed.connect(func(): _on_people(cid))
@@ -1038,9 +1050,10 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 		right.add_child(_wide_hint("%s%s" % [Party.title(Game, pl), "의 우두머리" if pl == id else "에 든 사람"] + (" ◆ 우리 계파" if pl == Party.leader_of(Game, my) else "")))
 	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
 	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
-	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String):
+	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String, icon_name: String):
 		var bt = Button.new()
 		bt.text = text
+		Art.set_icon(bt, icon_name, 22)
 		bt.tooltip_text = tip
 		bt.disabled = not ok
 		bt.custom_minimum_size = Vector2(0, 36)
@@ -1064,25 +1077,25 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	else:
 		var g1: GridContainer = make.call()
 		if near:
-			act.call(g1, "대화", Bonds.can_talk(Game, id), func(): return Bonds.talk(Game, id), "이야기를 나누며 가까워진다. 매력이 높을수록 잘 통한다")
+			act.call(g1, "대화", Bonds.can_talk(Game, id), func(): return Bonds.talk(Game, id), "이야기를 나누며 가까워진다. 매력이 높을수록 잘 통한다", "talk")
 			var k: int = Bonds.learn_stat(Game, id)
 			if k >= 0:
-				act.call(g1, "가르침 청하기 · %s" % Bonds.STATS[k], Bonds.can_learn(Game, id), func(): return Bonds.learn(Game, id), "내 %s +1. 친밀도 %d부터" % [Bonds.STATS[k], Bonds.LEARN_BOND])
+				act.call(g1, "가르침 청하기 · %s" % Bonds.STATS[k], Bonds.can_learn(Game, id), func(): return Bonds.learn(Game, id), "내 %s +1. 친밀도 %d부터" % [Bonds.STATS[k], Bonds.LEARN_BOND], "learn")
 			if Bonds.recommender(Game, id):
-				act.call(g1, "추천 부탁", Bonds.can_recommend(Game, id), func(): return Bonds.recommend(Game, id), "벼슬길을 열거나 공적을 얻는다. 친밀도 %d부터" % Bonds.RECOMMEND_BOND)
+				act.call(g1, "추천 부탁", Bonds.can_recommend(Game, id), func(): return Bonds.recommend(Game, id), "벼슬길을 열거나 공적을 얻는다. 친밀도 %d부터" % Bonds.RECOMMEND_BOND, "recommend")
 			if Party.can_lead(Game) and Party.target(Game, id):
-				act.call(g1, "계파에 들이기 · %d%%" % Party.invite_chance(Game, id) if b >= Party.JOIN_BOND else "계파에 들이기", Party.can_invite(Game, id), func(): return Party.invite(Game, id), "내 계파에 들기를 권한다. 친밀도 %d부터" % Party.JOIN_BOND)
+				act.call(g1, "계파에 들이기 · %d%%" % Party.invite_chance(Game, id) if b >= Party.JOIN_BOND else "계파에 들이기", Party.can_invite(Game, id), func(): return Party.invite(Game, id), "내 계파에 들기를 권한다. 친밀도 %d부터" % Party.JOIN_BOND, "invite")
 			elif Party.joinable(Game, id):
-				act.call(g1, "이 계파에 들기", Party.can_join(Game, id), func(): return Party.join(Game, id), "이 사람을 우두머리로 따른다. 해마다 공적이 조금 오른다. 친밀도 %d부터" % Party.ASK_BOND)
+				act.call(g1, "이 계파에 들기", Party.can_join(Game, id), func(): return Party.join(Game, id), "이 사람을 우두머리로 따른다. 해마다 공적이 조금 오른다. 친밀도 %d부터" % Party.ASK_BOND, "party")
 		right.add_child(_section("금일봉" if cmd else "선물"))
 		var g2: GridContainer = make.call()
 		for n in Bonds.GIFTS:
-			act.call(g2, "금 %d · 친밀도 +%d" % [n, Bonds.gift_gain(Game, id, n)], Bonds.can_gift(Game, id, n), func(): return Bonds.gift(Game, id, n), "한 계절에 한 번 줄 수 있다")
+			act.call(g2, "금 %d · 친밀도 +%d" % [n, Bonds.gift_gain(Game, id, n)], Bonds.can_gift(Game, id, n), func(): return Bonds.gift(Game, id, n), "한 계절에 한 번 줄 수 있다", "gift")
 		if cmd:
 			right.add_child(_section("명령 · 잘 따를 확률 %d%%" % Bonds.obey_chance(Game, id)))
 			var g3: GridContainer = make.call()
 			for o in Bonds.ORDERS:
-				act.call(g3, Bonds.ORDERS[o][0], Bonds.order_ok(Game, id, o), func(): return Bonds.order(Game, id, o), "%s을(를) 올린다. 이 사람의 %s %d" % [Bonds.ORDERS[o][2], Bonds.STATS[Bonds.ORDERS[o][1]], g["s"][Bonds.ORDERS[o][1]]])
+				act.call(g3, Bonds.ORDERS[o][0], Bonds.order_ok(Game, id, o), func(): return Bonds.order(Game, id, o), "%s을(를) 올린다. 이 사람의 %s %d" % [Bonds.ORDERS[o][2], Bonds.STATS[Bonds.ORDERS[o][1]], g["s"][Bonds.ORDERS[o][1]]], o)
 		var why := ""
 		if Bonds.met_now(Game, id):
 			why = "이번 계절에 이미 만났습니다. 대화·명령·부탁은 한 사람에게 계절마다 한 번입니다."
@@ -1126,12 +1139,14 @@ func _hero_panel() -> void:
 		var ab = Button.new()
 		var tw: int = Talent.wait(Game)
 		ab.text = "왕에게 인재를 청한다" + ("" if tw == 0 else " · %d계절 뒤" % tw)
+		Art.set_icon(ab, "ask_talent")
 		ab.tooltip_text = "%s에서 일할 사람을 보내 달라고 청한다. 계절의 할 일 횟수는 쓰지 않는다" % where
 		ab.disabled = busy or tw > 0
 		ab.pressed.connect(_on_ask_talent)
 		side_box.add_child(ab)
 	var tb = Button.new()
 	tb.text = "관직표 보기"
+	Art.set_icon(tb, "offices")
 	tb.add_theme_font_size_override("font_size", 13)
 	tb.pressed.connect(func(): await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year())))
 	side_box.add_child(tb)
@@ -1139,6 +1154,7 @@ func _hero_panel() -> void:
 	for a in Game.hero_actions():
 		var b = Button.new()
 		b.text = a[1] + ("  · 더 오를 수 없음" if "더 오를 수 없습니다" in a[2] else "")
+		Art.set_icon(b, Art.HERO_ICONS.get(a[0], ""))
 		b.tooltip_text = a[2]
 		b.disabled = not a[3] or busy
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -1165,6 +1181,7 @@ func _party_button() -> Button:
 	var n := Party.members(Game, l).size()
 	var b = Button.new()
 	b.text = "조정의 계파 살펴보기"
+	Art.set_icon(b, "party", 26)
 	if n >= 2:
 		b.text = "%s · %d명 · 조정의 %d%%" % ["우리 계파" if l == my else Party.title(Game, l), n, roundi(Party.share(Game, l) * 100)]
 	b.tooltip_text = "친한 벼슬아치를 모아 계파를 이룬다. 건의, 왕의 부름, 왕위를 노릴 때 힘이 된다"
@@ -1225,6 +1242,7 @@ func _on_party() -> void:
 				v.add_child(_hint("우리에게 원한을 품고 있다."))
 			var sb = Button.new()
 			sb.text = "계략을 쓴다" if Scheme.ready(Game) else "이번 계절에는 이미 계략을 썼다"
+			Art.set_icon(sb, "scheme")
 			sb.disabled = not Scheme.ready(Game)
 			sb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			sb.add_theme_font_size_override("font_size", 14)
@@ -1237,6 +1255,7 @@ func _on_party() -> void:
 	if mine != "" and Party.members(Game, mine).size() >= 2:
 		var b = Button.new()
 		b.text = "계파를 흩는다" if mine == my else "계파에서 나온다"
+		Art.set_icon(b, "leave")
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		b.pressed.connect(func():
 			out[0] = true
@@ -1294,6 +1313,7 @@ func _petition_buttons(g: Dictionary) -> void:
 	var left: int = Petition.left(Game)
 	var b = Button.new()
 	b.text = "왕에게 건의한다 · 남은 %d/%d" % [left, Petition.limit(g)]
+	Art.set_icon(b, "petition")
 	b.tooltip_text = "%s에 관한 일을 왕에게 청한다. 받아들여지면 나라 창고의 금으로 이루어지고 공적을 얻는다" % "·".join(Petition.kinds(g).map(func(k): return Petition.KINDS[k][0]))
 	b.disabled = busy or left <= 0
 	b.pressed.connect(_on_petition)
@@ -1301,6 +1321,7 @@ func _petition_buttons(g: Dictionary) -> void:
 	if Petition.is_chief(Game):
 		var p = Button.new()
 		p.text = "나라의 정책을 편다 · 해마다 한 번 · 금 %d" % Petition.policy_cost(Game)
+		Art.set_icon(p, "policy")
 		p.tooltip_text = "왕에게 묻지 않고 모든 성에 일을 시킨다. 나라 창고에 드는 금의 두 배가 있어야 한다"
 		p.disabled = busy or not Petition.can_policy(Game)
 		p.pressed.connect(_on_policy)

@@ -10,7 +10,6 @@
    "food": 30000,
    "playable": true,
    "difficulty": "보통",
-   "emblem": "goguryeo",
    "desc": "이성계가 세운 사대부의 나라. 4군 6진으로 두만강·압록강까지 나아가고, 두 번의 왜란과 두 번의 호란을 견뎌야 한다.",
    "playable_eras": [
     "joseon"
@@ -28,7 +27,7 @@
    "playable": false,
    "difficulty": "쉬움",
    "external": true,
-   "emblem": "china_tang",
+   "emblem": "china_ming",
    "desc": "원을 몰아낸 한족의 나라. 조선은 해마다 사신을 보내 사대했다.",
    "hinterland": [
     {

@@ -13,6 +13,7 @@ config_version=5
 config/name="해동천하"
 config/description="사국시대부터 미래까지 이어지는 한반도 역사 전략 게임"
 run/main_scene="res://scenes/main.tscn"
+config/icon="res://assets/art/icon.png"
 config/features=PackedStringArray("4.8")
 
 [autoload]

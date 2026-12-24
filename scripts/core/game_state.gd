@@ -2763,6 +2763,8 @@ func story(id: String, ctx: Dictionary = {}) -> void:
 				art.append("%s_%s" % [id, vo[0]])
 			if id.ends_with("_none"):
 				art.append("campaign_none")
+			if id == "intro":
+				art.append("intro_" + GameData.era_id)   # 시대마다 다른 첫 장면
 			art.append(id)
 			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines})
 		return

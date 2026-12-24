@@ -425,7 +425,8 @@
     "ctx": {
      "outcome": "pushed"
     }
-   }
+   },
+   "art": "campaign_pushed"
   },
   {
    "id": "khitan_926_end",

@@ -35,6 +35,7 @@ static func title_cards(h: Node, grid: GridContainer) -> void:
 	if FileAccess.file_exists(Corp.save_path):
 		var lb := Button.new()
 		lb.text = "저장된 기업 이어하기"
+		Art.set_icon(lb, "save")
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
 			Corp.use_world(Corp.saved_variant())
@@ -161,12 +162,12 @@ func _build() -> void:
 	chips.add_theme_constant_override("separation", 6)
 	chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(chips)
-	for b in [["재계", _on_rivals], ["시장", _on_market], ["재무", _on_money], ["가문", _on_family], ["정·관계", _on_gov], ["연표", _on_chronicle], ["저장", _on_save]]:
-		bar.add_child(_button(b[0], b[1], Vector2(66, 42)))
-	year_btn = _button("한 해", _on_end.bind(4), Vector2(66, 42))
+	for b in [["재계", _on_rivals, "rivals"], ["시장", _on_market, "market"], ["재무", _on_money, "money"], ["가문", _on_family, "house"], ["정·관계", _on_gov, "gov"], ["연표", _on_chronicle, "chronicle"], ["저장", _on_save, "save"]]:
+		bar.add_child(_button(b[0], b[1], Vector2(66, 42), b[2]))
+	year_btn = _button("한 해", _on_end.bind(4), Vector2(66, 42), "year")
 	year_btn.tooltip_text = "네 계절을 이어서 넘깁니다. 답할 일이나 사건이 생기면 멈춥니다."
 	bar.add_child(year_btn)
-	end_btn = _button("다음 계절", _on_end.bind(1), Vector2(110, 42))
+	end_btn = _button("다음 계절", _on_end.bind(1), Vector2(110, 42), "end_turn")
 	UITheme.accent(end_btn)
 	bar.add_child(end_btn)
 
@@ -211,7 +212,12 @@ func _build() -> void:
 	zb.offset_top = -66
 	zb.offset_bottom = -18
 	for z in [["+", func(): map.zoom_by(1.3)], ["−", func(): map.zoom_by(1 / 1.3)], ["⌂", _center], ["♪", host._on_sound], ["처음으로", _on_leave]]:
-		zb.add_child(_button(z[0], z[1], Vector2(48, 46)))
+		var b := _button(z[0], z[1], Vector2(48, 46))
+		if z[0] == "♪" and Art.icon("sound") != null:
+			b.text = ""
+			Art.set_icon(b, "sound", 28)
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		zb.add_child(b)
 	add_child(zb)
 
 
@@ -224,9 +230,10 @@ func _label(t: String, fs: int, col: Color, big: bool = false) -> Label:
 		l.add_theme_font_override("font", host.serif)
 	return l
 
-func _button(t: String, cb: Callable, sz: Vector2 = Vector2(0, 40)) -> Button:
+func _button(t: String, cb: Callable, sz: Vector2 = Vector2(0, 40), icon_name: String = "") -> Button:
 	var b := Button.new()
 	b.text = t
+	Art.set_icon(b, icon_name)
 	b.custom_minimum_size = sz
 	b.pressed.connect(cb)
 	return b
@@ -322,8 +329,8 @@ func _side_firm(f: Dictionary) -> void:
 		side.add_child(b)
 	if c.businesses(f).size() > Corp.SPRAWL_FROM:
 		side.add_child(host._hint("업종이 %d개를 넘어 모든 사업의 이익률이 %.1f%%p 깎입니다." % [Corp.SPRAWL_FROM, (c.businesses(f).size() - Corp.SPRAWL_FROM) * Corp.SPRAWL * 100]))
-	side.add_child(_button("전국에 지점 내기", func(): _done(c.act_network())))
-	side.add_child(_button("광고와 사회 공헌 (%s)" % Corp.money(c.scale() * 0.5), func(): _done(c.act_ad())))
+	side.add_child(_button("전국에 지점 내기", func(): _done(c.act_network()), Vector2(0, 40), "branch"))
+	side.add_child(_button("광고와 사회 공헌 (%s)" % Corp.money(c.scale() * 0.5), func(): _done(c.act_ad()), Vector2(0, 40), "ad"))
 	side.add_child(host._hint("공장을 지으려면 지도에서 도시를 누르십시오. 땅의 색은 그 도시에서 가장 많이 파는 기업입니다."))
 
 
@@ -358,12 +365,12 @@ func _side_city(id: String) -> void:
 		var l := _label("%s · 계절 %s%s" % [c.iname(i), Corp.money(mine[i]), " (짓는 중)" if wait else ""], 15, UITheme.INK)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(l)
-		h.add_child(_button("팔기", _on_sell.bind(id, i), Vector2(64, 34)))
+		h.add_child(_button("팔기", _on_sell.bind(id, i), Vector2(64, 34), "sell"))
 		side.add_child(h)
 	var lv: int = f["branch"].get(id, 0)
-	side.add_child(_button("공장 짓기·늘리기", _on_build.bind(id), Vector2(0, 46)))
+	side.add_child(_button("공장 짓기·늘리기", _on_build.bind(id), Vector2(0, 46), "plant"))
 	if lv < 3:
-		side.add_child(_button("지점 %s (%s)" % ["내기" if lv == 0 else "%d → %d단계" % [lv, lv + 1], Corp.money(c.branch_cost(id) * (lv + 1))], func(): _done(c.act_branch(id))))
+		side.add_child(_button("지점 %s (%s)" % ["내기" if lv == 0 else "%d → %d단계" % [lv, lv + 1], Corp.money(c.branch_cost(id) * (lv + 1))], func(): _done(c.act_branch(id)), Vector2(0, 40), "branch"))
 	else:
 		side.add_child(host._hint("지점이 가장 큽니다."))
 	side.add_child(_button("그룹으로 돌아가기", func(): _select("")))

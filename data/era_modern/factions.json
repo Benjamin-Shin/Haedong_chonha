@@ -10,7 +10,6 @@
    "food": 20000,
    "playable": true,
    "difficulty": "매우 어려움",
-   "emblem": "goguryeo",
    "desc": "1897년 고종이 황제에 올라 세운 나라. 일본·청·러시아가 한반도를 두고 다툰다. 실제 역사에서는 1910년 나라를 빼앗겼고, 독립군과 임시정부가 국권을 되찾으려 싸웠다.",
    "playable_eras": [
     "modern"
@@ -66,7 +65,7 @@
    "playable": false,
    "difficulty": "보통",
    "external": true,
-   "emblem": "china_tang",
+   "emblem": "china_qing",
    "desc": "저물어 가는 청. 1912년 신해혁명으로 중화민국이 된다.",
    "hinterland": [
     {

@@ -431,6 +431,7 @@ func _build() -> void:
 		var btn := Button.new()
 		btn.text = b[1]
 		btn.tooltip_text = b[2]
+		Art.set_icon(btn, {"end": "end_turn", "relief": "signal", "skip": "result"}.get(b[0], b[0]), 22)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.custom_minimum_size = Vector2(0, 36)
 		btn.add_theme_font_size_override("font_size", 14)
@@ -540,6 +541,13 @@ func _preview(p: Vector2i) -> void:
 				"" if a == "confuse" else (" · 병력 %d명 회복" % roundi(n) if a == "rally" else " · 적 약 %d명 손실" % roundi(n))])
 
 
+## 고르는 단추의 아이콘. 책략은 그 책략의 그림(화계 fire, 수계 water …)
+func _menu_icon(it: Array) -> String:
+	if it[1] == "menu":
+		return str(it[2]).trim_prefix("art:")
+	return {"start": "horn", "auto": "auto", "stay": "wait"}.get(it[1], "")
+
+
 ## items: [글, 보낼 신호, 값, 설명]
 func _menu(items: Array) -> void:
 	for c in menu.get_children():
@@ -549,6 +557,7 @@ func _menu(items: Array) -> void:
 		var b := Button.new()
 		b.text = it[0]
 		b.tooltip_text = it[3]
+		Art.set_icon(b, _menu_icon(it))
 		b.custom_minimum_size = Vector2(0, 38)
 		b.set_meta("say", it[1])
 		b.set_meta("val", it[2])

@@ -42,6 +42,8 @@ godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 godot --headless --path . --script res://tests/talent_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
 godot --headless --path . --script res://tests/train_test.gd
+# 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
+godot --headless --path . --script res://tests/art_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```

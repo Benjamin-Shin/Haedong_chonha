@@ -8,7 +8,20 @@ const ROOT := "res://assets/art/"
 const SHEETS := {
 	"icons/sheet_stats.png": ["gold", "food", "troops", "pop", "agri", "comm", "def", "loy", "train"],
 	"icons/sheet_commands.png": ["relief", "recruit", "attack", "move", "hire", "diplomacy", "chronicle", "save", "end_turn"],
+	"icons/sheet_menu.png": ["auto", "family", "book", "people", "seek", "ask_talent", "party", "petition", "policy"],
+	"icons/sheet_meet.png": ["talk", "learn", "recommend", "invite", "gift", "scheme", "offices", "tribute", "sound"],
+	"icons/sheet_hero.png": ["practice", "socialize", "wed", "feast", "duty", "remonstrate", "usurp", "ask_city", "leave"],
+	"icons/sheet_life.png": ["donate", "craft", "labor", "freedom", "flee", "strike", "duel", "retreat", "signal"],
+	"icons/sheet_war.png": ["fire", "water", "confuse", "rally", "wait", "speed", "result", "horn", "year"],
+	"icons/sheet_corp.png": ["rivals", "market", "money", "house", "gov", "plant", "branch", "ad", "sell"],
 }
+## 주인공의 할 일(Game.hero_actions의 id) → 아이콘
+const HERO_ICONS := {"train": "practice", "socialize": "socialize", "child": "wed", "feast": "feast", "duty": "duty",
+	"remonstrate": "remonstrate", "faction": "party", "usurp": "usurp", "ask_city": "ask_city", "leave": "leave",
+	"serve": "hire", "wander": "move", "teach": "learn", "trade": "comm", "donate": "donate", "craft": "craft",
+	"farm": "agri", "enlist": "recruit", "become_merchant": "gold", "labor": "labor", "freedom": "freedom", "flee": "flee"}
+
+const ICON_PX := 52
 
 static var _cache: Dictionary = {}
 
@@ -40,30 +53,53 @@ static func icon(name: String) -> Texture2D:
 		var t = tex(sheet)
 		if t != null:
 			var cell = t.get_size() / 3.0
-			var a = AtlasTexture.new()
-			a.atlas = t
-			a.region = Rect2(Vector2(i % 3, i / 3) * cell, cell)
-			out = a
+			var part := Rect2(Vector2(i % 3, i / 3) * cell, cell)
+			var img: Image = t.get_image()
+			if img != null and not img.is_empty():
+				# 단추에는 24~30px로 들어간다. 큰 그림을 바로 줄이면 깨져 보여서 미리 부드럽게 줄여 둔다
+				if img.is_compressed():
+					img.decompress()
+				img = img.get_region(Rect2i(part))
+				img.resize(ICON_PX, ICON_PX, Image.INTERPOLATE_LANCZOS)
+				out = ImageTexture.create_from_image(img)
+			else:
+				var a = AtlasTexture.new()
+				a.atlas = t
+				a.region = part
+				out = a
 	_cache[key] = out
 	return out
 
 
-## 왕조가 바뀌는 세력은 지금 이름에 맞는 문장을 먼저 찾는다 (예: emblems/china_sui.png), 없으면 세력 문장.
-const DYNASTY_KEYS = {"북제": "qi", "수": "sui", "당": "tang"}
+## 단추에 아이콘을 단다. 그림이 없으면 글만 남는다.
+static func set_icon(b: Button, name: String, width: int = 24) -> void:
+	b.icon = icon(name) if name != "" else null
+	b.add_theme_constant_override("icon_max_width", width)
+	b.add_theme_constant_override("h_separation", 6)
+	if b.icon != null:
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT   # 넓은 단추에서도 그림과 글이 떨어지지 않게
+
+
+## 왕조가 바뀌는 세력은 지금 이름에 맞는 문장을 먼저 찾는다 (예: 수 → emblems/china_sui.png), 없으면 세력 문장.
+## 청은 후금(jurchen)이 이름을 바꾼 나라라서, 세력 id가 아니라 나라 이름으로 찾는다.
+const DYNASTY_EMBLEMS = {"북제": "china_qi", "수": "china_sui", "당": "china_tang", "송": "china_song", "명": "china_ming", "청": "china_qing", "대한제국": "joseon_empire"}
 
 static func emblem(faction: String) -> Texture2D:
 	var g = Engine.get_main_loop().root.get_node_or_null("/root/Game")
-	if g != null and g.get("facs") is Dictionary and g.facs.has(faction):
-		var key = DYNASTY_KEYS.get(str(g.facs[faction].get("name", "")), "")
-		if key != "":
-			var t = tex("emblems/%s_%s.png" % [faction, key])
-			if t != null:
-				return t
+	var gd = Engine.get_main_loop().root.get_node_or_null("/root/GameData")
+	var name := ""
+	if gd != null:
+		name = gd.faction_def(faction).get("name", "")   # 시작 화면에서는 아직 놀이가 없다
+	if g != null and g.get("facs") is Dictionary and g.facs.has(faction) and g.era_id == gd.era_id:
+		name = g.facs[faction].get("name", name)
+	if DYNASTY_EMBLEMS.has(name):
+		var t = tex("emblems/%s.png" % DYNASTY_EMBLEMS[name])
+		if t != null:
+			return t
 	var t2 = tex("emblems/%s.png" % faction)
 	if t2 != null:
 		return t2
 	# 그림이 없는 세력은 세력 정의의 emblem(이어받은 나라의 문장)을 쓴다. 예: 후백제 → 백제
-	var gd = Engine.get_main_loop().root.get_node_or_null("/root/GameData")
 	if gd != null:
 		var alias: String = gd.faction_def(faction).get("emblem", "")
 		if alias != "":
