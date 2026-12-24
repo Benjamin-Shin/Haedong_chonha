@@ -29,6 +29,10 @@ var crown_log_only = false       # 켜면 왕이 바뀐 것을 창으로 띄우�
 var end_btn: Button
 var dip_btn: Button
 var auto_btn: Button
+var top_btns: Array = []         # [단추, 아이콘]. 자리가 모자라면 아이콘을 뗀다
+var side_scroll: ScrollContainer
+var guide: EraGuide              # 길잡이와 도움말. 놀이에 들어갈 때 만든다
+var spots: Dictionary = {}       # 길잡이가 가리킬 단추 {이름: Control}
 var selected = ""
 var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
@@ -127,6 +131,8 @@ func _build_ui() -> void:
 				map_view.zoom_by(f)
 			else:
 				_go_home())
+		if f <= 0.0:
+			spots["home"] = b
 		zb.add_child(b)
 	var snd = Button.new()
 	snd.text = "" if Art.icon("sound") != null else "♪"
@@ -171,7 +177,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["도움말", _on_help, ""], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -179,8 +185,11 @@ func _build_ui() -> void:
 		btn.custom_minimum_size = Vector2(92, 42)
 		btn.pressed.connect(b[1])
 		bar.add_child(btn)
+		if btn.icon != null and b[0] != "턴 종료":
+			top_btns.append([btn, btn.icon])
 		if b[0] == "턴 종료":
 			end_btn = btn
+			spots["end"] = btn
 			btn.custom_minimum_size = Vector2(120, 42)
 			btn.add_theme_font_override("font", serif)
 			btn.add_theme_font_size_override("font_size", 18)
@@ -188,8 +197,13 @@ func _build_ui() -> void:
 		if b[0] == "메뉴":
 			btn.custom_minimum_size = Vector2(64, 42)
 			btn.tooltip_text = GameMenu.TIP
+		if b[0] == "도움말":
+			btn.custom_minimum_size = Vector2(72, 42)
+			btn.tooltip_text = "게임 방법과 화면 설명 (F1)"
+			spots["help"] = btn
 		if b[0] == "외교":
 			dip_btn = btn
+			spots["dip"] = btn
 		if b[0] == "자동 내정":
 			auto_btn = btn
 
@@ -213,6 +227,7 @@ func _build_ui() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	col.add_child(scroll)
+	side_scroll = scroll
 	var inner = VBoxContainer.new()
 	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inner.add_theme_constant_override("separation", 10)
@@ -768,7 +783,16 @@ func _enter_game() -> void:
 	selected = ""
 	_go_home()
 	Game.note_circle()
+	rebuild_guide()
 	_refresh()
+
+
+## 지금 판과 처지에 맞는 길잡이를 새로 단다.
+func rebuild_guide() -> void:
+	if guide != null:
+		guide.queue_free()
+	guide = EraGuide.new(self)
+	hud.add_child(guide)
 
 
 ## 우리 도읍을 시작 배율로 비춘다.
@@ -787,6 +811,7 @@ func _refresh() -> void:
 	top_info.text = "%s · %s" % [Game.date_str(), GameData.era["name"] + ((" · %s 통일" % Game.fname(Game.unified)) if Game.unified != "" else "")
 		+ ("" if Game.mode == "nation" else " · " + Game.mode_label())]
 	for ch in top_res.get_children():
+		top_res.remove_child(ch)   # 남아 있으면 _fit_top이 옛 칸까지 센다
 		ch.queue_free()
 	if Game.mode == "clan" and Game.people.has(Game.hero):
 		var hg: Dictionary = Game.pv(Game.people[Game.hero])
@@ -799,8 +824,12 @@ func _refresh() -> void:
 		top_res.add_child(_chip("food", "군량", str(F["food"]), Color("e9dcc0")))
 		top_res.add_child(_chip("troops", "병력", map_view._fmt(Game.total_troops(Game.player)), Color("f0b8a0")))
 		top_res.add_child(_chip("def", "성", str(Game.cities_of(Game.player).size())))
+	spots.erase("phase")
 	for ph in Game.phases:
 		top_res.add_child(_chip("attack", "⚔", "%s · 원정군 %s · %d계절" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]], Color("ff9c84")))
+		if ph["target"] == Game.player:
+			spots["phase"] = top_res.get_child(-1)
+	_fit_top()
 	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
 	# 이번 계절에 명령이 남은 성이 없으면 자동 내정을 누를 수 없다
 	auto_btn.disabled = busy or not Game.can_auto_develop()
@@ -816,6 +845,28 @@ func _refresh() -> void:
 		var c = {"good": "e8b64a", "bad": "f0a48f", "info": "9fd0ff"}.get(l["k"], "b9aa92")
 		lines.append("[color=#%s]%s[/color]" % [c, l["t"]])
 	log_box.text = "\n".join(lines)
+	if guide != null and hud.visible:
+		guide.update()
+
+
+## 왕은 재산과 나라 창고가 함께 나와 위쪽 줄이 화면보다 길어진다. 넘치면 단추의 아이콘을 떼고 칸을 좁혀 턴 종료가 밀려나지 않게 한다.
+func _fit_top() -> void:
+	var bar: HBoxContainer = top_res.get_parent()
+	for tight in [false, true]:
+		for x in top_btns:
+			x[0].icon = null if tight else x[1]
+			x[0].custom_minimum_size.x = 0 if tight else 92
+			if tight:
+				x[0].add_theme_font_size_override("font_size", 14)
+			else:
+				x[0].remove_theme_font_size_override("font_size")
+		bar.add_theme_constant_override("separation", 5 if tight else 10)
+		if tight and Game.mode != "nation":
+			# 날짜와 시대 아래에 가문과 주인공을 적어 두 줄로 줄인다
+			top_info.text = top_info.text.replace(" · " + Game.mode_label(), "\n" + Game.mode_label())
+		top_info.add_theme_font_size_override("font_size", 13 if tight else 15)
+		if bar.get_combined_minimum_size().x + 16.0 <= hud.size.x:
+			return
 
 
 func _refresh_side() -> void:
@@ -825,6 +876,9 @@ func _refresh_side() -> void:
 		ch.queue_free()
 	for ch in side_low.get_children():
 		ch.queue_free()
+	for k in spots.keys():
+		if ":" in k or k in ["people", "petition", "campaign", "steward", "back"]:
+			spots.erase(k)
 	if selected == "":
 		if Game.mode == "clan":
 			_hero_panel()
@@ -858,6 +912,16 @@ func _refresh_side() -> void:
 	if GameData.is_village(c["id"]):
 		sub += "  ·  군락"
 	_side_header(c["f"], c["name"], sub)
+	var back = Button.new()
+	back.text = "◀ 주인공 화면으로" if Game.mode == "clan" else "◀ 나라 화면으로"
+	back.tooltip_text = "지도의 빈 곳을 눌러도 됩니다"
+	back.disabled = busy
+	back.add_theme_font_size_override("font_size", 13)
+	back.pressed.connect(func():
+		selected = ""
+		_refresh())
+	side_box.add_child(back)
+	spots["back"] = back
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
@@ -951,6 +1015,7 @@ func _steward_button() -> Button:
 	b.disabled = busy
 	b.custom_minimum_size = Vector2(0, 38)
 	b.pressed.connect(_on_stewards)
+	spots["steward"] = b
 	return b
 
 
@@ -1322,7 +1387,9 @@ func _hero_panel() -> void:
 		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 	side_box.add_child(_hint(info_l))
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
-		side_box.add_child(_people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP]))
+		var pb := _people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP])
+		side_box.add_child(pb)
+		spots["people"] = pb
 	if g["st"] == "act":
 		side_box.add_child(_party_button())
 	if Petition.eligible(Game):
@@ -1335,6 +1402,7 @@ func _hero_panel() -> void:
 		wb.tooltip_text = "칠 성을 골라 군사를 내자고 청한다. 받아들여지면 곧바로 출진한다. 계절의 할 일 횟수는 쓰지 않는다"
 		wb.disabled = busy or ww > 0
 		wb.pressed.connect(_on_campaign)
+		spots["campaign"] = wb
 		side_box.add_child(wb)
 	if Talent.eligible(Game):
 		var ab = Button.new()
@@ -1362,6 +1430,7 @@ func _hero_panel() -> void:
 		b.custom_minimum_size = Vector2(0, 32)
 		b.add_theme_font_size_override("font_size", 14)
 		var aid: String = a[0]
+		spots["hero:" + aid] = b
 		b.pressed.connect(func():
 			var msg: String = Game.hero_act(aid)
 			Sfx.hero(aid)
@@ -1517,6 +1586,7 @@ func _petition_buttons(g: Dictionary) -> void:
 	b.tooltip_text = "%s에 관한 일을 왕에게 청한다. 받아들여지면 나라 창고의 금으로 이루어지고 공적을 얻는다" % "·".join(Petition.kinds(g).map(func(k): return Petition.KINDS[k][0]))
 	b.disabled = busy or left <= 0
 	b.pressed.connect(_on_petition)
+	spots["petition"] = b
 	side_box.add_child(b)
 	if Petition.is_chief(Game):
 		var p = Button.new()
@@ -1758,6 +1828,8 @@ func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "", ti
 	b.add_theme_font_size_override("font_size", 13)
 	b.disabled = not enabled
 	b.pressed.connect(cb)
+	if icon_name != "":
+		spots["cmd:" + icon_name] = b
 	cmd_grid.add_child(b)
 
 
@@ -1806,6 +1878,10 @@ func _on_city(id: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1 and hud.visible:
+		get_viewport().set_input_as_handled()
+		_on_help()
+		return
 	# 현대, 싸움, 시작 화면에서는 hud가 꺼져 있다
 	if not event.is_action_pressed("ui_cancel") or not hud.visible:
 		return
@@ -2203,8 +2279,13 @@ func _on_menu() -> void:
 		_show_title()
 
 
+func _on_help() -> void:
+	if not busy and GameMenu.can_open(self):
+		guide.open_help()
+
+
 func _option_rows() -> Array:
-	return [_crown_check("왕 교체는 로그로만 보기")]
+	return [guide.option_row(), _crown_check("왕 교체는 로그로만 보기")]
 
 
 func _save() -> bool:

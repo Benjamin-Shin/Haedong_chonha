@@ -1,7 +1,7 @@
 class_name Guide
 extends Control
 ## 게임 안내: 지도 왼쪽 위의 길잡이(첫 몇 턴을 한 걸음씩 이끈다)와 언제든 여는 도움말 창.
-## 글은 시대 팩의 guide.json {steps, tips, topics}에 있다. 시대마다 다른 조건과 값은 이 클래스를 이어받아 채운다 (corp_guide.gd).
+## 글은 시대 팩의 guide.json {steps, tips, topics}에 있다. 시대마다 다른 조건과 값은 이 클래스를 이어받아 채운다 (현대·미래 corp_guide.gd, 옛 시대 era_guide.gd).
 ##   steps  차례로 보여 주는 걸음. step_done()이 참이 되면 다음으로 넘어간다
 ##   tips   걸음을 마친 뒤, tip_ready()가 처음 참이 될 때 한 번씩 보여 준다
 ##   topics 도움말 창의 항목
@@ -168,6 +168,20 @@ func _on_next() -> void:
 func _on_off() -> void:
 	state["off"] = true
 	update()
+
+
+## 옵션 창에 넣을 "길잡이 보기" 칸
+func option_row() -> CheckBox:
+	var cb := CheckBox.new()
+	var write := func(on: bool): cb.text = "길잡이 보기" + (" · 켬" if on else " · 끔")
+	cb.button_pressed = not state["off"]
+	write.call(cb.button_pressed)
+	cb.tooltip_text = "할 일을 알려 주는 지도 왼쪽 위의 창"
+	cb.toggled.connect(func(on):
+		write.call(on)
+		state["off"] = not on
+		update())
+	return cb
 
 
 func restart() -> void:
