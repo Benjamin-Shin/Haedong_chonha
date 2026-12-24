@@ -16,15 +16,15 @@ static func parts(full: String, surname: String, style: String = "kr") -> Dictio
 			if full.ends_with(s):
 				post = s
 	return {"pre": pre, "given": full.substr(pre.length(), full.length() - pre.length() - post.length()), "post": post, "style": style,
-		"max": MAX_KR if style == "kr" else MAX_OTHER}
+		"max": MAX_KR if style == "kr" and I18n.lang == "ko" else MAX_OTHER}
 
 
-## 친 글을 이름으로 다듬는다. 한글·한자·로마자만 남기고, 성씨까지 쳤으면 뗀다. 쓸 글자가 없으면 "".
+## 친 글을 이름으로 다듬는다. 한글·한자·가나·로마자만 남기고, 성씨까지 쳤으면 뗀다. 쓸 글자가 없으면 "".
 static func clean(text: String, p: Dictionary) -> String:
 	var s := ""
 	for ch in text:
 		var u := ch.unicode_at(0)
-		if u >= 0xAC00 and u <= 0xD7A3 or u >= 0x4E00 and u <= 0x9FFF or u >= 0x41 and u <= 0x5A or u >= 0x61 and u <= 0x7A:
+		if u >= 0xAC00 and u <= 0xD7A3 or u >= 0x4E00 and u <= 0x9FFF or u >= 0x3041 and u <= 0x30FC or u >= 0x41 and u <= 0x5A or u >= 0x61 and u <= 0x7A:
 			s += ch
 	var sur: String = p["pre"].strip_edges()
 	if sur != "" and s.begins_with(sur) and s.length() >= sur.length() + 2:

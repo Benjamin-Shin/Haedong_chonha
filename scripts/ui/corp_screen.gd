@@ -102,8 +102,8 @@ static func found(h: Node, o: Dictionary, past: Dictionary = {}) -> bool:
 		w.custom_minimum_size = Vector2(340, 40)
 		box.add_child(w)
 	var nm := LineEdit.new()
-	nm.text = "새벽상회"
-	nm.max_length = 10
+	nm.text = I18n.t("새벽상회")
+	nm.max_length = 10 if I18n.lang == "ko" else 20
 	row.call("회사 이름", nm)
 	var sur := OptionButton.new()
 	for s in Corp.SURNAMES:
@@ -116,8 +116,8 @@ static func found(h: Node, o: Dictionary, past: Dictionary = {}) -> bool:
 	sur.select(surs.find(kin if kin != "" else "한"))
 	row.call("성씨", sur)
 	var given := LineEdit.new()
-	given.text = "길수"
-	given.max_length = 4
+	given.text = I18n.given("길수")
+	given.max_length = 4 if I18n.lang == "ko" else 10
 	row.call("창업주 이름", given)
 	var sex := OptionButton.new()
 	sex.add_item("남자")

@@ -16,6 +16,8 @@ func _initialize() -> void:
 	var seen := {}
 	var missing := {}
 	for path in _files("res://data"):
+		if "/i18n/" in path:
+			continue        # 번역은 언어마다 글꼴이 다르다. tools/i18n.py check가 본다
 		for ch in FileAccess.get_file_as_string(path):
 			var u: int = ch.unicode_at(0)
 			var cjk: bool = (u >= 0x3400 and u <= 0x9fff) or (u >= 0xac00 and u <= 0xd7a3) or (u >= 0xf900 and u <= 0xfaff) or u >= 0x20000

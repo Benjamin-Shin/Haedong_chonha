@@ -240,7 +240,7 @@ func find(q: String, limit: int) -> Array:
 		var p: Dictionary = people[id]
 		if p["n"] == q or p["h"] == q:
 			same.append(id)
-		elif p["n"].contains(q) or p["h"].contains(q) or str(p["e"].get("alias", "")).contains(q) or str(p["e"].get("name", "")).contains(q):
+		elif I18n.known(p["n"], q) or p["n"].contains(q) or p["h"].contains(q) or str(p["e"].get("alias", "")).contains(q) or str(p["e"].get("name", "")).contains(q):
 			part.append(id)
 	same.sort_custom(_older)
 	part.sort_custom(_older)

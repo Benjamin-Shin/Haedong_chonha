@@ -105,7 +105,7 @@ def holes(s):
 
 def bad_holes(k, v):
     want = set(holes(k))
-    have = set(re.findall(r"\{([\w:]+)(?:\|[^}]*)?\}", v))
+    have = set(re.findall(r"\{([\w:]+)(?:[|*][^}]*)?\}", v))
     return want != have
 
 
@@ -179,7 +179,7 @@ def check():
         return out
 
     rest = ("NotoSansKR-Medium.ttf", "HanjaFallback-Medium.ttf", "HanjaRare-Regular.ttf")
-    have = {"en": chars(*rest), "ja": chars("NotoSansJP-Medium.otf", *rest), "zh": chars("NotoSansSC-Medium.otf", *rest)}
+    have = {"en": chars(*rest), "ja": chars("NotoSansJP-Medium.otf", "NotoSansSC-Medium.otf", *rest), "zh": chars("NotoSansSC-Medium.otf", *rest)}
     bad = 0
     for path in sorted(glob.glob(os.path.join(OUT, "*.json"))):
         names = os.path.basename(path) in ("places.json", "people.json", "people_foreign.json", "surnames.json", "syllables.json")
@@ -188,7 +188,7 @@ def check():
                 continue
             for lang, x in zip(LANGS, v):
                 miss = {c for c in x if ord(c) > 32 and ord(c) not in have[lang]}
-                if miss or HANGUL.search(x) or (not names and x and bad_holes(k, x)):
+                if miss or HANGUL.search(x.replace("김_1.ogg", "")) or (not names and x and bad_holes(k, x)):
                     bad += 1
                     print(os.path.basename(path), lang, repr(k[:60]), "→", repr(x[:80]), "글꼴에 없다 %s" % miss if miss else "")
     print("I18N_CHECK", "OK" if bad == 0 else "FAIL %d" % bad)

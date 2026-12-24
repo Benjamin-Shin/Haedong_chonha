@@ -19,7 +19,8 @@ const MARK_RE := "을\\(를\\)|은\\(는\\)|이\\(가\\)|과\\(와\\)|\\(으\\)�
 
 static var lang := "ko"
 static var it: I18n = null
-static var corp: Corp = null         # 지금 하는 현대·미래 판
+static var game: Node = null         # Game (Lang이 넣는다. 여기서 바로 부르면 시험 스크립트가 이 파일을 읽지 못한다)
+static var corp: RefCounted = null         # 지금 하는 현대·미래 판
 
 var exact := {}                       # 한국어 → 번역
 var names := {}                       # 나라·도시 이름 → 번역 (끼워 넣는 말에서는 이것이 먼저)
@@ -41,6 +42,18 @@ static func t(text: String) -> String:
 	return text if it == null else it.translate(text)
 
 
+## 고른 언어로 본 이름에 찾는 말이 들어 있는가 (사람 찾기 칸에서 쓴다)
+static func known(name: String, q: String) -> bool:
+	if it == null or q == "":
+		return false
+	return it._word(name, false).to_lower().contains(q.to_lower())
+
+
+## 미리 적어 두는 이름(성 없이)을 고른 언어의 글자로. 이름 칸에 그대로 보이므로 저장되는 이름도 이것이 된다.
+static func given(name: String) -> String:
+	return name if it == null else it.person("", name)
+
+
 static func set_lang(id: String) -> void:
 	if not LANGS.any(func(l): return l[0] == id):
 		id = "ko"
@@ -57,9 +70,13 @@ static func set_lang(id: String) -> void:
 	UITheme.apply_lang(id)
 
 
+static func testing() -> bool:
+	return DisplayServer.get_name() == "headless" or OS.get_cmdline_args().has("--script") or OS.get_cmdline_args().has("-s")
+
+
 ## 처음 켰을 때의 언어: 컴퓨터의 언어를 따른다. 시험(--script)과 화면 없는 실행은 늘 한국어.
 static func system_lang() -> String:
-	if DisplayServer.get_name() == "headless" or OS.get_cmdline_args().has("--script") or OS.get_cmdline_args().has("-s"):
+	if testing():
 		return "ko"
 	var l := OS.get_locale_language()
 	return l if LANGS.any(func(x): return x[0] == l) else "en"
@@ -225,6 +242,8 @@ func translate(s: String) -> String:
 	if not has_hangul(s):
 		return s
 	var r := _tr(s, 0, false)
+	if not "\n" in s and hangul(r) * 5 >= hangul(s) * 2:
+		r = s                      # 반쯤 옮긴 글은 읽을 수 없으니 한국어 그대로 둔다
 	if cache.size() > 20000:
 		cache.clear()
 	cache[s] = r
@@ -279,7 +298,14 @@ func _word(s: String, arg: bool) -> String:
 ## 지어낸 사람의 이름: 성 + 이름 한두 글자.
 func _invented(s: String, arg: bool) -> String:
 	var n := s.length()
-	if n < 2 or n > 5 or hangul(s) != n:
+	if game == null or n < 2 or n > 12:
+		return ""
+	if hangul(s) != n:
+		for l in [2, 1]:            # 김Minho처럼 이름만 다른 글자로 지은 사람
+			if surnames.has(s.left(l)) and not has_hangul(s.substr(l)) and _in_play(s):
+				return surnames[s.left(l)] + (" " if locale == "en" else "") + s.substr(l).strip_edges()
+		return ""
+	if n > 5:
 		return ""
 	for l in [2, 1]:
 		if n - l < 1 or n - l > 2 or not surnames.has(s.left(l)):
@@ -287,7 +313,7 @@ func _invented(s: String, arg: bool) -> String:
 		var given := s.substr(l)
 		var made := true
 		for ch in given:
-			made = made and (ch in Game.GIVEN_A or ch in Game.GIVEN_B or ch in Game.GIVEN_F)
+			made = made and (ch in game.GIVEN_A or ch in game.GIVEN_B or ch in game.GIVEN_F)
 		if made and given.length() == 2 or _in_play(s):
 			return person(s.left(l), given)
 	if _in_play(s):
@@ -297,8 +323,8 @@ func _invented(s: String, arg: bool) -> String:
 
 ## 이번 판에 그런 이름의 사람이 있는가 (플레이어가 지은 이름)
 func _in_play(s: String) -> bool:
-	for id in Game.people:
-		var g: Dictionary = Game.people[id]
+	for id in game.people:
+		var g: Dictionary = game.people[id]
 		if g.get("name", "") == s or g.get("spouse", "") == s:
 			return true
 	if corp != null:
@@ -357,6 +383,8 @@ func _sentence_like(s: String, depth: int, arg: bool) -> String:
 		var m := _regex(tp).search(s)
 		if m == null:
 			continue
+		if tp[0] < 10 and _spans(m):
+			continue
 		tried += 1
 		var r := _fill(tp, m, depth)
 		var h := hangul(r)
@@ -371,12 +399,30 @@ func _sentence_like(s: String, depth: int, arg: bool) -> String:
 	return sp if hangul(sp) < left else best
 
 
+## 짧은 틀이 여러 토막에 걸쳐 맞았는가: "%d년 %s"가 "551년 봄 · 사국시대"를 통째로 먹지 않게 한다.
+static func _spans(m: RegExMatch) -> bool:
+	for i in range(1, m.get_group_count() + 1):
+		for sep in [" · ", "\n", ". ", "  "]:
+			if sep in m.get_string(i):
+				return true
+	return false
+
+
 func _fill(tp: Array, m: RegExMatch, depth: int) -> String:
 	var out: String = tp[2]
 	for i in tp[5].size():
 		var raw := m.get_string(i + 1)
 		var v := _tr(raw, depth + 1, true)
 		out = out.replace("{%s}" % tp[5][i], v)
+		var x := out.find("{%s*" % tp[5][i])       # {0*10}k: 만·억처럼 단위가 다른 수를 곱해 맞춘다
+		if x >= 0:
+			var y := out.find("}", x)
+			var num := raw.replace(",", "").to_float() * out.substr(x, y - x).get_slice("*", 1).to_float()
+			var unit := out.substr(y + 1)
+			if num >= 1000.0 and unit.begins_with("M"):
+				num /= 1000.0
+				unit = "B" + unit.substr(1)
+			out = out.left(x) + String.num(num, 1).trim_suffix(".0") + unit
 		var p := out.find("{%s|" % tp[5][i])       # {0|city|cities}: 하나일 때와 여럿일 때
 		while p >= 0:
 			var e := out.find("}", p)
@@ -386,6 +432,12 @@ func _fill(tp: Array, m: RegExMatch, depth: int) -> String:
 			out = out.substr(0, p) + (f[1] if raw in ["1", "+1", "-1"] else f[f.size() - 1]) + out.substr(e + 1)
 			p = out.find("{%s|" % tp[5][i])
 	return out
+
+
+## 문장 하나. 반쯤 옮겨지면 한국어 그대로 둔다.
+func _whole(s: String, depth: int, arg: bool) -> String:
+	var r := _tr(s, depth + 1, arg)
+	return s if hangul(r) * 5 >= hangul(s) * 2 else r
 
 
 func _split(s: String, depth: int, arg: bool) -> String:
@@ -405,15 +457,15 @@ func _split(s: String, depth: int, arg: bool) -> String:
 			var out := ""
 			var at := 0
 			for m in cuts:
-				var one := _tr(s.substr(at, m.get_start() - at), depth + 1, arg)
+				var one := _whole(s.substr(at, m.get_start() - at), depth, arg)
 				out += one + ("" if locale != "en" and not has_hangul(one) else " ")
 				at = m.get_end()
-			return out + _tr(s.substr(at), depth + 1, arg)
+			return out + _whole(s.substr(at), depth, arg)
 	for sep in SEPS:
 		if sep in s:
 			var parts: Array = []
 			for p in s.split(sep):
-				parts.append(_tr(p, depth + 1, arg))
+				parts.append(_whole(p, depth, arg) if sep == "\n" else _tr(p, depth + 1, arg))
 			return _pre(sep).join(parts)
 	var q := _paren.search(s)
 	if q != null and (q.get_string(1) != "" or q.get_string(5) != "" or q.get_string(3) != s):

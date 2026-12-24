@@ -1,0 +1,422 @@
+고구려¦Goguryeo¦高句麗
+백제¦Baekje¦百濟
+신라¦Silla¦新羅
+가야¦Gaya¦伽倻
+왜¦Wa¦倭
+에미시¦Emishi¦蝦夷
+북제¦Northern Qi¦北齊
+서위¦Western Wei¦西魏
+북주¦Northern Zhou¦北周
+양¦Liang¦梁
+진¦Chen¦陳
+수¦Sui¦隋
+돌궐¦Göktürks¦突厥
+말갈¦Malgal¦靺鞨
+발해¦Balhae¦渤海
+주¦Zhou¦周
+당¦Tang¦唐
+일본¦Japan¦日本
+거란¦Khitan¦契丹
+호족¦Local Lords¦豪族
+장안¦Chang'an¦長安
+후백제¦Later Baekje¦後百濟
+후고구려¦Later Goguryeo¦後高句麗
+태봉¦Taebong¦泰封
+고려¦Goryeo¦高麗
+요¦Liao¦遼
+여진¦Jurchen¦女眞
+금¦Jin¦金
+몽골 부족¦Mongol Tribes¦蒙古部族¦モンゴル諸部¦蒙古部族
+몽골¦Mongolia¦蒙古¦モンゴル¦蒙古
+원¦Yuan¦元
+후진¦Later Jin¦後晉
+후한¦Later Han¦後漢
+후주¦Later Zhou¦後周
+송¦Song¦宋
+대위¦Daewi¦大爲
+삼별초¦Sambyeolcho¦三別抄
+민란¦Rebels¦民亂¦民乱¦民乱
+명¦Ming¦明
+조선¦Joseon¦朝鮮
+북원¦Northern Yuan¦北元
+후금¦Later Jin (Manchu)¦後金
+청¦Qing¦淸¦清¦清
+대한제국¦Korean Empire¦大韓帝國
+러시아¦Russia¦¦ロシア¦俄罗斯
+소련¦Soviet Union¦¦ソ連¦苏联
+중화민국¦Republic of China¦中華民國
+야마토¦Yamato¦大和
+쓰쿠시¦Tsukushi¦筑紫
+이즈모¦Izumo¦出雲
+기비¦Kibi¦吉備
+탐라¦Tamna¦耽羅
+금관가야¦Geumgwan Gaya¦金官伽倻
+사국¦Four Kingdoms¦四國
+남북국¦North and South States¦南北國
+미래¦Future¦未來
+근대¦Early Modern¦近代
+현대¦Modern¦現代
+평양¦Pyongyang¦平壤
+국내성¦Gungnae¦國內城
+오골성¦Ogol¦烏骨城
+요동성¦Liaodong¦遼東城
+안시성¦Ansi¦安市城
+비사성¦Bisa¦卑沙城
+신성¦Sinseong¦新城
+부여성¦Buyeo¦扶餘城
+책성¦Chaekseong¦柵城
+비열홀¦Biyeolhol¦比列忽
+한성¦Hanseong¦漢城
+국원성¦Gugwon¦國原城
+백암성¦Baegam¦白巖城
+개모성¦Gaemo¦蓋牟城
+건안성¦Geonan¦建安城
+낭랑산성¦Nangnang¦娘娘山城
+박작성¦Bakjak¦泊灼城
+목저성¦Mokjeo¦木底城
+졸본¦Jolbon¦卒本
+나통산성¦Natong¦羅通山城
+용담산성¦Yongdam¦龍潭山城
+안주성¦Anju¦安州城
+한홀¦Hanhol¦漢忽
+오곡¦Ogok¦五谷
+부소갑¦Busogap¦扶蘇岬
+철원¦Cheorwon¦鐵原
+옥저¦Okjeo¦沃沮
+사비¦Sabi¦泗沘
+도살성¦Dosal¦道薩城
+완산¦Wansan¦完山
+고룡¦Goryong¦古龍
+무진¦Mujin¦武珍
+서라벌¦Seorabeol¦徐羅伐
+금관¦Geumgwan¦金官
+사벌¦Sabeol¦沙伐
+관산성¦Gwansan¦管山城
+실직¦Siljik¦悉直
+하슬라¦Haseulla¦何瑟羅
+우산국¦Usan¦于山國
+대가야¦Daegaya¦大伽倻
+아라가야¦Aragaya¦阿羅伽倻
+소가야¦Sogaya¦小伽倻
+유주¦Youzhou¦幽州
+영주¦Yingzhou¦營州
+등주¦Dengzhou¦登州
+송막¦Songmo¦松漠
+속말¦Sokmal¦粟末
+흑수¦Heuksu¦黑水
+업¦Ye¦鄴
+진양¦Jinyang¦晉陽
+정주¦Dingzhou¦定州
+낙양¦Luoyang¦洛陽
+청주(산둥)¦Qingzhou¦靑州(山東)¦青州（山東）¦青州（山东）
+팽성¦Pengcheng¦彭城
+수춘¦Shouchun¦壽春
+포판¦Puban¦蒲坂
+옥벽¦Yubi¦玉壁
+통만¦Tongwan¦統萬
+양양¦Xiangyang¦襄陽
+한중¦Hanzhong¦漢中
+건강¦Jiankang¦建康
+오군¦Wujun¦吳郡
+회계¦Kuaiji¦會稽
+강주¦Jiangzhou¦江州
+강하¦Jiangxia¦江夏
+강릉(형주)¦Jiangling¦江陵(荊州)¦江陵（荊州）¦江陵（荆州）
+음산¦Yin Mountains¦陰山
+히¦Hi¦火
+도요¦Toyo¦豐¦豊¦丰
+휴가¦Hyuga¦日向
+이요¦Iyo¦伊豫¦伊予¦伊予
+고시¦Koshi¦越
+오와리¦Owari¦尾張
+시나노¦Shinano¦信濃
+스루가¦Suruga¦駿河
+게노¦Keno¦毛野
+무사시¦Musashi¦武藏
+금성¦Geumseong¦金城
+금관경¦Geumgwan-gyeong¦金官京
+달구벌¦Dalgubeol¦達句伐
+상주¦Sangju¦尙州¦尚州¦尚州
+서원경¦Seowon-gyeong¦西原京
+웅주¦Ungju¦熊州
+전주¦Jeonju¦全州
+남원경¦Namwon-gyeong¦南原京
+무주¦Muju¦武州
+청해진¦Cheonghaejin¦淸海鎭¦清海鎮¦清海镇
+중원경¦Jungwon-gyeong¦中原京
+북원경¦Bugwon-gyeong¦北原京
+한주¦Hanju¦漢州
+송악¦Songak¦松嶽¦松嶽¦松岳
+명주¦Myeongju¦溟州
+정천¦Jeongcheon¦井泉
+동모산¦Dongmosan¦東牟山
+상경¦Sanggyeong¦上京
+부여부¦Buyeo-bu¦扶餘府
+남해¦South Sea¦南海
+다자이후¦Dazaifu¦大宰府¦大宰府¦大宰府
+개경¦Gaegyeong¦開京
+서경¦Seogyeong¦西京
+동경¦Donggyeong¦東京
+남경¦Namgyeong¦南京
+강화¦Ganghwa¦江華
+김해¦Gimhae¦金海
+대구¦Daegu¦大邱
+진주¦Jinju¦晉州
+청주¦Cheongju¦淸州¦清州¦清州
+공주¦Gongju¦公州
+남원¦Namwon¦南原
+나주¦Naju¦羅州
+완도¦Wando¦莞島
+진도¦Jindo¦珍島
+충주¦Chungju¦忠州
+원주¦Wonju¦原州
+안변¦Anbyeon¦安邊
+화주¦Hwaju¦和州
+귀주¦Gwiju¦龜州
+흥화진¦Heunghwajin¦興化鎭¦興化鎮¦兴化镇
+함주¦Hamju¦咸州
+길주¦Gilju¦吉州
+내원성¦Naewon¦來遠城
+아성¦Acheng¦阿城
+요양¦Liaoyang¦遼陽
+해주¦Haeju¦海州
+복주¦Fuzhou (Liaodong)¦復州
+심주¦Shenzhou¦瀋州
+동단¦Dongdan¦東丹
+홀한성¦Holhan¦忽汗城
+황룡부¦Huanglong¦黃龍府
+임황부¦Linhuang¦臨潢府
+중경¦Zhongjing¦中京
+연경¦Yanjing¦燕京
+몽골 초원¦Mongolian Steppe¦蒙古草原¦モンゴル高原¦蒙古草原
+밀주¦Mizhou¦密州
+교토¦Kyoto¦京都
+한양¦Hanyang¦漢陽
+개성¦Kaesong¦開城
+경주¦Gyeongju¦慶州
+동래¦Dongnae¦東萊
+통영¦Tongyeong¦統營
+강진¦Gangjin¦康津
+제주¦Jeju¦濟州
+강릉¦Gangneung¦江陵
+울릉도¦Ulleungdo¦鬱陵島¦鬱陵島¦郁陵岛
+영흥¦Yeongheung¦永興
+함흥¦Hamhung¦咸興
+의주¦Uiju¦義州
+수원¦Suwon¦水原
+인천¦Incheon¦仁川
+황주¦Hwangju¦黃州
+안주¦Anju¦安州
+홍주¦Hongju¦洪州
+안동¦Andong¦安東
+울산¦Ulsan¦蔚山
+순천¦Suncheon¦順天
+광주¦Gwangju¦光州
+삼척¦Samcheok¦三陟
+북청¦Bukcheong¦北靑¦北青¦北青
+경성¦Kyongsong¦鏡城
+강계¦Ganggye¦江界
+회령¦Hoeryong¦會寧
+훈춘¦Hunchun¦琿春
+허투알라¦Hetu Ala¦赫圖阿拉
+돈화¦Dunhua¦敦化
+영고탑¦Ningguta¦寧古塔
+울라¦Ula¦烏拉
+야인¦Yain Jurchens¦野人
+봉황성¦Fenghuang¦鳳凰城
+심양¦Shenyang¦瀋陽
+해성¦Haicheng¦海城
+금주¦Jinzhou¦金州
+개원¦Kaiyuan¦開原
+광녕¦Guangning¦廣寧
+산해관¦Shanhaiguan¦山海關
+북경¦Beijing¦北京
+산동¦Shandong¦山東
+차하르¦Chahar¦察哈爾
+대마도¦Tsushima¦對馬島
+규슈¦Kyushu¦九州
+산요¦San'yo¦山陽
+부산¦Busan¦釜山
+목포¦Mokpo¦木浦
+원산¦Wonsan¦元山
+제물포¦Jemulpo¦濟物浦
+청진¦Chongjin¦淸津¦清津¦清津
+용정¦Longjing¦龍井
+집안¦Ji'an¦集安
+통화¦Tonghua¦通化
+영안¦Ning'an¦寧安
+길림¦Jilin¦吉林
+목단강¦Mudanjiang¦牡丹江
+장춘¦Changchun¦長春
+창춘¦Changchun¦長春
+하얼빈¦Harbin¦哈爾濱
+봉천¦Fengtian¦奉天
+영구¦Yingkou¦營口
+뤼순¦Lüshun¦旅順
+블라디보스토크¦Vladivostok¦¦ウラジオストク¦符拉迪沃斯托克
+베이징¦Beijing¦北京
+톈진¦Tianjin¦天津
+옌타이¦Yantai¦煙臺¦煙台¦烟台
+칭다오¦Qingdao¦靑島¦青島¦青岛
+난징¦Nanjing¦南京
+상하이¦Shanghai¦上海
+외몽골¦Outer Mongolia¦外蒙古¦外モンゴル¦外蒙古
+쓰시마¦Tsushima¦對馬
+후쿠오카¦Fukuoka¦福岡
+나가사키¦Nagasaki¦長崎
+마쓰에¦Matsue¦松江
+히로시마¦Hiroshima¦廣島
+오사카¦Osaka¦大阪
+도쿄¦Tokyo¦東京
+서울¦Seoul¦¦ソウル¦首尔
+춘천¦Chuncheon¦春川
+천안¦Cheonan¦天安
+대전¦Daejeon¦大田
+군산¦Gunsan¦群山
+여수¦Yeosu¦麗水
+구미¦Gumi¦龜尾
+포항¦Pohang¦浦項
+마산¦Masan¦馬山
+거제¦Geoje¦巨濟
+신의주¦Sinuiju¦新義州
+혜산¦Hyesan¦惠山
+선양¦Shenyang¦瀋陽
+다롄¦Dalian¦大連
+웨이하이¦Weihai¦威海
+옌지¦Yanji¦延吉
+압록강¦Yalu River¦鴨綠江
+대동강¦Taedong River¦大同江
+한강¦Han River¦漢江
+금강¦Geum River¦錦江
+낙동강¦Nakdong River¦洛東江
+요하¦Liao River¦遼河
+두만강¦Tumen River¦豆滿江¦豆満江¦图们江
+송화강¦Songhua River¦松花江
+흑룡강¦Heilong River¦黑龍江
+시라무렌¦Shira Muren¦西拉木倫¦シラムレン¦西拉木伦
+서요하¦West Liao River¦西遼河
+한수¦Han River (China)¦漢水
+장강¦Yangtze River¦長江
+황하¦Yellow River¦黃河
+위수¦Wei River¦渭水
+회수¦Huai River¦淮水
+백두산¦Mt. Baekdu¦白頭山
+동해¦East Sea¦東海¦東海¦韩国东海
+황해¦Yellow Sea¦黃海
+발해만¦Bohai Bay¦渤海灣
+동중국해¦East China Sea¦東中國海¦東シナ海¦东中国海
+태평양¦Pacific Ocean¦太平洋
+백두대간¦Baekdu-daegan¦白頭大幹
+함경산맥¦Hamgyong Mountains¦咸鏡山脈
+낭림·묘향¦Rangnim–Myohyang¦狼林·妙香¦狼林・妙香¦狼林·妙香
+장백¦Changbai¦長白
+천산·용강¦Qianshan–Longgang¦千山·龍崗¦千山・龍崗¦千山·龙岗
+연산¦Yan Mountains¦燕山
+의무려¦Yiwulü¦醫巫閭
+대흥안령¦Greater Khingan¦大興安嶺
+태산¦Mount Tai¦泰山
+주고쿠¦Chugoku¦中國¦中国地方¦中国地区（日本）
+기이¦Kii¦紀伊
+태행산¦Taihang Mountains¦太行山
+여량산¦Lüliang Mountains¦呂梁山
+진령¦Qinling¦秦嶺
+대파산¦Daba Mountains¦大巴山
+대별산¦Dabie Mountains¦大別山
+무이산¦Wuyi Mountains¦武夷山
+남령·상서¦Nanling–Xiangxi¦南嶺·湘西¦南嶺・湘西¦南岭·湘西
+시코쿠¦Shikoku¦四國
+일본알프스¦Japanese Alps¦¦日本アルプス¦日本阿尔卑斯
+간토 산지¦Kanto Mountains¦關東山地
+오우¦Ou Mountains¦奧羽
+청천강¦Chongchon River¦淸川江¦清川江¦清川江
+예성강¦Ryesong River¦禮成江
+임진강¦Imjin River¦臨津江
+북한강¦Bukhan River¦北漢江
+섬진강¦Seomjin River¦蟾津江
+영산강¦Yeongsan River¦榮山江
+남강¦Nam River¦南江
+금호강¦Geumho River¦琴湖江
+형산강¦Hyeongsan River¦兄山江
+장진강¦Changjin River¦長津江
+독로강¦Tongno River¦禿魯江
+비류수¦Biryu River¦沸流水
+태자하¦Taizi River¦太子河
+혼하¦Hun River¦渾河
+요도가와¦Yodo River¦淀川
+도네가와¦Tone River¦利根川
+모가미가와¦Mogami River¦最上川
+흥개호¦Lake Khanka¦興凱湖
+태호¦Lake Tai¦太湖
+파양호¦Poyang Lake¦鄱陽湖
+비와호¦Lake Biwa¦琵琶湖
+동정호¦Dongting Lake¦洞庭湖
+금강산¦Mt. Geumgang¦金剛山
+한라산¦Mt. Halla¦漢拏山
+설악산¦Mt. Seorak¦雪嶽山¦雪岳山¦雪岳山
+지리산¦Mt. Jiri¦智異山
+묘향산¦Mt. Myohyang¦妙香山
+북한산¦Mt. Bukhan¦北漢山
+태백산¦Mt. Taebaek¦太白山
+성산일출봉¦Seongsan Ilchulbong¦城山日出峰
+화산¦Mount Hua¦華山
+숭산¦Mount Song¦嵩山
+여산¦Mount Lu¦廬山
+장강삼협¦Three Gorges¦長江三峽
+후지산¦Mt. Fuji¦富士山
+아소산¦Mt. Aso¦阿蘇山
+독도¦Dokdo¦獨島
+광개토대왕릉비¦Stele of Gwanggaeto the Great¦廣開土大王陵碑
+장군총¦Tomb of the General¦將軍塚
+강화 고인돌¦Ganghwa Dolmens¦江華支石墓
+첨성대¦Cheomseongdae¦瞻星臺
+황룡사 구층목탑¦Hwangnyongsa Pagoda¦皇龍寺九層木塔
+미륵사지 석탑¦Mireuksa Stone Pagoda¦彌勒寺址石塔
+정림사지 오층석탑¦Jeongnimsa Stone Pagoda¦定林寺址五層石塔
+불국사¦Bulguksa¦佛國寺
+문무대왕릉¦Tomb of King Munmu¦文武大王陵
+만리장성¦Great Wall¦萬里長城
+용문석굴¦Longmen Grottoes¦龍門石窟
+대안탑¦Giant Wild Goose Pagoda¦大雁塔
+황학루¦Yellow Crane Tower¦黃鶴樓
+호류지¦Horyu-ji¦法隆寺
+도다이지¦Todai-ji¦東大寺
+이쓰쿠시마 신사¦Itsukushima Shrine¦嚴島神社
+해인사¦Haeinsa¦海印寺
+부석사¦Buseoksa¦浮石寺
+수원 화성¦Hwaseong Fortress¦水原華城
+남한산성¦Namhansanseong¦南漢山城
+진주 촉석루¦Chokseongnu Pavilion¦晉州矗石樓
+독립문¦Independence Gate¦獨立門
+명동성당¦Myeongdong Cathedral¦明洞聖堂
+팔미도 등대¦Palmido Lighthouse¦八尾島燈臺¦八尾島灯台¦八尾岛灯塔
+압록강 철교¦Yalu River Bridge¦鴨綠江鐵橋
+남산 타워¦Namsan Tower¦¦南山タワー¦南山塔
+63빌딩¦63 Building¦¦63ビル¦63大厦
+소양강댐¦Soyang Dam¦¦昭陽江ダム¦昭阳江大坝
+올림픽 주경기장¦Olympic Stadium¦¦オリンピック主競技場¦奥林匹克主体育场
+한빛탑¦Hanbit Tower¦¦ハンビッ塔¦韩光塔
+판문점¦Panmunjom¦板門店
+울산 조선소¦Ulsan Shipyard¦蔚山造船所¦蔚山造船所¦蔚山造船厂
+포항 제철소¦Pohang Steelworks¦浦項製鐵所¦浦項製鉄所¦浦项钢铁厂
+돌하르방¦Dol Hareubang¦¦トルハルバン¦石头爷爷
+하회마을¦Hahoe Village¦河回村
+서해대교¦Seohae Bridge¦西海大橋
+차령산맥¦Charyeong Mountains¦車嶺山脈
+노령산맥¦Noryeong Mountains¦蘆嶺山脈
+광주산맥¦Gwangju Mountains¦廣州山脈
+멸악산맥¦Myorak Mountains¦滅惡山脈
+언진산맥¦Onjin Mountains¦彦眞山脈
+적유령산맥¦Chogyuryong Mountains¦狄踰嶺山脈
+강남산맥¦Kangnam Mountains¦江南山脈
+낙동정맥¦Nakdong-jeongmaek¦洛東正脈
+부전령¦Pujon Pass¦赴戰嶺
+소백산맥 남쪽¦Southern Sobaek¦小白山脈南部
+단바¦Tanba¦丹波
+미카와¦Mikawa¦三河
+아부쿠마¦Abukuma¦阿武隈
+요동¦Liaodong¦遼東
+만주¦Manchuria¦滿洲
+한반도¦the Korean Peninsula¦韓半島
+중국¦China¦中國
+당나라¦Tang¦唐
+북한¦North Korea¦¦北朝鮮¦朝鲜

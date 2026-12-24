@@ -32,6 +32,7 @@ var _font: Font = preload("res://assets/fonts/NanumGothic-Bold.ttf")
 
 func _init(s: Skirmish) -> void:
 	sk = s
+	UITheme.track(_font, false)
 	clip_contents = true
 	for u in sk.units:
 		_track(u)

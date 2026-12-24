@@ -61,6 +61,8 @@ static func _set_fonts(f: Font, is_serif: bool) -> void:
 	var rest: Array[Font] = [preload("res://assets/fonts/NotoSansKR-Medium.ttf"), preload("res://assets/fonts/HanjaFallback-Medium.ttf"), preload("res://assets/fonts/HanjaRare-Regular.ttf")]
 	if LANG_FONTS.has(I18n.lang):
 		rest.push_front(load(LANG_FONTS[I18n.lang][1 if is_serif else 0]))
+		if I18n.lang == "ja":
+			rest.append(load(LANG_FONTS["zh"][0]))   # 왕의 이름에 쓴 드문 한자 몇 자
 	if f is FontVariation:
 		(f as FontVariation).base_font = rest[0]
 		f.fallbacks = rest.slice(1)
