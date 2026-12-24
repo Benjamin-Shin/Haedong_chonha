@@ -20,7 +20,9 @@ const AI_EDGE := 0.015           # 컴퓨터 기업의 이익률 덤 (플레이�
 const MIN_RIVALS := 5            # 경쟁 기업이 이보다 적으면 새 기업이 일어선다
 const NEWCOMERS := ["가온누리", "두레박", "먼동", "솔바람", "미리내", "너울가지", "한마루터", "샛별돌"]
 const ADULT := 20
-const MAX_KIDS := 5
+## 해마다 아이가 태어날 확률: [이 해 전까지, 이미 있는 자녀 수 차례의 확률]. 끝을 넘으면 더 낳지 않는다.
+## 평생 낳는 수가 1950·60년대에 혼인하면 서넛, 70·80년대는 둘이나 셋, 90년대는 1.5명쯤이 되게 맞췄다.
+const BIRTH_P := [[1970, [0.45, 0.4, 0.3, 0.15, 0.05]], [1990, [0.45, 0.25, 0.06, 0.02]], [9999, [0.35, 0.04, 0.01]]]
 const PRICE := {-1: "싸게", 0: "보통", 1: "비싸게"}
 const RD := ["안 함", "조금", "넉넉히", "전력"]
 const RD_COST := [0.0, 0.015, 0.035, 0.06]
@@ -297,6 +299,12 @@ func _child(p: Dictionary, born: int) -> Dictionary:
 	k["parent"] = p["id"]
 	p["born_y"] = born
 	return k
+
+func birth_p(n: int) -> float:
+	for row in BIRTH_P:
+		if year() < row[0]:
+			return row[1][n] if n < row[1].size() else 0.0
+	return 0.0
 
 func kids(pid: String) -> Array:
 	return people.values().filter(func(p): return p["parent"] == pid)
@@ -1168,7 +1176,7 @@ func _yearly() -> void:
 			var i := rng.randi() % 5
 			p["s"][i] = mini(95, p["s"][i] + 1)
 		# 출생
-		if p["spouse"] != "" and not p.get("wed_out", false) and a <= (45 if p["sex"] == "f" else 50) and year() - int(p["born_y"]) >= 2 and kids(p["id"]).size() < MAX_KIDS and rng.randf() < (0.33 if year() < 1975 else 0.2):
+		if p["spouse"] != "" and not p.get("wed_out", false) and a <= (42 if p["sex"] == "f" else 48) and year() - int(p["born_y"]) >= 2 and rng.randf() < birth_p(kids(p["id"]).size()):
 			var k := _child(p, year())
 			if f["id"] == me:
 				_log("%s에게 %s %s이(가) 태어났다." % [p["name"], "딸" if k["sex"] == "f" else "아들", k["name"]], "good")

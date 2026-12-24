@@ -28,6 +28,25 @@ func _faces(a, b) -> void:
 	a.save_game()
 	_check(b.load_game() and b.people == a.people, "얼굴이 저장에 남지 않는다")
 
+## 스물일곱에 혼인해 마흔여덟까지 낳는 아이의 평균이 시대에 맞는지 센다.
+func _births() -> void:
+	var Corp = load("res://scripts/core/corp.gd")
+	var c = Corp.new()
+	for w in [[1953, 3.2, 4.2], [1975, 2.0, 3.0], [1992, 1.2, 1.8]]:
+		var sum := 0
+		for k in 2000:
+			var n := 0
+			var last := -9
+			for i in 22:
+				c.t = (w[0] + i - c.start_year) * 4
+				if i - last >= 2 and randf() < c.birth_p(n):
+					n += 1
+					last = i
+			sum += n
+		var mean: float = sum / 2000.0
+		print("%d년에 혼인하면 자녀 평균 %.2f명" % [w[0], mean])
+		_check(mean > w[1] and mean < w[2], "%d년 혼인 자녀 평균 %.2f" % [w[0], mean])
+
 ## 오래 놀아 사람이 늘어난 판에서 겹치는 얼굴
 func _overlap(a) -> void:
 	var fs: Dictionary = root.get_node("GameData").portraits["faces"]
@@ -175,5 +194,6 @@ func _run() -> void:
 	_check(b.load_game() and b.firms == a.firms and b.people == a.people and b.t == a.t, "불러오기")
 	_faces(a, b)
 	print("한 기업의 같은 성별 가족과 직원 최대 %d명" % most)
+	_births()
 	print("CORP_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
 	quit(0 if bad == 0 else 1)
