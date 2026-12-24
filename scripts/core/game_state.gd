@@ -86,6 +86,7 @@ func _reset() -> void:
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
 	births.clear()
+	steward_keep = Steward.KEEP; steward_news.clear()
 	posting = {}; posting_why.clear()
 	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
@@ -727,6 +728,8 @@ var scheme_t = -1                            # 마지막으로 계략을 쓴 계
 var recall_t = 0                             # 마지막 부름이 있었던 계절
 var posting: Dictionary = {}                 # 마지막으로 알린 주인공의 자리 (posting.gd)
 var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까닭
+var steward_keep := Steward.KEEP             # 성을 맡은 성주들이 건드리지 않고 나라 창고에 남겨 둘 금 (steward.gd)
+var steward_news: Array = []                 # 왕이 머물게 되어 플레이어에게 돌아온 성: 아직 창으로 알리지 않은 글
 var births: Array = []                       # 이번 계절에 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}
 var crowns: Dictionary = {}                  # 마지막으로 알린 나라마다의 군주 (crown.gd)
 var crown_why: Dictionary = {}               # 그 뒤로 죽은 사람과 까닭
@@ -1577,6 +1580,7 @@ func end_turn() -> void:
 		return
 	reports.clear()
 	births.clear()
+	Steward.season(self)   # 플레이어가 쓰고 남긴 명령을 성주들이 쓴다
 	in_turn = true
 	var order = GameData.faction_ids().filter(func(f): return f != player or not commands_nation())
 	order.shuffle()
@@ -1615,6 +1619,7 @@ func end_turn() -> void:
 	if randf() < 0.12:
 		_random_event()
 	add_log("── %s ──" % date_str(), "good")
+	Steward.sync(self)
 	note_circle()
 	changed.emit()
 
@@ -2466,7 +2471,7 @@ func advance_era() -> bool:
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = GameData.clans.values().filter(func(c): return c.get("custom", false))
-	var keep = [mode, lead, hero]
+	var keep = [mode, lead, hero, steward_keep]
 	GameData.load_era(GameData.era["next_era"])
 	for c in custom:
 		GameData.clans[c["id"]] = c
@@ -2480,7 +2485,7 @@ func advance_era() -> bool:
 	plot = {}
 	plot_t = 0
 	scheme_t = -1
-	mode = keep[0]; lead = keep[1]; hero = keep[2]
+	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]
 	Posting.note(self, hero, "%s이(가) 열렸다." % GameData.era["name"])
 	var fmap: Dictionary = GameData.era.get("carryover", {}).get("faction_map", {})
 	player = fmap.get(old_player, old_player)
@@ -2494,6 +2499,7 @@ func advance_era() -> bool:
 	if stories.is_empty():
 		story("intro")
 	follow_line()
+	Steward.sync(self)
 	Crown.seen(self)
 	changed.emit()
 	return true
@@ -2522,6 +2528,9 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 			if facs.has(o):
 				cities[id]["f"] = o
 				cities[id]["loy"] = int(pc["loy"])
+				if pc.has("steward"):
+					cities[id]["steward"] = pc["steward"].duplicate()
+					cities[id]["steward"]["f"] = o
 				cities[id]["tr"] = maxi(int(pc["tr"]), int(cities[id]["tr"] / 2))
 				resolved[id] = true
 	# 3. 새로 생긴 성: 앞 시대에 이어지는 세력이나 바깥 세력(external)의 성이면 그대로 두고,
@@ -2893,12 +2902,12 @@ func _random_event() -> void:
 		add_log("%s에 먼 곳의 상인들이 모여들었다." % c["name"], "good" if mine else "")
 
 ## 플레이어 도시의 남은 명령을 자동 내정으로 채운다. 컴퓨터 세력과 같은 규칙(징병·훈련·개발)을 쓰고, 출진은 하지 않는다.
-## 이번 계절에 명령이 남은, 플레이어가 명령할 수 있는 성이 있는가
+## 성주에게 맡긴 성(steward.gd)은 빼고, 이번 계절에 명령이 남은, 플레이어가 명령할 수 있는 성이 있는가
 ## 자동 내정은 한 계절에 한 번: 남은 명령을 모두 맡기고 나면 다음 계절까지 다시 누를 수 없다
 var auto_t := -1
 
 func can_auto_develop() -> bool:
-	return not over and auto_t != t and controlled_cities().any(func(c): return c["used"] < max_act(c))
+	return not over and auto_t != t and controlled_cities().any(func(c): return c["used"] < max_act(c) and not Steward.on(self, c))
 
 func auto_develop() -> int:
 	if not can_auto_develop():
@@ -2906,6 +2915,8 @@ func auto_develop() -> int:
 	auto_t = t
 	var n = 0
 	for c in controlled_cities():
+		if Steward.on(self, c):
+			continue
 		var F: Dictionary = purse(c)
 		var guard = 0
 		while c["used"] < max_act(c) and guard < 4:
@@ -3016,7 +3027,7 @@ const SAVE_PATH := "user://save_slot1.json"
 
 func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
-		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
+		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
@@ -3045,6 +3056,7 @@ func load_game() -> bool:
 	start_t = int(data.get("start_t", 0)); hero_ap = int(data.get("hero_ap", HERO_AP)); meet_ap = int(data.get("meet_ap", Bonds.MEET_AP)); best_prestige = int(data.get("best_prestige", 0))
 	recall = data.get("recall", {}); recall_t = int(data.get("recall_t", 0))
 	plot = data.get("plot", {}); plot_t = int(data.get("plot_t", 0)); scheme_t = int(data.get("scheme_t", -1))
+	steward_keep = int(data.get("steward_keep", Steward.KEEP)); steward_news.clear()
 	for c in data.get("custom_clans", []):
 		GameData.clans[c["id"]] = c
 	start_year = int(data.get("start_year", GameData.era["start_year"]))
