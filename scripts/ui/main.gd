@@ -41,10 +41,12 @@ var auto_battles = false  # 이번 계절의 싸움은 묻지 않고 자동으�
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
+var screen_mode := ScreenMode.new()
 var serif: Font = preload("res://assets/fonts/GowunBatang-Bold.ttf")
 
 
 func _ready() -> void:
+	add_child(screen_mode)
 	GameData.roster = 2   # 새 판의 기본 인물 규모는 표준
 	GameData.load_era()
 	_ensure_map()
@@ -516,14 +518,13 @@ func _show_title(force_bg: String = "") -> void:
 	eb.pressed.connect(_on_encyclopedia)
 	v.add_child(eb)
 	var sb2 = Button.new()
-	sb2.text = "소리 설정" if Art.icon("sound") != null else "♪ 소리 설정"
-	Art.set_icon(sb2, "sound")
+	sb2.text = "옵션"
 	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	sb2.offset_left = -310
 	sb2.offset_right = -160
 	sb2.offset_top = -62
 	sb2.offset_bottom = -20
-	sb2.pressed.connect(_on_sound)
+	sb2.pressed.connect(func(): _show_options([]))
 	title_screen.add_child(sb2)
 	var qb = Button.new()
 	qb.text = "게임 종료"
@@ -2257,16 +2258,18 @@ func _on_sound() -> void:
 	Sfx.save_settings()
 
 
-## 옵션 창: 이 놀이의 설정(rows)과 소리.
+## 옵션 창: 화면, 이 놀이의 설정(rows), 소리. ESC 메뉴와 시작 화면에서 연다.
 func _show_options(rows: Array) -> void:
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
+	box.add_child(_section("화면"))
+	box.add_child(screen_mode.option())
 	if not rows.is_empty():
 		box.add_child(_section("게임"))
 		for r in rows:
 			box.add_child(r)
 	box.add_child(_section("소리"))
-	box.add_child(Sfx.settings_panel())
+	box.add_child(Sfx.settings_panel(230.0))
 	await _wait(_dialog("옵션", box, "닫기"))
 	Sfx.save_settings()
 

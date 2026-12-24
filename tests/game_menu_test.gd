@@ -113,6 +113,7 @@ func _old_eras() -> void:
 	# 옵션
 	await _press("옵션")
 	_check(_title() == "옵션", "옵션 창")
+	_check(_bar_texts(_open()).any(func(t): return t.begins_with("전체 화면")), "옵션에 전체 화면 칸")
 	await _snap("options")
 	var cb: CheckBox = _open().find_children("*", "CheckBox", true, false).filter(func(b): return "왕 교체" in b.text)[0]
 	var was: bool = main.crown_log_only
