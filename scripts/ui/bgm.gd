@@ -1,7 +1,7 @@
 extends Node
 ## 배경 음악 (자동 로드 `Bgm`). assets/music/ 에 넣은 곡을 파일 이름으로 알아본다. 약속은 docs/music.md.
 ##   김_1.ogg 성씨 곡 · 김_경주_1.ogg 본관 곡 · 고려_1.ogg 시대 곡 · 공통_1.ogg · 시작_1.ogg · 전투_1.ogg
-##   "04.고려 — 청자의 시대.mp3"처럼 제목이 붙은 이름도 시대 곡으로 안다.
+##   "04.고려 — 청자의 시대.mp3", "03.평산신씨-평산의 충혼.mp3"처럼 제목이 붙은 이름도 알아본다. 한 단계 아래 폴더까지 찾는다.
 ## 가문 모드는 주인공, 나라 모드는 왕, 현대와 미래는 회사 가문의 성씨 곡을 번호 순서로 번갈아 튼다.
 ## 성씨 곡이 없으면 시대 곡, 그것도 없으면 공통 곡. 곡이 하나도 없으면 조용하다.
 
@@ -63,17 +63,16 @@ func scan() -> void:
 	var names := {}
 	# 내보낸 게임에는 원본 이름이 폴더에 없으므로 ResourceLoader로 찾고, 편집기가 아직 가져오지 않은 파일은 폴더에서 찾는다
 	for f in ResourceLoader.list_directory(dir):
-		names[f] = true
-	if DirAccess.dir_exists_absolute(dir):
-		for f in DirAccess.get_files_at(dir):
-			names[f] = true
-	for f in names:
-		names[f] = dir.path_join(f)
+		if f.ends_with("/"):
+			for g in ResourceLoader.list_directory(dir.path_join(f)):
+				names[f + g] = dir.path_join(f + g)
+		else:
+			names[f] = dir.path_join(f)
+	_look(dir, names)
 	# 내보낸 게임은 실행 파일 옆 music 폴더의 곡도 튼다. 이름이 같으면 이쪽을 쓴다
 	var out_dir := beside()
-	if out_dir != "" and DirAccess.dir_exists_absolute(out_dir):
-		for f in DirAccess.get_files_at(out_dir):
-			names[f] = out_dir.path_join(f)
+	if out_dir != "":
+		_look(out_dir, names)
 	var known := {COMMON: true, TITLE: true, BATTLE: true}
 	for s in GameData.surnames:
 		known[s["surname"]] = true
@@ -82,7 +81,7 @@ func scan() -> void:
 	for f in names:
 		if not f.get_extension().to_lower() in EXTS:
 			continue
-		var p = parse(f)
+		var p = parse(f.get_file(), known)
 		if p.is_empty():
 			strange.append(f)
 			continue
@@ -90,28 +89,68 @@ func scan() -> void:
 			strange.append(f)     # 외국 성씨일 수도 있으니 쓰기는 한다
 		if not songs.has(p["key"]):
 			songs[p["key"]] = []
-		songs[p["key"]].append({"n": p["n"], "path": names[f], "label": compose(f.get_basename())})
+		songs[p["key"]].append({"n": p["n"], "path": names[f], "label": compose(f.get_file().get_basename())})
 	for k in songs:
 		songs[k].sort_custom(func(a, b): return a["n"] < b["n"] or (a["n"] == b["n"] and a["label"] < b["label"]))
+		_drop_copies(songs[k])
+
+
+## 폴더와 그 바로 아래 폴더의 파일을 names에 더한다: "성씨별 OST/03.평산신씨-평산의 충혼.mp3" → 전체 경로
+func _look(d: String, names: Dictionary) -> void:
+	if not DirAccess.dir_exists_absolute(d):
+		return
+	for f in DirAccess.get_files_at(d):
+		names[f] = d.path_join(f)
+	for sub in DirAccess.get_directories_at(d):
+		for f in DirAccess.get_files_at(d.path_join(sub)):
+			names[sub + "/" + f] = d.path_join(sub).path_join(f)
+
+
+## 이름만 다른 같은 파일은 하나만 남긴다 (김_김해_1.mp3와 "01.김해김씨-….mp3")
+func _drop_copies(list: Array) -> void:
+	if list.size() < 2:
+		return
+	var seen := {}
+	for x in list.duplicate():
+		var h := FileAccess.get_md5(x["path"]) if FileAccess.file_exists(x["path"]) else ""
+		if h != "" and seen.has(h):
+			list.erase(x)
+		seen[h] = true
 
 
 ## "김_경주_1.ogg" → {key: "김_경주", n: 1}. 번호가 없으면 1번으로 본다. 알아볼 수 없으면 빈 사전.
 ## "04.고려 — 청자의 시대.mp3" → {key: "고려", n: 4}. 앞 번호와 줄표 뒤의 제목은 떼고 읽는다.
-static func parse(file: String) -> Dictionary:
+## "03.평산신씨-평산의 충혼.mp3" → {key: "신_평산", n: 3}. known은 아는 성씨들 (본관과 성을 가르는 데 쓴다).
+static func parse(file: String, known: Dictionary = {}) -> Dictionary:
 	var stem := compose(file.get_basename())
 	var n := 1
 	var dot := stem.find(".")
 	if dot > 0 and stem.left(dot).strip_edges().is_valid_int():
 		n = int(stem.left(dot))
 		stem = stem.substr(dot + 1)
-	for dash in [" — ", " – ", " - "]:
+	for dash in ["—", "–", "-"]:
 		stem = stem.get_slice(dash, 0)
 	var parts: Array = Array(stem.split("_")).map(func(x): return x.strip_edges())
 	if parts.size() > 1 and parts.back().is_valid_int():
 		n = int(parts.pop_back())
 	if parts.size() > 2 or parts.has("") or parts[0].is_valid_int():
 		return {}
-	return {"key": era_name("_".join(parts)), "n": n}
+	var k := era_name("_".join(parts))
+	if k.to_lower() == "main":
+		k = TITLE
+	elif k.ends_with("씨"):
+		k = clan_name(k.trim_suffix("씨").strip_edges(), known)
+	return {"key": k, "n": n}
+
+
+## "평산신" → "신_평산", "김" → "김", "부여" → "부여", "의령남궁" → "남궁_의령". 두 글자 성씨를 먼저 본다.
+static func clan_name(s: String, known: Dictionary) -> String:
+	if known.has(s):
+		return s
+	for n in [2, 1]:
+		if s.length() > n and known.has(s.right(n)):
+			return s.right(n) + "_" + s.left(-n).strip_edges()
+	return s
 
 
 ## 시대 곡의 다른 이름을 하나로: "사국시대" → "사국", "근현대" → "근대". 시대가 아니면 그대로.

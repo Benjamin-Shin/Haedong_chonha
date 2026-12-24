@@ -24,12 +24,17 @@ func frames(n: int = 3) -> void:
 func use(files: Array) -> void:
 	for f in DirAccess.get_files_at(D):
 		DirAccess.remove_absolute(D + f)
+	if DirAccess.dir_exists_absolute(D + "성씨별 OST"):
+		for f in DirAccess.get_files_at(D + "성씨별 OST"):
+			DirAccess.remove_absolute(D + "성씨별 OST/" + f)
+		DirAccess.remove_absolute(D + "성씨별 OST")
 	for f in files:
 		var w = AudioStreamWAV.new()
 		w.format = AudioStreamWAV.FORMAT_16_BITS
 		w.mix_rate = 8000
 		var b = PackedByteArray()
 		b.resize(8000 * 2 * 20)     # 20초
+		b.encode_u32(0, hash(f))     # 곡마다 다른 파일
 		w.data = b
 		w.save_to_wav(D + f)
 	Bgm.scan()
@@ -64,6 +69,13 @@ func _run() -> void:
 			["06.대한제국 - 제국의 황혼.mp3", "대한제국", 6], ["09.미래 – 새로운 해동.mp3", "미래", 9]]:
 		var p: Dictionary = Bgm.parse(x[0])
 		check(p.get("key") == x[1] and p.get("n") == x[2], "시대 이름 %s → %s" % [x[0], p])
+
+	# 본관과 성씨를 붙여 적은 이름
+	var known := {"김": true, "신": true, "부여": true, "남궁": true, "여": true, "궁": true}
+	for x in [["03.평산신씨-평산의 충혼(The Loyal Spirit of Pyeongsan).mp3", "신_평산", 3], ["01.김해김씨-금관의 여명 (金冠의 黎明).mp3", "김_김해", 1], ["경주 김씨 - 가.mp3", "김_경주", 1],
+			["김씨.mp3", "김", 1], ["부여씨-나.mp3", "부여", 1], ["함열남궁씨-다.mp3", "남궁_함열", 1], ["01.Main-해동천하(The Realm of the Eastern Sea).mp3", "시작", 1]]:
+		var p: Dictionary = Bgm.parse(x[0], known)
+		check(p.get("key") == x[1] and p.get("n") == x[2], "성씨 이름 %s → %s" % [x[0], p])
 
 	DirAccess.make_dir_recursive_absolute(D)
 	Bgm.dir = D
@@ -181,6 +193,16 @@ func _run() -> void:
 	check(Bgm.clan_keys("gyeongwon_lee") == ["이_경원", "이_인주", "이"], "본관의 다른 이름")
 	GameData.load_era("joseon")
 	check(Bgm.clan_keys("naju_jeong")[0] == "정_나주" and Bgm.clan_keys("bonghwa_jeong")[0] == "정_봉화", "나주 정씨와 봉화 정씨")
+	# 폴더째 넣은 곡, 이름만 다른 같은 파일
+	await use(["공통_1.wav", "신_평산_1.wav"])
+	DirAccess.make_dir_recursive_absolute(D + "성씨별 OST")
+	DirAccess.copy_absolute(D + "신_평산_1.wav", D + "성씨별 OST/03.평산신씨-평산의 충혼.wav")
+	DirAccess.copy_absolute(D + "공통_1.wav", D + "성씨별 OST/04.평산신씨-평산의 숨결.wav")
+	Bgm.scan()
+	check(Bgm.strange.is_empty() and Bgm.songs["신_평산"].map(func(x): return x["label"]) == ["신_평산_1", "04.평산신씨-평산의 숨결"], "폴더째 넣은 곡: %s" % [Bgm.songs])
+	for e in ["north_south", "goryeo", "joseon", "modern"]:
+		GameData.load_era(e)
+		check(Bgm.clan_keys("pyeongsan_sin")[0] == "신_평산", "%s의 평산 신씨" % e)
 	# 깨진 파일은 건너뛴다
 	await use([])
 	var f = FileAccess.open(D + "공통_1.ogg", FileAccess.WRITE)
