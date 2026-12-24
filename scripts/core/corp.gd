@@ -63,9 +63,10 @@ var gen := 1                     # 몇 대 회장인가
 var next_id := 0
 var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
 var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 내수 전체
+var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide"]
 
 
 func _init() -> void:
