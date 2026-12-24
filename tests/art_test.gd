@@ -39,6 +39,16 @@ func _run() -> void:
 	for e in GameData.portraits["entries"]:
 		_check(seen.has(e["person"]), "초상화의 인물이 없다 " + e["person"])
 
+	# 지도 표시: look을 적은 시대는 모든 도시에 그림이 있어야 한다 (섞이면 기호와 그림이 한 지도에 나온다)
+	for era in ["four_kingdoms", "north_south", "goryeo", "joseon", "modern"]:
+		GameData.load_era(era)
+		var looks: Array = GameData.map["cities"].filter(func(c): return c.has("look"))
+		_check(looks.size() == GameData.map["cities"].size(), "look이 없는 도시가 있다 " + era)
+		for c in looks:
+			_check(Art.tex("map/castle_%s" % c["look"]) != null, "지도 표시 그림이 없다 " + c["id"])
+	for f in ["village", "ferry", "pass", "town_1", "town_2", "town_3", "town_4", "town_5", "plant", "plant_site", "branch"]:
+		_check(Art.tex("map/%s" % f) != null, "지도 표시 그림이 없다 " + f)
+
 	# 확장자를 적어도 같은 그림을 찾는다
 	_check(Art.tex("ui/frame.webp") != null and Art.tex("ui/frame.webp") == Art.tex("ui/frame"), "확장자를 적으면 그림을 못 찾는다")
 

@@ -11,6 +11,7 @@
  "cities": [
   {
    "id": "pyeongyang",
+   "look": "korea",
    "name": "평양",
    "owner": "goguryeo",
    "lon": 125.75,
@@ -23,6 +24,7 @@
   },
   {
    "id": "gungnae",
+   "look": "korea",
    "name": "국내성",
    "owner": "goguryeo",
    "lon": 126.19,
@@ -35,6 +37,7 @@
   },
   {
    "id": "ogol",
+   "look": "korea",
    "name": "오골성",
    "owner": "goguryeo",
    "lon": 124.07,
@@ -47,6 +50,7 @@
   },
   {
    "id": "yodong",
+   "look": "korea",
    "name": "요동성",
    "owner": "goguryeo",
    "lon": 123.17,
@@ -59,6 +63,7 @@
   },
   {
    "id": "ansi",
+   "look": "korea",
    "name": "안시성",
    "owner": "goguryeo",
    "lon": 122.6,
@@ -71,6 +76,7 @@
   },
   {
    "id": "bisa",
+   "look": "korea",
    "name": "비사성",
    "owner": "goguryeo",
    "lon": 121.6,
@@ -83,6 +89,7 @@
   },
   {
    "id": "sinseong",
+   "look": "korea",
    "name": "신성",
    "owner": "goguryeo",
    "lon": 123.9,
@@ -95,6 +102,7 @@
   },
   {
    "id": "buyeo",
+   "look": "korea",
    "name": "부여성",
    "owner": "goguryeo",
    "lon": 125.15,
@@ -107,6 +115,7 @@
   },
   {
    "id": "chaek",
+   "look": "korea",
    "name": "책성",
    "owner": "goguryeo",
    "lon": 130.35,
@@ -119,6 +128,7 @@
   },
   {
    "id": "biyeol",
+   "look": "korea",
    "name": "비열홀",
    "owner": "goguryeo",
    "lon": 127.5,
@@ -131,6 +141,7 @@
   },
   {
    "id": "hanseong",
+   "look": "korea",
    "name": "한성",
    "owner": "goguryeo",
    "lon": 127.05,
@@ -143,6 +154,7 @@
   },
   {
    "id": "gugwon",
+   "look": "korea",
    "name": "국원성",
    "owner": "goguryeo",
    "lon": 127.93,
@@ -155,6 +167,7 @@
   },
   {
    "id": "baegam",
+   "look": "korea",
    "name": "백암성",
    "owner": "goguryeo",
    "lon": 123.5,
@@ -173,6 +186,7 @@
   },
   {
    "id": "gaemo",
+   "look": "korea",
    "name": "개모성",
    "owner": "goguryeo",
    "lon": 123.5,
@@ -191,6 +205,7 @@
   },
   {
    "id": "geonan",
+   "look": "korea",
    "name": "건안성",
    "owner": "goguryeo",
    "lon": 122.4,
@@ -209,6 +224,7 @@
   },
   {
    "id": "nangnang",
+   "look": "korea",
    "name": "낭랑산성",
    "owner": "goguryeo",
    "lon": 123.35,
@@ -226,6 +242,7 @@
   },
   {
    "id": "bakjak",
+   "look": "korea",
    "name": "박작성",
    "owner": "goguryeo",
    "lon": 124.5,
@@ -244,6 +261,7 @@
   },
   {
    "id": "mokjeo",
+   "look": "korea",
    "name": "목저성",
    "owner": "goguryeo",
    "lon": 124.75,
@@ -262,6 +280,7 @@
   },
   {
    "id": "jolbon",
+   "look": "korea",
    "name": "졸본",
    "owner": "goguryeo",
    "lon": 125.4,
@@ -280,6 +299,7 @@
   },
   {
    "id": "natong",
+   "look": "korea",
    "name": "나통산성",
    "owner": "goguryeo",
    "lon": 126.0,
@@ -297,6 +317,7 @@
   },
   {
    "id": "yongdam",
+   "look": "korea",
    "name": "용담산성",
    "owner": "goguryeo",
    "lon": 126.6,
@@ -314,6 +335,7 @@
   },
   {
    "id": "anju",
+   "look": "korea",
    "name": "안주성",
    "owner": "goguryeo",
    "lon": 125.62,
@@ -331,6 +353,7 @@
   },
   {
    "id": "hanhol",
+   "look": "korea",
    "name": "한홀",
    "owner": "goguryeo",
    "lon": 125.7,
@@ -349,6 +372,7 @@
   },
   {
    "id": "ogok",
+   "look": "korea",
    "name": "오곡",
    "owner": "goguryeo",
    "lon": 126.2,
@@ -367,6 +391,7 @@
   },
   {
    "id": "songak",
+   "look": "korea",
    "name": "부소갑",
    "owner": "goguryeo",
    "lon": 126.55,
@@ -384,6 +409,7 @@
   },
   {
    "id": "cheorwon",
+   "look": "korea",
    "name": "철원",
    "owner": "goguryeo",
    "lon": 127.31,
@@ -401,6 +427,7 @@
   },
   {
    "id": "namgyeong",
+   "look": "korea",
    "name": "옥저",
    "owner": "goguryeo",
    "lon": 127.53,
@@ -419,6 +446,7 @@
   },
   {
    "id": "sabi",
+   "look": "korea",
    "name": "사비",
    "owner": "baekje",
    "lon": 126.91,
@@ -431,6 +459,7 @@
   },
   {
    "id": "dosal",
+   "look": "korea",
    "name": "도살성",
    "owner": "baekje",
    "lon": 127.58,
@@ -443,6 +472,7 @@
   },
   {
    "id": "wansan",
+   "look": "korea",
    "name": "완산",
    "owner": "baekje",
    "lon": 127.15,
@@ -455,6 +485,7 @@
   },
   {
    "id": "goryong",
+   "look": "korea",
    "name": "고룡",
    "owner": "baekje",
    "lon": 127.39,
@@ -467,6 +498,7 @@
   },
   {
    "id": "mujin",
+   "look": "korea",
    "name": "무진",
    "owner": "baekje",
    "lon": 126.85,
@@ -479,6 +511,7 @@
   },
   {
    "id": "tamna",
+   "look": "korea",
    "name": "탐라",
    "owner": "baekje",
    "lon": 126.55,
@@ -491,6 +524,7 @@
   },
   {
    "id": "seorabeol",
+   "look": "korea",
    "name": "서라벌",
    "owner": "silla",
    "lon": 129.21,
@@ -503,6 +537,7 @@
   },
   {
    "id": "geumgwan",
+   "look": "korea",
    "name": "금관",
    "owner": "silla",
    "lon": 128.88,
@@ -515,6 +550,7 @@
   },
   {
    "id": "sabeol",
+   "look": "korea",
    "name": "사벌",
    "owner": "silla",
    "lon": 128.16,
@@ -527,6 +563,7 @@
   },
   {
    "id": "gwansan",
+   "look": "korea",
    "name": "관산성",
    "owner": "silla",
    "lon": 127.57,
@@ -539,6 +576,7 @@
   },
   {
    "id": "silchik",
+   "look": "korea",
    "name": "실직",
    "owner": "silla",
    "lon": 129.17,
@@ -551,6 +589,7 @@
   },
   {
    "id": "haseulla",
+   "look": "korea",
    "name": "하슬라",
    "owner": "silla",
    "lon": 128.9,
@@ -563,6 +602,7 @@
   },
   {
    "id": "usan",
+   "look": "korea",
    "name": "우산국",
    "owner": "silla",
    "lon": 130.87,
@@ -575,6 +615,7 @@
   },
   {
    "id": "daegaya",
+   "look": "korea",
    "name": "대가야",
    "owner": "gaya",
    "lon": 128.26,
@@ -587,6 +628,7 @@
   },
   {
    "id": "ara",
+   "look": "korea",
    "name": "아라가야",
    "owner": "gaya",
    "lon": 128.41,
@@ -599,6 +641,7 @@
   },
   {
    "id": "sogaya",
+   "look": "korea",
    "name": "소가야",
    "owner": "gaya",
    "lon": 128.32,
@@ -611,6 +654,7 @@
   },
   {
    "id": "tsukushi",
+   "look": "japan",
    "name": "쓰쿠시",
    "owner": "wa",
    "lon": 130.4,
@@ -624,6 +668,7 @@
   },
   {
    "id": "izumo",
+   "look": "japan",
    "name": "이즈모",
    "owner": "wa",
    "lon": 132.75,
@@ -637,6 +682,7 @@
   },
   {
    "id": "kibi",
+   "look": "japan",
    "name": "기비",
    "owner": "wa",
    "lon": 133.9,
@@ -650,6 +696,7 @@
   },
   {
    "id": "yamato",
+   "look": "japan",
    "name": "야마토",
    "owner": "wa",
    "lon": 135.8,
@@ -663,6 +710,7 @@
   },
   {
    "id": "youju",
+   "look": "china",
    "name": "유주",
    "owner": "china",
    "lon": 116.4,
@@ -675,6 +723,7 @@
   },
   {
    "id": "yeongju",
+   "look": "china",
    "name": "영주",
    "owner": "china",
    "lon": 120.45,
@@ -687,6 +736,7 @@
   },
   {
    "id": "deungju",
+   "look": "china",
    "name": "등주",
    "owner": "china",
    "lon": 120.75,
@@ -699,6 +749,7 @@
   },
   {
    "id": "songmak",
+   "look": "steppe",
    "name": "송막",
    "owner": "turk",
    "lon": 119.5,
@@ -711,6 +762,7 @@
   },
   {
    "id": "sokmal",
+   "look": "jurchen",
    "name": "속말",
    "owner": "malgal",
    "lon": 127,
@@ -723,6 +775,7 @@
   },
   {
    "id": "heuksu",
+   "look": "jurchen",
    "name": "흑수",
    "owner": "malgal",
    "lon": 131,
@@ -735,6 +788,7 @@
   },
   {
    "id": "eop",
+   "look": "china",
    "name": "업",
    "owner": "china",
    "lon": 114.4,
@@ -753,6 +807,7 @@
   },
   {
    "id": "jinyang",
+   "look": "china",
    "name": "진양",
    "owner": "china",
    "lon": 112.5,
@@ -771,6 +826,7 @@
   },
   {
    "id": "jeongju",
+   "look": "china",
    "name": "정주",
    "owner": "china",
    "lon": 115.0,
@@ -788,6 +844,7 @@
   },
   {
    "id": "nakyang",
+   "look": "china",
    "name": "낙양",
    "owner": "china",
    "lon": 112.55,
@@ -806,6 +863,7 @@
   },
   {
    "id": "qingzhou",
+   "look": "china",
    "name": "청주(산둥)",
    "owner": "china",
    "lon": 118.5,
@@ -823,6 +881,7 @@
   },
   {
    "id": "paengseong",
+   "look": "china",
    "name": "팽성",
    "owner": "china",
    "lon": 117.2,
@@ -840,6 +899,7 @@
   },
   {
    "id": "suchun",
+   "look": "china",
    "name": "수춘",
    "owner": "china",
    "lon": 116.8,
@@ -858,6 +918,7 @@
   },
   {
    "id": "jangan",
+   "look": "china",
    "name": "장안",
    "owner": "zhou",
    "lon": 108.95,
@@ -875,6 +936,7 @@
   },
   {
    "id": "popan",
+   "look": "china",
    "name": "포판",
    "owner": "zhou",
    "lon": 110.35,
@@ -892,6 +954,7 @@
   },
   {
    "id": "okbyeok",
+   "look": "china",
    "name": "옥벽",
    "owner": "zhou",
    "lon": 111.0,
@@ -909,6 +972,7 @@
   },
   {
    "id": "tongman",
+   "look": "china",
    "name": "통만",
    "owner": "zhou",
    "lon": 108.85,
@@ -926,6 +990,7 @@
   },
   {
    "id": "yangyang",
+   "look": "china",
    "name": "양양",
    "owner": "zhou",
    "lon": 112.15,
@@ -943,6 +1008,7 @@
   },
   {
    "id": "hanjung",
+   "look": "china",
    "name": "한중",
    "owner": "liang",
    "lon": 107.0,
@@ -960,6 +1026,7 @@
   },
   {
    "id": "geongang",
+   "look": "china",
    "name": "건강",
    "owner": "liang",
    "lon": 118.8,
@@ -978,6 +1045,7 @@
   },
   {
    "id": "ogun",
+   "look": "china",
    "name": "오군",
    "owner": "liang",
    "lon": 120.6,
@@ -995,6 +1063,7 @@
   },
   {
    "id": "hoegye",
+   "look": "china",
    "name": "회계",
    "owner": "liang",
    "lon": 120.6,
@@ -1012,6 +1081,7 @@
   },
   {
    "id": "gangju",
+   "look": "china",
    "name": "강주",
    "owner": "liang",
    "lon": 116.0,
@@ -1030,6 +1100,7 @@
   },
   {
    "id": "gangha",
+   "look": "china",
    "name": "강하",
    "owner": "liang",
    "lon": 114.3,
@@ -1047,6 +1118,7 @@
   },
   {
    "id": "gangneung_cn",
+   "look": "china",
    "name": "강릉(형주)",
    "owner": "liang",
    "lon": 112.2,
@@ -1065,6 +1137,7 @@
   },
   {
    "id": "eumsan",
+   "look": "steppe",
    "name": "음산",
    "owner": "turk",
    "lon": 111.7,
@@ -1082,6 +1155,7 @@
   },
   {
    "id": "hi",
+   "look": "japan",
    "name": "히",
    "owner": "wa",
    "lon": 130.7,
@@ -1100,6 +1174,7 @@
   },
   {
    "id": "toyo",
+   "look": "japan",
    "name": "도요",
    "owner": "wa",
    "lon": 131.5,
@@ -1118,6 +1193,7 @@
   },
   {
    "id": "hyuga",
+   "look": "japan",
    "name": "휴가",
    "owner": "wa",
    "lon": 131.4,
@@ -1136,6 +1212,7 @@
   },
   {
    "id": "iyo",
+   "look": "japan",
    "name": "이요",
    "owner": "wa",
    "lon": 132.8,
@@ -1154,6 +1231,7 @@
   },
   {
    "id": "koshi",
+   "look": "japan",
    "name": "고시",
    "owner": "wa",
    "lon": 136.2,
@@ -1172,6 +1250,7 @@
   },
   {
    "id": "owari",
+   "look": "japan",
    "name": "오와리",
    "owner": "wa",
    "lon": 136.95,
@@ -1190,6 +1269,7 @@
   },
   {
    "id": "shinano",
+   "look": "japan",
    "name": "시나노",
    "owner": "wa",
    "lon": 138.1,
@@ -1208,6 +1288,7 @@
   },
   {
    "id": "suruga",
+   "look": "japan",
    "name": "스루가",
    "owner": "wa",
    "lon": 138.4,
@@ -1226,6 +1307,7 @@
   },
   {
    "id": "keno",
+   "look": "japan",
    "name": "게노",
    "owner": "wa",
    "lon": 139.1,
@@ -1244,6 +1326,7 @@
   },
   {
    "id": "musashi",
+   "look": "japan",
    "name": "무사시",
    "owner": "wa",
    "lon": 139.5,
@@ -1262,6 +1345,7 @@
   },
   {
    "id": "emishi",
+   "look": "japan",
    "name": "에미시",
    "owner": "emishi",
    "lon": 140.95,
