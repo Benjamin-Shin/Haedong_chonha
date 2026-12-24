@@ -95,8 +95,8 @@ func marks(id: String) -> Array:
 		"open": ["future"], "tech": ["future"], "f_crisis": ["future"], "f_moon": ["future"], "f_window": ["future"], "f_adopt": ["family"], "ipo": ["money"], "retire": ["family"]}.get(id, [])
 	var out: Array = []
 	for k in keys:
-		var w: Control = screen.spots.get(k)
-		if is_instance_valid(w) and w.is_visible_in_tree():
+		var w := alive(screen.spots, k)
+		if w != null and w.is_visible_in_tree():
 			out.append(w.get_global_rect())
 	# 도시를 고르는 걸음은 지도 위의 도시를, 도시를 벗어났으면 다시 그 도시를 가리킨다
 	if id == "city" or id == "build" and screen.selected == "":

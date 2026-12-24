@@ -54,6 +54,12 @@ func tip_urgent(_id: String) -> bool:
 func marks(_id: String) -> Array:
 	return []
 
+## spots에서 살아 있는 단추를 꺼낸다. 화면을 새로 그리면서 지운 단추면 null.
+## 지워진 것을 타입 있는 변수에 바로 넣으면 그 자리에서 오류로 멈추므로, 먼저 확인한다.
+static func alive(spots: Dictionary, k: String) -> Control:
+	var w = spots.get(k)
+	return w if is_instance_valid(w) else null
+
 ## 글 속의 {이름}에 넣을 값
 func values() -> Dictionary:
 	return {}
