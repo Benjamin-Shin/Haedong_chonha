@@ -316,6 +316,7 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 
 func _show_title(force_bg: String = "") -> void:
 	Bgm.scene("title")
+	Game.close()
 	hud.visible = false
 	title_screen.visible = true
 	for ch in title_screen.get_children():
@@ -2317,7 +2318,7 @@ func _on_end_turn() -> void:
 		await _show_battle(res)
 	busy = false
 	await _after_events()
-	if gone_modern():
+	if gone_modern() or title_screen.visible:
 		return
 	Game.save_game()
 	_refresh()
@@ -2365,6 +2366,7 @@ func _after_events() -> void:
 			return
 	if Game.over:
 		await EndingWindow.show(self, Epilogue.build(Game, "line" if Game.over_reason == "line" else "fall"), "시작 화면으로")
+		Game.save_game()      # 끝난 판도 저장 칸에 남긴다. 시작 화면으로 가면 판이 비워진다
 		_show_title()
 	_refresh()
 

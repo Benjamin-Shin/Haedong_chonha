@@ -11,7 +11,17 @@ var quits := 0
 var menu_script
 var corp_script
 
+## 스크립트 오류는 놀이를 멈추지 않고 지나가므로 따로 센다 (편집기에서는 여기서 멈춘다)
+class Errors extends Logger:
+	var seen: Array = []
+	func _log_error(_fn: String, file: String, line: int, code: String, why: String, _edit: bool, type: int, _bt: Array[ScriptBacktrace]) -> void:
+		if type == Logger.ERROR_TYPE_SCRIPT:
+			seen.append("%s:%d %s" % [file, line, why if why != "" else code])
+
+var errors := Errors.new()
+
 func _initialize() -> void:
+	OS.add_logger(errors)
 	change_scene_to_file("res://scenes/main.tscn")
 	_run.call_deferred()
 
@@ -157,6 +167,36 @@ func _press_title(text: String) -> void:
 	main.title_screen.find_children("*", "Button", true, false).filter(func(b): return b.text == text and not b.is_queued_for_deletion())[0].pressed.emit()
 	await _frames()
 
+## 시작 화면으로 나간 뒤 지도가 끝난 판을 그리다 멈추지 않는지: 이어 온 세력이 있는 판, 다른 시대 고르기, 멸망
+func _back_to_title() -> void:
+	G.new_game("goguryeo", "four_kingdoms")
+	G.t = 600
+	G.era_end = "end"
+	G.advance_era()
+	G.stories.clear()
+	main._ensure_map()
+	main._enter_game()
+	await _frames()
+	_check(G.era_id == "north_south" and not root.get_node("GameData").extra_factions.is_empty(), "이어 온 세력이 있는 판")
+	await _esc()
+	await _press("초기 화면으로")
+	await _press("저장하고 나간다")
+	await _frames(10)
+	for era in ["조선", "현대", "사국시대"]:
+		await _press_title(era)
+		await _frames(10)
+	_check(main.title_screen.visible and G.cities.is_empty(), "시작 화면에는 끝난 판이 남지 않는다")
+	await _press_title("저장된 게임 이어하기")
+	await _frames(10)
+	_check(main.hud.visible and G.player == "goguryeo" and G.era_id == "north_south", "다른 시대를 보다가도 이어하기")
+	# 멸망하면 저장 칸에 끝난 판이 남는다
+	G.over = true
+	main._after_events()
+	await _frames()
+	await _shut()
+	await _frames(10)
+	_check(main.title_screen.visible and G.cities.is_empty() and "goguryeo" in FileAccess.get_file_as_string(G.SAVE_PATH), "멸망 뒤에도 저장 칸은 비지 않는다")
+
 func _fight() -> void:
 	G.new_game("silla", "four_kingdoms")
 	G.stories.clear()
@@ -246,11 +286,15 @@ func _run() -> void:
 	corp_script.save_path = "user://save_menu_test.save"
 	var old = FileAccess.get_file_as_bytes(G.SAVE_PATH) if FileAccess.file_exists(G.SAVE_PATH) else null
 	await _old_eras()
+	await _back_to_title()
 	await _fight()
 	await _corp()
 	DirAccess.remove_absolute(corp_script.save_path)
 	DirAccess.remove_absolute(G.SAVE_PATH)
 	if old != null:
 		FileAccess.open(G.SAVE_PATH, FileAccess.WRITE).store_buffer(old)
+	_check(errors.seen.is_empty(), "스크립트 오류 없음")
+	for e in errors.seen.slice(0, 10):
+		print("  ", e)
 	print("GAME_MENU_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
 	quit(0 if bad == 0 else 1)
