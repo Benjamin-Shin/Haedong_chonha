@@ -10,7 +10,7 @@
 | P0 | `ui/paper_tile.png` | 1024×1024, 이음매 없음 | 불투명 |
 | P0 | `ui/frame.png` | 512×512, 테두리 96 (9분할) | 투명 |
 | P0 | `emblems/<세력 id>.png` ×9 | 512×512 | 투명 |
-| P0 | `emblems/china_qi.png`, `china_sui.png`, `china_tang.png` (선택) | 512×512 | 투명 |
+| P0 | `emblems/china_qi.png`, `_sui`, `_tang`, `_song`, `_ming`, `_qing` (선택) | 512×512 | 투명 |
 | P0 | `icons/sheet_stats.png` | 1024×1024, 3×3: 금 군량 병력 / 인구 농업 상업 / 성벽 민심 훈련 | 투명 |
 | P0 | `icons/sheet_commands.png` | 1024×1024, 3×3: 구휼 징병 출진 / 이동 등용 외교 / 연표 저장 턴종료 | 투명 |
 | P1 | `events/<스크립트 id>.png` | 1536×640 | 불투명 |
@@ -23,6 +23,8 @@
 지도 해안선과 강 일부는 Natural Earth(퍼블릭 도메인) 자료를 쓴다 (`data/era_four/map.json`의 `_sources`).
 
 
-중국 세력은 왕조 이름(북제·수·당)에 맞는 `emblems/china_<qi|sui|tang>.png`를 먼저 쓰고, 없으면 `emblems/china.png`, 그것도 없으면 글자 도장을 그린다.
+북제·수·당·송·명·청은 나라 이름에 맞는 `emblems/china_<qi|sui|tang|song|ming|qing>.png`를 먼저 쓰고, 없으면 `emblems/china.png`, 그것도 없으면 글자 도장을 그린다.
 
 사건 삽화는 결말마다 따로 둘 수 있다. 원정 결과처럼 결말이 갈리는 사건은 `events/<id>_<결말>.png`(결말: repelled 막아 냄, pushed 밀림, conquered 멸망, none 원정 없음)를 먼저 찾고, 없으면 `events/<id>.png`를 쓴다.
+
+시대마다 되풀이되는 "성이 짓밟히다" 결말은 스크립트에 `"art": "campaign_pushed"`를 적어 `events/campaign_pushed.png` 한 장을 같이 쓴다.

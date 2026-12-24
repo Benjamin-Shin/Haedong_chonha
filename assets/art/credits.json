@@ -400,6 +400,326 @@
       "date": "2026-12-20",
       "license": "자체 제작",
       "note": "사건 삽화: 원정은 없었다 (다섯 원정 공용, 평화로운 국경 성과 추수)"
+    },
+    {
+      "file": "events/dengzhou_732_intro.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 732년, 등주로"
+    },
+    {
+      "file": "events/cheonghae_828.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 828년, 청해진"
+    },
+    {
+      "file": "events/hubaekje_892.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 후백제의 건국"
+    },
+    {
+      "file": "events/khitan_926_start.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 925년, 거란이 오다"
+    },
+    {
+      "file": "events/khitan_926_end_conquered.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 926년, 발해의 멸망"
+    },
+    {
+      "file": "events/silla_annex_935.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 935년, 천 년 사직"
+    },
+    {
+      "file": "events/gwageo_958.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 958년, 과거"
+    },
+    {
+      "file": "events/khitan_1018_start.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 거란의 침입"
+    },
+    {
+      "file": "events/khitan_1018_end_repelled.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1019년, 귀주대첩"
+    },
+    {
+      "file": "events/mongol_1231_start.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 몽골의 침입"
+    },
+    {
+      "file": "events/mongol_1259_intro.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1259년, 강화"
+    },
+    {
+      "file": "events/hwangsan_1380.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1380년, 황산"
+    },
+    {
+      "file": "events/joseon_1392.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1392년, 새 왕조"
+    },
+    {
+      "file": "events/hanyang_1394.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1394년, 한양"
+    },
+    {
+      "file": "events/hunmin_1446.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1446년, 훈민정음"
+    },
+    {
+      "file": "events/imjin_1592_start.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1592년, 임진왜란"
+    },
+    {
+      "file": "events/imjin_1592_end_repelled.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 일본군이 물러가다"
+    },
+    {
+      "file": "events/byeongja_1636_start.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1636년, 병자호란"
+    },
+    {
+      "file": "events/byeongja_1637_intro.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1637년, 남한산성"
+    },
+    {
+      "file": "events/ganghwa_1876.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1876년, 강화도 조약"
+    },
+    {
+      "file": "events/ugeumchi_1894.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1894년, 우금치"
+    },
+    {
+      "file": "events/eulsa_1905_intro.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1905년, 중명전"
+    },
+    {
+      "file": "events/army_disband_1907.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1907년, 군대 해산"
+    },
+    {
+      "file": "events/gyeongsul_1910_intro.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1910년 8월"
+    },
+    {
+      "file": "events/march_first_1919.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1919년 3월 1일"
+    },
+    {
+      "file": "events/provisional_1919.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1919년, 상하이"
+    },
+    {
+      "file": "events/gwangbokgun_1940.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1940년, 한국광복군"
+    },
+    {
+      "file": "events/liberation_1945.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1945년, 광복"
+    },
+    {
+      "file": "events/corp_armistice.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1953년, 정전"
+    },
+    {
+      "file": "events/corp_plan1.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1962년, 경제개발 계획"
+    },
+    {
+      "file": "events/corp_expressway.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1970년, 경부고속도로"
+    },
+    {
+      "file": "events/corp_oil1.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1973년, 석유 파동"
+    },
+    {
+      "file": "events/corp_mideast.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1975년, 중동으로"
+    },
+    {
+      "file": "events/corp_labor87.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1987년, 노동자 대투쟁"
+    },
+    {
+      "file": "events/corp_olympics.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1988년, 서울 올림픽"
+    },
+    {
+      "file": "events/corp_imf.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 1997년, 외환위기"
+    },
+    {
+      "file": "events/campaign_pushed.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 성이 짓밟히다"
+    },
+    {
+      "file": "emblems/china_song.png",
+      "made_with": "ChatGPT 이미지 생성, 글자 수정",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "송 문장 (당 문장에서 글자만 바꿈)"
+    },
+    {
+      "file": "emblems/china_ming.png",
+      "made_with": "ChatGPT 이미지 생성, 글자 수정",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "명 문장 (당 문장에서 글자만 바꿈)"
+    },
+    {
+      "file": "emblems/china_qing.png",
+      "made_with": "ChatGPT 이미지 생성, 글자 수정",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "청 문장 (당 문장에서 글자만 바꿈)"
     }
   ],
   "assets": [

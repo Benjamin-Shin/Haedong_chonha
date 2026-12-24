@@ -48,15 +48,16 @@ static func icon(name: String) -> Texture2D:
 	return out
 
 
-## 왕조가 바뀌는 세력은 지금 이름에 맞는 문장을 먼저 찾는다 (예: emblems/china_sui.png), 없으면 세력 문장.
-const DYNASTY_KEYS = {"북제": "qi", "수": "sui", "당": "tang"}
+## 왕조가 바뀌는 세력은 지금 이름에 맞는 문장을 먼저 찾는다 (예: 수 → emblems/china_sui.png), 없으면 세력 문장.
+## 청은 후금(jurchen)이 이름을 바꾼 나라라서, 세력 id가 아니라 나라 이름으로 찾는다.
+const DYNASTY_EMBLEMS = {"북제": "china_qi", "수": "china_sui", "당": "china_tang", "송": "china_song", "명": "china_ming", "청": "china_qing"}
 
 static func emblem(faction: String) -> Texture2D:
 	var g = Engine.get_main_loop().root.get_node_or_null("/root/Game")
 	if g != null and g.get("facs") is Dictionary and g.facs.has(faction):
-		var key = DYNASTY_KEYS.get(str(g.facs[faction].get("name", "")), "")
+		var key = DYNASTY_EMBLEMS.get(str(g.facs[faction].get("name", "")), "")
 		if key != "":
-			var t = tex("emblems/%s_%s.png" % [faction, key])
+			var t = tex("emblems/%s.png" % key)
 			if t != null:
 				return t
 	var t2 = tex("emblems/%s.png" % faction)

@@ -357,9 +357,10 @@ func _read(path: String) -> Variant:
 
 
 ## 인물 초상화 경로. 출처 목록에 등록된 그림이 없으면 성별 기본 초상화.
+## 시대마다 다른 사람이 같은 번호를 쓰는 경우(t01: 사국 부민가한, 남북국 궁예)는 eras에 적은 시대에서만 쓴다.
 func portrait_path(person_id: String, gender: String) -> String:
 	for e in portraits["entries"]:
-		if e["person"] == person_id:
+		if e["person"] == person_id and (not e.has("eras") or era_id in e["eras"]):
 			return e["file"]
 	return portraits["defaults"]["f" if gender == "f" else "m"]
 
