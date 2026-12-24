@@ -15,9 +15,6 @@ const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
 const PLATE := Color(0.10, 0.07, 0.05, 0.78)
 const PAPER_HI := Color("fbf3e0")
 const GOLD := Color("e8b64a")
-const HOME_SCALE := 200.0   # 시작 축척: 경도 1도가 화면에서 차지하는 폭 (예전 130)
-const ZOOM_MIN := 0.6
-const ZOOM_MAX := 8.0
 
 # 지도 글씨는 확대해도 번지지 않게 MSDF(거리장)로 그린다. 화면 UI의 글꼴 설정은 그대로 둔다
 var font: Font = _msdf(preload("res://assets/fonts/NanumGothic-Bold.ttf"))
@@ -34,6 +31,10 @@ var rivers: Array = []          # 부드럽게 다듬은 강 줄기
 var peaks: Array = []           # 산 기호: [위치, 크기, 기울기]
 var selected = ""
 var targets: Array = []
+
+const HOME_SCALE := 200.0   # 시작 축척: 경도 1도가 화면에서 차지하는 폭 (예전 130)
+const ZOOM_MIN := 0.6
+const ZOOM_MAX := 8.0
 
 # 지도를 가리는 화면 요소의 폭: 위쪽 바와 오른쪽 패널. 화면을 만드는 쪽에서 맞춰 준다
 var cover_top := 58.0
