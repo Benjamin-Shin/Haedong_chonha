@@ -1144,6 +1144,22 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "지도 표시: 영업소"
+    },
+    {
+      "file": "events/birth.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 옛 시대의 출생"
+    },
+    {
+      "file": "events/corp_birth.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 현대의 출생"
     }
   ],
   "assets": [

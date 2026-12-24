@@ -101,7 +101,7 @@
 - 추천 이름이 미리 채워져 있어 Enter만 눌러도 된다. 「다른 이름」은 새로 추천한다. 칸을 비우면 추천 이름을 쓰고, ESC로 닫아도 칸에 적힌 이름을 쓴다.
 - 성씨와 황자·황녀 칭호는 가문을 따르고 가운데 이름만 짓는다 (`scripts/core/naming.gd`). 한글·한자·로마자만 남기고, 성씨를 뺀 네 글자(일본·북방 이름은 여덟 글자)까지 쓴다. 같은 이름이 있으면 알리되 막지는 않는다.
 - 태어날 때 추천 이름이 이미 붙고 `Game.births`에 남는다. 창이 없는 시험이나 `skip_to`에서는 그 이름 그대로 이어진다. 이름을 바꾸면(`name_child`) 이미 적은 기록과 연표도 고친다.
-- 그림 `assets/art/events/birth`(현대는 `corp_birth`)를 넣으면 창 위에 나온다. 아직 없다.
+- 창 위의 그림은 `assets/art/events/birth.webp`, 현대는 `corp_birth.webp`다. 옛 시대 그림은 어느 왕조인지 알 수 없게 그려 모든 시대가 함께 쓴다.
 
 시험: `godot --headless --path . --script res://tests/birth_test.gd`
 
