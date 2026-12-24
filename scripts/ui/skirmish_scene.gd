@@ -544,7 +544,7 @@ func _preview(p: Vector2i) -> void:
 			var fc := sk.forecast(u, v, u["pos"])
 			_say("%s 공격: 적 약 %d명 손실 · %s" % [v["name"], roundi(fc["deal"]), "반격으로 우리 약 %d명 손실" % roundi(fc["take"]) if fc["take"] > 0.0 else "반격 없음"])
 		"duel":
-			_say("%s와 일기토: 이길 확률 %d%% (무력 %d 대 %d)" % [v["name"], roundi(Skirmish.duel_chance(u, v) * 100), u["s"][1], v["s"][1]])
+			_say("%s과(와) 일기토: 이길 확률 %d%% (무력 %d 대 %d)" % [v["name"], roundi(Skirmish.duel_chance(u, v) * 100), u["s"][1], v["s"][1]])
 		"art":
 			var a: String = _aim["art"]
 			var n := sk.art_amount(u, a, v)
@@ -591,7 +591,7 @@ func _confirm(text: String) -> bool:
 
 
 func _say(t: String) -> void:
-	caption.text = t
+	caption.text = Josa.fix(t)
 
 
 func _log(t: String) -> void:
