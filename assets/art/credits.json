@@ -1664,6 +1664,174 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "지도 풍경: 압록강 철교"
+    },
+    {
+      "file": "events/corp_covid.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2020년, 멈춘 봄"
+    },
+    {
+      "file": "events/corp_lehman.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2008년, 세계 금융위기"
+    },
+    {
+      "file": "events/corp_worldcup.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2002년, 붉은 6월"
+    },
+    {
+      "file": "events/corp_nuri.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2022년, 누리호"
+    },
+    {
+      "file": "events/corp_chatbot.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2023년, 말하는 기계"
+    },
+    {
+      "file": "events/corp_birthlow.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2024년, 조용한 놀이터"
+    },
+    {
+      "file": "events/future_intro.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2030년"
+    },
+    {
+      "file": "events/corp_f_first_robot.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2030년, 옆자리의 로봇"
+    },
+    {
+      "file": "events/corp_f_flood.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2040년, 큰물"
+    },
+    {
+      "file": "events/corp_f_blackout.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2044년, 사흘의 어둠"
+    },
+    {
+      "file": "events/future_2050.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2050년, 스무 해의 결산"
+    },
+    {
+      "file": "events/future_moon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 달의 첫 불빛"
+    },
+    {
+      "file": "events/corp_f_child_moon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2061년, 달에서 태어난 아이"
+    },
+    {
+      "file": "events/corp_f_eve_mars.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2074년, 붉은 별"
+    },
+    {
+      "file": "events/future_mars.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 붉은 땅의 첫 발자국"
+    },
+    {
+      "file": "events/corp_f_dust.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2082년, 온 별을 덮은 먼지"
+    },
+    {
+      "file": "events/future_mars_city.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 스스로 살아가는 도시"
+    },
+    {
+      "file": "events/future_union_5.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 하나가 된 나라"
+    },
+    {
+      "file": "ui/title_future_01.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "시작 화면: 미래 시작 화면"
+    },
+    {
+      "file": "ui/globe_moon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "앞날 창의 별: 달"
+    },
+    {
+      "file": "ui/globe_mars.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "앞날 창의 별: 화성"
     }
   ],
   "assets": [

@@ -20,6 +20,7 @@
 | P1 | `icon.png` (앱 아이콘) | 1024×1024 | 불투명 |
 | P1 | `events/<스크립트 id>.webp` | 1536×640 | 불투명 |
 | P1 | `ui/battle_bg.webp` | 1536×640 | 불투명 |
+| P1 | `ui/globe_moon.webp`, `ui/globe_mars.webp` (앞날 창의 달과 화성. 없으면 코드로 둥글게 칠한다) | 660×660, 400×400 | 투명 |
 | P2 | `ui/compass.webp` | 512×512 | 투명 |
 | P2 | `map/<이름>.webp` 지도 표시: `castle_<갈래>`, `capital_<갈래>`, `village`, `ferry`, `pass`, 현대의 `town_1`~`town_5`, `plant`, `plant_site`, `branch` | 폭 320, 여백 없이 자름 | 투명 |
 

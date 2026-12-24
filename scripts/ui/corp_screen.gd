@@ -1,6 +1,6 @@
 class_name CorpScreen
 extends Control
-## 현대 기업 가문의 화면. 규칙은 scripts/core/corp.gd, 창과 글자 모양은 main.gd(host)의 것을 빌려 쓴다.
+## 현대와 미래 기업 가문의 화면. 규칙은 scripts/core/corp.gd, 창과 글자 모양은 main.gd(host)의 것을 빌려 쓴다.
 
 const PANEL_W := 420
 const HistoryWindow := preload("res://scripts/ui/history_window.gd")
@@ -28,9 +28,13 @@ const STAT_TIP := "경영: 맡은 사업의 이익률\n추진: 공장 짓는 값
 
 
 # ───────────── 시작 화면에서 부르는 것 ─────────────
+## 고른 시대가 현대인지 미래인지 (Corp.stage 값). 시대 팩의 이름과 같다
+static func era_of(h: Node) -> String:
+	return "future" if h.sel_era == "future" else "contemporary"
+
 ## 창업주 출신 카드 네 장과 이어하기 단추
 static func title_cards(h: Node, grid: GridContainer) -> void:
-	for o in Corp.origins():
+	for o in (Future.data()["origins"] if era_of(h) == "future" else Corp.origins()):
 		var b := Button.new()
 		b.text = "%s\n%s" % [o["name"], o["desc"]]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -39,18 +43,19 @@ static func title_cards(h: Node, grid: GridContainer) -> void:
 		b.add_theme_font_size_override("font_size", 16)
 		b.pressed.connect(func(): CorpScreen.found(h, o))
 		grid.add_child(b)
-	if FileAccess.file_exists(Corp.save_path):
+	var info := Corp.saved_info()
+	if not info.is_empty():
 		var lb := Button.new()
-		lb.text = "저장된 기업 이어하기"
+		lb.text = "저장된 기업 이어하기 · %s, %s" % [info["name"], info["when"]]
 		Art.set_icon(lb, "save")
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
-			Corp.use_world(Corp.saved_variant())
+			Corp.use_world(info["variant"], info["stage"])
 			var g := Corp.new()
 			if g.load_game():
 				CorpScreen.open(h, g)
 			else:
-				Corp.use_world("")
+				Corp.use_world("", era_of(h))
 				h._message("이어하기", "저장된 기업을 읽지 못했습니다."))
 		grid.add_child(lb)
 
@@ -59,8 +64,13 @@ static func title_cards(h: Node, grid: GridContainer) -> void:
 static func found(h: Node, o: Dictionary) -> void:
 	if not await h._pick_options():
 		return
-	Corp.use_world(GameData.variant)
+	var era := era_of(h)
+	var future := era == "future"
+	Corp.use_world(GameData.variant, era)
 	var g := Corp.new()
+	if future:
+		g.stage = "future"
+		g.start_year = Corp.FUTURE_YEAR
 	var box := GridContainer.new()
 	box.columns = 2
 	box.add_theme_constant_override("h_separation", 16)
@@ -89,23 +99,30 @@ static func found(h: Node, o: Dictionary) -> void:
 	sex.add_item("남자")
 	sex.add_item("여자")
 	row.call("성별", sex)
-	var need_port: bool = g.ind(o["ind"]).get("port", false)
+	var first: String = o["inds"][0] if future else o["ind"]
+	var cash: float = float(o["cash"]) * (g.scale() if future else 1.0)
+	var need_port: bool = g.ind(first).get("port", false)
 	var cs := g.open_cities().filter(func(x): return not need_port or g.city_def(x)["port"])
 	var city := OptionButton.new()
 	for x in cs:
-		var e := g.estate(x, o["ind"])
+		var e := g.estate(x, first)
 		city.add_item(g.city_def(x)["name"] + (" · " + e if e != "" else ""))
 	city.select(maxi(0, cs.find(o["city"])))
 	row.call("창업할 도시", city)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 하나와 %s으로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], g.iname(o["ind"]), Corp.money(o["cash"])]))
+	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 %s, 돈 %s으로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], "·".join((o["inds"] if future else [first]).map(func(x): return g.iname(x))), "둘" if future else "하나", Corp.money(cash)]))
 	v.add_child(box)
-	if not await h._wait(h._dialog("1953년, 창업", v, "문을 연다", "취소")):
-		Corp.use_world("")
+	if not await h._wait(h._dialog("%d년, 창업" % g.start_year, v, "문을 연다", "취소")):
+		Corp.use_world("", era)
 		return
-	g.new_game({"name": nm.text.strip_edges() if nm.text.strip_edges() != "" else "새벽상회", "surname": Corp.SURNAMES[sur.selected],
-		"given": given.text.strip_edges() if given.text.strip_edges() != "" else "길수", "sex": "f" if sex.selected == 1 else "m", "origin": o["id"], "city": cs[city.selected]})
+	var who := {"name": nm.text.strip_edges() if nm.text.strip_edges() != "" else "새벽상회", "surname": Corp.SURNAMES[sur.selected],
+		"given": given.text.strip_edges() if given.text.strip_edges() != "" else "길수", "sex": "f" if sex.selected == 1 else "m", "origin": o["id"], "city": cs[city.selected]}
+	if future:
+		g = Corp.new()
+		g.new_future(who)
+	else:
+		g.new_game(who)
 	CorpScreen.open(h, g)
 
 
@@ -168,7 +185,7 @@ func _build() -> void:
 	chips.add_theme_constant_override("separation", 6)
 	chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(chips)
-	for b in [["재계", _on_rivals, "rivals", "경쟁 기업의 순위를 보고, 사업이나 매물을 사들인다"], ["시장", _on_market, "market", "업종마다 시장 크기와 기업들의 몫을 본다"],
+	for b in [["앞날", _on_future, "future", "위기, 기술, 달, 화성, %s" % (Future.union_def(c)["name"] if c.stage == "future" else "")], ["재계", _on_rivals, "rivals", "경쟁 기업의 순위를 보고, 사업이나 매물을 사들인다"], ["시장", _on_market, "market", "업종마다 시장 크기와 기업들의 몫을 본다"],
 			["재무", _on_money, "money", "빚, 연구비, 임금, 주식을 정한다"], ["가문", _on_family, "house", "후계자, 혼인, 경영 수업, 물려주기"],
 			["정·관계", _on_gov, "gov", "인가, 정책금융, 영향력, 유착을 다룬다"], ["연표", _on_chronicle, "chronicle", "지금까지 있었던 일"],
 			["도움말", _on_help, "book", "게임 방법과 숫자의 뜻 (F1)"], ["메뉴", _on_menu, "", GameMenu.TIP]]:
@@ -177,6 +194,9 @@ func _build() -> void:
 		if b[2] != "":
 			spots[{"house": "family", "book": "help"}.get(b[2], b[2])] = tb2
 		bar.add_child(tb2)
+		if b[2] == "future":
+			UITheme.accent(tb2)
+	spots["future"].visible = c.stage == "future"
 	year_btn = _button("한 해", _on_end.bind(4), Vector2(66, 42), "year")
 	year_btn.tooltip_text = "네 계절을 이어서 넘깁니다. 답할 일이나 사건이 생기면 멈춥니다."
 	bar.add_child(year_btn)
@@ -290,6 +310,10 @@ func refresh() -> void:
 	var f := c.firm()
 	name_l.text = f["name"]
 	name_l.add_theme_font_size_override("font_size", 24 if name_l.text.length() <= 6 else 17)   # 긴 이름이 위쪽 단추를 밀어내지 않게
+	if c.stage == "future" and name_l.text.length() > 6:   # 미래는 단추가 하나 더 있어 긴 이름을 두 줄로 적는다
+		name_l.add_theme_font_size_override("font_size", 15)
+		name_l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		name_l.custom_minimum_size.x = 84
 	name_l.add_theme_color_override("font_color", Color(f["color"]).lightened(0.5))
 	date_l.text = "%s · 재계 %d위" % [c.date_str(), c.rank(c.me)]
 	for ch in chips.get_children():
@@ -417,12 +441,20 @@ func _side_city(id: String) -> void:
 	side.add_child(_button("그룹으로 돌아가기", func(): _select("")))
 
 
+func _on_future() -> void:
+	if busy:
+		return
+	c.guide["future"] = true
+	guide.update()
+	await FutureWindow.open(self)
+	await _after()   # 통일을 이루었을 때처럼 창 안에서 생긴 이야기와 물음
+
 func _select(id: String) -> void:
 	selected = id
 	refresh()
 
 func _on_city(id: String) -> void:
-	if busy or c.city_def(id).get("closed", false):
+	if busy or not id in c.open_cities():
 		return
 	Sfx.play("city")
 	_select(id)
@@ -686,7 +718,7 @@ func _option_rows() -> Array:
 
 func close() -> void:
 	map.queue_free()
-	Corp.use_world("")
+	Corp.use_world("", c.stage)
 	host.map_view.set_process_unhandled_input(true)
 	host._show_title()
 	queue_free()
@@ -724,11 +756,16 @@ func _on_family() -> void:
 			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), "   우애 %d" % p["bond"] if p["id"] != f["chair"] else ""] if p["alive"] and c.age(p) >= 15 else ""])
 	# 어린이 그림은 열 살 남짓이라 여섯 살이 안 된 아이는 글만 둔다
 	labels.append("회장 자리를 물려준다 · 후계자가 서른을 넘어야 한다 (결재 1)")
+	if c.year() >= 2000:
+		labels.append("아이를 입양한다 · %s, 네 살에서 열한 살 (결재 1)" % Corp.money(c.adopt_cost()))
 	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 우애가 낮은 형제는 대가 바뀔 때 사업을 들고 갈라설 수 있습니다.", labels, ps.map(func(x): return portrait(x[0]) if c.age(x[0]) >= 6 else ""))
 	if i < 0:
 		return
 	if i == ps.size():
 		_done(c.act_retire())
+		return
+	if i == ps.size() + 1:
+		_done(c.act_adopt(), "birth")
 		return
 	var p: Dictionary = ps[i][0]
 	if not p["alive"] or p["id"] == f["chair"]:
@@ -824,12 +861,32 @@ func _show_births() -> void:
 func _finish() -> void:
 	var r := c.result()
 	var f := c.firm()
+	var turns: String = "\n".join(c.chron.filter(func(e): return e["k"] in ["turn", "fork"]).slice(-8).map(func(e): return "· %s %s" % [e["d"], e["t"]]))
+	var sum := "재계 순위 %d위 (%d곳 가운데)\n기업 가치 %s · 가문의 몫 %s\n%d대 회장 %s" % [r["rank"], r["of"], Corp.money(r["value"]), Corp.money(r["legacy"]), c.gen, c.person(f["chair"])["name"]]
 	match c.over:
 		"bankrupt":
 			await host._message("부도", "%s, 돌아온 어음을 막지 못했습니다. %s의 간판이 내려갔습니다.\n%d대에 걸쳐 %d년을 이었습니다." % [c.date_str(), f["name"], c.gen, c.year() - c.start_year])
 		"line":
 			await host._message("대가 끊겼다", "%s, %s에는 뒤를 이을 사람이 남지 않았습니다.\n%d대에 걸쳐 %d년을 이었습니다." % [c.date_str(), f["name"], c.gen, c.year() - c.start_year])
+		"end" when c.stage == "contemporary":
+			var i: int = await host._choose("현대 결산 · %s" % r["title"], "2029년이 저뭅니다. 폐허의 작은 가게에서 %d년.\n\n%s\n\n%s\n\n지금의 회사와 가족을 그대로 안고 미래(2030~2100)로 넘어갈 수 있습니다." % [c.end_year + 1 - c.start_year, sum, turns],
+				["미래로 넘어간다", "오늘은 여기까지 · 저장해 두고 나중에 미래를 잇는다"])
+			c.enter_future()
+			c.save_game()
+			if i == 0:
+				_open_future()
+				return
 		_:
-			await host._message("새천년 · %s" % r["title"], "2000년이 저뭅니다. 폐허의 작은 가게에서 %d년.\n\n재계 순위 %d위 (%d곳 가운데)\n기업 가치 %s · 가문의 몫 %s\n%d대 회장 %s\n\n%s" % [c.end_year - c.start_year, r["rank"], r["of"], Corp.money(r["value"]), Corp.money(r["legacy"]), c.gen, c.person(f["chair"])["name"],
-				"\n".join(c.chron.filter(func(e): return e["k"] in ["turn", "fork"]).slice(-8).map(func(e): return "· %s %s" % [e["d"], e["t"]]))])
+			var head: String = {"mars": "%s, 화성의 도시가 지구의 도움 없이 살아가기 시작했습니다.\n폐허에서 시작한 이름이 두 별에 남았습니다." % c.date_str() if c.start_year < 2000 else "%s, 화성의 도시가 지구의 도움 없이 살아가기 시작했습니다." % c.date_str(),
+				"union": "%s, %s의 꿈이 이루어졌습니다." % [c.date_str(), Future.union_def(c)["name"]]}.get(c.over, "2100년이 저뭅니다. 화성의 도시는 아직 지구의 손을 놓지 못했습니다." if not "union" in c.fut["won"] else "2100년이 저뭅니다. %s의 꿈을 이룬 가문으로 남았습니다." % Future.union_def(c)["name"])
+			await host._message(("승리 · " if not c.fut["won"].is_empty() else "2100년 결산 · ") + r["title"], Corp.josa("%s\n%d년을 이었습니다.\n\n%s\n\n[color=#e8b64a]기술 %d · 영향력 %d · 가문 명성 %d · 모두 %d점[/color] (300점 만점)\n\n%s" % [head, mini(c.year(), c.end_year) - c.start_year, sum, r["scores"][0], r["scores"][1], r["scores"][2], r["sum"], turns]))
+			c.save_game()   # 끝난 판이라는 것을 남겨, 이어하기가 승리 전으로 돌아가지 않게 한다
 	close()
+
+## 같은 회사로 미래의 화면을 다시 연다 (길잡이와 위쪽 단추가 달라진다).
+func _open_future() -> void:
+	map.queue_free()
+	Corp.use_world(c.variant, "future")
+	Future.reopen(c)
+	queue_free()
+	CorpScreen.open(host, c)

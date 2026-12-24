@@ -1,12 +1,14 @@
 class_name Corp
 extends RefCounted
-## 현대 시대의 규칙: 나라가 아니라 기업 가문을 이끈다. 화면은 scripts/ui/corp_screen.gd, 설명은 docs/corp.md.
+## 현대와 미래의 규칙: 나라가 아니라 기업 가문을 이끈다. 미래(2030~)에만 있는 것은 future.gd. 화면은 scripts/ui/corp_screen.gd, 설명은 docs/corp.md.
 ##
 ## 전쟁 규칙(game_state.gd)과 따로 돈다. 자료는 data/era_contemporary/corp.json(업종·기업·출신)과 corp_events.json(역사 사건).
 ## 플레이어의 행동은 act_로 시작하고 {ok, msg}를 돌려준다. 플레이어가 답해야 하는 일은 prompts에 쌓이고 resolve()로 답한다.
 
 const DIR := "res://data/era_contemporary/"
 const SAVE_VERSION := 1
+const FUTURE_YEAR := 2030        # 이 해부터 미래
+const MODERN_END := 2029
 const SEASONS := ["봄", "여름", "가을", "겨울"]
 const STATS := ["경영", "추진", "안목", "협상", "인망"]
 const AP := 4                    # 계절마다 회장이 결재하는 횟수
@@ -18,11 +20,11 @@ const SPRAWL := 0.006            # 업종이 SPRAWL_FROM을 넘으면 하나마�
 const SPRAWL_FROM := 5
 const AI_EDGE := 0.015           # 컴퓨터 기업의 이익률 덤 (플레이어보다 서투른 몫)
 const MIN_RIVALS := 5            # 경쟁 기업이 이보다 적으면 새 기업이 일어선다
-const NEWCOMERS := ["가온누리", "두레박", "먼동", "솔바람", "미리내", "너울가지", "한마루터", "샛별돌"]
+const NEWCOMERS := ["가온누리", "두레박", "먼동", "솔바람", "미리내", "너울가지", "한마루터", "샛별돌", "별마루", "온새미", "한울벗", "늘봄터", "아라찬", "도담길", "하늬누리", "여울목", "새녘", "마루벼리"]
 const ADULT := 20
 ## 해마다 아이가 태어날 확률: [이 해 전까지, 이미 있는 자녀 수 차례의 확률]. 끝을 넘으면 더 낳지 않는다.
-## 평생 낳는 수가 1950·60년대에 혼인하면 서넛, 70·80년대는 둘이나 셋, 90년대는 1.5명쯤이 되게 맞췄다.
-const BIRTH_P := [[1970, [0.45, 0.4, 0.3, 0.15, 0.05]], [1990, [0.45, 0.25, 0.06, 0.02]], [9999, [0.35, 0.04, 0.01]]]
+## 평생 낳는 수가 1950·60년대에 혼인하면 서넛, 70·80년대는 둘이나 셋, 90년대는 1.5명쯤, 2000년부터는 하나도 귀하게 맞췄다.
+const BIRTH_P := [[1970, [0.45, 0.4, 0.3, 0.15, 0.05]], [1990, [0.45, 0.25, 0.06, 0.02]], [2000, [0.35, 0.04, 0.01]], [9999, [0.07, 0.01]]]
 const PRICE := {-1: "싸게", 0: "보통", 1: "비싸게"}
 const RD := ["안 함", "조금", "넉넉히", "전력"]
 const RD_COST := [0.0, 0.015, 0.035, 0.06]
@@ -47,7 +49,9 @@ var _open: Array = []            # 기업이 들어갈 수 있는 도시 id
 var t := 0
 var start_year := 1953
 var variant := ""                # 가상 역사 (GameData.variant). ""이면 실제 역사
-var end_year := 2000
+var end_year := MODERN_END
+var stage := "contemporary"      # "contemporary" | "future". 저장에 남아 어느 시대인지 알려 준다
+var fut: Dictionary = {}         # 미래의 위기, 기술, 달, 화성, 통일 (future.gd)
 var me := ""                     # 플레이어 기업 id
 var firms: Dictionary = {}
 var people: Dictionary = {}
@@ -61,7 +65,7 @@ var prompts: Array = []          # 플레이어가 답할 일 {kind, title, text
 var log_lines: Array = []
 var chron: Array = []
 var births: Array = []           # 이번 계절에 우리 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}. 답이 없어도 놀이는 이어진다
-var over := ""                   # "" | "bankrupt" | "line" | "end"
+var over := ""                   # "" | "bankrupt" | "line" | "end" | "mars" | "union"
 var gen := 1                     # 몇 대 회장인가
 var next_id := 0
 var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
@@ -69,7 +73,7 @@ var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 �
 var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut"]
 
 
 func _init() -> void:
@@ -83,7 +87,8 @@ func _init() -> void:
 	variant = GameData.variant
 	if variant != "":
 		estates = GameData.variant_data["corp"]["estates"]
-		event_defs = GameData.variant_data["events"]
+		event_defs = GameData.variant_data["events"].duplicate()
+	event_defs = event_defs + Future.events(variant)
 	for c in GameData.map["cities"]:
 		_cities[c["id"]] = c
 		if not c.get("closed", false):
@@ -148,7 +153,7 @@ func mod(kind: String, id: String = "") -> float:
 	return v
 
 func demand(id: String) -> float:
-	return at(ind(id)["demand"], now()) * mod("demand", id)
+	return at(ind(id)["demand"], now()) * mod("demand", id) * Future.demand(self, id)
 
 ## 설비 한 단위의 크기(한 계절 매출 능력)와 값
 func unit(id: String) -> float:
@@ -171,6 +176,13 @@ func estate(city: String, id: String) -> String:
 
 func city_def(id: String) -> Dictionary:
 	return _cities[id]
+
+## 닫혀 있던 도시를 연다 (통일이나 연합이 한 걸음 나아갔을 때). 지도 자료를 바꾸므로 불러올 때도 다시 부른다.
+func open_city(id: String, w: float, port: bool) -> void:
+	var d := city_def(id)
+	d.merge({"closed": false, "weight": [[FUTURE_YEAR, w]], "port": port}, true)
+	if not id in _open:
+		_open.append(id)
 
 ## 기업이 들어갈 수 있는 도시 id
 func open_cities() -> Array:
@@ -218,6 +230,79 @@ func new_game(o: Dictionary, seed_n: int = -1) -> void:
 	_log("지도에서 도시를 눌러 공장을 짓고, 오른쪽 패널에서 사업을 다스리십시오. 다 했으면 '다음 계절'을 누릅니다.")
 	_run_events()
 	_market()
+
+## 현대에서 미래로 넘어간다: 회사와 가문은 그대로이고 끝나는 해와 앞날의 일이 달라진다.
+func enter_future() -> void:
+	var r := result()
+	stage = "future"
+	end_year = 2100
+	over = ""
+	ap = AP
+	Future.start(self, [20, 15, 11, 8, 6][mini(r["rank"], 5) - 1] + mini(gen * 2, 10))
+	guide["step"] = 0
+	_chron("%s, 미래를 향해 문을 열다." % firm()["name"], "turn")
+	stories.append({"id": "future_intro", "title": "2030년", "date": date_str(), "lines": [
+		"여기서부터는 아무도 겪지 않은 시간입니다. 나오는 일은 모두 지어낸 것입니다.",
+		"사람은 줄고, 바다는 뜨거워지고, 기계는 사람보다 먼저 답을 내놓습니다. %d년을 이어 온 %s이(가) 재계 %d위로 이 해를 맞습니다." % [year() - start_year, firm()["name"], r["rank"]],
+		"2100년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % Future.union_def(self)["name"]]})
+	_run_events()
+	_market()
+
+## 미래에서 바로 시작한다. o는 new_game과 같고 origin은 future.json의 것.
+func new_future(o: Dictionary, seed_n: int = -1) -> void:
+	if seed_n >= 0:
+		rng.seed = seed_n
+	start_year = FUTURE_YEAR
+	end_year = 2100
+	stage = "future"
+	var fd := Future.data()
+	var org: Dictionary = fd["origins"].filter(func(x): return x["id"] == o["origin"])[0]
+	me = "me"
+	var s: Array = org["s"].map(func(v): return 58 + int(v) + rng.randi_range(-3, 8))
+	_found(me, o["name"], o["surname"], o["given"], o.get("sex", "m"), "#c94f3d", o["city"], org["inds"][0], float(org["cash"]) * scale(), s, {"risk": 0.5, "rd": 1, "likes": []})
+	var f := firm()
+	f["plants"].append({"city": o["city"], "ind": org["inds"][1], "cap": unit(org["inds"][1]), "at": 0})
+	for i in org["inds"]:
+		f["rel"][i] = 0.95
+	var d := _read("corp.json")
+	if variant != "":
+		GameData._merge_by_id(d["rivals"], GameData.variant_data["corp"]["rivals"])
+	for r in d["rivals"]:
+		var sur := "선우" if r["chair"].begins_with("선우") else str(r["chair"]).substr(0, 1)
+		var sex := "f" if rng.randf() < 0.4 else "m"
+		_found(r["id"], r["name"], sur, _given(sex), sex, r["color"], r["home"], r["start"], scale() * rng.randf_range(10.0, 25.0),
+			[0, 0, 0, 0, 0].map(func(_v): return rng.randi_range(55, 80)), r)
+		_grow_rival(firm(r["id"]), fd["grown"])
+	Future.start(self, 0)
+	for k in org.get("tech", {}):
+		fut["tech"][k] = float(org["tech"][k])
+	_chron("%s, %s에서 %s을(를) 세우다." % [person(f["chair"])["name"], city_def(f["home"])["name"], f["name"]], "turn")
+	stories.append({"id": "future_intro", "title": "2030년", "date": date_str(), "lines": [
+		"여기서부터는 아무도 겪지 않은 시간입니다. 나오는 일은 모두 지어낸 것입니다.",
+		"사람은 줄고, 바다는 뜨거워지고, 기계는 사람보다 먼저 답을 내놓습니다. %s의 작은 건물에 새 간판이 걸렸습니다. '%s'. 창업주 %s의 손에 남은 돈은 %s." % [city_def(f["home"])["name"], f["name"], person(f["chair"])["name"], money(f["cash"])],
+		"2100년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % Future.union_def(self)["name"]]})
+	_run_events()
+	_market()
+
+## 미래에서 시작할 때 경쟁 기업은 이미 큰 그룹이다: 좋아하는 업종마다 공장과 전국 지점을 준다.
+func _grow_rival(f: Dictionary, fresh: Array) -> void:
+	var likes: Array = f["ai"]["likes"].duplicate()
+	for x in fresh:
+		if rng.randf() < float(x[1]) / 10.0 and not x[0] in likes:
+			likes.append(x[0])
+	f["ai"]["likes"] = likes
+	f["plants"].clear()
+	for i in likes.slice(0, 6):
+		f["lic"][i] = true
+		f["rel"][i] = rng.randf_range(0.9, 1.15)
+		for n in 2:
+			f["plants"].append({"city": _ai_city(f, i), "ind": i, "cap": unit(i) * rng.randf_range(0.7, 1.4), "at": 0})
+	_merge(f)
+	for c in open_cities():
+		f["branch"][c] = maxi(1, f["branch"].get(c, 0))
+	f["debt"] = book(f) * 0.3
+	f["rep"] = rng.randf_range(35, 55)
+	f["infl"] = rng.randf_range(15, 35)
 
 func _found(id: String, name: String, sur: String, given: String, sex: String, color: String, city: String, start: String, cash: float, s: Array, ai: Dictionary) -> void:
 	var c := {"id": id, "name": name, "surname": sur, "color": color, "home": city, "cash": cash, "debt": 0.0, "policy": 0.0, "rep": 30.0, "infl": 5.0, "dirt": 0.0,
@@ -317,7 +402,7 @@ func name_child(b: Dictionary, full: String) -> void:
 func birth_p(n: int) -> float:
 	for row in BIRTH_P:
 		if year() < row[0]:
-			return row[1][n] if n < row[1].size() else 0.0
+			return minf(0.6, row[1][n] * (1.0 + mod("birth"))) if n < row[1].size() else 0.0
 	return 0.0
 
 func kids(pid: String) -> Array:
@@ -447,6 +532,7 @@ func margin(f: Dictionary, id: String) -> float:
 	if f["id"] != me:
 		m += AI_EDGE
 	m += (f["labor"] - 50) / 1500.0
+	m += Future.margin(self, f)
 	for k in f.get("self", []):
 		if k["ind"] in ["all", id]:
 			m += k["v"]
@@ -547,6 +633,7 @@ func _books(f: Dictionary) -> void:
 		br += f["branch"][c] * weight(c)
 	gain -= br * scale() * 0.004
 	gain -= people.values().filter(func(p): return p["pro"] and p["alive"] and p["firm"] == f["id"]).size() * scale() * 0.03
+	gain += Future.moon_income(self, f["id"])
 	gain -= f["debt"] * rate() / 4.0 + f["policy"] * minf(0.08, rate()) / 4.0
 	if gain > 0:
 		gain *= 0.8   # 세금
@@ -1014,7 +1101,7 @@ func act_hire() -> Dictionary:
 	return _r(true, "전문경영인 %s을(를) 모셔 왔다. 경영 %d, 안목 %d." % [p["name"], p["s"][0], p["s"][2]])
 
 func _hire(f: Dictionary) -> Dictionary:
-	var sex := "f" if rng.randf() < clampf((year() - 1960) / 120.0, 0.03, 0.4) else "m"
+	var sex := "f" if rng.randf() < clampf((year() - 1960) / 120.0, 0.03, 0.5) else "m"
 	var nm := _fullname(sex)
 	var lift := int(f["rep"] / 12.0)
 	var p := _person(nm.substr(0, 1), nm.substr(1), sex, year() - rng.randi_range(36, 50), f["id"], [0, 0, 0, 0, 0].map(func(_x): return clampi(rng.randi_range(50, 80) + lift, 20, 95)))
@@ -1024,6 +1111,46 @@ func _hire(f: Dictionary) -> Dictionary:
 func act_heir(pid: String) -> Dictionary:
 	firm()["heir"] = pid
 	return _r(true, "%s을(를) 후계자로 정했다." % person(pid)["name"])
+
+## 입양: 아이가 귀해진 2000년부터. 가문에 스무 살이 안 된 아이가 둘보다 적을 때 회장이나 혼인한 가족의 아이로 들인다.
+func adopt_block() -> String:
+	if year() < 2000:
+		return "입양은 2000년부터 할 수 있다."
+	if ap <= 0:
+		return "이번 계절의 결재를 다 썼다."
+	if family(me).filter(func(p): return age(p) < ADULT).size() >= 2:
+		return "아직 자라는 아이가 둘 있다."
+	if t < int(firm().get("adopted", -99)) + 8:
+		return "입양한 지 두 해가 지나야 한다."
+	return ""
+
+func adopt_cost() -> float:
+	return scale() * 0.2
+
+func act_adopt() -> Dictionary:
+	var why := adopt_block()
+	if why != "":
+		return _r(false, why)
+	var f := firm()
+	if adopt_cost() > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, adopt_cost())
+	f["adopted"] = t
+	# 회장이 예순이 넘었으면 혼인한 젊은 가족의 아이가 된다
+	var p := person(f["chair"])
+	if age(p) >= 60:
+		for q in family(me):
+			if q["spouse"] != "" and not q.get("wed_out", false) and age(q) >= 28 and age(q) < 55:
+				p = q
+				break
+	var last: int = p["born_y"]
+	var k := _child(p, year() - rng.randi_range(4, 11))
+	p["born_y"] = last
+	k["adopted"] = true
+	f["rep"] = minf(100, f["rep"] + 2)
+	_chron("%s, %s의 집에 입양되다." % [k["name"], p["name"]], "turn")
+	return _r(true, "%d살 %s을(를) %s의 아이로 맞았다." % [age(k), k["name"], p["name"]])
 
 func act_mentor(pid: String) -> Dictionary:
 	if ap <= 0:
@@ -1143,9 +1270,14 @@ func end_turn() -> void:
 		_yearly()
 	if over != "":
 		return
+	Future.season(self)
+	if over != "":
+		return
 	if year() > end_year:
 		over = "end"
 		return
+	if t == (2001 - start_year) * 4 and start_year < 2000:
+		_millennium()
 	_run_events()
 	_offers()
 	_strikes()
@@ -1203,13 +1335,32 @@ func _yearly() -> void:
 		elif f["id"] != me and p["spouse"] == "" and a >= 26 and a <= 42 and rng.randf() < 0.12:
 			p["spouse"] = _fullname("f" if p["sex"] == "m" else "m")
 		# 죽음
-		if rng.randf() < 0.001 + 0.011 * exp((a - 60) * 0.1) * (1.0 if a >= 40 else 0.3):
+		if rng.randf() < 0.001 + 0.011 * exp((a - 60 - Future.longer(self)) * 0.1) * (1.0 if a >= 40 else 0.3):
 			_die(p)
 			if over != "":
 				return
+	_new_likes()
 	_scandals()
 	if rivals().size() < MIN_RIVALS + (2 if variant != "" else 0):   # 넓은 나라에는 둘이 더 있다
 		_newcomer()
+
+## 새 업종이 열리면 경쟁 기업의 일부가 눈독을 들인다 (2000년부터. 그 전의 업종은 corp.json의 likes에 있다).
+func _new_likes() -> void:
+	for d in inds:
+		if int(d["from"]) != year() or year() < 2000:
+			continue
+		for r in rivals():
+			if rng.randf() < 0.5 and not d["id"] in r["ai"]["likes"]:
+				r["ai"]["likes"] = r["ai"]["likes"] + [d["id"]]
+
+## 2000년이 저문 뒤의 중간 결산. 이야기는 2029년까지 이어진다.
+func _millennium() -> void:
+	var r := result()
+	_chron("새천년. %s은(는) 재계 %d위였다." % [firm()["name"], r["rank"]], "turn")
+	stories.append({"id": "corp_millennium", "title": "새천년 중간 결산", "date": date_str(), "lines": [
+		"20세기가 저물었습니다. 폐허의 작은 가게에서 %d년, %s은(는) 재계 %d위에 섰습니다." % [2000 - start_year, firm()["name"], r["rank"]],
+		"기업 가치 %s, %d대 회장 %s. 사람들은 이 집안을 '%s'(이)라고 부릅니다." % [money(r["value"]), gen, person(firm()["chair"])["name"], r["title"]],
+		"이야기는 아직 끝나지 않았습니다. 2029년까지 회사를 지키면 미래 시대로 넘어갑니다."]})
 
 ## 무너진 자리에 새 기업이 일어선다. 크기는 그 해의 경제에 맞춘다.
 func _newcomer() -> void:
@@ -1400,6 +1551,8 @@ func resolve(i: int) -> String:
 			return ""
 		"split":
 			return _split(p, i)
+		"union":
+			return Future.finish_union(self, i)
 		"scandal":
 			if i == 0:
 				_pay(f, p["fine"])
@@ -1481,7 +1634,7 @@ func _split(p: Dictionary, i: int) -> String:
 # ───────────── 역사 사건 ─────────────
 func _run_events() -> void:
 	for e in event_defs:
-		if fired.has(e["id"]) or int(e["year"]) != year() or int(e["season"]) != season():
+		if fired.has(e["id"]) or int(e["year"]) != year() or int(e["season"]) != season() or not Future.has(self, e.get("need", "")):
 			continue
 		fired[e["id"]] = true
 		_chron(e["title"], "", background_of(e["id"]))
@@ -1577,6 +1730,8 @@ func _apply(effects: Array) -> String:
 					else:
 						f["labor"] = minf(100, f["labor"] + 8)
 						out.append("평소에 쌓은 믿음 덕분에 큰 다툼 없이 넘어갔다.")
+				"crisis", "fame", "mars", "flood", "mood":
+					Future.effect(self, k, v)
 				"dump_sale":
 					for x in rivals():
 						var b := businesses(x)
@@ -1757,6 +1912,8 @@ func background_of(id: String) -> String:
 func result() -> Dictionary:
 	var f := firm()
 	var v: float = value(f) * f["stake"] / 100.0
+	if stage == "future":
+		return Future.result(self)
 	var r := rank(me)
 	var title := "이름을 남긴 장사꾼"
 	if r == 1:
@@ -1789,17 +1946,24 @@ func load_game() -> bool:
 	for k in SAVED:
 		if d.has(k):
 			set(k, d[k])
+	if stage == "contemporary":
+		end_year = MODERN_END   # 2000년에 끝나던 예전 저장도 이어서 할 수 있다
+	Future.reopen(self)
 	return true
 
-## 저장된 판의 가상 역사. 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
-static func saved_variant() -> String:
+## 저장된 판의 {variant, stage, name, when}. 없거나 읽지 못하면 {}.
+## 가상 역사는 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
+static func saved_info() -> Dictionary:
 	var f := FileAccess.open(save_path, FileAccess.READ)
 	if f == null:
-		return ""
+		return {}
 	var d = f.get_var()
-	return d.get("variant", "") if d is Dictionary else ""
+	if not d is Dictionary or not d.has("t") or not d.has("firms"):
+		return {}
+	return {"variant": d.get("variant", ""), "stage": d.get("stage", "contemporary"), "name": d["firms"][d["me"]]["name"],
+		"when": "%d년 %s" % [int(d["start_year"]) + int(d["t"]) / 4, SEASONS[int(d["t"]) % 4]]}
 
-## 현대의 지도와 자료를 이 가상 역사로 맞춘다. ""이면 실제 역사
-static func use_world(v: String) -> void:
+## 이 시대의 지도와 자료를 이 가상 역사로 맞춘다. ""이면 실제 역사
+static func use_world(v: String, era: String = "contemporary") -> void:
 	GameData.variant = v
-	GameData.load_era("contemporary")
+	GameData.load_era(era)

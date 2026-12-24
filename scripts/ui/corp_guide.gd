@@ -1,6 +1,7 @@
 class_name CorpGuide
 extends Guide
-## 현대 기업 가문의 길잡이와 도움말: 언제 다음 걸음으로 가는지, 어디를 가리키는지. 글은 data/era_contemporary/guide.json.
+## 현대와 미래 기업 가문의 길잡이와 도움말: 언제 다음 걸음으로 가는지, 어디를 가리키는지.
+## 글은 data/era_contemporary/guide.json. 미래에서는 걸음을 data/era_future/guide.json의 것으로 바꾸고, 귀띔과 도움말은 그 뒤에 붙인다.
 
 var screen: CorpScreen
 var c: Corp
@@ -10,10 +11,16 @@ func _init(s: CorpScreen) -> void:
 	screen = s
 	c = s.c
 	super(s.host, Corp.DIR + "guide.json", c.guide)
+	if c.stage != "future":
+		return
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Future.DIR + "guide.json"))
+	steps = d["steps"]
+	GameData._merge_by_id(tips, d["tips"])
+	GameData._merge_by_id(topics, d["topics"])
 
 
 func step_read(id: String) -> bool:
-	return id in ["goal", "business", "judge", "free"]
+	return id in ["goal", "business", "judge", "basics", "free"]
 
 
 func step_done(id: String) -> bool:
@@ -30,13 +37,17 @@ func step_done(id: String) -> bool:
 			return c.t > 8 or c.t >= 2 and not f["plants"].any(func(p): return p["at"] > c.t)
 		"family":
 			return state.get("family", false) or f["heir"] != ""
+		"open":
+			return state.get("future", false)
+		"tech":
+			return not c.fut["tech"].is_empty() and c.t > 0
 		"second":
 			return c.businesses(f).size() > 1
 	return false
 
 
 func tip_urgent(id: String) -> bool:
-	return id == "debt"
+	return id in ["debt", "f_window"]
 
 
 func tip_ready(id: String) -> bool:
@@ -67,13 +78,21 @@ func tip_ready(id: String) -> bool:
 			return c.year() >= 1968 and not f["listed"]
 		"retire":
 			return c.age(c.person(f["chair"])) >= 60
+		"f_crisis":
+			return c.fut["crisis"].values().max() >= 70
+		"f_moon":
+			return Future.moon_block(c) == "" and Future.moon_levels(c, c.me) == 0
+		"f_window":
+			return Future.mars_block(c) == "" and Future.window(c)
+		"f_adopt":
+			return c.adopt_block() != "아직 자라는 아이가 둘 있다." and not c.family(c.me).any(func(p): return c.age(p) < 40 and p["id"] != f["chair"])
 	return false
 
 
 func marks(id: String) -> Array:
 	var keys: Array = {"business": ["business"], "build": ["build"], "end": ["end"], "wait": ["end", "profit", "debt"], "judge": ["business"], "family": ["family"],
 		"free": ["help"], "debt": ["money", "debt"], "labor": ["money"], "dirt": ["gov"], "heir": ["family"], "marry": ["family"], "license": ["gov"], "bid": ["rivals"],
-		"ipo": ["money"], "retire": ["family"]}.get(id, [])
+		"open": ["future"], "tech": ["future"], "f_crisis": ["future"], "f_moon": ["future"], "f_window": ["future"], "f_adopt": ["family"], "ipo": ["money"], "retire": ["family"]}.get(id, [])
 	var out: Array = []
 	for k in keys:
 		var w: Control = screen.spots.get(k)
@@ -88,8 +107,11 @@ func marks(id: String) -> Array:
 
 func values() -> Dictionary:
 	var f := c.firm()
-	return {"home": c.city_def(f["home"])["name"], "ind": c.iname(c.businesses(f)[0]) if not c.businesses(f).is_empty() else "", "fail": Corp.FAIL_AT, "ap": Corp.AP, "war": Corp.WAR_TURNS,
+	var out := {"home": c.city_def(f["home"])["name"], "ind": c.iname(c.businesses(f)[0]) if not c.businesses(f).is_empty() else "", "fail": Corp.FAIL_AT, "ap": Corp.AP, "war": Corp.WAR_TURNS,
 		"sprawl": Corp.SPRAWL_FROM, "sprawl_pct": "%.1f" % (Corp.SPRAWL * 100), "unit": roundi(Corp.UNIT * 100), "turns": (c.end_year - c.start_year + 1) * 4, "industries": _industries()}
+	if c.stage == "future":
+		out.merge({"union": Future.union_def(c)["name"], "people": Future.CITY_PEOPLE, "relief": roundi(Future.relief(c)), "share": Future.SHARE_INFL, "crew": Future.CREW})
+	return out
 
 
 func _industries() -> String:

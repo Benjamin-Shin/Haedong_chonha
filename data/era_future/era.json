@@ -1,0 +1,14 @@
+{
+ "id": "future",
+ "name": "미래",
+ "start_year": 2030,
+ "end_year": 2100,
+ "turns_per_year": 4,
+ "seasons": ["봄", "여름", "가을", "겨울"],
+ "base": "era_contemporary",
+ "next_era": "",
+ "rules": {},
+ "variants": [
+  {"id": "goguryeo", "file": "goguryeo.json", "option": "가상 역사: 고구려가 통일한 세상의 미래", "desc": "고구려가 삼국을 통일해 이어진 세상의 2030년입니다. 수도는 평양입니다. 통일 대신 동아시아 연합을 이루는 것이 또 하나의 승리가 됩니다."}
+ ]
+}

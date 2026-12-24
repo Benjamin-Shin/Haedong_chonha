@@ -9,7 +9,8 @@
 - 시대 시나리오 둘 (시작 화면에서 고름, 시대 계획은 `docs/eras.md`)
   - 551년 사국시대: 세력 11개, 도시 84곳(한반도·만주에 중국과 일본까지), 실존 인물 322명 (역사서 출처 표기)
   - 698년 남북국시대: 신라·발해, 도시 42개, 인물 194명, 후삼국과 고려 건국, 거란의 발해 원정
-- 현대(1953–2000, `docs/corp.md`): 1953년에 작은 공장 하나로 창업해 대를 이어 기업을 키우는 경영 게임. 기업과 총수는 모두 가상
+- 현대(1953–2029, `docs/corp.md`): 1953년에 작은 공장 하나로 창업해 대를 이어 기업을 키우는 경영 게임. 기업과 총수는 모두 가상
+- 미래(2030–2100, `docs/future.md`): 현대의 기업 가문이 이어져 위기를 넘고, 달에 기지를 세우고, 화성에 스스로 살아가는 도시를 만든다. 모두 지어낸 이야기
 - 시대가 끝나면(통일 또는 마지막 해) 결산 뒤 그 판도와 살아 있는 인물을 안고 다음 시대로 넘어감 (사국 → 남북국)
 - 가문 모드(기본, `docs/clan_mode.md`): 가문을 고르고 그 가문의 한 사람이 주인공. 왕·권신·충신·대신·성주·장수·상인·기술자·평민·하인·노예 가운데 지금 처지에 맞는 일을 계절마다 두 가지 한다. 나라들은 컴퓨터가 움직이고, 목표는 가문을 일으켜 오래 살아남는 것. "나라로 시작"은 나라 하나를 맡는 자유 모드
 - 대물림과 족보: 가문 있는 인물이 죽으면 자녀가 뒤를 잇고(역사 기록에 자녀가 없으면 가상 후손), 「족보」 화면에서 성씨·본관별 가계도를 보고 이름을 눌러 인물 백과로 감
@@ -25,7 +26,7 @@
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
 
-아직 없는 것: 미래 시대 팩, 중국·일본 전역 지도(중기 확장팩).
+아직 없는 것: 중국·일본 전역 지도(중기 확장팩).
 
 ## 실행
 
@@ -48,6 +49,8 @@ godot --headless --path . --script res://tests/train_test.gd
 godot --headless --path . --script res://tests/steward_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
 godot --headless --path . --script res://tests/game_menu_test.gd
+# 미래: 새로 시작, 현대에서 이어 가기, 규칙
+godot --headless --path . --script res://tests/future_test.gd -- 4
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
@@ -70,6 +73,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
+| `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/minimap.gd` | 미니맵: 전체 지도와 지금 보이는 곳, 눌러서 이동 |
 | `scripts/ui/map_scenery.gd` | 지도의 강, 호수, 산줄기, 명산과 명소 그림 |
