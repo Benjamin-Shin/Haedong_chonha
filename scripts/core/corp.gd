@@ -64,6 +64,7 @@ var stories: Array = []          # 화면에 보여 줄 사건 {id, title, date,
 var prompts: Array = []          # 플레이어가 답할 일 {kind, title, text, options, ...}
 var log_lines: Array = []
 var chron: Array = []
+var trail: Array = []            # 해마다의 재계 순위와 회장 {y, rank, h}. 엔딩의 돌아보기에 쓴다 (epilogue.gd)
 var births: Array = []           # 이번 계절에 우리 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}. 답이 없어도 놀이는 이어진다
 var over := ""                   # "" | "bankrupt" | "line" | "end" | "mars" | "union"
 var gen := 1                     # 몇 대 회장인가
@@ -73,7 +74,7 @@ var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 �
 var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail"]
 
 
 func _init() -> void:
@@ -234,6 +235,7 @@ func new_game(o: Dictionary, seed_n: int = -1) -> void:
 	_log("지도에서 도시를 눌러 공장을 짓고, 오른쪽 패널에서 사업을 다스리십시오. 다 했으면 '다음 계절'을 누릅니다.")
 	_run_events()
 	_market()
+	Epilogue.mark_corp(self)
 
 ## 현대에서 미래로 넘어간다: 회사와 가문은 그대로이고 끝나는 해와 앞날의 일이 달라진다.
 func enter_future() -> void:
@@ -287,6 +289,7 @@ func new_future(o: Dictionary, seed_n: int = -1) -> void:
 		"2100년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % Future.union_def(self)["name"]]})
 	_run_events()
 	_market()
+	Epilogue.mark_corp(self)
 
 ## 미래에서 시작할 때 경쟁 기업은 이미 큰 그룹이다: 좋아하는 업종마다 공장과 전국 지점을 준다.
 func _grow_rival(f: Dictionary, fresh: Array) -> void:
@@ -1274,6 +1277,7 @@ func end_turn() -> void:
 			sale.remove_at(i)
 	if season() == 0:
 		_yearly()
+		Epilogue.mark_corp(self)
 	if over != "":
 		return
 	Future.season(self)

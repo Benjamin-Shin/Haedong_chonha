@@ -1810,6 +1810,166 @@
       "note": "사건 삽화: 하나가 된 나라"
     },
     {
+      "file": "events/end_unify_four_kingdoms.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 삼한을 하나로"
+    },
+    {
+      "file": "events/end_unify_north_south.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 해동을 하나로"
+    },
+    {
+      "file": "events/end_unify_goryeo.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 옛 땅에 서다"
+    },
+    {
+      "file": "events/end_unify_joseon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 북쪽 끝의 봉우리"
+    },
+    {
+      "file": "events/end_unify_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 스스로 선 나라"
+    },
+    {
+      "file": "events/end_unify_other.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 남의 깃발 아래"
+    },
+    {
+      "file": "events/end_year_four_kingdoms.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 사국의 저녁"
+    },
+    {
+      "file": "events/end_year_north_south.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 두 나라의 저녁"
+    },
+    {
+      "file": "events/end_year_goryeo.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 고려의 저녁"
+    },
+    {
+      "file": "events/end_year_joseon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 조선의 저녁"
+    },
+    {
+      "file": "events/end_year_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 새벽이 오는 도시"
+    },
+    {
+      "file": "events/end_fall.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 마지막 성"
+    },
+    {
+      "file": "events/end_fall_joseon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 비어 버린 궁궐"
+    },
+    {
+      "file": "events/end_fall_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 꺼진 등불"
+    },
+    {
+      "file": "events/end_line.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 아무도 없는 집"
+    },
+    {
+      "file": "events/end_corp_bankrupt.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 내려간 간판"
+    },
+    {
+      "file": "events/end_corp_line.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 비어 있는 의자"
+    },
+    {
+      "file": "events/end_corp_2029.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 폐허에서 여기까지"
+    },
+    {
+      "file": "events/end_future_2100.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 2100년의 밤"
+    },
+    {
+      "file": "events/end_union_asia.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 바다를 이은 날"
+    },
+    {
       "file": "ui/title_future_01.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
