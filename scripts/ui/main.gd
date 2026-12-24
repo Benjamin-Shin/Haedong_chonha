@@ -505,12 +505,21 @@ func _show_title(force_bg: String = "") -> void:
 	sb2.text = "소리 설정" if Art.icon("sound") != null else "♪ 소리 설정"
 	Art.set_icon(sb2, "sound")
 	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	sb2.offset_left = -170
-	sb2.offset_right = -20
+	sb2.offset_left = -310
+	sb2.offset_right = -160
 	sb2.offset_top = -62
 	sb2.offset_bottom = -20
 	sb2.pressed.connect(_on_sound)
 	title_screen.add_child(sb2)
+	var qb = Button.new()
+	qb.text = "게임 종료"
+	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	qb.offset_left = -150
+	qb.offset_right = -20
+	qb.offset_top = -62
+	qb.offset_bottom = -20
+	qb.pressed.connect(func(): GameMenu.quit.call())     # 놀이를 시작하기 전이라 묻지 않고 끈다
+	title_screen.add_child(qb)
 	if FileAccess.file_exists(Game.SAVE_PATH) and not corp:
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"

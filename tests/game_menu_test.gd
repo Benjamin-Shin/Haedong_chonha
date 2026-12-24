@@ -74,6 +74,10 @@ func _snap(name: String) -> void:
 func _old_eras() -> void:
 	await _esc()
 	_check(_open() == null, "시작 화면에서는 메뉴가 없다")
+	await _snap("title_quit")
+	await _press_title("게임 종료")
+	_check(quits == 1, "시작 화면의 게임 종료")
+	quits = 0
 	G.new_game("silla", "north_south")
 	G.stories.clear()
 	main.sel_era = "north_south"
