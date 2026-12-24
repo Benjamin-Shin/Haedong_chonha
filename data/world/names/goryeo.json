@@ -2450,6 +2450,108 @@
    "sources": [
     "조선왕조실록 태조실록"
    ]
+  },
+  {
+   "id": "goryeo_164",
+   "name": "신능길",
+   "hanja": "申能吉",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongsan_sin",
+   "year": 927,
+   "role": "신숭겸의 아우. 원윤",
+   "sources": [
+    "고려사 권92 열전5 홍유 부 신숭겸"
+   ],
+   "people": [
+    "north_south:gr111",
+    "goryeo:gr111"
+   ]
+  },
+  {
+   "id": "goryeo_165",
+   "name": "신보",
+   "hanja": "申甫",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongsan_sin",
+   "year": 927,
+   "role": "신숭겸의 아들. 원윤",
+   "sources": [
+    "고려사 권92 열전5 홍유 부 신숭겸"
+   ],
+   "alias": "신보장(申甫藏)",
+   "note": "고려사는 '子甫'라고만 적었고, 신보장은 족보에 전하는 이름이다",
+   "people": [
+    "north_south:gr112",
+    "goryeo:gr112"
+   ]
+  },
+  {
+   "id": "goryeo_166",
+   "name": "신중명",
+   "hanja": "申仲明",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongsan_sin",
+   "year": 1310,
+   "role": "국자감박사·좌대언",
+   "sources": [
+    "한국민족문화대백과사전 '신아'"
+   ],
+   "people": [
+    "goryeo:gr113"
+   ]
+  },
+  {
+   "id": "goryeo_167",
+   "name": "신집",
+   "hanja": "申諿",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongsan_sin",
+   "year": 1340,
+   "role": "전리판서·수문전대제학",
+   "sources": [
+    "한국민족문화대백과사전 '신아'",
+    "한국민족문화대백과사전 '신개'"
+   ],
+   "people": [
+    "goryeo:gr114"
+   ]
+  },
+  {
+   "id": "goryeo_168",
+   "name": "신익지",
+   "hanja": "申翼之",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongsan_sin",
+   "year": 1355,
+   "role": "이부상서",
+   "sources": [
+    "한국민족문화대백과사전 '신아'"
+   ],
+   "people": [
+    "goryeo:gr115"
+   ]
+  },
+  {
+   "id": "goryeo_169",
+   "name": "신안",
+   "hanja": "申晏",
+   "gender": "m",
+   "country": "goryeo",
+   "surname": "goryeo.pyeongsan_sin",
+   "year": 1385,
+   "role": "종부시령. 신개의 아버지",
+   "sources": [
+    "한국민족문화대백과사전 '신개'"
+   ],
+   "note": "고려가 망한 뒤 평산 황의산에 숨어 살았다는 이야기는 족보에 전한다",
+   "people": [
+    "goryeo:gr116"
+   ]
   }
  ]
 }

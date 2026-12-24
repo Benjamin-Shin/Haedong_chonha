@@ -22,7 +22,8 @@ def load(path):
 
 def main():
     errors = []
-    eras = {e["id"]: e["dir"] for e in load("eras.json")["eras"] if e["status"] == "ready"}
+    # 기업 시대(현대·미래)에는 가문·인물 파일이 없다
+    eras = {e["id"]: e["dir"] for e in load("eras.json")["eras"] if e["status"] == "ready" and e.get("kind") != "corp"}
     clans = {e: {c["id"] for c in load(d + "/clans.json")["clans"]} for e, d in eras.items()}
     people = {f"{e}:{p['id']}" for e, d in eras.items() for p in load(d + "/people.json")["people"]}
     for e, d in eras.items():
