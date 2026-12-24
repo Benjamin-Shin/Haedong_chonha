@@ -22,6 +22,7 @@
 | P2 | `ui/compass.png` | 512×512 | 투명 |
 
 초상화는 `assets/portraits/<인물 id>.png` (512×640)에 넣고 `data/portraits.json`에 출처·라이선스를 적는다.
+그림 파일은 WebP(품질 93)로 넣는다. PNG의 5분의 1 크기다. 번호가 시대마다 다른 사람이면 파일 이름 뒤에 `_ns`를 붙이고 `eras`를 적는다.
 그 밖의 그림은 `assets/art/credits.json`에 한 줄씩 기록한다.
 
 지도 해안선과 강 일부는 Natural Earth(퍼블릭 도메인) 자료를 쓴다 (`data/era_four/map.json`의 `_sources`).

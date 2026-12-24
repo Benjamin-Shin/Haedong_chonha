@@ -34,6 +34,8 @@ func _run() -> void:
 		if era in ["four_kingdoms", "north_south", "goryeo"]:
 			var own: bool = GameData.portrait_path("t02", "m") == "res://assets/portraits/t02.png"
 			_check(own == (era != "four_kingdoms"), "왕건의 얼굴이 시대에 맞지 않는다 " + era)
+			var yu: bool = GameData.portrait_path("t08", "m").ends_with("t08_ns.webp")
+			_check(yu == (era != "four_kingdoms"), "유금필의 얼굴이 시대에 맞지 않는다 " + era)
 	for e in GameData.portraits["entries"]:
 		_check(seen.has(e["person"]), "초상화의 인물이 없다 " + e["person"])
 
