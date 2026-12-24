@@ -85,6 +85,7 @@ func _reset() -> void:
 	recall = {}; plot = {}
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
+	births.clear()
 	posting = {}; posting_why.clear()
 	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
@@ -726,6 +727,7 @@ var scheme_t = -1                            # 마지막으로 계략을 쓴 계
 var recall_t = 0                             # 마지막 부름이 있었던 계절
 var posting: Dictionary = {}                 # 마지막으로 알린 주인공의 자리 (posting.gd)
 var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까닭
+var births: Array = []                       # 이번 계절에 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}
 var crowns: Dictionary = {}                  # 마지막으로 알린 나라마다의 군주 (crown.gd)
 var crown_why: Dictionary = {}               # 그 뒤로 죽은 사람과 까닭
 
@@ -1109,9 +1111,7 @@ func _births() -> void:
 				_wed(g)
 			due = true
 			g["born_y"] = y
-			var what = "%s의 %s %s이(가) 태어났다 (기록에 남은 인물, %d년에 장성)." % [g["name"], "딸" if k.get("gender", "m") == "f" else "아들", k["name"], int(k["a"])]
-			add_log(what, "good")
-			add_chron(what, "turn")
+			_note_birth(k, g)
 		if due or not g.has("spouse") or y - int(g.get("born_y", -99)) < 2:
 			continue
 		if age(g) < 16 or age(g) > FERTILE_TO.get(g.get("gender", "m"), 60):
@@ -1122,9 +1122,28 @@ func _births() -> void:
 		var kid := _make_child(g, y + 20)
 		kid["born"] = true
 		g["born_y"] = y
-		var msg = "%s의 %s %s이(가) 태어났다 (가상 인물, %d년에 장성)." % [g["name"], "딸" if kid["gender"] == "f" else "아들", kid["name"], y + 20]
-		add_log(msg, "good")
-		add_chron(msg, "turn")
+		_note_birth(kid, g)
+
+func _birth_text(k: Dictionary, g: Dictionary) -> String:
+	return Offices.josa("%s의 %s %s이(가) 태어났다 (%s, %d년에 장성)." % [g["name"], "딸" if k.get("gender", "m") == "f" else "아들", k["name"],
+		"가상 인물" if k.get("fic", false) else "기록에 남은 인물", int(k["a"])])
+
+## 출생을 기록하고 화면에 알릴 것으로 남긴다. 가상 인물은 추천한 이름을 달고 나오고, 창에서 name_child로 바꾼다.
+func _note_birth(k: Dictionary, g: Dictionary) -> void:
+	var text := _birth_text(k, g)
+	add_log(text, "good")
+	add_chron(text, "turn")
+	if not skipping:
+		births.append({"id": k["id"], "parent": g["id"], "notes": [log_lines[-1], chron[-1]]})
+
+## 새로 태어난 가상 인물의 이름을 바꾼다. 이미 적은 기록과 연표도 고친다.
+func name_child(b: Dictionary, full: String) -> void:
+	var k: Dictionary = people[b["id"]]
+	if not k.get("fic", false) or full == "" or full == k["name"]:
+		return
+	k["name"] = full
+	for n in b["notes"]:
+		n["t"] = _birth_text(k, people[b["parent"]])
 
 ## 살아 있는 부모에게서 자녀를 얻는다 (가문 모드의 출생).
 func _make_child(g: Dictionary, appear: int) -> Dictionary:
@@ -1557,6 +1576,7 @@ func end_turn() -> void:
 	if over:
 		return
 	reports.clear()
+	births.clear()
 	in_turn = true
 	var order = GameData.faction_ids().filter(func(f): return f != player or not commands_nation())
 	order.shuffle()
@@ -3039,6 +3059,7 @@ func load_game() -> bool:
 		for k in ["army", "max", "waves", "train"]:
 			ph[k] = int(ph[k])
 	stories.clear()
+	births.clear()
 	_add_new_cities()
 	_fix_ints()
 	pending_choices.clear(); reports.clear(); dip_used = data.get("dip_used", false)
