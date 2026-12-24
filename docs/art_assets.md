@@ -21,6 +21,7 @@
 | P1 | `events/<스크립트 id>.webp` | 1536×640 | 불투명 |
 | P1 | `ui/battle_bg.webp` | 1536×640 | 불투명 |
 | P2 | `ui/compass.webp` | 512×512 | 투명 |
+| P2 | `map/<이름>.webp` 지도 표시: `castle_<갈래>`, `capital_<갈래>`, `village`, `ferry`, `pass`, 현대의 `town_1`~`town_5`, `plant`, `plant_site`, `branch` | 폭 320, 여백 없이 자름 | 투명 |
 
 초상화는 `assets/portraits/<인물 id>.webp` (512×640)에 넣고 `data/portraits.json`에 출처·라이선스를 적는다.
 저장소에는 WebP로 넣는다. PNG의 5분의 1 크기다. 품질은 삽화·초상화·배경 92, 문장·아이콘 95이고, 어두운 색이 물드는 `ui/frame`만 무손실이다.
@@ -38,3 +39,5 @@ PNG를 그대로 넣어도 게임에는 나오지만, 같은 이름의 WebP가 �
 시대마다 되풀이되는 "성이 짓밟히다" 결말은 스크립트에 `"art": "campaign_pushed"`를 적어 `events/campaign_pushed.webp` 한 장을 같이 쓴다.
 
 새 단추를 만들면 `Art.set_icon(단추, "이름")`으로 아이콘을 단다. 대한제국은 나라 이름으로 `emblems/joseon_empire.webp`를 찾는다.
+
+지도 표시의 갈래는 `map.json` 도시의 `look`이다: korea, joseon, korea_modern, korea_port(개항장), china, china_modern, manchuria_modern, jurchen, steppe, japan, japan_court(나라·헤이안), japan_castle(성곽), japan_modern, russia. 현대는 `look` 없이 해와 도시의 무게로 `town_1`~`town_5`를 고른다 (`corp_map.gd`). 그림이 없으면 코드로 그린 기호를 쓴다. `capital_<갈래>`가 없으면 `castle_<갈래>`를 쓴다. 세력 색 받침과 깃발은 코드가 그리므로 그림에는 깃발을 넣지 않는다.

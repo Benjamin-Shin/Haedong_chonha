@@ -198,11 +198,11 @@ func _draw() -> void:
 	var taken: Array = map.city_boxes(z)
 	var show: Array = []
 	for m in _mounts:
-		_place(show, taken, m, m["w"] * grow, z, 3)
+		_place(show, taken, m, m["w"] * grow, z, 20.0 * _u)
 	if zn >= SITE_ZOOM:
 		for s in _sites:
 			if map.year() >= s["from"] and map.year() < s["to"] and not (map.year() >= 1953 and s["from"] >= 1953 and GameData.variant != ""):
-				_place(show, taken, s, s["w"] * grow, z, 9)
+				_place(show, taken, s, s["w"] * grow, z, 26.0 * _u)
 	for p in _peaks:
 		var size := Vector2(p[1], p[1] * p[2].get_height() / p[2].get_width())
 		var r := Rect2(p[0] - Vector2(size.x / 2.0, size.y), size)
@@ -222,8 +222,8 @@ func _draw() -> void:
 		_name(Vector2(s[0].get_center().x, s[0].end.y + fs * 0.85), s[1]["name"], fs)
 
 
-## 제자리에 놓되, 성이나 먼저 놓은 것과 겹치면 steps번까지 조금씩 비켜 놓는다. 자리가 없으면 그리지 않는다.
-func _place(show: Array, taken: Array, m: Dictionary, w: float, z: float, steps: int) -> void:
+## 제자리에 놓되, 성이나 먼저 놓은 것과 겹치면 far(지도 좌표)까지 조금씩 비켜 놓는다. 자리가 없으면 그리지 않는다.
+func _place(show: Array, taken: Array, m: Dictionary, w: float, z: float, far: float) -> void:
 	var tex: Texture2D = m["tex"]
 	var size := Vector2(w, w * tex.get_height() / tex.get_width())
 	if size.y > w:
@@ -232,8 +232,10 @@ func _place(show: Array, taken: Array, m: Dictionary, w: float, z: float, steps:
 	var fs: float = map.label_size(z) * 0.82
 	var room := Vector2(maxf(size.x, map._plate_rect(Vector2.ZERO, m["name"], fs, map.serif).size.x), size.y + fs * 1.2)
 	var near := taken.filter(func(r): return r.grow(w * 3.0).has_point(m["at"]))
-	for step in steps + 1:
-		var dist: float = step * w * 0.22
+	for step in 13:
+		var dist: float = step * w * 0.18
+		if dist > far:
+			return
 		for turn in ([0.0] if step == 0 else [0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.3, -2.3, PI]):
 			var mid: Vector2 = m["at"] + Vector2.from_angle(m["dir"] + turn) * dist
 			var r := Rect2(mid - Vector2(room.x / 2.0, size.y * 0.6), room)

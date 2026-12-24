@@ -45,7 +45,11 @@ func _draw() -> void:
 		return
 	var fs := label_size(z)
 	var me := corp.firm()
-	for c in GameData.map["cities"]:
+	# 남쪽 도시가 북쪽 도시 앞에 오게 위에서부터 그리고, 이름표는 그림을 다 그린 뒤에 얹는다
+	var by_y: Array = GameData.map["cities"].duplicate()
+	by_y.sort_custom(func(a, b): return GameData.city_pos[a["id"]].y < GameData.city_pos[b["id"]].y)
+	var plates: Array = []
+	for c in by_y:
 		var id: String = c["id"]
 		var pos: Vector2 = GameData.city_pos[id]
 		if c.get("closed", false):
@@ -53,19 +57,42 @@ func _draw() -> void:
 			_text(pos + Vector2(6, 4) / z, c["name"], fs * 0.75, Color(0.2, 0.15, 0.1, 0.6), font)
 			continue
 		var s: float = (7.0 + sqrt(corp.weight(id)) * 2.0) / sqrt(z) + 1.5
+		var mine: Array = me["plants"].filter(func(p): return p["city"] == id)
+		var lead: Array = corp.city_leader(id)
+		var art := _mark("town_%d" % _town_level(id))
+		plates.append([_plate_rect(Vector2(pos.x, pos.y + s * (1.0 if art == null else 1.25) + fs), c["name"], fs, serif), c["name"], GOLD if not mine.is_empty() else PAPER_HI])
+		if art != null:
+			_draw_city_art(id, art, pos, s, Color(corp.firm(lead[0])["color"]) if lead[0] != "" else Color("8a8070"), z, lead[0] != "")
+			# 우리 공장과 영업소: 도시 오른쪽 아래에 우리 기업 색 받침을 깔고 작게 세운다
+			var side := pos + Vector2(s * 1.9, s * 0.45)
+			if not mine.is_empty():
+				var site: bool = mine.all(func(p): return p["at"] > corp.t)
+				_draw_city_art("", _mark("plant_site" if site else "plant"), side, s * 0.62, Color(me["color"]), z, false)
+			elif me["branch"].has(id):
+				_draw_city_art("", _mark("branch"), side, s * 0.42, Color(me["color"]), z, false)
+			continue
 		if id == selected:
 			draw_circle(pos, s * 2.1, Color(1, 0.95, 0.8, 0.14 + 0.06 * sin(_pulse * 4.0)))
 			draw_arc(pos, s * 1.8, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 2.0 / z + 0.5, true)
-		var mine: Array = me["plants"].filter(func(p): return p["city"] == id)
-		var lead: Array = corp.city_leader(id)
 		_draw_town(pos, s, Color(corp.firm(lead[0])["color"]) if lead[0] != "" else Color("8a8070"))
 		if not mine.is_empty():
 			_draw_factory(pos + Vector2(s * 1.35, s * 0.1), s * 0.95, Color(me["color"]), mine.any(func(p): return p["at"] > corp.t))
 		elif me["branch"].has(id):
 			draw_circle(pos + Vector2(s * 1.2, 0), s * 0.32, Color("2a1d12"))
 			draw_circle(pos + Vector2(s * 1.2, 0), s * 0.24, Color(me["color"]))
-		var r := _plate_rect(Vector2(pos.x, pos.y + s * 1.0 + fs), c["name"], fs, serif)
-		_plate(r, c["name"], fs, GOLD if not mine.is_empty() else PAPER_HI, serif, PLATE)
+	for p in plates:
+		_plate(p[0], p[1], fs, p[2], serif, PLATE)
+
+
+## 도시 그림의 단계(1~5). 해가 갈수록, 내수의 무게가 큰 도시일수록 높은 건물이 선다.
+func _town_level(id: String) -> int:
+	var w := corp.weight(id)
+	var level := 1 + int(corp.year() >= 1962) + int(corp.year() >= 1975) + int(corp.year() >= 1988)
+	if w >= 8.0:
+		level += 1
+	elif w < 3.0 and level > 2:
+		level -= 1
+	return clampi(level, 1, 5)
 
 
 ## 도시: 높낮이가 다른 건물 세 채
@@ -124,6 +151,7 @@ func city_boxes(z: float) -> Array:
 		var id: String = c["id"]
 		var closed: bool = corp == null or c.get("closed", false)
 		var s: float = 5.0 / sqrt(z) if closed else (7.0 + sqrt(corp.weight(id)) * 2.0) / sqrt(z) + 1.5
-		var w := maxf(s * 2.6, fs * 3.0)
-		out.append(Rect2(GameData.city_pos[id] - Vector2(w / 2.0, s * 1.2), Vector2(w, s * 2.2 + fs * 1.6)))
+		var w := maxf(s * ART_W * 1.25, fs * 3.0)
+		var plant: float = s * 1.3 if not closed and corp.firm()["plants"].any(func(p): return p["city"] == id) else 0.0
+		out.append(Rect2(GameData.city_pos[id] - Vector2(w / 2.0, s * 2.4), Vector2(w + plant, s * 3.65 + fs * 1.6)))
 	return out
