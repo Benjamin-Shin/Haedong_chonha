@@ -82,8 +82,8 @@ func _build_ui() -> void:
 	vig.material = vm
 	ui.add_child(vig)
 
-	# 지도 왼쪽 아래 나침반 장식 (assets/art/ui/compass.png가 있을 때만)
-	var ct = Art.tex("ui/compass.png")
+	# 지도 왼쪽 아래 나침반 장식 (assets/art/ui/compass 그림이 있을 때만)
+	var ct = Art.tex("ui/compass")
 	if ct != null:
 		var comp = TextureRect.new()
 		comp.texture = ct
@@ -293,8 +293,8 @@ func _show_title(force_bg: String = "") -> void:
 		ch.queue_free()
 	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
-	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
-	# 근대·현대처럼 그 시대의 그림(ui/title_<시대>*.png)이 있으면 그것을 쓴다
+	# 시작 화면 배경: assets/art/ui/title_bg* 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
+	# 근대·현대처럼 그 시대의 그림(ui/title_<시대>*)이 있으면 그것을 쓴다
 	var bgs: Array = Art.pool("ui", "title_" + sel_era)
 	if bgs.is_empty():
 		bgs = Art.pool("ui", "title_bg")
@@ -1864,7 +1864,7 @@ func _show_battle(res: Dictionary) -> void:
 		end = "%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]
 	t += "\n[b]%s[/b]" % end
 	var body: Control = _text(t)
-	var bg = Art.tex("ui/battle_bg.png")
+	var bg = Art.tex("ui/battle_bg")
 	if bg != null:
 		var wrap = VBoxContainer.new()
 		wrap.add_theme_constant_override("separation", 12)
@@ -2065,7 +2065,7 @@ func _story_dialog(st: Dictionary) -> void:
 	col.add_child(page)
 	row.add_child(col)
 	# 한지 종이(assets/art/ui/paper_tile.png)가 있으면 장면 본문을 종이 위에 먹색 글씨로
-	var paper_tex = Art.tex("ui/paper_tile.png")
+	var paper_tex = Art.tex("ui/paper_tile")
 	var holder: Control = row
 	if paper_tex != null:
 		var pp = PanelContainer.new()
