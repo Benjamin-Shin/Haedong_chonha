@@ -15,6 +15,9 @@ const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
 const PLATE := Color(0.10, 0.07, 0.05, 0.78)
 const PAPER_HI := Color("fbf3e0")
 const GOLD := Color("e8b64a")
+## 표시 그림(assets/art/map/)의 폭: 성은 기호 크기 s의, 나루·고개는 u의 몇 배로 그리나
+const ART_W := 2.6
+const CROSS_W := 2.2
 
 # 지도 글씨는 확대해도 번지지 않게 MSDF(거리장)로 그린다. 화면 UI의 글꼴 설정은 그대로 둔다
 var font: Font = _msdf(preload("res://assets/fonts/NanumGothic-Bold.ttf"))
@@ -39,6 +42,8 @@ var _terr_polys: Dictionary = {}   # city id -> Array[Polygon2D]
 var _terrain: Sprite2D
 var _owner_sig = ""
 var _pulse = 0.0
+var _looks: Dictionary = {}     # city id -> 그림 갈래(korea, japan_court …). map.json 도시의 look
+var _marks: Dictionary = {}     # 그림 이름 -> 작게 줄여도 깨지지 않게 밉맵을 붙인 텍스처 (없으면 null)
 
 var _drag = false
 var _moved = false
@@ -48,7 +53,12 @@ var _pinch_d = 0.0
 
 
 func setup(cam: Camera2D) -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	camera = cam
+	_looks.clear()
+	for c in GameData.map["cities"]:
+		if c.has("look"):
+			_looks[c["id"]] = c["look"]
 	land_polys.clear()
 	for poly in GameData.map["land"]:
 		land_polys.append(_proj(poly))
@@ -276,6 +286,17 @@ func _draw() -> void:
 		seen[pk] = true
 		var m: Vector2 = t["at"]
 		var u: float = 9.0 / z + 1.5
+		# 표시 그림이 있는 시대: 동그라미 대신 나룻배와 고갯길 그림
+		var ferry: Texture2D = null if _looks.is_empty() else _mark("ferry")
+		var pass_art: Texture2D = null if _looks.is_empty() else _mark("pass")
+		if ferry != null and pass_art != null:
+			var both: bool = t["river"] != "" and t["pass"] != ""
+			m = _clear_of_cities(k, m, u * CROSS_W * (1.1 if both else 0.55), 1.0 / sqrt(z))
+			if t["pass"] != "":
+				_draw_mark(pass_art, m + Vector2(u * 1.1 if both else 0.0, u * 0.9), u * CROSS_W)
+			if t["river"] != "":
+				_draw_mark(ferry, m + Vector2(-u * 1.1 if both else 0.0, u * 0.9), u * CROSS_W)
+			continue
 		if t["river"] != "":
 			# 나루: 파란 동그라미 안에 물결 두 줄
 			draw_circle(m, u * 1.25, Color(0.08, 0.22, 0.34, 0.85))
@@ -308,11 +329,18 @@ func _draw() -> void:
 	order.sort_custom(func(a, b): return _label_rank(a) > _label_rank(b))
 	var placed: Array = []
 	var show_troops = z >= 1.5
-	for id in Game.cities:
+	# 남쪽 성이 북쪽 성 앞에 오게 위에서부터 그린다
+	var by_y: Array = Game.cities.keys()
+	by_y.sort_custom(func(a, b): return GameData.city_pos[a].y < GameData.city_pos[b].y)
+	for id in by_y:
 		var c: Dictionary = Game.cities[id]
 		var pos: Vector2 = GameData.city_pos[id]
 		var is_cap: bool = Game.facs[c["f"]]["cap"] == id
-		var s = (11.0 if is_cap else 8.0) * k + 1.5
+		var s = _city_size(id, k)
+		var art := _city_art(id)
+		if art != null:
+			_draw_city_art(id, art, pos, s, Game.color_of(c["f"]), z)
+			continue
 		if id in targets:
 			var t = fmod(_pulse * 1.4, 1.0)
 			draw_arc(pos, s * (1.4 + t * 0.9), 0, TAU, 40, Color(GOLD, 1.0 - t), 2.4 / z + 0.4, true)
@@ -330,8 +358,12 @@ func _draw() -> void:
 	for id in order:
 		var c: Dictionary = Game.cities[id]
 		var pos: Vector2 = GameData.city_pos[id]
-		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
-		var up = _plate_rect(Vector2(pos.x, pos.y - s * 1.35 - 3.0 * k), c["name"], fs, serif)
+		var s = _city_size(id, k)
+		var art := _city_art(id)
+		var up_y: float = pos.y - s * 1.35 - 3.0 * k
+		if art != null:
+			up_y = _art_foot(pos, s).y - _mark_size(art, s * ART_W).y - fs * 0.35
+		var up = _plate_rect(Vector2(pos.x, up_y), c["name"], fs, serif)
 		var down = _plate_rect(Vector2(pos.x, pos.y + s * 1.05 + fs * 0.95), c["name"], fs, serif)
 		var name_r = up
 		if placed.any(func(r): return r.intersects(up)):
@@ -348,7 +380,7 @@ func _draw() -> void:
 			continue
 		var c: Dictionary = Game.cities[id]
 		var pos: Vector2 = GameData.city_pos[id]
-		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
+		var s = _city_size(id, k)
 		var ty = pos.y + s * 1.05 + fs * (1.95 if below[id] else 0.75)
 		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), int(fs * 0.78), font)
 		if force or not placed.any(func(r): return r.intersects(tr_r)):
@@ -364,6 +396,96 @@ func _label_rank(id: String) -> float:
 	if Game.facs[c["f"]]["cap"] == id: r += 20
 	if c["f"] == Game.player: r += 5
 	return r + c["pop"] / 100000.0
+
+
+## 나루나 고개가 길 끝의 성 그림에 가리면 길을 따라 밖으로 옮긴다. edge는 "a|b", half는 표시의 반폭.
+func _clear_of_cities(edge: String, at: Vector2, half: float, k: float) -> Vector2:
+	if Game.cities.is_empty():
+		return at
+	var ends := edge.split("|")
+	for i in 2:
+		var here: Vector2 = GameData.city_pos[ends[i]]
+		var there: Vector2 = GameData.city_pos[ends[1 - i]]
+		var need: float = _city_size(ends[i], k) * ART_W * 0.6 + half
+		if at.distance_to(here) < need:
+			return here + here.direction_to(there) * minf(need, here.distance_to(there) / 2.0)
+	return at
+
+
+## 도시 기호의 크기. 도읍이 더 크다
+func _city_size(id: String, k: float) -> float:
+	return (11.0 if Game.facs[Game.cities[id]["f"]]["cap"] == id else 8.0) * k + 1.5
+
+
+## 이 도시에 쓸 표시 그림. look이 없는 시대나 그림이 없는 자리는 null이고, 그때는 코드로 그린 기호를 쓴다.
+func _city_art(id: String) -> Texture2D:
+	if not _looks.has(id):
+		return null
+	var look: String = _looks[id]
+	var is_cap: bool = Game.facs[Game.cities[id]["f"]]["cap"] == id
+	if GameData.is_village(id) and not is_cap:
+		return _mark("village")
+	var t: Texture2D = _mark("capital_" + look) if is_cap else null
+	return t if t != null else _mark("castle_" + look)
+
+
+func _mark(name: String) -> Texture2D:
+	if not _marks.has(name):
+		var t := Art.tex("map/%s" % name)
+		var img: Image = t.get_image() if t != null else null
+		if img != null and not img.is_empty():
+			if img.is_compressed():
+				img.decompress()
+			img.generate_mipmaps()
+			t = ImageTexture.create_from_image(img)
+		_marks[name] = t
+	return _marks[name]
+
+
+func _mark_size(t: Texture2D, w: float) -> Vector2:
+	return Vector2(w, w * t.get_height() / t.get_width())
+
+
+## 그림의 아래 가운데를 foot에 맞춰 폭 w로 그린다.
+func _draw_mark(t: Texture2D, foot: Vector2, w: float) -> void:
+	var size := _mark_size(t, w)
+	draw_texture_rect(t, Rect2(foot - Vector2(size.x / 2.0, size.y), size), false)
+
+
+func _art_foot(pos: Vector2, s: float) -> Vector2:
+	return pos + Vector2(0, s * 0.75)
+
+
+## 그림으로 된 성·마을: 세력 색 받침, 그림, 세력 색 깃발. 고른 곳과 갈 수 있는 곳은 받침 둘레에 테를 두른다.
+func _draw_city_art(id: String, art: Texture2D, pos: Vector2, s: float, col: Color, z: float, flag := true) -> void:
+	var dark := INK
+	var foot := _art_foot(pos, s)
+	var w := s * ART_W
+	var r := w * 0.60
+	# 땅에 누운 원으로 보이게 세로를 눌러 그린다
+	draw_set_transform(foot - Vector2(0, s * 0.35), 0.0, Vector2(1.0, 0.5))
+	if id in targets:
+		var t := fmod(_pulse * 1.4, 1.0)
+		draw_arc(Vector2.ZERO, r * (1.15 + t * 0.5), 0, TAU, 40, Color(GOLD, 1.0 - t), 3.4 / z + 0.5, true)
+		draw_arc(Vector2.ZERO, r * 1.15, 0, TAU, 40, GOLD, 3.0 / z + 0.5, true)
+	if id != "" and id == selected:
+		draw_circle(Vector2.ZERO, r * 1.45, Color(1, 0.95, 0.8, 0.22 + 0.12 * sin(_pulse * 4.0)))
+		draw_arc(Vector2.ZERO, r * 1.3, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 3.0 / z + 0.6, true)
+	draw_circle(Vector2.ZERO, r + 1.2 / z + 0.3, dark)
+	draw_circle(Vector2.ZERO, r, col)
+	draw_set_transform(Vector2.ZERO)
+	_draw_mark(art, foot, w)
+	if not flag:
+		return
+	# 깃발: 그림 오른쪽 위로 솟는다
+	var h := _mark_size(art, w).y
+	var top := foot + Vector2(w * 0.36, -h - s * 0.25)
+	var tip := top + Vector2(s * 0.95, s * 0.30)
+	var low := top + Vector2(0, s * 0.62)
+	var line := 1.1 / z + 0.25
+	draw_line(top, top + Vector2(0, h * 0.62), dark, line * 1.5, true)
+	draw_colored_polygon(PackedVector2Array([top, tip, low]), col.lightened(0.1))
+	draw_polyline(PackedVector2Array([top, tip, low, top]), dark, line, true)
 
 
 ## 먹으로 그린 산 하나: 둥근 봉우리, 그늘진 오른쪽 사면, 엷은 능선 먹선.

@@ -157,6 +157,16 @@ func _run() -> void:
 		print("%s %s %s 끝 %s: %s | %s" % [org["name"], "조심" if n % 2 == 0 else "공격", c.date_str(), c.over, r, marks])
 		print("   ", c.ranking().map(func(f): return "%s %s(%s)" % [f["name"], Corp.money(c.value(f)), ",".join(c.businesses(f))]))
 		print("   물음 ", asked)
+	# 추진: 높은 회장이 같은 공장을 싸게 짓는다
+	var d = Corp.new()
+	d.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "mill", "city": "daegu"}, 7)
+	var paid: Array = []
+	for v in [50, 80, 95]:
+		d.person(d.firm()["chair"])["s"][1] = v
+		d.firm()["cash"] = 100.0
+		d.act_build("daegu", "textile", 1)
+		paid.append(100.0 - d.firm()["cash"])
+	_check(is_equal_approx(paid[1] / paid[0], 0.9) and is_equal_approx(paid[2] / paid[0], 0.85), "추진이 깎는 공장 값 %s" % [paid])
 	# 저장
 	var a = Corp.new()
 	a.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "mill", "city": "daegu"}, 7)
