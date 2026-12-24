@@ -97,6 +97,11 @@ func _reset() -> void:
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 
 
+## 판을 접는다. 시작 화면에서는 시대를 바꿔 고를 때마다 GameData가 달라지므로, 끝난 판이 남아 있으면 지도가 없는 성과 세력을 찾다 멈춘다.
+func close() -> void:
+	_reset()
+
+
 ## 시대 팩의 기본 판도(세력·성·인물·관계)를 그대로 놓는다.
 func _city(c: Dictionary) -> Dictionary:
 	return {"id": c["id"], "name": c["name"], "f": c["owner"], "pop": int(c["pop"]),
