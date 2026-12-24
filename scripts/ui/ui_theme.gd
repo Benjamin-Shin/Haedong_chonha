@@ -106,9 +106,11 @@ static func build() -> Theme:
 
 	# 슬라이더·스크롤
 	var grab = box(GOLD, GOLD, 0, 6, 0)
-	th.set_stylebox("grabber", "VScrollBar", box(Color("4a3a28"), Color(0, 0, 0, 0), 0, 4, 0))
-	th.set_stylebox("grabber_highlight", "VScrollBar", box(Color("6e5634"), Color(0, 0, 0, 0), 0, 4, 0))
-	th.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.2), Color(0, 0, 0, 0), 0, 4, 0))
+	# 막대의 폭은 "scroll" 상자의 안쪽 여백에서 나온다. 여백이 0이면 폭도 0이라 보이지 않는다
+	th.set_stylebox("grabber", "VScrollBar", box(GOLD.darkened(0.35), Color(0, 0, 0, 0), 0, 4, 0))
+	th.set_stylebox("grabber_highlight", "VScrollBar", box(GOLD.darkened(0.1), Color(0, 0, 0, 0), 0, 4, 0))
+	th.set_stylebox("grabber_pressed", "VScrollBar", box(GOLD, Color(0, 0, 0, 0), 0, 4, 0))
+	th.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 4, 5))
 	th.set_stylebox("slider", "HSlider", box(Color("120d09"), LINE, 1, 3, 3))
 	th.set_stylebox("grabber_area", "HSlider", box(GOLD.darkened(0.3), Color(0, 0, 0, 0), 0, 3, 3))
 	th.set_stylebox("grabber_area_highlight", "HSlider", box(GOLD, Color(0, 0, 0, 0), 0, 3, 3))

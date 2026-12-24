@@ -3,6 +3,7 @@ extends Control
 ## 현대 기업 가문의 화면. 규칙은 scripts/core/corp.gd, 창과 글자 모양은 main.gd(host)의 것을 빌려 쓴다.
 
 const PANEL_W := 420
+const HistoryWindow := preload("res://scripts/ui/history_window.gd")
 const MapScript := preload("res://scripts/ui/corp_map.gd")
 
 var host: Node                   # main.gd
@@ -637,11 +638,16 @@ func _on_chronicle() -> void:
 	var t := ""
 	for i in range(c.chron.size() - 1, -1, -1):
 		var e: Dictionary = c.chron[i]
-		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]\n" % [e["d"], {"fork": "f0a48f", "turn": "e8b64a"}.get(e["k"], "f1e8d8"), e["t"]]
+		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]\n" % [e["d"], {"fork": "f0a48f", "turn": "e8b64a"}.get(e["k"], "f1e8d8"), e["t"] + _bg_link(e.get("bg", ""))]
 	var r: RichTextLabel = host._text(t)
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(620, 480)
-	await host._wait(host._dialog("연표 · %s" % c.firm()["name"], r, "닫기"))
+	var d: AcceptDialog = host._dialog("연표 · %s" % c.firm()["name"], r, "닫기")
+	r.meta_clicked.connect(func(meta): HistoryWindow.open(host, d, str(meta)))
+	await host._wait(d)
+
+func _bg_link(id: String) -> String:
+	return "  [url=%s][color=#9fc5d8]역사 배경[/color][/url]" % id if GameData.backgrounds.has(id) else ""
 
 func _on_help() -> void:
 	if not busy:
@@ -777,7 +783,7 @@ func _after() -> void:
 	while not c.stories.is_empty() or not c.births.is_empty() or not c.prompts.is_empty():
 		if not c.stories.is_empty():
 			var st: Dictionary = c.stories.pop_front()
-			await host._story_dialog({"id": st["id"], "title": st["title"], "date": st["date"], "lines": st["lines"].map(func(l): return {"who": "narr", "name": "", "text": Corp.josa(l)})})
+			await host._story_dialog({"id": st["id"], "title": st["title"], "date": st["date"], "lines": st["lines"].map(func(l): return {"who": "narr", "name": "", "text": Corp.josa(l)}), "bg": st.get("bg", "")})
 			continue
 		if not c.births.is_empty():
 			await _show_births()
@@ -786,7 +792,7 @@ func _after() -> void:
 		Sfx.play("fork")
 		var i := -1
 		while i < 0:   # 답해야 하는 일이라 닫아도 다시 묻는다
-			i = await host._choose(p["title"], Corp.josa(p["text"]), p["options"].map(func(o): return Corp.josa(o)))
+			i = await host._choose(p["title"], Corp.josa(p["text"]), p["options"].map(func(o): return Corp.josa(o)), p.get("bg", ""))
 		var msg := Corp.josa(c.resolve(i))
 		c._market()
 		if msg != "":

@@ -1484,13 +1484,13 @@ func _run_events() -> void:
 		if fired.has(e["id"]) or int(e["year"]) != year() or int(e["season"]) != season():
 			continue
 		fired[e["id"]] = true
-		_chron(e["title"], "")
-		stories.append({"id": "corp_" + e["id"], "title": e["title"], "date": date_str(), "lines": e["lines"]})
+		_chron(e["title"], "", background_of(e["id"]))
+		stories.append({"id": "corp_" + e["id"], "title": e["title"], "date": date_str(), "lines": e["lines"], "bg": background_of(e["id"])})
 		_apply(e.get("effects", []))
 		for r in rivals():
 			_ai_event(r, e)
 		if e.has("choices"):
-			prompts.append({"kind": "event", "title": e["title"], "text": "\n".join(e["lines"]), "options": e["choices"].map(func(c): return "%s · %s" % [c["label"], c["hint"]]), "choices": e["choices"]})
+			prompts.append({"kind": "event", "bg": background_of(e["id"]), "title": e["title"], "text": "\n".join(e["lines"]), "options": e["choices"].map(func(c): return "%s · %s" % [c["label"], c["hint"]]), "choices": e["choices"]})
 
 ## 효과 묶음. 알릴 말이 있으면 돌려준다.
 func _apply(effects: Array) -> String:
@@ -1744,8 +1744,14 @@ func _log(s: String, kind: String = "") -> void:
 	if log_lines.size() > 60:
 		log_lines.pop_front()
 
-func _chron(s: String, kind: String = "") -> void:
+func _chron(s: String, kind: String = "", bg: String = "") -> void:
 	chron.append({"d": date_str(), "t": josa(s), "k": kind})
+	if bg != "":
+		chron[-1]["bg"] = bg
+
+## 사건의 역사 배경 글 id. 가상 역사에서는 일어난 일이 실제와 달라 보여 주지 않는다.
+func background_of(id: String) -> String:
+	return "" if variant != "" else GameData.background_of(id)
 
 ## 마지막 성적: 재계 순위, 가문 지분의 값, 이어 온 대.
 func result() -> Dictionary:
