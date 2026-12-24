@@ -1327,6 +1327,15 @@ func _hero_panel() -> void:
 		side_box.add_child(_party_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
+	if Campaign.eligible(Game):
+		var wb = Button.new()
+		var ww: int = Campaign.wait(Game)
+		wb.text = "왕에게 출전을 건의한다" + ("" if ww == 0 else " · %d계절 뒤" % ww)
+		Art.set_icon(wb, "attack")
+		wb.tooltip_text = "칠 성을 골라 군사를 내자고 청한다. 받아들여지면 곧바로 출진한다. 계절의 할 일 횟수는 쓰지 않는다"
+		wb.disabled = busy or ww > 0
+		wb.pressed.connect(_on_campaign)
+		side_box.add_child(wb)
 	if Talent.eligible(Game):
 		var ab = Button.new()
 		var tw: int = Talent.wait(Game)
@@ -1539,6 +1548,69 @@ func _on_petition() -> void:
 	Sfx.play("page")
 	await _message("왕의 대답", Petition.submit(Game, kind, ts[j]["id"]))
 	_refresh()
+
+
+## 왕에게 출전을 건의한다: 칠 성, 군사가 떠날 성을 고르고, 받아들여지면 싸움까지 치른다.
+func _on_campaign() -> void:
+	var title := "왕에게 출전을 건의한다"
+	var routes: Array = Campaign.routes(Game)
+	if routes.is_empty():
+		await _message(title, "지금은 칠 만한 성이 없습니다. 남의 성과 맞닿은 우리 성에 군사가 %d명 넘게 있어야 합니다.%s" % [ceili(Campaign.MIN_TROOPS / Campaign.SHARE),
+			"\n내가 맡은 성의 군사는 건의하지 않고 직접 출진시킬 수 있습니다." if not Game.controlled_cities().is_empty() else ""])
+		return
+	# 같은 성을 여러 곳에서 칠 수 있으면 가망이 가장 높은 길을 앞세운다 (routes는 가망이 높은 순)
+	var by_tgt := {}
+	for r in routes:
+		if not by_tgt.has(r["tgt"]):
+			by_tgt[r["tgt"]] = []
+		by_tgt[r["tgt"]].append(r)
+	var ids: Array = by_tgt.keys()
+	var i = await _pick_list(title, "어느 성을 치자고 하시겠습니까? 승산이 높을수록, 왕과 가깝고 공적과 관직이 높을수록 잘 받아들여집니다. 이기면 건의한 공을 얻고, 지면 책임을 집니다.",
+		ids.map(func(id):
+			var c: Dictionary = Game.cities[id]
+			var best: Dictionary = by_tgt[id][0]
+			return "%s · %s%s · 병력 %d · 성벽 %d\n승산 %d%% · 받아들일 가망 %d%%" % [c["name"], Game.fname(c["f"]), " (동맹)" if Game.allied(Game.player, c["f"]) else Game.bond_label(c["f"]),
+				c["tr"], c["def"], roundi(best["odds"] * 100), best["sum"]]))
+	if i < 0:
+		return
+	var ways: Array = by_tgt[ids[i]]
+	var p: Dictionary = ways[0]
+	var tname: String = Game.cities[p["tgt"]]["name"]
+	if ways.size() > 1:
+		var j = await _pick_list("%s 출전 · 어디에서 떠날까" % tname, "군사가 떠날 우리 성을 고르십시오. 가까운 우리 성들도 지킬 군사를 남기고 군사를 보탭니다.", ways.map(func(r):
+			return "%s에서 · 군사 %d명 · 장수 %s\n승산 %d%% · 받아들일 가망 %d%%" % [Game.cities[r["src"]]["name"], r["n"], Game.people[r["gen"]]["name"] if r["gen"] != "" else "없음",
+				roundi(r["odds"] * 100), r["sum"]]))
+		if j < 0:
+			return
+		p = ways[j]
+	Sfx.play("page")
+	var ans: Dictionary = Campaign.submit(Game, p)
+	if ans.is_empty():
+		return
+	if not ans["yes"]:
+		await _message("왕의 대답", ans["text"])
+		_refresh()
+		return
+	var lead := false
+	if Campaign.can_lead(Game):
+		lead = await _choose("왕의 대답", ans["text"] + "\n\n누가 군사를 이끌겠습니까? 직접 이끌면 싸움을 지휘하고 더 큰 공을 세울 수 있지만, 싸우다 죽을 수도 있습니다.",
+			["%s에게 맡긴다" % (Game.people[p["gen"]]["name"] if p["gen"] != "" else "그 성의 군관"), "직접 이끈다"]) == 1
+	else:
+		await _message("왕의 대답", ans["text"])
+	busy = true
+	Sfx.play("horn")
+	_refresh()
+	var res: Dictionary = await Campaign.march(Game, p, lead)
+	if not res.has("seen"):
+		await _show_battle(res)
+	if res.has("note"):
+		await _message("%s 출전" % tname, "%s\n\n%s" % ["이겼습니다." if res["win"] else "성을 빼앗지 못했습니다.", res["note"]])
+	if Campaign.can_settle(Game, res):
+		var stay: bool = await _choose("빼앗은 성", Offices.josa("%s을(를) 빼앗았습니다. 왕이 이 성을 맡아 다스리겠느냐고 묻습니다." % tname), ["%s의 성주가 된다" % tname, Offices.josa("%s(으)로 돌아간다" % Game.cities[res["home"]]["name"])]) == 0
+		Campaign.settle(Game, res, stay)
+	Game.follow_line()   # 싸우다 죽었으면 뒤를 잇는다
+	busy = false
+	await _after_events()
 
 
 func _on_policy() -> void:

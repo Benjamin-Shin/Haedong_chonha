@@ -19,6 +19,7 @@
 - 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·속국·항복 권고)
 - 성주에게 성 맡기기(`docs/steward.md`): 나라를 다스릴 때 성을 하나씩 또는 한꺼번에 맡기면 계절마다 성주가 방침에 따라 내정, 훈련, 징병을 한다
 - 재야의 유랑과 인재 구하기(`docs/offices.md`): 재야 인물이 계절마다 성 사이를 떠돌고, 성을 맡으면 이웃 성의 재야를 수소문하거나 왕에게 사람을 보내 달라고 청한다
+- 왕에게 출전 건의하기(`docs/offices.md`): 왕을 섬기는 벼슬아치가 칠 성을 골라 청하고, 왕이 받아들이면 곧바로 출진한다. 직접 이끌 수도 있다
 - 직접 지휘하는 싸움(`docs/skirmish.md`): 플레이어가 공격하거나 공격받으면 칸 위에서 부대를 움직여 싸운다 (이동, 공격, 책략, 일기토, 성문, 구원군, 후퇴). 자동으로 처리할 수도 있고, 컴퓨터끼리는 늘 자동이다
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
@@ -43,6 +44,8 @@ godot --headless --path . --script res://tests/era_test.gd -- 80
 godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 # 재야의 유랑, 수소문, 왕에게 인재 청하기
 godot --headless --path . --script res://tests/talent_test.gd
+# 왕에게 출전 건의하기
+godot --headless --path . --script res://tests/campaign_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
 godot --headless --path . --script res://tests/train_test.gd
 # 성주에게 성 맡기기
@@ -70,6 +73,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
 | `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |
 | `scripts/core/talent.gd` | 재야의 유랑과 등용, 수소문, 성주의 인재 요청 |
+| `scripts/core/campaign.gd` | 왕에게 올리는 출전 건의 |
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
