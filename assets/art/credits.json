@@ -936,6 +936,214 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "지도 표시: 고갯길"
+    },
+    {
+      "file": "map/capital_joseon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 조선의 도읍"
+    },
+    {
+      "file": "map/castle_joseon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 조선의 읍성"
+    },
+    {
+      "file": "map/castle_jurchen.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 여진·말갈의 목책"
+    },
+    {
+      "file": "map/capital_jurchen.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 여진·말갈의 본거지"
+    },
+    {
+      "file": "map/capital_steppe.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 초원 군주의 천막"
+    },
+    {
+      "file": "map/castle_japan_court.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 일본 관아 (나라·헤이안)"
+    },
+    {
+      "file": "map/capital_japan_court.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 일본 궁궐 (나라·헤이안)"
+    },
+    {
+      "file": "map/castle_japan_castle.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 일본의 성"
+    },
+    {
+      "file": "map/capital_japan_castle.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 일본의 큰 천수각"
+    },
+    {
+      "file": "map/castle_korea_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 근대 한국의 도시"
+    },
+    {
+      "file": "map/capital_korea_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 근대 한성"
+    },
+    {
+      "file": "map/castle_korea_port.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 개항장"
+    },
+    {
+      "file": "map/castle_china_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 근대 중국의 도시"
+    },
+    {
+      "file": "map/capital_china_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 근대 베이징"
+    },
+    {
+      "file": "map/castle_manchuria_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 만주의 철도 도시"
+    },
+    {
+      "file": "map/castle_japan_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 근대 일본의 도시"
+    },
+    {
+      "file": "map/capital_japan_modern.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 근대 도쿄"
+    },
+    {
+      "file": "map/castle_russia.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 러시아 항구 도시"
+    },
+    {
+      "file": "map/town_1.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 현대 도시 1 (1950년대 판잣집)"
+    },
+    {
+      "file": "map/town_2.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 현대 도시 2 (낮은 상가)"
+    },
+    {
+      "file": "map/town_3.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 현대 도시 3 (콘크리트 건물)"
+    },
+    {
+      "file": "map/town_4.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 현대 도시 4 (아파트와 사무실)"
+    },
+    {
+      "file": "map/town_5.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 현대 도시 5 (고층 빌딩)"
+    },
+    {
+      "file": "map/plant.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 공장"
+    },
+    {
+      "file": "map/plant_site.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 짓는 중인 공장"
+    },
+    {
+      "file": "map/branch.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "지도 표시: 영업소"
     }
   ],
   "assets": [

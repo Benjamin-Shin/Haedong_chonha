@@ -21,7 +21,7 @@
 - `data/eras.json`: 시대 순서, 시대 팩 폴더(`dir`), 상태(`ready`면 고를 수 있음).
 - `data/world/geo.json`: 모든 시대가 함께 쓰는 지형. 시대 팩의 `map.json`에 같은 키가 있으면 그 시대만 덮어쓴다. 자료는 동경 99~149도, 북위 24~50도까지 들어 있고, 화면에 보일 범위는 `projection`이 정한다. 사국시대만 `map.json`에 넓은 `projection`을 적었다. `margin`은 범위 밖으로 더 그리는 폭(기본 260)이다.
 - 도시의 `kind`(선택): `village`면 성이 아니라 군락이다 (사국시대의 일본 열도). 적지 않으면 성이다.
-- 도시의 `look`(선택): 지도에 그릴 그림의 갈래. korea, china, japan, steppe. 주인이 바뀌어도 그대로다. 적지 않으면 코드로 그린 기호를 쓴다 (`docs/art_assets.md`).
+- 도시의 `look`(선택): 지도에 그릴 그림의 갈래. 주인이 바뀌어도 그대로다. 한 시대에서는 모든 도시에 적거나 모두 적지 않는다. 갈래 목록은 `docs/art_assets.md`.
 - 도시의 `region`: peninsula, manchuria, china, japan, steppe. 중국·일본 확장팩에서 쓴다.
 
 - 도시의 `site`, `site_certainty`, `sources`(선택): 성터의 오늘날 위치, 확실한 정도, 근거. 성 패널에 보인다. `likely`(학계에서 유력하게 보는 자리), `area`(일대로만 짐작), `site_only`(성터는 확인되지만 옛 이름을 모름).

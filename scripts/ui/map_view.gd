@@ -42,7 +42,7 @@ var _terr_polys: Dictionary = {}   # city id -> Array[Polygon2D]
 var _terrain: Sprite2D
 var _owner_sig = ""
 var _pulse = 0.0
-var _looks: Dictionary = {}     # city id -> 그림 갈래(korea·china·japan·steppe). map.json 도시의 look
+var _looks: Dictionary = {}     # city id -> 그림 갈래(korea, japan_court …). map.json 도시의 look
 var _marks: Dictionary = {}     # 그림 이름 -> 작게 줄여도 깨지지 않게 밉맵을 붙인 텍스처 (없으면 null)
 
 var _drag = false
@@ -457,7 +457,7 @@ func _art_foot(pos: Vector2, s: float) -> Vector2:
 
 
 ## 그림으로 된 성·마을: 세력 색 받침, 그림, 세력 색 깃발. 고른 곳과 갈 수 있는 곳은 받침 둘레에 테를 두른다.
-func _draw_city_art(id: String, art: Texture2D, pos: Vector2, s: float, col: Color, z: float) -> void:
+func _draw_city_art(id: String, art: Texture2D, pos: Vector2, s: float, col: Color, z: float, flag := true) -> void:
 	var dark := INK
 	var foot := _art_foot(pos, s)
 	var w := s * ART_W
@@ -468,13 +468,15 @@ func _draw_city_art(id: String, art: Texture2D, pos: Vector2, s: float, col: Col
 		var t := fmod(_pulse * 1.4, 1.0)
 		draw_arc(Vector2.ZERO, r * (1.15 + t * 0.5), 0, TAU, 40, Color(GOLD, 1.0 - t), 3.4 / z + 0.5, true)
 		draw_arc(Vector2.ZERO, r * 1.15, 0, TAU, 40, GOLD, 3.0 / z + 0.5, true)
-	if id == selected:
+	if id != "" and id == selected:
 		draw_circle(Vector2.ZERO, r * 1.45, Color(1, 0.95, 0.8, 0.22 + 0.12 * sin(_pulse * 4.0)))
 		draw_arc(Vector2.ZERO, r * 1.3, 0, TAU, 48, Color(1, 0.97, 0.88, 0.95), 3.0 / z + 0.6, true)
 	draw_circle(Vector2.ZERO, r + 1.2 / z + 0.3, dark)
 	draw_circle(Vector2.ZERO, r, col)
 	draw_set_transform(Vector2.ZERO)
 	_draw_mark(art, foot, w)
+	if not flag:
+		return
 	# 깃발: 그림 오른쪽 위로 솟는다
 	var h := _mark_size(art, w).y
 	var top := foot + Vector2(w * 0.36, -h - s * 0.25)

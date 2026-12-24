@@ -43,10 +43,10 @@ func _run() -> void:
 	for era in ["four_kingdoms", "north_south", "goryeo", "joseon", "modern"]:
 		GameData.load_era(era)
 		var looks: Array = GameData.map["cities"].filter(func(c): return c.has("look"))
-		_check(looks.is_empty() or looks.size() == GameData.map["cities"].size(), "look이 없는 도시가 있다 " + era)
+		_check(looks.size() == GameData.map["cities"].size(), "look이 없는 도시가 있다 " + era)
 		for c in looks:
 			_check(Art.tex("map/castle_%s.webp" % c["look"]) != null, "지도 표시 그림이 없다 " + c["id"])
-	for f in ["village", "ferry", "pass", "capital_korea", "capital_china"]:
+	for f in ["village", "ferry", "pass", "town_1", "town_2", "town_3", "town_4", "town_5", "plant", "plant_site", "branch"]:
 		_check(Art.tex("map/%s.webp" % f) != null, "지도 표시 그림이 없다 " + f)
 
 	# 나라 이름이 바뀌면 문장도 바뀐다
