@@ -355,7 +355,9 @@ func _free_face(p: Dictionary) -> String:
 	var load_of := {}
 	for q in people.values():
 		if q.has("face") and q["sex"] == p["sex"]:
-			load_of[q["face"]] = load_of.get(q["face"], 0) + (100 if q["firm"] == p["firm"] else 0) + (10 if q["alive"] else 1)
+			# 우리 기업의 산 사람과 겹치는 것이 가장 나쁘고, 그다음은 죽은 우리 사람, 다른 기업 사람 차례다
+			var same: bool = q["firm"] == p["firm"]
+			load_of[q["face"]] = load_of.get(q["face"], 0) + (100000 if same and q["alive"] else (100 if same else (10 if q["alive"] else 1)))
 	var start := absi(hash(str(p["name"], p["born"]))) % pool.size()
 	var best: String = pool[start]
 	for i in pool.size():
@@ -794,7 +796,7 @@ func act_network() -> Dictionary:
 	for c in tg:
 		cost += branch_cost(c)
 	if cost > means(f):
-		return _r(false, "돈이 모자란다. %s이 든다." % money(cost))
+		return _r(false, "돈이 모자란다. %s이(가) 든다." % money(cost))
 	_spend_ap()
 	_pay(f, cost)
 	for c in tg:
@@ -815,7 +817,7 @@ func act_tech(id: String) -> Dictionary:
 	_pay(f, cost)
 	var up := 0.12 + chair_stat(f, 2) / 1500.0
 	f["rel"][id] = minf(1.5, rel(f, id) + up)
-	return _r(true, "외국 기술을 들여왔다. %s 품질이 %d이 되었다 (%s)." % [iname(id), roundi(rel(f, id) * 100), money(cost)])
+	return _r(true, "외국 기술을 들여왔다. %s 품질이 %d이(가) 되었다 (%s)." % [iname(id), roundi(rel(f, id) * 100), money(cost)])
 
 func act_ad() -> Dictionary:
 	var f := firm()
@@ -1066,7 +1068,7 @@ func act_buyback() -> Dictionary:
 	if f["stake"] >= 100:
 		return _r(false, "이미 모든 지분이 가문의 것이다.")
 	if cost > f["cash"]:
-		return _r(false, "자금이 모자란다. %s이 든다." % money(cost))
+		return _r(false, "자금이 모자란다. %s이(가) 든다." % money(cost))
 	_spend_ap()
 	f["cash"] -= cost
 	f["stake"] = minf(100, f["stake"] + 5)
@@ -1477,7 +1479,7 @@ func _scandal_prompt() -> void:
 		return
 	var fine: float = scale() * 0.6 + maxf(0, equity(f)) * f["dirt"] / 900.0
 	prompts.append({"kind": "scandal", "title": "검찰 수사", "text": "정·관계와 주고받은 돈이 드러났습니다. 유착 %d." % roundi(f["dirt"]),
-		"options": ["잘못을 인정하고 벌금을 낸다 · %s, 평판 -6, 유착이 크게 준다" % money(fine), "아는 사람을 움직인다 · 영향력 %d으로 덮어 본다 (성공 %d%%)" % [roundi(f["infl"]), roundi(_cover() * 100)]], "fine": fine})
+		"options": ["잘못을 인정하고 벌금을 낸다 · %s, 평판 -6, 유착이 크게 준다" % money(fine), "아는 사람을 움직인다 · 영향력 %d(으)로 덮어 본다 (성공 %d%%)" % [roundi(f["infl"]), roundi(_cover() * 100)]], "fine": fine})
 
 func _cover() -> float:
 	return clampf(firm()["infl"] / 120.0, 0.05, 0.75)
@@ -1876,23 +1878,8 @@ func _ai_event(f: Dictionary, e: Dictionary) -> void:
 
 
 # ───────────── 기록과 성적 ─────────────
-const JOSA := {"이(가)": ["이", "가"], "은(는)": ["은", "는"], "을(를)": ["을", "를"], "과(와)": ["과", "와"], "(으)로": ["으로", "로"]}
-
-## 앞 글자의 받침을 보고 '이(가)' 같은 표시를 맞는 조사로 바꾼다.
 static func josa(s: String) -> String:
-	for k in JOSA:
-		var i := s.find(k)
-		while i > 0:
-			var j := i - 1
-			while j > 0 and s[j] in ["'", "」", ")", "\""]:
-				j -= 1
-			var u := s.unicode_at(j)
-			var tail: int = (u - 0xAC00) % 28 if u >= 0xAC00 and u <= 0xD7A3 else 0
-			var hard: bool = tail != 0 and not (k == "(으)로" and tail == 8)   # ㄹ 받침 뒤에는 '로'
-			var w: String = JOSA[k][0 if hard else 1]
-			s = s.substr(0, i) + w + s.substr(i + k.length())
-			i = s.find(k)
-	return s
+	return Josa.fix(s)
 
 func _log(s: String, kind: String = "") -> void:
 	log_lines.append({"d": date_str(), "t": josa(s), "k": kind})

@@ -31,7 +31,7 @@
 
 ## 실행
 
-Godot 4.3 이상에서 이 폴더를 프로젝트로 열고 실행(F5)합니다.
+Godot 4.4 이상에서 이 폴더를 프로젝트로 열고 실행(F5)합니다. 설치 없이 켜는 윈도우 실행 파일은 `docs/windows.md`를 봅니다.
 
 ```
 # 헤드리스 스모크 테스트: 플레이 가능한 세력마다 60턴 자동 진행
@@ -56,6 +56,8 @@ godot --headless --path . --script res://tests/game_menu_test.gd
 godot --headless --path . --script res://tests/future_test.gd -- 4
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
+# 조사: 굳은 조사("%s을")와 남은 표시("을(를)") 찾기 (docs/josa.md)
+godot --headless --path . --script res://tests/josa_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```
@@ -70,6 +72,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `data/era_north_south/` | 남북국시대 시대 팩 |
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
+| `scripts/core/josa.gd` | 앞말에 맞는 조사 고르기 (`docs/josa.md`) |
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
 | `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |
 | `scripts/core/talent.gd` | 재야의 유랑과 등용, 수소문, 성주의 인재 요청 |

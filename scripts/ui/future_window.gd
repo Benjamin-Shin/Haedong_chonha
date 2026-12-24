@@ -356,7 +356,7 @@ func _union() -> void:
 func _score() -> void:
 	var r := Future.result(c)
 	body.add_child(_wrap("이기지 못한 채 2100년이 끝나면 이 점수로 결산합니다. 지금 끝난다면 %d점, '%s'입니다." % [r["sum"], r["title"]]))
-	var why := ["끝낸 기술의 수, 우리 사업의 품질, 화성의 살림", "재계 순위, 영향력, 달 기지, %s의 걸음" % Future.union_def(c)["name"], "쌓은 명성 %d과 평판 %d. 위기를 낮추고, 먼저 가고, 어려운 쪽을 고를 때 오른다" % [roundi(c.fut["fame"]), roundi(c.firm()["rep"])]]
+	var why := ["끝낸 기술의 수, 우리 사업의 품질, 화성의 살림", "재계 순위, 영향력, 달 기지, %s의 걸음" % Future.union_def(c)["name"], "쌓은 명성 %d과(와) 평판 %d. 위기를 낮추고, 먼저 가고, 어려운 쪽을 고를 때 오른다" % [roundi(c.fut["fame"]), roundi(c.firm()["rep"])]]
 	for i in 3:
 		var card := _card("%s  %d / 100" % [["기술", "영향력", "가문 명성"][i], r["scores"][i]], [])
 		card.add_child(_gauge(r["scores"][i], 100, UITheme.GOLD, 620))
