@@ -34,7 +34,6 @@ var mode = ""           # "" | "attack" | "move"
 var mode_src = ""
 var busy = false
 var auto_battles = false  # 이번 계절의 싸움은 묻지 않고 자동으로 처리한다
-const MAP_ZOOM = 2.6                  # 게임을 시작할 때 도읍을 비추는 배율 (예전 1.8)
 var sel_era = GameData.DEFAULT_ERA   # 시작 화면에서 고른 시대
 var sel_mode = "clan"                 # 시작 방식: clan(가문과 주인공) | nation(나라를 맡는 자유 모드)
 var map_era = ""                      # 지도가 그려진 시대 (시대가 바뀌면 다시 그린다)
@@ -127,9 +126,7 @@ func _build_ui() -> void:
 			if f > 0.0:
 				map_view.zoom_by(f)
 			else:
-				camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
-				map_view.focus(Game.capital(Game.player))
-				map_view.queue_redraw())
+				_go_home())
 		zb.add_child(b)
 	var snd = Button.new()
 	snd.text = "" if Art.icon("sound") != null else "♪"
@@ -141,6 +138,8 @@ func _build_ui() -> void:
 	snd.pressed.connect(_on_sound)
 	zb.add_child(snd)
 	hud.add_child(zb)
+	map_view.cover_right = PANEL_W
+	hud.add_child(Minimap.new(map_view))
 
 	# 상단 바: 문장, 나라 이름, 자원, 버튼
 	var top = PanelContainer.new()
@@ -172,7 +171,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -186,6 +185,9 @@ func _build_ui() -> void:
 			btn.add_theme_font_override("font", serif)
 			btn.add_theme_font_size_override("font_size", 18)
 			UITheme.accent(btn)
+		if b[0] == "메뉴":
+			btn.custom_minimum_size = Vector2(64, 42)
+			btn.tooltip_text = GameMenu.TIP
 		if b[0] == "외교":
 			dip_btn = btn
 		if b[0] == "자동 내정":
@@ -755,11 +757,15 @@ func _enter_game() -> void:
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
-	var cap: String = Game.capital(Game.player)
-	camera.zoom = Vector2(MAP_ZOOM, MAP_ZOOM)
-	map_view.focus(cap)
+	_go_home()
 	Game.note_circle()
 	_refresh()
+
+
+## 우리 도읍을 시작 배율로 비춘다.
+func _go_home() -> void:
+	map_view.set_zoom(map_view.home_zoom())
+	map_view.focus(Game.capital(Game.player))
 
 
 # ───────────── 갱신 ─────────────
@@ -1552,9 +1558,15 @@ func _on_city(id: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and mode != "":
+	# 현대, 싸움, 시작 화면에서는 hud가 꺼져 있다
+	if not event.is_action_pressed("ui_cancel") or not hud.visible:
+		return
+	get_viewport().set_input_as_handled()
+	if mode != "":
 		mode = ""
 		_refresh()
+	else:
+		_on_menu()
 
 
 # ───────────── 대화 상자 ─────────────
@@ -1854,6 +1866,7 @@ func _on_battle(ctx: Dictionary) -> Variant:
 		return null
 	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
 	var scene = SkirmishScene.new(sk)
+	scene.menu_open = func(): await GameMenu.open(self, Callable(), _option_rows)
 	_keep_wheel(scene)
 	ui.add_child(scene)
 	Bgm.scene("battle")
@@ -1916,13 +1929,42 @@ func _on_sound() -> void:
 	Sfx.save_settings()
 
 
-func _on_save() -> void:
-	if busy:      # 턴이 도는 중이나 싸우는 중에는 저장하지 않는다
+## 옵션 창: 이 놀이의 설정(rows)과 소리.
+func _show_options(rows: Array) -> void:
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	if not rows.is_empty():
+		box.add_child(_section("게임"))
+		for r in rows:
+			box.add_child(r)
+	box.add_child(_section("소리"))
+	box.add_child(Sfx.settings_panel())
+	await _wait(_dialog("옵션", box, "닫기"))
+	Sfx.save_settings()
+
+
+## ESC 메뉴. 턴이 도는 중이나 다른 창이 떠 있을 때는 열지 않는다.
+func _on_menu() -> void:
+	if busy or not GameMenu.can_open(self):
 		return
+	if await GameMenu.open(self, _save, _option_rows):
+		mode = ""
+		sel_era = Game.era_id
+		GameData.variant = ""          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
+		GameData.load_era(sel_era)
+		_show_title()
+
+
+func _option_rows() -> Array:
+	return [_crown_check("왕 교체는 로그로만 보기")]
+
+
+func _save() -> bool:
 	var ok = Game.save_game()
 	Sfx.play("stamp" if ok else "deny")
 	Game.add_log("게임을 저장했다." if ok else "저장하지 못했다.", "good")
 	_refresh()
+	return ok
 
 
 func _on_end_turn() -> void:
@@ -1965,6 +2007,7 @@ func _after_events() -> void:
 		await _show_stories()
 	await _show_crowns()
 	await _show_posting()
+	await _show_births()
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
 	if not Game.plot.is_empty() and not Game.over:
@@ -2055,6 +2098,34 @@ func _show_posting() -> bool:
 	return true
 
 
+## 주인공 가문에 태어난 아이를 한 창에 모아 알린다. 실제 인물은 역사의 이름 그대로, 가상 인물은 이름을 짓는다.
+func _show_births() -> void:
+	var bs: Array = Game.births.filter(func(b): return Game.people.has(b["id"]) and Game.people.has(b["parent"]))
+	Game.births.clear()
+	if bs.is_empty() or Game.over:
+		return
+	var taken = func(n: String): return Game.people.values().any(func(x): return x["name"] == n and not bs.any(func(b): return b["id"] == x["id"]))
+	var rows: Array = []
+	for b in bs:
+		var k: Dictionary = Game.people[b["id"]]
+		var g: Dictionary = Game.people[b["parent"]]
+		var female: bool = k.get("gender", "m") == "f"
+		var r = {"who": g["name"], "portrait": Game.portrait(g["id"]), "name": k["name"], "taken": taken,
+			"line": "%s, %s 부부가 %s을 얻었습니다." % [g["name"], g["spouse"], "딸" if female else "아들"],
+			"note": "%d년에 어른이 됩니다." % int(k["a"])}
+		if k.get("fic", false):
+			var def: Dictionary = GameData.clans.get(k["clan"], {})
+			r["parts"] = Naming.parts(k["name"], def.get("surname", ""), def.get("name_style", "kr"))
+			r["suggest"] = func(): return Game._heir_name(str(k["clan"]), female)
+		else:
+			r["note"] = "역사에 이름이 남은 인물이라 그 이름을 그대로 씁니다. " + r["note"]
+		rows.append(r)
+	var names: Array = await BirthDialog.ask(self, Game.date_str(), rows)
+	for i in bs.size():
+		Game.name_child(bs[i], names[i])
+	_refresh()
+
+
 func _load_crown_log_only() -> bool:
 	var cf = ConfigFile.new()
 	return cf.load(Sfx.SETTINGS) == OK and bool(cf.get_value("news", "crown_log_only", false))
@@ -2078,7 +2149,7 @@ func _crown_check(label: String) -> CheckBox:
 	var write = func(on: bool): cb.text = label + (" · 켬" if on else " · 끔")
 	cb.button_pressed = crown_log_only
 	write.call(crown_log_only)
-	cb.tooltip_text = "켜면 어느 나라의 왕이 바뀌어도 창을 띄우지 않고 기록에만 남긴다. 기록 위에서 언제든 다시 끌 수 있다"
+	cb.tooltip_text = "켜면 어느 나라의 왕이 바뀌어도 창을 띄우지 않고 기록에만 남긴다. 기록 위나 메뉴(ESC)의 옵션에서 언제든 다시 끌 수 있다"
 	cb.toggled.connect(func(on):
 		write.call(on)
 		_set_crown_log_only(on))

@@ -20,6 +20,7 @@
 - 직접 지휘하는 싸움(`docs/skirmish.md`): 플레이어가 공격하거나 공격받으면 칸 위에서 부대를 움직여 싸운다 (이동, 공격, 책략, 일기토, 성문, 구원군, 후퇴). 자동으로 처리할 수도 있고, 컴퓨터끼리는 늘 자동이다
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
+- ESC 메뉴: 저장, 옵션(소리와 게임 설정), 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
 
@@ -42,6 +43,8 @@ godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 godot --headless --path . --script res://tests/talent_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
 godot --headless --path . --script res://tests/train_test.gd
+# ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
+godot --headless --path . --script res://tests/game_menu_test.gd
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
@@ -64,6 +67,9 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
+| `scripts/ui/minimap.gd` | 미니맵: 전체 지도와 지금 보이는 곳, 눌러서 이동 |
+| `scripts/ui/map_scenery.gd` | 지도의 강, 호수, 산줄기, 명산과 명소 그림 |
+| `data/world/landmarks.json` | 명산과 명소의 자리, 세운 해와 사라진 해 |
 | `scripts/ui/main.gd` | 화면 구성과 대화 상자 |
 | `scripts/ui/skirmish_scene.gd` | 직접 지휘하는 싸움의 화면 (`skirmish_board.gd` 격자 전장 그림과 연출) |
 | `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |

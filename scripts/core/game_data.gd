@@ -206,6 +206,7 @@ func _build_terrain() -> void:
 			var hit = _crosses(a, b, rivers[i])
 			if hit != null:
 				t["river"] = rnames[i] if i < rnames.size() else "강"
+				hit = _on_drawn_river(a, b, hit, t["river"])
 				t["at"] = project(hit.x, hit.y)
 				break
 		for rg in map.get("ranges", []):
@@ -221,6 +222,28 @@ func _build_terrain() -> void:
 		if t["river"] != "" or t["pass"] != "":
 			edge_terrain[e["a"] + "|" + e["b"]] = t
 			edge_terrain[e["b"] + "|" + e["a"]] = t
+
+
+## 규칙이 쓰는 강 줄기(rivers)는 대강 그은 선이라, 나루는 화면에 그리는 강(river_art) 위로 옮긴다.
+## 길이 그 강을 건너면 그 자리, 아니면 가장 가까운 물가.
+func _on_drawn_river(a: Vector2, b: Vector2, hit: Vector2, river: String) -> Vector2:
+	var best := hit
+	var best_d := 0.7
+	var other = null
+	for r in map.get("river_art", []):
+		var over = _crosses(a, b, r["pts"])
+		if r["name"] != river:
+			other = over if other == null else other
+			continue
+		if over != null:
+			return over
+		for p in r["pts"]:
+			var q := Vector2(p[0], p[1])
+			if q.distance_to(hit) < best_d:
+				best_d = q.distance_to(hit)
+				best = q
+	# 그 강이 가까이 없으면 길이 실제로 건너는 다른 강에 놓는다
+	return other if best == hit and other != null else best
 
 
 ## 선분 a-b가 꺾은선 pts([[경도, 위도], ...])와 만나는 첫 점. 없으면 null

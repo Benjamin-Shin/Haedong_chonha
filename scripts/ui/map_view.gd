@@ -5,11 +5,10 @@ signal city_clicked(id: String)
 signal empty_clicked
 
 ## 바탕(바다·육지·영역)은 셰이더(assets/shaders/map_terrain.gdshader)가 그리고,
-## 이 노드의 _draw는 그 위에 강·길·산·성·글자를 그린다.
+## 강·산·명소는 map_scenery.gd가, 이 노드의 _draw는 그 위에 길·성·글자를 그린다.
 
 const MASK_SCALE := 2.0
 const INK := Color("2a1d12")
-const RIVER := Color("3d6f86")
 const ROAD := Color(0.30, 0.20, 0.11, 0.42)
 const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
 const PLATE := Color(0.10, 0.07, 0.05, 0.78)
@@ -30,10 +29,17 @@ static func _msdf(f: FontFile) -> FontFile:
 var camera: Camera2D
 var land_polys: Array = []      # Array[PackedVector2Array]
 var cells: Dictionary = {}      # city id -> Array[PackedVector2Array]
-var rivers: Array = []          # 부드럽게 다듬은 강 줄기
-var peaks: Array = []           # 산 기호: [위치, 크기, 기울기]
 var selected = ""
 var targets: Array = []
+
+const HOME_SCALE := 520.0   # 시작 축척: 경도 1도가 화면에서 차지하는 폭 (맨 처음 130의 4배)
+const ZOOM_MIN := 0.6
+const ZOOM_MAX := 20.0
+const LABEL_PX := 32
+
+# 지도를 가리는 화면 요소의 폭: 위쪽 바와 오른쪽 패널. 화면을 만드는 쪽에서 맞춰 준다
+var cover_top := 58.0
+var cover_right := 0.0
 
 var _bounds: Rect2
 var _land_vp: SubViewport
@@ -43,6 +49,9 @@ var _terrain: Sprite2D
 var _owner_sig = ""
 var _pulse = 0.0
 var _looks: Dictionary = {}     # city id -> 그림 갈래(korea, japan_court …). map.json 도시의 look
+var _river_pts: Array = []     # 그려진 강마다 [둘레, 점들] (나룻배 자리를 찾을 때)
+var _ferry_at: Dictionary = {}
+var _ferry_sig := ""
 var _marks: Dictionary = {}     # 그림 이름 -> 작게 줄여도 깨지지 않게 밉맵을 붙인 텍스처 (없으면 null)
 
 var _drag = false
@@ -64,14 +73,16 @@ func setup(cam: Camera2D) -> void:
 		land_polys.append(_proj(poly))
 	for isle in GameData.map.get("isles", []):
 		land_polys.append(_ellipse(GameData.project(isle[0], isle[1]), isle[2] / 2.0, isle[3] / 2.0))
-	# 지형 자료는 가장 넓은 시대에 맞춰 있으므로, 이 시대의 지도 범위 밖 강과 산은 그리지 않는다
 	_bounds = _map_bounds()
-	var frame := PackedVector2Array([_bounds.position, Vector2(_bounds.end.x, _bounds.position.y), _bounds.end, Vector2(_bounds.position.x, _bounds.end.y)])
-	rivers.clear()
-	for r in GameData.map["rivers"]:
-		rivers.append_array(Geometry2D.intersect_polyline_with_polygon(_smooth(_proj(r), 4), frame))
+	_ferry_sig = ""
+	_river_pts.clear()
+	for r in GameData.map.get("river_art", []):
+		var line := _smooth(_proj(r["pts"]), 3)
+		var box := Rect2(line[0], Vector2.ZERO)
+		for p in line:
+			box = box.expand(p)
+		_river_pts.append([box, line])
 	_build_cells()
-	_build_peaks()
 	_build_layers()
 	queue_redraw()
 
@@ -149,30 +160,6 @@ func _build_cells() -> void:
 		cells[i] = parts
 
 
-## 산맥 선을 따라 산 기호를 흩뿌린다 (같은 지도면 늘 같은 모양).
-func _build_peaks() -> void:
-	peaks.clear()
-	var rng = RandomNumberGenerator.new()
-	rng.seed = 20261220
-	for rg in GameData.map.get("ranges", []):
-		var pts = _smooth(_proj(rg["pts"]), 6)
-		for i in pts.size() - 1:
-			var a: Vector2 = pts[i]
-			var b: Vector2 = pts[i + 1]
-			var seg = a.distance_to(b)
-			var dir = (b - a).normalized()
-			var nrm = Vector2(-dir.y, dir.x)
-			var d = 0.0
-			while d < seg:
-				var pos = a + dir * d + nrm * rng.randf_range(-9.0, 9.0)
-				peaks.append([pos, rng.randf_range(6.0, 9.5), rng.randf_range(-0.15, 0.15)])
-				if rng.randf() < 0.3:
-					peaks.append([pos + nrm * rng.randf_range(8.0, 14.0) * (1 if rng.randf() < 0.5 else -1), rng.randf_range(4.5, 6.5), rng.randf_range(-0.2, 0.2)])
-				d += rng.randf_range(12.0, 17.0)
-	peaks = peaks.filter(func(x): return _bounds.has_point(x[0]))
-	peaks.sort_custom(func(x, y): return x[0].y < y[0].y)
-
-
 ## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.
 func _build_layers() -> void:
 	var size = Vector2i(int(_bounds.size.x * MASK_SCALE), int(_bounds.size.y * MASK_SCALE))
@@ -223,6 +210,10 @@ func _build_layers() -> void:
 	mat.set_shader_parameter("texel", Vector2(1.0 / size.x, 1.0 / size.y))
 	_terrain.material = mat
 	add_child(_terrain)
+	# 강·산·명소는 이 노드의 길과 성보다 아래에 그린다
+	var scenery := MapScenery.new(self)
+	scenery.show_behind_parent = true
+	add_child(scenery)
 	_owner_sig = ""
 
 
@@ -261,13 +252,6 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	_sync_territory()
 	var z = camera.zoom.x if camera else 1.0
-	# 강: 넓은 물빛 위에 가는 먹선
-	for r in rivers:
-		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), 3.2 / sqrt(z) + 0.6, true)
-		draw_polyline(r, RIVER, 1.4 / sqrt(z) + 0.3, true)
-	# 산
-	for pk in peaks:
-		_draw_peak(pk[0], pk[1], pk[2])
 	# 길과 바닷길
 	for e in GameData.map["edges"]:
 		var a: Vector2 = GameData.city_pos[e["a"]]
@@ -275,9 +259,10 @@ func _draw() -> void:
 		if e["sea"]:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
-			_dotted(a, b, ROAD, 1.0 / sqrt(z) + 0.4)
+			_dotted(a, b, ROAD, minf(1.0 / sqrt(z) + 0.4, 4.0 / z), minf(6.0, 26.0 / z))
 	# 길 위의 지형: 강을 건너는 곳(물결 두 줄)과 산을 넘는 고갯길(봉우리 꺾쇠). 전투에서 수비 측이 유리하다
 	var seen := {}
+	var boats: Array = []
 	for k in GameData.edge_terrain:
 		var t: Dictionary = GameData.edge_terrain[k]
 		var pk: String = str(t["at"])
@@ -290,12 +275,15 @@ func _draw() -> void:
 		var ferry: Texture2D = null if _looks.is_empty() else _mark("ferry")
 		var pass_art: Texture2D = null if _looks.is_empty() else _mark("pass")
 		if ferry != null and pass_art != null:
-			var both: bool = t["river"] != "" and t["pass"] != ""
-			m = _clear_of_cities(k, m, u * CROSS_W * (1.1 if both else 0.55), 1.0 / sqrt(z))
 			if t["pass"] != "":
-				_draw_mark(pass_art, m + Vector2(u * 1.1 if both else 0.0, u * 0.9), u * CROSS_W)
+				var both: bool = t["river"] != ""
+				var pm := _clear_of_cities(k, m, u * CROSS_W * (1.1 if both else 0.55), 1.0 / sqrt(z))
+				_draw_mark(pass_art, pm + Vector2(u * 1.1 if both else 0.0, u * 0.9), u * CROSS_W)
 			if t["river"] != "":
-				_draw_mark(ferry, m + Vector2(-u * 1.1 if both else 0.0, u * 0.9), u * CROSS_W)
+				var fm := _ferry_spot(m, u * CROSS_W * 0.55, z)
+				if not boats.any(func(b): return b.distance_to(fm) < u * CROSS_W * 0.9):
+					boats.append(fm)
+					_draw_mark(ferry, fm + Vector2(0, u * 0.6), u * CROSS_W)
 			continue
 		if t["river"] != "":
 			# 나루: 파란 동그라미 안에 물결 두 줄
@@ -323,7 +311,7 @@ func _draw() -> void:
 		return
 	var k = 1.0 / sqrt(z)
 	# 이름표는 확대해도 화면에서 거의 같은 크기로 보인다: 확대하면 성 사이가 벌어져 이름이 덜 겹친다
-	var fs = clampi(roundi(17.0 / z), 3, 16)
+	var fs := label_size(z)
 	# 도시: 기호를 먼저 다 그리고, 이름표는 겹치지 않게 중요한 것부터 놓는다
 	var order: Array = Game.cities.keys()
 	order.sort_custom(func(a, b): return _label_rank(a) > _label_rank(b))
@@ -382,10 +370,10 @@ func _draw() -> void:
 		var pos: Vector2 = GameData.city_pos[id]
 		var s = _city_size(id, k)
 		var ty = pos.y + s * 1.05 + fs * (1.95 if below[id] else 0.75)
-		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), int(fs * 0.78), font)
+		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), fs * 0.78, font)
 		if force or not placed.any(func(r): return r.intersects(tr_r)):
 			placed.append(tr_r)
-			_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+			_plate(tr_r, _fmt(c["tr"]), fs * 0.78, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
 
 
 func _label_rank(id: String) -> float:
@@ -410,6 +398,33 @@ func _clear_of_cities(edge: String, at: Vector2, half: float, k: float) -> Vecto
 		if at.distance_to(here) < need:
 			return here + here.direction_to(there) * minf(need, here.distance_to(there) / 2.0)
 	return at
+
+
+## 나룻배 자리. 성 그림에 가리면 강을 따라 위나 아래로 옮긴다. half는 배의 반폭.
+func _ferry_spot(at: Vector2, half: float, z: float) -> Vector2:
+	var sig := "%s|%s" % [z, mark_sig()]
+	if sig != _ferry_sig:
+		_ferry_sig = sig
+		_ferry_at.clear()
+	if _ferry_at.has(at):
+		return _ferry_at[at]
+	var k := 1.0 / sqrt(z)
+	var near: Array = [] if Game.cities.is_empty() else Game.cities.keys().filter(func(id): return GameData.city_pos[id].distance_to(at) < 40.0)
+	var clear := func(p: Vector2) -> bool:
+		return near.all(func(id): return p.distance_to(GameData.city_pos[id]) >= _city_size(id, k) * ART_W * 0.62 + half)
+	var best := at
+	if not clear.call(at):
+		var best_d := 30.0
+		for r in _river_pts:
+			if not r[0].grow(best_d).has_point(at):
+				continue
+			for p in r[1]:
+				var d: float = p.distance_to(at)
+				if d < best_d and clear.call(p):
+					best_d = d
+					best = p
+	_ferry_at[at] = best
+	return best
 
 
 ## 도시 기호의 크기. 도읍이 더 크다
@@ -488,24 +503,6 @@ func _draw_city_art(id: String, art: Texture2D, pos: Vector2, s: float, col: Col
 	draw_polyline(PackedVector2Array([top, tip, low, top]), dark, line, true)
 
 
-## 먹으로 그린 산 하나: 둥근 봉우리, 그늘진 오른쪽 사면, 엷은 능선 먹선.
-func _draw_peak(p: Vector2, h: float, tilt: float) -> void:
-	var w = h * 1.3
-	var pts = PackedVector2Array()
-	for i in 13:
-		var t = i / 12.0
-		var x = lerpf(-w * 0.6, w * 0.6, t)
-		var y = -h * pow(sin(PI * t), 1.6) * (1.0 + tilt * (t - 0.5) * 2.0)
-		pts.append(p + Vector2(x, y))
-	var lit = PackedVector2Array(pts.slice(0, 7))
-	lit.append(p + Vector2(w * 0.05, 0))
-	var shade = PackedVector2Array(pts.slice(6))
-	shade.append(p + Vector2(w * 0.05, 0))
-	draw_colored_polygon(lit, Color(0.98, 0.95, 0.86, 0.30))
-	draw_colored_polygon(shade, Color(0.30, 0.22, 0.14, 0.28))
-	draw_polyline(pts, Color(0.22, 0.15, 0.09, 0.55), 0.9, true)
-
-
 ## 성 기호: 성벽과 여장(성가퀴), 도읍은 기와지붕 누각을 얹는다. 깃발은 세력 색.
 func _draw_castle(p: Vector2, s: float, col: Color, cap: bool) -> void:
 	var stone = Color("d9ccb0")
@@ -569,15 +566,27 @@ func _draw_hut(p: Vector2, s: float) -> void:
 	draw_rect(Rect2(p.x - s * 0.13, p.y - s * 0.12, s * 0.26, s * 0.44), dark)
 
 
-func _plate_rect(center: Vector2, text: String, size: int, f: Font) -> Rect2:
-	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+## 이름표 글자 크기(지도 좌표). 화면에서는 늘 17픽셀쯤이고, 아주 크게 확대하면 22픽셀까지 커진다.
+func label_size(z: float) -> float:
+	return minf(17.0 * clampf(sqrt(z / 4.0), 1.0, 1.3) / z, 16.0)
+
+
+func _plate_rect(center: Vector2, text: String, size: float, f: Font) -> Rect2:
+	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX).x * size / LABEL_PX
 	return Rect2(center.x - tw / 2 - size * 0.35, center.y - size * 0.95, tw + size * 0.7, size * 1.25)
 
 
-func _plate(r: Rect2, text: String, size: int, col: Color, f: Font, bg: Color) -> void:
+func _plate(r: Rect2, text: String, size: float, col: Color, f: Font, bg: Color) -> void:
 	draw_rect(r, bg)
-	draw_rect(Rect2(r.position.x, r.end.y - 1.0, r.size.x, 1.0), Color(GOLD, 0.35))
-	draw_string(f, Vector2(r.position.x + size * 0.35, r.position.y + size * 0.95), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+	draw_rect(Rect2(r.position.x, r.end.y - size * 0.07, r.size.x, size * 0.07), Color(GOLD, 0.35))
+	_text(Vector2(r.position.x + size * 0.35, r.position.y + size * 0.95), text, size, col, f)
+
+
+## 글꼴 크기는 정수만 되므로, 큰 글자를 줄여 그려서 어느 배율에서든 알맞은 크기를 낸다.
+func _text(at: Vector2, text: String, size: float, col: Color, f: Font) -> void:
+	draw_set_transform(at, 0.0, Vector2.ONE * (size / LABEL_PX))
+	draw_string(f, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX, col)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _spaced(center: Vector2, text: String, size: int, col: Color) -> void:
@@ -592,9 +601,9 @@ func _spaced(center: Vector2, text: String, size: int, col: Color) -> void:
 		x += serif.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + gap
 
 
-func _dotted(a: Vector2, b: Vector2, col: Color, r: float) -> void:
+func _dotted(a: Vector2, b: Vector2, col: Color, r: float, gap: float) -> void:
 	var d = a.distance_to(b)
-	var n = int(d / 6.0)
+	var n = int(d / gap)
 	for i in range(1, n):
 		draw_circle(a.lerp(b, i / float(n)), r, col)
 
@@ -676,18 +685,98 @@ func _unhandled_input(event: InputEvent) -> void:
 			_moved = true
 		if _moved:
 			camera.position -= event.relative / camera.zoom
+			_keep_inside()
 	elif event is InputEventMagnifyGesture:
 		zoom_by(event.factor)
 	elif event is InputEventPanGesture:
 		camera.position += event.delta * 8 / camera.zoom
+		_keep_inside()
 
 
 func zoom_by(f: float) -> void:
-	var z = clampf(camera.zoom.x * f, 0.6, 6.0)
+	set_zoom(clampf(camera.zoom.x * f, ZOOM_MIN, ZOOM_MAX))
+
+
+## 배율을 바꾼다. 패널에 가리지 않은 부분의 한가운데는 그 자리에 둔다.
+func set_zoom(z: float) -> void:
+	var mid: Vector2 = view_rect().get_center()
 	camera.zoom = Vector2(z, z)
+	move_to(mid)
 	queue_redraw()
+
+
+## 게임을 시작할 때의 배율. 시대마다 지도 좌표의 크기가 달라서, 어느 시대든 실제 거리로 같은 축척이 되게 맞춘다.
+func home_zoom() -> float:
+	return HOME_SCALE / float(GameData.map["projection"]["sx"])
+
+
+func bounds() -> Rect2:
+	return _bounds
+
+
+func land_texture() -> Texture2D:
+	return _land_vp.get_texture() if _land_vp else null
+
+
+func territory_texture() -> Texture2D:
+	return _terr_vp.get_texture() if _terr_vp else null
+
+
+## 위쪽 바와 오른쪽 패널에 가리지 않고 보이는 부분 (지도 좌표)
+func view_rect() -> Rect2:
+	var full: Vector2 = get_viewport_rect().size
+	var seen := Rect2(0, cover_top, full.x - cover_right, full.y - cover_top)
+	return Rect2(camera.position + (seen.position - full / 2.0) / camera.zoom, seen.size / camera.zoom)
+
+
+## world가 보이는 부분의 한가운데에 오게 옮긴다.
+func move_to(world: Vector2) -> void:
+	camera.position += world - view_rect().get_center()
+	_keep_inside()
+
+
+## 끌다가 지도 밖으로 나가 버리지 않게, 보이는 부분의 한가운데를 지도 안에 둔다.
+func _keep_inside() -> void:
+	var mid: Vector2 = view_rect().get_center()
+	camera.position += mid.clamp(_bounds.position, _bounds.end) - mid
+
+
+## 지금 해. 명소는 세워진 뒤에만 보인다
+func year() -> int:
+	return Game.year() if not Game.cities.is_empty() else int(GameData.era["start_year"])
+
+
+## 성 기호의 크기가 달라지는 때를 알리는 값 (도읍이 옮겨지면 명소 자리를 다시 잡는다)
+func mark_sig() -> String:
+	return ",".join(Game.facs.values().map(func(f): return f["cap"]))
+
+
+## 성 그림과 이름표가 차지하는 자리. 명소가 이 자리를 비켜 간다
+func city_boxes(z: float) -> Array:
+	var out: Array = []
+	var fs := label_size(z)
+	for id in Game.cities:
+		var s := _city_size(id, 1.0 / sqrt(z))
+		var w := maxf(s * ART_W * 1.25, fs * 3.4)
+		out.append(Rect2(GameData.city_pos[id] - Vector2(w / 2.0, s * 2.0 + fs * 1.3), Vector2(w, s * 3.1 + fs * 2.6)))
+	return out
+
+
+## 미니맵에 찍을 점: [지도 좌표, 색, 반지름]. 우리 도읍과 지금 고른 성, 명령할 수 있는 성.
+func mini_marks() -> Array:
+	var out: Array = []
+	if Game.facs.has(Game.player):
+		var cap: String = Game.facs[Game.player]["cap"]
+		if GameData.city_pos.has(cap):
+			out.append([GameData.city_pos[cap], GOLD, 3.5])
+	# 출진·이동할 곳은 화면 밖에 있을 때가 많으므로 미니맵에도 보인다
+	for id in targets:
+		out.append([GameData.city_pos[id], Color("ff7a4d"), 2.5])
+	if GameData.city_pos.has(selected):
+		out.append([GameData.city_pos[selected], Color.WHITE, 2.5])
+	return out
 
 
 func focus(id: String) -> void:
 	if GameData.city_pos.has(id):
-		camera.position = GameData.city_pos[id]
+		move_to(GameData.city_pos[id])

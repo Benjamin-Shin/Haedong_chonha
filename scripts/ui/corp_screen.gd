@@ -131,6 +131,7 @@ func _ready() -> void:
 	host.move_child(map, 0)
 	map.corp = c
 	map.setup(host.camera)
+	map.cover_right = PANEL_W
 	map.city_clicked.connect(_on_city)
 	map.empty_clicked.connect(func(): _select(""))
 	_center()
@@ -142,12 +143,8 @@ func _ready() -> void:
 
 
 func _center() -> void:
-	# 가상 역사에서는 요동과 부여까지 한눈에 보이게 물러난다
-	var z := 1.28 if c.variant == "" else 0.64
-	var mid: Vector2 = GameData.project(127.75, 35.95) if c.variant == "" else GameData.project(126.0, 38.6)
-	host.camera.zoom = Vector2(z, z)
-	host.camera.position = mid + Vector2(PANEL_W / 2.0 / z, -20 if c.variant == "" else -36)
-	map.queue_redraw()
+	map.set_zoom(map.home_zoom())
+	map.focus(c.firm()["home"])
 
 
 func _build() -> void:
@@ -174,10 +171,11 @@ func _build() -> void:
 	for b in [["재계", _on_rivals, "rivals", "경쟁 기업의 순위를 보고, 사업이나 매물을 사들인다"], ["시장", _on_market, "market", "업종마다 시장 크기와 기업들의 몫을 본다"],
 			["재무", _on_money, "money", "빚, 연구비, 임금, 주식을 정한다"], ["가문", _on_family, "house", "후계자, 혼인, 경영 수업, 물려주기"],
 			["정·관계", _on_gov, "gov", "인가, 정책금융, 영향력, 유착을 다룬다"], ["연표", _on_chronicle, "chronicle", "지금까지 있었던 일"],
-			["저장", _on_save, "save", "계절을 넘길 때마다 저절로 저장된다"], ["도움말", _on_help, "book", "게임 방법과 숫자의 뜻 (F1)"]]:
+			["도움말", _on_help, "book", "게임 방법과 숫자의 뜻 (F1)"], ["메뉴", _on_menu, "", GameMenu.TIP]]:
 		var tb2 := _button(b[0], b[1], Vector2(66, 42), b[2])
 		tb2.tooltip_text = b[3]
-		spots[{"house": "family", "book": "help"}.get(b[2], b[2])] = tb2
+		if b[2] != "":
+			spots[{"house": "family", "book": "help"}.get(b[2], b[2])] = tb2
 		bar.add_child(tb2)
 	year_btn = _button("한 해", _on_end.bind(4), Vector2(66, 42), "year")
 	year_btn.tooltip_text = "네 계절을 이어서 넘깁니다. 답할 일이나 사건이 생기면 멈춥니다."
@@ -227,7 +225,7 @@ func _build() -> void:
 	zb.offset_left = 156   # 나침반 오른쪽
 	zb.offset_top = -66
 	zb.offset_bottom = -18
-	for z in [["+", func(): map.zoom_by(1.3)], ["−", func(): map.zoom_by(1 / 1.3)], ["⌂", _center], ["♪", host._on_sound], ["처음으로", _on_leave]]:
+	for z in [["+", func(): map.zoom_by(1.3)], ["−", func(): map.zoom_by(1 / 1.3)], ["⌂", _center], ["♪", host._on_sound]]:
 		var b := _button(z[0], z[1], Vector2(48, 46))
 		if z[0] == "♪" and Art.icon("sound") != null:
 			b.text = ""
@@ -235,6 +233,7 @@ func _build() -> void:
 			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		zb.add_child(b)
 	add_child(zb)
+	add_child(Minimap.new(map))
 
 
 func _label(t: String, fs: int, col: Color, big: bool = false) -> Label:
@@ -658,17 +657,32 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
 		get_viewport().set_input_as_handled()
 		_on_help()
+	elif event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_on_menu()
 
-func _on_save() -> void:
-	if not busy:
-		_done({"ok": true, "msg": "저장했다."} if c.save_game() else {"ok": false, "msg": "저장하지 못했다."})
-
-func _on_leave() -> void:
-	if busy:
+func _on_menu() -> void:
+	if busy or not GameMenu.can_open(host):
 		return
-	if await host._choose("처음으로", "저장하고 시작 화면으로 돌아갑니다.", ["돌아간다", "계속한다"]) == 0:
-		c.save_game()
+	if await GameMenu.open(host, _save, _option_rows):
 		close()
+
+func _save() -> bool:
+	var ok := c.save_game()
+	_done({"ok": ok, "msg": "저장했다." if ok else "저장하지 못했다."})
+	return ok
+
+func _option_rows() -> Array:
+	var cb := CheckBox.new()
+	var write := func(on: bool): cb.text = "길잡이 보기" + (" · 켬" if on else " · 끔")
+	cb.button_pressed = not guide.state["off"]
+	write.call(cb.button_pressed)
+	cb.tooltip_text = "할 일을 알려 주는 지도 왼쪽 위의 창"
+	cb.toggled.connect(func(on):
+		write.call(on)
+		guide.state["off"] = not on
+		guide.update())
+	return [cb]
 
 func close() -> void:
 	map.queue_free()
@@ -754,7 +768,7 @@ func _on_end(n: int) -> void:
 	Sfx.play("turn")
 	for i in n:
 		c.end_turn()
-		if c.over != "" or not c.prompts.is_empty() or not c.stories.is_empty() or c.firm()["distress"] > 0:
+		if c.over != "" or not c.prompts.is_empty() or not c.stories.is_empty() or not c.births.is_empty() or c.firm()["distress"] > 0:
 			break
 	refresh()
 	busy = false
@@ -766,10 +780,13 @@ func _after() -> void:
 	if busy:
 		return
 	busy = true
-	while not c.stories.is_empty() or not c.prompts.is_empty():
+	while not c.stories.is_empty() or not c.births.is_empty() or not c.prompts.is_empty():
 		if not c.stories.is_empty():
 			var st: Dictionary = c.stories.pop_front()
 			await host._story_dialog({"id": st["id"], "title": st["title"], "date": st["date"], "lines": st["lines"].map(func(l): return {"who": "narr", "name": "", "text": Corp.josa(l)}), "bg": st.get("bg", "")})
+			continue
+		if not c.births.is_empty():
+			await _show_births()
 			continue
 		var p: Dictionary = c.prompts[0]
 		Sfx.play("fork")
@@ -786,6 +803,23 @@ func _after() -> void:
 	refresh()
 	if c.over != "":
 		await _finish()
+
+## 우리 가문에 아이가 태어났다. 현대의 사람은 모두 가상이라 늘 이름을 짓는다.
+func _show_births() -> void:
+	var bs: Array = c.births.duplicate()
+	c.births.clear()
+	var sur: String = c.firm()["surname"]
+	var taken := func(n: String): return c.people.values().any(func(x): return x["name"] == n and not bs.any(func(b): return b["id"] == x["id"]))
+	var rows: Array = bs.map(func(b):
+		var k := c.person(b["id"])
+		var p := c.person(b["parent"])
+		return {"who": p["name"], "portrait": portrait(p), "name": k["name"], "note": "커서 가문의 일을 맡습니다.", "taken": taken,
+			"line": "%s, %s 부부가 %s을 얻었습니다." % [p["name"], p["spouse"], "딸" if k["sex"] == "f" else "아들"],
+			"parts": Naming.parts(k["name"], sur), "suggest": func(): return sur + c._given(k["sex"])})
+	var names: Array = await BirthDialog.ask(host, c.date_str(), rows, "corp_birth")
+	for i in bs.size():
+		c.name_child(bs[i], names[i])
+	refresh()
 
 func _finish() -> void:
 	var r := c.result()
