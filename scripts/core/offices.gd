@@ -117,17 +117,8 @@ static func label(game, g: Dictionary) -> String:
 	return post(game, g) + (" · " + gr if gr != "" else "")
 
 
-## "사벌을(를)", "거칠부이(가)", "도읍(으)로" 같은 글에서 앞말의 받침에 맞는 조사를 고른다
 static func josa(text: String) -> String:
-	for p in [["을(를)", "을", "를"], ["은(는)", "은", "는"], ["이(가)", "이", "가"], ["(으)로", "으로", "로"], ["과(와)", "과", "와"]]:
-		var i := text.find(p[0])
-		while i > 0:
-			var code := text.unicode_at(i - 1)
-			var fin := (code - 0xAC00) % 28 if code >= 0xAC00 and code <= 0xD7A3 else 0
-			var closed: bool = fin > 0 and not (p[0] == "(으)로" and fin == 8)
-			text = text.substr(0, i) + (p[1] if closed else p[2]) + text.substr(i + p[0].length())
-			i = text.find(p[0], i)
-	return text
+	return Josa.fix(text)
 
 
 ## 관직표 화면의 글 (BBCode)

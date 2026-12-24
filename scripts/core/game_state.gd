@@ -26,6 +26,8 @@ var ally: Dictionary = {}
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
 var chron: Array = []
+var trail: Array = []             # 판도와 이끄는 사람의 자취 {y, p: 플레이어의 나라, h: 이끄는 사람, n: {나라: 성 수}}. 엔딩의 돌아보기에 쓴다 (epilogue.gd)
+var trail_who: Dictionary = {}    # 자취에 나온 나라 -> [이름, 색]
 var over = false
 var unified = ""
 var dip_used = false
@@ -84,9 +86,11 @@ func _reset() -> void:
 	dip_used = false
 	meet_ap = Bonds.MEET_AP
 	recall = {}; plot = {}
+	trail.clear(); trail_who.clear()
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
 	births.clear()
+	guide = {}
 	steward_keep = Steward.KEEP; steward_news.clear()
 	posting = {}; posting_why.clear()
 	crowns.clear(); crown_why.clear()
@@ -146,6 +150,7 @@ func _begin() -> void:
 	if mode != "nation":
 		add_chron("시작: %s." % mode_label(), "turn")
 	Party.setup(self)
+	Epilogue.mark(self)
 	story("intro")
 	if GameData.variant != "":
 		story("intro_variant")
@@ -305,16 +310,19 @@ func neighbors(cid: String) -> Array:
 	return GameData.adj[cid].map(func(id): return cities[id])
 
 func add_log(text: String, kind: String = "") -> void:
+	text = Josa.fix(text)
 	log_lines.append({"d": date_str(), "t": text, "k": kind})
 	if log_lines.size() > 200:
 		log_lines.pop_front()
 	log_added.emit(text, kind)
 
 func add_chron(text: String, kind: String = "") -> void:
-	var e := {"d": date_str(), "t": text, "k": kind}
+	var e := {"d": date_str(), "t": Josa.fix(text), "k": kind}
 	var bg: String = GameData.background_of(now_event)
 	if bg != "":
 		e["bg"] = bg   # 연표에서 역사 배경 창을 연다
+	if Epilogue.ours(self, text):
+		e["me"] = true
 	chron.append(e)
 
 
@@ -449,7 +457,7 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	facs[af]["food"] = maxi(0, facs[af]["food"] - roundi(n / 20.0))
 	if at_peace(af, df):
 		fired["peace_broken|" + key(af, df)] = true
-		add_chron("%s, %s와 오랜 평화를 깨다." % [fname(af), fname(df)], "fork")
+		add_chron("%s, %s과(와) 오랜 평화를 깨다." % [fname(af), fname(df)], "fork")
 	if lord_of(af) == df:
 		_end_vassal(af, "%s, %s에 반기를 들다." % [fname(af), fname(df)])
 	elif lord_of(df) == af:
@@ -458,8 +466,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 			set_rel(af, v, get_rel(af, v) - 25)
 	if allied(af, df):
 		ally.erase(key(af, df))
-		add_log("%s가 %s와의 동맹을 깨뜨렸다!" % [fname(af), fname(df)], "bad")
-		add_chron("%s, %s와의 동맹을 깨다." % [fname(af), fname(df)], "fork")
+		add_log("%s이(가) %s과(와)의 동맹을 깨뜨렸다!" % [fname(af), fname(df)], "bad")
+		add_chron("%s, %s과(와)의 동맹을 깨다." % [fname(af), fname(df)], "fork")
 	set_rel(af, df, get_rel(af, df) - 20)
 	var A = {"g": gid, "tr": n, "train": src["train"], "tactic": tactic}
 	var own: int = tgt["tr"]
@@ -495,9 +503,9 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		if g2 != "":
 			people[g2]["c"] = tgt["id"]
 			Posting.note(self, g2, "%s을(를) 함락하고 군사와 함께 그 성에 들어갔다." % tgt["name"])
-		add_log("%s가 %s의 %s을(를) 점령했다." % [fname(af), fname(df), tgt["name"]], "good" if af == player else ("bad" if df == player else ""))
+		add_log("%s이(가) %s의 %s을(를) 점령했다." % [fname(af), fname(df), tgt["name"]], "good" if af == player else ("bad" if df == player else ""))
 		if af == player or df == player or was_cap:
-			add_chron("%s, %s의 %s%s을 함락하다." % [fname(af), fname(df), tgt["name"], "(도읍)" if was_cap else ""], "")
+			add_chron("%s, %s의 %s%s을(를) 함락하다." % [fname(af), fname(df), tgt["name"], "(도읍)" if was_cap else ""], "")
 		res["captives"] = _take_captives(tgt, af, df)
 		capital(df)
 		check_dead(df, af)
@@ -734,6 +742,7 @@ var recall_t = 0                             # 마지막 부름이 있었던 계
 var posting: Dictionary = {}                 # 마지막으로 알린 주인공의 자리 (posting.gd)
 var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까닭
 var steward_keep := Steward.KEEP             # 성을 맡은 성주들이 건드리지 않고 나라 창고에 남겨 둘 금 (steward.gd)
+var guide: Dictionary = {}                    # 길잡이가 어디까지 왔는지 (scripts/ui/era_guide.gd)
 var steward_news: Array = []                 # 왕이 머물게 되어 플레이어에게 돌아온 성: 아직 창으로 알리지 않은 글
 var births: Array = []                       # 이번 계절에 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}
 var crowns: Dictionary = {}                  # 마지막으로 알린 나라마다의 군주 (crown.gd)
@@ -1214,6 +1223,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	lead = clan
 	hero = hero_id
 	start_t = year()
+	trail.clear(); trail_who.clear()
 	recall = {}
 	recall_t = t
 	plot = {}
@@ -1230,6 +1240,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	Party.setup(self)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
+	Epilogue.mark(self)
 	Posting.seen(self)
 	Crown.seen(self)
 	changed.emit()
@@ -1389,7 +1400,7 @@ func check_dead(f: String, by: String = "") -> void:
 	for k in ally.keys():
 		if f in k.split("|"):
 			ally.erase(k)
-	add_log("%s가 멸망했다." % fname(f), "bad")
+	add_log("%s이(가) 멸망했다." % fname(f), "bad")
 	add_chron("%s 멸망." % fname(f), "fork")
 	if f == player:
 		if skipping:
@@ -1420,7 +1431,7 @@ func diplomacy(f: String, action: String) -> String:
 		return "이번 계절에는 이미 외교를 했다."
 	for ph in phases:
 		if ph["target"] == player and ph["attacker"] == f:
-			return "%s 중에는 %s와 외교를 할 수 없다." % [ph["name"], fname(f)]
+			return "%s 중에는 %s과(와) 외교를 할 수 없다." % [ph["name"], fname(f)]
 	meet(facs[f]["ruler"], "외교로 마주한 군주")
 	var me = player
 	var F: Dictionary = facs[me]
@@ -1438,15 +1449,15 @@ func diplomacy(f: String, action: String) -> String:
 			var p = clampf((get_rel(me, f) - 30) * 1.6 + cha / 5.0, 0, 95)
 			if randf() * 100 < p:
 				ally[key(me, f)] = true
-				msg = "%s와 동맹을 맺었다!" % fname(f)
-				add_chron("%s, %s와 동맹을 맺다." % [fname(me), fname(f)])
+				msg = "%s과(와) 동맹을 맺었다!" % fname(f)
+				add_chron("%s, %s과(와) 동맹을 맺다." % [fname(me), fname(f)])
 			else:
 				set_rel(me, f, get_rel(me, f) - 3)
-				msg = "%s가 동맹 제안을 거절했다. (성공률 %d%%)" % [fname(f), roundi(p)]
+				msg = "%s이(가) 동맹 제안을 거절했다. (성공률 %d%%)" % [fname(f), roundi(p)]
 		"break":
 			ally.erase(key(me, f))
 			set_rel(me, f, get_rel(me, f) - 30)
-			msg = "%s와의 동맹을 파기했다." % fname(f)
+			msg = "%s과(와)의 동맹을 파기했다." % fname(f)
 			add_chron(msg, "fork")
 		"vassal":
 			var p := vassal_chance(me, f)
@@ -1493,12 +1504,12 @@ func diplomacy(f: String, action: String) -> String:
 					g["f"] = me; g["loy"] = 60
 				facs[f]["alive"] = false
 				facs[f]["ruler"] = ""
-				msg = "%s가 항복해 우리 땅이 되었다!" % fname(f)
+				msg = "%s이(가) 항복해 우리 땅이 되었다!" % fname(f)
 				add_chron("%s, %s에 항복하다." % [fname(f), fname(me)], "turn")
 				check_unify()
 			else:
 				set_rel(me, f, get_rel(me, f) - 10)
-				msg = "%s가 항복 권고를 거절했다. (성공률 %d%%)" % [fname(f), roundi(p)]
+				msg = "%s이(가) 항복 권고를 거절했다. (성공률 %d%%)" % [fname(f), roundi(p)]
 	dip_used = true
 	add_log(msg, "info")
 	changed.emit()
@@ -1618,7 +1629,9 @@ func end_turn() -> void:
 		Scheme.season(self)
 		best_prestige = maxi(best_prestige, prestige(lead))
 		sync_fief()
-	if era_end == "" and year() >= int(GameData.era["end_year"]):
+	Epilogue.mark(self)
+	# 통일한 뒤 이 시대를 계속했으면 마지막 해에 다시 묻는다. 통일을 아직 알리지 않았으면 그것이 먼저다
+	if (era_end == "" or (era_end == "unified" and fired.has("_era_prompt_unified"))) and year() >= int(GameData.era["end_year"]):
 		era_end = "year"
 		add_chron("%s이(가) 저물다." % GameData.era["name"], "turn")
 	if randf() < 0.12:
@@ -1659,7 +1672,7 @@ func _pay_salaries() -> void:
 				pt[1]["gold"] -= pt[0]
 				g["gold"] += pt[0]
 			elif g["id"] == hero:
-				add_log("%s가 비어 녹봉을 받지 못했다." % pt[2], "bad")
+				add_log("%s이(가) 비어 녹봉을 받지 못했다." % pt[2], "bad")
 
 # ───────────── 성주의 성 창고와 상납 ─────────────
 ## 가문 모드에서 주인공이 (왕이 아닌) 성주로 다스리는 성은 나라 창고와 따로 성 창고(store)를 가진다.
@@ -1832,10 +1845,10 @@ func _drift_relations() -> void:
 			var ai_pair = a != player and b != player
 			if ai_pair and allied(a, b) and r < 15 and randf() < 0.3:
 				ally.erase(key(a, b))
-				add_log("%s와 %s의 동맹이 끊어졌다." % [fname(a), fname(b)])
+				add_log("%s과(와) %s의 동맹이 끊어졌다." % [fname(a), fname(b)])
 			elif ai_pair and not bonded(a, b) and r >= 65 and randf() < 0.2:
 				ally[key(a, b)] = true
-				add_log("%s와 %s가 동맹을 맺었다." % [fname(a), fname(b)], "info")
+				add_log("%s과(와) %s이(가) 동맹을 맺었다." % [fname(a), fname(b)], "info")
 
 func _yearly() -> void:
 	var y = year()
@@ -2027,6 +2040,7 @@ func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	pending_choices.erase(fk)
 	var opt = fk["history"] if option_index == 0 else fk["alts"][option_index - 1]
 	_apply_fork(fk, opt, option_index == 0)
+	chron[-1]["pick"] = true
 	# 주인공이 이 갈림길에서 죽었으면 바로 뒤를 잇는다 (예: 관산성의 성왕)
 	if mode != "nation" and people.has(hero) and people[hero]["st"] == "dead":
 		follow_line()
@@ -2292,7 +2306,7 @@ func spawn_faction(ev: Dictionary) -> void:
 			base = c
 			break
 	if base == null:
-		add_chron("%s를 세울 땅이 없어 일어나지 못했다." % fname(f), "fork")
+		add_chron("%s을(를) 세울 땅이 없어 일어나지 못했다." % fname(f), "fork")
 		return
 	var old: String = base["f"]
 	base["f"] = f
@@ -2343,7 +2357,7 @@ func spawn_faction(ev: Dictionary) -> void:
 	if ab.has("from") and facs.has(ab["from"]):
 		capital(ab["from"])
 		check_dead(ab["from"], f)
-	add_log("%s 이(가) %s에서 일어났다." % [fname(f), base["name"]], "info")
+	add_log("%s이(가) %s에서 일어났다." % [fname(f), base["name"]], "info")
 	add_chron(ev["chron"] + " (%s)" % base["name"], "turn")
 	if ev.has("script"):
 		story(ev["script"])
@@ -2478,7 +2492,7 @@ func advance_era() -> bool:
 	if not can_advance():
 		return false
 	var prev = {"era": GameData.era["name"], "year": year(), "facs": facs.duplicate(true), "cities": cities.duplicate(true),
-		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "lords": lords.duplicate(true), "chron": chron.duplicate(),
+		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = GameData.clans.values().filter(func(c): return c.get("custom", false))
@@ -2489,8 +2503,10 @@ func advance_era() -> bool:
 	era_id = GameData.era_id
 	start_year = maxi(int(GameData.era["start_year"]), int(prev["year"]))
 	var was := posting
+	var told := guide
 	_reset()
 	posting = was
+	guide = told
 	recall = {}
 	recall_t = 0
 	plot = {}
@@ -2503,6 +2519,7 @@ func advance_era() -> bool:
 	_populate()
 	_carry_over(prev, fmap)
 	chron = prev["chron"]
+	trail = prev["trail"]; trail_who = prev["trail_who"]
 	add_chron("── %s, %d년 ──" % [GameData.era["name"], start_year], "turn")
 	add_log("%s이(가) 열렸다. %s의 이야기가 이어진다." % [GameData.era["name"], fname(player)], "good")
 	fired["_carried"] = true
@@ -2678,7 +2695,7 @@ func start_invasion(ev: Dictionary) -> void:
 		"max": int(ev["army"]), "gen": gen, "waves": int(ev["waves"]), "attr": float(ev["attrition"]),
 		"train": int(ev["train"]), "took": [], "took_ids": [], "withdraw": ev.get("withdraw", false), "script": sc})
 	story(sc + "_start")
-	add_chron("%s이 시작되다. 원정군 %d명." % [ev["name"], int(ev["army"])], "turn")
+	add_chron("%s이(가) 시작되다. 원정군 %d명." % [ev["name"], int(ev["army"])], "turn")
 	add_log("%s! 원정군 %d명이 국경에 나타났다." % [ev["name"], int(ev["army"])], "bad" if d == player else "info")
 
 ## 원정군이 칠 수 있는 성: 공격 세력의 성과 맞닿은 대상 세력의 성.
@@ -2716,8 +2733,8 @@ func _run_phases() -> void:
 			ph["army"] = roundi(res["at"] * 0.7)
 			ph["took"].append(tgt["name"])
 			ph.get("took_ids", []).append(tgt["id"])
-			add_log("%s이 %s을(를) 함락했다." % [ph["name"], tgt["name"]], "bad" if d == player else "")
-			add_chron("%s, %s의 %s%s을 함락하다." % [fname(a), fname(d), tgt["name"], "(도읍)" if was_cap else ""])
+			add_log("%s이(가) %s을(를) 함락했다." % [ph["name"], tgt["name"]], "bad" if d == player else "")
+			add_chron("%s, %s의 %s%s을(를) 함락하다." % [fname(a), fname(d), tgt["name"], "(도읍)" if was_cap else ""])
 			_take_captives(tgt, a, d)
 			capital(d)
 			check_dead(d, a)
@@ -2764,9 +2781,9 @@ func _end_phase(ph: Dictionary) -> void:
 			c["loy"] = mini(100, c["loy"] + 10)
 		for c in cities_of(a):
 			c["loy"] = maxi(0, c["loy"] - 10)
-		add_chron("%s이 실패로 끝나다." % ph["name"], "turn")
+		add_chron("%s이(가) 실패로 끝나다." % ph["name"], "turn")
 	else:
-		add_chron("%s이 끝나다. %s을(를) 빼앗기다." % [ph["name"], ", ".join(took)], "turn")
+		add_chron("%s이(가) 끝나다. %s을(를) 빼앗기다." % [ph["name"], ", ".join(took)], "turn")
 	story(ph["script"] + "_end", {"outcome": outcome, "took": ", ".join(took) if not took.is_empty() else "성"})
 	# 다물: 원정을 버텨 낸 나라가 옛 땅 되찾기를 깃발로 삼는다 (era.json rules.dammul)
 	var dm: Dictionary = GameData.rule("dammul")
@@ -2894,7 +2911,7 @@ func fill_text(text: String, ctx: Dictionary) -> String:
 			"owner": val = fname(cities[arg]["f"])
 			_: val = str(ctx.get(k, m.get_string()))
 		out = out.replace(m.get_string(), val)
-	return out
+	return Josa.fix(out)
 
 func portrait(gid: String) -> String:
 	var g: Dictionary = people[gid]
@@ -3046,7 +3063,7 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
+		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3078,6 +3095,7 @@ func load_game() -> bool:
 	start_year = int(data.get("start_year", GameData.era["start_year"]))
 	t = int(data["t"]); player = data["player"]; facs = data["facs"]; cities = data["cities"]
 	people = data["people"]; rel = data["rel"]; ally = data["ally"]; lords = data.get("lords", {}); log_lines = data["log"]
+	trail = data.get("trail", []); trail_who = data.get("trail_who", {})
 	chron = data["chron"]; over = data["over"]; unified = data["unified"]; fired = data["fired"]
 	outcomes = data.get("outcomes", {}); phases = data.get("phases", [])
 	facts = data.get("facts", {}); fixity = data.get("fixity", "silrok")
@@ -3086,6 +3104,10 @@ func load_game() -> bool:
 	for ph in phases:
 		for k in ["army", "max", "waves", "train"]:
 			ph[k] = int(ph[k])
+	guide = data.get("guide", {})
+	for k in ["step", "t0"]:
+		if guide.has(k):
+			guide[k] = int(guide[k])
 	stories.clear()
 	births.clear()
 	_add_new_cities()
