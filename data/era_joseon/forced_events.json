@@ -581,7 +581,8 @@
      "faction": "minran"
     }
    ],
-   "chron": "이인좌가 청주성을 차지하고 난을 일으키다."
+   "chron": "이인좌가 청주성을 차지하고 난을 일으키다.",
+   "script": "lee_injwa_1728"
   },
   {
    "id": "lee_injwa_1728s",
@@ -811,6 +812,347 @@
    "chron": "고종이 환구단에서 황제에 오르고 나라 이름을 대한제국이라 하다.",
    "keep_dynasty": true,
    "script": "korean_empire_1897"
+  },
+  {
+   "id": "honil_1402",
+   "year": 1402,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "honil"
+    }
+   ],
+   "chron": "김사형·이무·이회가 혼일강리역대국도지도를 만들다.",
+   "script": "honil_1402"
+  },
+  {
+   "id": "gyeongguk_1485",
+   "year": 1485,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "joseon",
+     "add": 4
+    }
+   ],
+   "chron": "경국대전을 마지막으로 고쳐 온 나라에 시행하다.",
+   "script": "gyeongguk_1485"
+  },
+  {
+   "id": "sampo_1510",
+   "year": 1510,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon",
+     "wa"
+    ]
+   },
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "joseon",
+     "cities": [
+      "geumgwan",
+      "gimhae"
+     ],
+     "loyalty": -8,
+     "pop": 0.95
+    },
+    {
+     "type": "relation",
+     "a": "joseon",
+     "b": "wa",
+     "add": -15
+    }
+   ],
+   "chron": "삼포왜란. 제포와 부산포에 살던 일본인이 대마도의 군사와 함께 일어나다.",
+   "script": "sampo_1510"
+  },
+  {
+   "id": "baegundong_1543",
+   "year": 1543,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "baegundong"
+    }
+   ],
+   "chron": "풍기군수 주세붕이 안향의 고향에 백운동서원을 세우다.",
+   "script": "baegundong_1543"
+  },
+  {
+   "id": "kkeokjeong_1559",
+   "year": 1559,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ],
+    "person_in": {
+     "js63": "joseon"
+    }
+   },
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "joseon",
+     "cities": [
+      "haeju",
+      "hwangju"
+     ],
+     "loyalty": -10
+    }
+   ],
+   "chron": "임꺽정의 무리가 황해도를 휩쓸다.",
+   "script": "kkeokjeong_1559"
+  },
+  {
+   "id": "gyeongsin_1671",
+   "year": 1671,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "joseon",
+     "pop": 0.92,
+     "food": 0.6,
+     "loyalty": -10
+    }
+   ],
+   "chron": "경신대기근. 이태 동안 흉년과 역병이 겹쳐 백만에 가까운 사람이 죽다.",
+   "script": "gyeongsin_1671"
+  },
+  {
+   "id": "sangpyeong_1678",
+   "year": 1678,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "gold",
+     "faction": "joseon",
+     "add": 500
+    }
+   ],
+   "chron": "조선이 상평통보를 만들어 온 나라에 쓰게 하다.",
+   "script": "sangpyeong_1678"
+  },
+  {
+   "id": "anyongbok_1696",
+   "year": 1696,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ],
+    "person_in": {
+     "js86": "joseon"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "anyongbok"
+    }
+   ],
+   "chron": "안용복이 울릉도에서 일본 어부를 꾸짖고 백기주까지 쫓아가다.",
+   "script": "anyongbok_1696"
+  },
+  {
+   "id": "jeonggye_1712",
+   "year": 1712,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon",
+     "jurchen"
+    ],
+    "dead": [
+     "ming"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "jeonggye"
+    }
+   ],
+   "chron": "청의 목극등이 백두산에 올라 정계비를 세우다.",
+   "script": "jeonggye_1712"
+  },
+  {
+   "id": "gyunyeok_1750",
+   "year": 1750,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "joseon",
+     "add": 6
+    },
+    {
+     "type": "gold",
+     "faction": "joseon",
+     "add": -300
+    }
+   ],
+   "chron": "영조가 백성의 군포를 두 필에서 한 필로 줄이다(균역법).",
+   "script": "gyunyeok_1750"
+  },
+  {
+   "id": "gyujanggak_1776",
+   "year": 1776,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ],
+    "ruler_is": {
+     "joseon": "js24"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "gyujanggak"
+    }
+   ],
+   "chron": "정조가 창덕궁 후원에 규장각을 세우다.",
+   "script": "gyujanggak_1776"
+  },
+  {
+   "id": "mokmin_1818",
+   "year": 1818,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ],
+    "person_in": {
+     "js90": "joseon"
+    }
+   },
+   "requires_facts": [
+    "jyy_exile"
+   ],
+   "effects": [
+    {
+     "type": "fact",
+     "name": "mokmin"
+    }
+   ],
+   "chron": "강진에서 열여덟 해를 보낸 정약용이 목민심서를 쓰고 풀려나다.",
+   "script": "mokmin_1818"
+  },
+  {
+   "id": "gihae_1839",
+   "year": 1839,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "joseon",
+     "add": -3
+    }
+   ],
+   "chron": "기해박해. 프랑스 신부 세 사람과 정하상 등 천주교인을 처형하다.",
+   "script": "gihae_1839"
+  },
+  {
+   "id": "nanjing_1842",
+   "year": 1842,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "jurchen"
+    ],
+    "dead": [
+     "ming"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "jurchen",
+     "add": -8
+    }
+   ],
+   "chron": "청이 아편전쟁에서 영국에 지고 난징조약을 맺다.",
+   "script": "nanjing_1842"
+  },
+  {
+   "id": "donghak_1860",
+   "year": 1860,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "joseon"
+    ],
+    "person_in": {
+     "js99": "joseon"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "donghak"
+    }
+   ],
+   "chron": "최제우가 경주 용담에서 동학을 열다.",
+   "script": "donghak_1860"
   }
  ]
 }
