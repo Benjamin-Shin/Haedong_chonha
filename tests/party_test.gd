@@ -95,9 +95,9 @@ func _run() -> void:
 	_check(P.leader_of(Game, pals[1]["id"]) == heir and P.leader_of(Game, heir) == heir, "후계자가 계파를 잇지 못했다")
 	Game.hero = heir
 
-	# 계파를 흩으면 모두 나온다
+	# 계파를 해산하면 모두 나온다
 	P.leave(Game)
-	_check(P.members(Game, heir).is_empty(), "흩은 계파에 사람이 남았다")
+	_check(P.members(Game, heir).is_empty(), "해산한 계파에 사람이 남았다")
 
 	# 우두머리가 왕이 되면 계파 사람은 공신이 된다
 	pals[1]["party"] = heir
