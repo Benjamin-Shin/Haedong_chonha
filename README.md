@@ -59,6 +59,8 @@ godot --headless --path . --script res://tests/era_guide_test.gd
 godot --headless --path . --script res://tests/future_test.gd -- 4
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
+# 엔딩: 모든 결말의 창, 돌아보기의 저장, 옛 저장
+godot --headless --path . --script res://tests/ending_test.gd
 # 조사: 굳은 조사("%s을")와 남은 표시("을(를)") 찾기 (docs/josa.md)
 godot --headless --path . --script res://tests/josa_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
@@ -79,6 +81,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
 | `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |
 | `scripts/core/talent.gd` | 재야의 유랑과 등용, 수소문, 성주의 인재 요청 |
+| `scripts/core/epilogue.gd`, `scripts/ui/ending_window.gd` | 엔딩 창과 이 판의 역사 돌아보기 (`docs/endings.md`) |
 | `scripts/core/campaign.gd` | 왕에게 올리는 출전 건의 |
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
