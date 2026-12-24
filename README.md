@@ -20,6 +20,7 @@
 - 직접 지휘하는 싸움(`docs/skirmish.md`): 플레이어가 공격하거나 공격받으면 칸 위에서 부대를 움직여 싸운다 (이동, 공격, 책략, 일기토, 성문, 구원군, 후퇴). 자동으로 처리할 수도 있고, 컴퓨터끼리는 늘 자동이다
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
+- ESC 메뉴: 저장, 옵션(소리와 게임 설정), 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
 
@@ -42,6 +43,8 @@ godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 godot --headless --path . --script res://tests/talent_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
 godot --headless --path . --script res://tests/train_test.gd
+# ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
+godot --headless --path . --script res://tests/game_menu_test.gd
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수

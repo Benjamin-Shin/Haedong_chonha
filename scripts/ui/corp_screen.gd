@@ -173,10 +173,11 @@ func _build() -> void:
 	for b in [["재계", _on_rivals, "rivals", "경쟁 기업의 순위를 보고, 사업이나 매물을 사들인다"], ["시장", _on_market, "market", "업종마다 시장 크기와 기업들의 몫을 본다"],
 			["재무", _on_money, "money", "빚, 연구비, 임금, 주식을 정한다"], ["가문", _on_family, "house", "후계자, 혼인, 경영 수업, 물려주기"],
 			["정·관계", _on_gov, "gov", "인가, 정책금융, 영향력, 유착을 다룬다"], ["연표", _on_chronicle, "chronicle", "지금까지 있었던 일"],
-			["저장", _on_save, "save", "계절을 넘길 때마다 저절로 저장된다"], ["도움말", _on_help, "book", "게임 방법과 숫자의 뜻 (F1)"]]:
+			["도움말", _on_help, "book", "게임 방법과 숫자의 뜻 (F1)"], ["메뉴", _on_menu, "", GameMenu.TIP]]:
 		var tb2 := _button(b[0], b[1], Vector2(66, 42), b[2])
 		tb2.tooltip_text = b[3]
-		spots[{"house": "family", "book": "help"}.get(b[2], b[2])] = tb2
+		if b[2] != "":
+			spots[{"house": "family", "book": "help"}.get(b[2], b[2])] = tb2
 		bar.add_child(tb2)
 	year_btn = _button("한 해", _on_end.bind(4), Vector2(66, 42), "year")
 	year_btn.tooltip_text = "네 계절을 이어서 넘깁니다. 답할 일이나 사건이 생기면 멈춥니다."
@@ -226,7 +227,7 @@ func _build() -> void:
 	zb.offset_left = 156   # 나침반 오른쪽
 	zb.offset_top = -66
 	zb.offset_bottom = -18
-	for z in [["+", func(): map.zoom_by(1.3)], ["−", func(): map.zoom_by(1 / 1.3)], ["⌂", _center], ["♪", host._on_sound], ["처음으로", _on_leave]]:
+	for z in [["+", func(): map.zoom_by(1.3)], ["−", func(): map.zoom_by(1 / 1.3)], ["⌂", _center], ["♪", host._on_sound]]:
 		var b := _button(z[0], z[1], Vector2(48, 46))
 		if z[0] == "♪" and Art.icon("sound") != null:
 			b.text = ""
@@ -652,17 +653,32 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
 		get_viewport().set_input_as_handled()
 		_on_help()
+	elif event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_on_menu()
 
-func _on_save() -> void:
-	if not busy:
-		_done({"ok": true, "msg": "저장했다."} if c.save_game() else {"ok": false, "msg": "저장하지 못했다."})
-
-func _on_leave() -> void:
-	if busy:
+func _on_menu() -> void:
+	if busy or not GameMenu.can_open(host):
 		return
-	if await host._choose("처음으로", "저장하고 시작 화면으로 돌아갑니다.", ["돌아간다", "계속한다"]) == 0:
-		c.save_game()
+	if await GameMenu.open(host, _save, _option_rows):
 		close()
+
+func _save() -> bool:
+	var ok := c.save_game()
+	_done({"ok": ok, "msg": "저장했다." if ok else "저장하지 못했다."})
+	return ok
+
+func _option_rows() -> Array:
+	var cb := CheckBox.new()
+	var write := func(on: bool): cb.text = "길잡이 보기" + (" · 켬" if on else " · 끔")
+	cb.button_pressed = not guide.state["off"]
+	write.call(cb.button_pressed)
+	cb.tooltip_text = "할 일을 알려 주는 지도 왼쪽 위의 창"
+	cb.toggled.connect(func(on):
+		write.call(on)
+		guide.state["off"] = not on
+		guide.update())
+	return [cb]
 
 func close() -> void:
 	map.queue_free()
