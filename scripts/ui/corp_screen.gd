@@ -745,7 +745,7 @@ func _on_end(n: int) -> void:
 	Sfx.play("turn")
 	for i in n:
 		c.end_turn()
-		if c.over != "" or not c.prompts.is_empty() or not c.stories.is_empty() or c.firm()["distress"] > 0:
+		if c.over != "" or not c.prompts.is_empty() or not c.stories.is_empty() or not c.births.is_empty() or c.firm()["distress"] > 0:
 			break
 	refresh()
 	busy = false
@@ -757,10 +757,13 @@ func _after() -> void:
 	if busy:
 		return
 	busy = true
-	while not c.stories.is_empty() or not c.prompts.is_empty():
+	while not c.stories.is_empty() or not c.births.is_empty() or not c.prompts.is_empty():
 		if not c.stories.is_empty():
 			var st: Dictionary = c.stories.pop_front()
 			await host._story_dialog({"id": st["id"], "title": st["title"], "date": st["date"], "lines": st["lines"].map(func(l): return {"who": "narr", "name": "", "text": Corp.josa(l)})})
+			continue
+		if not c.births.is_empty():
+			await _show_births()
 			continue
 		var p: Dictionary = c.prompts[0]
 		Sfx.play("fork")
@@ -777,6 +780,23 @@ func _after() -> void:
 	refresh()
 	if c.over != "":
 		await _finish()
+
+## 우리 가문에 아이가 태어났다. 현대의 사람은 모두 가상이라 늘 이름을 짓는다.
+func _show_births() -> void:
+	var bs: Array = c.births.duplicate()
+	c.births.clear()
+	var sur: String = c.firm()["surname"]
+	var taken := func(n: String): return c.people.values().any(func(x): return x["name"] == n and not bs.any(func(b): return b["id"] == x["id"]))
+	var rows: Array = bs.map(func(b):
+		var k := c.person(b["id"])
+		var p := c.person(b["parent"])
+		return {"who": p["name"], "portrait": portrait(p, c.age(p)), "name": k["name"], "note": "커서 가문의 일을 맡습니다.", "taken": taken,
+			"line": "%s, %s 부부가 %s을 얻었습니다." % [p["name"], p["spouse"], "딸" if k["sex"] == "f" else "아들"],
+			"parts": Naming.parts(k["name"], sur), "suggest": func(): return sur + c._given(k["sex"])})
+	var names: Array = await BirthDialog.ask(host, c.date_str(), rows, "corp_birth")
+	for i in bs.size():
+		c.name_child(bs[i], names[i])
+	refresh()
 
 func _finish() -> void:
 	var r := c.result()
