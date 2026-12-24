@@ -24,6 +24,8 @@ var side_box: VBoxContainer
 var side_low: VBoxContainer
 var cmd_grid: GridContainer
 var log_box: RichTextLabel
+var crown_cb: CheckBox           # 기록 위의 "왕 교체는 로그로만 보기"
+var crown_log_only = false       # 켜면 왕이 바뀐 것을 창으로 띄우지 않는다 (모든 판에 이어지는 설정)
 var end_btn: Button
 var dip_btn: Button
 var auto_btn: Button
@@ -238,7 +240,14 @@ func _build_ui() -> void:
 	log_box.custom_minimum_size = Vector2(0, 104)
 	log_box.scroll_following = true
 	log_box.add_theme_font_size_override("normal_font_size", 14)
-	log_panel.add_child(log_box)
+	var log_col = VBoxContainer.new()
+	log_col.add_theme_constant_override("separation", 4)
+	log_panel.add_child(log_col)
+	crown_log_only = _load_crown_log_only()
+	crown_cb = _crown_check("왕 교체는 로그로만 보기")
+	crown_cb.add_theme_font_size_override("font_size", 13)
+	log_col.add_child(crown_cb)
+	log_col.add_child(log_box)
 
 	title_screen = Control.new()
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1171,6 +1180,8 @@ func _hero_panel() -> void:
 				await _message("주인공의 선택", msg)
 			if Game.over:
 				await _after_events()
+			else:
+				await _show_crowns()
 			_refresh())
 		side_box.add_child(b)
 
@@ -1945,6 +1956,7 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
+	await _show_crowns()
 	await _show_posting()
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
@@ -2034,6 +2046,117 @@ func _show_posting() -> bool:
 		return false
 	await _story_dialog(st)
 	return true
+
+
+func _load_crown_log_only() -> bool:
+	var cf = ConfigFile.new()
+	return cf.load(Sfx.SETTINGS) == OK and bool(cf.get_value("news", "crown_log_only", false))
+
+
+func _set_crown_log_only(on: bool) -> void:
+	if on == crown_log_only:
+		return
+	crown_log_only = on
+	crown_cb.button_pressed = on
+	var cf = ConfigFile.new()
+	cf.load(Sfx.SETTINGS)
+	cf.set_value("news", "crown_log_only", on)
+	cf.save(Sfx.SETTINGS)
+
+
+## "로그로만 보기" 체크. 알림 창과 기록 위에 하나씩 있고 같은 설정을 바꾼다.
+func _crown_check(label: String) -> CheckBox:
+	var cb = CheckBox.new()
+	# 빈 칸 그림이 어두워 잘 안 보이므로 켜고 끈 것을 글로도 적는다
+	var write = func(on: bool): cb.text = label + (" · 켬" if on else " · 끔")
+	cb.button_pressed = crown_log_only
+	write.call(crown_log_only)
+	cb.tooltip_text = "켜면 어느 나라의 왕이 바뀌어도 창을 띄우지 않고 기록에만 남긴다. 기록 위에서 언제든 다시 끌 수 있다"
+	cb.toggled.connect(func(on):
+		write.call(on)
+		_set_crown_log_only(on))
+	return cb
+
+
+## 지난번 뒤로 왕이 바뀐 나라들을 한 창에 모아 알린다. "로그로만 보기"를 켰으면 띄우지 않는다.
+func _show_crowns() -> void:
+	var rows: Array = Crown.take(Game)
+	if rows.is_empty() or crown_log_only or Game.over:
+		return
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	for r in rows:
+		list.add_child(_crown_row(r))
+	# 세 나라까지는 한눈에, 더 많으면 굴려서 본다
+	var scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(700, mini(rows.size(), 3) * (CROWN_ROW_H + 10.0) - 10.0)
+	scroll.add_child(list)
+	box.add_child(scroll)
+	box.add_child(_crown_check("로그로만 보기"))
+	Sfx.play("story")
+	var title: String = "%s의 새 군주" % rows[0]["fname"] if rows.size() == 1 else "새 군주가 선 나라 %d곳" % rows.size()
+	await _wait(_dialog("%s · %s" % [Game.date_str(), title], box, "닫기"))
+
+
+const CROWN_ROW_H := 146.0   # 왕 교체 창에서 나라 하나의 높이
+
+## 나라 하나: 옛 왕(흐리게) → 새 왕의 초상화, 나라 이름과 문장, 무슨 일이 있었는지
+func _crown_row(r: Dictionary) -> Control:
+	var pp = PanelContainer.new()
+	pp.custom_minimum_size = Vector2(0, CROWN_ROW_H)
+	pp.add_theme_stylebox_override("panel", UITheme.box(UITheme.LACQUER_HI, GOLD if r["f"] == Game.player else UITheme.LINE, 1, 4, 10))
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	pp.add_child(row)
+	for id in [r["old"], r["new"]]:
+		var gone: bool = id == r["old"]
+		var col = VBoxContainer.new()
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_theme_constant_override("separation", 4)
+		var pic = PortraitFrame.new(Game.portrait(id), Vector2(76, 95), UITheme.LINE if gone else GOLD)
+		pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		pic.modulate = Color(0.6, 0.6, 0.6) if gone else Color.WHITE
+		col.add_child(pic)
+		var nm = Label.new()
+		nm.text = Game.people[id]["name"]
+		nm.custom_minimum_size = Vector2(104, 0)
+		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		nm.add_theme_font_size_override("font_size", 14)
+		nm.add_theme_color_override("font_color", MUTE if gone else GOLD)
+		col.add_child(nm)
+		row.add_child(col)
+		if gone:
+			var arrow = Label.new()
+			arrow.text = "→"
+			arrow.add_theme_font_size_override("font_size", 24)
+			arrow.add_theme_color_override("font_color", GOLD)
+			row.add_child(arrow)
+	var tv = VBoxContainer.new()
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.alignment = BoxContainer.ALIGNMENT_CENTER
+	tv.add_theme_constant_override("separation", 6)
+	row.add_child(tv)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	tv.add_child(head)
+	head.add_child(Emblem.new(r["f"], 32))
+	var fl = Label.new()
+	fl.text = r["fname"] + (" (우리 나라)" if r["f"] == Game.player else "")
+	fl.add_theme_font_override("font", serif)
+	fl.add_theme_font_size_override("font_size", 20)
+	fl.add_theme_color_override("font_color", GOLD)
+	head.add_child(fl)
+	var body = Label.new()
+	body.text = r["text"]
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.add_child(body)
+	return pp
 
 
 func _story_dialog(st: Dictionary) -> void:
