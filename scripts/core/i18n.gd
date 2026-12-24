@@ -207,7 +207,9 @@ static func _escape(s: String) -> String:
 	return out
 
 
-func _regex(tp: Array) -> RegEx:
+func _regex(tp: Array, long: bool = false) -> RegEx:
+	if long:
+		return RegEx.create_from_string(_regex(tp).get_pattern().replace("(.*?)", "(.*)").replace("(.+?)", "(.+)"))
 	if tp[4] != null:
 		return tp[4]
 	var k: String = tp[1]
@@ -300,6 +302,8 @@ func _word(s: String, arg: bool) -> String:
 		return names[s]
 	if people.has(s):
 		return people[s]
+	if s.ends_with(".") and exact.has(s.trim_suffix(".")) and not "%" in s:      # 마침표 없이 적어 둔 말
+		return exact[s.trim_suffix(".")] + ("." if locale == "en" else "。")
 	return _invented(s, arg)
 
 
@@ -400,6 +404,11 @@ func _sentence_like(s: String, depth: int, arg: bool) -> String:
 		tried += 1
 		var r := _fill(tp, m, depth)
 		var h := hangul(r)
+		if h > 0 and tp[5].size() > 1:      # "알렉세이 …이 러시아에": 앞말을 너무 짧게 끊었으면 길게도 끊어 본다
+			var long := _fill(tp, _regex(tp, true).search(s), depth)
+			if hangul(long) < h:
+				r = long
+				h = hangul(long)
 		if h < left:
 			best = r
 			left = h
@@ -473,6 +482,12 @@ func _split(s: String, depth: int, arg: bool) -> String:
 				out += one + ("" if locale != "en" and not has_hangul(one) else " ")
 				at = m.get_end()
 			return out + _whole(s.substr(at), depth, arg)
+	# "민영환, 을사늑약에 항거해 자결했다." 사람과 그 끝
+	var who := s.get_slice(", ", 0)
+	if s.ends_with(".") and s.count(", ") == 1 and people.has(who):
+		var what := _word(s.get_slice(", ", 1), false)
+		if what != "":
+			return people[who] + {"en": " ", "ja": "、"}.get(locale, "") + what
 	for sep in SEPS:
 		if sep in s:
 			var parts: Array = []
@@ -482,6 +497,13 @@ func _split(s: String, depth: int, arg: bool) -> String:
 	var q := _paren.search(s)
 	if q != null and (q.get_string(1) != "" or q.get_string(5) != "" or q.get_string(3) != s):
 		return _tr(q.get_string(1), depth + 1, true) + q.get_string(2) + _tr(q.get_string(3), depth + 1, true) + q.get_string(4) + _tr(q.get_string(5), depth + 1, true)
+	# "하급 관리 이재면": 직위와 이름
+	var gap := s.rfind(" ")
+	if gap > 0:
+		var role := _word(s.left(gap), false)
+		var name := _word(s.substr(gap + 1), true)
+		if role != "" and name != "":
+			return role + " " + name
 	# 낱말마다 모두 알 때만 띄어쓰기로 나눈다
 	if " " in s and s.count(" ") <= 5:
 		var words: Array = []

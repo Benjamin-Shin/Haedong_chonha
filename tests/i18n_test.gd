@@ -3,10 +3,16 @@ extends SceneTree
 ## godot --headless --path . --script res://tests/i18n_test.gd
 
 const CASES := {
-	"en": {"551년 봄 · 사국시대": "Spring 551 · The Four Kingdoms", "김유신": "Kim Yusin", "1.9만": "19k", "120억": "12B", "난이도 매우 어려움": "Difficulty: Very Hard",
+	"en": {
+		"민영환, 을사늑약에 항거해 자결했다.": "Min Yeonghwan took his own life in protest at the Eulsa Treaty.", "전주 이씨 · 하급 관리 이재면": "Yi of Jeonju · Junior official Yi Jaemyeon", "알렉세이 쿠로파트킨이 러시아에 출사했다.": "Aleksey Kuropatkin entered the service of Russia.",
+		"551년 봄 · 사국시대": "Spring 551 · The Four Kingdoms", "김유신": "Kim Yusin", "1.9만": "19k", "120억": "12B", "난이도 매우 어려움": "Difficulty: Very Hard",
 		"고구려": "Goguryeo", "가을 추수로 군량 27384를 거두었다.": "", "김철수": "Kim Cheolsu"},
-	"ja": {"고구려": "高句麗", "김유신": "金庾信", "백제가 신라의 한성을 점령했다.": "", "1.9만": "1.9万"},
-	"zh": {"고구려": "高句丽", "김유신": "金庾信", "을지문덕": "乙支文德", "백제가 신라의 한성을 점령했다.": ""},
+	"ja": {
+		"민영환, 을사늑약에 항거해 자결했다.": "閔泳煥、乙巳勒約に抗して自決した。", "전주 이씨 · 하급 관리 이재면": "", "알렉세이 쿠로파트킨이 러시아에 출사했다.": "アレクセイ・クロパトキンがロシアに出仕した。",
+		"고구려": "高句麗", "김유신": "金庾信", "백제가 신라의 한성을 점령했다.": "", "1.9만": "1.9万"},
+	"zh": {
+		"민영환, 을사늑약에 항거해 자결했다.": "闵泳焕为抗议乙巳勒约而自尽。", "전주 이씨 · 하급 관리 이재면": "", "알렉세이 쿠로파트킨이 러시아에 출사했다.": "阿列克谢·库罗帕特金出仕俄罗斯。",
+		"고구려": "高句丽", "김유신": "金庾信", "을지문덕": "乙支文德", "백제가 신라의 한성을 점령했다.": ""},
 }
 var bad := 0
 
