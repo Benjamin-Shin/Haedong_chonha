@@ -19,7 +19,7 @@ func _dialogs() -> Array:
 ## 맨 위 창에서 고를 것이 있으면 아무거나 누르고, 없으면 확인을 누른다.
 func _press() -> void:
 	var d: AcceptDialog = _dialogs()[-1]
-	var bs: Array = d.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and not b.disabled and not b is OptionButton)
+	var bs: Array = d.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and not b.disabled and not b is OptionButton and b.text != "역사 배경")
 	_check(not bs.is_empty(), "누를 단추가 없는 창: " + d.title)
 	if bs.is_empty():
 		d.hide()

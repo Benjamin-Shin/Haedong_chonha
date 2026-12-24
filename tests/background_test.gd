@@ -47,6 +47,9 @@ func _button(d: Node, text: String) -> Button:
 func _rich(d: Node) -> RichTextLabel:
 	return d.find_children("*", "RichTextLabel", true, false)[0]
 
+func _read_events(path: String) -> Array:
+	return JSON.parse_string(FileAccess.get_file_as_string(path))["events"]
+
 ## 모든 시대의 글: 가리키는 것이 다 있어야 한다.
 func _check_data() -> void:
 	for e in GameData.eras:
@@ -65,6 +68,10 @@ func _check_data() -> void:
 		for id in GameData.scripts:
 			for suffix in ["_start", "_end"]:
 				known[str(id).trim_suffix(suffix)] = true
+		# 현대는 기업 가문 화면이 따로 가진 사건을 쓴다
+		if FileAccess.file_exists("res://data/%s/corp_events.json" % e["dir"]):
+			for ev in _read_events("res://data/%s/corp_events.json" % e["dir"]):
+				known[ev["id"]] = true
 		var ids: Array = GameData.people.map(func(p): return p["id"])
 		var wrong: Array = []
 		for b in GameData.backgrounds.values():
@@ -178,5 +185,58 @@ func _run() -> void:
 	d.hide()
 	await _frames()
 
+	await _check_corp()
+
 	print("BACKGROUND_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
 	quit(0 if bad == 0 else 1)
+
+## 현대 기업 가문: 사건 창, 선택 창, 연표에 같은 단추가 있고, 가상 역사에는 없다.
+func _check_corp() -> void:
+	main.sel_era = "contemporary"
+	main._show_title()
+	await _frames()
+	var Corp = load("res://scripts/core/corp.gd")
+	Corp.save_path = "user://save_background_test.save"
+	load("res://scripts/ui/corp_screen.gd").found(main, Corp.origins()[0])
+	await _frames()
+	for i in 2:   # 시작 설정, 창업 창
+		_top(main.ui).get_ok_button().pressed.emit()
+		await _frames()
+	var s = main.ui.get_children().filter(func(x): return x.has_method("_side_firm"))[-1]
+	var limit := 30
+	while (s.busy or _top(main.ui) != null) and limit > 0:
+		limit -= 1
+		if _top(main.ui) != null:
+			_top(main.ui).hide()
+		await _frames()
+	_check(limit > 0, "현대 첫 이야기 창이 닫힌다")
+	s.c.stories.clear()
+	s.c.prompts.clear()
+	s.c.t = 0
+	while not (s.c.year() == 1973 and s.c.season() == 0):
+		s.c.t += 1
+	s.c.fired.erase("hci")
+	while s.c.prompts.is_empty() and s.c.year() == 1973:
+		s.c._run_events()
+		if s.c.prompts.is_empty():
+			s.c.t += 1
+	s.c.stories = s.c.stories.filter(func(st): return st["id"] == "corp_hci")
+	s._after()
+	await _frames()
+	var d: AcceptDialog = _top(main.ui)
+	_button(d, BUTTON).pressed.emit()
+	await _frames()
+	_check(_rich(_top(d)).get_parsed_text().contains("1973년 중화학공업화"), "현대 사건 창에서 배경 창이 열린다")
+	await _snap("corp_background")
+	_top(d).hide()
+	await _frames()
+	d.hide()
+	await _frames()
+	d = _top(main.ui)
+	_check(d != null and _button(d, BUTTON) != null, "현대 선택 창에도 단추가 있다")
+	await _snap("corp_choice")
+	s.c.prompts.clear()
+	_check(s.c.chron.any(func(e): return e.get("bg", "") == "hci"), "현대 연표 줄에 배경이 붙는다")
+	_check(s._bg_link("hci").contains("url=hci") and s._bg_link("") == "", "현대 연표에 역사 배경 단추가 보인다")
+	s.c.variant = "goguryeo"
+	_check(s.c.background_of("imf") == "", "가상 역사에는 배경 글이 없다")
