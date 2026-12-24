@@ -59,6 +59,12 @@ func _run() -> void:
 	for x in ["1_김.ogg", "김__1.ogg", "김_경주_새곡_1.ogg"]:
 		check(Bgm.parse(x).is_empty(), "알아볼 수 없는 이름 %s" % x)
 
+	# 시대 곡: 짧은 이름, 다른 이름, 번호와 제목이 붙은 이름
+	for x in [["고려_2.ogg", "고려", 2], ["사국시대_1.ogg", "사국", 1], ["02.사국시대 — 천하의 여명.mp3", "사국", 2], ["07.근현대 — 새벽을 기다리며.mp3", "근대", 7],
+			["06.대한제국 - 제국의 황혼.mp3", "대한제국", 6], ["09.미래 – 새로운 해동.mp3", "미래", 9]]:
+		var p: Dictionary = Bgm.parse(x[0])
+		check(p.get("key") == x[1] and p.get("n") == x[2], "시대 이름 %s → %s" % [x[0], p])
+
 	DirAccess.make_dir_recursive_absolute(D)
 	Bgm.dir = D
 	change_scene_to_file("res://scenes/main.tscn")
@@ -134,6 +140,42 @@ func _run() -> void:
 	await frames()
 	check(Bgm.now == "부여_1", "신라에 사는 부여씨 주인공 → 부여씨")
 	check(Bgm.clan_keys(Game.people[hid]["clan"])[0] == "부여_" + city["name"], "새 가문의 본관 자리")
+	# 시대 곡: 성씨 곡이 없을 때, 공통보다 먼저
+	var all := ["02.사국시대 — 가.wav", "03.남북국시대 — 나.wav", "04.고려 — 다.wav", "05.조선 — 라.wav", "06.대한제국 — 마.wav", "07.근현대 — 바.wav", "08.현대 — 사.wav", "09.미래 — 아.wav",
+		"공통_1.wav", "시작_1.wav", "김_1.wav"]
+	main.map_view.visible = false     # 화면은 두고 판만 갈아 끼우므로 지도는 그리지 않는다
+	await use(all)
+	check(Bgm.strange.is_empty(), "시대 이름은 모르는 이름이 아니다")
+	for x in [["four_kingdoms", "baekje", "사국"], ["four_kingdoms", "silla", "김"], ["north_south", "balhae", "남북국"], ["goryeo", "goryeo", "고려"], ["joseon", "joseon", "조선"], ["modern", "joseon", "대한제국"]]:
+		Game.new_game(x[1], x[0])
+		await frames()
+		check(Bgm.key == x[2], "%s의 %s → %s" % [x[0], x[1], Bgm.now])
+	Game.facts["annexed"] = true
+	Bgm.refresh()
+	await frames()
+	check(Bgm.key == "근대", "병합된 뒤 → %s" % Bgm.now)
+	await use(["대한제국_1.wav"])
+	check(Bgm.key == "대한제국", "근현대 곡이 없으면 대한제국 곡")
+	# 현대와 미래: 회사 가문의 성씨 → 시대. 옛 시대로 돌아가면 다시 왕을 본다
+	await use(all)
+	var C = load("res://scripts/core/corp.gd")     # 자동 로드가 선 뒤에 읽어야 한다
+	C.use_world("", "contemporary")
+	for sur in ["박", "김"]:
+		var corp = C.new()
+		corp.new_game({"name": "새벽", "surname": sur, "given": "한결", "origin": "mill", "city": "daegu"}, 1)
+		Bgm.scene("game", corp)
+		await frames()
+		check(Bgm.key == ("현대" if sur == "박" else "김"), "현대 %s씨 → %s" % [sur, Bgm.now])
+		corp.stage = "future"
+		Bgm.scene("game", corp)
+		await frames()
+		check(Bgm.key == ("미래" if sur == "박" else "김"), "미래 %s씨 → %s" % [sur, Bgm.now])
+	Bgm.scene("title")
+	await frames()
+	check(Bgm.key == "시작", "시작 화면으로")
+	Bgm.scene("game")
+	await frames()
+	check(Bgm.key == "대한제국" or Bgm.key == "근대", "옛 시대로 → %s" % Bgm.now)
 	# 조선: 정(鄭)과 정(丁)
 	GameData.load_era("goryeo")
 	check(Bgm.clan_keys("gyeongwon_lee") == ["이_경원", "이_인주", "이"], "본관의 다른 이름")

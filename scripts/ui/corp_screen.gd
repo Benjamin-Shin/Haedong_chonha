@@ -142,7 +142,7 @@ func _ready() -> void:
 	host.hud.visible = false
 	host.map_view.visible = false
 	host.map_view.set_process_unhandled_input(false)
-	Bgm.scene("game")
+	Bgm.scene("game", c)
 	map = MapScript.new()
 	host.add_child(map)
 	host.move_child(map, 0)
