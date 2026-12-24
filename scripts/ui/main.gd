@@ -1186,7 +1186,7 @@ func _add_cards(gs: Array, cid: String) -> void:
 
 func _people_button(cid: String, label: String) -> Button:
 	var b = Button.new()
-	b.text = label
+	b.text = Josa.fix(label)
 	Art.set_icon(b, "people", 26)
 	b.disabled = busy
 	b.custom_minimum_size = Vector2(0, 38)
@@ -1472,7 +1472,7 @@ func _on_party() -> void:
 	var ps: Array = Party.parties(Game, Game.player)
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
-	var how := "친밀도 %d이 넘는 벼슬아치에게 「성 안 사람들」에서 계파에 들기를 권할 수 있습니다." % Party.JOIN_BOND
+	var how := "친밀도 %d이(가) 넘는 벼슬아치에게 「성 안 사람들」에서 계파에 들기를 권할 수 있습니다." % Party.JOIN_BOND
 	if Game.commands_nation():
 		how = "신하들이 이룬 계파입니다. 한 계파가 너무 커지면 왕위도 안심할 수 없습니다."
 	elif mine != "" and mine != my:
@@ -1553,7 +1553,7 @@ func _on_scheme(lead: String) -> void:
 	var kinds: Array = Scheme.KINDS.keys().filter(func(k): return int(g["gold"]) >= Scheme.KINDS[k][1])
 	var title := "%s에 쓰는 계략" % Party.title(Game, lead)
 	if kinds.is_empty():
-		await _message(title, "계략을 쓸 돈이 모자랍니다. 가장 싼 뒷조사에도 금 %d이 듭니다." % Scheme.KINDS["probe"][1])
+		await _message(title, "계략을 쓸 돈이 모자랍니다. 가장 싼 뒷조사에도 금 %d이(가) 듭니다." % Scheme.KINDS["probe"][1])
 		return
 	var men: Array = Scheme.rift_targets(Game, lead)
 	var labels: Array = kinds.map(func(k):
@@ -1603,7 +1603,7 @@ func _petition_buttons(g: Dictionary) -> void:
 func _on_petition() -> void:
 	var g: Dictionary = Game.people[Game.hero]
 	var ks: Array = Petition.kinds(g)
-	var i = await _pick_list("왕에게 건의한다", "무엇을 건의하시겠습니까? 받아들여지면 나라 창고에서 금 %d이 나갑니다. (나라 창고 금 %d)" % [Petition.COST, Game.facs[g["f"]]["gold"]],
+	var i = await _pick_list("왕에게 건의한다", "무엇을 건의하시겠습니까? 받아들여지면 나라 창고에서 금 %d이(가) 나갑니다. (나라 창고 금 %d)" % [Petition.COST, Game.facs[g["f"]]["gold"]],
 		ks.map(func(k): return "%s · %s" % [Petition.KINDS[k][0], Petition.KINDS[k][1]]))
 	if i < 0:
 		return
@@ -1723,7 +1723,7 @@ func _side_header(f: String, title: String, sub: String) -> void:
 
 func _section(text: String) -> Control:
 	var l = Label.new()
-	l.text = text
+	l.text = Josa.fix(text)
 	l.add_theme_font_override("font", serif)
 	l.add_theme_font_size_override("font_size", 17)
 	l.add_theme_color_override("font_color", GOLD)
@@ -1732,7 +1732,7 @@ func _section(text: String) -> Control:
 
 func _hint(text: String) -> Label:
 	var l = Label.new()
-	l.text = text
+	l.text = Josa.fix(text)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_color_override("font_color", MUTE)
 	l.add_theme_font_size_override("font_size", 13)
@@ -1819,7 +1819,7 @@ func _gen_card(g: Dictionary) -> Control:
 
 func _cmd(label: String, enabled: bool, cb: Callable, icon_name: String = "", tip: String = "") -> void:
 	var b = Button.new()
-	b.text = label
+	b.text = Josa.fix(label)
 	b.tooltip_text = tip
 	b.icon = Art.icon(icon_name) if icon_name != "" else null
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -1898,7 +1898,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # ───────────── 대화 상자 ─────────────
 func _dialog(title: String, body: Control, ok_text: String = "확인", cancel_text: String = "") -> AcceptDialog:
 	var d: AcceptDialog = ConfirmationDialog.new() if cancel_text != "" else AcceptDialog.new()
-	d.title = title
+	d.title = Josa.fix(title)
 	d.ok_button_text = ok_text
 	if cancel_text != "":
 		(d as ConfirmationDialog).cancel_button_text = cancel_text
@@ -1925,7 +1925,7 @@ func _text(t: String) -> RichTextLabel:
 	r.bbcode_enabled = true
 	r.fit_content = true
 	r.custom_minimum_size = Vector2(500, 0)
-	r.text = t
+	r.text = Josa.fix(t)
 	return r
 
 
@@ -1947,6 +1947,8 @@ const ASK_W := 620.0   # 선택 창 본문의 너비
 ## 설명과 선택지를 창에 넣고 고르기를 기다린다. 선택지는 세로로 쌓고, 긴 글은 줄을 바꾸고, 화면보다 길면 굴려서 본다.
 ## row_ok면 한 줄에 다 들어가는 짧은 선택지는 창 아래에 나란히 놓는다.
 func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, bg: String = "", pics: Array = []) -> int:
+	d.title = Josa.fix(d.title)
+	options = options.map(func(o): return Josa.fix(str(o)))
 	d.min_size = Vector2i(520, 0)
 	ui.add_child(d)
 	var picked = [-1]
@@ -2050,7 +2052,7 @@ func _on_seek() -> void:
 	if found.is_empty():
 		await _message("재야 수소문", "지금은 가까운 성에 재야 인물이 없습니다. 재야는 계절마다 성 사이를 떠도니 나중에 다시 알아볼 수 있습니다.")
 		return
-	var i = await _pick_list("재야 수소문", "누구를 %s에 부를까요? 금 %d과 명령 하나를 씁니다. 부름에 응해 온 사람은 한 해쯤 머물고, 등용은 따로 해야 합니다." % [c["name"], Talent.SEEK_COST],
+	var i = await _pick_list("재야 수소문", "누구를 %s에 부를까요? 금 %d과(와) 명령 하나를 씁니다. 부름에 응해 온 사람은 한 해쯤 머물고, 등용은 따로 해야 합니다." % [c["name"], Talent.SEEK_COST],
 		found.map(func(x):
 			var g: Dictionary = x["g"]
 			return "%s (%d%%) · %s에 있음 · 통%d 무%d 지%d 정%d 매%d" % ([g["name"], x["p"], Game.cities[g["c"]]["name"]] + g["s"])))
@@ -2083,7 +2085,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		if await _choose("속국 관계", "%s%s입니다. 공격하면 속국 관계가 끊어집니다." % [Game.fname(tgt["f"]), Game.bond_label(tgt["f"])], ["그만둔다", "그래도 공격"]) != 1:
 			return
 	elif Game.allied(Game.player, tgt["f"]):
-		if await _choose("동맹국 공격", "%s는 동맹국입니다. 공격하면 동맹이 깨집니다." % Game.fname(tgt["f"]), ["그만둔다", "그래도 공격"]) != 1:
+		if await _choose("동맹국 공격", "%s은(는) 동맹국입니다. 공격하면 동맹이 깨집니다." % Game.fname(tgt["f"]), ["그만둔다", "그래도 공격"]) != 1:
 			return
 	var gs = Game.gens_in(src_id, Game.player)
 	var box = VBoxContainer.new()
@@ -2144,7 +2146,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		var opts = ["처형", "풀어 준다"]
 		if not is_ruler:
 			opts.append("등용 (%d%%)" % Game.recruit_chance(Game.player, g))
-		var i = await _choose("포로: " + g["name"], "%s\n\n%s의 %s를 사로잡았습니다." % [g["bio"], Game.fname(res["df"]), "군주" if is_ruler else "장수"], opts)
+		var i = await _choose("포로: " + g["name"], "%s\n\n%s의 %s을(를) 사로잡았습니다." % [g["bio"], Game.fname(res["df"]), "군주" if is_ruler else "장수"], opts)
 		Game.add_log(Game.resolve_captive(gid, res["df"], ["kill", "free", "hire"][i if i >= 0 else 1]), "good")
 	busy = false
 	await _after_events()
@@ -2221,7 +2223,7 @@ func _show_battle(res: Dictionary) -> void:
 		end = "%s의 군사가 %s을(를) 노략질하고 바다로 물러갔다. 금 %d, 군량 %d을(를) 빼앗겼다. 성은 지켰다." % [
 			Game.fname(res["af"]), Game.cities[res["tgt"]]["name"], res["loot"]["gold"], res["loot"]["food"]]
 	elif res["win"]:
-		end = "%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]
+		end = "%s이(가) %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]
 	t += "\n[b]%s[/b]" % end
 	var body: Control = _text(t)
 	var bg = Art.tex("ui/battle_bg")
@@ -2390,8 +2392,8 @@ func _era_end_dialog() -> void:
 	var text = "%d년의 판도: %s" % [Game.year(), ", ".join(board)]
 	var nxt: Dictionary = GameData.era_def(GameData.era.get("next_era", ""))
 	if Game.can_advance():
-		text += "\n\n지금의 판도와 살아 있는 인물을 그대로 안고 %s(%s)로 넘어갈 수 있습니다." % [nxt["name"], nxt["years"]]
-		var i = await _choose("시대 결산 · %s" % era_name, text, ["%s로 넘어간다" % nxt["name"], "이 시대를 계속한다"])
+		text += "\n\n지금의 판도와 살아 있는 인물을 그대로 안고 %s(%s)(으)로 넘어갈 수 있습니다." % [nxt["name"], nxt["years"]]
+		var i = await _choose("시대 결산 · %s" % era_name, text, ["%s(으)로 넘어간다" % nxt["name"], "이 시대를 계속한다"])
 		if i == 0:
 			Game.advance_era()
 			Sfx.play("unify")
@@ -2437,7 +2439,7 @@ func _show_births() -> void:
 		var g: Dictionary = Game.people[b["parent"]]
 		var female: bool = k.get("gender", "m") == "f"
 		var r = {"who": g["name"], "portrait": Game.portrait(g["id"]), "name": k["name"], "taken": taken,
-			"line": "%s, %s 부부가 %s을 얻었습니다." % [g["name"], g["spouse"], "딸" if female else "아들"],
+			"line": "%s, %s 부부가 %s을(를) 얻었습니다." % [g["name"], g["spouse"], "딸" if female else "아들"],
 			"note": "%d년에 어른이 됩니다." % int(k["a"])}
 		if k.get("fic", false):
 			var def: Dictionary = GameData.clans.get(k["clan"], {})
@@ -2567,7 +2569,7 @@ func _story_dialog(st: Dictionary) -> void:
 	for l in st["lines"]:
 		Game.meet(l.get("who", ""), "사건 「%s」" % st["title"])
 	var d = AcceptDialog.new()
-	d.title = "%s · %s" % [st["date"], st["title"]]
+	d.title = Josa.fix("%s · %s" % [st["date"], st["title"]])
 	d.min_size = Vector2i(820, 320)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
@@ -2642,7 +2644,7 @@ func _story_dialog(st: Dictionary) -> void:
 		pic.visible = not narr
 		if not narr:
 			pic.texture = load(l["portrait"])
-		body.text = l["text"] if l.get("plain", false) else ("[i]%s[/i]" if narr else "“%s”") % l["text"]
+		body.text = Josa.fix(l["text"] if l.get("plain", false) else ("[i]%s[/i]" if narr else "“%s”") % l["text"])
 		page.text = "%d / %d" % [idx[0] + 1, lines.size()]
 		d.ok_button_text = "닫기" if idx[0] == lines.size() - 1 else "다음 ▶"
 	show_line.call()

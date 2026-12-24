@@ -61,7 +61,7 @@ static func _focus(e: LineEdit) -> void:
 
 static func _label(t: String, size: int, col: Color) -> Label:
 	var l := Label.new()
-	l.text = t
+	l.text = Josa.fix(t)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

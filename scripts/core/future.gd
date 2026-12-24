@@ -158,7 +158,7 @@ static func act_crisis(c: Corp, id: String) -> Dictionary:
 	effect(c, "crisis", {id: -relief(c)})
 	add_fame(c, 0.4)
 	c.firm()["rep"] = minf(100, c.firm()["rep"] + 2)
-	return c._r(true, "%s 위기를 %d로 낮추었다." % [_of("crises", id)["name"], roundi(c.fut["crisis"][id])])
+	return c._r(true, "%s 위기를 %d(으)로 낮추었다." % [_of("crises", id)["name"], roundi(c.fut["crisis"][id])])
 
 static func growth(c: Corp, id: String) -> float:
 	var v: float = GROW[id] - SLOW_BY * SLOW[id].filter(func(x): return done(c, x)).size()
@@ -499,9 +499,9 @@ static func union_block(c: Corp) -> String:
 	if c.year() < int(s["from"]):
 		return "%d년부터" % int(s["from"])
 	if c.firm()["rep"] < s["rep"]:
-		return "평판 %d이 있어야 한다" % int(s["rep"])
+		return "평판 %d이(가) 있어야 한다" % int(s["rep"])
 	if c.firm()["infl"] < s["infl"]:
-		return "영향력 %d이 있어야 한다" % int(s["infl"])
+		return "영향력 %d이(가) 있어야 한다" % int(s["infl"])
 	return ""
 
 static func union_cost(c: Corp) -> float:
