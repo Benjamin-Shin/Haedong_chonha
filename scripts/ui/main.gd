@@ -741,11 +741,12 @@ func _ssum(p: Dictionary) -> int:
 	return int(s["lead"]) + int(s["war"]) + int(s["int"]) + int(s["pol"]) + int(s["cha"])
 
 ## 세로 목록에서 하나 고르기. 고른 번호, 닫으면 -1.
-func _pick_list(title: String, text: String, options: Array) -> int:
+## pics는 앞 항목부터 차례로 붙일 초상화 (모자라거나 빈칸이면 글만)
+func _pick_list(title: String, text: String, options: Array, pics: Array = []) -> int:
 	var d = AcceptDialog.new()
 	d.title = title
 	d.ok_button_text = "닫기"
-	return await _ask(d, text, options)
+	return await _ask(d, text, options, false, pics)
 
 
 func _enter_game() -> void:
@@ -1609,7 +1610,7 @@ const ASK_W := 620.0   # 선택 창 본문의 너비
 
 ## 설명과 선택지를 창에 넣고 고르기를 기다린다. 선택지는 세로로 쌓고, 긴 글은 줄을 바꾸고, 화면보다 길면 굴려서 본다.
 ## row_ok면 한 줄에 다 들어가는 짧은 선택지는 창 아래에 나란히 놓는다.
-func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -> int:
+func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, pics: Array = []) -> int:
 	d.min_size = Vector2i(520, 0)
 	ui.add_child(d)
 	var picked = [-1]
@@ -1643,8 +1644,14 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -
 		b.text = options[i]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var th: float = font.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, w - 20.0, fs, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
-		b.custom_minimum_size = Vector2(0, maxf(38.0, th + 18.0))
+		var pic_w := 0.0
+		if i < pics.size() and pics[i] != "":
+			b.icon = load(pics[i])
+			b.add_theme_constant_override("icon_max_width", 48)
+			b.add_theme_constant_override("h_separation", 12)
+			pic_w = 60.0
+		var th: float = font.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, w - 20.0 - pic_w, fs, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
+		b.custom_minimum_size = Vector2(0, maxf(38.0 if pic_w == 0.0 else 72.0, th + 18.0))
 		b.pressed.connect(func(): d.custom_action.emit(str(i)))
 		box.add_child(b)
 		h += b.custom_minimum_size.y + 6.0
