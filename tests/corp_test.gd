@@ -1,5 +1,5 @@
 extends SceneTree
-## 현대 기업 가문 시험: 자료, 자동 플레이로 1953~2000년, 저장과 불러오기.
+## 현대 기업 가문 시험: 자료, 자동 플레이로 1953~2029년, 저장과 불러오기.
 ## 실행: godot --headless --path . --script res://tests/corp_test.gd -- 6     (판 수)
 
 var bad := 0
@@ -32,7 +32,7 @@ func _faces(a, b) -> void:
 func _births() -> void:
 	var Corp = load("res://scripts/core/corp.gd")
 	var c = Corp.new()
-	for w in [[1953, 3.2, 4.2], [1975, 2.0, 3.0], [1992, 1.2, 1.8]]:
+	for w in [[1953, 3.2, 4.2], [1975, 2.0, 3.0], [1992, 1.2, 1.8], [2005, 0.5, 1.1], [2040, 0.5, 1.1]]:
 		var sum := 0
 		for k in 2000:
 			var n := 0
@@ -141,7 +141,7 @@ func _run() -> void:
 		for i in r.get("likes", []):
 			_check(i in ids, "좋아하는 업종 " + i)
 	for e in c0.event_defs:
-		_check(int(e["year"]) >= 1953 and int(e["year"]) <= 2000, "사건 해 " + e["id"])
+		_check(int(e["year"]) >= 1953 and int(e["year"]) <= 2100, "사건 해 " + e["id"])
 	# 끝까지
 	for n in games:
 		var c = Corp.new()

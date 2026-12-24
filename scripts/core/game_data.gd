@@ -26,6 +26,7 @@ var map: Dictionary = {}
 var people: Array = []
 var roster := 1                  # 인물 규모 (ROSTER의 열쇠). load_era가 읽을 인물 수를 정한다
 var variant := ""                # 시작 판도 (era.json variants의 id). ""이면 사료를 따른 기본 판도
+var _base := ""                    # 이 시대가 빌려 쓰는 시대 팩의 자리 (era.json의 base). 없으면 ""
 var variant_data: Dictionary = {}  # 고른 시작 판도의 자료 파일. 현대(corp.gd)가 단지·경쟁 기업·사건을 여기서 읽는다
 var start_vassals: Array = []    # 시작할 때의 속국 [{vassal, to}] (시작 판도에서 온다)
 var forks: Dictionary = {}
@@ -63,40 +64,41 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 	var dir: String = "res://data/" + def["dir"]
 	era_id = id
 	era = _read(dir + "/era.json")
-	var f: Dictionary = _read(dir + "/factions.json")
+	_base = "res://data/" + era["base"] if era.has("base") else ""
+	var f: Dictionary = _read(_file(dir, "/factions.json"))
 	factions = f["factions"]
 	relations = f["relations"]
 	extra_factions.clear()
 	if _geo.is_empty():
 		_geo = _read(GEO_PATH)
-	map = _read(dir + "/map.json")
+	map = _read(_file(dir, "/map.json"))
 	for k in _geo:
 		if not map.has(k):
 			map[k] = _geo[k]
-	people = _read(dir + "/people.json")["people"] + _more_people(dir, roster)
-	forks = _read(dir + "/forks.json")
-	forced_events = _read(dir + "/forced_events.json")["events"]
+	people = _read(_file(dir, "/people.json"))["people"] + _more_people(dir, roster)
+	forks = _read(_file(dir, "/forks.json"))
+	forced_events = _read(_file(dir, "/forced_events.json"))["events"]
 	life_events = []
 	life_scenarios = []
-	if FileAccess.file_exists(dir + "/life_events.json"):
-		var le: Dictionary = _read(dir + "/life_events.json")
+	if FileAccess.file_exists(_file(dir, "/life_events.json")):
+		var le: Dictionary = _read(_file(dir, "/life_events.json"))
 		life_events = le.get("events", [])
 		life_scenarios = le.get("scenarios", [])
 	scripts.clear()
-	if FileAccess.file_exists(dir + "/event_scripts.json"):
-		for sc in _read(dir + "/event_scripts.json")["scripts"]:
+	if FileAccess.file_exists(_file(dir, "/event_scripts.json")):
+		for sc in _read(_file(dir, "/event_scripts.json"))["scripts"]:
 			if not scripts.has(sc["id"]):
 				scripts[sc["id"]] = []
 			scripts[sc["id"]].append(sc)
 	backgrounds.clear()
 	_background_of.clear()
-	if FileAccess.file_exists(dir + "/backgrounds.json"):
-		for b in _read(dir + "/backgrounds.json")["backgrounds"]:
+	if FileAccess.file_exists(_file(dir, "/backgrounds.json")):
+		for b in _read(_file(dir, "/backgrounds.json"))["backgrounds"]:
 			backgrounds[b["id"]] = b
 			for k in b.get("for", [b["id"]]):
 				_background_of[k] = b["id"]
 	clans.clear()
-	for c in _read(dir + "/clans.json")["clans"]:
+	for c in _read(_file(dir, "/clans.json"))["clans"]:
 		clans[c["id"]] = c
 	_apply_variant(dir)
 	portraits = _read("res://data/portraits.json")
@@ -116,6 +118,11 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
 	_build_terrain()
+
+
+## 시대 팩의 파일 자리. 이 팩에 없으면 era.json의 base에 적힌 시대의 것을 함께 쓴다 (미래는 현대의 지도를 쓴다).
+func _file(dir: String, name: String) -> String:
+	return _base + name if _base != "" and not FileAccess.file_exists(dir + name) else dir + name
 
 
 ## 사건이나 스크립트의 역사 배경 글 id. 없으면 "". 스크립트 id는 뒤의 _intro·_result 등을 떼고도 찾는다.
@@ -140,7 +147,7 @@ func _apply_variant(dir: String) -> void:
 	if def.is_empty():
 		variant = ""
 		return
-	var d: Dictionary = _read(dir + "/" + def["file"])
+	var d: Dictionary = _read(_file(dir, "/" + def["file"]))
 	variant_data = d
 	_merge_by_id(map["cities"], d.get("cities", []))
 	map["edges"].append_array(d.get("edges", []))
@@ -183,7 +190,7 @@ func _more_people(dir: String, tier: int) -> Array:
 ## 이 시대에서 규모마다 나오는 인물 수: {1: n, 2: n, 3: n}
 func roster_counts() -> Dictionary:
 	var dir: String = "res://data/" + era_def(era_id)["dir"]
-	var base: int = _read(dir + "/people.json")["people"].size()
+	var base: int = _read(_file(dir, "/people.json"))["people"].size()
 	var more: Array = _more_people(dir, 3)
 	return {1: base, 2: base + more.filter(func(p): return int(p["tier"]) <= 2).size(), 3: base + more.size()}
 
