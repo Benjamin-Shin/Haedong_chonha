@@ -1,5 +1,7 @@
 .godot/
 *.import
+# 테두리는 무손실로 가져와야 해서 설정을 함께 둔다
+!assets/art/ui/frame.webp.import
 export/
 .DS_Store
 # 배경 음악은 공개 저장소에 올리지 않는다 (docs/music.md)

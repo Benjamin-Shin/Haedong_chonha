@@ -2,7 +2,7 @@
   "_doc": "사람이 만든 그림 에셋의 출처 기록. 그림을 넣을 때마다 한 줄씩 추가한다. 규격과 프롬프트는 docs/art_assets.md 참고.",
   "entries": [
     {
-      "file": "ui/title_bg_01.png",
+      "file": "ui/title_bg_01.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -10,7 +10,7 @@
       "note": "시작 화면 배경 1 (인물과 기마대, 강가 산성)"
     },
     {
-      "file": "ui/title_bg_02.png",
+      "file": "ui/title_bg_02.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -18,7 +18,7 @@
       "note": "시작 화면 배경 2 (안개 낀 계곡과 산성, 삼족오 깃발)"
     },
     {
-      "file": "ui/paper_tile.png",
+      "file": "ui/paper_tile.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -26,7 +26,7 @@
       "note": "한지 종이 질감 (사건 장면 본문 바탕)"
     },
     {
-      "file": "emblems/goguryeo.png",
+      "file": "emblems/goguryeo.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -34,7 +34,7 @@
       "note": "고구려 문장 (삼족오)"
     },
     {
-      "file": "emblems/baekje.png",
+      "file": "emblems/baekje.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -42,7 +42,7 @@
       "note": "백제 문장 (연꽃무늬·봉황, 원형 수정본)"
     },
     {
-      "file": "emblems/silla.png",
+      "file": "emblems/silla.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -50,7 +50,7 @@
       "note": "신라 문장 (금관)"
     },
     {
-      "file": "emblems/gaya.png",
+      "file": "emblems/gaya.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -58,7 +58,7 @@
       "note": "가야 문장 (철갑기마무사·덩이쇠)"
     },
     {
-      "file": "emblems/wa.png",
+      "file": "emblems/wa.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -66,7 +66,7 @@
       "note": "왜 문장 (청동거울·곡옥)"
     },
     {
-      "file": "emblems/china_qi.png",
+      "file": "emblems/china_qi.webp",
       "made_with": "ChatGPT 이미지 생성 (틀) + tools/china_emblem.py (글자)",
       "by": "Benjamin, Claude",
       "date": "2026-12-20",
@@ -74,7 +74,7 @@
       "note": "중국 왕조 문장 (齊)"
     },
     {
-      "file": "emblems/china_sui.png",
+      "file": "emblems/china_sui.webp",
       "made_with": "ChatGPT 이미지 생성 (틀) + tools/china_emblem.py (글자)",
       "by": "Benjamin, Claude",
       "date": "2026-12-20",
@@ -82,7 +82,7 @@
       "note": "중국 왕조 문장 (隋)"
     },
     {
-      "file": "emblems/china_tang.png",
+      "file": "emblems/china_tang.webp",
       "made_with": "ChatGPT 이미지 생성 (틀) + tools/china_emblem.py (글자)",
       "by": "Benjamin, Claude",
       "date": "2026-12-20",
@@ -90,7 +90,7 @@
       "note": "중국 왕조 문장 (唐)"
     },
     {
-      "file": "emblems/turk.png",
+      "file": "emblems/turk.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -98,7 +98,7 @@
       "note": "돌궐 문장 (늑대머리 깃발)"
     },
     {
-      "file": "emblems/malgal.png",
+      "file": "emblems/malgal.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -106,7 +106,7 @@
       "note": "말갈 문장 (해동청·활)"
     },
     {
-      "file": "icons/sheet_stats.png",
+      "file": "icons/sheet_stats.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -114,7 +114,7 @@
       "note": "능력치 아이콘 3×3, 단순 실루엣 수정본 (칸마다 다시 맞춤)"
     },
     {
-      "file": "emblems/balhae.png",
+      "file": "emblems/balhae.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -122,7 +122,7 @@
       "note": "발해 문장 (석등·연꽃·까마귀)"
     },
     {
-      "file": "icons/sheet_commands.png",
+      "file": "icons/sheet_commands.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -130,7 +130,7 @@
       "note": "명령 아이콘 3×3 (칸마다 다시 맞춤)"
     },
     {
-      "file": "events/intro.png",
+      "file": "events/intro.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -138,7 +138,7 @@
       "note": "사건 삽화: 551년 한강을 향하여 (나제 연합군)"
     },
     {
-      "file": "events/naje_alliance_intro.png",
+      "file": "events/naje_alliance_intro.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -146,7 +146,7 @@
       "note": "사건 삽화: 553년 동맹의 끝 (성왕과 진흥왕의 회담)"
     },
     {
-      "file": "events/gwansan_554.png",
+      "file": "events/gwansan_554.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -154,7 +154,7 @@
       "note": "사건 삽화: 554년 관산성 (성왕 피습)"
     },
     {
-      "file": "events/dynasty_sui.png",
+      "file": "events/dynasty_sui.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -162,7 +162,7 @@
       "note": "사건 삽화: 581년 수의 건국 (양견 즉위). sui_598_start용으로 받았으나 장면에 맞춰 배치"
     },
     {
-      "file": "events/sui_598_start.png",
+      "file": "events/sui_598_start.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -170,7 +170,7 @@
       "note": "사건 삽화: 598년 수 문제의 원정 (장마 속 진흙길 행군과 바다의 풍랑)"
     },
     {
-      "file": "events/sui_612_start.png",
+      "file": "events/sui_612_start.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -178,7 +178,7 @@
       "note": "사건 삽화: 612년 113만 대군 (양제 친정 행렬)"
     },
     {
-      "file": "events/sui_612_end_repelled.png",
+      "file": "events/sui_612_end_repelled.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -186,7 +186,7 @@
       "note": "사건 삽화: 612년 살수대첩 (고구려가 막아 낸 결말)"
     },
     {
-      "file": "events/dynasty_tang.png",
+      "file": "events/dynasty_tang.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -194,7 +194,7 @@
       "note": "사건 삽화: 618년 당의 건국 (장안 입성)"
     },
     {
-      "file": "events/tang_645_start.png",
+      "file": "events/tang_645_start.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -202,7 +202,7 @@
       "note": "사건 삽화: 645년 당 태종의 원정 (안시성 토산)"
     },
     {
-      "file": "events/tang_660_start.png",
+      "file": "events/tang_660_start.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -210,7 +210,7 @@
       "note": "사건 삽화: 660년 기벌포 상륙 (당군 13만)"
     },
     {
-      "file": "events/tang_667_start.png",
+      "file": "events/tang_667_start.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -218,7 +218,7 @@
       "note": "사건 삽화: 667년 마지막 원정 (가을 평양성 포위)"
     },
     {
-      "file": "events/balhae_founding.png",
+      "file": "events/balhae_founding.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -226,7 +226,7 @@
       "note": "사건 삽화: 발해의 건국 (동모산의 대조영)"
     },
     {
-      "file": "events/fall.png",
+      "file": "events/fall.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -234,7 +234,7 @@
       "note": "사건 삽화: 나라의 멸망 (공용)"
     },
     {
-      "file": "ui/battle_bg.png",
+      "file": "ui/battle_bg.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -242,7 +242,7 @@
       "note": "공성전 결과 화면 배경"
     },
     {
-      "file": "ui/compass.png",
+      "file": "ui/compass.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -250,7 +250,7 @@
       "note": "지도 구석 나침반 장식"
     },
     {
-      "file": "events/sui_598_end_repelled.png",
+      "file": "events/sui_598_end_repelled.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -258,7 +258,7 @@
       "note": "사건 삽화: 598년 장마와 풍랑 (수군의 퇴각)"
     },
     {
-      "file": "events/sui_598_end_pushed.png",
+      "file": "events/sui_598_end_pushed.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -266,7 +266,7 @@
       "note": "사건 삽화: 598년 요동이 흔들리다 (부교로 요하를 건너는 수군)"
     },
     {
-      "file": "events/sui_612_end_pushed.png",
+      "file": "events/sui_612_end_pushed.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -274,7 +274,7 @@
       "note": "사건 삽화: 612년 요동이 무너지다 (요동성 공격)"
     },
     {
-      "file": "events/sui_612_end_conquered.png",
+      "file": "events/sui_612_end_conquered.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -282,7 +282,7 @@
       "note": "사건 삽화: 612년 고구려 멸망 (가상 결말, 평양성의 수 깃발)"
     },
     {
-      "file": "events/tang_645_end_repelled.png",
+      "file": "events/tang_645_end_repelled.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -290,7 +290,7 @@
       "note": "사건 삽화: 645년 안시성 (눈 속 당군의 철수)"
     },
     {
-      "file": "events/tang_645_end_pushed.png",
+      "file": "events/tang_645_end_pushed.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -298,7 +298,7 @@
       "note": "사건 삽화: 645년 요동이 꺾이다 (당이 차지한 요동성)"
     },
     {
-      "file": "events/tang_660_end_repelled.png",
+      "file": "events/tang_660_end_repelled.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -306,7 +306,7 @@
       "note": "사건 삽화: 660년 백제가 버티다 (물러가는 당 수군)"
     },
     {
-      "file": "events/tang_660_end_pushed.png",
+      "file": "events/tang_660_end_pushed.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -314,7 +314,7 @@
       "note": "사건 삽화: 660년 사비가 흔들리다 (불타는 사비성과 배로 피하는 백제 왕실)"
     },
     {
-      "file": "events/tang_667_end_repelled.png",
+      "file": "events/tang_667_end_repelled.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -322,7 +322,7 @@
       "note": "사건 삽화: 668년 고구려가 버티다 (버려진 당군 진영)"
     },
     {
-      "file": "events/tang_667_end_pushed.png",
+      "file": "events/tang_667_end_pushed.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -330,7 +330,7 @@
       "note": "사건 삽화: 668년 요동을 잃다 (가을 산성을 지나는 당군)"
     },
     {
-      "file": "events/tang_667_end_conquered.png",
+      "file": "events/tang_667_end_conquered.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -338,7 +338,7 @@
       "note": "사건 삽화: 668년 평양성 함락 (가을비 속 내려진 고구려 깃발)"
     },
     {
-      "file": "events/naje_alliance_result_history.png",
+      "file": "events/naje_alliance_result_history.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -346,7 +346,7 @@
       "note": "사건 삽화: 나제동맹이 깨지다 (한강 성에 오른 신라 깃발)"
     },
     {
-      "file": "events/naje_alliance_result_alt.png",
+      "file": "events/naje_alliance_result_alt.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -354,7 +354,7 @@
       "note": "사건 삽화: 동맹이 지켜지다 (한강 성벽 위 두 나라 장수, 신라 금관 무늬 수정본)"
     },
     {
-      "file": "events/ureuk_exile_result_history.png",
+      "file": "events/ureuk_exile_result_history.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -362,7 +362,7 @@
       "note": "사건 삽화: 우륵, 신라로 가다 (가로 비율 수정본)"
     },
     {
-      "file": "events/ureuk_exile_result_alt.png",
+      "file": "events/ureuk_exile_result_alt.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -370,7 +370,7 @@
       "note": "사건 삽화: 우륵이 남다 (가야 궁정의 가야금 연주)"
     },
     {
-      "file": "ui/frame.png",
+      "file": "ui/frame.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -378,7 +378,7 @@
       "note": "대화 상자 테두리 (옻칠 나무와 단청 모서리, 9분할)"
     },
     {
-      "file": "events/sui_unify.png",
+      "file": "events/sui_unify.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -386,7 +386,7 @@
       "note": "사건 삽화: 589년 천하 통일 (장강을 건너는 수 수군)"
     },
     {
-      "file": "events/turk_fall_630.png",
+      "file": "events/turk_fall_630.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -394,7 +394,7 @@
       "note": "사건 삽화: 630년 초원의 몰락 (눈보라 속 당군의 돌궐 본영 기습)"
     },
     {
-      "file": "events/campaign_none.png",
+      "file": "events/campaign_none.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-20",
@@ -402,7 +402,7 @@
       "note": "사건 삽화: 원정은 없었다 (다섯 원정 공용, 평화로운 국경 성과 추수)"
     },
     {
-      "file": "events/dengzhou_732_intro.png",
+      "file": "events/dengzhou_732_intro.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -410,7 +410,7 @@
       "note": "사건 삽화: 732년, 등주로"
     },
     {
-      "file": "events/cheonghae_828.png",
+      "file": "events/cheonghae_828.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -418,7 +418,7 @@
       "note": "사건 삽화: 828년, 청해진"
     },
     {
-      "file": "events/hubaekje_892.png",
+      "file": "events/hubaekje_892.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -426,7 +426,7 @@
       "note": "사건 삽화: 후백제의 건국"
     },
     {
-      "file": "events/khitan_926_start.png",
+      "file": "events/khitan_926_start.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -434,7 +434,7 @@
       "note": "사건 삽화: 925년, 거란이 오다"
     },
     {
-      "file": "events/khitan_926_end_conquered.png",
+      "file": "events/khitan_926_end_conquered.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -442,7 +442,7 @@
       "note": "사건 삽화: 926년, 발해의 멸망"
     },
     {
-      "file": "events/silla_annex_935.png",
+      "file": "events/silla_annex_935.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -450,7 +450,7 @@
       "note": "사건 삽화: 935년, 천 년 사직"
     },
     {
-      "file": "events/gwageo_958.png",
+      "file": "events/gwageo_958.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -458,7 +458,7 @@
       "note": "사건 삽화: 958년, 과거"
     },
     {
-      "file": "events/khitan_1018_start.png",
+      "file": "events/khitan_1018_start.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -466,7 +466,7 @@
       "note": "사건 삽화: 거란의 침입"
     },
     {
-      "file": "events/khitan_1018_end_repelled.png",
+      "file": "events/khitan_1018_end_repelled.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -474,7 +474,7 @@
       "note": "사건 삽화: 1019년, 귀주대첩"
     },
     {
-      "file": "events/mongol_1231_start.png",
+      "file": "events/mongol_1231_start.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -482,7 +482,7 @@
       "note": "사건 삽화: 몽골의 침입"
     },
     {
-      "file": "events/mongol_1259_intro.png",
+      "file": "events/mongol_1259_intro.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -490,7 +490,7 @@
       "note": "사건 삽화: 1259년, 강화"
     },
     {
-      "file": "events/hwangsan_1380.png",
+      "file": "events/hwangsan_1380.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -498,7 +498,7 @@
       "note": "사건 삽화: 1380년, 황산"
     },
     {
-      "file": "events/joseon_1392.png",
+      "file": "events/joseon_1392.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -506,7 +506,7 @@
       "note": "사건 삽화: 1392년, 새 왕조"
     },
     {
-      "file": "events/hanyang_1394.png",
+      "file": "events/hanyang_1394.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -514,7 +514,7 @@
       "note": "사건 삽화: 1394년, 한양"
     },
     {
-      "file": "events/hunmin_1446.png",
+      "file": "events/hunmin_1446.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -522,7 +522,7 @@
       "note": "사건 삽화: 1446년, 훈민정음"
     },
     {
-      "file": "events/imjin_1592_start.png",
+      "file": "events/imjin_1592_start.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -530,7 +530,7 @@
       "note": "사건 삽화: 1592년, 임진왜란"
     },
     {
-      "file": "events/imjin_1592_end_repelled.png",
+      "file": "events/imjin_1592_end_repelled.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -538,7 +538,7 @@
       "note": "사건 삽화: 일본군이 물러가다"
     },
     {
-      "file": "events/byeongja_1636_start.png",
+      "file": "events/byeongja_1636_start.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -546,7 +546,7 @@
       "note": "사건 삽화: 1636년, 병자호란"
     },
     {
-      "file": "events/byeongja_1637_intro.png",
+      "file": "events/byeongja_1637_intro.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -554,7 +554,7 @@
       "note": "사건 삽화: 1637년, 남한산성"
     },
     {
-      "file": "events/ganghwa_1876.png",
+      "file": "events/ganghwa_1876.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -562,7 +562,7 @@
       "note": "사건 삽화: 1876년, 강화도 조약"
     },
     {
-      "file": "events/ugeumchi_1894.png",
+      "file": "events/ugeumchi_1894.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -570,7 +570,7 @@
       "note": "사건 삽화: 1894년, 우금치"
     },
     {
-      "file": "events/eulsa_1905_intro.png",
+      "file": "events/eulsa_1905_intro.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -578,7 +578,7 @@
       "note": "사건 삽화: 1905년, 중명전"
     },
     {
-      "file": "events/army_disband_1907.png",
+      "file": "events/army_disband_1907.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -586,7 +586,7 @@
       "note": "사건 삽화: 1907년, 군대 해산"
     },
     {
-      "file": "events/gyeongsul_1910_intro.png",
+      "file": "events/gyeongsul_1910_intro.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -594,7 +594,7 @@
       "note": "사건 삽화: 1910년 8월"
     },
     {
-      "file": "events/march_first_1919.png",
+      "file": "events/march_first_1919.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -602,7 +602,7 @@
       "note": "사건 삽화: 1919년 3월 1일"
     },
     {
-      "file": "events/provisional_1919.png",
+      "file": "events/provisional_1919.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -610,7 +610,7 @@
       "note": "사건 삽화: 1919년, 상하이"
     },
     {
-      "file": "events/gwangbokgun_1940.png",
+      "file": "events/gwangbokgun_1940.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -618,7 +618,7 @@
       "note": "사건 삽화: 1940년, 한국광복군"
     },
     {
-      "file": "events/liberation_1945.png",
+      "file": "events/liberation_1945.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -626,7 +626,7 @@
       "note": "사건 삽화: 1945년, 광복"
     },
     {
-      "file": "events/corp_armistice.png",
+      "file": "events/corp_armistice.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -634,7 +634,7 @@
       "note": "사건 삽화: 1953년, 정전"
     },
     {
-      "file": "events/corp_plan1.png",
+      "file": "events/corp_plan1.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -642,7 +642,7 @@
       "note": "사건 삽화: 1962년, 경제개발 계획"
     },
     {
-      "file": "events/corp_expressway.png",
+      "file": "events/corp_expressway.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -650,7 +650,7 @@
       "note": "사건 삽화: 1970년, 경부고속도로"
     },
     {
-      "file": "events/corp_oil1.png",
+      "file": "events/corp_oil1.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -658,7 +658,7 @@
       "note": "사건 삽화: 1973년, 석유 파동"
     },
     {
-      "file": "events/corp_mideast.png",
+      "file": "events/corp_mideast.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -666,7 +666,7 @@
       "note": "사건 삽화: 1975년, 중동으로"
     },
     {
-      "file": "events/corp_labor87.png",
+      "file": "events/corp_labor87.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -674,7 +674,7 @@
       "note": "사건 삽화: 1987년, 노동자 대투쟁"
     },
     {
-      "file": "events/corp_olympics.png",
+      "file": "events/corp_olympics.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -682,7 +682,7 @@
       "note": "사건 삽화: 1988년, 서울 올림픽"
     },
     {
-      "file": "events/corp_imf.png",
+      "file": "events/corp_imf.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -690,7 +690,7 @@
       "note": "사건 삽화: 1997년, 외환위기"
     },
     {
-      "file": "events/campaign_pushed.png",
+      "file": "events/campaign_pushed.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -698,7 +698,7 @@
       "note": "사건 삽화: 성이 짓밟히다"
     },
     {
-      "file": "emblems/china_song.png",
+      "file": "emblems/china_song.webp",
       "made_with": "ChatGPT 이미지 생성, 글자 수정",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -706,7 +706,7 @@
       "note": "송 문장 (당 문장에서 글자만 바꿈)"
     },
     {
-      "file": "emblems/china_ming.png",
+      "file": "emblems/china_ming.webp",
       "made_with": "ChatGPT 이미지 생성, 글자 수정",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -714,7 +714,7 @@
       "note": "명 문장 (당 문장에서 글자만 바꿈)"
     },
     {
-      "file": "emblems/china_qing.png",
+      "file": "emblems/china_qing.webp",
       "made_with": "ChatGPT 이미지 생성, 글자 수정",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -722,7 +722,7 @@
       "note": "청 문장 (당 문장에서 글자만 바꿈)"
     },
     {
-      "file": "emblems/goryeo.png",
+      "file": "emblems/goryeo.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -730,7 +730,7 @@
       "note": "고려 문장 (청자 바탕 학)"
     },
     {
-      "file": "emblems/joseon.png",
+      "file": "emblems/joseon.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -738,7 +738,7 @@
       "note": "조선 문장 (일월오봉)"
     },
     {
-      "file": "emblems/joseon_empire.png",
+      "file": "emblems/joseon_empire.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -746,7 +746,7 @@
       "note": "대한제국 문장 (오얏꽃)"
     },
     {
-      "file": "events/corp_intro.png",
+      "file": "events/corp_intro.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -754,7 +754,7 @@
       "note": "현대 첫 장면: 1953년 장터"
     },
     {
-      "file": "events/intro_goryeo.png",
+      "file": "events/intro_goryeo.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -762,7 +762,7 @@
       "note": "고려 첫 장면: 후삼국 통일"
     },
     {
-      "file": "events/intro_joseon.png",
+      "file": "events/intro_joseon.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -770,7 +770,7 @@
       "note": "조선 첫 장면: 1392년"
     },
     {
-      "file": "events/intro_modern.png",
+      "file": "events/intro_modern.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -778,7 +778,7 @@
       "note": "근대 첫 장면: 1897년 대한제국"
     },
     {
-      "file": "events/intro_north_south.png",
+      "file": "events/intro_north_south.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -786,7 +786,7 @@
       "note": "남북국 첫 장면: 698년"
     },
     {
-      "file": "events/zhou_unify_577.png",
+      "file": "events/zhou_unify_577.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -794,7 +794,7 @@
       "note": "사건 삽화: 577년 북주의 화북 통일"
     },
     {
-      "file": "ui/title_modern_01.png",
+      "file": "ui/title_modern_01.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -802,7 +802,7 @@
       "note": "근대 시작 화면"
     },
     {
-      "file": "ui/title_contemporary_01.png",
+      "file": "ui/title_contemporary_01.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -818,7 +818,7 @@
       "note": "앱 아이콘 (삼족오)"
     },
     {
-      "file": "icons/sheet_menu.png",
+      "file": "icons/sheet_menu.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -826,7 +826,7 @@
       "note": "단추 아이콘 3×3: 위쪽 메뉴와 사람·조정 단추"
     },
     {
-      "file": "icons/sheet_meet.png",
+      "file": "icons/sheet_meet.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -834,7 +834,7 @@
       "note": "단추 아이콘 3×3: 만남과 계파 단추"
     },
     {
-      "file": "icons/sheet_hero.png",
+      "file": "icons/sheet_hero.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -842,7 +842,7 @@
       "note": "단추 아이콘 3×3: 주인공의 할 일"
     },
     {
-      "file": "icons/sheet_life.png",
+      "file": "icons/sheet_life.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -850,7 +850,7 @@
       "note": "단추 아이콘 3×3: 신분별 할 일과 전투"
     },
     {
-      "file": "icons/sheet_war.png",
+      "file": "icons/sheet_war.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -858,7 +858,7 @@
       "note": "단추 아이콘 3×3: 책략과 전투 단추"
     },
     {
-      "file": "icons/sheet_corp.png",
+      "file": "icons/sheet_corp.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
@@ -868,7 +868,7 @@
   ],
   "assets": [
     {
-      "file": "portraits/default_m.png",
+      "file": "portraits/default_m.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-21",
@@ -876,7 +876,7 @@
       "note": "남성 기본 초상 (얼굴 없는 실루엣, 투명 배경)"
     },
     {
-      "file": "portraits/default_f.png",
+      "file": "portraits/default_f.webp",
       "made_with": "ChatGPT 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-21",

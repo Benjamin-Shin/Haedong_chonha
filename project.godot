@@ -34,6 +34,13 @@ window/stretch/aspect="expand"
 
 theme/custom_font="res://assets/fonts/NotoSansKR-Medium.ttf"
 
+[importer_defaults]
+
+texture={
+"compress/lossy_quality": 0.9,
+"compress/mode": 1
+}
+
 [rendering]
 
 environment/defaults/default_clear_color=Color(0.141, 0.282, 0.357, 1)
