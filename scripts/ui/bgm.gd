@@ -46,6 +46,11 @@ func _ready() -> void:
 
 
 # ───────────── 곡 찾기 ─────────────
+## 내보낸 게임에서 곡을 넣는 폴더 (실행 파일 옆 music). 편집기에서 돌릴 때는 빈 값
+func beside() -> String:
+	return "" if OS.has_feature("editor") else OS.get_executable_path().get_base_dir().path_join("music")
+
+
 func scan() -> void:
 	songs.clear()
 	strange.clear()
@@ -56,6 +61,13 @@ func scan() -> void:
 	if DirAccess.dir_exists_absolute(dir):
 		for f in DirAccess.get_files_at(dir):
 			names[f] = true
+	for f in names:
+		names[f] = dir.path_join(f)
+	# 내보낸 게임은 실행 파일 옆 music 폴더의 곡도 튼다. 이름이 같으면 이쪽을 쓴다
+	var out_dir := beside()
+	if out_dir != "" and DirAccess.dir_exists_absolute(out_dir):
+		for f in DirAccess.get_files_at(out_dir):
+			names[f] = out_dir.path_join(f)
 	var known := {COMMON: true, TITLE: true, BATTLE: true}
 	for s in GameData.surnames:
 		known[s["surname"]] = true
@@ -70,7 +82,7 @@ func scan() -> void:
 			strange.append(f)     # 외국 성씨일 수도 있으니 쓰기는 한다
 		if not songs.has(p["key"]):
 			songs[p["key"]] = []
-		songs[p["key"]].append({"n": p["n"], "path": dir.path_join(f), "label": compose(f.get_basename())})
+		songs[p["key"]].append({"n": p["n"], "path": names[f], "label": compose(f.get_basename())})
 	for k in songs:
 		songs[k].sort_custom(func(a, b): return a["n"] < b["n"] or (a["n"] == b["n"] and a["label"] < b["label"]))
 
@@ -269,7 +281,7 @@ func _apply() -> void:
 ## 소리 설정 창에 보일 한 줄 안내
 func status() -> String:
 	if songs.is_empty():
-		return "넣은 곡이 없습니다. assets/music 폴더에 김_1.ogg처럼 넣으면 나옵니다."
+		return "넣은 곡이 없습니다. %s 폴더에 김_1.ogg처럼 넣으면 나옵니다." % ("assets/music" if beside() == "" else "실행 파일 옆 music")
 	var n := 0
 	for k in songs:
 		n += songs[k].size()

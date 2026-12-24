@@ -77,8 +77,9 @@ func _run() -> void:
 	main._enter_game()
 	await _frames(5)
 	await _close_dialogs()
-	# 화면을 직접 덮는 것: 위쪽 바, 확대 단추, 오른쪽 메뉴
-	var panels: Array = main.hud.get_children().filter(func(c): return c.visible).map(func(c): return c.get_global_rect())
+	# 화면을 직접 덮는 것: 위쪽 바, 확대 단추, 오른쪽 메뉴, 길잡이 창 (길잡이 자체는 테두리를 그리려고 화면 전체를 덮지만 마우스는 받지 않는다)
+	var panels: Array = main.hud.get_children().filter(func(c): return c.visible and c != main.guide).map(func(c): return c.get_global_rect())
+	panels.append(main.guide.panel.get_global_rect())
 	var scroll: ScrollContainer = main.side_box.get_parent().get_parent()
 	var bar := scroll.get_v_scroll_bar()
 

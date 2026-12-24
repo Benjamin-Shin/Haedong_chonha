@@ -134,7 +134,7 @@ static func found(h: Node, o: Dictionary, past: Dictionary = {}) -> bool:
 	row.call("창업할 도시", city)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 %s, 돈 %s으로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], "·".join((o["inds"] if future else [first]).map(func(x): return g.iname(x))), "둘" if future else "하나", Corp.money(cash)]))
+	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 %s, 돈 %s(으)로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], "·".join((o["inds"] if future else [first]).map(func(x): return g.iname(x))), "둘" if future else "하나", Corp.money(cash)]))
 	v.add_child(box)
 	if not await h._wait(h._dialog("%d년, 창업" % g.start_year, v, "문을 연다", "취소")):
 		Corp.use_world("", era)
@@ -284,7 +284,7 @@ func _build() -> void:
 
 func _label(t: String, fs: int, col: Color, big: bool = false) -> Label:
 	var l := Label.new()
-	l.text = t
+	l.text = Josa.fix(t)
 	l.add_theme_font_size_override("font_size", fs)
 	l.add_theme_color_override("font_color", col)
 	if big:
@@ -731,16 +731,7 @@ func _save() -> bool:
 	return ok
 
 func _option_rows() -> Array:
-	var cb := CheckBox.new()
-	var write := func(on: bool): cb.text = "길잡이 보기" + (" · 켬" if on else " · 끔")
-	cb.button_pressed = not guide.state["off"]
-	write.call(cb.button_pressed)
-	cb.tooltip_text = "할 일을 알려 주는 지도 왼쪽 위의 창"
-	cb.toggled.connect(func(on):
-		write.call(on)
-		guide.state["off"] = not on
-		guide.update())
-	return [cb]
+	return [guide.option_row()]
 
 func close() -> void:
 	map.queue_free()
@@ -877,7 +868,7 @@ func _show_births() -> void:
 		var k := c.person(b["id"])
 		var p := c.person(b["parent"])
 		return {"who": p["name"], "portrait": portrait(p), "name": k["name"], "note": "커서 가문의 일을 맡습니다.", "taken": taken,
-			"line": "%s, %s 부부가 %s을 얻었습니다." % [p["name"], p["spouse"], "딸" if k["sex"] == "f" else "아들"],
+			"line": "%s, %s 부부가 %s을(를) 얻었습니다." % [p["name"], p["spouse"], "딸" if k["sex"] == "f" else "아들"],
 			"parts": Naming.parts(k["name"], sur), "suggest": func(): return sur + c._given(k["sex"])})
 	var names: Array = await BirthDialog.ask(host, c.date_str(), rows, "corp_birth")
 	for i in bs.size():

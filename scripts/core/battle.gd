@@ -172,11 +172,11 @@ static func duel(game, st: Dictionary) -> void:
 		st["at"] *= 0.88
 	var wn: String = game.people[win]["name"]
 	var ln: String = game.people[lose]["name"]
-	add_round(st, "일기토! %s와 %s가 맞붙었다. %s의 승리%s." % [game.people[a["g"]]["name"], game.people[d["g"]]["name"], wn, (", " + ln + " 전사") if kill else ""], true)
+	add_round(st, "일기토! %s과(와) %s이(가) 맞붙었다. %s의 승리%s." % [game.people[a["g"]]["name"], game.people[d["g"]]["name"], wn, (", " + ln + " 전사") if kill else ""], true)
 
 
 static func add_round(st: Dictionary, text: String, key: bool) -> void:
-	st["rounds"].append({"at": st["at"], "dt": st["dt"], "def": st["def"], "key": key, "text": text})
+	st["rounds"].append({"at": st["at"], "dt": st["dt"], "def": st["def"], "key": key, "text": Josa.fix(text)})
 
 
 ## 한 합을 싸운다. 승패가 갈렸거나 10합이 끝났으면 true.

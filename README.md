@@ -25,6 +25,7 @@
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
 - ESC 메뉴: 저장, 옵션(소리와 게임 설정), 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
+- 길잡이와 도움말(`docs/guide.md`): 처음 하는 사람에게 나라, 왕, 성주, 벼슬아치, 상인, 노예 같은 처지에 맞는 첫 할 일을 한 걸음씩 알려 준다. 도움말은 위쪽 단추나 F1
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
 
@@ -32,7 +33,7 @@
 
 ## 실행
 
-Godot 4.3 이상에서 이 폴더를 프로젝트로 열고 실행(F5)합니다.
+Godot 4.4 이상에서 이 폴더를 프로젝트로 열고 실행(F5)합니다. 설치 없이 켜는 윈도우 실행 파일은 `docs/windows.md`를 봅니다.
 
 ```
 # 헤드리스 스모크 테스트: 플레이 가능한 세력마다 60턴 자동 진행
@@ -53,6 +54,8 @@ godot --headless --path . --script res://tests/train_test.gd
 godot --headless --path . --script res://tests/steward_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
 godot --headless --path . --script res://tests/game_menu_test.gd
+# 옛 시대 길잡이: 처지마다 시키는 대로 따라가기, 귀띔, 도움말, 저장
+godot --headless --path . --script res://tests/era_guide_test.gd
 # 미래: 새로 시작, 현대에서 이어 가기, 규칙
 godot --headless --path . --script res://tests/future_test.gd -- 4
 # 세계에 맞는 사건: 고구려가 통일한 세계와 실제 역사 (data, real, north_south, goryeo, joseon, modern으로 나누어 돌릴 수 있다)
@@ -61,6 +64,8 @@ godot --headless --path . --script res://tests/world_test.gd -- data
 godot --headless --path . --script res://tests/legacy_test.gd
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
+# 조사: 굳은 조사("%s을")와 남은 표시("을(를)") 찾기 (docs/josa.md)
+godot --headless --path . --script res://tests/josa_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```
@@ -76,6 +81,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
 | `scripts/core/legacy.gd` | 근대까지의 결과를 현대의 기업 가문으로 잇기 (`docs/worlds.md`) |
+| `scripts/core/josa.gd` | 앞말에 맞는 조사 고르기 (`docs/josa.md`) |
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
 | `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |
 | `scripts/core/talent.gd` | 재야의 유랑과 등용, 수소문, 성주의 인재 요청 |
@@ -84,6 +90,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
+| `scripts/ui/guide.gd`, `era_guide.gd`, `corp_guide.gd` | 길잡이와 도움말의 틀, 옛 시대, 현대·미래 (`docs/guide.md`) |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/minimap.gd` | 미니맵: 전체 지도와 지금 보이는 곳, 눌러서 이동 |
 | `scripts/ui/map_scenery.gd` | 지도의 강, 호수, 산줄기, 명산과 명소 그림 |

@@ -186,7 +186,7 @@ static func leave(game) -> String:
 		return Bonds._done(game, "계파를 해산했다. 따르던 사람들이 섭섭해한다. (친밀도 -10)", "info")
 	game.people[my]["party"] = ""
 	Bonds.add(game, l, my, -15)
-	return Bonds._done(game, "%s에서 나왔다. (%s와의 친밀도 -15)" % [title(game, l), game.people[l]["name"]], "info")
+	return Bonds._done(game, "%s에서 나왔다. (%s과(와)의 친밀도 -15)" % [title(game, l), game.people[l]["name"]], "info")
 
 
 # ───────────── 세월 ─────────────
