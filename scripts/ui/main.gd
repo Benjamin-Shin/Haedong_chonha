@@ -1959,6 +1959,7 @@ func _after_events() -> void:
 		await _show_stories()
 	await _show_crowns()
 	await _show_posting()
+	await _show_births()
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
 	if not Game.plot.is_empty() and not Game.over:
@@ -2047,6 +2048,34 @@ func _show_posting() -> bool:
 		return false
 	await _story_dialog(st)
 	return true
+
+
+## 주인공 가문에 태어난 아이를 한 창에 모아 알린다. 실제 인물은 역사의 이름 그대로, 가상 인물은 이름을 짓는다.
+func _show_births() -> void:
+	var bs: Array = Game.births.filter(func(b): return Game.people.has(b["id"]) and Game.people.has(b["parent"]))
+	Game.births.clear()
+	if bs.is_empty() or Game.over:
+		return
+	var taken = func(n: String): return Game.people.values().any(func(x): return x["name"] == n and not bs.any(func(b): return b["id"] == x["id"]))
+	var rows: Array = []
+	for b in bs:
+		var k: Dictionary = Game.people[b["id"]]
+		var g: Dictionary = Game.people[b["parent"]]
+		var female: bool = k.get("gender", "m") == "f"
+		var r = {"who": g["name"], "portrait": Game.portrait(g["id"]), "name": k["name"], "taken": taken,
+			"line": "%s, %s 부부가 %s을 얻었습니다." % [g["name"], g["spouse"], "딸" if female else "아들"],
+			"note": "%d년에 어른이 됩니다." % int(k["a"])}
+		if k.get("fic", false):
+			var def: Dictionary = GameData.clans.get(k["clan"], {})
+			r["parts"] = Naming.parts(k["name"], def.get("surname", ""), def.get("name_style", "kr"))
+			r["suggest"] = func(): return Game._heir_name(str(k["clan"]), female)
+		else:
+			r["note"] = "역사에 이름이 남은 인물이라 그 이름을 그대로 씁니다. " + r["note"]
+		rows.append(r)
+	var names: Array = await BirthDialog.ask(self, Game.date_str(), rows)
+	for i in bs.size():
+		Game.name_child(bs[i], names[i])
+	_refresh()
 
 
 func _load_crown_log_only() -> bool:

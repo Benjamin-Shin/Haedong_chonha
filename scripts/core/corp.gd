@@ -60,6 +60,7 @@ var stories: Array = []          # 화면에 보여 줄 사건 {id, title, date,
 var prompts: Array = []          # 플레이어가 답할 일 {kind, title, text, options, ...}
 var log_lines: Array = []
 var chron: Array = []
+var births: Array = []           # 이번 계절에 우리 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}. 답이 없어도 놀이는 이어진다
 var over := ""                   # "" | "bankrupt" | "line" | "end"
 var gen := 1                     # 몇 대 회장인가
 var next_id := 0
@@ -299,6 +300,19 @@ func _child(p: Dictionary, born: int) -> Dictionary:
 	k["parent"] = p["id"]
 	p["born_y"] = born
 	return k
+
+## 출생을 적는 글: [기록, 연표]
+func _birth_text(k: Dictionary, p: Dictionary) -> Array:
+	return [josa("%s에게 %s %s이(가) 태어났다." % [p["name"], "딸" if k["sex"] == "f" else "아들", k["name"]]), josa("%s 태어나다. 부모 %s." % [k["name"], p["name"]])]
+
+## 새로 태어난 아이의 이름을 바꾼다. 이미 적은 기록과 연표도 고친다.
+func name_child(b: Dictionary, full: String) -> void:
+	if full == "":
+		return
+	var k := person(b["id"])
+	k["name"] = full
+	for i in 2:
+		b["notes"][i]["t"] = _birth_text(k, person(b["parent"]))[i]
 
 func birth_p(n: int) -> float:
 	for row in BIRTH_P:
@@ -1102,6 +1116,7 @@ func act_marry(pid: String, m: Dictionary) -> Dictionary:
 func end_turn() -> void:
 	if over != "" or not prompts.is_empty():
 		return
+	births.clear()
 	for f in alive_firms():
 		if f["id"] != me:
 			_ai(f)
@@ -1179,8 +1194,9 @@ func _yearly() -> void:
 		if p["spouse"] != "" and not p.get("wed_out", false) and a <= (42 if p["sex"] == "f" else 48) and year() - int(p["born_y"]) >= 2 and rng.randf() < birth_p(kids(p["id"]).size()):
 			var k := _child(p, year())
 			if f["id"] == me:
-				_log("%s에게 %s %s이(가) 태어났다." % [p["name"], "딸" if k["sex"] == "f" else "아들", k["name"]], "good")
-				_chron("%s 태어나다. 부모 %s." % [k["name"], p["name"]], "")
+				_log(_birth_text(k, p)[0], "good")
+				_chron(_birth_text(k, p)[1], "")
+				births.append({"id": k["id"], "parent": p["id"], "notes": [log_lines[-1], chron[-1]]})
 		if f["id"] == me and a == 19 and p["edu"] == "":
 			prompts.append({"kind": "edu", "title": "%s의 앞날" % p["name"], "text": "%s의 %s %s이(가) 스무 살을 앞두고 있습니다. 무엇을 배우게 할까요?" % [person(p["parent"]).get("name", ""), "딸" if p["sex"] == "f" else "아들", p["name"]],
 				"options": ["유학을 보낸다 · 안목 +8, 협상 +4 (%s)" % money(scale() * 0.2), "공장 말단에서 시작하게 한다 · 추진 +6, 인망 +8", "국내 대학에서 경영을 배운다 · 경영 +7, 협상 +3"], "who": p["id"]})
