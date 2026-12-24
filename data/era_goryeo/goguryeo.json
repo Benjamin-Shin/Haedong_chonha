@@ -1,0 +1,967 @@
+{
+ "_note": "가상 역사: 고구려가 삼국을 하나로 묶은 세계의 사건. 모두 지어낸 것이라 역사 배경 글을 달지 않는다. needs의 leads는 고구려가 한반도 성의 6할 넘게 쥐고 있을 때만 일어난다는 뜻이다. 규칙은 docs/worlds.md",
+ "needs": {
+  "leads": "goguryeo"
+ },
+ "era_name": "통일 고구려 중기",
+ "peace": [
+  {
+   "_doc": "한반도를 하나로 묶은 고구려와 바깥 나라의 큰 전쟁은 사건으로 일어난다 (고려·조선의 평화 규칙과 같은 뜻). 플레이어가 먼저 치면 깨진다",
+   "a": "goguryeo",
+   "b": "*",
+   "until": 1392,
+   "except": [
+    "silla",
+    "baekje",
+    "gaya",
+    "balhae",
+    "hubaekje",
+    "hojok",
+    "jangan",
+    "taebong",
+    "goryeo",
+    "daewi",
+    "sambyeolcho",
+    "minran",
+    "joseon"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "gg_khitan_1018",
+   "year": 1018,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "khitan",
+   "target": "goguryeo",
+   "army": 90000,
+   "waves": 4,
+   "attrition": 0.8,
+   "train": 70,
+   "generals": [
+    "kt07"
+   ],
+   "script": "gg_khitan_1018",
+   "name": "요의 침입",
+   "withdraw": true,
+   "needs": {
+    "border": [
+     "khitan",
+     "goguryeo"
+    ]
+   }
+  },
+  {
+   "id": "gg_tripitaka_1087",
+   "year": 1087,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 6
+    },
+    {
+     "type": "gold",
+     "faction": "goguryeo",
+     "add": -400
+    }
+   ],
+   "chron": "고구려가 평양에서 대장경을 새겨 마치다.",
+   "script": "gg_tripitaka_1087"
+  },
+  {
+   "id": "gg_mongol_1231",
+   "year": 1231,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "mongol",
+   "target": "goguryeo",
+   "army": 70000,
+   "waves": 6,
+   "attrition": 0.8,
+   "train": 80,
+   "generals": [
+    "mg04"
+   ],
+   "script": "gg_mongol_1231",
+   "name": "몽골의 침입",
+   "withdraw": true,
+   "needs": {
+    "border": [
+     "mongol",
+     "goguryeo"
+    ]
+   }
+  },
+  {
+   "id": "gg_type_1239",
+   "year": 1239,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "grow",
+     "faction": "goguryeo",
+     "comm": 15
+    },
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 2
+    }
+   ],
+   "chron": "전쟁 속에서 책이 불타자 고구려가 쇠를 부어 글자를 만들다.",
+   "script": "gg_type_1239"
+  },
+  {
+   "id": "gg_mongol_1253",
+   "year": 1253,
+   "season": 2,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "mongol",
+   "target": "goguryeo",
+   "army": 80000,
+   "waves": 6,
+   "attrition": 0.8,
+   "train": 80,
+   "generals": [
+    "mg05"
+   ],
+   "script": "gg_mongol_1253",
+   "name": "몽골의 두 번째 침입",
+   "withdraw": true,
+   "needs": {
+    "border": [
+     "mongol",
+     "goguryeo"
+    ]
+   }
+  },
+  {
+   "id": "gg_cotton_1364",
+   "year": 1364,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "grow",
+     "faction": "goguryeo",
+     "agri": 25,
+     "comm": 15
+    },
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 5
+    }
+   ],
+   "chron": "남쪽 들에 목화가 퍼져 고구려의 겨울이 달라지다.",
+   "script": "gg_cotton_1364"
+  }
+ ],
+ "forks": [
+  {
+   "id": "gg_exam_958",
+   "year": 958,
+   "season": 1,
+   "chooser": "goguryeo",
+   "title": "958년, 글로 뽑을까, 활로 뽑을까",
+   "desc": "벼슬이 다섯 부의 집안에서만 나온다는 불만이 높다. 태학에서는 글 시험을, 경당에서는 활쏘기와 말타기를 겨루자고 한다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "태학에서 글 시험을 연다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 400
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 4
+     }
+    ],
+    "facts": [
+     "gg_exam"
+    ],
+    "chron": "고구려가 태학에서 글 시험으로 관리를 뽑기 시작하다."
+   },
+   "alts": [
+    {
+     "label": "경당에서 활과 글을 함께 겨룬다",
+     "effects": [
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 25
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": 3
+      }
+     ],
+     "facts": [
+      "gg_gyeongdang"
+     ],
+     "chron": "고구려가 경당의 젊은이들을 활과 글로 겨루어 뽑다."
+    }
+   ]
+  },
+  {
+   "id": "gg_liao_993",
+   "year": 993,
+   "season": 2,
+   "chooser": "goguryeo",
+   "title": "993년, 요의 사신",
+   "desc": "요의 사신이 국경에 와 말했다. '초원은 우리 것이니 요하 서쪽을 넘보지 마시오.' 고구려가 살아 있는 세상에서는 누구도 고구려의 옛 땅을 달라고 하지 못한다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "형제의 나라로 맺고 장을 연다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "khitan",
+      "add": 35
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 600
+     }
+    ],
+    "facts": [
+     "gg_liao_peace"
+    ],
+    "chron": "고구려와 요가 형제의 나라를 맺고 국경에 장을 열다."
+   },
+   "alts": [
+    {
+     "label": "요하 가에 군사를 늘린다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "khitan",
+       "add": -25
+      },
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -300
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 50,
+       "cities": [
+        "yodong",
+        "ansi",
+        "sinseong",
+        "bisa",
+        "buyeo"
+       ]
+      }
+     ],
+     "facts": [
+      "gg_liao_hard"
+     ],
+     "chron": "고구려가 요의 사신을 돌려보내고 요하의 성을 굳히다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "khitan"
+    ]
+   }
+  },
+  {
+   "id": "gg_jurchen_1115",
+   "year": 1115,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "1115년, 북쪽 숲의 아골타",
+   "desc": "여진의 여러 부족이 아골타 아래로 모인다. 그들 가운데는 대대로 고구려의 깃발 아래 싸운 말갈의 후손이 많다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "벼슬과 땅을 주어 품는다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "jurchen",
+      "add": 45
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -600
+     }
+    ],
+    "facts": [
+     "gg_jurchen_kin"
+    ],
+    "chron": "고구려가 여진의 부족장들에게 벼슬을 주고 한집안으로 대하다."
+   },
+   "alts": [
+    {
+     "label": "국경의 숲에 성을 쌓아 막는다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "jurchen",
+       "add": -35
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 50,
+       "cities": [
+        "gilju",
+        "namgyeong",
+        "chaek",
+        "sanggyeong",
+        "dongmo"
+       ]
+      }
+     ],
+     "facts": [
+      "gg_jurchen_wall"
+     ],
+     "chron": "고구려가 여진을 막는 성을 동북쪽에 쌓다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "jurchen"
+    ]
+   }
+  },
+  {
+   "id": "gg_warriors_1170",
+   "year": 1170,
+   "season": 2,
+   "chooser": "goguryeo",
+   "title": "1170년, 검은 옷의 무사들",
+   "desc": "무사들이 궁궐 앞마당에 앉아 움직이지 않는다. 싸움터에서는 앞에 서고 잔치에서는 문밖에 선 세월이 길었다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "무사에게도 재상의 길을 연다",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 4
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -300
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "def": 15
+     }
+    ],
+    "facts": [
+     "gg_warriors_heard"
+    ],
+    "chron": "고구려가 무사에게도 재상에 오르는 길을 열다."
+   },
+   "alts": [
+    {
+     "label": "궁궐 밖으로 내쫓는다",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": -6
+      },
+      {
+       "type": "calamity",
+       "faction": "goguryeo",
+       "troops": 0.85
+      }
+     ],
+     "facts": [
+      "gg_warriors_exiled"
+     ],
+     "chron": "고구려의 조정이 무사들을 궁궐에서 내쫓다. 많은 군사가 창을 놓고 흩어지다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1259",
+   "year": 1259,
+   "season": 1,
+   "chooser": "goguryeo",
+   "title": "1259년, 칸의 자리가 비다",
+   "desc": "몽골의 칸이 죽고 형제들이 자리를 다툰다. 쿠빌라이가 사람을 보내 화친을 묻는다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "화친을 맺고 초원길을 연다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "mongol",
+      "add": 60
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 800
+     }
+    ],
+    "facts": [
+     "gg_mongol_peace"
+    ],
+    "chron": "고구려가 쿠빌라이와 화친하고 초원길의 장사를 열다."
+   },
+   "alts": [
+    {
+     "label": "틈을 타 국경을 굳힌다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "mongol",
+       "add": -30
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 45
+      }
+     ],
+     "facts": [
+      "gg_mongol_fight"
+     ],
+     "chron": "고구려가 몽골의 화친을 물리치고 모든 성을 고쳐 쌓다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "mongol"
+    ]
+   }
+  },
+  {
+   "id": "gg_land_1388",
+   "year": 1388,
+   "season": 1,
+   "chooser": "goguryeo",
+   "title": "1388년, 땅의 주인",
+   "desc": "전쟁이 이어지는 동안 큰 집안들이 산과 강을 경계로 땅을 차지했다. 농부 하나가 주인 일곱에게 세를 낸다는 말이 돈다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "땅문서를 모아 다시 나눈다",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 10
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -600
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "agri": 20
+     }
+    ],
+    "facts": [
+     "gg_land"
+    ],
+    "chron": "고구려가 땅문서를 거두어 농부에게 땅을 다시 나누다."
+   },
+   "alts": [
+    {
+     "label": "큰 집안의 땅을 인정하고 세금을 받는다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 1800
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": -6
+      }
+     ],
+     "facts": [
+      "gg_estates"
+     ],
+     "chron": "고구려가 큰 집안의 땅을 인정하고 그 대신 무거운 세금을 매기다."
+    }
+   ]
+  }
+ ],
+ "scripts": [
+  {
+   "id": "intro_carry",
+   "title": "천 년의 나라",
+   "art": "intro_gg_goryeo",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "고구려가 삼국을 하나로 묶고도 이백 년 넘게 흘렀다. 남쪽의 노인들도 이제 자기를 고구려 사람이라 부른다."
+    },
+    {
+     "who": "narr",
+     "text": "실제 역사에서는 왕건이 고구려를 잇는다며 고려를 세웠습니다. 이 세계에서는 고구려가 무너진 적이 없으니 이을 까닭도 없습니다. 북쪽 초원에서 새 바람이 일어납니다."
+    }
+   ]
+  },
+  {
+   "id": "gg_exam_958_result",
+   "title": "958년, 글로 뽑을까, 활로 뽑을까",
+   "when": {
+    "facts": [
+     "gg_exam"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양 태학 마당에 삼천 명이 앉아 붓을 들었다. 급제한 이의 절반이 이름 없는 집의 아들이었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_exam_958_result",
+   "title": "958년, 글로 뽑을까, 활로 뽑을까",
+   "when": {
+    "facts": [
+     "gg_gyeongdang"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "고을마다 있는 경당에서 젊은이들이 낮에는 활을 쏘고 밤에는 책을 읽었다. 해마다 봄 사냥에서 가장 뛰어난 이가 벼슬을 받았다."
+    },
+    {
+     "who": "narr",
+     "text": "온달도 그런 봄 사냥에서 이름을 알렸다고 전한다."
+    }
+   ]
+  },
+  {
+   "id": "gg_liao_993_result",
+   "title": "993년, 요의 사신",
+   "when": {
+    "facts": [
+     "gg_liao_peace"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "두 나라의 사신이 요하 가운데 섬에서 술을 나누었다. 그해 겨울 국경의 봉화는 한 번도 오르지 않았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_liao_993_result",
+   "title": "993년, 요의 사신",
+   "when": {
+    "facts": [
+     "gg_liao_hard"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "사신은 빈손으로 돌아갔다. 요동의 성마다 돌을 나르는 소리가 겨울까지 이어졌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_1018_start",
+   "title": "1018년, 요하를 건넌 요",
+   "art": "khitan_1018_start",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요의 십만 대군이 얼어붙은 요하를 건넜다. 화친을 말하던 사신의 발자국이 채 지워지기 전이었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_1018_none",
+   "title": "요의 침입",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "국경에 이른 적이 없었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_1018_end",
+   "title": "요가 물러가다",
+   "when": {
+    "ctx": {
+     "outcome": "repelled"
+    }
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요동의 성들이 서로 등을 맞대고 버텼다. 돌아가는 요의 군사를 고구려의 기병이 강가에서 쳤다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_1018_end",
+   "title": "{took}이(가) 짓밟히다",
+   "when": {
+    "ctx": {
+     "outcome": "pushed"
+    }
+   },
+   "art": "campaign_pushed",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요의 군사가 {took}을(를) 짓밟고 물러갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_1018_end",
+   "title": "고구려가 무너지다",
+   "when": {
+    "ctx": {
+     "outcome": "conquered"
+    }
+   },
+   "art": "fall",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요의 군사가 고구려의 마지막 성을 넘었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_tripitaka_1087",
+   "title": "1087년, 나무에 새긴 마음",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "전쟁에 죽은 이들을 달래려 시작한 대장경이 완성되었다. 평양과 사비, 서라벌의 절이 경판을 나누어 새겼다."
+    },
+    {
+     "who": "narr",
+     "text": "세 나라의 스님들이 한 이름으로 새긴 첫 책이었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_jurchen_1115_result",
+   "title": "1115년, 북쪽 숲의 아골타",
+   "when": {
+    "facts": [
+     "gg_jurchen_kin"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "부족장들이 평양에 와 고구려의 벼슬을 받았다. 안시성에서 함께 싸운 할아버지들의 이야기가 밤새 이어졌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_jurchen_1115_result",
+   "title": "1115년, 북쪽 숲의 아골타",
+   "when": {
+    "facts": [
+     "gg_jurchen_wall"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "동북쪽 고개마다 돌성이 섰다. 숲 너머의 말발굽 소리는 날마다 가까워졌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_warriors_1170_result",
+   "title": "1170년, 검은 옷의 무사들",
+   "when": {
+    "facts": [
+     "gg_warriors_heard"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "임금이 마당에 내려와 가장 나이 든 무사의 투구를 벗겨 주었다. 그해 무사 출신의 재상이 나왔다."
+    },
+    {
+     "who": "narr",
+     "text": "피는 흐르지 않았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_warriors_1170_result",
+   "title": "1170년, 검은 옷의 무사들",
+   "when": {
+    "facts": [
+     "gg_warriors_exiled"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "무사들은 말없이 일어나 떠났다. 국경의 성마다 빈 초소가 늘었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1231_start",
+   "title": "1231년, 초원의 폭풍",
+   "art": "mongol_1231_start",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "금을 무너뜨리던 몽골이 요하에 이르렀다. 사신은 단 한마디만 전했다. '문을 열어라.'"
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1231_none",
+   "title": "몽골의 침입",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "국경에 이른 적이 없었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1231_end",
+   "title": "몽골이 물러가다",
+   "when": {
+    "ctx": {
+     "outcome": "repelled"
+    }
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "산성으로 들어간 백성들이 끝내 내려오지 않았다. 몽골의 늙은 장수가 이런 나라는 처음 본다며 말을 돌렸다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1231_end",
+   "title": "{took}이(가) 짓밟히다",
+   "when": {
+    "ctx": {
+     "outcome": "pushed"
+    }
+   },
+   "art": "campaign_pushed",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "몽골군이 {took}을(를) 짓밟고 물러갔다. 산으로 달아난 이들이 돌아왔을 때 집은 남아 있지 않았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1231_end",
+   "title": "고구려가 무너지다",
+   "when": {
+    "ctx": {
+     "outcome": "conquered"
+    }
+   },
+   "art": "fall",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "몽골군이 고구려의 마지막 성을 넘었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_type_1239",
+   "title": "1239년, 쇠로 만든 글자",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "전란으로 목판이 거듭 불탔다. 평양의 장인들이 놋쇠를 부어 글자를 하나씩 만들고, 이를 짜 맞추어 책을 찍었다."
+    },
+    {
+     "who": "narr",
+     "text": "칼을 만들던 손이 글자를 만든 해였다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1253_start",
+   "title": "1253년, 다시 온 폭풍",
+   "art": "mongol_1231_start",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "스무 해 만에 몽골이 다시 왔다. 이번에는 성을 부수는 기계를 끌고 왔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1253_none",
+   "title": "몽골의 두 번째 침입",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "국경에 이른 적이 없었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1253_end",
+   "title": "몽골이 물러가다",
+   "when": {
+    "ctx": {
+     "outcome": "repelled"
+    }
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "성벽이 무너지면 사람이 그 자리에 섰다. 몽골군은 겨울을 넘기지 못하고 돌아갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1253_end",
+   "title": "{took}이(가) 짓밟히다",
+   "when": {
+    "ctx": {
+     "outcome": "pushed"
+    }
+   },
+   "art": "campaign_pushed",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "몽골군이 {took}을(를) 짓밟고 물러갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1253_end",
+   "title": "고구려가 무너지다",
+   "when": {
+    "ctx": {
+     "outcome": "conquered"
+    }
+   },
+   "art": "fall",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "몽골군이 고구려를 무너뜨렸다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1259_result",
+   "title": "1259년, 칸의 자리가 비다",
+   "when": {
+    "facts": [
+     "gg_mongol_peace"
+    ]
+   },
+   "art": "mongol_1259_intro",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "고구려의 태자가 눈길을 달려 쿠빌라이를 만났다. 두 사람은 신하와 임금이 아니라 이웃으로 마주 앉았다."
+    },
+    {
+     "who": "narr",
+     "text": "초원길을 따라 평양에 유리와 천문 책이 들어왔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_mongol_1259_result",
+   "title": "1259년, 칸의 자리가 비다",
+   "when": {
+    "facts": [
+     "gg_mongol_fight"
+    ]
+   },
+   "art": "mongol_1259_intro",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "사신은 문 앞에서 돌아갔다. 온 나라의 성벽이 한 길씩 높아졌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_cotton_1364",
+   "title": "1364년, 하얀 꽃",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "바다 건너에서 들어온 목화씨가 남쪽 들에 퍼졌다. 요동의 군사들이 처음으로 솜옷을 입고 겨울 성벽에 섰다."
+    }
+   ]
+  },
+  {
+   "id": "gg_land_1388_result",
+   "title": "1388년, 땅의 주인",
+   "when": {
+    "facts": [
+     "gg_land"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양 저잣거리에서 묵은 땅문서가 사흘 동안 탔다. 임금이 연기를 보며 눈물을 흘렸다고도, 웃었다고도 전한다."
+    }
+   ]
+  },
+  {
+   "id": "gg_land_1388_result",
+   "title": "1388년, 땅의 주인",
+   "when": {
+    "facts": [
+     "gg_estates"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "나라 창고는 찼다. 그러나 땅 없는 농부들이 북쪽으로 떠나는 행렬이 끊이지 않았다."
+    }
+   ]
+  }
+ ]
+}

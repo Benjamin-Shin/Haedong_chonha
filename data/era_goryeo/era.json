@@ -15,6 +15,9 @@
   "year_limit"
  ],
  "next_era": "joseon",
+ "worlds": [
+  "goguryeo.json"
+ ],
  "unify_label": "고구려 옛 땅 회복",
  "goal_text": "고려 땅에 더해 강동 6주·동북면과 압록강 너머 요동(국내성·내원성·요양·해주·복주·심주)까지 차지하면 고구려의 옛 땅을 되찾습니다.",
  "rules": {

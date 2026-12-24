@@ -15,6 +15,9 @@
   "year_limit"
  ],
  "next_era": "contemporary",
+ "worlds": [
+  "goguryeo.json"
+ ],
  "unify_label": "자주독립",
  "goal_text": "한반도의 모든 성에 더해 간도(용정·훈춘)까지 한 나라가 쥐면 자주독립을 이룹니다. 실제 역사에서 대한제국은 1910년 나라를 빼앗겼습니다. 그 길을 가면 간도의 독립군으로 싸움을 이어 갑니다.",
  "rules": {

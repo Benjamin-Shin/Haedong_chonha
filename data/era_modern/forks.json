@@ -236,12 +236,12 @@
  "checkpoints": [
   {
    "year": 1920,
-   "text_if": "alive:joseon",
+   "text_if": "fact:annexed",
    "text": "1920년, 나라를 되찾으려는 싸움이 이어지고 있다."
   },
   {
    "year": 1940,
-   "text_if": "alive:joseon",
+   "text_if": "fact:annexed",
    "text": "1940년, 일본이 중국과 전쟁 중이다. 광복의 날이 멀지 않았다."
   }
  ]

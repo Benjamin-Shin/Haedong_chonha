@@ -11,6 +11,7 @@
   - 698년 남북국시대: 신라·발해, 도시 42개, 인물 194명, 후삼국과 고려 건국, 거란의 발해 원정
 - 현대(1953–2029, `docs/corp.md`): 1953년에 작은 공장 하나로 창업해 대를 이어 기업을 키우는 경영 게임. 기업과 총수는 모두 가상
 - 미래(2030–2100, `docs/future.md`): 현대의 기업 가문이 이어져 위기를 넘고, 달에 기지를 세우고, 화성에 스스로 살아가는 도시를 만든다. 모두 지어낸 이야기
+- 플레이어가 만든 세계에 맞는 사건만 일어난다(`docs/worlds.md`). 고구려가 통일한 세계에서는 3·1운동 같은 실제 역사의 사건 대신 고구려만의 가상 역사 사건 40개가 남북국부터 근대까지 이어지고, 그 결과와 가문이 현대로 넘어간다
 - 시대가 끝나면(통일 또는 마지막 해) 결산 뒤 그 판도와 살아 있는 인물을 안고 다음 시대로 넘어감 (사국 → 남북국)
 - 가문 모드(기본, `docs/clan_mode.md`): 가문을 고르고 그 가문의 한 사람이 주인공. 왕·권신·충신·대신·성주·장수·상인·기술자·평민·하인·노예 가운데 지금 처지에 맞는 일을 계절마다 두 가지 한다. 나라들은 컴퓨터가 움직이고, 목표는 가문을 일으켜 오래 살아남는 것. "나라로 시작"은 나라 하나를 맡는 자유 모드
 - 대물림과 족보: 가문 있는 인물이 죽으면 자녀가 뒤를 잇고(역사 기록에 자녀가 없으면 가상 후손), 「족보」 화면에서 성씨·본관별 가계도를 보고 이름을 눌러 인물 백과로 감
@@ -57,6 +58,10 @@ godot --headless --path . --script res://tests/game_menu_test.gd
 godot --headless --path . --script res://tests/era_guide_test.gd
 # 미래: 새로 시작, 현대에서 이어 가기, 규칙
 godot --headless --path . --script res://tests/future_test.gd -- 4
+# 세계에 맞는 사건: 고구려가 통일한 세계와 실제 역사 (data, real, north_south, goryeo, joseon, modern으로 나누어 돌릴 수 있다)
+godot --headless --path . --script res://tests/world_test.gd -- data
+# 근대에서 현대로: 세계와 가문, 앞 시대의 선택 잇기
+godot --headless --path . --script res://tests/legacy_test.gd
 # 그림: 삽화·초상화·문장이 모두 열리고 시대에 맞게 이어지는지
 godot --headless --path . --script res://tests/art_test.gd
 # 엔딩: 모든 결말의 창, 돌아보기의 저장, 옛 저장
@@ -77,6 +82,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `data/era_north_south/` | 남북국시대 시대 팩 |
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
+| `scripts/core/legacy.gd` | 근대까지의 결과를 현대의 기업 가문으로 잇기 (`docs/worlds.md`) |
 | `scripts/core/josa.gd` | 앞말에 맞는 조사 고르기 (`docs/josa.md`) |
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
 | `scripts/core/skirmish.gd` | 직접 지휘하는 싸움의 규칙과 컴퓨터의 수 |

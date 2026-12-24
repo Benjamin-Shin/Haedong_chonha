@@ -15,6 +15,9 @@
   "year_limit"
  ],
  "next_era": "goryeo",
+ "worlds": [
+  "goguryeo.json"
+ ],
  "unify_label": "해동 통일",
  "goal_text": "신라 땅과 발해의 옛 고구려 땅(평양·국내성·동모산·상경 일대)을 모두 차지하면 해동 통일입니다.",
  "rules": {
