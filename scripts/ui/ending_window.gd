@@ -143,13 +143,13 @@ class Chart extends Control:
 		for l in c["lines"]:
 			var col := Color(l["color"]) if l.get("me", false) else Color(l["color"]).lightened(0.2)
 			draw_rect(Rect2(x, 8, 12, 12), col)
-			draw_string(font, Vector2(x + 17, 19), l["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UITheme.INK)
-			x += 40.0 + font.get_string_size(l["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		draw_string(font, Vector2(x, 19), c["note"], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UITheme.MUTE)
+			draw_string(font, Vector2(x + 17, 19), I18n.t(l["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UITheme.INK)
+			x += 40.0 + font.get_string_size(I18n.t(l["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		draw_string(font, Vector2(x, 19), I18n.t(c["note"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UITheme.MUTE)
 		for v in ([lo, roundf((lo + hi) / 2.0), hi]):
 			var p := _at(c["from"], v)
 			draw_line(p, Vector2(size.x - 12.0, p.y), Color(UITheme.LINE, 0.5), 1.0)
-			draw_string(font, Vector2(0, p.y + 5), "%d%s" % [v, c["unit"]], HORIZONTAL_ALIGNMENT_RIGHT, L - 8, 13, UITheme.MUTE)
+			draw_string(font, Vector2(0, p.y + 5), I18n.t("%d%s" % [v, c["unit"]]), HORIZONTAL_ALIGNMENT_RIGHT, L - 8, 13, UITheme.MUTE)
 		var span: int = c["to"] - c["from"]
 		var step := 10
 		for s in [5, 10, 20, 50, 100, 200, 500]:

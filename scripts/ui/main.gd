@@ -54,6 +54,12 @@ func _ready() -> void:
 			selected = ""
 			_refresh())
 	Game.changed.connect(_refresh)
+	Lang.changed.connect(func():
+		map_view.queue_redraw()
+		if title_screen.visible:
+			_show_title()
+		elif not gone_modern():
+			_refresh())
 	Game.battle_ui = _on_battle
 	_build_ui()
 	camera.position = GameData.project(127.2, 39.0)
@@ -379,6 +385,10 @@ func _show_title(force_bg: String = "") -> void:
 	hanja.add_theme_font_size_override("font_size", 20)
 	hanja.add_theme_color_override("font_color", Color("a33a26") if ink_title else Color(GOLD, 0.9))
 	v.add_child(hanja)
+	var langs := Lang.row(true)
+	langs.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(langs)
+	v.move_child(langs, 0)
 	var t = Label.new()
 	t.text = "해동천하"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1960,7 +1970,7 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, b
 	var fs: int = d.get_theme_font_size("font_size", "Button")
 	var row_w := 0.0
 	for o in options:
-		row_w += font.get_string_size(str(o), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0
+		row_w += font.get_string_size(I18n.t(str(o)), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0
 	var in_row: bool = row_ok and row_w <= ASK_W
 	var scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -2266,6 +2276,8 @@ func _show_options(rows: Array) -> void:
 		box.add_child(_section("게임"))
 		for r in rows:
 			box.add_child(r)
+	box.add_child(_section("언어"))
+	box.add_child(Lang.row())
 	box.add_child(_section("소리"))
 	box.add_child(Sfx.settings_panel())
 	await _wait(_dialog("옵션", box, "닫기"))

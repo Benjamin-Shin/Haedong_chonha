@@ -174,6 +174,7 @@ func _ready() -> void:
 	host.add_child(map)
 	host.move_child(map, 0)
 	map.corp = c
+	I18n.corp = c
 	map.setup(host.camera)
 	map.cover_right = PANEL_W
 	map.city_clicked.connect(_on_city)

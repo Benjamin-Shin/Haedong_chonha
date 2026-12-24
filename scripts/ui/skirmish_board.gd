@@ -406,7 +406,7 @@ func _unit(u: Dictionary) -> void:
 	var wave := sin(_t * 5.0 + u["id"]) * 2.0
 	var fw := cell * (0.32 if u["lead"] else 0.25)
 	_front.draw_colored_polygon(PackedVector2Array([top, top + Vector2(fw, wave), top + Vector2(fw, cell * 0.22 + wave), top + Vector2(0, cell * 0.22)]), Color(col.darkened(0.35) if tired else col, a))
-	_front.draw_string(_font, top + Vector2(fw * 0.5 - cell * 0.085, cell * 0.17 + wave * 0.5), SHEET[u["type"]], HORIZONTAL_ALIGNMENT_LEFT, -1, int(cell * 0.17), Color(1, 1, 1, a))
+	_front.draw_string(_font, top + Vector2(fw * 0.5 - cell * 0.085, cell * 0.17 + wave * 0.5), I18n.t(SHEET[u["type"]]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(cell * 0.17), Color(1, 1, 1, a))
 	if u["lead"]:
 		_front.draw_rect(Rect2(top, Vector2(fw, cell * 0.22)), Color("ffd977", a), false, 1.5)
 	if u["stun"]:
@@ -496,11 +496,11 @@ func _effect(f: Dictionary) -> void:
 	match f["k"]:
 		"text":
 			var fs := int(cell * 0.36)
-			var w := _font.get_string_size(f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var w := _font.get_string_size(I18n.t(f["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var q := at + Vector2(-w / 2, -cell * 0.5 * sqrt(k))
 			var al := 1.0 - maxf(0.0, k - 0.6) / 0.4
-			_front.draw_string_outline(_font, q, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(0, 0, 0, 0.9 * al))
-			_front.draw_string(_font, q, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(f["col"], al))
+			_front.draw_string_outline(_font, q, I18n.t(f["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(0, 0, 0, 0.9 * al))
+			_front.draw_string(_font, q, I18n.t(f["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(f["col"], al))
 		"arrow":
 			var p: Vector2 = at.lerp(f["to"], k) - Vector2(0, sin(k * PI) * cell * 0.5) + Vector2(sin(f["s"] * 7.0), cos(f["s"] * 5.0)) * cell * 0.15
 			var dv: Vector2 = (f["to"] - at).normalized() * cell * 0.25

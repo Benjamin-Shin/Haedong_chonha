@@ -26,14 +26,46 @@ static func box(bg: Color, border: Color = LINE, bw: int = 1, radius: int = 3, m
 ## 본문 글꼴: 본고딕(Noto Sans KR). 여기 없는 드문 한자는 HanjaFallback, 그다음 HanjaRare에서 찾는다.
 ## 글꼴을 바꾸려면 이 파일과 project.godot의 theme/custom_font를 함께 고친다.
 static func body_font() -> Font:
-	var base: FontFile = preload("res://assets/fonts/NotoSansKR-Medium.ttf")
-	base.fallbacks = [preload("res://assets/fonts/HanjaFallback-Medium.ttf"), preload("res://assets/fonts/HanjaRare-Regular.ttf")]
 	var f = FontVariation.new()
-	f.base_font = base
+	_bodies.append(f)
+	_set_fonts(f, false)
 	# 본고딕은 줄 높이가 넉넉해서 좁은 패널에 맞게 조금 줄인다
 	f.spacing_top = -1
 	f.spacing_bottom = -2
 	return f
+
+
+## 언어마다 앞세울 본문 글꼴과 제목 글꼴. 같은 한자도 나라마다 꼴이 달라서 저마다의 글꼴을 쓴다.
+const LANG_FONTS := {
+	"ja": ["res://assets/fonts/NotoSansJP-Medium.otf", "res://assets/fonts/NotoSerifJP-Bold.otf"],
+	"zh": ["res://assets/fonts/NotoSansSC-Medium.otf", "res://assets/fonts/NotoSerifSC-Bold.otf"],
+}
+static var _bodies: Array = []     # 만들어 준 본문 글꼴들
+static var _tracked: Dictionary = {}   # 바로 쓰는 글꼴(제목, 지도, 싸움터) → 명조 계열인가
+
+
+## 바로 쓰는 글꼴이 언어를 따라 바뀌도록 올려 둔다. 고운바탕과 나눔고딕에는 한자도 가나도 없어서 없는 글자는 뒤따르는 글꼴로 그린다.
+static func track(f: FontFile, is_serif: bool = true) -> void:
+	_tracked[f] = is_serif
+	_set_fonts(f, is_serif)
+
+
+static func apply_lang(_lang: String) -> void:
+	for f in _bodies:
+		_set_fonts(f, false)
+	for f in _tracked:
+		_set_fonts(f, _tracked[f])
+
+
+static func _set_fonts(f: Font, is_serif: bool) -> void:
+	var rest: Array[Font] = [preload("res://assets/fonts/NotoSansKR-Medium.ttf"), preload("res://assets/fonts/HanjaFallback-Medium.ttf"), preload("res://assets/fonts/HanjaRare-Regular.ttf")]
+	if LANG_FONTS.has(I18n.lang):
+		rest.push_front(load(LANG_FONTS[I18n.lang][1 if is_serif else 0]))
+	if f is FontVariation:
+		(f as FontVariation).base_font = rest[0]
+		f.fallbacks = rest.slice(1)
+	else:
+		f.fallbacks = rest
 
 
 static func build() -> Theme:
@@ -41,8 +73,7 @@ static func build() -> Theme:
 	th.default_font = body_font()
 	th.default_font_size = 16
 	var serif: FontFile = preload("res://assets/fonts/GowunBatang-Bold.ttf")
-	# 고운바탕에는 한자가 없다: 제목 속 한자는 본문 글꼴로 그린다
-	serif.fallbacks = [preload("res://assets/fonts/NotoSansKR-Medium.ttf"), preload("res://assets/fonts/HanjaFallback-Medium.ttf"), preload("res://assets/fonts/HanjaRare-Regular.ttf")]
+	track(serif)
 
 	th.set_color("font_color", "Label", INK)
 	th.set_color("default_color", "RichTextLabel", INK)
