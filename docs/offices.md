@@ -60,6 +60,17 @@
 
 시험: `godot --headless --path . --script res://tests/posting_test.gd`
 
+## 왕 교체 알림
+
+어느 나라든 왕이 바뀌면 나라, 옛 왕, 새 왕을 창으로 알린다 (`scripts/core/crown.gd`).
+
+- 지난번에 알린 군주(`game.crowns`)와 지금을 견주어 찾는다. 수명, 처형, 찬탈, 역사 사건, 왕조 교체가 모두 걸린다. 죽은 까닭은 `kill_gen`이 `Crown.note`로 남긴다.
+- 한 계절에 여러 나라가 바뀌면 한 창에 모으고 우리 나라를 맨 위에 둔다. 새로 선 나라와 망한 나라는 넣지 않는다.
+- 창의 「로그로만 보기」를 켜면 그 뒤로는 기록에만 남는다. 오른쪽 아래 기록 위의 「왕 교체는 로그로만 보기」가 같은 설정이고, 여기서 다시 끈다. `user://settings.cfg`에 저장해 모든 판에 이어진다.
+- 왕위를 바꾸는 코드를 새로 넣으면 기록에도 남도록 `_log_crown`을 부른다 (`succeed`는 스스로 부른다).
+
+시험: `godot --headless --path . --script res://tests/crown_test.gd`
+
 ## 왕에게 건의하기
 
 도읍으로 간 벼슬아치는 성을 직접 다스리지 못하는 대신 왕에게 건의한다 (`scripts/core/petition.gd`). 게임에서 정한 규칙이다. 성주와 왕은 직접 명령하므로 쓰지 않는다.

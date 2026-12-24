@@ -8,6 +8,8 @@ var accent = Color("c9a45c")
 
 func _init(path: String = "", sz: Vector2 = Vector2(48, 60), col: Color = Color("c9a45c")) -> void:
 	custom_minimum_size = sz
+	# 옆의 글이나 단추가 길어 줄이 높아져도 사진은 늘어나지 않는다
+	size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	accent = col
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if path != "":
