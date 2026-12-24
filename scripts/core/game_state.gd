@@ -26,6 +26,8 @@ var ally: Dictionary = {}
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
 var chron: Array = []
+var trail: Array = []             # 판도와 이끄는 사람의 자취 {y, p: 플레이어의 나라, h: 이끄는 사람, n: {나라: 성 수}}. 엔딩의 돌아보기에 쓴다 (epilogue.gd)
+var trail_who: Dictionary = {}    # 자취에 나온 나라 -> [이름, 색]
 var over = false
 var unified = ""
 var dip_used = false
@@ -84,6 +86,7 @@ func _reset() -> void:
 	dip_used = false
 	meet_ap = Bonds.MEET_AP
 	recall = {}; plot = {}
+	trail.clear(); trail_who.clear()
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
 	births.clear()
@@ -146,6 +149,7 @@ func _begin() -> void:
 	if mode != "nation":
 		add_chron("시작: %s." % mode_label(), "turn")
 	Party.setup(self)
+	Epilogue.mark(self)
 	story("intro")
 	if GameData.variant != "":
 		story("intro_variant")
@@ -315,6 +319,8 @@ func add_chron(text: String, kind: String = "") -> void:
 	var bg: String = GameData.background_of(now_event)
 	if bg != "":
 		e["bg"] = bg   # 연표에서 역사 배경 창을 연다
+	if Epilogue.ours(self, text):
+		e["me"] = true
 	chron.append(e)
 
 
@@ -1214,6 +1220,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	lead = clan
 	hero = hero_id
 	start_t = year()
+	trail.clear(); trail_who.clear()
 	recall = {}
 	recall_t = t
 	plot = {}
@@ -1230,6 +1237,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	Party.setup(self)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
+	Epilogue.mark(self)
 	Posting.seen(self)
 	Crown.seen(self)
 	changed.emit()
@@ -1618,7 +1626,9 @@ func end_turn() -> void:
 		Scheme.season(self)
 		best_prestige = maxi(best_prestige, prestige(lead))
 		sync_fief()
-	if era_end == "" and year() >= int(GameData.era["end_year"]):
+	Epilogue.mark(self)
+	# 통일한 뒤 이 시대를 계속했으면 마지막 해에 다시 묻는다. 통일을 아직 알리지 않았으면 그것이 먼저다
+	if (era_end == "" or (era_end == "unified" and fired.has("_era_prompt_unified"))) and year() >= int(GameData.era["end_year"]):
 		era_end = "year"
 		add_chron("%s이(가) 저물다." % GameData.era["name"], "turn")
 	if randf() < 0.12:
@@ -2027,6 +2037,7 @@ func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	pending_choices.erase(fk)
 	var opt = fk["history"] if option_index == 0 else fk["alts"][option_index - 1]
 	_apply_fork(fk, opt, option_index == 0)
+	chron[-1]["pick"] = true
 	# 주인공이 이 갈림길에서 죽었으면 바로 뒤를 잇는다 (예: 관산성의 성왕)
 	if mode != "nation" and people.has(hero) and people[hero]["st"] == "dead":
 		follow_line()
@@ -2478,7 +2489,7 @@ func advance_era() -> bool:
 	if not can_advance():
 		return false
 	var prev = {"era": GameData.era["name"], "year": year(), "facs": facs.duplicate(true), "cities": cities.duplicate(true),
-		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "lords": lords.duplicate(true), "chron": chron.duplicate(),
+		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = GameData.clans.values().filter(func(c): return c.get("custom", false))
@@ -2503,6 +2514,7 @@ func advance_era() -> bool:
 	_populate()
 	_carry_over(prev, fmap)
 	chron = prev["chron"]
+	trail = prev["trail"]; trail_who = prev["trail_who"]
 	add_chron("── %s, %d년 ──" % [GameData.era["name"], start_year], "turn")
 	add_log("%s이(가) 열렸다. %s의 이야기가 이어진다." % [GameData.era["name"], fname(player)], "good")
 	fired["_carried"] = true
@@ -3045,7 +3057,7 @@ func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": GameData.clans.values().filter(func(c): return c.get("custom", false)),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
-		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
+		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "trail": trail, "trail_who": trail_who, "over": over, "unified": unified, "fired": fired,
 		"outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -3078,6 +3090,7 @@ func load_game() -> bool:
 	start_year = int(data.get("start_year", GameData.era["start_year"]))
 	t = int(data["t"]); player = data["player"]; facs = data["facs"]; cities = data["cities"]
 	people = data["people"]; rel = data["rel"]; ally = data["ally"]; lords = data.get("lords", {}); log_lines = data["log"]
+	trail = data.get("trail", []); trail_who = data.get("trail_who", {})
 	chron = data["chron"]; over = data["over"]; unified = data["unified"]; fired = data["fired"]
 	outcomes = data.get("outcomes", {}); phases = data.get("phases", [])
 	facts = data.get("facts", {}); fixity = data.get("fixity", "silrok")

@@ -528,7 +528,9 @@ func _show_title(force_bg: String = "") -> void:
 			if Game.load_game():
 				sel_era = Game.era_id
 				_ensure_map()
-				_enter_game())
+				_enter_game()
+				if Game.over:   # 끝난 판이면 엔딩을 다시 보여 준다
+					_after_events())
 		v.add_child(lb)
 
 
@@ -2268,11 +2270,7 @@ func _after_events() -> void:
 		Game.fired["_era_prompt_" + Game.era_end] = true
 		await _era_end_dialog()
 	if Game.over:
-		if Game.over_reason == "line":
-			await _message("대가 끊겼다", "%s, %s의 이야기가 여기서 끝납니다. 뒤를 이을 사람이 남지 않았습니다.\n이어 온 해 %d년, 가장 컸던 가문 위세 %d." % [Game.date_str(),
-				GameData.clans.get(Game.lead, {}).get("name", ""), Game.survived_years(), Game.best_prestige])
-		else:
-			await _message("나라가 무너졌다", "%s, %s의 마지막 성이 함락되었습니다." % [Game.date_str(), Game.fname(Game.player)])
+		await EndingWindow.show(self, Epilogue.build(Game, "line" if Game.over_reason == "line" else "fall"), "시작 화면으로")
 		_show_title()
 	_refresh()
 
@@ -2301,19 +2299,14 @@ func _plot_dialog() -> void:
 		await _message(l[0], msg)
 
 
-## 시대 결산: 통일했거나 시대가 저물면 판도를 보여 주고, 다음 시대로 넘어갈지 묻는다.
+## 시대 결산: 통일했거나 시대가 저물면 엔딩 창으로 돌아보고, 다음 시대로 넘어갈지 묻는다.
 func _era_end_dialog() -> void:
 	var era_name: String = GameData.era["name"]
-	var head = ""
-	if Game.era_end == "unified":
-		head = "%d년, %s가 %s을(를) 이루었습니다." % [Game.year(), Game.fname(Game.unified), GameData.era.get("unify_label", "통일")]
-	else:
-		head = "%d년, %s이(가) 저물었습니다." % [Game.year(), era_name]
+	await EndingWindow.show(self, Epilogue.build(Game, Game.era_end), "다음")
 	var alive: Array = GameData.faction_ids().filter(func(f): return Game.facs[f]["alive"])
 	alive.sort_custom(func(a, b): return Game.cities_of(a).size() > Game.cities_of(b).size())
 	var board: Array = alive.slice(0, 6).map(func(f): return "%s %d성" % [Game.fname(f), Game.cities_of(f).size()])
-	var forks: int = Game.chron.filter(func(c): return c.get("k", "") == "fork").size()
-	var text = "%s\n\n판도: %s\n실제 역사와 갈라진 순간: %d번" % [head, ", ".join(board), forks]
+	var text = "%d년의 판도: %s" % [Game.year(), ", ".join(board)]
 	var nxt: Dictionary = GameData.era_def(GameData.era.get("next_era", ""))
 	if Game.can_advance():
 		text += "\n\n지금의 판도와 살아 있는 인물을 그대로 안고 %s(%s)로 넘어갈 수 있습니다." % [nxt["name"], nxt["years"]]
@@ -2634,6 +2627,7 @@ func _on_diplomacy() -> void:
 
 
 const HistoryWindow = preload("res://scripts/ui/history_window.gd")
+const EndingWindow = preload("res://scripts/ui/ending_window.gd")
 const GenealogyView = preload("res://scripts/ui/genealogy_view.gd")
 
 ## 족보: 성씨·본관을 골라 가계도를 본다. target은 처음 보일 사람의 족보 id. 이름을 누르면 인물 백과로 간다.
