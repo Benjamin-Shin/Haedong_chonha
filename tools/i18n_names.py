@@ -7,6 +7,7 @@
   places.txt    나라·도시·산·강 (한국어¦영어¦한자[¦일본어¦중국어])
   foreign.txt   우리나라 밖의 사람 (같은 꼴)
   hanja.txt     인명 목록에 한자가 없는 사람 (이름=한자)
+  split.txt     첫 글자가 성인데 자료만으로는 알 수 없는 사람 (영어에서 성과 이름을 띄운다)
 인물 자료나 인명 목록에 사람을 더한 뒤 다시 돌리면 data/i18n의 people·syllables·surnames·places가 새로 만들어진다.
 """
 import collections
@@ -22,8 +23,8 @@ from i18n import OUT, ROOT, write
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "i18n_names")
 T2S = opencc.OpenCC("t2s")
 # 우리나라 활자에서 쓰는 꼴 → 흔히 쓰는 정자
-KR = dict(zip("淸靑眞鎭敎旣尙卽鄕裵兪衞鷄緖倂竝晩峯爲僞敍郞曺戶靖說銳稅閱錄祿綠黃產溫姬寬硏姸硯凞煕熈槪冑瑤恆巖",
-              "清青真鎮教既尚即鄉裴俞衛雞緒併並晚峰為偽敘郎曹戶靖說銳稅閱錄祿綠黃產溫姬寬研妍硯熙熙熙概胄瑤恆巖"))
+KR = dict(zip("昻淸靑眞鎭敎旣尙卽鄕裵兪衞鷄緖倂竝晩峯爲僞敍郞曺戶靖說銳稅閱錄祿綠黃產溫姬寬硏姸硯凞煕熈槪冑瑤恆巖",
+              "昂清青真鎮教既尚即鄉裴俞衛雞緒併並晚峰為偽敘郎曹戶靖說銳稅閱錄祿綠黃產溫姬寬研妍硯熙熙熙概胄瑤恆巖"))
 JP = {a[0]: a[1] for a in (
     "亞亜 惡悪 壓圧 圍囲 醫医 爲為 隱隠 榮栄 營営 衞衛 驛駅 圓円 鹽塩 緣縁 應応 歐欧 櫻桜 奧奥 橫横 溫温 穩穏 假仮 價価 畫画 會会 壞壊 懷懐 繪絵 擴拡 覺覚 學学 "
     "樂楽 卷巻 陷陥 勸勧 寬寛 關関 歡歓 觀観 氣気 歸帰 僞偽 戲戯 犧犠 舊旧 據拠 擧挙 峽峡 狹狭 曉暁 區区 驅駆 勳勲 薰薫 徑径 惠恵 溪渓 經経 繼継 莖茎 螢蛍 輕軽 "
@@ -36,9 +37,16 @@ JP = {a[0]: a[1] for a in (
     "遙遥 鄕郷 郞郎 硏研 姸妍 裵裴 兪兪 峯峯 晩晩 戶戸 曺曺 槪概 瘦痩 冰氷 飜翻 巖巌 嶋島 內内 吳呉 虛虚 尋尋 壬壬 瑤瑤 靖靖 吿告 悅悦 兌兌 緖緒 都都 脫脱 淚涙 戾戻 强強").split()}
 # 성의 로마자: 널리 굳은 것만 따로 두고 나머지는 국어의 로마자 표기법
 SUR_EN = {"김": "Kim", "이": "Yi", "박": "Park", "노": "No", "임": "Im", "유": "Yu", "우": "U", "오": "O"}
-FULL_EN = {"이승만": "Syngman Rhee", "서재필": "Philip Jaisohn (Seo Jaepil)", "안창호": "Ahn Changho", "벨테브레이": "Weltevree",
+FULL_EN = {"이승만": "Syngman Rhee", "서재필": "Philip Jaisohn (Seo Jaepil)", "벨테브레이": "Weltevree",
            "박연(벨테브레이)": "Jan Weltevree (Park Yeon)", "위만": "Wiman", "단군왕검": "Dangun Wanggeom",
-           "명성황후": "Empress Myeongseong", "사도세자": "Crown Prince Sado", "소현세자": "Crown Prince Sohyeon"}
+           "명성황후": "Empress Myeongseong", "사도세자": "Crown Prince Sado", "소현세자": "Crown Prince Sohyeon",
+           "강빈": "Crown Princess Gang", "안평대군": "Grand Prince Anpyeong", "부여경": "Buyeo Gyeong", "사택지적": "Sataek Jijeok",
+           # 현대 인물은 본인이 쓰거나 널리 굳은 꼴
+           "박정희": "Park Chung-hee", "전두환": "Chun Doo-hwan", "노태우": "Roh Tae-woo", "김영삼": "Kim Young-sam",
+           "김대중": "Kim Dae-jung", "노무현": "Roh Moo-hyun", "장면": "Chang Myon", "김종필": "Kim Jong-pil",
+           "정주영": "Chung Ju-yung", "이병철": "Lee Byung-chul", "이건희": "Lee Kun-hee", "백남준": "Nam June Paik"}
+# 두 글자 이름의 첫 글자가 이 한자면 성으로 본다 (삼국·남북국 사람은 성이 없는 이름이 많아 김씨만)
+SHORT_SUR = "姜權金朴徐宋申安吳柳尹李林張全鄭趙崔韓洪黃"
 # 이름 끝의 칭호 (긴 것부터)
 TITLES = [("이사금", "{} Isageum"), ("마립간", "{} Maripgan"), ("거서간", "{} Geoseogan"), ("차차웅", "{} Chachaung"),
           ("대장공주", "Grand Princess {}"), ("대원군", "Prince Regent {}"), ("부원군", "Lord {}"), ("여왕", "Queen {}"), ("왕후", "Queen {}"), ("황후", "Empress {}"), ("태후", "Queen Dowager {}"), ("대비", "Queen Dowager {}"),
@@ -62,7 +70,7 @@ def roman(s):
 
 
 def ja(h):
-    return "".join(JP.get(c, c) for c in h)
+    return "".join(JP.get(c, c) for c in h.replace("昻", "昂"))
 
 
 def zh(h):
@@ -132,6 +140,7 @@ def main():
     kin = json.load(open(os.path.join(ROOT, "data/world/kin.json"), encoding="utf-8"))["nodes"]
     byid = {p: e for e in lists for p in e.get("people") or []}
     kinid = {p: v for v in kin.values() for p in v.get("p") or []}
+    apart = set(open(os.path.join(HERE, "split.txt"), encoding="utf-8").read().split())
     surs = collections.Counter()
     for e in lists:
         if e.get("bon") and e.get("hanja") and len(e["hanja"]) == len(e["name"]) and len(e["name"]) >= 2:
@@ -152,6 +161,7 @@ def main():
             order.append(n)
             hanja[n] = None
             sure[n] = False
+        h = extra.get(n) or h
         if h and not hanja[n]:
             hanja[n] = h
         sure[n] = sure[n] or known
@@ -171,6 +181,8 @@ def main():
         see(e["name"], e.get("hanja"), bool(e.get("surname") or e.get("bon")))
     for v in kin.values():
         see(v["n"], v.get("h"), False)
+    early = {p["name"] for f in ("four", "north_south") for g in ("people", "people_more") for q in [os.path.join(ROOT, "data/era_%s/%s.json" % (f, g))]
+             if os.path.exists(q) for d in [json.load(open(q, encoding="utf-8"))] for p in (d["people"] if isinstance(d, dict) else d)}
     out, syl, sur, none = {}, collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), []
     title = {"왕": "王", "왕후": "王后", "부인": "夫人", "공주": "公主", "옹주": "翁主", "공": "公", "여왕": "女王", "대군": "大君", "태자": "太子"}
     for n in order:
@@ -194,7 +206,9 @@ def main():
                     syl[c][x] += 1
             if cut:
                 sur[n[:cut]][h[:cut]] += 1
-        en = english(n, cut)
+        if len(n) == 2 and h and h[0] in SHORT_SUR and h != "安宗" and (n[0] == "김" if h[0] == "金" else n not in early):
+            cut = 1
+        en = english(n, cut or (1 if n in apart else 0))
         if not h or not en:
             none.append(n)
         if en or h:

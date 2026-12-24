@@ -382,7 +382,7 @@
 돤치루이¦Duan Qirui¦段祺瑞
 장쭤린¦Zhang Zuolin¦張作霖
 장쉐량¦Zhang Xueliang¦張學良
-장제스¦Chiang Kai-shek¦蔣介石
+장제스¦Chiang Kai-shek¦蔣介石¦蒋介石
 마오쩌둥¦Mao Zedong¦毛澤東
 니콜라이 2세¦Nicholas II¦¦ニコライ2世¦尼古拉二世
 세르게이 비테¦Sergei Witte¦¦セルゲイ・ウィッテ¦谢尔盖·维特
@@ -397,3 +397,6 @@
 염장¦Yeom Jang¦閻長
 강조¦Gang Jo¦康兆
 어재연¦Eo Jaeyeon¦魚在淵
+헐버트¦Homer Hulbert¦轄甫¦ハルバート¦赫尔伯特
+베델¦Ernest Bethell¦裴說¦ベッセル¦裴说
+이왕¦Crown Prince Sohyeon (Yi Wang)¦昭顯世子
