@@ -33,6 +33,8 @@ var forced_events: Array = []
 var life_events: Array = []      # 생애 사건 (life_events.json의 events)
 var life_scenarios: Array = []   # 인물의 일생 시작점 (life_events.json의 scenarios)
 var scripts: Dictionary = {}     # 사건 설명 스크립트: id -> 조건별 판본 목록 (event_scripts.json)
+var backgrounds: Dictionary = {} # 사건의 역사 배경: 글 id -> 글 (backgrounds.json, docs/backgrounds.md)
+var _background_of: Dictionary = {}  # 사건·스크립트 id -> 배경 글 id
 var clans: Dictionary = {}       # clan id -> {name, desc, sources}
 var portraits: Dictionary = {}   # 초상화 출처 목록 (data/portraits.json)
 var extra_factions: Array = []   # 이전 시대에서 이어져 온 세력 정의 (이 시대 팩에는 없는 세력)
@@ -86,6 +88,13 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			if not scripts.has(sc["id"]):
 				scripts[sc["id"]] = []
 			scripts[sc["id"]].append(sc)
+	backgrounds.clear()
+	_background_of.clear()
+	if FileAccess.file_exists(dir + "/backgrounds.json"):
+		for b in _read(dir + "/backgrounds.json")["backgrounds"]:
+			backgrounds[b["id"]] = b
+			for k in b.get("for", [b["id"]]):
+				_background_of[k] = b["id"]
 	clans.clear()
 	for c in _read(dir + "/clans.json")["clans"]:
 		clans[c["id"]] = c
@@ -107,6 +116,16 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 			sea[e["a"] + "|" + e["b"]] = true
 			sea[e["b"] + "|" + e["a"]] = true
 	_build_terrain()
+
+
+## 사건이나 스크립트의 역사 배경 글 id. 없으면 "". 스크립트 id는 뒤의 _intro·_result 등을 떼고도 찾는다.
+func background_of(id: String) -> String:
+	if _background_of.has(id):
+		return _background_of[id]
+	for suffix in ["_intro", "_result", "_start", "_end", "_none"]:
+		if id.ends_with(suffix):
+			return _background_of.get(id.trim_suffix(suffix), "")
+	return ""
 
 
 ## 시작 판도(variant)를 시대 팩 위에 덮어쓴다. 이 시대에 없는 판도면 기본 판도로 되돌린다.

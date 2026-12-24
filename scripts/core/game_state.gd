@@ -29,6 +29,7 @@ var chron: Array = []
 var over = false
 var unified = ""
 var dip_used = false
+var now_event := ""              # 지금 처리하는 역사 사건의 id. 그동안 남긴 연표 줄에 역사 배경이 붙는다
 var pending_choices: Array = []   # 플레이어가 골라야 하는 분기점
 var reports: Array = []           # AI 턴에 일어난, 플레이어가 볼 전투 결과
 var fired: Dictionary = {}        # 이미 처리한 분기점·사건 id
@@ -306,7 +307,11 @@ func add_log(text: String, kind: String = "") -> void:
 	log_added.emit(text, kind)
 
 func add_chron(text: String, kind: String = "") -> void:
-	chron.append({"d": date_str(), "t": text, "k": kind})
+	var e := {"d": date_str(), "t": text, "k": kind}
+	var bg: String = GameData.background_of(now_event)
+	if bg != "":
+		e["bg"] = bg   # 연표에서 역사 배경 창을 연다
+	chron.append(e)
 
 
 # ───────────── 내정 명령 ─────────────
@@ -1949,7 +1954,9 @@ func history_chance(ev: Dictionary) -> float:
 func _lost(ev: Dictionary) -> void:
 	var text: String = ev.get("lost", "%s, 이 일은 일어나지 않았다." % ev["history"]["label"])
 	facts["lost:" + ev["id"]] = year()
+	now_event = ev["id"]
 	add_chron("사라진 역사: " + text, "lost")
+	now_event = ""
 
 ## 생애 사건 (data/<시대>/life_events.json). 그 인물이 주인공이면 플레이어가 고른다.
 func _run_life_events() -> void:
@@ -1991,6 +1998,7 @@ func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	changed.emit()
 
 func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
+	now_event = fk["id"]
 	apply_effects(opt["effects"])
 	facts[("fork:%s:" % fk["id"]) + ("history" if historical else "alt")] = year()
 	for n in opt.get("facts", []):
@@ -1998,6 +2006,7 @@ func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
 	add_chron(opt["chron"] + ("" if historical else " 실제 역사와 다른 길."), "" if historical else "fork")
 	add_log(opt["chron"], "info")
 	story(fk["id"] + "_result", {"outcome": "history" if historical else "alt"})
+	now_event = ""
 
 ## 갈림길·생애 사건·강제 사건이 함께 쓰는 효과 목록
 func apply_effects(effects: Array) -> void:
@@ -2111,6 +2120,7 @@ func _run_forced_events() -> void:
 	for ev in GameData.forced_events:
 		if fired.has(ev["id"]):
 			continue
+		now_event = ev["id"]
 		if ev.get("check", "") == "every_spring":
 			if season() == 0 and _facts_allow(ev) and _spawn_ready(ev):
 				fired[ev["id"]] = true
@@ -2180,6 +2190,7 @@ func _run_forced_events() -> void:
 					story(ev["script"])
 			"annex":
 				_annex(ev)
+	now_event = ""
 
 ## 재난과 수탈: 기근·역병·가렴주구가 한 나라의 성들을 깎는다.
 ## loyalty(민심 더하기), troops·pop·agri(곱하기), food·gold(나라 창고 곱하기). cities를 주면 그 성만, 아니면 모든 성.
@@ -2680,6 +2691,7 @@ func _run_phases() -> void:
 
 func _end_phase(ph: Dictionary) -> void:
 	phases.erase(ph)
+	now_event = ph["id"]
 	var a: String = ph["attacker"]
 	var d: String = ph["target"]
 	var took: Array = ph["took"]
@@ -2721,6 +2733,7 @@ func _end_phase(ph: Dictionary) -> void:
 		add_chron(dm["chron"], "fork")
 		if dm.has("script"):
 			story(dm["script"])
+	now_event = ""
 
 func phase_of(f: String) -> Dictionary:
 	for ph in phases:
@@ -2766,7 +2779,10 @@ func story(id: String, ctx: Dictionary = {}) -> void:
 			if id == "intro":
 				art.append("intro_" + GameData.era_id)   # 시대마다 다른 첫 장면
 			art.append(id)
-			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines})
+			# 역사 배경: 멸망(fall)은 나라마다 글이 다르다 (fall_baekje 등)
+			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines,
+				"bg": GameData.background_of("fall_" + str(ctx.get("f", "")) if id == "fall" else id),
+				"outcome": "none" if id.ends_with("_none") else str(ctx.get("outcome", ""))})
 		return
 
 ## 스크립트 조건. 키를 여러 개 쓰면 모두 맞아야 한다.

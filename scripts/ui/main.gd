@@ -1587,18 +1587,19 @@ func _message(title: String, text: String) -> void:
 
 
 ## 여러 선택지 중 하나를 고른다. 고른 번호(0부터), 닫으면 -1.
-func _choose(title: String, text: String, options: Array) -> int:
+## bg가 있으면 글 아래에 "역사 배경" 단추를 단다 (GameData.backgrounds의 id).
+func _choose(title: String, text: String, options: Array, bg: String = "") -> int:
 	var d = AcceptDialog.new()
 	d.title = title
 	d.get_ok_button().visible = false
-	return await _ask(d, text, options, true)
+	return await _ask(d, text, options, true, bg)
 
 
 const ASK_W := 620.0   # 선택 창 본문의 너비
 
 ## 설명과 선택지를 창에 넣고 고르기를 기다린다. 선택지는 세로로 쌓고, 긴 글은 줄을 바꾸고, 화면보다 길면 굴려서 본다.
 ## row_ok면 한 줄에 다 들어가는 짧은 선택지는 창 아래에 나란히 놓는다.
-func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -> int:
+func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, bg: String = "") -> int:
 	d.min_size = Vector2i(520, 0)
 	ui.add_child(d)
 	var picked = [-1]
@@ -1624,6 +1625,14 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false) -
 	box.add_child(label)
 	label.size = Vector2(w, 0)
 	var h: float = label.get_content_height() + 6.0
+	if bg != "":
+		var hb = Button.new()
+		hb.text = HistoryWindow.BUTTON
+		hb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		hb.custom_minimum_size = Vector2(0, 38)
+		hb.pressed.connect(func(): HistoryWindow.open(self, d, bg))
+		box.add_child(hb)
+		h += 44.0
 	for i in options.size():
 		if in_row:
 			d.add_button(options[i], false, str(i))
@@ -1936,7 +1945,7 @@ func _after_events() -> void:
 			head = "%s · %d년 · %s" % [fk["title"], int(fk["year"]), who.get("name", "")]
 			body = "%s\n\n실제 역사에서는: %s.\n어느 길을 가시겠습니까?" % [fk["desc"], fk["history"]["label"]]
 		Sfx.play("fork")
-		var i = await _choose(head, body, opts)
+		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
 	await _show_posting()
@@ -2098,6 +2107,8 @@ func _story_dialog(st: Dictionary) -> void:
 	d.ok_button_text = "다음 ▶"
 	d.get_ok_button().set_meta("sfx", "page")
 	d.add_button("건너뛰기", true, "skip")
+	if st.get("bg", "") != "":
+		d.add_button(HistoryWindow.BUTTON).pressed.connect(func(): HistoryWindow.open(self, d, st["bg"], st.get("outcome", "")))
 	var lines: Array = st["lines"]
 	var idx = [0]
 	var show_line = func():
@@ -2172,6 +2183,7 @@ func _on_diplomacy() -> void:
 		await _after_events()
 
 
+const HistoryWindow = preload("res://scripts/ui/history_window.gd")
 const GenealogyView = preload("res://scripts/ui/genealogy_view.gd")
 
 ## 족보: 성씨·본관을 골라 가계도를 본다. target은 처음 보일 사람의 족보 id. 이름을 누르면 인물 백과로 간다.
@@ -2236,11 +2248,17 @@ func _on_chronicle() -> void:
 	for i in range(Game.chron.size() - 1, -1, -1):
 		var e: Dictionary = Game.chron[i]
 		var c = {"fork": "f0a48f", "turn": "e8b64a", "lost": "a9b8c8"}.get(e["k"], "f1e8d8")
-		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]\n" % [e["d"], c, e["t"]]
+		# 한 사건이 여러 줄을 남기면 마지막 줄에만 역사 배경을 단다
+		var link := ""
+		if GameData.backgrounds.has(e.get("bg", "")) and (i == Game.chron.size() - 1 or Game.chron[i + 1].get("bg", "") != e["bg"]):
+			link = "  [url=%s|%s][color=#9fc5d8]역사 배경[/color][/url]" % [e["bg"], "none" if e["k"] in ["fork", "lost"] else ""]
+		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]%s\n" % [e["d"], c, e["t"], link]
 	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점입니다.[/color]\n\n" + t)
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(620, 480)
-	await _wait(_dialog("연표 · 내가 쓴 역사", r))
+	var d = _dialog("연표 · 내가 쓴 역사", r)
+	r.meta_clicked.connect(func(meta): HistoryWindow.open(self, d, str(meta).get_slice("|", 0), str(meta).get_slice("|", 1)))
+	await _wait(d)
 
 
 ## 인물 백과: 플레이어가 겪거나 엮인 역사 인물만 실린다 (Game.met). 실제 역사·사료·성씨를 본다.
