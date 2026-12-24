@@ -89,6 +89,7 @@ func _modern(goguryeo: bool) -> void:
 	Game.era_end = "year"
 	main._after_events()
 	await _frames()
+	await _press("다음")   # 엔딩 창
 
 ## 지어낸 갈림길과 이야기는 가상 역사라고 적히고, 역사대로라는 말이나 역사 배경 단추가 없다
 func _fiction() -> void:
@@ -112,6 +113,7 @@ func _fiction() -> void:
 	Game.fired.erase("_era_prompt_year")
 	main._after_events()
 	await _frames()
+	await _press("다음")   # 엔딩 창
 
 func _run() -> void:
 	await _frames(10)
@@ -139,6 +141,7 @@ func _run() -> void:
 	Game.fired.erase("_era_prompt_year")
 	main._after_events()
 	await _frames()
+	await _press("다음")
 	await _press("현대로 넘어간다")
 	await _press("방직 기술자")
 	await _press("문을 연다")
