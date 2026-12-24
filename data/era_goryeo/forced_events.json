@@ -1059,6 +1059,345 @@
    ],
    "lost": "정몽주가 살아남아 고려의 사직이 이어졌다.",
    "script": "joseon_1392"
+  },
+  {
+   "id": "hunyo_943",
+   "year": 943,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "ruler_is": {
+     "goryeo": "t02"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "hunyo"
+    }
+   ],
+   "chron": "태조 왕건이 박술희를 불러 훈요 열 조를 남기다.",
+   "script": "hunyo_943"
+  },
+  {
+   "id": "jeonsigwa_976",
+   "year": 976,
+   "season": 3,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goryeo",
+     "add": 4
+    }
+   ],
+   "chron": "고려가 전시과를 정해 벼슬아치와 군인에게 땅을 나누어 주다.",
+   "script": "jeonsigwa_976"
+  },
+  {
+   "id": "geonwon_996",
+   "year": 996,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
+   "effects": [
+    {
+     "type": "gold",
+     "faction": "goryeo",
+     "add": 300
+    }
+   ],
+   "chron": "고려가 처음으로 쇠돈을 만들어 쓰게 하다.",
+   "script": "geonwon_996"
+  },
+  {
+   "id": "heungyo_1029",
+   "year": 1029,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo",
+     "khitan"
+    ]
+   },
+   "effects": [
+    {
+     "type": "city_loyalty",
+     "city": "yodong",
+     "max": 40
+    }
+   ],
+   "chron": "발해 왕실의 자손 대연림이 요의 동경에서 흥요국을 세우고 고려에 도움을 청하다.",
+   "script": "heungyo_1029"
+  },
+  {
+   "id": "gujae_1055",
+   "year": 1055,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "person_in": {
+     "gr54": "goryeo"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "gujae"
+    }
+   ],
+   "chron": "최충이 벼슬에서 물러나 아홉 서재를 열고 학생을 가르치다.",
+   "script": "gujae_1055"
+  },
+  {
+   "id": "songsa_1078",
+   "year": 1078,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo",
+     "china"
+    ]
+   },
+   "effects": [
+    {
+     "type": "relation",
+     "a": "goryeo",
+     "b": "china",
+     "add": 20
+    }
+   ],
+   "chron": "송의 사신 안도와 진목이 큰 배 두 척으로 예성강에 닿다.",
+   "script": "songsa_1078"
+  },
+  {
+   "id": "gyojang_1086",
+   "year": 1086,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "person_in": {
+     "gr56": "goryeo"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "gyojang"
+    }
+   ],
+   "chron": "의천이 송에서 돌아와 흥왕사에 교장도감을 두다.",
+   "script": "gyojang_1086"
+  },
+  {
+   "id": "haedong_tongbo_1102",
+   "year": 1102,
+   "season": 3,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
+   "effects": [
+    {
+     "type": "gold",
+     "faction": "goryeo",
+     "add": 300
+    }
+   ],
+   "chron": "고려가 해동통보 1만 5천 관을 만들어 나누어 주다.",
+   "script": "haedong_tongbo_1102"
+  },
+  {
+   "id": "samguksagi_1145",
+   "year": 1145,
+   "season": 3,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "person_in": {
+     "gr61": "goryeo"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "samguksagi"
+    }
+   ],
+   "chron": "김부식이 삼국사기 50권을 지어 바치다.",
+   "script": "samguksagi_1145"
+  },
+  {
+   "id": "cheongja_1157",
+   "year": 1157,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goryeo",
+     "add": -5
+    }
+   ],
+   "chron": "의종이 백성의 집 쉰 채를 헐고 태평정을 지어, 청자로 지붕을 이은 양이정을 세우다.",
+   "script": "cheongja_1157"
+  },
+  {
+   "id": "kamakura_1192",
+   "year": 1192,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "wa"
+    ],
+    "person_in": {
+     "jp04": "wa"
+    }
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "kamakura"
+    }
+   ],
+   "chron": "일본의 미나모토노 요리토모가 정이대장군이 되다.",
+   "script": "kamakura_1192"
+  },
+  {
+   "id": "hapdan_1291",
+   "year": 1291,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo",
+     "mongol"
+    ]
+   },
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "goryeo",
+     "cities": [
+      "bugwon",
+      "cheorwon",
+      "biyeol"
+     ],
+     "loyalty": -6,
+     "pop": 0.94
+    }
+   ],
+   "chron": "원에 반역한 합단의 무리가 철령을 넘어오다. 원충갑이 원주에서 무찌르다.",
+   "script": "hapdan_1291"
+  },
+  {
+   "id": "seomhak_1304",
+   "year": 1304,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ],
+    "person_in": {
+     "gr90": "goryeo"
+    }
+   },
+   "requires_facts": [
+    "fork:mongol_1259:history"
+   ],
+   "effects": [
+    {
+     "type": "fact",
+     "name": "seomhak"
+    }
+   ],
+   "chron": "안향의 건의로 관리들이 돈을 내어 국학을 되살리다.",
+   "script": "seomhak_1304"
+  },
+  {
+   "id": "ipseong_1323",
+   "year": 1323,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo",
+     "mongol"
+    ],
+    "person_in": {
+     "gr91": "goryeo"
+    }
+   },
+   "requires_facts": [
+    "fork:mongol_1259:history"
+   ],
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goryeo",
+     "add": 3
+    }
+   ],
+   "chron": "고려를 없애고 원의 행성으로 만들자는 청에 이제현이 글을 올려 맞서다.",
+   "script": "ipseong_1323"
+  },
+  {
+   "id": "gi_empress_1340",
+   "year": 1340,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo",
+     "mongol"
+    ],
+    "person_in": {
+     "mg11": "mongol"
+    }
+   },
+   "requires_facts": [
+    "fork:mongol_1259:history"
+   ],
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goryeo",
+     "add": -3
+    }
+   ],
+   "chron": "고려 사람 기씨가 원의 제2황후가 되다.",
+   "script": "gi_empress_1340"
   }
  ]
 }

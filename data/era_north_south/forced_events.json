@@ -429,6 +429,286 @@
    "requires_facts": [
     "kb_submit"
    ]
+  },
+  {
+   "id": "jeongjeon_722",
+   "year": 722,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "silla",
+     "add": 4
+    }
+   ],
+   "chron": "신라가 처음으로 백성에게 정전을 나누어 주다.",
+   "script": "jeongjeon_722"
+  },
+  {
+   "id": "balhae_japan_727",
+   "year": 727,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "balhae",
+     "wa"
+    ]
+   },
+   "effects": [
+    {
+     "type": "relation",
+     "a": "balhae",
+     "b": "wa",
+     "add": 15
+    }
+   ],
+   "chron": "발해의 사신이 처음으로 일본에 닿다.",
+   "script": "balhae_japan_727"
+  },
+  {
+   "id": "bulguksa_751",
+   "year": 751,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "bulguksa"
+    }
+   ],
+   "chron": "재상 김대성이 토함산에 불국사와 석불사(석굴암)를 짓기 시작하다.",
+   "script": "bulguksa_751"
+  },
+  {
+   "id": "sanggyeong_756",
+   "year": 756,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "balhae"
+    ]
+   },
+   "effects": [
+    {
+     "type": "capital",
+     "faction": "balhae",
+     "city": "sanggyeong"
+    }
+   ],
+   "chron": "발해 문왕이 도읍을 상경으로 옮기다.",
+   "script": "sanggyeong_756"
+  },
+  {
+   "id": "daegong_768",
+   "year": 768,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "silla",
+     "add": -5
+    }
+   ],
+   "chron": "일길찬 대공이 아우 대렴과 난을 일으켜 왕궁을 서른사흘 동안 에워싸다.",
+   "script": "daegong_768"
+  },
+  {
+   "id": "emille_771",
+   "year": 771,
+   "season": 3,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "emille"
+    }
+   ],
+   "chron": "성덕대왕신종이 완성되어 봉덕사에 걸리다.",
+   "script": "emille_771"
+  },
+  {
+   "id": "dokseo_788",
+   "year": 788,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "dokseo"
+    }
+   ],
+   "chron": "신라가 독서삼품과를 두어 글 읽은 실력으로 벼슬아치를 뽑다.",
+   "script": "dokseo_788"
+  },
+  {
+   "id": "heian_794",
+   "year": 794,
+   "season": 3,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "wa"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "heian"
+    }
+   ],
+   "chron": "일본의 간무 천황이 도읍을 헤이안으로 옮기다.",
+   "script": "heian_794"
+  },
+  {
+   "id": "haeinsa_802",
+   "year": 802,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "haeinsa"
+    }
+   ],
+   "chron": "순응과 이정이 가야산에 해인사를 세우다.",
+   "script": "haeinsa_802"
+  },
+  {
+   "id": "haedong_818",
+   "year": 818,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "balhae"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "balhae",
+     "add": 5
+    }
+   ],
+   "chron": "대인수가 발해의 왕위에 올라 북쪽 여러 부락을 치고 땅을 크게 넓히다.",
+   "script": "haedong_818"
+  },
+  {
+   "id": "seonmyeong_859",
+   "year": 859,
+   "season": 0,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "balhae",
+     "wa"
+    ]
+   },
+   "effects": [
+    {
+     "type": "relation",
+     "a": "balhae",
+     "b": "wa",
+     "add": 10
+    }
+   ],
+   "chron": "발해 사신 오효신이 일본에 선명력을 전하다.",
+   "script": "seonmyeong_859"
+  },
+  {
+   "id": "hakata_869",
+   "year": 869,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla",
+     "wa"
+    ]
+   },
+   "effects": [
+    {
+     "type": "relation",
+     "a": "silla",
+     "b": "wa",
+     "add": -15
+    }
+   ],
+   "chron": "신라 해적이 배 두 척으로 하카타에 들어와 비단과 솜을 빼앗아 달아나다.",
+   "script": "hakata_869"
+  },
+  {
+   "id": "wolsangnu_880",
+   "year": 880,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "wolsangnu"
+    }
+   ],
+   "chron": "헌강왕이 월상루에 올라 기와집과 노랫소리가 가득한 서라벌을 보다.",
+   "script": "wolsangnu_880"
+  },
+  {
+   "id": "hwangso_881",
+   "year": 881,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "china",
+     "add": -10
+    }
+   ],
+   "chron": "황소가 장안을 차지하고, 회남의 최치원이 황소를 꾸짖는 격문을 쓰다.",
+   "script": "hwangso_881"
   }
  ]
 }
