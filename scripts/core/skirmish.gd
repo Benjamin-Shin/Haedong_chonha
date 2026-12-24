@@ -432,6 +432,7 @@ func _hurt(u: Dictionary, v: Dictionary, n: float, kind: String, ev: Array) -> v
 
 
 func _say(text: String, ev: Array) -> void:
+	text = Josa.fix(text)
 	log_lines.append(text)
 	ev.append({"k": "say", "t": text})
 
@@ -562,7 +563,7 @@ func after_move() -> Array:
 func _end(attacker_won: bool, why: String, ev: Array) -> void:
 	done = true
 	win = attacker_won
-	reason = why
+	reason = Josa.fix(why)
 	_say(why + ".", ev)
 	if not relief.is_empty():      # 길 위의 구원군은 돌아간다
 		game.cities[relief["from"]]["tr"] += relief["tr"]
