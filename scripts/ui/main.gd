@@ -1216,7 +1216,7 @@ func _on_party() -> void:
 	scroll.add_child(list)
 	var out = [false]
 	var against = [""]
-	var dlg = [null]
+	var dlg = [null]   # 람다는 만들 때의 값을 붙잡으므로, 나중에 만드는 창은 배열에 담아 건넨다
 	if ps.is_empty():
 		list.add_child(_hint("아직 이 나라에는 계파라 할 만한 무리가 없습니다."))
 	for p in ps:
@@ -1251,7 +1251,6 @@ func _on_party() -> void:
 				dlg[0].hide())
 			v.add_child(sb)
 		list.add_child(row)
-	var d: AcceptDialog
 	if mine != "" and Party.members(Game, mine).size() >= 2:
 		var b = Button.new()
 		b.text = "계파를 흩는다" if mine == my else "계파에서 나온다"
@@ -1259,11 +1258,9 @@ func _on_party() -> void:
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		b.pressed.connect(func():
 			out[0] = true
-			d.hide())
+			dlg[0].hide())
 		box.add_child(b)
-		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
-	else:
-		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	var d := _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
 	dlg[0] = d
 	await _wait(d)
 	if against[0] != "":
