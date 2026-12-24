@@ -1,0 +1,929 @@
+{
+ "_note": "가상 역사: 고구려가 삼국을 하나로 묶은 세계의 사건. 모두 지어낸 것이라 역사 배경 글을 달지 않는다. needs의 leads는 고구려가 한반도 성의 6할 넘게 쥐고 있을 때만 일어난다는 뜻이다. 규칙은 docs/worlds.md",
+ "needs": {
+  "leads": "goguryeo"
+ },
+ "era_name": "통일 고구려 후기",
+ "peace": [
+  {
+   "_doc": "한반도를 하나로 묶은 고구려와 바깥 나라의 큰 전쟁은 사건으로 일어난다 (고려·조선의 평화 규칙과 같은 뜻). 플레이어가 먼저 치면 깨진다",
+   "a": "goguryeo",
+   "b": "*",
+   "until": 1897,
+   "except": [
+    "silla",
+    "baekje",
+    "gaya",
+    "balhae",
+    "hubaekje",
+    "hojok",
+    "jangan",
+    "taebong",
+    "goryeo",
+    "daewi",
+    "sambyeolcho",
+    "minran",
+    "joseon"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "gg_letters_1446",
+   "year": 1446,
+   "season": 3,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 10
+    }
+   ],
+   "chron": "고구려가 백성이 쓰는 말을 그대로 적는 새 글자를 펴다.",
+   "script": "gg_letters_1446"
+  },
+  {
+   "id": "gg_winter_1511",
+   "year": 1511,
+   "season": 0,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "goguryeo",
+     "loyalty": -7,
+     "pop": 0.95,
+     "agri": 0.93,
+     "food": 0.7
+    }
+   ],
+   "chron": "이른 서리와 돌림병이 고구려의 북쪽 고을을 덮치다.",
+   "script": "gg_winter_1511"
+  },
+  {
+   "id": "gg_wa_1592",
+   "year": 1592,
+   "season": 1,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "wa",
+   "target": "goguryeo",
+   "army": 150000,
+   "waves": 7,
+   "attrition": 0.86,
+   "train": 85,
+   "generals": [
+    "jw05",
+    "jw06",
+    "jw04"
+   ],
+   "script": "gg_wa_1592",
+   "name": "바다 건너온 큰 군대",
+   "withdraw": true,
+   "needs": {
+    "border": [
+     "wa",
+     "goguryeo"
+    ]
+   }
+  },
+  {
+   "id": "gg_navy_1592",
+   "year": 1592,
+   "season": 2,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "phase_army",
+     "phase": "gg_wa_1592",
+     "mult": 0.55
+    },
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 6
+    }
+   ],
+   "chron": "완도에서 비롯한 고구려의 수군이 남해에서 일본의 보급선을 불사르다.",
+   "script": "gg_navy_1592",
+   "needs": {
+    "facts": [
+     "gg_navy"
+    ]
+   },
+   "requires_phase": "gg_wa_1592"
+  },
+  {
+   "id": "gg_qing_1636",
+   "year": 1636,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "jurchen",
+   "target": "goguryeo",
+   "army": 100000,
+   "waves": 3,
+   "attrition": 0.88,
+   "train": 88,
+   "generals": [
+    "ju06",
+    "ju07"
+   ],
+   "script": "gg_qing_1636",
+   "name": "청의 침입",
+   "withdraw": true,
+   "needs": {
+    "border": [
+     "jurchen",
+     "goguryeo"
+    ],
+    "no_facts": [
+     "gg_with_jin"
+    ]
+   }
+  }
+ ],
+ "forks": [
+  {
+   "id": "gg_second_1394",
+   "year": 1394,
+   "season": 3,
+   "chooser": "goguryeo",
+   "title": "1394년, 두 번째 도읍",
+   "desc": "나라가 넓어 평양의 명령이 끝까지 닿는 데 한 달이 걸린다. 평양을 그대로 두고 작은 도읍을 하나 더 두기로 했다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "한강 가의 한성에 둔다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -500
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "comm": 80,
+      "agri": 40,
+      "cities": [
+       "hanseong",
+       "suwon",
+       "incheon",
+       "songak"
+      ]
+     }
+    ],
+    "facts": [
+     "gg_second_hanseong"
+    ],
+    "chron": "고구려가 한성을 남쪽 도읍으로 삼다."
+   },
+   "alts": [
+    {
+     "label": "요하 가의 요동성에 둔다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -500
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "comm": 70,
+       "def": 50,
+       "cities": [
+        "yodong",
+        "sinseong",
+        "ogol",
+        "ansi"
+       ]
+      }
+     ],
+     "facts": [
+      "gg_second_yodong"
+     ],
+     "chron": "고구려가 요동성을 북쪽 도읍으로 삼다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ming_1619",
+   "year": 1619,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "1619년, 명과 후금 사이",
+   "desc": "명은 함께 후금을 치자 하고, 후금은 가만히 있어 달라 한다. 후금의 군사 가운데는 고구려 말을 하는 이가 적지 않다.",
+   "ai_history_chance": 0.6,
+   "history": {
+    "label": "어느 편도 들지 않는다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "jurchen",
+      "add": 20
+     },
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "ming",
+      "add": -10
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 400
+     }
+    ],
+    "facts": [
+     "gg_neutral_1619"
+    ],
+    "chron": "고구려가 명과 후금의 싸움에서 어느 편도 들지 않다."
+   },
+   "alts": [
+    {
+     "label": "명과 함께 후금을 친다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "ming",
+       "add": 35
+      },
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "jurchen",
+       "add": -50
+      },
+      {
+       "type": "calamity",
+       "faction": "goguryeo",
+       "troops": 0.9
+      }
+     ],
+     "facts": [
+      "gg_with_ming"
+     ],
+     "chron": "고구려가 명과 손잡고 후금을 치다."
+    },
+    {
+     "label": "후금과 손잡고 요서를 연다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "jurchen",
+       "add": 45
+      },
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "ming",
+       "add": -50
+      },
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 700
+      }
+     ],
+     "facts": [
+      "gg_with_jin"
+     ],
+     "chron": "고구려가 후금과 손잡고 요서로 가는 길을 열다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "ming",
+     "jurchen"
+    ]
+   }
+  },
+  {
+   "id": "gg_famine_1671",
+   "year": 1671,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "1671년, 두 해의 흉년",
+   "desc": "두 해 거듭 농사를 망쳤다. 창고를 다 열면 군량이 빈다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "군량까지 풀어 백성을 살린다",
+    "effects": [
+     {
+      "type": "calamity",
+      "faction": "goguryeo",
+      "food": 0.35,
+      "pop": 0.97
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 12
+     }
+    ],
+    "facts": [
+     "gg_relief"
+    ],
+    "chron": "고구려가 군량 창고까지 열어 굶주린 백성을 살리다."
+   },
+   "alts": [
+    {
+     "label": "군량은 남겨 두고 세금만 줄인다",
+     "effects": [
+      {
+       "type": "calamity",
+       "faction": "goguryeo",
+       "pop": 0.92,
+       "agri": 0.95
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": -6
+      }
+     ],
+     "facts": [
+      "gg_grain_kept"
+     ],
+     "chron": "고구려가 세금을 줄였으나 군량 창고는 열지 않다. 굶어 죽은 이가 많다."
+    }
+   ]
+  },
+  {
+   "id": "gg_science_1725",
+   "year": 1725,
+   "season": 1,
+   "chooser": "goguryeo",
+   "title": "1725년, 별을 재는 기계",
+   "desc": "북경과 나가사키를 거쳐 망원경과 천문 책이 들어왔다. 고분 천장에 별을 그리던 나라의 학자들이 밤마다 모인다. 귀족 회의는 낯선 학문을 꺼린다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "평양에 새 천문대를 세운다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -500
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "agri": 15,
+      "comm": 25
+     }
+    ],
+    "facts": [
+     "gg_science"
+    ],
+    "chron": "고구려가 평양에 천문대를 세우고 서양의 학문을 받아들이다."
+   },
+   "alts": [
+    {
+     "label": "책을 거두고 옛 학문을 지킨다",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": 3
+      }
+     ],
+     "facts": [
+      "gg_old_ways"
+     ],
+     "chron": "고구려가 서양의 책을 거두고 옛 학문을 지키다."
+    }
+   ]
+  },
+  {
+   "id": "gg_revolt_1811",
+   "year": 1811,
+   "season": 3,
+   "chooser": "goguryeo",
+   "title": "1811년, 요동의 농부들",
+   "desc": "요동의 농부들이 관아 앞에 모여 세금 장부를 내놓으라 한다. 죽은 사람과 갓난아이의 이름까지 군포를 매긴 장부다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "장부를 불태우고 세금을 새로 짠다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -900
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 12
+     }
+    ],
+    "facts": [
+     "gg_reform"
+    ],
+    "chron": "고구려가 거짓 장부를 불태우고 세금을 새로 짜다."
+   },
+   "alts": [
+    {
+     "label": "앞장선 이들을 잡아들인다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 500
+      },
+      {
+       "type": "calamity",
+       "faction": "goguryeo",
+       "cities": [
+        "yodong",
+        "sinseong",
+        "ansi",
+        "ogol",
+        "buyeo",
+        "bisa"
+       ],
+       "loyalty": -20,
+       "troops": 0.85
+      }
+     ],
+     "facts": [
+      "gg_crackdown"
+     ],
+     "chron": "고구려가 요동의 농부들을 잡아들이다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ships_1866",
+   "year": 1866,
+   "season": 3,
+   "chooser": "goguryeo",
+   "title": "1866년, 검은 연기를 뿜는 배",
+   "desc": "검은 연기를 뿜는 배가 대동강 어귀에 닻을 내렸다. 장사를 하자는 글과 대포를 함께 싣고 왔다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "항구 셋을 열고 배를 배운다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 1500
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "comm": 60,
+      "cities": [
+       "incheon",
+       "geumgwan",
+       "biyeol",
+       "bisa",
+       "pyeongyang"
+      ]
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": -3
+     }
+    ],
+    "facts": [
+     "gg_open"
+    ],
+    "chron": "고구려가 스스로 항구 셋을 열고 증기선을 사들이다."
+   },
+   "alts": [
+    {
+     "label": "바닷가에 포대를 쌓는다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -600
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 60,
+       "cities": [
+        "incheon",
+        "ganghwa",
+        "pyeongyang",
+        "geumgwan",
+        "bisa"
+       ]
+      },
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": 5
+      }
+     ],
+     "facts": [
+      "gg_closed"
+     ],
+     "chron": "고구려가 대동강과 한강 어귀에 포대를 쌓고 외국 배를 돌려보내다."
+    }
+   ]
+  }
+ ],
+ "scripts": [
+  {
+   "id": "intro_carry",
+   "title": "평양의 봄",
+   "art": "intro_gg_joseon",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "초원의 폭풍이 지나간 자리에 다시 밭이 섰다. 평양의 저자에는 요동의 말과 남쪽의 쌀이 함께 나온다."
+    },
+    {
+     "who": "narr",
+     "text": "실제 역사에서는 이성계가 조선을 세웠습니다. 이 세계의 도읍은 여전히 평양이고, 임금은 고구려의 임금입니다. 바다 건너와 만주에서 새로운 힘이 자라고 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "gg_second_1394_result",
+   "title": "1394년, 두 번째 도읍",
+   "when": {
+    "facts": [
+     "gg_second_hanseong"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "북한산 아래에 남쪽 도읍이 섰다. 삼남의 곡식이 한강에 모이고 장이 날마다 열렸다."
+    }
+   ]
+  },
+  {
+   "id": "gg_second_1394_result",
+   "title": "1394년, 두 번째 도읍",
+   "when": {
+    "facts": [
+     "gg_second_yodong"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요동성에 북쪽 도읍이 섰다. 초원과 중원, 바다의 상인이 이 성에서 만났다."
+    }
+   ]
+  },
+  {
+   "id": "gg_letters_1446",
+   "title": "1446년, 백성의 글자",
+   "art": "hunmin_1446",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양 말도 서라벌 말도 한자로는 온전히 적을 수 없었다. 태학의 학자들이 입과 혀의 모양을 본떠 새 글자를 만들었다."
+    },
+    {
+     "who": "ruler:goguryeo",
+     "text": "벽에 새긴 옛 임금의 업적은 글을 아는 이만 읽었다. 이제 백성이 제 이름을 제 손으로 쓰게 하라."
+    }
+   ]
+  },
+  {
+   "id": "gg_winter_1511",
+   "title": "1511년, 긴 겨울",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "여름에 서리가 내렸다. 요동과 부여의 밭이 얼고, 굶주린 사람들 사이로 돌림병이 번졌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_wa_1592_start",
+   "title": "1592년, 남쪽 바다가 검게 덮이다",
+   "art": "imjin_1592_start",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "일본을 하나로 묶은 도요토미 히데요시가 대륙으로 가는 길을 내놓으라 했다. 답을 기다리지 않고 배 칠백 척이 부산 앞바다에 나타났다."
+    }
+   ]
+  },
+  {
+   "id": "gg_wa_1592_none",
+   "title": "바다 건너온 큰 군대",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "국경에 이른 적이 없었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_wa_1592_end",
+   "title": "바다에서 막다",
+   "when": {
+    "ctx": {
+     "outcome": "repelled"
+    }
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "일본의 군사는 끝내 한강을 건너지 못했다. 북쪽의 기병과 남쪽의 의병이 한 깃발 아래 싸운 첫 전쟁이었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_wa_1592_end",
+   "title": "{took}이(가) 짓밟히다",
+   "when": {
+    "ctx": {
+     "outcome": "pushed"
+    }
+   },
+   "art": "campaign_pushed",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "일본의 군사가 {took}을(를) 짓밟고 바다를 건너 돌아갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_wa_1592_end",
+   "title": "고구려가 무너지다",
+   "when": {
+    "ctx": {
+     "outcome": "conquered"
+    }
+   },
+   "art": "fall",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "일본의 군사가 고구려의 마지막 성을 넘었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_navy_1592",
+   "title": "1592년, 칠백 년 묵은 수군",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "해적을 막으려 세운 완도의 수군진은 칠백 년 동안 문을 닫은 적이 없었다. 그 수군이 남해의 좁은 물목에서 일본의 보급선을 막아섰다."
+    },
+    {
+     "who": "narr",
+     "text": "쌀과 화약이 끊기자 뭍에 오른 군사가 멈춰 섰다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ming_1619_result",
+   "title": "1619년, 명과 후금 사이",
+   "when": {
+    "facts": [
+     "gg_neutral_1619"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "두 나라의 사신이 같은 날 평양에 왔다가 같은 날 떠났다. 고구려의 성문은 양쪽 상인에게만 열렸다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ming_1619_result",
+   "title": "1619년, 명과 후금 사이",
+   "when": {
+    "facts": [
+     "gg_with_ming"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요동의 군사가 눈보라 속으로 나아갔다. 돌아온 이는 셋 가운데 둘이었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ming_1619_result",
+   "title": "1619년, 명과 후금 사이",
+   "when": {
+    "facts": [
+     "gg_with_jin"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "누르하치의 아들이 평양에서 말 천 필을 받아 갔다. 명의 사신은 다시 오지 않았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_qing_1636_start",
+   "title": "1636년, 눈 위의 팔기",
+   "art": "byeongja_1636_start",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "황제를 칭한 홍타이지가 고구려에도 신하의 예를 요구했다. 거절의 글이 닿기도 전에 팔기의 말이 압록강을 향했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_qing_1636_none",
+   "title": "청의 침입",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "국경에 이른 적이 없었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_qing_1636_end",
+   "title": "청이 물러가다",
+   "when": {
+    "ctx": {
+     "outcome": "repelled"
+    }
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "산성의 불빛이 겨우내 꺼지지 않았다. 청은 형제의 나라로 지내자는 글을 남기고 돌아갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_qing_1636_end",
+   "title": "{took}이(가) 짓밟히다",
+   "when": {
+    "ctx": {
+     "outcome": "pushed"
+    }
+   },
+   "art": "campaign_pushed",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "청의 군사가 {took}을(를) 짓밟고 물러갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_qing_1636_end",
+   "title": "고구려가 무너지다",
+   "when": {
+    "ctx": {
+     "outcome": "conquered"
+    }
+   },
+   "art": "fall",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "청의 군사가 고구려의 마지막 성을 넘었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_famine_1671_result",
+   "title": "1671년, 두 해의 흉년",
+   "when": {
+    "facts": [
+     "gg_relief"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "성마다 가마솥이 걸렸다. 군사들이 제 몫의 밥을 덜어 솥에 부었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_famine_1671_result",
+   "title": "1671년, 두 해의 흉년",
+   "when": {
+    "facts": [
+     "gg_grain_kept"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "세금은 없었으나 먹을 것도 없었다. 창고 앞에서 돌아선 사람들이 무엇을 보았는지 적은 글이 여럿 전한다."
+    }
+   ]
+  },
+  {
+   "id": "gg_science_1725_result",
+   "title": "1725년, 별을 재는 기계",
+   "when": {
+    "facts": [
+     "gg_science"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "대동강 가 언덕에 둥근 지붕이 올랐다. 별을 재던 학자들이 이듬해에는 물레방아와 펌프를 만들었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_science_1725_result",
+   "title": "1725년, 별을 재는 기계",
+   "when": {
+    "facts": [
+     "gg_old_ways"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "책은 창고로 들어갔다. 밤이면 창고지기의 방에 불이 켜져 있었다고 한다."
+    }
+   ]
+  },
+  {
+   "id": "gg_revolt_1811_result",
+   "title": "1811년, 요동의 농부들",
+   "when": {
+    "facts": [
+     "gg_reform"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "장부가 타는 동안 농부들은 아무 말도 하지 않았다. 이듬해 고을마다 백성이 뽑은 사람이 세금을 함께 매겼다."
+    }
+   ]
+  },
+  {
+   "id": "gg_revolt_1811_result",
+   "title": "1811년, 요동의 농부들",
+   "when": {
+    "facts": [
+     "gg_crackdown"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "관아 앞마당은 하루 만에 비었다. 요동의 겨울은 유난히 조용했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ships_1866_result",
+   "title": "1866년, 검은 연기를 뿜는 배",
+   "when": {
+    "facts": [
+     "gg_open"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "고구려는 먼저 조약 글을 내밀었다. 세금은 이쪽이 정하고, 죄인은 이쪽 법으로 다스린다는 글이었다."
+    },
+    {
+     "who": "narr",
+     "text": "첫해에 젊은이 여든 명이 배와 기계를 배우러 떠났다."
+    }
+   ]
+  },
+  {
+   "id": "gg_ships_1866_result",
+   "title": "1866년, 검은 연기를 뿜는 배",
+   "when": {
+    "facts": [
+     "gg_closed"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "포대의 첫 포성에 배는 닻을 끊고 달아났다. 사람들은 만세를 불렀다."
+    },
+    {
+     "who": "narr",
+     "text": "태학의 늙은 학자 하나만이 배가 무엇으로 움직이는지를 물었다."
+    }
+   ]
+  }
+ ]
+}

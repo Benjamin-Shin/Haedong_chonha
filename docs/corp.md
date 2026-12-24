@@ -11,7 +11,7 @@
 | `data/era_contemporary/corp_events.json` | 역사 사건과 고를 것 |
 | `data/era_contemporary/map.json` | 도시. `weight`는 전국 내수에서 차지하는 무게, `closed`는 들어갈 수 없는 곳 |
 
-`eras.json`의 `kind: "corp"`가 이 규칙을 쓰는 시대라는 표시다. 앞 시대의 판도는 이어받지 않는다 (`GameData.era_ready`). 회사와 가문은 미래(2030–2100)로 이어진다 (`docs/future.md`).
+`eras.json`의 `kind: "corp"`가 이 규칙을 쓰는 시대라는 표시다. 앞 시대의 판도는 이어받지 않지만 (`GameData.era_ready`), 근대 결산에서 넘어오면 세계와 가문, 가상 역사에서 고른 길이 이어진다 (`Legacy`, `docs/worlds.md`). 회사와 가문은 미래(2030–2100)로 이어진다 (`docs/future.md`).
 
 ## 원칙
 

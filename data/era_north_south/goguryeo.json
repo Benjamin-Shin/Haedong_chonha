@@ -1,0 +1,678 @@
+{
+ "_note": "가상 역사: 고구려가 삼국을 하나로 묶은 세계의 사건. 모두 지어낸 것이라 역사 배경 글을 달지 않는다. needs의 leads는 고구려가 한반도 성의 6할 넘게 쥐고 있을 때만 일어난다는 뜻이다. 규칙은 docs/worlds.md",
+ "needs": {
+  "leads": "goguryeo"
+ },
+ "era_name": "통일 고구려 전기",
+ "peace": [
+  {
+   "_doc": "한반도를 하나로 묶은 고구려와 바깥 나라의 큰 전쟁은 사건으로 일어난다 (고려·조선의 평화 규칙과 같은 뜻). 플레이어가 먼저 치면 깨진다",
+   "a": "goguryeo",
+   "b": "*",
+   "until": 936,
+   "except": [
+    "silla",
+    "baekje",
+    "gaya",
+    "balhae",
+    "hubaekje",
+    "hojok",
+    "jangan",
+    "taebong",
+    "goryeo",
+    "daewi",
+    "sambyeolcho",
+    "minran",
+    "joseon"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "gg_taehak_712",
+   "year": 712,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "goguryeo",
+     "add": 5
+    },
+    {
+     "type": "gold",
+     "faction": "goguryeo",
+     "add": -200
+    }
+   ],
+   "chron": "평양 태학에 백제와 신라 땅의 젊은이들이 처음 들어오다.",
+   "script": "gg_taehak_712"
+  },
+  {
+   "id": "gg_drought_790",
+   "year": 790,
+   "season": 1,
+   "type": "effects",
+   "effects": [
+    {
+     "type": "calamity",
+     "faction": "goguryeo",
+     "loyalty": -8,
+     "pop": 0.95,
+     "agri": 0.93,
+     "food": 0.65
+    }
+   ],
+   "chron": "큰 가뭄과 역병이 고구려의 남쪽 들을 휩쓸다. 진대법의 창고를 열다.",
+   "script": "gg_drought_790"
+  },
+  {
+   "id": "gg_khitan_925",
+   "year": 925,
+   "season": 3,
+   "type": "special_phase",
+   "phase": "invasion",
+   "attacker": "khitan",
+   "target": "goguryeo",
+   "army": 80000,
+   "waves": 4,
+   "attrition": 0.75,
+   "train": 60,
+   "generals": [
+    "k03",
+    "k07",
+    "k06"
+   ],
+   "script": "gg_khitan_925",
+   "name": "거란의 동쪽 원정",
+   "withdraw": true,
+   "needs": {
+    "border": [
+     "khitan",
+     "goguryeo"
+    ]
+   }
+  }
+ ],
+ "forks": [
+  {
+   "id": "gg_south_701",
+   "year": 701,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "701년, 남쪽 땅을 어떻게 다스릴까",
+   "desc": "한 나라가 되었지만 한강 남쪽의 성마다 아직 백제와 신라의 옛 귀족이 산다. 조정에서는 평양의 관리를 내려보내자는 쪽과 옛 귀족에게 맡기자는 쪽이 맞선다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "평양에서 욕살과 처려근지를 보낸다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 800
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": -5
+     }
+    ],
+    "facts": [
+     "gg_south_county"
+    ],
+    "chron": "고구려가 남쪽의 성마다 욕살과 처려근지를 보내 다스리다."
+   },
+   "alts": [
+    {
+     "label": "옛 귀족에게 고을을 맡긴다",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": 8
+      },
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -300
+      }
+     ],
+     "facts": [
+      "gg_south_lords"
+     ],
+     "chron": "고구려가 백제와 신라의 옛 귀족에게 고을을 맡기다."
+    }
+   ]
+  },
+  {
+   "id": "gg_tang_732",
+   "year": 732,
+   "season": 2,
+   "chooser": "goguryeo",
+   "title": "732년, 요하 건너의 당",
+   "desc": "당의 상인들이 요하 가에 모여 장을 열어 달라고 한다. 장수들은 장보다 성벽이 먼저라고 말한다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "요하 가에 큰 장을 연다",
+    "effects": [
+     {
+      "type": "relation",
+      "a": "goguryeo",
+      "b": "china",
+      "add": 20
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 900
+     }
+    ],
+    "facts": [
+     "gg_tang_market"
+    ],
+    "chron": "고구려가 요하 가에 장을 열고 당과 말, 비단을 바꾸다."
+   },
+   "alts": [
+    {
+     "label": "천리장성을 고쳐 쌓는다",
+     "effects": [
+      {
+       "type": "relation",
+       "a": "goguryeo",
+       "b": "china",
+       "add": -15
+      },
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": -400
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "def": 60,
+       "cities": [
+        "yodong",
+        "ansi",
+        "sinseong",
+        "bisa",
+        "ogol"
+       ]
+      }
+     ],
+     "facts": [
+      "gg_long_wall"
+     ],
+     "chron": "고구려가 요동의 천리장성을 고쳐 쌓다."
+    }
+   ],
+   "needs": {
+    "alive": [
+     "china"
+    ]
+   }
+  },
+  {
+   "id": "gg_sea_828",
+   "year": 828,
+   "season": 2,
+   "chooser": "goguryeo",
+   "title": "828년, 서남해의 해적",
+   "desc": "해적이 서남해의 백성을 잡아다 바다 건너에 판다는 상소가 올라왔다. 고구려의 군사는 말 위에서 강하지만 바다에는 익숙하지 않다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "완도에 수군진을 세운다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -600
+     },
+     {
+      "type": "grow",
+      "faction": "goguryeo",
+      "def": 80,
+      "comm": 60,
+      "cities": [
+       "cheonghae",
+       "mujin"
+      ]
+     }
+    ],
+    "facts": [
+     "gg_navy"
+    ],
+    "chron": "고구려가 서남해에 수군진을 세워 해적을 몰아내다."
+   },
+   "alts": [
+    {
+     "label": "바다 상인들에게 뱃길을 맡긴다",
+     "effects": [
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 1000
+      },
+      {
+       "type": "grow",
+       "faction": "goguryeo",
+       "comm": 30,
+       "cities": [
+        "cheonghae",
+        "mujin",
+        "geumgwan",
+        "hanseong"
+       ]
+      }
+     ],
+     "facts": [
+      "gg_sea_merchants"
+     ],
+     "chron": "고구려가 바다 상인들에게 뱃길을 지킬 권리를 주다."
+    }
+   ]
+  },
+  {
+   "id": "gg_council_873",
+   "year": 873,
+   "season": 0,
+   "chooser": "goguryeo",
+   "title": "873년, 대대로를 누가 뽑는가",
+   "desc": "으뜸 벼슬인 대대로는 오래도록 다섯 부의 귀족이 서로 다투어 뽑았다. 젊은 신하들이 이제 임금이 임명해야 한다고 아뢴다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "임금이 대대로를 임명한다",
+    "effects": [
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": -4
+     },
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": 1000
+     }
+    ],
+    "facts": [
+     "gg_crown_strong"
+    ],
+    "chron": "고구려의 임금이 대대로를 스스로 임명하다. 다섯 부 귀족의 힘이 꺾이다."
+   },
+   "alts": [
+    {
+     "label": "귀족 회의가 뽑게 둔다",
+     "effects": [
+      {
+       "type": "loyalty",
+       "faction": "goguryeo",
+       "add": 6
+      }
+     ],
+     "facts": [
+      "gg_council"
+     ],
+     "chron": "고구려의 귀족 회의가 대대로 뽑는 권리를 지키다."
+    }
+   ]
+  },
+  {
+   "id": "gg_baekje_892",
+   "year": 892,
+   "season": 1,
+   "chooser": "goguryeo",
+   "title": "892년, 완산에 오른 깃발",
+   "desc": "완산에서 농민과 군사들이 백제의 이름을 내걸고 관아를 에워쌌다. 이백 년 가까이 한 나라였어도 남쪽의 세금은 늘 더 무거웠다.",
+   "ai_history_chance": 0.5,
+   "history": {
+    "label": "세금을 고르게 하고 우두머리를 용서한다",
+    "effects": [
+     {
+      "type": "gold",
+      "faction": "goguryeo",
+      "add": -1000
+     },
+     {
+      "type": "loyalty",
+      "faction": "goguryeo",
+      "add": 10
+     }
+    ],
+    "facts": [
+     "gg_equal_tax"
+    ],
+    "chron": "고구려가 남쪽의 무거운 세금을 덜고 완산의 무리를 용서하다."
+   },
+   "alts": [
+    {
+     "label": "군사를 보내 누른다",
+     "effects": [
+      {
+       "type": "calamity",
+       "faction": "goguryeo",
+       "cities": [
+        "wansan",
+        "mujin",
+        "goryong",
+        "ungju"
+       ],
+       "loyalty": -15,
+       "troops": 0.85
+      },
+      {
+       "type": "gold",
+       "faction": "goguryeo",
+       "add": 300
+      }
+     ],
+     "facts": [
+      "gg_south_crushed"
+     ],
+     "chron": "고구려가 군사를 보내 완산의 무리를 누르다."
+    }
+   ],
+   "needs": {
+    "holds": {
+     "goguryeo": [
+      "wansan"
+     ]
+    }
+   }
+  }
+ ],
+ "scripts": [
+  {
+   "id": "intro_carry",
+   "title": "고구려의 하늘 아래",
+   "art": "intro_gg_north_south",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "삼국의 싸움이 끝났다. 요동에서 남해까지 고구려의 삼족오 깃발이 걸렸다."
+    },
+    {
+     "who": "narr",
+     "text": "실제 역사에서는 이 무렵 신라와 발해가 남과 북에 나란히 섰습니다. 이 세계에는 신라도 발해도 서지 않습니다. 이제부터 나오는 고구려의 이야기는 '가상 역사'라고 적은 지어낸 이야기입니다."
+    }
+   ]
+  },
+  {
+   "id": "gg_south_701_result",
+   "title": "701년, 남쪽 땅을 어떻게 다스릴까",
+   "when": {
+    "facts": [
+     "gg_south_county"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "욕살과 처려근지가 새 도장을 품고 남쪽으로 내려갔다. 세금이 평양 창고에 곧바로 들어오기 시작했다."
+    },
+    {
+     "who": "narr",
+     "text": "사비와 서라벌의 옛 귀족들은 문을 닫아걸고 말을 아꼈다."
+    }
+   ]
+  },
+  {
+   "id": "gg_south_701_result",
+   "title": "701년, 남쪽 땅을 어떻게 다스릴까",
+   "when": {
+    "facts": [
+     "gg_south_lords"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "옛 귀족들이 고구려의 벼슬을 받고 제 고을로 돌아갔다. 남쪽의 성들이 조용해졌다."
+    },
+    {
+     "who": "narr",
+     "text": "다만 평양에 올라오는 세금은 생각보다 적었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_taehak_712",
+   "title": "712년, 태학의 문",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양 태학이 남쪽의 젊은이들에게 문을 열었다. 사비 말씨와 서라벌 말씨가 한 마루에서 섞였다."
+    },
+    {
+     "who": "ruler:goguryeo",
+     "text": "성은 군사로 얻지만 사람은 가르쳐 얻는다. 어느 땅에서 났는지 묻지 말라."
+    }
+   ]
+  },
+  {
+   "id": "gg_tang_732_result",
+   "title": "732년, 요하 건너의 당",
+   "when": {
+    "facts": [
+     "gg_tang_market"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "요하 가에 천막이 줄지어 섰다. 고구려의 말과 담비 가죽이 당의 비단, 책과 자리를 바꾸었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_tang_732_result",
+   "title": "732년, 요하 건너의 당",
+   "when": {
+    "facts": [
+     "gg_long_wall"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "부여에서 비사까지 봉화가 다시 이어졌다. 요하 건너편의 상인들은 짐을 꾸려 돌아갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_drought_790",
+   "title": "790년, 마른 들",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "봄부터 비가 오지 않았다. 대동강 남쪽의 들이 갈라지고 마을마다 앓는 사람이 늘었다."
+    },
+    {
+     "who": "narr",
+     "text": "고국천왕 때부터 내려온 법대로, 봄에 나라 곡식을 꾸어 주고 가을에 돌려받기로 했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_sea_828_result",
+   "title": "828년, 서남해의 해적",
+   "when": {
+    "facts": [
+     "gg_navy"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "서남해의 섬에 수군진이 섰다. 백제 땅의 배 목수와 고구려의 궁수가 한배에 탔다."
+    },
+    {
+     "who": "narr",
+     "text": "해적이 사라지자 장삿배가 몰려들었다. 이때 닦은 수군이 먼 훗날 이 나라를 살리게 된다."
+    }
+   ]
+  },
+  {
+   "id": "gg_sea_828_result",
+   "title": "828년, 서남해의 해적",
+   "when": {
+    "facts": [
+     "gg_sea_merchants"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "큰 상인들이 배마다 무사를 태우고 뱃길을 지켰다. 나라는 돈 한 푼 쓰지 않고 세금을 거두었다."
+    },
+    {
+     "who": "narr",
+     "text": "바다의 주인이 누구인지는 조금씩 흐려졌다."
+    }
+   ]
+  },
+  {
+   "id": "gg_council_873_result",
+   "title": "873년, 대대로를 누가 뽑는가",
+   "when": {
+    "facts": [
+     "gg_crown_strong"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "임금이 처음으로 대대로를 스스로 임명했다. 다섯 부의 집마다 등불이 늦도록 꺼지지 않았다."
+    },
+    {
+     "who": "ruler:goguryeo",
+     "text": "나라가 하나인데 명령이 다섯 곳에서 나와서야 되겠는가."
+    }
+   ]
+  },
+  {
+   "id": "gg_council_873_result",
+   "title": "873년, 대대로를 누가 뽑는가",
+   "when": {
+    "facts": [
+     "gg_council"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "다섯 부의 대표가 둘러앉아 대대로를 뽑았다. 임금은 그 자리에 술을 내렸다."
+    },
+    {
+     "who": "narr",
+     "text": "느리지만 누구도 칼을 뽑지 않았다. 이 회의는 천 년 뒤 의회의 뿌리로 불리게 된다."
+    }
+   ]
+  },
+  {
+   "id": "gg_baekje_892_result",
+   "title": "892년, 완산에 오른 깃발",
+   "when": {
+    "facts": [
+     "gg_equal_tax"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "평양과 완산의 세금이 같아졌다. 우두머리는 깃발을 접어 임금에게 바치고 고향으로 돌아갔다."
+    },
+    {
+     "who": "narr",
+     "text": "남쪽 사람들은 그날 비로소 한 나라가 되었다고 말하곤 했다."
+    }
+   ]
+  },
+  {
+   "id": "gg_baekje_892_result",
+   "title": "892년, 완산에 오른 깃발",
+   "when": {
+    "facts": [
+     "gg_south_crushed"
+    ]
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "개마 기병이 완산 벌을 덮었다. 깃발은 하루 만에 꺾였다."
+    },
+    {
+     "who": "narr",
+     "text": "불탄 마을에서 부르던 노래는 오래 남았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_925_start",
+   "title": "925년, 거란이 오다",
+   "art": "khitan_926_start",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "초원을 하나로 묶은 거란이 동쪽으로 말 머리를 돌렸다. 부여의 봉화가 밤새 이어져 평양에 닿았다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_925_none",
+   "title": "거란의 동쪽 원정",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "국경에 이른 적이 없었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_925_end",
+   "title": "거란이 물러가다",
+   "when": {
+    "ctx": {
+     "outcome": "repelled"
+    }
+   },
+   "lines": [
+    {
+     "who": "narr",
+     "text": "성문을 닫고 들을 비운 채 버티자 거란의 말들이 먼저 굶주렸다. 을지문덕의 때부터 내려온 싸움법이었다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_925_end",
+   "title": "{took}이(가) 짓밟히다",
+   "when": {
+    "ctx": {
+     "outcome": "pushed"
+    }
+   },
+   "art": "campaign_pushed",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "거란군이 {took}을(를) 짓밟고 전리품을 싣고 돌아갔다."
+    }
+   ]
+  },
+  {
+   "id": "gg_khitan_925_end",
+   "title": "고구려가 무너지다",
+   "when": {
+    "ctx": {
+     "outcome": "conquered"
+    }
+   },
+   "art": "fall",
+   "lines": [
+    {
+     "who": "narr",
+     "text": "거란군이 평양에 들어왔다. 삼국을 하나로 묶은 나라가 초원의 말발굽 아래 쓰러졌다."
+    }
+   ]
+  }
+ ]
+}
