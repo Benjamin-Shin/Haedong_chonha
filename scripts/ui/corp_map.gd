@@ -30,25 +30,20 @@ func _sync_territory() -> void:
 func _draw() -> void:
 	_sync_territory()
 	var z: float = camera.zoom.x if camera else 1.0
-	for r in rivers:
-		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), 3.2 / sqrt(z) + 0.6, true)
-		draw_polyline(r, RIVER, 1.4 / sqrt(z) + 0.3, true)
-	for pk in peaks:
-		_draw_peak(pk[0], pk[1], pk[2])
 	for e in GameData.map["edges"]:
 		var a: Vector2 = GameData.city_pos[e["a"]]
 		var b: Vector2 = GameData.city_pos[e["b"]]
 		if e["sea"]:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
-			draw_line(a, b, ROAD, 3.0 / z + 0.6, true)
+			draw_line(a, b, ROAD, minf(3.0 / z + 0.6, 5.0 / z), true)
 	for s in GameData.map["sea_labels"]:
 		var p := GameData.project(s[0], s[1])
 		if _bounds.has_point(p):
 			_spaced(p, s[2], 22, Color(0.82, 0.90, 0.92, 0.5))
 	if corp == null:
 		return
-	var fs := clampi(roundi(17.0 / z), 4, 20)
+	var fs := label_size(z)
 	var me := corp.firm()
 	# 남쪽 도시가 북쪽 도시 앞에 오게 위에서부터 그리고, 이름표는 그림을 다 그린 뒤에 얹는다
 	var by_y: Array = GameData.map["cities"].duplicate()
@@ -59,7 +54,7 @@ func _draw() -> void:
 		var pos: Vector2 = GameData.city_pos[id]
 		if c.get("closed", false):
 			draw_circle(pos, 3.0 / z + 1.0, Color(0.2, 0.15, 0.1, 0.5))
-			draw_string(font, pos + Vector2(6, 4) / z, c["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs * 0.75), Color(0.2, 0.15, 0.1, 0.6))
+			_text(pos + Vector2(6, 4) / z, c["name"], fs * 0.75, Color(0.2, 0.15, 0.1, 0.6), font)
 			continue
 		var s: float = (7.0 + sqrt(corp.weight(id)) * 2.0) / sqrt(z) + 1.5
 		var mine: Array = me["plants"].filter(func(p): return p["city"] == id)
@@ -125,3 +120,38 @@ func _draw_factory(p: Vector2, s: float, col: Color, building: bool) -> void:
 	if not building:
 		for i in 3:
 			draw_circle(p + Vector2(0.45 + i * 0.22, -1.1 - i * 0.18) * s, s * (0.13 + i * 0.05), Color(0.95, 0.93, 0.88, 0.7 - i * 0.18))
+
+
+## 미니맵에 찍을 점: 우리 공장이 있는 도시와 지금 고른 도시
+func mini_marks() -> Array:
+	var out: Array = []
+	if corp != null:
+		var cities := {}
+		for p in corp.firm()["plants"]:
+			cities[p["city"]] = true
+		for id in cities:
+			out.append([GameData.city_pos[id], GOLD, 3.0])
+	if GameData.city_pos.has(selected):
+		out.append([GameData.city_pos[selected], Color.WHITE, 2.5])
+	return out
+
+
+func year() -> int:
+	return corp.year() if corp != null else int(GameData.era["start_year"])
+
+
+func mark_sig() -> String:
+	return ""
+
+
+func city_boxes(z: float) -> Array:
+	var out: Array = []
+	var fs := label_size(z)
+	for c in GameData.map["cities"]:
+		var id: String = c["id"]
+		var closed: bool = corp == null or c.get("closed", false)
+		var s: float = 5.0 / sqrt(z) if closed else (7.0 + sqrt(corp.weight(id)) * 2.0) / sqrt(z) + 1.5
+		var w := maxf(s * ART_W * 1.25, fs * 3.0)
+		var plant: float = s * 1.3 if not closed and corp.firm()["plants"].any(func(p): return p["city"] == id) else 0.0
+		out.append(Rect2(GameData.city_pos[id] - Vector2(w / 2.0, s * 2.4), Vector2(w + plant, s * 3.65 + fs * 1.6)))
+	return out
