@@ -172,7 +172,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["저장", _on_save, "save"], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -186,6 +186,9 @@ func _build_ui() -> void:
 			btn.add_theme_font_override("font", serif)
 			btn.add_theme_font_size_override("font_size", 18)
 			UITheme.accent(btn)
+		if b[0] == "메뉴":
+			btn.custom_minimum_size = Vector2(64, 42)
+			btn.tooltip_text = GameMenu.TIP
 		if b[0] == "외교":
 			dip_btn = btn
 		if b[0] == "자동 내정":
@@ -1551,9 +1554,15 @@ func _on_city(id: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and mode != "":
+	# 현대, 싸움, 시작 화면에서는 hud가 꺼져 있다
+	if not event.is_action_pressed("ui_cancel") or not hud.visible:
+		return
+	get_viewport().set_input_as_handled()
+	if mode != "":
 		mode = ""
 		_refresh()
+	else:
+		_on_menu()
 
 
 # ───────────── 대화 상자 ─────────────
@@ -1838,6 +1847,7 @@ func _on_battle(ctx: Dictionary) -> Variant:
 		return null
 	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
 	var scene = SkirmishScene.new(sk)
+	scene.menu_open = func(): await GameMenu.open(self, Callable(), _option_rows)
 	_keep_wheel(scene)
 	ui.add_child(scene)
 	Bgm.scene("battle")
@@ -1900,13 +1910,42 @@ func _on_sound() -> void:
 	Sfx.save_settings()
 
 
-func _on_save() -> void:
-	if busy:      # 턴이 도는 중이나 싸우는 중에는 저장하지 않는다
+## 옵션 창: 이 놀이의 설정(rows)과 소리.
+func _show_options(rows: Array) -> void:
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	if not rows.is_empty():
+		box.add_child(_section("게임"))
+		for r in rows:
+			box.add_child(r)
+	box.add_child(_section("소리"))
+	box.add_child(Sfx.settings_panel())
+	await _wait(_dialog("옵션", box, "닫기"))
+	Sfx.save_settings()
+
+
+## ESC 메뉴. 턴이 도는 중이나 다른 창이 떠 있을 때는 열지 않는다.
+func _on_menu() -> void:
+	if busy or not GameMenu.can_open(self):
 		return
+	if await GameMenu.open(self, _save, _option_rows):
+		mode = ""
+		sel_era = Game.era_id
+		GameData.variant = ""          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
+		GameData.load_era(sel_era)
+		_show_title()
+
+
+func _option_rows() -> Array:
+	return [_crown_check("왕 교체는 로그로만 보기")]
+
+
+func _save() -> bool:
 	var ok = Game.save_game()
 	Sfx.play("stamp" if ok else "deny")
 	Game.add_log("게임을 저장했다." if ok else "저장하지 못했다.", "good")
 	_refresh()
+	return ok
 
 
 func _on_end_turn() -> void:
@@ -2062,7 +2101,7 @@ func _crown_check(label: String) -> CheckBox:
 	var write = func(on: bool): cb.text = label + (" · 켬" if on else " · 끔")
 	cb.button_pressed = crown_log_only
 	write.call(crown_log_only)
-	cb.tooltip_text = "켜면 어느 나라의 왕이 바뀌어도 창을 띄우지 않고 기록에만 남긴다. 기록 위에서 언제든 다시 끌 수 있다"
+	cb.tooltip_text = "켜면 어느 나라의 왕이 바뀌어도 창을 띄우지 않고 기록에만 남긴다. 기록 위나 메뉴(ESC)의 옵션에서 언제든 다시 끌 수 있다"
 	cb.toggled.connect(func(on):
 		write.call(on)
 		_set_crown_log_only(on))

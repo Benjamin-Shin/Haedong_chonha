@@ -1,7 +1,7 @@
 class_name SkirmishScene
 extends Control
 ## 직접 지휘하는 싸움의 화면. 왼쪽은 격자 전장(SkirmishBoard), 오른쪽은 부대 정보와 명령, 기록.
-## 부대를 누르고, 갈 칸을 누르고, 할 일을 고른다. 오른쪽 단추나 ESC는 한 단계 취소.
+## 부대를 누르고, 갈 칸을 누르고, 할 일을 고른다. 오른쪽 단추나 ESC는 한 단계 취소. 취소할 것이 없을 때 ESC는 메뉴를 연다.
 
 const PANEL_W := 340
 const HELP := "부대를 누르면 갈 수 있는 칸이 파랗게 보입니다. 적을 바로 누르면 다가가 공격합니다. 오른쪽 단추는 취소."
@@ -21,6 +21,7 @@ var log_box: RichTextLabel
 var foot: GridContainer
 var caption: Label
 var banner: Label
+var menu_open := Callable()  # ESC 메뉴를 열고 닫힐 때까지 기다린다 (main.gd가 넣는다)
 var auto := false            # 남은 싸움을 맡겼다
 var _btn := {}
 var _from: Dictionary = {}   # 고른 부대가 갈 수 있는 길 (마우스를 올린 칸까지 길을 그린다)
@@ -39,7 +40,7 @@ func _ready() -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("ui_cancel"):
-		_said.emit("cancel", null)
+		_said.emit("cancel", "esc")
 		get_viewport().set_input_as_handled()
 
 
@@ -82,6 +83,8 @@ func _deploy() -> void:
 			auto = true
 			break
 		if x[0] == "cancel":
+			if board.chosen == null:
+				await _esc(x)
 			board.chosen = null
 		if x[0] == "cell":
 			var p: Vector2i = x[1]
@@ -115,6 +118,8 @@ func _my_turn() -> void:
 		_menu([])
 		var x: Array = await _said
 		match x[0]:
+			"cancel":
+				await _esc(x)
 			"end":
 				for u in sk.ready_units():
 					sk.wait(u)
@@ -151,6 +156,12 @@ func _my_turn() -> void:
 						else:
 							await _command(u)
 	_foot_state(false)
+
+
+## 취소할 것이 없는데 ESC를 눌렀으면 메뉴를 연다 (오른쪽 단추는 그냥 넘긴다).
+func _esc(x: Array) -> void:
+	if x[1] == "esc" and menu_open.is_valid():
+		await menu_open.call()
 
 
 ## 부대 하나를 고른 뒤: 칸 고르기 → 할 일 고르기 → 대상 고르기. 취소하면 앞 단계로 돌아간다.

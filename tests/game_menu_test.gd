@@ -1,0 +1,251 @@
+extends SceneTree
+## ESC 메뉴 시험: 진짜 ESC 키로 열고 닫기, 떠 있는 창과 대상 고르기의 취소가 먼저인지, 저장, 옵션, 나가기. 옛 시대, 현대, 싸움.
+## 실행: xvfb-run godot --path . --rendering-driver opengl3 --script res://tests/game_menu_test.gd -- /tmp/shots   (--headless도 됨. 폴더를 주면 PNG도 저장)
+## 저장 칸은 끝나고 되돌린다.
+
+var bad := 0
+var main
+var G
+var quits := 0
+# 자동 로드를 쓰는 스크립트는 놀이가 뜬 뒤에 읽어야 한다
+var menu_script
+var corp_script
+
+func _initialize() -> void:
+	change_scene_to_file("res://scenes/main.tscn")
+	_run.call_deferred()
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		bad += 1
+	print("%s %s" % ["통과" if ok else "실패", what])
+
+func _frames(n: int = 5) -> void:
+	for i in n:
+		await process_frame
+
+func _open() -> AcceptDialog:
+	var ds: Array = main.ui.get_children().filter(func(d): return d is AcceptDialog and d.visible and not d.is_queued_for_deletion())
+	return ds.back() if not ds.is_empty() else null
+
+func _title() -> String:
+	return _open().title if _open() != null else ""
+
+func _esc() -> void:
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = KEY_ESCAPE
+		e.physical_keycode = KEY_ESCAPE
+		e.pressed = down
+		Input.parse_input_event(e)
+		await _frames()
+
+## 떠 있는 창에서 이 글의 단추를 누른다
+func _press(text: String) -> void:
+	var d := _open()
+	if d != null:
+		for b in d.find_children("*", "Button", true, false):
+			if b.text == text:
+				if b.disabled:
+					_check(false, "막힌 단추: " + text)
+				b.pressed.emit()
+				await _frames()
+				return
+	_check(false, "단추가 없음: %s (창 %s)" % [text, _title()])
+
+func _button(text: String) -> Button:
+	return _open().find_children("*", "Button", true, false).filter(func(b): return b.text == text)[0]
+
+func _shut() -> void:
+	while _open() != null:
+		_open().hide()
+		await _frames(3)
+
+func _bar_texts(n: Node) -> Array:
+	return n.find_children("*", "Button", true, false).map(func(b): return b.text)
+
+func _snap(name: String) -> void:
+	var a = OS.get_cmdline_user_args()
+	if a.size() > 0 and DisplayServer.get_name() != "headless":
+		await _frames(6)
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(a[0].path_join("menu_%s.png" % name))
+
+func _old_eras() -> void:
+	await _esc()
+	_check(_open() == null, "시작 화면에서는 메뉴가 없다")
+	G.new_game("silla", "north_south")
+	G.stories.clear()
+	main.sel_era = "north_south"
+	main._ensure_map()
+	main._enter_game()
+	await _frames()
+	_check(not "저장" in _bar_texts(main.hud) and "메뉴" in _bar_texts(main.hud), "위쪽에 저장이 없고 메뉴가 있다")
+	await _esc()
+	_check(_title() == "메뉴", "ESC로 연다")
+	await _snap("old")
+	await _esc()
+	_check(_open() == null, "ESC로 닫는다")
+	# 떠 있는 창이 먼저
+	main._on_chronicle()
+	await _frames()
+	await _esc()
+	_check(_open() == null, "연표가 떠 있으면 연표만 닫는다")
+	# 대상 고르기의 취소가 먼저
+	main.selected = G.capital("silla")
+	main._set_mode("attack")
+	await _esc()
+	_check(main.mode == "" and _open() == null, "공격할 도시 고르기를 먼저 취소한다")
+	main.busy = true
+	await _esc()
+	_check(_open() == null, "턴이 도는 중에는 열지 않는다")
+	main.busy = false
+	# 저장
+	DirAccess.remove_absolute(G.SAVE_PATH)
+	await _esc()
+	await _press("저장")
+	_check(FileAccess.file_exists(G.SAVE_PATH) and _title() == "메뉴", "저장하고 메뉴에 남는다")
+	await _snap("saved")
+	# 옵션
+	await _press("옵션")
+	_check(_title() == "옵션", "옵션 창")
+	await _snap("options")
+	var cb: CheckBox = _open().find_children("*", "CheckBox", true, false).filter(func(b): return "왕 교체" in b.text)[0]
+	var was: bool = main.crown_log_only
+	cb.button_pressed = not was
+	_check(main.crown_log_only != was and main._load_crown_log_only() != was and main.crown_cb.button_pressed != was, "왕 교체 설정이 저장되고 기록 위의 체크도 따라온다")
+	cb.button_pressed = was
+	var Sfx = root.get_node("Sfx")
+	var vol: float = Sfx.volume
+	var s: HSlider = _open().find_children("*", "HSlider", true, false)[0]
+	s.value = 35
+	await _esc()
+	var cf := ConfigFile.new()
+	cf.load(Sfx.SETTINGS)
+	_check(is_equal_approx(cf.get_value("sound", "effects"), 0.35), "음량이 설정 파일에 남는다")
+	Sfx.set_volume(vol)
+	Sfx.save_settings()
+	_check(_title() == "메뉴", "옵션을 닫으면 메뉴로 돌아온다")
+	# 저장했으면 묻지 않고 나간다
+	await _press("초기 화면으로")
+	_check(main.title_screen.visible and not main.hud.visible and _open() == null, "저장한 뒤에는 바로 초기 화면으로")
+	await _snap("title")
+	await _press_title("저장된 게임 이어하기")
+	_check(main.hud.visible and G.player == "silla", "이어하기")
+	# 저장하지 않았으면 묻는다
+	await _esc()
+	await _press("바탕화면으로")
+	_check(_title() == "바탕화면으로" and quits == 0, "저장하지 않았으면 묻는다")
+	await _snap("ask")
+	await _press("취소")
+	_check(_title() == "메뉴" and quits == 0, "취소하면 메뉴로")
+	DirAccess.remove_absolute(G.SAVE_PATH)
+	await _press("바탕화면으로")
+	await _press("저장하지 않고 나간다")
+	_check(quits == 1 and not FileAccess.file_exists(G.SAVE_PATH), "저장하지 않고 끈다")
+	await _esc()
+	await _press("바탕화면으로")
+	await _press("저장하고 나간다")
+	_check(quits == 2 and FileAccess.file_exists(G.SAVE_PATH), "저장하고 끈다")
+
+func _press_title(text: String) -> void:
+	main.title_screen.find_children("*", "Button", true, false).filter(func(b): return b.text == text and not b.is_queued_for_deletion())[0].pressed.emit()
+	await _frames()
+
+func _fight() -> void:
+	G.new_game("silla", "four_kingdoms")
+	G.stories.clear()
+	main._ensure_map()
+	main._enter_game()
+	main.auto_battles = false
+	var src := ""
+	var tgt := ""
+	for c in G.cities_of("silla"):
+		for n in root.get_node("GameData").adj[c["id"]]:
+			if G.cities[n]["f"] != "silla" and not G.gens_in(c["id"], "silla").is_empty():
+				src = c["id"]
+				tgt = n
+	_check(src != "", "싸울 곳")
+	G.cities[src]["tr"] = 9000
+	G.attack(G.cities[src], G.cities[tgt], G.gens_in(src, "silla")[0]["id"], 8000, "front")
+	await _frames(10)
+	await _press("직접 싸운다")
+	var sc = main.ui.get_children().filter(func(x): return x.has_signal("_said"))[0]
+	await _esc()
+	_check(_title() == "메뉴", "싸움에서 취소할 것이 없으면 메뉴")
+	_check(_button("저장").disabled and _button("초기 화면으로").disabled, "싸우는 중에는 저장과 초기 화면을 막는다")
+	await _snap("fight")
+	await _press("바탕화면으로")
+	await _press("취소")
+	await _esc()
+	_check(_open() == null and is_instance_valid(sc) and quits == 2, "싸움으로 돌아온다")
+	sc.board.chosen = sc.sk.units.filter(func(u): return u["side"] == sc.sk.me)[0]
+	await _esc()
+	_check(sc.board.chosen == null and _open() == null, "부대를 골랐으면 그것부터 취소한다")
+	sc.board.cancelled.emit()
+	await _frames()
+	_check(_open() == null, "오른쪽 단추는 메뉴를 열지 않는다")
+	# 싸움 시작 뒤 우리 차례
+	sc._said.emit("start", null)
+	while sc._btn["end"].disabled:
+		await process_frame
+	await _esc()
+	_check(_title() == "메뉴", "우리 차례에서도 메뉴")
+	await _esc()
+	sc.queue_free()
+	await _frames()
+	main.map_view.visible = true
+
+func _corp() -> void:
+	main.sel_era = "contemporary"
+	main._show_title()
+	var c = corp_script.new()
+	c.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "sex": "m", "origin": corp_script.origins()[0]["id"], "city": corp_script.origins()[0]["city"]})
+	var s = load("res://scripts/ui/corp_screen.gd").open(main, c)
+	await _frames()
+	await _shut()
+	var texts := _bar_texts(s)
+	_check(not "저장" in texts and not "처음으로" in texts and "메뉴" in texts, "현대: 저장과 처음으로가 없고 메뉴가 있다")
+	await _esc()
+	_check(_title() == "메뉴", "현대: ESC로 연다")
+	await _snap("corp")
+	await _press("옵션")
+	var cb: CheckBox = _open().find_children("*", "CheckBox", true, false).filter(func(b): return "길잡이" in b.text)[0]
+	await _snap("corp_options")
+	cb.button_pressed = false
+	_check(not s.guide.panel.visible, "현대: 길잡이 끄기")
+	cb.button_pressed = true
+	_check(s.guide.panel.visible, "현대: 길잡이 켜기")
+	await _esc()
+	await _esc()
+	_check(_open() == null, "현대: ESC로 닫는다")
+	s._on_help()
+	await _frames()
+	await _esc()
+	_check(_open() == null, "현대: 도움말이 떠 있으면 도움말만 닫는다")
+	await _esc()
+	await _press("초기 화면으로")
+	await _press("저장하고 나간다")
+	await _frames()
+	_check(FileAccess.file_exists(corp_script.save_path) and main.title_screen.visible and not is_instance_valid(s), "현대: 저장하고 초기 화면으로")
+
+func _run() -> void:
+	await _frames(10)
+	main = current_scene
+	G = root.get_node("Game")
+	G.met_path = ""
+	seed(7)
+	menu_script = load("res://scripts/ui/game_menu.gd")
+	corp_script = load("res://scripts/core/corp.gd")
+	menu_script.quit = func(): quits += 1
+	corp_script.save_path = "user://save_menu_test.save"
+	var old = FileAccess.get_file_as_bytes(G.SAVE_PATH) if FileAccess.file_exists(G.SAVE_PATH) else null
+	await _old_eras()
+	await _fight()
+	await _corp()
+	DirAccess.remove_absolute(corp_script.save_path)
+	DirAccess.remove_absolute(G.SAVE_PATH)
+	if old != null:
+		FileAccess.open(G.SAVE_PATH, FileAccess.WRITE).store_buffer(old)
+	print("GAME_MENU_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
+	quit(0 if bad == 0 else 1)
