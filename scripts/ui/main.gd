@@ -85,8 +85,8 @@ func _build_ui() -> void:
 	vig.material = vm
 	ui.add_child(vig)
 
-	# 지도 왼쪽 아래 나침반 장식 (assets/art/ui/compass.png가 있을 때만)
-	var ct = Art.tex("ui/compass.png")
+	# 지도 왼쪽 아래 나침반 장식 (assets/art/ui/compass 그림이 있을 때만)
+	var ct = Art.tex("ui/compass")
 	if ct != null:
 		var comp = TextureRect.new()
 		comp.texture = ct
@@ -303,8 +303,8 @@ func _show_title(force_bg: String = "") -> void:
 		ch.queue_free()
 	camera.position = GameData.project(127.2, 38.7)
 	camera.zoom = Vector2(1.05, 1.05)
-	# 시작 화면 배경: assets/art/ui/title_bg*.png 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
-	# 근대·현대처럼 그 시대의 그림(ui/title_<시대>*.png)이 있으면 그것을 쓴다
+	# 시작 화면 배경: assets/art/ui/title_bg* 중 하나를 무작위로 (파일을 넣으면 자동으로 늘어난다)
+	# 근대·현대처럼 그 시대의 그림(ui/title_<시대>*)이 있으면 그것을 쓴다
 	var bgs: Array = Art.pool("ui", "title_" + sel_era)
 	if bgs.is_empty():
 		bgs = Art.pool("ui", "title_bg")
@@ -1227,7 +1227,7 @@ func _on_party() -> void:
 	scroll.add_child(list)
 	var out = [false]
 	var against = [""]
-	var dlg = [null]
+	var dlg = [null]   # 람다는 만들 때의 값을 붙잡으므로, 나중에 만드는 창은 배열에 담아 건넨다
 	if ps.is_empty():
 		list.add_child(_hint("아직 이 나라에는 계파라 할 만한 무리가 없습니다."))
 	for p in ps:
@@ -1262,25 +1262,22 @@ func _on_party() -> void:
 				dlg[0].hide())
 			v.add_child(sb)
 		list.add_child(row)
-	var d: AcceptDialog
 	if mine != "" and Party.members(Game, mine).size() >= 2:
 		var b = Button.new()
-		b.text = "계파를 흩는다" if mine == my else "계파에서 나온다"
+		b.text = "계파를 해산한다" if mine == my else "계파에서 나온다"
 		Art.set_icon(b, "leave")
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		b.pressed.connect(func():
 			out[0] = true
-			d.hide())
+			dlg[0].hide())
 		box.add_child(b)
-		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
-	else:
-		d = _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
+	var d := _dialog("%s 조정의 계파" % Game.fname(Game.player), box, "닫기")
 	dlg[0] = d
 	await _wait(d)
 	if against[0] != "":
 		await _on_scheme(against[0])
 	if out[0]:
-		var ask := "따르던 사람들과 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
+		var ask := "계파를 해산하면 따르던 사람들이 모두 나가고, 나와의 친밀도가 10씩 줄어듭니다." if mine == my else "우두머리와 친밀도가 15 줄어듭니다."
 		if await _choose("계파", ask + " 그렇게 하시겠습니까?", ["그만둔다", "그렇게 한다"]) == 1:
 			await _message("계파", Party.leave(Game))
 	_refresh()
@@ -1872,7 +1869,7 @@ func _show_battle(res: Dictionary) -> void:
 		end = "%s가 %s을(를) 함락했다!" % [Game.fname(res["af"]), Game.cities[res["tgt"]]["name"]]
 	t += "\n[b]%s[/b]" % end
 	var body: Control = _text(t)
-	var bg = Art.tex("ui/battle_bg.png")
+	var bg = Art.tex("ui/battle_bg")
 	if bg != null:
 		var wrap = VBoxContainer.new()
 		wrap.add_theme_constant_override("separation", 12)
@@ -2185,7 +2182,7 @@ func _story_dialog(st: Dictionary) -> void:
 	col.add_child(page)
 	row.add_child(col)
 	# 한지 종이(assets/art/ui/paper_tile.png)가 있으면 장면 본문을 종이 위에 먹색 글씨로
-	var paper_tex = Art.tex("ui/paper_tile.png")
+	var paper_tex = Art.tex("ui/paper_tile")
 	var holder: Control = row
 	if paper_tex != null:
 		var pp = PanelContainer.new()

@@ -1,7 +1,7 @@
 class_name UITheme
 extends RefCounted
 ## 화면 전체의 테마: 검은 옻칠 바탕에 금박 가는 선, 붉은 칠 강조. 코드로 만들고,
-## assets/art/ui/frame.png가 있으면 대화 상자 테두리를 그 그림으로 바꾼다.
+## assets/art/ui/frame 그림이 있으면 대화 상자 테두리를 그 그림으로 바꾼다.
 
 const LACQUER := Color("1b1410")
 const LACQUER_HI := Color("2a2019")
@@ -78,7 +78,7 @@ static func build() -> Theme:
 	th.set_constant("icon_max_width", "Button", 28)
 
 	# 대화 상자 (창): 창 테두리는 옻칠 상자, 본문은 frame.png(단청 테두리)가 있으면 그 그림으로 감싼다
-	var frame = Art.tex("ui/frame.png")
+	var frame = Art.tex("ui/frame")
 	var f = box(LACQUER, GOLD.darkened(0.35), 2, 6, 6 if frame != null else 18)
 	f.expand_margin_top = 34
 	f.shadow_color = Color(0, 0, 0, 0.6)

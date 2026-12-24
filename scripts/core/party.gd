@@ -173,7 +173,7 @@ static func join(game, id: String) -> String:
 	return Bonds._done(game, "%s에 들었다. 해마다 뒤를 봐주어 공적이 조금 오른다. (친밀도 +5)" % title(game, id), "good", Bonds._quote(game, id, "party_take"))
 
 
-## 계파를 나온다. 우두머리면 계파를 흩는다. 남은 사람들과 조금 멀어진다.
+## 계파를 나온다. 우두머리면 계파를 해산한다. 남은 사람들과 조금 멀어진다.
 static func leave(game) -> String:
 	var my := Bonds.me(game)
 	var l := leader_of(game, my)
@@ -183,7 +183,7 @@ static func leave(game) -> String:
 		for g in members(game, my):
 			g["party"] = ""
 			Bonds.add(game, g["id"], my, -10)
-		return Bonds._done(game, "계파를 흩었다. 따르던 사람들이 섭섭해한다. (친밀도 -10)", "info")
+		return Bonds._done(game, "계파를 해산했다. 따르던 사람들이 섭섭해한다. (친밀도 -10)", "info")
 	game.people[my]["party"] = ""
 	Bonds.add(game, l, my, -15)
 	return Bonds._done(game, "%s에서 나왔다. (%s와의 친밀도 -15)" % [title(game, l), game.people[l]["name"]], "info")
