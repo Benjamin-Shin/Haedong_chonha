@@ -355,6 +355,7 @@ func refresh() -> void:
 		chip.tooltip_text = x[3]
 		spots[{"빚": "debt", "이익": "profit"}.get(x[0], "")] = chip
 		chips.add_child(chip)
+	_fit_top()
 	end_btn.disabled = busy or c.over != ""
 	year_btn.disabled = end_btn.disabled
 	var t := ""
@@ -368,9 +369,42 @@ func refresh() -> void:
 		_side_firm(f)
 	else:
 		_side_city(selected)
+	if I18n.lang != "ko":      # 다른 말은 단추의 글이 옆 패널보다 길 수 있어 줄을 바꾼다
+		for b in side.find_children("*", "Button", true, false):
+			if b.size_flags_horizontal == Control.SIZE_FILL and b.get_parent() == side:
+				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	map.selected = selected
 	map.queue_redraw()
 	guide.update()
+
+
+## 다른 말은 단추의 글이 길다. 넘치면 글씨를 줄이고 그림을 떼어 다음 계절 단추가 화면 밖으로 밀려나지 않게 한다.
+func _fit_top() -> void:
+	if I18n.lang == "ko":
+		return
+	var bar: HBoxContainer = chips.get_parent()
+	if I18n.t(name_l.text).length() > 10:
+		name_l.add_theme_font_size_override("font_size", 15)
+	for level in 4:
+		for b in bar.get_children():
+			if b is Button:
+				if not b.has_meta("icon"):
+					b.set_meta("icon", b.icon)
+				b.icon = b.get_meta("icon") if level < 2 or b == end_btn and level < 3 else null
+				b.custom_minimum_size.x = 0
+				b.add_theme_constant_override("h_separation", 4)
+				b.add_theme_font_size_override("font_size", [16, 14, 14, 13][level])
+		bar.add_theme_constant_override("separation", [8, 5, 4, 3][level])
+		chips.add_theme_constant_override("separation", [6, 4, 3, 2][level])
+		var wide := 0.0
+		for x in bar.get_children():
+			if x.visible and x != chips:
+				wide += x.get_combined_minimum_size().x + bar.get_theme_constant("separation")
+		for x in chips.get_children():
+			if not x.is_queued_for_deletion():
+				wide += x.get_combined_minimum_size().x + chips.get_theme_constant("separation")
+		if wide + 16.0 <= get_viewport_rect().size.x:
+			return
 
 
 func _side_firm(f: Dictionary) -> void:

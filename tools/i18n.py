@@ -187,7 +187,7 @@ def check():
             if k.startswith("_"):
                 continue
             for lang, x in zip(LANGS, v):
-                miss = {c for c in x if ord(c) > 32 and ord(c) not in have[lang]}
+                miss = {c for c in x if ord(c) > 32 and ord(c) not in have[lang] and c not in k}   # 원문에도 있는 기호는 한국어 화면에서 이미 쓰는 글꼴로 나온다
                 if miss or HANGUL.search(x.replace("김_1.ogg", "")) or (not names and x and bad_holes(k, x)):
                     bad += 1
                     print(os.path.basename(path), lang, repr(k[:60]), "→", repr(x[:80]), "글꼴에 없다 %s" % miss if miss else "")

@@ -12,19 +12,24 @@ const TRIES := 24                     # 글 하나에 맞춰 보는 틀의 수
 const SEPS := ["\n", "  ", " · ", " → ", "  對  ", " | ", ": ", ", ", " / ", "·", "/", " – ", "–"]
 const SEP_CJK := {", ": "、", ": ": "："}
 const JOSA_RE := {
-	"을\\(를\\)": "(?:을|를)", "은\\(는\\)": "(?:은|는)", "이\\(가\\)": "(?:이|가)", "과\\(와\\)": "(?:과|와)",
-	"\\(으\\)로": "(?:으로|로)", "\\(이\\)": "이?",
+	"을\\(를\\)": "(?:을|를|을\\(를\\))", "은\\(는\\)": "(?:은|는|은\\(는\\))", "이\\(가\\)": "(?:이|가|이\\(가\\))", "과\\(와\\)": "(?:과|와|과\\(와\\))",
+	"\\(으\\)로": "(?:으로|로|\\(으\\)로)", "\\(이\\)": "(?:이|\\(이\\))?",   # 조사를 고르기 전의 글도 알아본다
 }
 const MARK_RE := "을\\(를\\)|은\\(는\\)|이\\(가\\)|과\\(와\\)|\\(으\\)로|\\(이\\)"
 
 static var lang := "ko"
 static var it: I18n = null
 static var game: Node = null         # Game (Lang이 넣는다. 여기서 바로 부르면 시험 스크립트가 이 파일을 읽지 못한다)
-static var corp: RefCounted = null         # 지금 하는 현대·미래 판
+static var corp: RefCounted = null:         # 지금 하는 현대·미래 판
+	set(v):
+		if v != corp and it != null:
+			it.cache.clear()                # 업종 이름이 나라·사람 이름과 겹쳐 판에 따라 번역이 다르다
+		corp = v
 
 var exact := {}                       # 한국어 → 번역
 var names := {}                       # 나라·도시 이름 → 번역 (끼워 넣는 말에서는 이것이 먼저)
 var people := {}                      # 인물 이름 → 번역
+var trades := {}                      # 업종 이름 → 번역 (현대·미래에서는 이것이 먼저: "조선"은 나라가 아니라 배 만드는 일)
 var syllables := {}                   # 한글 한 글자 → 이름에 가장 많이 쓰인 한자
 var surnames := {}                    # 성 → 번역 (en은 로마자, 나머지는 한자)
 var tpls: Array = []                  # [무게, 원문, 번역, 줄바꿈 수, RegEx(처음 쓸 때 만든다), 자리 순서]
@@ -130,6 +135,7 @@ func _add_file(d: Dictionary, id: String, file: String) -> void:
 		match file:
 			"places.json": names[k] = v
 			"people.json", "people_foreign.json": people[k] = v
+			"industries.json": trades[k] = v
 			"syllables.json": syllables[k] = v
 			"surnames.json": surnames[k] = v
 			_: add(k, v)
@@ -206,7 +212,7 @@ func _regex(tp: Array) -> RegEx:
 		return tp[4]
 	var k: String = tp[1]
 	var fmt := "%s" in k or "%d" in k or _spec_re().search(k) != null and "%" in k
-	var out := "^"
+	var out := "(?s)^" if "\n" in k else "^"      # 여러 줄 틀은 끼워 넣는 말도 여러 줄일 수 있다
 	var at := 0
 	var order: Array = []
 	for m in _spec_re().search_all(k):
@@ -254,9 +260,9 @@ func translate(s: String) -> String:
 static func _trim(s: String) -> Array:
 	var a := 0
 	var b := s.length()
-	while a < b and s[a] in " \n\t·,:":
+	while a < b and s[a] in " 　\n\t·,:":
 		a += 1
-	while b > a and s[b - 1] in " \n\t·,:":
+	while b > a and s[b - 1] in " 　\n\t·,:":
 		b -= 1
 	return [s.left(a), s.substr(a, b - a), s.substr(b)]
 
@@ -284,6 +290,8 @@ func _pre(s: String) -> String:
 
 ## 통째로 아는 말. 없으면 "".
 func _word(s: String, arg: bool) -> String:
+	if corp != null and trades.has(s):
+		return trades[s]
 	if arg and names.has(s):
 		return names[s]
 	if exact.has(s) and not "%" in s:
@@ -298,6 +306,10 @@ func _word(s: String, arg: bool) -> String:
 ## 지어낸 사람의 이름: 성 + 이름 한두 글자.
 func _invented(s: String, arg: bool) -> String:
 	var n := s.length()
+	if arg and locale == "en" and n <= 2 and surnames.has(s):
+		return surnames[s]           # "%s씨 가문"에 끼운 성
+	if arg and n == 1 and surnames.has(s):
+		return surnames[s]
 	if game == null or n < 2 or n > 12:
 		return ""
 	if hangul(s) != n:

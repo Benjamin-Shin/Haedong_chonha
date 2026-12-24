@@ -157,8 +157,13 @@ func update() -> void:
 
 
 func fill(t: String) -> String:
+	# 다른 말은 태그를 바꾸기 전의 글로 찾는다 (번역 목록의 원문이 guide.json과 같도록)
+	var raw := t.format(values())
+	var other := I18n.t(raw)
+	if other != raw:
+		return other.replace("[b]", "[color=#e8b64a]").replace("[/b]", "[/color]")
 	# 굵은 글꼴(고운바탕)은 본문 사이에서 오히려 옅어 보여서 [b]를 금빛으로 바꾼다
-	return Corp.josa(t.format(values()).replace("[/b]을(를)", "을(를)[/b]")).replace("[b]", "[color=#e8b64a]").replace("[/b]", "[/color]")
+	return Corp.josa(raw.replace("[/b]을(를)", "을(를)[/b]")).replace("[b]", "[color=#e8b64a]").replace("[/b]", "[/color]")
 
 
 func _on_next() -> void:

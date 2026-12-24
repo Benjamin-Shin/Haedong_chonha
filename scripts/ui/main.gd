@@ -323,6 +323,7 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 func _show_title(force_bg: String = "") -> void:
 	Bgm.scene("title")
 	Game.close()
+	I18n.corp = null
 	hud.visible = false
 	title_screen.visible = true
 	for ch in title_screen.get_children():
@@ -387,10 +388,14 @@ func _show_title(force_bg: String = "") -> void:
 	hanja.add_theme_font_size_override("font_size", 20)
 	hanja.add_theme_color_override("font_color", Color("a33a26") if ink_title else Color(GOLD, 0.9))
 	v.add_child(hanja)
+	# 언어 단추는 메뉴를 밀어 내리지 않게 오른쪽 위 구석에 따로 놓는다
 	var langs := Lang.row(true)
-	langs.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(langs)
-	v.move_child(langs, 0)
+	langs.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	langs.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	langs.offset_top = 16
+	langs.offset_right = -18
+	langs.offset_left = -18
+	title_screen.add_child(langs)
 	var t = Label.new()
 	t.text = "해동천하"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -792,6 +797,7 @@ func _pick_list(title: String, text: String, options: Array, pics: Array = []) -
 
 func _enter_game() -> void:
 	Bgm.scene("game")
+	I18n.corp = null
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
