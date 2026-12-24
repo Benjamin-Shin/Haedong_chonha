@@ -86,6 +86,7 @@ func _reset() -> void:
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
 	posting = {}; posting_why.clear()
+	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 
 
@@ -145,6 +146,7 @@ func _begin() -> void:
 	story("intro")
 	if GameData.variant != "":
 		story("intro_variant")
+	Crown.seen(self)
 	changed.emit()
 
 
@@ -664,6 +666,7 @@ func kill_gen(gid: String, why: String) -> void:
 	g["dy"] = year()
 	add_log("%s, %s." % [g["name"], why], "bad" if f == player else "")
 	Posting.note(self, gid, "%s, %s." % [g["name"], why])
+	Crown.note(self, gid, why, f if was_ruler else "")
 	_inherit(g)
 	if was_ruler:
 		add_chron("%s의 군주 %s, %s." % [fname(f), g["name"], why], "fork")
@@ -693,8 +696,11 @@ func succeed(f: String, prev: String = "") -> void:
 	facs[f]["ruler"] = n["id"] if n != null else ""
 	if n != null:
 		n["loy"] = 100
-		add_log("%s이(가) %s의 새 군주가 되었다." % [n["name"], fname(f)], "good" if f == player else "")
+		_log_crown(f, n["id"])
 		add_chron("%s, %s의 군주가 되다." % [n["name"], fname(f)])
+
+func _log_crown(f: String, id: String) -> void:
+	add_log(Offices.josa("%s이(가) %s의 새 군주가 되었다." % [people[id]["name"], fname(f)]), "good" if f == player else "")
 
 # ───────────── 가문 모드: 주인공 ─────────────
 ## 가문 모드(mode == "clan")는 한 가문(lead)을 고르고, 그 가문의 한 사람(hero)을 주인공으로 움직인다.
@@ -720,6 +726,8 @@ var scheme_t = -1                            # 마지막으로 계략을 쓴 계
 var recall_t = 0                             # 마지막 부름이 있었던 계절
 var posting: Dictionary = {}                 # 마지막으로 알린 주인공의 자리 (posting.gd)
 var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까닭
+var crowns: Dictionary = {}                  # 마지막으로 알린 나라마다의 군주 (crown.gd)
+var crown_why: Dictionary = {}               # 그 뒤로 죽은 사람과 까닭
 
 ## 개인 값(신분·관직·재산·명성·공적·영향력)은 처음 쓸 때 채운다.
 func pv(g: Dictionary) -> Dictionary:
@@ -1044,6 +1052,7 @@ func _usurp(g: Dictionary) -> String:
 		if r != "":
 			kill_gen(r, "왕위에서 쫓겨나 죽었다")
 			facs[f]["ruler"] = g["id"]
+		_log_crown(f, g["id"])
 		add_chron("%s, %s을(를) 몰아내고 %s의 왕이 되다. 왕조가 바뀌다." % [g["name"], old_name, fname(f)], "fork")
 		Party.usurped(self, men, true)
 		g["party"] = ""
@@ -1195,6 +1204,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
 	Posting.seen(self)
+	Crown.seen(self)
 	changed.emit()
 
 ## 주인공이 죽었으면 뒤를 이을 사람: 자손 → 가문에서 위세가 가장 큰 사람. 없으면 "".
@@ -2048,6 +2058,8 @@ func apply_effects(effects: Array) -> void:
 							facs[rf]["ruler"] = g["id"]
 						else:
 							people[prev]["royal"] = false
+					if prev != g["id"]:
+						_log_crown(rf, g["id"])
 			"gain":
 				var g: Dictionary = people.get(e["person"], {})
 				if not g.is_empty() and g["st"] != "dead":
@@ -2145,6 +2157,8 @@ func _run_forced_events() -> void:
 					if ev.get("depose", false) and prev_ruler != "" and prev_ruler != ev["ruler"]:
 						kill_gen(prev_ruler, ev.get("depose_why", "쫓겨나 죽었다"))
 						facs[f]["ruler"] = ev["ruler"]
+					if prev_ruler != ev["ruler"]:
+						_log_crown(f, r["id"])
 				# capital: 새 왕조가 도읍을 옮긴다 (예: 수의 장안). 그 성을 가지고 있을 때만
 				if ev.has("capital") and cities.has(ev["capital"]) and cities[ev["capital"]]["f"] == f:
 					facs[f]["cap"] = ev["capital"]
@@ -2460,6 +2474,7 @@ func advance_era() -> bool:
 	if stories.is_empty():
 		story("intro")
 	follow_line()
+	Crown.seen(self)
 	changed.emit()
 	return true
 
@@ -3028,6 +3043,7 @@ func load_game() -> bool:
 	_fix_ints()
 	pending_choices.clear(); reports.clear(); dip_used = data.get("dip_used", false)
 	Posting.seen(self)
+	Crown.seen(self)
 	changed.emit()
 	return true
 
