@@ -666,7 +666,7 @@ func retreat() -> Array:
 	var n := roundi(troops("d") * RETREAT_SAVE * float(D.get("own", D["tr"])) / D["tr"])
 	retreated = to["id"]
 	to["tr"] += n
-	for g in game.gens_in(tgt["id"], tgt["f"]):
+	for g in game.staying_in(tgt["id"], tgt["f"]):
 		if not g["id"] in killed:
 			g["c"] = to["id"]
 			Posting.note(game, g["id"], "%s을(를) 버리고 군사와 함께 %s(으)로 빠져나왔다." % [tgt["name"], to["name"]])

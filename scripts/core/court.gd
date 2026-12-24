@@ -22,7 +22,7 @@ static func appointed(game, cid: String) -> String:
 	if id == "" or not game.people.has(id):
 		return ""
 	var g: Dictionary = game.people[id]
-	return id if g["st"] == "act" and g["c"] == cid and g["f"] == game.cities[cid]["f"] else ""
+	return id if g["st"] == "act" and not Travel.on(g) and g["c"] == cid and g["f"] == game.cities[cid]["f"] else ""
 
 ## 성주를 바꾼다. new_id를 비우면 알맞은 사람을 고른다. 주인공이 그 성의 성주였으면 도읍으로 옮긴다.
 ## 새 성주의 id를 돌려준다 (마땅한 사람이 없으면 "").
@@ -34,9 +34,11 @@ static func replace_lord(game, cid: String, new_id: String = "") -> String:
 		new_id = _pick_lord(game, cid, old)
 	if old == game.hero and old != "" and cap != cid:
 		game.people[old]["c"] = cap
+		game.people[old].erase("trip")
 	c["lord"] = new_id
 	if new_id != "":
 		game.people[new_id]["c"] = cid
+		game.people[new_id].erase("trip")
 		game.add_log(Offices.josa("%s이(가) %s의 새 성주가 되었다." % [game.people[new_id]["name"], c["name"]]), "info")
 	game.sync_fief()   # 성 창고를 닫거나 연다
 	return new_id
@@ -46,7 +48,7 @@ static func _pick_lord(game, cid: String, old: String) -> String:
 	var best := ""
 	var top := -1.0
 	for g in game.gens_of(f):
-		if g["id"] in [old, game.hero, game.facs[f]["ruler"]]:
+		if g["id"] in [old, game.hero, game.facs[f]["ruler"]] or Travel.on(g):
 			continue
 		# 다른 성을 비워 두고 데려오지는 않는다
 		if g["c"] != cid and game.gens_in(g["c"], f).size() < 2:
@@ -131,6 +133,8 @@ static func season(game) -> void:
 	var g: Dictionary = game.people[game.hero]
 	if g["st"] != "act" or not game.facs.has(g["f"]) or not game.facs[g["f"]]["alive"] or game.hero_is_ruler():
 		return
+	if Travel.on(g):
+		return   # 길을 가는 동안에는 부르지 않는다
 	game.pv(g)
 	var cap: String = game.capital(g["f"])
 	if not is_lord(game, g):
@@ -311,7 +315,7 @@ static func _fall(game, g: Dictionary, why: String, city: String) -> String:
 # ───────────── 외직 청하기 ─────────────
 ## 도읍의 벼슬아치가 성주로 나갈 수 있는가
 static func can_ask_city(game, g: Dictionary) -> bool:
-	return g["st"] == "act" and g["off"] >= 2 and not game.hero_is_ruler() and g["c"] == game.capital(g["f"]) and game.cities_of(g["f"]).size() > 1
+	return g["st"] == "act" and not Travel.on(g) and g["off"] >= 2 and not game.hero_is_ruler() and g["c"] == game.capital(g["f"]) and game.cities_of(g["f"]).size() > 1
 
 ## 외직을 청한다. 받아들여지면 다스리는 솜씨가 가장 모자란 성을 맡고, 도읍의 자리는 명예 관등으로 바뀐다.
 static func ask_city(game, g: Dictionary) -> String:

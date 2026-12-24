@@ -71,7 +71,7 @@ static func _waits(game, g: Dictionary) -> bool:
 static func _staff(game) -> Dictionary:
 	var n := {}
 	for g in game.people.values():
-		if g["st"] == "act" and game.cities.has(g["c"]) and game.cities[g["c"]]["f"] == g["f"]:
+		if g["st"] == "act" and game.cities.has(g["c"]) and game.cities[g["c"]]["f"] == g["f"] and not Travel.on(g):
 			n[g["c"]] = int(n.get(g["c"], 0)) + 1
 	return n
 
@@ -87,7 +87,7 @@ static func season(game) -> void:
 static func _resign(game, staff: Dictionary, first: bool) -> void:
 	var gone: Array = []
 	for g in game.people.values():
-		if g["st"] != "act" or int(staff.get(g["c"], 0)) < CROWD or not _may_leave(game, g):
+		if g["st"] != "act" or int(staff.get(g["c"], 0)) < CROWD or not _may_leave(game, g) or Travel.on(g):
 			continue
 		game.pv(g)
 		if g["off"] >= 3 or g["loy"] >= LEAVE_LOY or game.cities[g["c"]].get("lord", "") == g["id"]:
@@ -236,7 +236,7 @@ static func spare(game, kind: String) -> Array:
 	var lords := {}
 	for c in game.cities_of(h["f"]):
 		lords[game.governor(c["id"])] = true
-	return game.gens_of(h["f"]).filter(func(g): return g["c"] != h["c"] and int(staff.get(g["c"], 0)) >= 3 and not g["royal"] \
+	return game.gens_of(h["f"]).filter(func(g): return g["c"] != h["c"] and not Travel.on(g) and int(staff.get(g["c"], 0)) >= 3 and not g["royal"] \
 		and not lords.has(g["id"]) and game.pv(g)["off"] <= 2 and Offices.track(g) == kind)
 
 ## 왕이 들어줄 가망: {sum(%), others(성에 있는 다른 벼슬아치), spare, far}

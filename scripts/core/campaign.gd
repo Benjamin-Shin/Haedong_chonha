@@ -29,7 +29,7 @@ static func eligible(game) -> bool:
 	if game.mode != "clan" or game.over or game.skipping or not game.people.has(game.hero) or game.hero_is_ruler():
 		return false
 	var g: Dictionary = game.pv(game.people[game.hero])
-	return g["st"] == "act" and g["off"] >= 1 and game.facs.has(g["f"]) and game.facs[g["f"]]["alive"] and game.facs[g["f"]]["ruler"] != ""
+	return g["st"] == "act" and not Travel.on(g) and g["off"] >= 1 and game.facs.has(g["f"]) and game.facs[g["f"]]["alive"] and game.facs[g["f"]]["ruler"] != ""
 
 
 ## 다시 청할 수 있을 때까지 남은 계절 수

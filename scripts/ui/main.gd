@@ -890,6 +890,8 @@ func _refresh_side() -> void:
 			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
 			side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
 			side_box.add_child(_party_button())
+		if Game.commands_nation():
+			_travel_rows("길을 가는 관리", Travel.travellers(Game, Game.player), side_box)
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
 			side_box.add_child(_section("명령할 수 있는 성"))
@@ -974,6 +976,7 @@ func _refresh_side() -> void:
 		side_box.add_child(_people_button(cid, "성 안 사람들 %d명 · 만남 %d/%d" % [folk.size(), Game.meet_ap, Bonds.MEET_AP]))
 	side_low.add_child(_section("장수 %d명" % gs.size()))
 	_add_cards(gs, cid)
+	_travel_rows("길을 가다 묵는 사람", Travel.travellers(Game, c["f"]).filter(func(g): return g["c"] == cid), side_low)
 	if not fr.is_empty():
 		side_low.add_child(_section("재야 %d명" % fr.size()))
 		_add_cards(fr, cid)
@@ -1000,7 +1003,9 @@ func _refresh_side() -> void:
 	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
 		"금이 들지 않는다. 명령 하나를 쓰고, 성마다 한 계절에 한 번만 할 수 있다" if tired.is_empty() else tired[1])
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
-	_cmd("이동", can and friends, func(): _set_mode("move"), "move")
+	_cmd("부대 이동\n이웃 성", can and friends, func(): _set_mode("move"), "move", "군사와 장수를 맞닿은 우리 성으로 곧바로 보낸다. 명령 하나를 쓴다")
+	_cmd("관리 이동\n계절에 %d칸" % Travel.STEP, not busy and not gs.is_empty() and not Travel.targets(Game, c).is_empty(), func(): _set_mode("travel"), "people",
+		"군사 없이 사람만 먼 우리 성으로 보낸다. 이 성의 명령은 쓰지 않는다. 도착할 때까지는 어느 성에서도 일하지 못한다")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
 	_cmd("수소문\n금 %d" % Talent.SEEK_COST, can and F["gold"] >= Talent.SEEK_COST, _on_seek, "seek", "가까운 다른 성에 있는 재야를 찾아 이 성으로 부른다")
 	if Talent.eligible(Game):
@@ -1064,7 +1069,7 @@ func _steward_did(c: Dictionary) -> String:
 
 func _on_steward_plan(c: Dictionary) -> void:
 	var ks: Array = Steward.PLANS.keys()
-	var i = await _pick_list("%s 맡기기" % c["name"], "%s에게 어떤 방침으로 맡길까요? 내정, 훈련, 징병을 맡습니다. 출진, 이동, 등용은 직접 명령해야 합니다." % Steward.who(Game, c),
+	var i = await _pick_list("%s 맡기기" % c["name"], "%s에게 어떤 방침으로 맡길까요? 내정, 훈련, 징병을 맡습니다. 출진, 부대 이동, 관리 이동, 등용은 직접 명령해야 합니다." % Steward.who(Game, c),
 		ks.map(func(k): return "%s · %s" % [Steward.PLANS[k]["name"], Steward.PLANS[k]["desc"]]))
 	if i >= 0 and Steward.give(Game, c, ks[i]):
 		Sfx.play("stamp")
@@ -1078,7 +1083,7 @@ func _on_stewards() -> void:
 	var ks: Array = Steward.PLANS.keys()
 	var root = VBoxContainer.new()
 	root.add_theme_constant_override("separation", 10)
-	var top := _hint("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다.")
+	var top := _hint("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 부대 이동, 관리 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다.")
 	top.custom_minimum_size = Vector2(860, 0)
 	root.add_child(top)
 	var bulk = HBoxContainer.new()
@@ -1390,6 +1395,8 @@ func _hero_panel() -> void:
 	var info_l = "%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Offices.track_name(g) + (" · " + Offices.bone(Game, g) if Offices.bone(Game, g) != "" else ""), Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"],
 		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 	side_box.add_child(_hint(info_l))
+	if Travel.on(g) and not Game.commands_nation():
+		_travel_rows("길을 가는 중", [g], side_box)
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
 		var pb := _people_button(g["c"], "%s 사람들 만나기 · 만남 %d/%d" % [where, Game.meet_ap, Bonds.MEET_AP])
 		side_box.add_child(pb)
@@ -1848,6 +1855,8 @@ func _do(result: String, sfx: String = "") -> void:
 func _targets() -> Array:
 	if mode == "":
 		return []
+	if mode == "travel":
+		return Travel.targets(Game, Game.cities[mode_src])
 	return GameData.adj[mode_src].filter(func(id):
 		return Game.cities[id]["f"] != Game.player if mode == "attack" else Game.cities[id]["f"] == Game.player)
 
@@ -1857,7 +1866,7 @@ func _set_mode(m: String) -> void:
 		Sfx.play("horn")
 	mode = m
 	mode_src = selected
-	Game.add_log("%s: %s 도시를 지도에서 고르세요. (빈 곳을 누르면 취소)" % [Game.cities[selected]["name"], "공격할" if m == "attack" else "옮겨 갈"], "info")
+	Game.add_log("%s: %s 도시를 지도에서 고르세요. (빈 곳을 누르면 취소)" % [Game.cities[selected]["name"], {"attack": "공격할", "move": "옮겨 갈", "travel": "관리를 보낼"}[m]], "info")
 	_refresh()
 
 
@@ -1872,6 +1881,8 @@ func _on_city(id: String) -> void:
 		if id in tg:
 			if m == "attack":
 				await _attack_dialog(src, id)
+			elif m == "travel":
+				await _travel_dialog(src, id)
 			else:
 				await _move_dialog(src, id)
 		_refresh()
@@ -2167,11 +2178,75 @@ func _move_dialog(src_id: String, dst_id: String) -> void:
 		checks.append(cb)
 	var sl = _slider(0, src["tr"], int(src["tr"] / 2 / 500) * 500, 500, func(v): return "병력 %d명 이동" % v)
 	box.add_child(sl[0])
-	if await _wait(_dialog("%s → %s 이동" % [src["name"], dst["name"]], box, "이동", "취소")):
+	if await _wait(_dialog("%s → %s 부대 이동" % [src["name"], dst["name"]], box, "이동", "취소")):
 		var gids: Array = checks.filter(func(cb): return cb.button_pressed).map(func(cb): return cb.get_meta("gid"))
 		if int(sl[1].value) > 0 or not gids.is_empty():
 			_do(Game.cmd_move(src, dst, int(sl[1].value), gids), "march")
 			await _show_posting()
+
+
+## 관리 이동: 길과 걸리는 계절을 보이고, 떠날 사람을 고른다 (travel.gd)
+func _travel_dialog(src_id: String, dst_id: String) -> void:
+	var src: Dictionary = Game.cities[src_id]
+	var dst: Dictionary = Game.cities[dst_id]
+	var path: Array = Travel.route(Game, src["f"], src_id, dst_id)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	box.add_child(_section("%d칸 · %d계절 뒤 도착" % [path.size(), Travel.seasons(path.size())]))
+	var gov: String = Game.governor(src_id)
+	var text: String = "가는 길: " + " → ".join(([src_id] + path).map(func(id): return Game.cities[id]["name"]))
+	text += "\n떠난 사람은 도착할 때까지 어느 성에서도 일하거나 싸우지 못합니다."
+	if gov == Game.hero and not Game.commands_nation():
+		text += "\n주인공이 떠나면 %s의 성주 자리를 내놓고, 성 창고에 남은 것은 나라 창고로 돌아갑니다." % src["name"]
+	var note := _hint(text)
+	note.custom_minimum_size = Vector2(520, 0)
+	box.add_child(note)
+	var scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var checks: Array = []
+	for g in Game.gens_in(src_id, src["f"]):
+		var cb = CheckBox.new()
+		var post: String = Offices.label(Game, g)
+		cb.text = "%s · %s · 통%d 무%d 지%d 정%d 매%d" % ([g["name"], post + (" (이 성을 다스림)" if g["id"] == gov else "")] + g["s"])
+		cb.set_meta("gid", g["id"])
+		list.add_child(cb)
+		checks.append(cb)
+	scroll.custom_minimum_size = Vector2(520, minf(300, checks.size() * 44))
+	var d := _dialog("%s → %s 관리 이동" % [src["name"], dst["name"]], box, "떠나보낸다", "취소")
+	var ok := d.get_ok_button()
+	ok.disabled = true
+	for cb in checks:
+		cb.toggled.connect(func(_on): ok.disabled = not checks.any(func(x): return x.button_pressed))
+	if await _wait(d):
+		_do(Travel.cmd_go(Game, src, dst, checks.filter(func(cb): return cb.button_pressed).map(func(cb): return cb.get_meta("gid"))), "march")
+
+
+## 길을 가는 사람마다 한 줄: 누가 어디로, 몇 계절 뒤에. 우리 성에 묵는 동안에는 멈추게 할 수 있다.
+func _travel_rows(title: String, who: Array, into: Container) -> void:
+	if who.is_empty():
+		return
+	into.add_child(_section("%s %d명" % [title, who.size()]))
+	for g in who:
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		into.add_child(row)
+		var n: int = Travel.left(Game, g)
+		var l := _hint("%s · %s → %s · %s" % [g["name"], Game.cities[g["c"]]["name"], Game.cities[g["trip"]["to"]]["name"], "%d계절 뒤 도착" % n if n > 0 else "길이 끊김"])
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(l)
+		if Travel.can_stop(Game, g):
+			var b = Button.new()
+			b.text = "멈추기"
+			b.tooltip_text = Josa.fix("%s에 머물게 한다. 여기서 다시 다른 성으로 보낼 수 있다" % Game.cities[g["c"]]["name"])
+			b.disabled = busy
+			b.add_theme_font_size_override("font_size", 13)
+			b.pressed.connect(func(): _do(Travel.stop(Game, g)))
+			row.add_child(b)
 
 
 ## 플레이어가 낀 싸움이 벌어졌다 (공격이든 수비든 여기서 멈춰 기다린다).
@@ -2355,6 +2430,10 @@ func _after_events() -> void:
 		var news := "\n".join(Game.steward_news)
 		Game.steward_news.clear()
 		await _message("직접 다스릴 성", news)
+	if not Game.travel_news.is_empty() and not Game.over:
+		var halted := "\n".join(Game.travel_news)
+		Game.travel_news.clear()
+		await _message("길이 끊긴 관리", halted)
 	while not Game.recall.is_empty() and not Game.over:
 		await _recall_dialog()
 	if not Game.plot.is_empty() and not Game.over:
@@ -2971,6 +3050,8 @@ func _enc_person(m: Dictionary) -> String:
 	if g.get("name", "") == m["name"]:
 		var now = {"act": "활동 중", "wait": "아직 등장 전", "free": "재야", "captive": "포로", "dead": "고인"}.get(g["st"], "초야에 있음")
 		t += "\n[color=#e8b64a]이 판에서[/color]  %s%s\n" % [now, (" · " + Game.fname(g["f"])) if g["st"] == "act" and Game.facs.has(g["f"]) else ""]
+		if Travel.on(g):
+			t += Josa.fix("%s(으)로 길을 가는 중\n" % Game.cities[g["trip"]["to"]]["name"])
 	var c: Dictionary = GameData.pack_def(m["era"], "clans", p.get("clan"))
 	if not c.is_empty():
 		t += "\n[color=#e8b64a]가문[/color]  %s · %s\n" % [c["name"], c.get("desc", "")]
