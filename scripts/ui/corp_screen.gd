@@ -705,16 +705,7 @@ func _save() -> bool:
 	return ok
 
 func _option_rows() -> Array:
-	var cb := CheckBox.new()
-	var write := func(on: bool): cb.text = "길잡이 보기" + (" · 켬" if on else " · 끔")
-	cb.button_pressed = not guide.state["off"]
-	write.call(cb.button_pressed)
-	cb.tooltip_text = "할 일을 알려 주는 지도 왼쪽 위의 창"
-	cb.toggled.connect(func(on):
-		write.call(on)
-		guide.state["off"] = not on
-		guide.update())
-	return [cb]
+	return [guide.option_row()]
 
 func close() -> void:
 	map.queue_free()
