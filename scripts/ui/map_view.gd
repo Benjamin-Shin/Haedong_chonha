@@ -5,11 +5,10 @@ signal city_clicked(id: String)
 signal empty_clicked
 
 ## 바탕(바다·육지·영역)은 셰이더(assets/shaders/map_terrain.gdshader)가 그리고,
-## 이 노드의 _draw는 그 위에 강·길·산·성·글자를 그린다.
+## 강·산·명소는 map_scenery.gd가, 이 노드의 _draw는 그 위에 길·성·글자를 그린다.
 
 const MASK_SCALE := 2.0
 const INK := Color("2a1d12")
-const RIVER := Color("3d6f86")
 const ROAD := Color(0.30, 0.20, 0.11, 0.42)
 const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
 const PLATE := Color(0.10, 0.07, 0.05, 0.78)
@@ -27,8 +26,6 @@ static func _msdf(f: FontFile) -> FontFile:
 var camera: Camera2D
 var land_polys: Array = []      # Array[PackedVector2Array]
 var cells: Dictionary = {}      # city id -> Array[PackedVector2Array]
-var rivers: Array = []          # 부드럽게 다듬은 강 줄기
-var peaks: Array = []           # 산 기호: [위치, 크기, 기울기]
 var selected = ""
 var targets: Array = []
 
@@ -63,14 +60,8 @@ func setup(cam: Camera2D) -> void:
 		land_polys.append(_proj(poly))
 	for isle in GameData.map.get("isles", []):
 		land_polys.append(_ellipse(GameData.project(isle[0], isle[1]), isle[2] / 2.0, isle[3] / 2.0))
-	# 지형 자료는 가장 넓은 시대에 맞춰 있으므로, 이 시대의 지도 범위 밖 강과 산은 그리지 않는다
 	_bounds = _map_bounds()
-	var frame := PackedVector2Array([_bounds.position, Vector2(_bounds.end.x, _bounds.position.y), _bounds.end, Vector2(_bounds.position.x, _bounds.end.y)])
-	rivers.clear()
-	for r in GameData.map["rivers"]:
-		rivers.append_array(Geometry2D.intersect_polyline_with_polygon(_smooth(_proj(r), 4), frame))
 	_build_cells()
-	_build_peaks()
 	_build_layers()
 	queue_redraw()
 
@@ -148,30 +139,6 @@ func _build_cells() -> void:
 		cells[i] = parts
 
 
-## 산맥 선을 따라 산 기호를 흩뿌린다 (같은 지도면 늘 같은 모양).
-func _build_peaks() -> void:
-	peaks.clear()
-	var rng = RandomNumberGenerator.new()
-	rng.seed = 20261220
-	for rg in GameData.map.get("ranges", []):
-		var pts = _smooth(_proj(rg["pts"]), 6)
-		for i in pts.size() - 1:
-			var a: Vector2 = pts[i]
-			var b: Vector2 = pts[i + 1]
-			var seg = a.distance_to(b)
-			var dir = (b - a).normalized()
-			var nrm = Vector2(-dir.y, dir.x)
-			var d = 0.0
-			while d < seg:
-				var pos = a + dir * d + nrm * rng.randf_range(-9.0, 9.0)
-				peaks.append([pos, rng.randf_range(6.0, 9.5), rng.randf_range(-0.15, 0.15)])
-				if rng.randf() < 0.3:
-					peaks.append([pos + nrm * rng.randf_range(8.0, 14.0) * (1 if rng.randf() < 0.5 else -1), rng.randf_range(4.5, 6.5), rng.randf_range(-0.2, 0.2)])
-				d += rng.randf_range(12.0, 17.0)
-	peaks = peaks.filter(func(x): return _bounds.has_point(x[0]))
-	peaks.sort_custom(func(x, y): return x[0].y < y[0].y)
-
-
 ## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.
 func _build_layers() -> void:
 	var size = Vector2i(int(_bounds.size.x * MASK_SCALE), int(_bounds.size.y * MASK_SCALE))
@@ -222,6 +189,10 @@ func _build_layers() -> void:
 	mat.set_shader_parameter("texel", Vector2(1.0 / size.x, 1.0 / size.y))
 	_terrain.material = mat
 	add_child(_terrain)
+	# 강·산·명소는 이 노드의 길과 성보다 아래에 그린다
+	var scenery := MapScenery.new(self)
+	scenery.show_behind_parent = true
+	add_child(scenery)
 	_owner_sig = ""
 
 
@@ -260,13 +231,6 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	_sync_territory()
 	var z = camera.zoom.x if camera else 1.0
-	# 강: 넓은 물빛 위에 가는 먹선
-	for r in rivers:
-		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), minf(3.2 / sqrt(z) + 0.6, 12.0 / z), true)
-		draw_polyline(r, RIVER, minf(1.4 / sqrt(z) + 0.3, 6.0 / z), true)
-	# 산
-	for pk in peaks:
-		_draw_peak(pk[0], pk[1], pk[2])
 	# 길과 바닷길
 	for e in GameData.map["edges"]:
 		var a: Vector2 = GameData.city_pos[e["a"]]
@@ -373,24 +337,6 @@ func _label_rank(id: String) -> float:
 	if Game.facs[c["f"]]["cap"] == id: r += 20
 	if c["f"] == Game.player: r += 5
 	return r + c["pop"] / 100000.0
-
-
-## 먹으로 그린 산 하나: 둥근 봉우리, 그늘진 오른쪽 사면, 엷은 능선 먹선.
-func _draw_peak(p: Vector2, h: float, tilt: float) -> void:
-	var w = h * 1.3
-	var pts = PackedVector2Array()
-	for i in 13:
-		var t = i / 12.0
-		var x = lerpf(-w * 0.6, w * 0.6, t)
-		var y = -h * pow(sin(PI * t), 1.6) * (1.0 + tilt * (t - 0.5) * 2.0)
-		pts.append(p + Vector2(x, y))
-	var lit = PackedVector2Array(pts.slice(0, 7))
-	lit.append(p + Vector2(w * 0.05, 0))
-	var shade = PackedVector2Array(pts.slice(6))
-	shade.append(p + Vector2(w * 0.05, 0))
-	draw_colored_polygon(lit, Color(0.98, 0.95, 0.86, 0.30))
-	draw_colored_polygon(shade, Color(0.30, 0.22, 0.14, 0.28))
-	draw_polyline(pts, Color(0.22, 0.15, 0.09, 0.55), minf(0.9, 4.0 / camera.zoom.x), true)
 
 
 ## 성 기호: 성벽과 여장(성가퀴), 도읍은 기와지붕 누각을 얹는다. 깃발은 세력 색.
@@ -629,6 +575,28 @@ func move_to(world: Vector2) -> void:
 func _keep_inside() -> void:
 	var mid: Vector2 = view_rect().get_center()
 	camera.position += mid.clamp(_bounds.position, _bounds.end) - mid
+
+
+## 지금 해. 명소는 세워진 뒤에만 보인다
+func year() -> int:
+	return Game.year() if not Game.cities.is_empty() else int(GameData.era["start_year"])
+
+
+## 성 기호의 크기가 달라지는 때를 알리는 값 (도읍이 옮겨지면 명소 자리를 다시 잡는다)
+func mark_sig() -> String:
+	return ",".join(Game.facs.values().map(func(f): return f["cap"]))
+
+
+## 성 그림과 이름표가 차지하는 자리. 명소가 이 자리를 비켜 간다
+func city_boxes(z: float) -> Array:
+	var out: Array = []
+	var fs := label_size(z)
+	for id in Game.cities:
+		var c: Dictionary = Game.cities[id]
+		var s: float = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) / sqrt(z) + 1.5
+		var w := maxf(s * 2.8, fs * 3.4)
+		out.append(Rect2(GameData.city_pos[id] - Vector2(w / 2.0, s * 1.9 + fs), Vector2(w, s * 3.0 + fs * 2.2)))
+	return out
 
 
 ## 미니맵에 찍을 점: [지도 좌표, 색, 반지름]. 우리 도읍과 지금 고른 성, 명령할 수 있는 성.

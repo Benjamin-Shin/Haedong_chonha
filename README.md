@@ -65,6 +65,8 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/ui/map_view.gd` | 지도 그리기, 확대·이동, 도시 선택 |
 | `scripts/ui/minimap.gd` | 미니맵: 전체 지도와 지금 보이는 곳, 눌러서 이동 |
+| `scripts/ui/map_scenery.gd` | 지도의 강, 호수, 산줄기, 명산과 명소 그림 |
+| `data/world/landmarks.json` | 명산과 명소의 자리, 세운 해와 사라진 해 |
 | `scripts/ui/main.gd` | 화면 구성과 대화 상자 |
 | `scripts/ui/skirmish_scene.gd` | 직접 지휘하는 싸움의 화면 (`skirmish_board.gd` 격자 전장 그림과 연출) |
 | `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |

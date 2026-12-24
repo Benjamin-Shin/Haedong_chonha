@@ -30,11 +30,6 @@ func _sync_territory() -> void:
 func _draw() -> void:
 	_sync_territory()
 	var z: float = camera.zoom.x if camera else 1.0
-	for r in rivers:
-		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), minf(3.2 / sqrt(z) + 0.6, 12.0 / z), true)
-		draw_polyline(r, RIVER, minf(1.4 / sqrt(z) + 0.3, 6.0 / z), true)
-	for pk in peaks:
-		_draw_peak(pk[0], pk[1], pk[2])
 	for e in GameData.map["edges"]:
 		var a: Vector2 = GameData.city_pos[e["a"]]
 		var b: Vector2 = GameData.city_pos[e["b"]]
@@ -111,4 +106,24 @@ func mini_marks() -> Array:
 			out.append([GameData.city_pos[id], GOLD, 3.0])
 	if GameData.city_pos.has(selected):
 		out.append([GameData.city_pos[selected], Color.WHITE, 2.5])
+	return out
+
+
+func year() -> int:
+	return corp.year() if corp != null else int(GameData.era["start_year"])
+
+
+func mark_sig() -> String:
+	return ""
+
+
+func city_boxes(z: float) -> Array:
+	var out: Array = []
+	var fs := label_size(z)
+	for c in GameData.map["cities"]:
+		var id: String = c["id"]
+		var closed: bool = corp == null or c.get("closed", false)
+		var s: float = 5.0 / sqrt(z) if closed else (7.0 + sqrt(corp.weight(id)) * 2.0) / sqrt(z) + 1.5
+		var w := maxf(s * 2.6, fs * 3.0)
+		out.append(Rect2(GameData.city_pos[id] - Vector2(w / 2.0, s * 1.2), Vector2(w, s * 2.2 + fs * 1.6)))
 	return out
