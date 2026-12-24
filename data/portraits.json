@@ -508,6 +508,429 @@
    "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
    "license": "자체 제작",
    "note": "윤봉길 초상"
+  },
+  {
+   "person": "s14",
+   "file": "res://assets/portraits/s14.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "문무왕 초상"
+  },
+  {
+   "person": "s50",
+   "file": "res://assets/portraits/s50.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "원효 초상"
+  },
+  {
+   "person": "s51",
+   "file": "res://assets/portraits/s51.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "의상 초상"
+  },
+  {
+   "person": "s03",
+   "file": "res://assets/portraits/s03.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "이사부 초상"
+  },
+  {
+   "person": "s06",
+   "file": "res://assets/portraits/s06.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "사다함 초상"
+  },
+  {
+   "person": "s53",
+   "file": "res://assets/portraits/s53.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "설총 초상"
+  },
+  {
+   "person": "b02",
+   "file": "res://assets/portraits/b02.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "위덕왕 초상"
+  },
+  {
+   "person": "b12",
+   "file": "res://assets/portraits/b12.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "흑치상지 초상"
+  },
+  {
+   "person": "g04",
+   "file": "res://assets/portraits/g04.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "왕산악 초상"
+  },
+  {
+   "person": "g35",
+   "file": "res://assets/portraits/g35.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "담징 초상"
+  },
+  {
+   "person": "h02",
+   "file": "res://assets/portraits/h02.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "대흠무 (발해 문왕) 초상"
+  },
+  {
+   "person": "h16",
+   "file": "res://assets/portraits/h16.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "장문휴 초상"
+  },
+  {
+   "person": "s132",
+   "file": "res://assets/portraits/s132.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "경순왕 초상"
+  },
+  {
+   "person": "s138",
+   "file": "res://assets/portraits/s138.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "혜초 초상"
+  },
+  {
+   "person": "s133",
+   "file": "res://assets/portraits/s133.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김대성 초상"
+  },
+  {
+   "person": "s139",
+   "file": "res://assets/portraits/s139.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김생 초상"
+  },
+  {
+   "person": "t06",
+   "file": "res://assets/portraits/t06.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "신숭겸 초상",
+   "eras": [
+    "north_south"
+   ]
+  },
+  {
+   "person": "gr44",
+   "file": "res://assets/portraits/gr44.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "최승로 초상"
+  },
+  {
+   "person": "gr50",
+   "file": "res://assets/portraits/gr50.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "양규 초상"
+  },
+  {
+   "person": "gr83",
+   "file": "res://assets/portraits/gr83.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김윤후 초상"
+  },
+  {
+   "person": "gr59",
+   "file": "res://assets/portraits/gr59.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "척준경 초상"
+  },
+  {
+   "person": "gr88",
+   "file": "res://assets/portraits/gr88.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김방경 초상"
+  },
+  {
+   "person": "gr94",
+   "file": "res://assets/portraits/gr94.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "최영 초상"
+  },
+  {
+   "person": "gr61",
+   "file": "res://assets/portraits/gr61.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김부식 초상"
+  },
+  {
+   "person": "gr54",
+   "file": "res://assets/portraits/gr54.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "최충 초상"
+  },
+  {
+   "person": "gr56",
+   "file": "res://assets/portraits/gr56.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "의천 초상"
+  },
+  {
+   "person": "gr85",
+   "file": "res://assets/portraits/gr85.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "지눌 초상"
+  },
+  {
+   "person": "gr89",
+   "file": "res://assets/portraits/gr89.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "일연 초상"
+  },
+  {
+   "person": "gr84",
+   "file": "res://assets/portraits/gr84.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "이규보 초상"
+  },
+  {
+   "person": "gr29",
+   "file": "res://assets/portraits/gr29.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "공민왕 초상"
+  },
+  {
+   "person": "gr101",
+   "file": "res://assets/portraits/gr101.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "문익점 초상"
+  },
+  {
+   "person": "gr06",
+   "file": "res://assets/portraits/gr06.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "현종 초상"
+  },
+  {
+   "person": "js43",
+   "file": "res://assets/portraits/js43.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "황희 초상"
+  },
+  {
+   "person": "js45",
+   "file": "res://assets/portraits/js45.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "장영실 초상"
+  },
+  {
+   "person": "js59",
+   "file": "res://assets/portraits/js59.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "이황 초상"
+  },
+  {
+   "person": "js60",
+   "file": "res://assets/portraits/js60.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "이이 초상"
+  },
+  {
+   "person": "js64",
+   "file": "res://assets/portraits/js64.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "류성룡 초상"
+  },
+  {
+   "person": "js66",
+   "file": "res://assets/portraits/js66.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "권율 초상"
+  },
+  {
+   "person": "js67",
+   "file": "res://assets/portraits/js67.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "곽재우 초상"
+  },
+  {
+   "person": "js70",
+   "file": "res://assets/portraits/js70.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "휴정 (서산대사) 초상"
+  },
+  {
+   "person": "js71",
+   "file": "res://assets/portraits/js71.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "유정 (사명대사) 초상"
+  },
+  {
+   "person": "js75",
+   "file": "res://assets/portraits/js75.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "허준 초상"
+  },
+  {
+   "person": "js15",
+   "file": "res://assets/portraits/js15.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "광해군 초상"
+  },
+  {
+   "person": "js83",
+   "file": "res://assets/portraits/js83.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "송시열 초상"
+  },
+  {
+   "person": "js24",
+   "file": "res://assets/portraits/js24.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "정조 초상"
+  },
+  {
+   "person": "js22",
+   "file": "res://assets/portraits/js22.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "영조 초상"
+  },
+  {
+   "person": "js93",
+   "file": "res://assets/portraits/js93.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김홍도 초상"
+  },
+  {
+   "person": "js97",
+   "file": "res://assets/portraits/js97.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김정호 초상"
+  },
+  {
+   "person": "js98",
+   "file": "res://assets/portraits/js98.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "김정희 (추사) 초상"
+  },
+  {
+   "person": "js30",
+   "file": "res://assets/portraits/js30.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "명성황후 초상"
+  },
+  {
+   "person": "md34",
+   "file": "res://assets/portraits/md34.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "안창호 초상"
+  },
+  {
+   "person": "md73",
+   "file": "res://assets/portraits/md73.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "신채호 초상"
+  },
+  {
+   "person": "md40",
+   "file": "res://assets/portraits/md40.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "손병희 초상"
+  },
+  {
+   "person": "md30",
+   "file": "res://assets/portraits/md30.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "이준 초상"
+  },
+  {
+   "person": "md31",
+   "file": "res://assets/portraits/md31.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "이상설 초상"
+  },
+  {
+   "person": "md41",
+   "file": "res://assets/portraits/md41.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "한용운 초상"
+  },
+  {
+   "person": "md90",
+   "file": "res://assets/portraits/md90.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "윤동주 초상"
+  },
+  {
+   "person": "md88",
+   "file": "res://assets/portraits/md88.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "방정환 초상"
+  },
+  {
+   "person": "md18",
+   "file": "res://assets/portraits/md18.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "주시경 초상"
+  },
+  {
+   "person": "md78",
+   "file": "res://assets/portraits/md78.png",
+   "source_url": "자체 제작 (OpenAI gpt-image-2.6 이미지 생성, Benjamin 제공)",
+   "license": "자체 제작",
+   "note": "여운형 초상"
   }
  ]
 }

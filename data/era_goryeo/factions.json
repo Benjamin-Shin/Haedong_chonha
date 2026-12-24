@@ -10,7 +10,6 @@
    "food": 30000,
    "playable": true,
    "difficulty": "보통",
-   "emblem": "goguryeo",
    "desc": "후삼국을 하나로 묶은 왕건의 나라. 고구려를 잇는다며 북쪽으로 나아가려 하지만, 거란·여진·몽골이 차례로 밀려온다.",
    "playable_eras": [
     "goryeo"

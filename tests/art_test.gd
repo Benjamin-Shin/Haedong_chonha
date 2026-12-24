@@ -48,5 +48,31 @@ func _run() -> void:
 	Game.story("mongol_1231_end", {"outcome": "pushed", "took": "귀주"})
 	_check(not Game.stories.is_empty() and Art.event(Game.stories[0]["art"][0]) != null, "짓밟힌 결말에 삽화가 없다")
 
+	# 시대마다 첫 장면, 시작 화면, 문장
+	for era in ["north_south", "goryeo", "joseon", "modern"]:
+		_check(Art.event("intro_" + era) != null, "첫 장면이 없다 " + era)
+	for f in ["corp_intro", "zhou_unify_577"]:
+		_check(Art.event(f) != null, "삽화가 없다 " + f)
+	Game.new_game("joseon", "modern")
+	_check(Art.emblem("joseon") == Art.tex("emblems/joseon_empire.png"), "대한제국 문장이 다르다")
+	_check(Game.stories.is_empty() or "intro_modern" in Game.stories[0]["art"], "근대의 첫 장면이 다르다")
+	Game.new_game("joseon", "joseon")
+	_check(Art.emblem("joseon") == Art.tex("emblems/joseon.png"), "조선 문장이 다르다")
+
+	# 단추 아이콘: 묶음마다 아홉 개, 주인공의 할 일과 성 안 명령에 모두 그림이 있다
+	for sheet in Art.SHEETS:
+		_check(Art.SHEETS[sheet].size() == 9, "아이콘 수가 다르다 " + sheet)
+		for n in Art.SHEETS[sheet]:
+			_check(Art.icon(n) != null, "아이콘이 없다 " + n)
+	for id in Art.HERO_ICONS:
+		_check(Art.icon(Art.HERO_ICONS[id]) != null, "할 일 아이콘이 없다 " + id)
+	for id in Bonds.ORDERS:
+		_check(Art.icon(id) != null, "명령 아이콘이 없다 " + id)
+	var src := FileAccess.get_file_as_string("res://scripts/core/game_state.gd")
+	var re := RegEx.new()
+	re.compile("out\\.append\\(\\[\"(\\w+)\"")
+	for m in re.search_all(src):
+		_check(Art.HERO_ICONS.has(m.get_string(1)), "할 일에 아이콘이 없다 " + m.get_string(1))
+
 	print("그림 테스트 ", "실패" if failed else "통과")
 	quit(1 if failed else 0)

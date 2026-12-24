@@ -13,6 +13,10 @@
 | P0 | `emblems/china_qi.png`, `_sui`, `_tang`, `_song`, `_ming`, `_qing` (선택) | 512×512 | 투명 |
 | P0 | `icons/sheet_stats.png` | 1024×1024, 3×3: 금 군량 병력 / 인구 농업 상업 / 성벽 민심 훈련 | 투명 |
 | P0 | `icons/sheet_commands.png` | 1024×1024, 3×3: 구휼 징병 출진 / 이동 등용 외교 / 연표 저장 턴종료 | 투명 |
+| P1 | `icons/sheet_menu.png`, `_meet`, `_hero`, `_life`, `_war`, `_corp` | 1024×1024, 3×3. 칸의 순서는 `Art.SHEETS` | 투명 |
+| P1 | `ui/title_<시대 id>_01.png` … (그 시대를 고르면 `title_bg` 대신) | 1920×1080 | 불투명 |
+| P1 | `events/intro_<시대 id>.png` (시대의 첫 장면, 없으면 `events/intro.png`) | 1536×640 | 불투명 |
+| P1 | `icon.png` (앱 아이콘) | 1024×1024 | 불투명 |
 | P1 | `events/<스크립트 id>.png` | 1536×640 | 불투명 |
 | P1 | `ui/battle_bg.png` | 1536×640 | 불투명 |
 | P2 | `ui/compass.png` | 512×512 | 투명 |
@@ -28,3 +32,5 @@
 사건 삽화는 결말마다 따로 둘 수 있다. 원정 결과처럼 결말이 갈리는 사건은 `events/<id>_<결말>.png`(결말: repelled 막아 냄, pushed 밀림, conquered 멸망, none 원정 없음)를 먼저 찾고, 없으면 `events/<id>.png`를 쓴다.
 
 시대마다 되풀이되는 "성이 짓밟히다" 결말은 스크립트에 `"art": "campaign_pushed"`를 적어 `events/campaign_pushed.png` 한 장을 같이 쓴다.
+
+새 단추를 만들면 `Art.set_icon(단추, "이름")`으로 아이콘을 단다. 대한제국은 나라 이름으로 `emblems/joseon_empire.png`를 찾는다.

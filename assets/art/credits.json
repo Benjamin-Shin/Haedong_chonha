@@ -720,6 +720,150 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "청 문장 (당 문장에서 글자만 바꿈)"
+    },
+    {
+      "file": "emblems/goryeo.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "고려 문장 (청자 바탕 학)"
+    },
+    {
+      "file": "emblems/joseon.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "조선 문장 (일월오봉)"
+    },
+    {
+      "file": "emblems/joseon_empire.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "대한제국 문장 (오얏꽃)"
+    },
+    {
+      "file": "events/corp_intro.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "현대 첫 장면: 1953년 장터"
+    },
+    {
+      "file": "events/intro_goryeo.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "고려 첫 장면: 후삼국 통일"
+    },
+    {
+      "file": "events/intro_joseon.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "조선 첫 장면: 1392년"
+    },
+    {
+      "file": "events/intro_modern.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "근대 첫 장면: 1897년 대한제국"
+    },
+    {
+      "file": "events/intro_north_south.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "남북국 첫 장면: 698년"
+    },
+    {
+      "file": "events/zhou_unify_577.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "사건 삽화: 577년 북주의 화북 통일"
+    },
+    {
+      "file": "ui/title_modern_01.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "근대 시작 화면"
+    },
+    {
+      "file": "ui/title_contemporary_01.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "현대 시작 화면"
+    },
+    {
+      "file": "icon.png",
+      "made_with": "ChatGPT 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "앱 아이콘 (삼족오)"
+    },
+    {
+      "file": "icons/sheet_menu.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "단추 아이콘 3×3: 위쪽 메뉴와 사람·조정 단추"
+    },
+    {
+      "file": "icons/sheet_meet.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "단추 아이콘 3×3: 만남과 계파 단추"
+    },
+    {
+      "file": "icons/sheet_hero.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "단추 아이콘 3×3: 주인공의 할 일"
+    },
+    {
+      "file": "icons/sheet_life.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "단추 아이콘 3×3: 신분별 할 일과 전투"
+    },
+    {
+      "file": "icons/sheet_war.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "단추 아이콘 3×3: 책략과 전투 단추"
+    },
+    {
+      "file": "icons/sheet_corp.png",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-24",
+      "license": "자체 제작",
+      "note": "단추 아이콘 3×3: 현대 기업 화면"
     }
   ],
   "assets": [
