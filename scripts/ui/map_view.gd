@@ -32,9 +32,10 @@ var peaks: Array = []           # 산 기호: [위치, 크기, 기울기]
 var selected = ""
 var targets: Array = []
 
-const HOME_SCALE := 200.0   # 시작 축척: 경도 1도가 화면에서 차지하는 폭 (예전 130)
+const HOME_SCALE := 520.0   # 시작 축척: 경도 1도가 화면에서 차지하는 폭 (맨 처음 130의 4배)
 const ZOOM_MIN := 0.6
-const ZOOM_MAX := 8.0
+const ZOOM_MAX := 20.0
+const LABEL_PX := 32
 
 # 지도를 가리는 화면 요소의 폭: 위쪽 바와 오른쪽 패널. 화면을 만드는 쪽에서 맞춰 준다
 var cover_top := 58.0
@@ -261,8 +262,8 @@ func _draw() -> void:
 	var z = camera.zoom.x if camera else 1.0
 	# 강: 넓은 물빛 위에 가는 먹선
 	for r in rivers:
-		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), 3.2 / sqrt(z) + 0.6, true)
-		draw_polyline(r, RIVER, 1.4 / sqrt(z) + 0.3, true)
+		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), minf(3.2 / sqrt(z) + 0.6, 12.0 / z), true)
+		draw_polyline(r, RIVER, minf(1.4 / sqrt(z) + 0.3, 6.0 / z), true)
 	# 산
 	for pk in peaks:
 		_draw_peak(pk[0], pk[1], pk[2])
@@ -273,7 +274,7 @@ func _draw() -> void:
 		if e["sea"]:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
-			_dotted(a, b, ROAD, 1.0 / sqrt(z) + 0.4)
+			_dotted(a, b, ROAD, minf(1.0 / sqrt(z) + 0.4, 4.0 / z), minf(6.0, 26.0 / z))
 	# 길 위의 지형: 강을 건너는 곳(물결 두 줄)과 산을 넘는 고갯길(봉우리 꺾쇠). 전투에서 수비 측이 유리하다
 	var seen := {}
 	for k in GameData.edge_terrain:
@@ -310,7 +311,7 @@ func _draw() -> void:
 		return
 	var k = 1.0 / sqrt(z)
 	# 이름표는 확대해도 화면에서 거의 같은 크기로 보인다: 확대하면 성 사이가 벌어져 이름이 덜 겹친다
-	var fs = clampi(roundi(17.0 / z), 3, 16)
+	var fs := label_size(z)
 	# 도시: 기호를 먼저 다 그리고, 이름표는 겹치지 않게 중요한 것부터 놓는다
 	var order: Array = Game.cities.keys()
 	order.sort_custom(func(a, b): return _label_rank(a) > _label_rank(b))
@@ -358,10 +359,10 @@ func _draw() -> void:
 		var pos: Vector2 = GameData.city_pos[id]
 		var s = (11.0 if Game.facs[c["f"]]["cap"] == id else 8.0) * k + 1.5
 		var ty = pos.y + s * 1.05 + fs * (1.95 if below[id] else 0.75)
-		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), int(fs * 0.78), font)
+		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), fs * 0.78, font)
 		if force or not placed.any(func(r): return r.intersects(tr_r)):
 			placed.append(tr_r)
-			_plate(tr_r, _fmt(c["tr"]), int(fs * 0.78), Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+			_plate(tr_r, _fmt(c["tr"]), fs * 0.78, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
 
 
 func _label_rank(id: String) -> float:
@@ -389,7 +390,7 @@ func _draw_peak(p: Vector2, h: float, tilt: float) -> void:
 	shade.append(p + Vector2(w * 0.05, 0))
 	draw_colored_polygon(lit, Color(0.98, 0.95, 0.86, 0.30))
 	draw_colored_polygon(shade, Color(0.30, 0.22, 0.14, 0.28))
-	draw_polyline(pts, Color(0.22, 0.15, 0.09, 0.55), 0.9, true)
+	draw_polyline(pts, Color(0.22, 0.15, 0.09, 0.55), minf(0.9, 4.0 / camera.zoom.x), true)
 
 
 ## 성 기호: 성벽과 여장(성가퀴), 도읍은 기와지붕 누각을 얹는다. 깃발은 세력 색.
@@ -455,15 +456,27 @@ func _draw_hut(p: Vector2, s: float) -> void:
 	draw_rect(Rect2(p.x - s * 0.13, p.y - s * 0.12, s * 0.26, s * 0.44), dark)
 
 
-func _plate_rect(center: Vector2, text: String, size: int, f: Font) -> Rect2:
-	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+## 이름표 글자 크기(지도 좌표). 화면에서는 늘 17픽셀쯤이고, 아주 크게 확대하면 22픽셀까지 커진다.
+func label_size(z: float) -> float:
+	return minf(17.0 * clampf(sqrt(z / 4.0), 1.0, 1.3) / z, 16.0)
+
+
+func _plate_rect(center: Vector2, text: String, size: float, f: Font) -> Rect2:
+	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX).x * size / LABEL_PX
 	return Rect2(center.x - tw / 2 - size * 0.35, center.y - size * 0.95, tw + size * 0.7, size * 1.25)
 
 
-func _plate(r: Rect2, text: String, size: int, col: Color, f: Font, bg: Color) -> void:
+func _plate(r: Rect2, text: String, size: float, col: Color, f: Font, bg: Color) -> void:
 	draw_rect(r, bg)
-	draw_rect(Rect2(r.position.x, r.end.y - 1.0, r.size.x, 1.0), Color(GOLD, 0.35))
-	draw_string(f, Vector2(r.position.x + size * 0.35, r.position.y + size * 0.95), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+	draw_rect(Rect2(r.position.x, r.end.y - size * 0.07, r.size.x, size * 0.07), Color(GOLD, 0.35))
+	_text(Vector2(r.position.x + size * 0.35, r.position.y + size * 0.95), text, size, col, f)
+
+
+## 글꼴 크기는 정수만 되므로, 큰 글자를 줄여 그려서 어느 배율에서든 알맞은 크기를 낸다.
+func _text(at: Vector2, text: String, size: float, col: Color, f: Font) -> void:
+	draw_set_transform(at, 0.0, Vector2.ONE * (size / LABEL_PX))
+	draw_string(f, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX, col)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _spaced(center: Vector2, text: String, size: int, col: Color) -> void:
@@ -478,9 +491,9 @@ func _spaced(center: Vector2, text: String, size: int, col: Color) -> void:
 		x += serif.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + gap
 
 
-func _dotted(a: Vector2, b: Vector2, col: Color, r: float) -> void:
+func _dotted(a: Vector2, b: Vector2, col: Color, r: float, gap: float) -> void:
 	var d = a.distance_to(b)
-	var n = int(d / 6.0)
+	var n = int(d / gap)
 	for i in range(1, n):
 		draw_circle(a.lerp(b, i / float(n)), r, col)
 
@@ -618,13 +631,16 @@ func _keep_inside() -> void:
 	camera.position += mid.clamp(_bounds.position, _bounds.end) - mid
 
 
-## 미니맵에 찍을 점: [지도 좌표, 색, 반지름]. 우리 도읍과 지금 고른 성.
+## 미니맵에 찍을 점: [지도 좌표, 색, 반지름]. 우리 도읍과 지금 고른 성, 명령할 수 있는 성.
 func mini_marks() -> Array:
 	var out: Array = []
 	if Game.facs.has(Game.player):
 		var cap: String = Game.facs[Game.player]["cap"]
 		if GameData.city_pos.has(cap):
 			out.append([GameData.city_pos[cap], GOLD, 3.5])
+	# 출진·이동할 곳은 화면 밖에 있을 때가 많으므로 미니맵에도 보인다
+	for id in targets:
+		out.append([GameData.city_pos[id], Color("ff7a4d"), 2.5])
 	if GameData.city_pos.has(selected):
 		out.append([GameData.city_pos[selected], Color.WHITE, 2.5])
 	return out

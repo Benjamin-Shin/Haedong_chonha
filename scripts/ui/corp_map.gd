@@ -31,8 +31,8 @@ func _draw() -> void:
 	_sync_territory()
 	var z: float = camera.zoom.x if camera else 1.0
 	for r in rivers:
-		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), 3.2 / sqrt(z) + 0.6, true)
-		draw_polyline(r, RIVER, 1.4 / sqrt(z) + 0.3, true)
+		draw_polyline(r, Color(0.55, 0.72, 0.78, 0.55), minf(3.2 / sqrt(z) + 0.6, 12.0 / z), true)
+		draw_polyline(r, RIVER, minf(1.4 / sqrt(z) + 0.3, 6.0 / z), true)
 	for pk in peaks:
 		_draw_peak(pk[0], pk[1], pk[2])
 	for e in GameData.map["edges"]:
@@ -41,21 +41,21 @@ func _draw() -> void:
 		if e["sea"]:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
-			draw_line(a, b, ROAD, 3.0 / z + 0.6, true)
+			draw_line(a, b, ROAD, minf(3.0 / z + 0.6, 5.0 / z), true)
 	for s in GameData.map["sea_labels"]:
 		var p := GameData.project(s[0], s[1])
 		if _bounds.has_point(p):
 			_spaced(p, s[2], 22, Color(0.82, 0.90, 0.92, 0.5))
 	if corp == null:
 		return
-	var fs := clampi(roundi(17.0 / z), 4, 20)
+	var fs := label_size(z)
 	var me := corp.firm()
 	for c in GameData.map["cities"]:
 		var id: String = c["id"]
 		var pos: Vector2 = GameData.city_pos[id]
 		if c.get("closed", false):
 			draw_circle(pos, 3.0 / z + 1.0, Color(0.2, 0.15, 0.1, 0.5))
-			draw_string(font, pos + Vector2(6, 4) / z, c["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs * 0.75), Color(0.2, 0.15, 0.1, 0.6))
+			_text(pos + Vector2(6, 4) / z, c["name"], fs * 0.75, Color(0.2, 0.15, 0.1, 0.6), font)
 			continue
 		var s: float = (7.0 + sqrt(corp.weight(id)) * 2.0) / sqrt(z) + 1.5
 		if id == selected:

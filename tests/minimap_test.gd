@@ -64,7 +64,7 @@ func _run() -> void:
 	var near := func(a: Vector2, b: Vector2) -> bool: return a.distance_to(b) < 0.1
 
 	_check("시작하면 평양이 보이는 부분의 한가운데", near.call(map.view_rect().get_center(), data.city_pos["pyeongyang"]))
-	_check("시작 배율", is_equal_approx(main.camera.zoom.x, 4.0), str(main.camera.zoom.x))
+	_check("시작 배율", is_equal_approx(main.camera.zoom.x, 10.4), str(main.camera.zoom.x))
 	var r: Rect2 = map.view_rect()
 	var on_screen: Vector2 = map.get_viewport().get_canvas_transform().affine_inverse() * Vector2(1600 - main.PANEL_W, 900)
 	await _frames(2)
