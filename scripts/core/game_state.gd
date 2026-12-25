@@ -1968,6 +1968,7 @@ func end_turn() -> void:
 	Woes.season(self)     # 재해가 추수를 깎으므로 살림보다 먼저
 	_economy()
 	_pay_salaries()
+	Relief.season(self)
 	Royal.season(self)    # 봄 세금이 들어온 뒤에 왕이 쓰고, 추수가 들어온 뒤에 묵은 것이 축난다
 	_drift_relations()
 	dip_used = false
@@ -3614,6 +3615,7 @@ func note_circle() -> void:
 func _meet_battle(res: Dictionary) -> void:
 	if res["af"] != player and res["df"] != player:
 		return
+	Relief.scar(self, cities[res["tgt"]], res["D"]["def"], res["win"])
 	var place: String = cities[res["tgt"]]["name"]
 	for side in ["A", "D"]:
 		meet(res[side]["g"], "%s 전투" % place)
