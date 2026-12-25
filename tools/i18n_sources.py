@@ -269,11 +269,47 @@ def main():
         if h:
             c = [h[1]]
         out["본관 " + b] = [n[0] + (" (%s)" % (h[1] if h else n[1]) if len(n) > 1 or h else ""), ja(c[0]) + ("（%s）" % ja(c[1]) if len(c) > 1 else ""), zh(c[0]) + ("（%s）" % zh(c[1]) if len(c) > 1 else "")]
+    out.update(families(out))
     write(os.path.join(OUT, "bio_sources.json"), out)
     print(len(out), "개, 못 옮긴 것", left)
 
 
 KNOWN_SUR = {k: v[0] for k, v in json.load(open(os.path.join(OUT, "surnames.json"), encoding="utf-8")).items() if k[0] != "_"}
+
+
+def families(out):
+    """행적에 "본관은 청주."로 적힌 집안의 이름(청주 한씨). 가문 창이 쓴다 (scripts/core/houses.gd).
+    같은 한글 성이 한자로는 여럿이므로(유: 柳·兪·劉) 그 본관 사람들의 한자 이름에서 가장 많은 것을 쓴다"""
+    have = json.load(open(os.path.join(OUT, "world.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join(OUT, "people.json"), encoding="utf-8"))
+    count = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "data/era_*/people*.json"))):
+        for p in json.load(open(f, encoding="utf-8")).get("people", []):
+            m = re.search(r"본관은 ([가-힣]{1,4})\.", p.get("bio") or "")
+            if not m:
+                continue
+            n = p["name"]
+            sur = n[:2] if n[:2] in ("남궁", "황보", "선우", "제갈", "독고", "사공", "서문", "동방") else n[:1]
+            han = names.get(n, ["", "", ""])
+            ok = len(han[1]) == len(n) and not re.search("[가-힣]", han[1])
+            c = count.setdefault((m.group(1), sur), {})
+            pair = (han[1][:len(sur)], han[2][:len(sur)]) if ok else ("", "")
+            c[pair] = c.get(pair, 0) + 1
+    new = {}
+    one = json.load(open(os.path.join(OUT, "surnames.json"), encoding="utf-8"))
+    for (bon, sur), c in count.items():
+        k = "%s %s씨" % (bon, sur)
+        seat = out.get("본관 " + bon)
+        c.pop(("", ""), None)
+        if not c and sur in one:
+            c = {(one[sur][1], one[sur][2]): 1}
+        if k in have or not seat or sur not in KNOWN_SUR or not c:
+            if k not in have:
+                print("집안을 못 옮김:", k)
+            continue
+        h = max(c, key=c.get)
+        new[k] = ["%s of %s" % (KNOWN_SUR[sur], seat[0]), seat[1] + h[0] + "氏", seat[2] + h[1] + "氏"]
+    return new
 
 
 def seats():
