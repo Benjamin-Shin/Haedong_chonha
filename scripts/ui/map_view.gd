@@ -804,9 +804,17 @@ func year() -> int:
 	return Game.year() if not Game.cities.is_empty() else int(GameData.era["start_year"])
 
 
+## 명소가 보이는 때인가. 플레이어의 나라가 목표로 세우는 것은 다 지어야 선다
+func site_shown(s: Dictionary) -> bool:
+	var built := Goals.site_year(Game, s["id"])
+	if built == 0:
+		return false
+	return year() >= (built if built > 0 else int(s["from"])) and year() < int(s["to"])
+
+
 ## 성 기호의 크기가 달라지는 때를 알리는 값 (도읍이 옮겨지면 명소 자리를 다시 잡는다)
 func mark_sig() -> String:
-	return ",".join(Game.facs.values().map(func(f): return f["cap"]))
+	return ",".join(Game.facs.values().map(func(f): return f["cap"])) + str(Game.goals["sites"])
 
 
 ## 성 그림과 이름표가 차지하는 자리. 명소가 이 자리를 비켜 간다

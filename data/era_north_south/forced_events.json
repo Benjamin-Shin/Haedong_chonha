@@ -483,6 +483,7 @@
   },
   {
    "id": "bulguksa_751",
+   "goal": {"id": "ns_bulguksa", "on": true},
    "year": 751,
    "season": 0,
    "type": "effects",

@@ -15,6 +15,7 @@ static func run(game, f: String) -> void:
 	var r: String = F["ruler"]
 	if r != "" and game.people.has(r):
 		agg = clampf(agg + (game.people[r]["s"][0] - 60) / 200.0, 0.1, 0.9)
+	agg = minf(0.9, agg + Goals.bold(game, f))   # 땅을 노리는 뜻을 품었다
 	var attacks = 0
 	var raids := int(Difficulty.v(game, "fight", "raids"))   # 한 계절의 출진. 두 번째부터는 플레이어의 나라만 노린다
 	# 재야 인물 등용
@@ -67,7 +68,7 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		return {}
 	var best = {}
 	for o in foes:
-		if game.no_strike(f, o["f"]) or (game.get_rel(f, o["f"]) >= 35 and Pacts.called(game, f) != o["f"]) or game.at_peace(f, o["f"]):
+		if game.no_strike(f, o["f"]) or (game.get_rel(f, o["f"]) >= 35 and Pacts.called(game, f) != o["f"] and not Goals.aims_at(game, f, o["f"])) or game.at_peace(f, o["f"]):
 			continue
 		if _far_village(c["id"], o["id"]):
 			continue
@@ -91,6 +92,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 			bonus += Difficulty.v(game, "fight", "bold")
 			if Prowl.eyes(game, f, o["id"]):
 				bonus += Prowl.EDGE
+		if Goals.aims_at(game, f, o["f"]):
+			bonus += 0.1
 		if o["f"] == Pacts.called(game, f):
 			bonus += 0.12   # 동맹의 부름을 받아 함께 치러 나선다
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
@@ -178,7 +181,7 @@ static func _stage(game, f: String) -> void:
 	var best = {}
 	for c in game.cities_of(f):
 		for o in game.neighbors(c["id"]):
-			if o["f"] == f or game.no_strike(f, o["f"]) or (game.get_rel(f, o["f"]) >= 35 and Pacts.called(game, f) != o["f"]) or game.at_peace(f, o["f"]):
+			if o["f"] == f or game.no_strike(f, o["f"]) or (game.get_rel(f, o["f"]) >= 35 and Pacts.called(game, f) != o["f"] and not Goals.aims_at(game, f, o["f"])) or game.at_peace(f, o["f"]):
 				continue
 			if o["f"] == game.player and game.t < Difficulty.v(game, "fight", "grace"):
 				continue

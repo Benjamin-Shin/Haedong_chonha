@@ -148,6 +148,7 @@
   },
   {
    "id": "cheolli_1044",
+   "goal": {"id": "gor_wall"},
    "year": 1044,
    "season": 0,
    "needs": {

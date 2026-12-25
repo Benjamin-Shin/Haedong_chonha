@@ -1,0 +1,1064 @@
+{
+ "_note": "나라의 목표. 설명은 docs/goals.md. f와 era가 없으면 어느 나라나 품는다. years: 고를 수 있는 해, hist: 실록의 왕이 시작하는 해, need: 이룰 조건, work: 공사(y 한 해 금 수입의 몇 배, n 계절, book_n 실록의 왕이 벌일 때의 계절), win: 바로 얻는 것, keep와 mul: 나라에 남는 효과(기술의 fx와 같은 낱말), gain: 성에 더하는 것, site: 이루어야 지도에 서는 명소.",
+ "spans": {
+  "short": {
+   "name": "단기",
+   "years": 2
+  },
+  "mid": {
+   "name": "중기",
+   "years": 10
+  },
+  "long": {
+   "name": "장기",
+   "years": 40
+  }
+ },
+ "kinds": {
+  "in": "나라 안",
+  "art": "문화와 기술",
+  "land": "땅"
+ },
+ "goals": [
+  {
+   "id": "any_loy",
+   "span": "short",
+   "kind": "in",
+   "name": "흩어진 민심 달래기",
+   "why": "세금과 부역에 지친 고을을 다독인다.",
+   "need": {
+    "k": "loy",
+    "add": 6,
+    "cap": 92
+   },
+   "win": {
+    "gold_y": 0.2
+   }
+  },
+  {
+   "id": "any_store",
+   "span": "short",
+   "kind": "in",
+   "name": "곳간 채우기",
+   "why": "흉년과 전쟁에 견딜 군량을 모은다.",
+   "need": {
+    "k": "food",
+    "x": 1.3
+   },
+   "win": {
+    "loy": 4
+   }
+  },
+  {
+   "id": "any_friend",
+   "span": "short",
+   "kind": "art",
+   "name": "이웃과 벗하기",
+   "why": "사신이 오가는 나라를 하나 더 얻는다.",
+   "need": {
+    "k": "friends",
+    "add": 1
+   },
+   "win": {
+    "gold_y": 0.3
+   }
+  },
+  {
+   "id": "any_market",
+   "span": "short",
+   "kind": "art",
+   "name": "장터 살리기",
+   "why": "장터와 나루에 사람이 모이게 한다.",
+   "need": {
+    "k": "comm",
+    "x": 1.12
+   },
+   "win": {
+    "loy": 3,
+    "gold_y": 0.1
+   }
+  },
+  {
+   "id": "any_army",
+   "span": "short",
+   "kind": "land",
+   "name": "군사 기르기",
+   "why": "국경을 지킬 군사를 늘린다.",
+   "need": {
+    "k": "tr",
+    "x": 1.2
+   },
+   "win": {
+    "train": 10
+   }
+  },
+  {
+   "id": "any_city",
+   "span": "short",
+   "kind": "land",
+   "name": "이웃 성 하나 얻기",
+   "why": "국경 너머의 성 하나를 우리 땅으로 만든다.",
+   "need": {
+    "k": "cities",
+    "add": 1
+   },
+   "win": {
+    "loy": 3,
+    "gold_y": 0.2
+   },
+   "aim": "near"
+  },
+  {
+   "id": "any_farm",
+   "span": "mid",
+   "kind": "in",
+   "name": "둑과 저수지 쌓기",
+   "why": "물길을 다스려 농사를 크게 일으킨다.",
+   "need": {
+    "k": "work"
+   },
+   "work": {
+    "y": 1.0,
+    "n": 24
+   },
+   "keep": {
+    "harvest": 0.08
+   },
+   "gain": {
+    "agri": 60
+   }
+  },
+  {
+   "id": "any_law",
+   "span": "mid",
+   "kind": "in",
+   "name": "법과 장부 바로잡기",
+   "why": "땅과 사람의 수를 다시 적고 법을 고친다.",
+   "need": {
+    "k": "work"
+   },
+   "work": {
+    "y": 0.8,
+    "n": 24
+   },
+   "keep": {
+    "loy": 1,
+    "market": 0.04
+   }
+  },
+  {
+   "id": "any_school",
+   "span": "mid",
+   "kind": "art",
+   "name": "학문 일으키기",
+   "why": "서책을 모으고 학교를 세워 인재를 기른다.",
+   "need": {
+    "k": "work"
+   },
+   "work": {
+    "y": 0.9,
+    "n": 24
+   },
+   "keep": {
+    "market": 0.05,
+    "war": 0.01
+   }
+  },
+  {
+   "id": "any_wall",
+   "span": "mid",
+   "kind": "land",
+   "name": "국경에 성 쌓기",
+   "why": "국경을 따라 성벽을 이어 쌓는다.",
+   "need": {
+    "k": "work"
+   },
+   "work": {
+    "y": 1.0,
+    "n": 24
+   },
+   "keep": {
+    "war": 0.03
+   },
+   "gain": {
+    "def": 80
+   }
+  },
+  {
+   "id": "any_land",
+   "span": "mid",
+   "kind": "land",
+   "name": "땅 넓히기",
+   "why": "성 셋을 더 얻어 나라의 터를 넓힌다.",
+   "need": {
+    "k": "cities",
+    "add": 3
+   },
+   "win": {
+    "loy": 6
+   },
+   "keep": {
+    "recruit": 0.08
+   },
+   "aim": "near"
+  },
+  {
+   "id": "any_rich",
+   "span": "long",
+   "kind": "in",
+   "name": "백성이 넉넉한 나라",
+   "why": "들판과 장터가 함께 커진 나라를 물려준다.",
+   "need": {
+    "k": "dev",
+    "x": 1.4
+   },
+   "win": {
+    "loy": 10
+   },
+   "keep": {
+    "loy": 1,
+    "harvest": 0.05,
+    "market": 0.05
+   }
+  },
+  {
+   "id": "any_learn",
+   "span": "long",
+   "kind": "art",
+   "name": "솜씨가 앞선 나라",
+   "why": "새 기술을 넷 더 익혀 이웃이 배우러 오게 한다.",
+   "need": {
+    "k": "techs",
+    "add": 4
+   },
+   "win": {
+    "loy": 6
+   },
+   "keep": {
+    "market": 0.08,
+    "trade": 0.1
+   }
+  },
+  {
+   "id": "any_great",
+   "span": "long",
+   "kind": "land",
+   "name": "큰 나라의 꿈",
+   "why": "성의 수를 절반 더 늘린다.",
+   "need": {
+    "k": "cities",
+    "x": 1.5
+   },
+   "win": {
+    "loy": 8
+   },
+   "keep": {
+    "war": 0.04
+   },
+   "aim": "near"
+  },
+  {
+   "id": "gog_han",
+   "span": "short",
+   "kind": "land",
+   "name": "남쪽 문 지키기",
+   "why": "551년 백제와 신라가 함께 한강 유역으로 쳐들어왔다.",
+   "need": {
+    "k": "hold",
+    "ids": [
+     "hanseong",
+     "gugwon"
+    ]
+   },
+   "f": [
+    "goguryeo"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    556
+   ],
+   "hist": 551,
+   "win": {
+    "loy": 5,
+    "gold_y": 0.3
+   }
+  },
+  {
+   "id": "gog_jangan",
+   "span": "mid",
+   "kind": "in",
+   "name": "장안성 쌓기",
+   "why": "586년 고구려는 새로 쌓은 평양의 장안성으로 도읍을 옮겼다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "goguryeo"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    552,
+    640
+   ],
+   "hist": 577,
+   "work": {
+    "y": 1.2,
+    "n": 36
+   },
+   "keep": {
+    "war": 0.03,
+    "market": 0.05
+   },
+   "gain": {
+    "def": 150,
+    "at": "pyeongyang"
+   }
+  },
+  {
+   "id": "gog_three",
+   "span": "long",
+   "kind": "land",
+   "name": "세 나라를 아우르기",
+   "why": "고구려는 백제, 신라와 한반도의 주인 자리를 다투었다.",
+   "need": {
+    "k": "gone",
+    "fs": [
+     "baekje",
+     "silla",
+     "gaya"
+    ]
+   },
+   "f": [
+    "goguryeo"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    700
+   ],
+   "win": {
+    "loy": 10
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": [
+    "silla",
+    "baekje"
+   ]
+  },
+  {
+   "id": "bae_han",
+   "span": "short",
+   "kind": "land",
+   "name": "한강 하류 되찾기",
+   "why": "551년 백제는 옛 도읍이 있던 한강 하류를 되찾았으나 두 해 뒤 신라에 빼앗겼다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "hanseong"
+    ]
+   },
+   "f": [
+    "baekje"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    600
+   ],
+   "hist": 551,
+   "win": {
+    "loy": 8
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "bae_mireuk",
+   "span": "mid",
+   "kind": "art",
+   "name": "미륵사 세우기",
+   "why": "익산 미륵사의 석탑은 639년에 세워졌다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "baekje"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    600,
+    690
+   ],
+   "hist": 635,
+   "work": {
+    "y": 1.2,
+    "n": 16
+   },
+   "keep": {
+    "loy": 1,
+    "market": 0.05
+   },
+   "site": "mireuksa",
+   "site_year": 639
+  },
+  {
+   "id": "bae_silla",
+   "span": "long",
+   "kind": "land",
+   "name": "신라를 꺾고 옛 땅 되찾기",
+   "why": "성왕이 관산성에서 죽은 뒤 백제와 신라는 백 년 넘게 싸웠다.",
+   "need": {
+    "k": "gone",
+    "fs": [
+     "silla"
+    ]
+   },
+   "f": [
+    "baekje"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    700
+   ],
+   "win": {
+    "loy": 10
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": [
+    "silla"
+   ]
+  },
+  {
+   "id": "sil_han",
+   "span": "short",
+   "kind": "land",
+   "name": "한강 하류 차지하기",
+   "why": "신라는 553년에 한강 하류를 차지했다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "hanseong"
+    ]
+   },
+   "f": [
+    "silla"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    600
+   ],
+   "hist": 552,
+   "win": {
+    "gold_y": 0.4
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "sil_gaya",
+   "span": "short",
+   "kind": "land",
+   "name": "가야 병합하기",
+   "why": "562년 이사부와 사다함이 대가야를 무너뜨렸다.",
+   "need": {
+    "k": "gone",
+    "fs": [
+     "gaya"
+    ]
+   },
+   "f": [
+    "silla"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    640
+   ],
+   "hist": 561,
+   "win": {
+    "loy": 4,
+    "gold_y": 0.3
+   },
+   "aim": [
+    "gaya"
+   ]
+  },
+  {
+   "id": "sil_star",
+   "span": "mid",
+   "kind": "art",
+   "name": "첨성대 쌓기",
+   "why": "첨성대는 선덕여왕 때 세웠다고 전한다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "silla"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    632,
+    690
+   ],
+   "hist": 638,
+   "work": {
+    "y": 0.4,
+    "n": 8
+   },
+   "keep": {
+    "harvest": 0.04
+   },
+   "site": "cheomseongdae",
+   "site_year": 640
+  },
+  {
+   "id": "sil_pagoda",
+   "span": "mid",
+   "kind": "art",
+   "name": "황룡사 구층목탑 세우기",
+   "why": "자장의 권유로 백제의 장인 아비지를 불러 645년에 완성했다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "silla"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    636,
+    700
+   ],
+   "hist": 643,
+   "work": {
+    "y": 1.4,
+    "n": 10
+   },
+   "keep": {
+    "loy": 1,
+    "market": 0.05
+   },
+   "site": "hwangnyongsa",
+   "site_year": 645
+  },
+  {
+   "id": "sil_three",
+   "span": "long",
+   "kind": "land",
+   "name": "삼한을 하나로",
+   "why": "신라는 660년과 668년에 백제와 고구려가 무너지는 것을 보았다.",
+   "need": {
+    "k": "gone",
+    "fs": [
+     "baekje",
+     "goguryeo",
+     "gaya"
+    ]
+   },
+   "f": [
+    "silla"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    700
+   ],
+   "win": {
+    "loy": 10
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": [
+    "baekje",
+    "goguryeo"
+   ]
+  },
+  {
+   "id": "gay_friend",
+   "span": "short",
+   "kind": "art",
+   "name": "이웃과 맹약 맺기",
+   "why": "가야는 백제, 신라, 왜 사이에서 살길을 찾았다.",
+   "need": {
+    "k": "friends",
+    "add": 1
+   },
+   "f": [
+    "gaya"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    600
+   ],
+   "hist": 551,
+   "win": {
+    "gold_y": 0.4,
+    "loy": 4
+   }
+  },
+  {
+   "id": "gay_iron",
+   "span": "mid",
+   "kind": "art",
+   "name": "뱃길로 쇠와 토기 팔기",
+   "why": "고령의 토기와 가야의 마구가 바다 건너 왜에서도 나온다.",
+   "need": {
+    "k": "comm",
+    "x": 1.3
+   },
+   "f": [
+    "gaya"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    700
+   ],
+   "hist": 551,
+   "win": {
+    "gold_y": 0.5
+   },
+   "keep": {
+    "trade": 0.2,
+    "market": 0.05
+   }
+  },
+  {
+   "id": "gay_one",
+   "span": "long",
+   "kind": "land",
+   "name": "여러 가야를 한 나라로",
+   "why": "대가야는 가야의 여러 나라를 이끌었지만 하나로 묶지는 못했다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "daegaya",
+     "ara",
+     "sogaya",
+     "geumgwan"
+    ]
+   },
+   "f": [
+    "gaya"
+   ],
+   "era": "four_kingdoms",
+   "years": [
+    551,
+    700
+   ],
+   "hist": 551,
+   "win": {
+    "loy": 10
+   },
+   "keep": {
+    "war": 0.05,
+    "loy": 1
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "ns_bulguksa",
+   "span": "mid",
+   "kind": "art",
+   "name": "불국사와 석불사 세우기",
+   "why": "삼국유사는 751년 재상 김대성이 짓기 시작했고, 774년 그가 죽은 뒤 나라에서 마쳤다고 전한다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "silla"
+   ],
+   "era": "north_south",
+   "years": [
+    742,
+    850
+   ],
+   "hist": 751,
+   "work": {
+    "y": 1.4,
+    "n": 40,
+    "book_n": 92
+   },
+   "keep": {
+    "loy": 1,
+    "market": 0.05
+   },
+   "site": "bulguksa",
+   "site_year": 774
+  },
+  {
+   "id": "ns_yodong",
+   "span": "long",
+   "kind": "land",
+   "name": "요동을 우리 땅으로",
+   "why": "발해는 고구려의 옛 땅을 이었다고 스스로 밝혔다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "yodong",
+     "sinseong"
+    ]
+   },
+   "f": [
+    "balhae"
+   ],
+   "era": "north_south",
+   "years": [
+    698,
+    900
+   ],
+   "win": {
+    "loy": 8
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "gor_wall",
+   "span": "mid",
+   "kind": "land",
+   "name": "천리장성 쌓기",
+   "why": "1033년 유소가 압록강 어귀에서 쌓기 시작해 1044년에 동해 바닷가까지 이었다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "goryeo"
+   ],
+   "era": "goryeo",
+   "years": [
+    1019,
+    1120
+   ],
+   "hist": 1033,
+   "work": {
+    "y": 1.5,
+    "n": 32,
+    "book_n": 44
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "gain": {
+    "def": 80
+   }
+  },
+  {
+   "id": "gor_canon",
+   "span": "mid",
+   "kind": "art",
+   "name": "대장경 새기기",
+   "why": "몽골이 쳐들어온 동안 부처의 힘을 빌려 물리치려는 마음으로 1236년부터 1251년까지 8만 장이 넘는 나무판에 새겼다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "goryeo"
+   ],
+   "era": "goryeo",
+   "years": [
+    1232,
+    1290
+   ],
+   "hist": 1236,
+   "work": {
+    "y": 1.2,
+    "n": 40,
+    "book_n": 62
+   },
+   "keep": {
+    "loy": 2
+   }
+  },
+  {
+   "id": "gor_north",
+   "span": "long",
+   "kind": "land",
+   "name": "고구려 옛 땅 되찾기",
+   "why": "고려는 이름부터 고구려를 이었다고 내세웠다. 공민왕 때 요동성을 한때 차지했다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "yodong",
+     "sinseong"
+    ]
+   },
+   "f": [
+    "goryeo"
+   ],
+   "era": "goryeo",
+   "years": [
+    936,
+    1392
+   ],
+   "win": {
+    "loy": 10
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "jos_sky",
+   "span": "mid",
+   "kind": "art",
+   "name": "하늘을 재는 기구 만들기",
+   "why": "세종 때 간의와 혼천의, 물시계를 만들었다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1420,
+    1500
+   ],
+   "hist": 1432,
+   "work": {
+    "y": 0.5,
+    "n": 24
+   },
+   "keep": {
+    "harvest": 0.05
+   },
+   "mul": {
+    "drought": 0.9,
+    "flood": 0.9
+   }
+  },
+  {
+   "id": "jos_north",
+   "span": "short",
+   "kind": "land",
+   "name": "4군 6진",
+   "why": "세종 때 최윤덕과 김종서가 압록강과 두만강까지 나아갔다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "gangye",
+     "hoeryeong"
+    ]
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1392,
+    1500
+   ],
+   "win": {
+    "loy": 4,
+    "gold_y": 0.2
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "jos_yodong",
+   "span": "long",
+   "kind": "land",
+   "name": "요동 정벌",
+   "why": "태조 때 정도전은 군사를 기르며 요동을 치려는 뜻을 품었다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "yodong",
+     "sinseong"
+    ]
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1392,
+    1430
+   ],
+   "win": {
+    "loy": 8
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "jos_medicine",
+   "span": "mid",
+   "kind": "art",
+   "name": "동의보감 펴내기",
+   "why": "1596년에 시작해 허준이 1610년에 마치고 1613년에 펴냈다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1590,
+    1680
+   ],
+   "hist": 1596,
+   "work": {
+    "y": 0.4,
+    "n": 40,
+    "book_n": 56
+   },
+   "keep": {
+    "loy": 1
+   },
+   "mul": {
+    "plague": 0.8
+   }
+  },
+  {
+   "id": "jos_namhan",
+   "span": "mid",
+   "kind": "land",
+   "name": "남한산성 쌓기",
+   "why": "인조 때 도읍 남쪽의 산성을 크게 고쳐 쌓았다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1600,
+    1720
+   ],
+   "hist": 1624,
+   "work": {
+    "y": 0.8,
+    "n": 8
+   },
+   "keep": {
+    "war": 0.03
+   },
+   "site": "namhansan",
+   "site_year": 1626,
+   "gain": {
+    "def": 150,
+    "at": "hanseong"
+   }
+  },
+  {
+   "id": "jos_daedong",
+   "span": "long",
+   "kind": "in",
+   "name": "대동법 넓히기",
+   "why": "1608년 경기에서 시작해 1677년 경상도까지 넓어졌다. 특산물 대신 쌀을 거두었다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1600,
+    1750
+   ],
+   "hist": 1608,
+   "work": {
+    "y": 1.5,
+    "n": 120,
+    "book_n": 276
+   },
+   "keep": {
+    "loy": 1,
+    "market": 0.1
+   }
+  },
+  {
+   "id": "jos_north2",
+   "span": "long",
+   "kind": "land",
+   "name": "북벌",
+   "why": "효종은 병자호란의 치욕을 갚으려 군사를 길렀지만 이루지 못했다.",
+   "need": {
+    "k": "own",
+    "ids": [
+     "sinseong",
+     "yodong"
+    ]
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1637,
+    1720
+   ],
+   "win": {
+    "loy": 12
+   },
+   "keep": {
+    "war": 0.05
+   },
+   "aim": "ids"
+  },
+  {
+   "id": "jos_hwaseong",
+   "span": "mid",
+   "kind": "art",
+   "name": "수원 화성 쌓기",
+   "why": "정조가 1794년에 시작해 1796년에 마쳤다.",
+   "need": {
+    "k": "work"
+   },
+   "f": [
+    "joseon"
+   ],
+   "era": "joseon",
+   "years": [
+    1776,
+    1850
+   ],
+   "hist": 1794,
+   "work": {
+    "y": 1.0,
+    "n": 10
+   },
+   "keep": {
+    "market": 0.06,
+    "war": 0.02
+   },
+   "site": "hwaseong",
+   "site_year": 1796,
+   "gain": {
+    "def": 200,
+    "at": "suwon"
+   }
+  },
+  {
+   "id": "survive",
+   "span": "short",
+   "kind": "land",
+   "name": "위기 넘기기",
+   "why": "하던 일을 접고 나라를 지키는 데 온 힘을 모은다.",
+   "need": {
+    "k": "survive"
+   },
+   "only": "crisis",
+   "win": {
+    "loy": 6,
+    "gold_y": 0.2
+   }
+  }
+ ]
+}

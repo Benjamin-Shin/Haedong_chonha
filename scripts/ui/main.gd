@@ -1159,6 +1159,7 @@ func _refresh_side() -> void:
 			_side_header(Game.player, Game.fname(Game.player), "군주 %s" % Game.ruler_name(Game.player) + (" · " + royal if royal != "" else ""), _royal_tip())
 			side_box.add_child(_party_button())
 			side_box.add_child(_talent_button(Game.player))
+			_goal_rows()
 		if Game.commands_nation():
 			_travel_rows("길을 가는 관리", Travel.travellers(Game, Game.player), side_box)
 		var hit: Array = Woes.of(Game, Game.player)
@@ -1889,6 +1890,7 @@ func _hero_panel() -> void:
 		"녹봉: %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [
 			("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 		+ "\n\n" + "벼슬은 조건이 차면 오릅니다. 명성은 출사와 가문 위세에 보탬이 됩니다. 영향력은 조정에서의 힘이고, 충성이 낮으면 의심을 삽니다."))
+	_goal_rows()
 	if Affairs.on(Game):
 		_affair_rows()
 	if Travel.on(g) and not Game.commands_nation():
@@ -3132,6 +3134,7 @@ func _after_events() -> void:
 	await _show_woes()
 	await _show_mends()
 	await _show_whim()
+	await _show_goals()
 	await _show_envoy()
 	await _show_prowl()
 	await _show_crowns()
@@ -3292,6 +3295,66 @@ func _show_whim() -> void:
 	if msg != "":
 		await _message("왕의 고집", msg)
 	_refresh()
+
+
+## 나라의 목표: 세운 것마다 한 줄. 빈 자리가 있으면 정하는 단추를 둔다.
+func _goal_rows() -> void:
+	if not Game.facs.has(Game.player) or not Game.facs[Game.player]["alive"]:
+		return
+	var now: Dictionary = Game.goals["now"]
+	var free: Array = Goals.SPANS.filter(func(s): return not now.has(s) and not Goals.offers(Game, s).is_empty()) if Game.commands_nation() else []
+	if now.is_empty() and free.is_empty():
+		return
+	side_box.add_child(_section("나라의 목표", "단기는 2년, 중기는 10년, 장기는 40년 안에 이룹니다. 공사는 계절마다 나라 창고의 금을 쓰고 봄마다 민심을 1씩 깎습니다." + ("" if Game.commands_nation() else "\n왕이 정합니다. 정무 보좌나 출전·순찰로 거들수록 공사가 빨라지고, 네 번 이상 거들면 이룰 때 공적을 얻습니다.")))
+	for s in Goals.SPANS:
+		if now.has(s):
+			var l := _noted(_hint(Goals.line(Game, s)), Goals.tip(Game, s))
+			side_box.add_child(l)
+			spots["goal:" + s] = l
+	for s in free:
+		var b = Button.new()
+		b.text = "%s 목표를 정한다" % Goals.data()["spans"][s]["name"]
+		b.disabled = busy
+		b.add_theme_font_size_override("font_size", 13)
+		b.pressed.connect(func(): await _pick_goal(s))
+		side_box.add_child(b)
+
+
+## 나라의 목표를 고르는 창
+func _pick_goal(span: String) -> void:
+	var sp: Dictionary = Goals.data()["spans"][span]
+	var ds: Array = Goals.offers(Game, span)
+	var opts: Array = ds.map(func(d): return "\n".join([d["name"], d["why"], Goals.ask_text(Game, d), Goals.reward(Game, d)]))
+	var i: int = await _choose("나라의 %s 목표" % sp["name"], "%d년 안에 이룰 일을 하나 고르십시오. 고르면 이루거나 기한이 지날 때까지 바꿀 수 없습니다." % int(sp["years"]), opts + ["다음에 정한다"])
+	if i >= 0 and i < ds.size():
+		Goals.take(Game, ds[i]["id"])
+	else:
+		Goals.later(Game, span)
+	_refresh()
+
+
+## 이루거나 놓친 목표를 알리고, 급한 일이 닥쳤으면 하던 목표를 어떻게 할지 묻고, 빈 자리가 있으면 하나를 고르게 한다.
+func _show_goals() -> void:
+	var G: Dictionary = Game.goals
+	while not G["news"].is_empty() and not Game.over:
+		var n: Array = G["news"].pop_front()
+		Sfx.play("story")
+		await _message(n[0], n[1])
+	if Game.over or not Game.commands_nation():
+		return
+	if not G["ask"].is_empty() and G["now"].has("mid"):
+		var opts: Array = Goals.options(Game)
+		var text := "%s\n\n%s\n%s" % [G["ask"]["why"], "하던 일을 어떻게 하시겠습니까?", Goals.line(Game, "mid")]
+		Sfx.play("fork")
+		var i := -1
+		while i < 0:
+			i = await _choose("급한 일과 나라의 목표", text, opts.map(func(o): return o[1]))
+		await _message("나라의 목표", Goals.answer(Game, opts[i][0]))
+		_refresh()
+		return
+	var span: String = Goals.empty_span(Game)
+	if span != "":
+		await _pick_goal(span)
 
 
 func _show_stories() -> void:

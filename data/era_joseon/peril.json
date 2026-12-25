@@ -21,6 +21,11 @@
    "grave": true,
    "text": "새 왕이 섰고, 앞 왕의 뜻을 받들던 신하들을 가려내고 있다."
   },
+  "goal": {
+   "heat": 0,
+   "grave": false,
+   "text": "왕이 벌이던 나랏일이 엎어졌고, 앞장섰던 신하들에게 책임을 물으라는 말이 나왔다."
+  },
   "event": {
    "heat": 15,
    "grave": true,
@@ -157,6 +162,7 @@
    "by": "사헌부와 사간원",
    "peril": "omen",
    "cause": [
+    "goal",
     "impeach"
    ],
    "text": "대간이 지난 몇 해 동안 내가 한 일을 하나하나 적고 있다고 한다. {who}의 집에 그 사람들이 드나드는 것을 본 이도 있다.",
@@ -217,6 +223,7 @@
    "by": "도읍의 소문",
    "peril": "omen",
    "cause": [
+    "goal",
     "impeach",
     "guilt",
     "newking",
@@ -398,6 +405,7 @@
    "by": "사헌부의 부름",
    "peril": "trial",
    "cause": [
+    "goal",
     "impeach"
    ],
    "text": "대간이 줄지어 앉아 적은 것을 읽는다. 답은 한 번뿐이고, 답이 끝나면 왕이 벌을 정한다.",

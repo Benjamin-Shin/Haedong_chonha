@@ -119,6 +119,9 @@ static func build(game, kind: String) -> Dictionary:
 			if n > top[0]:
 				top = [n, int(e["y"])]
 		facts.append(["가장 넓었던 때", "%d년 · 성 %d곳" % [top[1], top[0]]])
+	var kept: Array = Goals.kept(game)
+	if not kept.is_empty():
+		facts.append(["이룬 나라의 목표", ", ".join(kept)])
 	_count(chron, facts)
 	if whole:
 		_leaders(facts, "이야기를 이끈 사람" if clan else "나라를 이끈 사람", _heads(game.trail))

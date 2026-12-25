@@ -64,6 +64,8 @@ func _ok() -> void:
 
 func _to(y: int) -> void:
 	G.t = (y - G.start_year) * 4
+	for x in ["short", "mid", "long"]:
+		load("res://scripts/core/goals.gd").later(G, x)   # 나라의 목표를 묻는 창이 뜨지 않게
 
 
 func _data() -> void:

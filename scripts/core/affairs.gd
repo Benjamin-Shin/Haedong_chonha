@@ -288,6 +288,8 @@ static func _ready(game) -> Array:
 			card["mate"] = mate
 			if mate == "":
 				continue
+		if d.has("goal") and not Goals.building(game):
+			continue
 		if d.has("near") and wait_left(game) > NEAR:
 			continue
 		if cast.has(d["from"]) and card["who"] == "" or d.has("other") and card["other"] == "":
@@ -408,6 +410,7 @@ static func _part(game, card: Dictionary, k: String, v: int) -> String:
 		"heat": return "혐의 %+d" % v
 		"term": return "귀양살이 %+d계절" % v
 		"clean": return "억울함 풀기 %+d" % v
+		"goal": return "나라의 공사 %+d%%" % v
 	return ""
 
 ## 얻고 잃는 것을 한 줄로. sign이 1이면 얻는 것만, -1이면 잃는 것만
@@ -542,6 +545,7 @@ static func _apply(game, card: Dictionary, fx: Dictionary) -> String:
 			"wed": told += "\n" + Houses.join(game, card["mate"], card["house"])
 			"rise": game.people[card["who"]]["merit"] += v
 			"heat", "term", "clean": Peril.apply(game, k, v)
+			"goal": Goals.hand(game, v)
 			"off":
 				g["off"] = maxi(1, g["off"] + v)
 				g["merit"] /= 2

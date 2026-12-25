@@ -6,7 +6,7 @@ var G
 var D
 var A    # Affairs. autoload를 쓰는 스크립트라 실행한 뒤에 부른다
 var Co   # Court
-const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "army", "scale", "off", "rung", "big", "house", "wed", "rise"]
+const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "army", "scale", "off", "rung", "big", "house", "wed", "rise", "goal"]
 
 func _initialize() -> void:
 	_run.call_deferred()

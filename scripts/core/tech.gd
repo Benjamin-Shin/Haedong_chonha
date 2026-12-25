@@ -112,7 +112,7 @@ static func k(game, f: String, key: String, cid: String = "") -> float:
 	for x in _by_fx.get(key, []):
 		if _on(game, x, f, cid):
 			s += float(x["fx"][key])
-	return s
+	return s + Goals.k(game, f, key)
 
 
 ## 곱하는 효과(재해의 피해, 풍랑)의 곱
@@ -122,7 +122,7 @@ static func mul(game, f: String, key: String, cid: String = "") -> float:
 	for x in _by_fx.get(key, []):
 		if _on(game, x, f, cid):
 			m *= float(x["fx"][key])
-	return m
+	return m * Goals.mul(game, f, key)
 
 
 static func war(game, f: String) -> float:

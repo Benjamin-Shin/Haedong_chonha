@@ -27,6 +27,7 @@ var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
 var intel: Dictionary = {}       # 첩보로 알아낸 남의 성 (spy.gd)
 var prowl: Dictionary = Prowl.fresh()   # 우리 성에 숨어든 첩자 (prowl.gd)
 var tech: Dictionary = Tech.fresh()     # 기술 (tech.gd)
+var goals: Dictionary = Goals.fresh()   # 나라의 목표 (goals.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
 var peril: Dictionary = Peril.fresh()       # 벼슬길의 위기와 귀양, 가문의 억울함 (peril.gd)
 var affairs: Dictionary = Affairs.fresh()   # 찾아오는 일과 저울, 큰일, 벼슬에 머문 햇수 (affairs.gd)
@@ -82,6 +83,7 @@ func new_game(faction_id: String, era: String = "", play_mode: String = "nation"
 	player = faction_id
 	_populate()
 	Tech.settle(self)
+	Goals.settle(self)
 	_begin()
 
 
@@ -123,6 +125,7 @@ func _reset() -> void:
 	intel = {}
 	prowl = Prowl.fresh()
 	tech = Tech.fresh()
+	goals = Goals.fresh()
 
 
 ## 판을 접는다. 시작 화면에서는 시대를 바꿔 고를 때마다 GameData가 달라지므로, 끝난 판이 남아 있으면 지도가 없는 성과 세력을 찾다 멈춘다.
@@ -205,6 +208,8 @@ func set_rel(a: String, b: String, v: float) -> void:
 ## 시대 규칙의 오랜 평화 (era.json rules.peace): 그 기간에는 컴퓨터 세력끼리, 또 컴퓨터가 먼저 상대를 치지 않는다.
 ## 어느 한쪽이 먼저 공격하면 그 평화는 깨진다.
 func at_peace(a: String, b: String) -> bool:
+	if Goals.aims_at(self, a, b) or Goals.aims_at(self, b, a):   # 땅을 노리는 동안만. 뜻을 접으면 평화가 돌아온다
+		return false
 	# 다물을 내건 나라(a)는 옛 땅을 쥔 상대(b)와의 오랜 평화를 먼저 깬다. 상대가 먼저 쳐들어오지는 않는다.
 	if dammul_on(a) and b in GameData.rule("dammul").get("break_peace_with", []):
 		return false
@@ -1298,6 +1303,7 @@ func hero_act(id: String) -> String:
 			msg = "연회를 열어 신하들을 위로했다."
 		"duty":
 			var got: Array = Affairs.duty(self)
+			Goals.hand(self)
 			var calm := 0
 			if not c.is_empty():
 				calm = mini(100, c["loy"] + got[1]) - int(c["loy"])
@@ -1617,6 +1623,8 @@ func start_clan(clan: String, hero_id: String) -> void:
 	elif cities.has(people[hero]["c"]):
 		player = cities[people[hero]["c"]]["f"]
 	Tech.settle(self)
+	goals = Goals.fresh()
+	Goals.settle(self)
 	Party.setup(self)
 	Houses.setup(self)
 	affairs = Affairs.fresh()
@@ -2000,6 +2008,7 @@ func end_turn() -> void:
 	Prowl.season(self)
 	Trade.season(self)
 	Tech.season(self)
+	Goals.season(self)
 	if season() == 0:
 		_yearly()
 		_checkpoints()
@@ -2665,6 +2674,8 @@ func _run_forced_events() -> void:
 			if ev["type"] == "annex" and ev.has("script"):
 				story(ev["script"] + "_none")
 			continue
+		if ev.has("goal") and not Goals.tells(self, ev["goal"]):
+			continue
 		match ev["type"]:
 			"rename_faction":
 				var f: String = ev["faction"]
@@ -3013,7 +3024,7 @@ func advance_era() -> bool:
 	if not can_advance():
 		return false
 	var prev = {"era": GameData.era["name"], "year": year(), "facs": facs.duplicate(true), "cities": cities.duplicate(true),
-		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "dip": dip.duplicate(true), "trade": trade.duplicate(true), "tech": tech.duplicate(true), "t": t, "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
+		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "dip": dip.duplicate(true), "trade": trade.duplicate(true), "tech": tech.duplicate(true), "goals": goals.duplicate(true), "t": t, "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = _kept_clans()
@@ -3228,6 +3239,7 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 	Pacts.carry(self, prev["dip"], prev["t"], now_id)
 	Trade.carry(self, prev["trade"], now_id)
 	Tech.carry(self, prev["tech"])
+	Goals.carry(self, prev["goals"])
 	for f in facs:
 		if facs[f]["alive"]:
 			capital(f)
@@ -3662,7 +3674,7 @@ func save_game(left := false) -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "houses": houses, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "affairs": affairs, "peril": peril, "trial": trial, "vows": vows, "left": left}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "goals": goals, "affairs": affairs, "peril": peril, "trial": trial, "vows": vows, "left": left}
 	var f = FileAccess.open(save_path(), FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3715,6 +3727,7 @@ func load_game(from: String = SAVE_PATH) -> bool:
 	tech = Tech.fresh().merged(data.get("tech", {}), true)   # 옛 저장이면 비어 있다. 아래에서 채운다
 	affairs = Affairs.load_state(data.get("affairs", {}))
 	peril = Peril.load_state(data.get("peril", {}))
+	goals = Goals.load_state(data.get("goals", {}))
 	trial = data.get("trial", {}); vows = data.get("vows", {})
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
@@ -3727,6 +3740,8 @@ func load_game(from: String = SAVE_PATH) -> bool:
 	_fix_ints()
 	if tech["f"] == "":
 		Tech.settle(self)
+	if goals["f"] == "":
+		Goals.settle(self)
 	pending_choices.clear(); reports.clear(); dip_used = data.get("dip_used", false)
 	Posting.seen(self)
 	Crown.seen(self)
