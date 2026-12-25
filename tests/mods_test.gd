@@ -99,7 +99,7 @@ func _checker() -> void:
 	var woe := {"type": "calamity", "faction": "joseon", "cities": ["hanseong"], "loyalty": -5, "at": "hanseong"}
 	_refused(_ev({"effects": [woe.merged({"woe": {"k": "comet"}})]}), "가운데", "모르는 재해")
 	_refused(_ev({"effects": [woe.merged({"woe": {"k": "flood", "boo": 1}})]}), "모르는 칸", "재해의 모르는 칸")
-	_check(_pack("test_a", _ev({"effects": [woe.merged({"woe": {"k": "flood", "hurt": true}})]})).ok(), "자연재해로 이어지는 재난")
+	_check(_pack(_ev({"effects": [woe.merged({"woe": {"k": "flood", "hurt": true}})]})).ok(), "자연재해로 이어지는 재난")
 	_refused(_ev({"effects": [{"type": "boom"}, 3]}), "모르는 효과", "모르는 효과")
 	_refused(_ev({"year": 1200}), "때가 아닙니다", "다른 시대의 해")
 	_refused(_ev({"id": "sejong_1418"}), "시작해야", "게임의 번호")
