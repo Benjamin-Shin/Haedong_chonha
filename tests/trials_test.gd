@@ -405,8 +405,9 @@ func _run() -> void:
 		await _medals()
 		await _saves()
 		await _vows()
-	main.map_view.visible = true
 	if a.is_empty() or a[0] == "ui":
+		G.close()
+		main.map_view.visible = true
 		await _screens()
 	for p in keep:
 		if keep[p] != null:
