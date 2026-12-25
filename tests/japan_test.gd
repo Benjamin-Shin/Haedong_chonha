@@ -63,6 +63,13 @@ func _new_people() -> void:
 		_check(G.facs[f]["ruler"] == rulers[f], "새 인물이 군주를 바꾼다: " + f)
 
 
+## 에도 막부의 쇼군이 역사의 차례대로 잇는다
+func _shoguns() -> void:
+	var line: Array = D.people.filter(func(p): return p["clan"] == "tokugawa" and p["royal"] and p["appear"] > 1600)
+	line.sort_custom(func(a, b): return a["appear"] < b["appear"])
+	_check(line.map(func(p): return p["name"].split(" ")[1]) == ["이에미쓰", "이에쓰나", "쓰나요시", "이에노부", "이에쓰구", "요시무네", "이에시게", "이에하루", "이에나리", "이에요시", "이에사다", "이에모치", "요시노부"], "쇼군의 차례가 다르다")
+
+
 func _rules() -> void:
 	for e in [["north_south", "silla", 20], ["goryeo", "goryeo", 22], ["joseon", "joseon", 24], ["modern", "joseon", 18]]:
 		G.new_game(e[1], e[0])
@@ -95,6 +102,8 @@ func _rules() -> void:
 		G._add_new_cities()
 		_check(G.cities["tsushima"]["f"] == "wa", "%s: 옛 저장의 대마도가 부산의 주인에게 간다" % e[0])
 	_new_people()
+	G.new_game("joseon", "joseon")
+	_shoguns()
 	# 시대 넘기기: 열도를 모두 차지했으면 새 성도 따라온다
 	G.new_game("silla", "four_kingdoms")
 	for c in G.cities.values():

@@ -544,6 +544,22 @@
    "sources": [],
    "surname": "다테 ",
    "name_style": "jp"
+  },
+  {
+   "id": "shoni",
+   "name": "쇼니씨",
+   "desc": "다자이후를 맡은 규슈의 수호 가문",
+   "sources": [],
+   "surname": "쇼니 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "kikuchi",
+   "name": "기쿠치씨",
+   "desc": "히고의 무사 가문. 규슈의 남조를 떠받쳤다",
+   "sources": [],
+   "surname": "기쿠치 ",
+   "name_style": "jp"
   }
  ]
 }

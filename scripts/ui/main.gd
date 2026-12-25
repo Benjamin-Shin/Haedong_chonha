@@ -1855,6 +1855,8 @@ func _hero_panel() -> void:
 	side_box.add_child(_house_button())
 	if Heirs.on(Game):
 		side_box.add_child(_heir_button())
+	if Princes.live(Game):
+		side_box.add_child(_prince_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	if Pacts.held(Game, g):
@@ -1973,6 +1975,21 @@ func _heir_button() -> Button:
 		await HeirWindow.open(self)
 		_refresh())
 	spots["heirs"] = b
+	return b
+
+
+func _prince_button() -> Button:
+	var b = Button.new()
+	var n := Princes.side(Game)
+	b.text = "왕위 다툼" + (" · 직접 나섬" if n == Game.hero else (" · %s의 편" % Game.people[n]["name"] if Game.people.has(n) else ""))
+	Art.set_icon(b, "party", 26)
+	b.tooltip_text = "왕의 뒤를 두고 왕자들이 다툰다. 한 사람의 편에 서거나, 끝까지 지켜본다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(func():
+		await PrinceWindow.open(self)
+		_refresh())
+	spots["princes"] = b
 	return b
 
 
@@ -3638,6 +3655,9 @@ func _on_caravan() -> void:
 	box.add_child(_text("%s에서 떠나 한 계절에 다녀옵니다. 가진 재산은 금 %d입니다." % [Game.cities[g["c"]]["name"], g["gold"]]))
 	var too = OptionButton.new()
 	for id in to:
+		if id.begins_with(Trade.FAR):
+			too.add_item("%s · 먼 나라에서 온 상인" % Trade.far_def(id.trim_prefix(Trade.FAR))["name"])
+			continue
 		if not Spy.sees(Game, id):
 			too.add_item("%s (%s) · %s" % [Game.cities[id]["name"], Game.fname(Game.cities[id]["f"]), "바닷길" if Trade.by_sea(g["c"], id) else "뭍길"])
 			continue
