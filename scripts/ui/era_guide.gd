@@ -20,7 +20,7 @@ func _init(main: Node) -> void:
 	if not state.has("kind"):
 		state["kind"] = kind()
 		state["t0"] = Game.t
-	var who: String = state["kind"]
+	var who: String = "free" if state["kind"] == "exile" else state["kind"]
 	var affairs := func(x: Dictionary) -> bool: return not x.has("affairs") or x["affairs"] == Affairs.on(Game)
 	steps = steps.filter(func(x): return (not x.has("for") or who in x["for"]) and affairs.call(x))
 	topics = topics.filter(affairs)
@@ -52,7 +52,7 @@ static func kind() -> String:
 	var g: Dictionary = Game.pv(Game.people[Game.hero])
 	match g["st"]:
 		"act": return "officer"
-		"free": return "free"
+		"free": return "exile" if Peril.exiled(Game, g) else "free"
 		"civ": return g["cls"]
 	return ""
 

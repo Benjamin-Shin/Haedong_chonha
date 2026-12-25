@@ -28,6 +28,7 @@ var intel: Dictionary = {}       # 첩보로 알아낸 남의 성 (spy.gd)
 var prowl: Dictionary = Prowl.fresh()   # 우리 성에 숨어든 첩자 (prowl.gd)
 var tech: Dictionary = Tech.fresh()     # 기술 (tech.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
+var peril: Dictionary = Peril.fresh()       # 벼슬길의 위기와 귀양, 가문의 억울함 (peril.gd)
 var affairs: Dictionary = Affairs.fresh()   # 찾아오는 일과 저울, 큰일, 벼슬에 머문 햇수 (affairs.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
@@ -113,6 +114,7 @@ func _reset() -> void:
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 	dip = Pacts.fresh()
 	affairs = Affairs.fresh()
+	peril = Peril.fresh()
 	trade = Trade.fresh()
 	intel = {}
 	prowl = Prowl.fresh()
@@ -1110,7 +1112,7 @@ func role(g: Dictionary) -> String:
 		"wait": return "아직 어림"
 		"captive": return "포로"
 		"civ": return CLASSES.get(g["cls"], "평민")
-		"free": return "재야"
+		"free": return "귀양살이" if Peril.exiled(self, g) else "재야"
 	if facs.has(g["f"]) and facs[g["f"]]["ruler"] == g["id"]:
 		return "왕"
 	var military: bool = Offices.track(g) == "mil"
@@ -1213,8 +1215,9 @@ func hero_actions() -> Array:
 					out.append(["research", "연구를 돌본다", "맡은 %s 연구를 앞당긴다 (공적 +2)" % Tech.def(tech["now"])["name"], here])
 				out.append(["leave", "벼슬을 버린다", "재야로 물러난다", ok])
 		"free":
-			out.append(["serve", "출사 청원", "%s에 벼슬을 청한다" % fname(c.get("f", "")), ok and not c.is_empty() and facs[c["f"]]["alive"]])
-			out.append(["wander", "다른 성으로", "이웃 성으로 옮겨 간다", ok])
+			var freed: bool = not Peril.exiled(self, g)   # 귀양지에서는 떠날 수도 벼슬을 청할 수도 없다
+			out.append(["serve", "출사 청원", "%s에 벼슬을 청한다" % fname(c.get("f", "")), freed and ok and not c.is_empty() and facs[c["f"]]["alive"]])
+			out.append(["wander", "다른 성으로", "이웃 성으로 옮겨 간다", freed and ok])
 			out.append(["teach", "글 가르치기", "고을 아이들을 가르쳐 사례를 받는다 (재산 +, 명성 조금)", ok])
 		"civ":
 			match g["cls"]:
@@ -1429,6 +1432,7 @@ func _usurp(g: Dictionary) -> String:
 			pv(o)["off"] = maxi(1, o["off"] - 1)
 	Party.usurped(self, men.filter(func(o): return o["clan"] != g["clan"]), false)
 	g["party"] = ""
+	Peril.condemn(self, g["id"])
 	kill_gen(g["id"], "역모가 드러나 처형되었다")
 	return "역모가 드러났다. (성공 확률 %d%%)" % roundi(p * 100)
 
@@ -1590,6 +1594,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	Party.setup(self)
 	Houses.setup(self)
 	affairs = Affairs.fresh()
+	peril = Peril.fresh()
 	Affairs.sync(self)
 	Affairs.draw(self, 1)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
@@ -1604,16 +1609,18 @@ func line_head() -> String:
 	if mode == "person" or mode == "clan":
 		if hero != "" and people.has(hero) and people[hero]["st"] in ["act", "free", "civ", "captive"]:
 			return hero
-		var h := _living_descendant(hero)
+		var h := Peril.heir(self) if people.has(hero) and Peril.is_stain(self, hero) else _living_descendant(hero)
 		if h == "" and mode == "clan":
 			var best = -1
 			for g in people.values():
-				if g["clan"] == lead and g["st"] in ["act", "free", "civ"]:
+				if g["clan"] == lead and g["st"] in ["act", "free", "civ"] and not g.get("barred", false):
 					pv(g)
 					var sc: int = g["off"] * 100 + g["fame"] + g["s"][4]
 					if sc > best:
 						best = sc
 						h = g["id"]
+		if h == "" and Peril.unbar(self):
+			return line_head()
 		if h != "":
 			var old: String = people[hero]["name"] if people.has(hero) else ""
 			Bonds.inherit(self, hero, h)
@@ -1633,7 +1640,7 @@ func _living_descendant(pid: String) -> String:
 		var kids: Array = people.values().filter(func(g): return g["father"] == cur)
 		kids.sort_custom(func(a, b): return a["a"] < b["a"])
 		for k in kids:
-			if k["st"] in ["act", "free", "civ"]:
+			if k["st"] in ["act", "free", "civ"] and not k.get("barred", false):
 				return k["id"]
 			queue.append(k["id"])
 	return ""
@@ -1686,7 +1693,7 @@ const STEPPE := ["덕", "륭", "적렬", "사온", "해리", "우지", "철", "�
 ## 자녀는 부모의 세력·고향·왕족 신분을 이어받고, 능력치는 부모를 닮되 절반은 새로 정해진다.
 func _inherit(g: Dictionary) -> void:
 	var plain: bool = g["clan"] == null or str(g["clan"]) == ""   # 가문이 밝혀지지 않은 사람
-	if plain and not Houses.keeps(self, g):
+	if plain and not Houses.keeps(self, g) or Peril.is_stain(self, g["id"]):
 		return
 	for o in people.values():
 		if o["father"] == g["id"] and o["st"] != "dead":
@@ -1991,6 +1998,7 @@ func end_turn() -> void:
 		Court.season(self)
 		Scheme.season(self)
 		Affairs.season(self)
+		follow_line()   # 추국에 답하지 않아 처형되었을 수 있다
 		best_prestige = maxi(best_prestige, prestige(lead))
 		sync_fief()
 	Epilogue.mark(self)
@@ -3627,7 +3635,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "houses": houses, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "affairs": affairs}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "affairs": affairs, "peril": peril}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3679,6 +3687,7 @@ func load_game() -> bool:
 	prowl = Prowl.fresh().merged(data.get("prowl", {}), true)
 	tech = Tech.fresh().merged(data.get("tech", {}), true)   # 옛 저장이면 비어 있다. 아래에서 채운다
 	affairs = Affairs.load_state(data.get("affairs", {}))
+	peril = Peril.load_state(data.get("peril", {}))
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):

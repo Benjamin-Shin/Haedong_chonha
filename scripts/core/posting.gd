@@ -19,7 +19,7 @@ static func _now(game) -> Dictionary:
 	var king: bool = game.hero_is_ruler()
 	var gov: bool = act and not king and not c.is_empty() and c["f"] == g["f"] and game.governor(c["id"]) == g["id"]
 	return {"id": g["id"], "name": g["name"], "act": act, "king": king, "off": int(g["off"]),
-		"post": "군주" if king else (Offices.own_post(game, g) if act else "벼슬 없음"),
+		"post": "군주" if king else (Offices.own_post(game, g) if act else ("귀양살이" if Peril.exiled(game, g) else "벼슬 없음")),
 		"step": int(g["off"]) * 20 + maxi(0, Ladder.at(game, g)),
 		"f": g["f"], "fname": game.fname(g["f"]) if game.facs.has(g["f"]) else "",
 		"c": at, "cname": c.get("name", ""), "gov": c["id"] if gov else "", "gname": c["name"] if gov else ""}
@@ -71,7 +71,7 @@ static func take(game) -> Dictionary:
 		rows.append(["머무는 성", a["cname"], b["cname"]])
 	if gov and not b["king"]:
 		rows.append(["맡은 성", a["gname"] if a["gov"] != "" else "없음", b["gname"] if b["gov"] != "" else "없음"])
-	var text := Offices.josa(" ".join(why)) + "\n"
+	var text := Offices.josa("\n".join(why)) + "\n"
 	for r in rows:
 		text += "\n%s: %s" % [r[0], r[2] if r[1] == r[2] else "%s → [b]%s[/b]" % [r[1], r[2]]]
 	var hint := _hint(game, a, b, gov)

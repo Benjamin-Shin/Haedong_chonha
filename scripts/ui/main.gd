@@ -1760,7 +1760,12 @@ func _affair_rows() -> void:
 		var gl := _hint(Josa.fix("%s(으)로 오르려면\n%s" % [Affairs.goal_name(Game), goal]))
 		gl.add_theme_color_override("font_color", GOLD)
 		side_box.add_child(_noted(gl, "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"))
-	if not Affairs.eligible(Game):
+	var peril := Peril.status(Game)
+	if peril != "":
+		var pl := _hint(peril)
+		pl.add_theme_color_override("font_color", Color("f0a48f"))
+		side_box.add_child(_noted(pl, "혐의가 %d 아래면 무사하고, %d부터 강등, %d부터 낙향, %d부터 귀양입니다. 처형은 무거운 죄에서 조짐과 추국을 모두 외면했거나 목숨을 건 답을 골랐을 때만 일어납니다." % [Peril.LINES[0], Peril.LINES[0], Peril.LINES[2], Peril.LINES[3]]))
+	if not Affairs.eligible(Game) and not Peril.exiled(Game, Game.people[Game.hero]):
 		return
 	var sl := _hint(Affairs.scale_text(Game))
 	side_box.add_child(_noted(sl, "왕의 뜻으로 많이 기울면 승진이 한 해 빨라지지만 탄핵을 받기 쉽다. 공론으로 많이 기울면 명성을 절반 더 얻지만 왕의 노여움을 산다"))
@@ -1804,9 +1809,14 @@ func _on_affair(card: Dictionary) -> void:
 	if i < 0 or i >= ok.size():
 		return
 	var res := Affairs.answer(Game, card, ok[i])
+	Game.follow_line()   # 추국의 답으로 목숨을 잃었을 수 있다
 	_refresh()
 	if res != "":
 		await _message(name_l, res)
+	if Peril.pack().size() > 0 and await _show_posting():
+		_refresh()
+	if Game.over:
+		await _after_events()
 
 
 func _hero_panel() -> void:
