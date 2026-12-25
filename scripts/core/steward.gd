@@ -11,14 +11,14 @@ const MIN_POP := 20000                             # 인구가 이보다 적은 
 ## 방침: 이름, 설명, 일마다의 무게 (0이면 하지 않는다)
 const PLANS := {
 	"auto": {"name": "알아서", "desc": "성의 형편과 성주의 재주에 따라 고루 돌본다",
-		"w": {"agri": 1.0, "comm": 1.0, "relief": 1.0, "def": 1.0, "train": 1.0, "recruit": 1.0}},
+		"w": {"agri": 1.0, "comm": 1.0, "relief": 1.0, "def": 1.0, "train": 1.0, "recruit": 1.0, "works": 1.0}},
 	"growth": {"name": "성장", "desc": "농업과 상업, 민심을 먼저 돌본다. 병사는 뽑지 않는다",
-		"w": {"agri": 1.8, "comm": 1.8, "relief": 1.2, "def": 0.4, "train": 0.4, "recruit": 0.0}},
+		"w": {"agri": 1.8, "comm": 1.8, "relief": 1.2, "def": 0.4, "train": 0.4, "recruit": 0.0, "works": 1.0}},
 	"defence": {"name": "방어", "desc": "성벽과 훈련, 징병을 먼저 돌본다",
-		"w": {"agri": 0.5, "comm": 0.5, "relief": 1.0, "def": 1.8, "train": 1.5, "recruit": 1.8}},
+		"w": {"agri": 0.5, "comm": 0.5, "relief": 1.0, "def": 1.8, "train": 1.5, "recruit": 1.8, "works": 0.5}},
 }
 ## 일마다 쓰이는 성주의 능력 (통솔 0, 무력 1, 지력 2, 정치 3, 매력 4)
-const SKILL := {"agri": 3, "comm": 3, "relief": 4, "def": 0, "train": 0, "recruit": 0}
+const SKILL := {"agri": 3, "comm": 3, "relief": 4, "def": 0, "train": 0, "recruit": 0, "works": 3}
 
 
 # ───────────── 맡기기와 되찾기 ─────────────
@@ -176,6 +176,12 @@ static func _work(game, c: Dictionary) -> bool:
 				r = game.cmd_train(c)
 			"relief":
 				r = game.cmd_relief(c)
+			"works":
+				var kind := Woes.next_work(c)
+				if spare < Woes.work_cost(c, kind):
+					short = true
+				else:
+					r = game.cmd_works(c, kind)
 			"recruit":
 				var most := mini(5000, spare / 100 * 1000)
 				if most < 1000:
@@ -212,6 +218,10 @@ static func wishes(game, c: Dictionary) -> Dictionary:
 		need["train"] = 0.1 + maxf(0.0, 80 - c["train"]) / 60.0
 	if c["loy"] < 75 and F["food"] > FOOD_KEEP:
 		need["relief"] = (80 - c["loy"]) / 40.0
+	if Woes.at_city(game, c["id"]).get("st", "") == "after" and c["loy"] < 95 and F["food"] > FOOD_KEEP:
+		need["relief"] = maxf(need.get("relief", 0.0), 1.0)   # 재해의 뒤끝은 구휼로 가신다
+	if Woes.next_work(c) != "" and F["gold"] - game.steward_keep >= Woes.work_cost(c, Woes.next_work(c)) * 2:
+		need["works"] = 0.35
 	var enough := maxi(6000, int(AI.threat_to(game, c, foes) * 0.8))
 	if c["tr"] < enough and fed and c["pop"] > MIN_POP and c["loy"] >= 40 and AI.army_room(game, c["f"]):
 		need["recruit"] = 0.3 + 0.8 * (1.0 - c["tr"] / float(enough))

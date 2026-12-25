@@ -1398,6 +1398,26 @@
    ],
    "chron": "고려 사람 기씨가 원의 제2황후가 되다.",
    "script": "gi_empress_1340"
+  },
+  {
+   "id": "baekdu_946",
+   "year": 946,
+   "season": 3,
+   "needs": {},
+   "type": "calamity",
+   "faction": "jurchen",
+   "at": "chaek",
+   "cities": [
+    "chaek",
+    "gilju",
+    "dongmo"
+   ],
+   "woe": {
+    "k": "ash",
+    "hurt": true
+   },
+   "chron": "백두산이 크게 터지다. 재가 동해를 건너 일본까지 날아가다.",
+   "script": "baekdu_946"
   }
  ]
 }

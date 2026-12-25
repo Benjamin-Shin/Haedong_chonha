@@ -566,7 +566,7 @@ func _show_title(force_bg: String = "") -> void:
 		v.add_child(lb)
 
 
-## 시작 화면의 세력 카드: 문장, 이름, 난이도, 소개.
+## 시작 화면의 세력 카드: 문장, 이름, 시작 형편(나라마다 다른 처음의 처지. 난이도 설정과는 다르다), 소개.
 func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	var col = Color(f["color"])
 	var b = Button.new()
@@ -607,7 +607,7 @@ func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	nm.add_theme_color_override("font_color", Color("f6e7c4"))
 	hr.add_child(nm)
 	var dl = Label.new()
-	dl.text = "  난이도 " + f["difficulty"]
+	dl.text = "  시작 형편 " + f["difficulty"]
 	dl.add_theme_color_override("font_color", {"쉬움": Color("9fd08a"), "보통": GOLD, "어려움": Color("f0a48f")}.get(f["difficulty"], MUTE))
 	dl.add_theme_font_size_override("font_size", 14)
 	dl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -666,10 +666,14 @@ func _start(fid: String) -> void:
 		fx = await _pick_fixity()
 		if fx == "":
 			return
+	var dif := await _pick_difficulty()
+	if dif.is_empty():
+		return
 	if not await _pick_options():
 		return
 	Game.new_game(fid, sel_era)
 	Game.fixity = fx
+	Difficulty.begin(Game, dif)
 	if sel_mode == "clan":
 		var hero_id: String = pick[1]
 		if pick[0] == "":
@@ -698,10 +702,58 @@ func _pick_fixity() -> String:
 	return "" if i < 0 else ids[i]
 
 
+## 난이도 고르기: 세 단계 가운데 하나, 또는 네 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
+func _pick_difficulty() -> Dictionary:
+	var ls: Array = Difficulty.levels()
+	var opts: Array = ls.map(func(l): return "%s · %s" % [l["name"], l["desc"]])
+	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교를 따로 고릅니다.")
+	var i := await _pick_list("난이도", "얼마나 어렵게 할까요? 놀다가 ESC 메뉴의 옵션에서 언제든 바꿀 수 있습니다. 어느 단계든 컴퓨터 나라가 공짜로 금이나 병사를 얻지는 않습니다.", opts)
+	if i < 0:
+		return {}
+	var picks := {}
+	for k in Difficulty.knobs():
+		picks[k["id"]] = ls[i]["id"] if i < ls.size() else Difficulty.NORMAL
+	if i == ls.size():
+		var box = VBoxContainer.new()
+		box.add_theme_constant_override("separation", 10)
+		for k in Difficulty.knobs():
+			box.add_child(_difficulty_row(k, picks[k["id"]], func(l): picks[k["id"]] = l))
+		if not await _wait(_dialog("난이도 직접 맞추기", box, "확인", "취소")):
+			return {}
+	return picks
+
+
+## 난이도 한 칸: 이름과 고르개. told면 아래에 무엇이 달라지는지 적는다
+func _difficulty_row(k: Dictionary, now: String, on_pick: Callable, told := true) -> Control:
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	var row = HBoxContainer.new()
+	var name_lb = Label.new()
+	name_lb.text = k["name"]
+	name_lb.custom_minimum_size = Vector2(90, 0)
+	row.add_child(name_lb)
+	var ob = OptionButton.new()
+	for l in Difficulty.levels():
+		ob.add_item(l["name"])
+		if l["id"] == now:
+			ob.select(ob.item_count - 1)
+	ob.custom_minimum_size = Vector2(150, 0)
+	ob.item_selected.connect(func(i): on_pick.call(Difficulty.levels()[i]["id"]))
+	row.add_child(ob)
+	v.add_child(row)
+	ob.tooltip_text = k["desc"]
+	if told:
+		v.add_child(_wide_hint(k["desc"]))
+	return v
+
+
 ## 인물의 일생: 그 인물이 등장하는 해까지 역사를 흘려보낸 뒤 주인공으로 시작한다.
 func _start_life(sc: Dictionary) -> void:
 	var fx = await _pick_fixity()
 	if fx == "":
+		return
+	var dif := await _pick_difficulty()
+	if dif.is_empty():
 		return
 	var ally_f = "silla"
 	for f in GameData.factions:
@@ -710,6 +762,7 @@ func _start_life(sc: Dictionary) -> void:
 			break
 	Game.new_game(ally_f, sel_era)
 	Game.fixity = fx
+	Difficulty.begin(Game, dif)
 	var wait = _dialog("역사가 흐르는 중", _text("%d년부터 %d년까지의 역사를 흘려보내고 있습니다..." % [Game.year(), int(sc["year"])]))
 	wait.get_ok_button().visible = false
 	await get_tree().process_frame
@@ -933,6 +986,11 @@ func _refresh_side() -> void:
 			side_box.add_child(_party_button())
 		if Game.commands_nation():
 			_travel_rows("길을 가는 관리", Travel.travellers(Game, Game.player), side_box)
+		var hit: Array = Woes.of(Game, Game.player)
+		if not hit.is_empty():
+			side_box.add_child(_section("재해"))
+			for w in hit:
+				side_box.add_child(_hint("%s: %s" % [Woes.label(w), Woes.places(Game, w["cities"])]))
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
 			side_box.add_child(_section("명령할 수 있는 성"))
@@ -988,6 +1046,11 @@ func _refresh_side() -> void:
 	var CF: Dictionary = Game.facs[c["f"]]
 	side_box.add_child(_hint("이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % ["군락" if GameData.is_village(c["id"]) else "성",
 		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
+	var woe: Dictionary = Woes.at_city(Game, c["id"])
+	if not woe.is_empty():
+		side_box.add_child(_hint(_woe_text(woe)))
+	if mine or c.has("works"):
+		side_box.add_child(_hint("재해 대비: 둑과 저수지 %d · 구휼 창고 %d · 의원 %d" % [Woes.level(c, "dike"), Woes.level(c, "granary"), Woes.level(c, "clinic")]))
 	if c.has("store"):
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
 		var tk: String = Game.tribute_key()
@@ -1036,6 +1099,7 @@ func _refresh_side() -> void:
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
 	_cmd("%s\n금 100" % ("울타리" if GameData.is_village(c["id"]) else "성벽"), can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
+	_cmd("재해 대비\n금 %d부터" % int(Woes.data()["works_cost"][0]), can and Woes.next_work(c) != "", func(): _on_works(c), "craft", "둑과 저수지, 구휼 창고, 의원을 짓는다. 명령 하나를 쓴다")
 	var block: Array = Game.recruit_block(c)
 	if not block.is_empty():
 		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
@@ -1052,6 +1116,28 @@ func _refresh_side() -> void:
 	if Talent.eligible(Game):
 		var tw: int = Talent.wait(Game)
 		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
+
+
+## 성 화면에 적는 재해 한 줄
+func _woe_text(w: Dictionary) -> String:
+	match w["st"]:
+		"omen": return "%s: %s. 다음 계절에 닥칠 수 있습니다." % [Woes.label(w), Woes.kind(w)["omen"]]
+		"after": return "%s: 민심이 내리고 사람이 떠나고 있습니다. 구휼하면 이 성의 뒤끝이 가십니다." % Woes.label(w)
+	return "%s: %s." % [Woes.label(w), Woes.kind(w)["hit"]]
+
+
+## 재해 대비 시설 짓기
+func _on_works(c: Dictionary) -> void:
+	var ks: Array = Woes.data()["works"].filter(func(w): return Woes.work_cost(c, w["id"]) > 0)
+	var gold: int = Game.purse(c)["gold"]
+	var i := await _pick_list("재해 대비 · %s" % c["name"], "무엇을 지을까요? 시설마다 세 단계까지 지을 수 있습니다. 창고의 금 %d." % gold,
+		ks.map(func(w): return "%s %d단계 · 금 %d · %s" % [w["name"], Woes.level(c, w["id"]) + 1, Woes.work_cost(c, w["id"]), w["desc"]]))
+	if i < 0:
+		return
+	if not Woes.can_build(Game, c, ks[i]["id"]):
+		await _message("금이 모자랍니다", "%s을(를) 지으려면 금 %d이(가) 있어야 합니다." % [ks[i]["name"], Woes.work_cost(c, ks[i]["id"])])
+		return
+	_do(Game.cmd_works(c, ks[i]["id"]), "wall")
 
 
 # ───────────── 성주에게 맡기기 (steward.gd) ─────────────
@@ -2388,7 +2474,7 @@ func _show_options(rows: Array) -> void:
 	box.add_child(_section("언어"))
 	box.add_child(Lang.row())
 	box.add_child(_section("소리"))
-	box.add_child(Sfx.settings_panel(230.0))
+	box.add_child(Sfx.settings_panel(230.0 if rows.is_empty() else 110.0))   # 놀이 중에는 줄이 더 많다
 	await _wait(_dialog("옵션", box, "닫기"))
 	Sfx.save_settings()
 
@@ -2411,7 +2497,13 @@ func _on_help() -> void:
 
 
 func _option_rows() -> Array:
-	return [guide.option_row(), _crown_check("왕 교체는 로그로만 보기")]
+	# 옵션 창이 화면보다 길어지지 않게 난이도 네 칸은 두 줄로 놓고 설명은 풍선말로 보인다
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	for k in Difficulty.knobs():
+		grid.add_child(_difficulty_row(k, Difficulty.level(Game, k["id"]), func(l): Difficulty.put(Game, k["id"], l), false))
+	return [guide.option_row(), _crown_check("왕 교체는 로그로만 보기"), _section("난이도"), grid]
 
 
 func _save() -> bool:
@@ -2466,6 +2558,7 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
+	await _show_woes()
 	await _show_crowns()
 	await _show_posting()
 	await _show_births()
@@ -2555,6 +2648,27 @@ func _era_end_dialog() -> void:
 
 # ───────────── 사건 설명 화면 ─────────────
 ## 쌓인 사건 스크립트를 차례로 보여 준다. 장면마다 초상화·이름·대사, [다음]과 [건너뛰기].
+## 큰 재해에 어떻게 답할지 묻는다. 닫으면 내버려 두는 것이 아니라 다시 묻는다.
+func _show_woes() -> void:
+	for w in Game.woes.filter(func(x): return x.get("ask", false)):
+		if Game.over:
+			return
+		var P: Dictionary = Game.purse(Game.cities[w["cities"][0]])
+		var opts: Array = Woes.options(Game, w)
+		var open: Array = opts.filter(func(o): return o["ok"])
+		var names := "·".join(w["cities"].map(func(id): return Game.cities[id]["name"]))
+		var text := "%s에 %s이(가) 들었습니다. 어떻게 하시겠습니까?\n창고: 금 %d · 군량 %d" % [names, Woes.title(w), P["gold"], P["food"]]
+		for o in opts:
+			if not o["ok"]:
+				text += "\n[color=#b9aa92]창고가 모자라 고를 수 없음: %s[/color]" % o["text"]
+		var i := -1
+		while i < 0:
+			i = await _choose("재해 대응 · %s" % Game.date_str(), text, open.map(func(o): return o["text"]))
+		Woes.answer(Game, w, open[i]["id"])
+		Game.add_log("%s 대응: %s." % [Woes.title(w), Woes.said(open[i]["id"])], "info")
+	_refresh()
+
+
 func _show_stories() -> void:
 	while not Game.stories.is_empty():
 		var st: Dictionary = Game.stories.pop_front()

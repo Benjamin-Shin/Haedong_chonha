@@ -100,12 +100,12 @@ func _real() -> void:
 	var seen := _play(1946)
 	for id in ["march_first_1919", "provisional_1919", "soshi_1940", "gwangbokgun_1940", "liberation_1945"]:
 		_check(seen.any(func(s): return s["id"] == id), "실제 역사의 근대에 %s이 나온다" % id)
-	_check(not seen.any(func(s): return s["fiction"]), "실제 역사의 근대에 가상 사건이 없다")
+	_check(not seen.any(func(s): return s["fiction"] and not s["id"].begins_with("woe_")), "실제 역사의 근대에 가상 사건이 없다")
 	Game.new_game("joseon", "joseon")
 	seen = _play(1897)
 	for id in ["hunmin_1446", "imjin_1592_start", "ganghwa_1876", "eulmi_1895"]:
 		_check(seen.any(func(s): return s["id"] == id), "실제 역사의 조선에 %s이 나온다" % id)
-	_check(not seen.any(func(s): return s["fiction"]), "실제 역사의 조선에 가상 사건이 없다")
+	_check(not seen.any(func(s): return s["fiction"] and not s["id"].begins_with("woe_")), "실제 역사의 조선에 가상 사건이 없다")
 
 func _play(until: int) -> Array:
 	var seen: Array = []
