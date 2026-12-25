@@ -1107,6 +1107,7 @@ func _refresh_side() -> void:
 		else:
 			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
 			side_box.add_child(_party_button())
+			side_box.add_child(_talent_button(Game.player))
 		if Game.commands_nation():
 			_travel_rows("길을 가는 관리", Travel.travellers(Game, Game.player), side_box)
 		var hit: Array = Woes.of(Game, Game.player)
@@ -1163,6 +1164,7 @@ func _refresh_side() -> void:
 		_refresh())
 	side_box.add_child(back)
 	spots["back"] = back
+	side_box.add_child(_talent_button(c["f"]))
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
@@ -1697,6 +1699,39 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 		right.add_child(l)
 
 
+func _talent_button(f: String) -> Button:
+	var b = Button.new()
+	b.text = "나라별 인재" if f == Game.player else "%s의 인재 보기" % Game.fname(f)
+	Art.set_icon(b, "people", 26)
+	b.tooltip_text = "나라마다 누가 무엇에 뛰어난지 한눈에 본다. 다른 나라는 첩보로 알아낸 만큼만 보인다 (F2)"
+	b.disabled = busy
+	b.pressed.connect(func(): _on_talents(f))
+	return b
+
+
+## 나라별 인재. 사람을 보러 가면 그 창을 닫은 뒤 이 창으로 돌아온다
+func _on_talents(f: String) -> void:
+	if busy:
+		return
+	var st := {"f": f}
+	var go := ["people", ""]
+	while go[0] == "people":
+		go = ["", ""]
+		var w := TalentWindow.new(self, st)
+		var d := _dialog("나라별 인재", w, "닫기")
+		w.leave.connect(func(what, id):
+			go[0] = what
+			go[1] = id
+			d.hide())
+		await _wait(d)
+		if go[0] == "people":
+			await _on_people(Game.people[go[1]]["c"], go[1])
+	if go[0] == "map":
+		selected = Game.people[go[1]]["c"]
+		map_view.focus(selected)
+	_refresh()
+
+
 ## 대화 상자 안의 작은 글. 폭을 정해 두어야 창 높이가 줄 수에 맞는다.
 func _wide_hint(text: String) -> Label:
 	var l := _hint(text)
@@ -1791,6 +1826,7 @@ func _hero_panel() -> void:
 		spots["people"] = pb
 	if g["st"] == "act":
 		side_box.add_child(_party_button())
+	side_box.add_child(_talent_button(Game.player))
 	side_box.add_child(_house_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
@@ -2386,6 +2422,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1 and hud.visible:
 		get_viewport().set_input_as_handled()
 		_on_help()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2 and hud.visible:
+		get_viewport().set_input_as_handled()
+		_on_talents(Game.player if selected == "" else Game.cities[selected]["f"])
 		return
 	# 현대, 싸움, 시작 화면에서는 hud가 꺼져 있다
 	if not event.is_action_pressed("ui_cancel") or not hud.visible:
@@ -3793,7 +3833,7 @@ func _enc_person(m: Dictionary) -> String:
 	if g.get("name", "") == m["name"]:
 		var now = {"act": "활동 중", "wait": "아직 등장 전", "free": "재야", "captive": "포로", "dead": "고인"}.get(g["st"], "초야에 있음")
 		t += "\n[color=#e8b64a]이 판에서[/color]  %s%s\n" % [now, (" · " + Game.fname(g["f"])) if g["st"] == "act" and Game.facs.has(g["f"]) else ""]
-		if Travel.on(g):
+		if Travel.on(g) and (g["f"] == Game.player or Spy.sees(Game, g["c"])):
 			t += Josa.fix("%s(으)로 길을 가는 중\n" % Game.cities[g["trip"]["to"]]["name"])
 	var c: Dictionary = GameData.pack_def(m["era"], "clans", p.get("clan"))
 	if not c.is_empty():
