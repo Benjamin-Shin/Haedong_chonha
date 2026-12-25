@@ -867,7 +867,7 @@ func _on_family() -> void:
 		if p["spouse"] != "":
 			tag.append("배우자 " + p["spouse"] + (" (%s 가문)" % c.firm(p["kin_firm"])["name"] if p["kin_firm"] != "" else ""))
 		labels.append("%s%s %s %s%s%s" % ["　".repeat(x[1]), "└" if x[1] > 0 else "", p["name"], ("%d세" % c.age(p)) if p["alive"] else "† %d–%d" % [int(p["born"]), int(p["died"])],
-			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), ("   우애 %d" % p["bond"] if p["id"] != f["chair"] else "") + ("\n%s후계 %s" % ["　".repeat(x[1] + 1), CorpKin.line(score[0])] if not score.is_empty() else "")] if p["alive"] and c.age(p) >= 15 else ""])
+			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), ("   우애 %d" % p["bond"] if p["id"] != f["chair"] else "") + ("\n" + "　".repeat(x[1] + 1) + CorpKin.line(score[0]) if not score.is_empty() else "")] if p["alive"] and c.age(p) >= 15 else ""])
 	# 어린이 그림은 열 살 남짓이라 여섯 살이 안 된 아이는 글만 둔다
 	labels.append("회장 자리를 물려준다 · 후계자가 서른을 넘어야 한다 (결재 1)")
 	if c.year() >= 2000:

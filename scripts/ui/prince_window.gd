@@ -91,7 +91,7 @@ static func _detail(host: Node, right: VBoxContainer, r: Dictionary, act: Callab
 		right.add_child(HeirWindow._line(host, "성격 「%s」" % Heirs.TEMPERS[g["temper"]][0]))
 	for i in 4:
 		var k: String = HeirWindow.KEYS[i]
-		var bar: Control = host._stat("", Heirs.SCORES[i], str(r[k]), r[k] / 100.0, UITheme.GOLD)
+		var bar: Control = host._stat("", I18n.tagged("점수", Heirs.SCORES[i]), str(r[k]), r[k] / 100.0, UITheme.GOLD)
 		bar.tooltip_text = TIPS[i]
 		right.add_child(bar)
 	if id != Game.hero:

@@ -61,7 +61,7 @@ static func _score(c, f: Dictionary, p: Dictionary, order: int) -> Dictionary:
 
 
 static func line(r: Dictionary) -> String:
-	return "합 %d · 명분 %d 능력 %d 지지 %d 신임 %d" % [r["sum"], r["right"], r["able"], r["back"], r["trust"]]
+	return "후계 점수 %d · 명분 %d 능력 %d 지지 %d 신임 %d" % [r["sum"], r["right"], r["able"], r["back"], r["trust"]]
 
 
 # ───────────── 정하기와 달래기 ─────────────
