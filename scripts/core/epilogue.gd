@@ -68,7 +68,7 @@ static func build(game, kind: String) -> Dictionary:
 	var from: int = game.start_t if clan else (year_of(chron[0]) if not chron.is_empty() else game.start_year)
 	var span: int = game.year() - from
 	var whole: bool = not game.trail.is_empty() and int(game.trail[0]["y"]) <= from + 1   # 처음부터 자취를 남긴 판인가
-	var out := {"kind": kind, "art": [], "win": false, "real": "", "facts": [], "note": "◆는 직접 고른 갈림길, 붉은 줄은 큰 고비와 실제 역사에서 갈라진 순간, 금빛 줄은 전환점입니다.", "chapters": chapters(chron), "chart": {}}
+	var out := {"kind": kind, "art": [], "win": false, "real": "", "facts": [], "note": "◆는 직접 고른 갈림길, 붉은 줄은 큰 고비와 실제 역사에서 갈라진 순간, 금빛 줄은 전환점입니다.", "chapters": chapters(chron), "chart": {}, "feats": Feats.names(game.feats)}
 	var label: String = GameData.era.get("unify_label", "통일")
 	var text := ""
 	match kind:
@@ -283,7 +283,7 @@ static func build_corp(c: Corp) -> Dictionary:
 	var lost := kind in ["bankrupt", "line"]
 	var end: int = mini(c.year(), c.end_year)
 	var won: Array = c.fut.get("won", [])
-	var out := {"kind": kind, "win": not won.is_empty() and not lost, "real": "", "facts": [], "note": "금빛 줄은 회사의 전환점, 붉은 줄은 큰 고비입니다.", "chapters": chapters(c.chron), "chart": rank_chart(c.trail, end)}
+	var out := {"kind": kind, "win": not won.is_empty() and not lost, "real": "", "facts": [], "note": "금빛 줄은 회사의 전환점, 붉은 줄은 큰 고비입니다.", "chapters": chapters(c.chron), "chart": rank_chart(c.trail, end), "feats": Feats.names(c.feats)}
 	var facts: Array = out["facts"]
 	facts.append(["이어 온 해", "%d년 · %d대" % [c.year() - c.start_year, c.gen]])
 	if not lost:
