@@ -25,6 +25,7 @@ var rel: Dictionary = {}
 var ally: Dictionary = {}
 var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
 var intel: Dictionary = {}       # 첩보로 알아낸 남의 성 (spy.gd)
+var prowl: Dictionary = Prowl.fresh()   # 우리 성에 숨어든 첩자 (prowl.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
@@ -108,6 +109,7 @@ func _reset() -> void:
 	dip = Pacts.fresh()
 	trade = Trade.fresh()
 	intel = {}
+	prowl = Prowl.fresh()
 
 
 ## 판을 접는다. 시작 화면에서는 시대를 바꿔 고를 때마다 GameData가 달라지므로, 끝난 판이 남아 있으면 지도가 없는 성과 세력을 찾다 멈춘다.
@@ -506,6 +508,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		fired["peace_broken|" + key(af, df)] = true
 		add_chron("%s, %s과(와) 오랜 평화를 깨다." % [fname(af), fname(df)], "fork")
 	var was_ally := allied(af, df)
+	if Prowl.eyes(self, af, tgt["id"]):
+		add_log("%s은(는) 첩자를 보내 %s의 사정을 미리 알고 있었다." % [fname(af), tgt["name"]], "bad")
 	Pacts.struck(self, af, df)
 	if lord_of(af) == df:
 		_end_vassal(af, "%s, %s에 반기를 들다." % [fname(af), fname(df)])
@@ -1915,6 +1919,7 @@ func end_turn() -> void:
 	if hero != "" and people.has(hero) and Pacts.held(self, people[hero]):
 		hero_ap = 0
 	Pacts.season(self)
+	Prowl.season(self)
 	Trade.season(self)
 	if season() == 0:
 		_yearly()
@@ -3525,7 +3530,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3574,6 +3579,7 @@ func load_game() -> bool:
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
 	trade = Trade.fresh().merged(data.get("trade", {}), true)
 	intel = data.get("intel", {})
+	prowl = Prowl.fresh().merged(data.get("prowl", {}), true)
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):
@@ -3658,7 +3664,8 @@ func _fix_ints() -> void:
 	for d in [diff_low, big_woe]:
 		for k in d:
 			d[k] = int(d[k])
-	for x in intel.values():
+	prowl["t"] = int(prowl["t"])
+	for x in intel.values() + prowl["eyes"].values():
 		for k in ["until", "tried"]:
 			if x.has(k):
 				x[k] = int(x[k])

@@ -2770,6 +2770,7 @@ func _after_events() -> void:
 		await _show_stories()
 	await _show_woes()
 	await _show_envoy()
+	await _show_prowl()
 	await _show_crowns()
 	await _show_posting()
 	await _show_births()
@@ -3294,6 +3295,31 @@ func _show_envoy() -> void:
 	var said: String = Pacts.answer(Game, ask, open[i]["id"])
 	Game.add_log(said, "info")
 	await _message("외교 결과", said)
+	_refresh()
+
+
+## 우리 성에서 들킨 첩자. 나라를 다스리면 붙잡은 첩자를 어떻게 할지 고르고, 아니면 왕이 처분한 결과를 듣는다
+func _show_prowl() -> void:
+	var a: Dictionary = Game.prowl["ask"]
+	var news: String = Game.prowl["news"]
+	Game.prowl["news"] = ""
+	if Game.over or (a.is_empty() and news == ""):
+		return
+	var head := "숨어든 첩자 · %s" % Game.date_str()
+	Sfx.play("envoy")
+	if a.is_empty():
+		await _message(head, news)
+		return
+	var text := Prowl.story(Game)
+	if a["k"] == "fled" or not Game.commands_nation() or not Game.facs[a["f"]]["alive"]:
+		Prowl.answer(Game, Prowl.king_pick(Game))
+		await _message(head, text + "\n지력이 높은 사람을 둔 성일수록 첩자를 잘 잡아냅니다.")
+		return
+	var open: Array = Prowl.options(Game).filter(func(o): return o["ok"])
+	var i := -1
+	while i < 0:
+		i = await _choose(head, "%s\n지금 관계 %d. 어떻게 하시겠습니까?" % [text, Game.get_rel(Game.player, a["f"])], open.map(func(o): return o["text"]))
+	await _message("첩자의 처분", Prowl.answer(Game, open[i]["id"]))
 	_refresh()
 
 

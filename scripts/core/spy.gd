@@ -3,6 +3,7 @@ extends RefCounted
 ## 첩보: 다른 나라 성의 사정은 가려져 있고, 사람을 보내 알아내야 보인다. 설명은 docs/spy.md.
 ## 상태는 Game.intel {성 id: {f: 그때의 주인, until: 이 계절 전까지 보인다, tried: 마지막으로 사람을 보낸 계절}}에 담겨 함께 저장된다.
 ## 화면은 남의 성의 병력·살림·사람을 보이기 전에 늘 sees를 묻는다. 규칙(싸움, 컴퓨터 나라)은 이 상태를 보지 않는다.
+## 컴퓨터 나라가 우리 성을 염탐하는 일은 prowl.gd에 있다.
 
 const COST := 100
 const LAST := 4               # 알아낸 것이 보이는 계절 수
@@ -126,9 +127,14 @@ static func steps(game, cid: String) -> int:
 	return 99
 
 
+## 첩보 솜씨: 경계와 거리를 빼기 전의 가망(%)
+static func skill(g: Dictionary) -> float:
+	return 60 + (g["s"][2] - 60) * 0.6
+
+
 ## 뜻을 이룰 가망(%). 경계는 단계로만 들어가므로, 이 수로 그 성 사람의 지력을 알아낼 수는 없다
 static func chance(game, g: Dictionary, cid: String) -> int:
-	var p: float = 60 + (g["s"][2] - 60) * 0.6 - GUARD[guard(game, cid)]["cut"] - mini(FAR_MAX, maxi(0, steps(game, cid) - 1) * FAR)
+	var p: float = skill(g) - GUARD[guard(game, cid)]["cut"] - mini(FAR_MAX, maxi(0, steps(game, cid) - 1) * FAR)
 	return clampi(roundi(p + Difficulty.v(game, "dip", "spy")), 5, 90)
 
 

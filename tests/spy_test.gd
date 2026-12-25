@@ -225,5 +225,119 @@ func _run() -> void:
 	h["st"] = "free"
 	h["c"] = r["tgt"]
 	_check(S.sees(Game, r["tgt"]) and S.block(Game, cid) != "", "재야는 머무는 성만 본다")
+	await _prowl(Game, Data, S)
 	print("SPY_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
 	quit(0 if bad == 0 else 1)
+
+
+## 우리 성에 오는 첩자: 가망, 들킨 때와 들키지 않은 때, 처분, 창, 저장
+func _prowl(Game, Data, S) -> void:
+	var P = load("res://scripts/core/prowl.gd")
+	Game.new_game("baekje", "four_kingdoms")
+	Game.stories.clear()
+	main._ensure_map()
+	main._enter_game()
+	var me := "baekje"
+	Game.ally.clear()
+	for f in Data.faction_ids():
+		if f != me:
+			Game.set_rel(me, f, -10)
+	var ways: Array = P.targets(Game)
+	_check(not ways.is_empty() and ways.all(func(x): return Game.cities[x["c"]]["f"] == me and x["f"] != me), "첩자가 올 수 있는 길")
+	var way: Dictionary = ways[0]
+	Game.set_rel(me, way["f"], 50)
+	_check(not P.targets(Game).any(func(x): return x["f"] == way["f"]), "사이가 좋은 나라는 보내지 않는다")
+	Game.set_rel(me, way["f"], -10)
+	var g: Dictionary = P.agents(Game, way["f"])[0]
+	var w: Dictionary = Game.gens_of(me).filter(func(x): return x["st"] == "act")[0]
+	for x in Game.gens_in(way["c"], me):
+		x["s"][2] = 30
+	w["c"] = way["c"]
+	w["s"][2] = 40
+	var low: int = P.chance(Game, g, way["c"])
+	w["s"][2] = 95
+	var high: int = P.chance(Game, g, way["c"])
+	_check(high < low, "지력이 높은 사람이 지키면 가망 %d%%에서 %d%%" % [low, high])
+	var seen := {"ok": 0, "fled": 0, "caught": 0}
+	for i in 400:
+		Game.prowl = P.fresh()
+		Game.log_lines.clear()
+		P.come(Game, way["f"], way["c"], g["id"])
+		var k: String = Game.prowl["ask"].get("k", "ok")
+		seen[k] += 1
+		if (k == "ok") != P.eyes(Game, way["f"], way["c"]) or (k == "ok") != Game.log_lines.is_empty():
+			_check(false, "들키지 않으면 모르고, 들키면 안다")
+		if k == "fled" and (Game.fname(way["f"]) in P.story(Game) or g["name"] in P.story(Game)):
+			_check(false, "달아난 첩자의 나라가 샌다")
+	_check(absf(seen["ok"] / 4.0 - high) < 8 and seen["fled"] > 100 and seen["caught"] > 100, "다녀간 결과 %s" % seen)
+
+	# 처분
+	var F: Dictionary = Game.facs[me]
+	var ask := {"k": "caught", "c": way["c"], "w": w["id"], "f": way["f"], "who": g["id"], "home": g["c"]}
+	Game.facs[way["f"]]["gold"] = 1000
+	for id in ["free", "sell", "grill"]:
+		Game.set_rel(me, way["f"], 0)
+		Game.intel.clear()
+		F["gold"] = 1000
+		Game.prowl["ask"] = ask.duplicate()
+		var said: String = P.answer(Game, id)
+		var d := {"free": P.FREED, "sell": P.SOLD, "grill": P.GRILLED}
+		_check(said != "" and Game.prowl["ask"].is_empty() and Game.get_rel(me, way["f"]) == d[id]
+			and F["gold"] == (1000 + P.RANSOM if id == "sell" else 1000) and S.sees(Game, g["c"]) == (id == "grill"), said)
+	Game.facs[way["f"]]["gold"] = 0
+	Game.prowl["ask"] = ask.duplicate()
+	_check(P.options(Game).filter(func(o): return o["ok"]).size() == 2, "금이 없는 나라에서는 몸값을 받지 못한다")
+
+	# 창
+	Game.facs[way["f"]]["gold"] = 1000
+	main._show_prowl()
+	await _snap("caught")
+	var t := _words(main.ui)
+	_check(g["name"] in t and "캐묻는다" in t and "몸값" in t, "붙잡은 첩자의 창")
+	await _close()
+	await _close()
+	Game.prowl["ask"] = ask.duplicate()
+	Game.prowl["ask"]["k"] = "fled"
+	main._show_prowl()
+	await _snap("fled")
+	t = _words(main.ui)
+	_check("놓쳤다" in t and Game.prowl["ask"].is_empty(), "달아난 첩자의 창")
+	await _close()
+
+	# 저장, 쉬는 동안, 답하지 않고 넘길 때
+	Game.prowl["ask"] = ask.duplicate()
+	Game.prowl["eyes"][way["c"]] = {"f": way["f"], "until": Game.t + 4}
+	Game.save_game()
+	Game.prowl = P.fresh()
+	Game.load_game()
+	_check(Game.prowl["ask"]["k"] == "caught" and P.eyes(Game, way["f"], way["c"]) and Game.prowl["t"] is int, "저장하고 불러와도 남는다")
+	Game.t += 4
+	_check(not P.eyes(Game, way["f"], way["c"]), "기한이 지나면 엿본 것이 쓸모없다")
+	P.season(Game)
+	_check(Game.prowl["ask"].is_empty(), "답하지 않고 넘기면 나라에서 처분한다")
+	var came := 0
+	Game.t = 40
+	Game.prowl = P.fresh()
+	for i in 400:
+		Game.t += 1
+		var was: int = Game.prowl["t"]
+		P.season(Game)
+		Game.prowl["ask"] = {}
+		if Game.prowl["t"] != was:
+			came += 1
+			if was > 0 and Game.t - was < P.REST:
+				_check(false, "쉬는 동안에 왔다")
+	_check(came > 20 and came < 60, "백 해에 %d번 온다" % came)
+
+	# 왕이 아닌 주인공: 왕이 처분하고, 그 성에 있으면 창으로 듣는다
+	var h: Dictionary = Game.gens_of(me).filter(func(x): return x["st"] == "act" and x["id"] != Game.facs[me]["ruler"] and str(x["clan"]) != "")[0]
+	Game.start_clan(str(h["clan"]), h["id"])
+	h = Game.people[h["id"]]
+	for i in 200:
+		Game.prowl = P.fresh()
+		P.come(Game, way["f"], h["c"], g["id"])
+		if not Game.prowl["ask"].is_empty():
+			_check(false, "왕이 처분하지 않았다")
+		if not P.eyes(Game, way["f"], h["c"]) and Game.prowl["news"] == "":
+			_check(false, "주인공에게 알리지 않았다")
+	_check(true, "왕이 처분한다")

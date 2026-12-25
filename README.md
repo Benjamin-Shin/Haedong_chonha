@@ -110,6 +110,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/epilogue.gd`, `scripts/ui/ending_window.gd` | 엔딩 창과 이 판의 역사 돌아보기 (`docs/endings.md`) |
 | `scripts/core/campaign.gd` | 왕에게 올리는 출전 건의 |
 | `scripts/core/spy.gd` | 첩보: 남의 성에서 무엇이 보이는가, 사람을 보내 알아내기 |
+| `scripts/core/prowl.gd` | 우리 성에 숨어든 첩자: 컴퓨터 나라의 염탐, 붙잡은 첩자의 처분 |
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/travel.gd` | 관리 이동: 길 찾기와 계절마다의 걸음 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
