@@ -29,6 +29,7 @@
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
 - ESC 메뉴: 저장, 옵션(전체 화면, 소리, 게임 설정), 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
 - 다국어(`docs/i18n.md`): 한국어, 영어, 일본어, 중국어 간체. 시작 화면이나 옵션 창에서 고른다. 아직 번역하지 않은 글은 한국어로 보인다
+- 창작마당(`docs/mods.md`): 플레이어가 만든 인물, 가문, 사건, 시작 판도, 그림, 곡, 번역을 꾸러미로 넣고 켠다. 본보기 셋이 `mods` 폴더에 있다
 - 길잡이와 도움말(`docs/guide.md`): 처음 하는 사람에게 나라, 왕, 성주, 벼슬아치, 상인, 노예 같은 처지에 맞는 첫 할 일을 한 걸음씩 알려 준다. 도움말은 위쪽 단추나 F1
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
@@ -77,6 +78,8 @@ godot --headless --path . --script res://tests/ending_test.gd
 godot --headless --path . --script res://tests/josa_test.gd
 # 다국어: 언어 바꾸기, 이름과 수, 한국어로 남는 저장 (docs/i18n.md)
 godot --headless --path . --script res://tests/i18n_test.gd
+# 창작마당: 검사기, 켜기, 놀이와 저장, 시험 판 (docs/mods.md)
+godot --headless --path . --script res://tests/mods_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```
@@ -92,6 +95,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
 | `scripts/core/legacy.gd` | 근대까지의 결과를 현대의 기업 가문으로 잇기 (`docs/worlds.md`) |
+| `scripts/core/mods.gd`, `scripts/core/mod_check.gd`, `scripts/ui/mod_window.gd` | 창작마당: 꾸러미 찾기와 켜기, 검사기, 창 (`docs/mods.md`) |
 | `scripts/core/josa.gd` | 앞말에 맞는 조사 고르기 (`docs/josa.md`) |
 | `scripts/core/i18n.gd`, `scripts/ui/lang.gd` | 화면의 글을 고른 언어로 옮기기, 언어 고르기 (`docs/i18n.md`) |
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |

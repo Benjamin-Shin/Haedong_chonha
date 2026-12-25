@@ -1,0 +1,69 @@
+{
+ "clans": [
+  {
+   "id": "our_family_on",
+   "name": "가람 온씨",
+   "surname": "온",
+   "desc": "한성에 터를 잡은 선비 집안. 지어낸 가문이다"
+  }
+ ],
+ "people": [
+  {
+   "_doc": "father에는 아버지의 id를 적는다. appear는 어른이 되어 나타나는 해",
+   "id": "our_family_1",
+   "name": "온가람",
+   "gender": "m",
+   "clan": "our_family_on",
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 62,
+    "war": 58,
+    "int": 70,
+    "pol": 74,
+    "cha": 68
+   },
+   "appear": 1385,
+   "death": 1430,
+   "bio": "집안을 일으킨 사람. 지어낸 인물이다."
+  },
+  {
+   "id": "our_family_2",
+   "name": "온마루",
+   "gender": "m",
+   "clan": "our_family_on",
+   "faction": "joseon",
+   "father": "our_family_1",
+   "home": "hanseong",
+   "stats": {
+    "lead": 70,
+    "war": 76,
+    "int": 55,
+    "pol": 50,
+    "cha": 64
+   },
+   "appear": 1412,
+   "death": 1461,
+   "bio": "온가람의 아들. 지어낸 인물이다."
+  },
+  {
+   "id": "our_family_3",
+   "name": "온누리",
+   "gender": "f",
+   "clan": "our_family_on",
+   "faction": "joseon",
+   "father": "our_family_2",
+   "home": "hanseong",
+   "stats": {
+    "lead": 48,
+    "war": 30,
+    "int": 88,
+    "pol": 77,
+    "cha": 81
+   },
+   "appear": 1440,
+   "death": 1498,
+   "bio": "온마루의 딸. 지어낸 인물이다."
+  }
+ ]
+}
