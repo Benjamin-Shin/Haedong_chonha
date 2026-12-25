@@ -186,7 +186,7 @@ static func chance(game, me: String, f: String, k: String, who: String = "") -> 
 		"truce":
 			rows.append(["바탕", 25])
 			rows.append(["관계", rel * 0.6])
-			var ratio: float = game.total_troops(me) / maxf(1.0, game.total_troops(f))
+			var ratio: float = Spy.ratio(game, f) if me == game.player else game.total_troops(me) / maxf(1.0, game.total_troops(f))
 			rows.append(["군사의 크기", clampf((ratio - 1.0) * 15, -20, 20)])
 		"trade":
 			rows.append(["바탕", 40])
