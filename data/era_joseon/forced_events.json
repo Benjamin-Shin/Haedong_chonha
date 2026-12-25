@@ -808,6 +808,7 @@
   },
   {
    "id": "hwaseong_1796",
+   "goal": {"id": "jos_hwaseong"},
    "year": 1796,
    "season": 2,
    "needs": {

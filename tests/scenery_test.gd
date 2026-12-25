@@ -43,6 +43,8 @@ func _run() -> void:
 	map.move_to(data.city_pos["seorabeol"])
 	for y in [[551, false, false], [650, true, false], [700, true, true]]:
 		game.t = (y[0] - 551) * 4
+		if y[0] >= 645:
+			game.goals["sites"]["hwangnyongsa"] = 645   # 신라가 목표로 세워야 선다 (docs/goals.md)
 		await _frames(3)
 		var s := _scenery(map)
 		_check("%d년의 황룡사와 문무대왕릉" % y[0], ("황룡사 구층목탑" in s.shown) == y[1] and ("문무대왕릉" in s.shown) == y[2])

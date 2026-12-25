@@ -279,6 +279,8 @@ func _screens() -> void:
 	main._enter_game()
 	_to(600)
 	Feats.check(G)
+	for x in ["short", "mid", "long"]:
+		load("res://scripts/core/goals.gd").later(G, x)   # 나라의 목표를 묻는 창이 뜨지 않게
 	main._after_events()
 	await _frames()
 	var notes: Node = main.ui.get_node_or_null("FeatNotes")

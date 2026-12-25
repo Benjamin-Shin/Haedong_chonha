@@ -50,7 +50,7 @@ func _add_mark(to: Array, d: Dictionary, w: float) -> void:
 	var at := GameData.project(d["lon"], d["lat"])
 	var t := _tex(d["id"])
 	if t != null and map.bounds().grow(-20.0).has_point(at):
-		to.append({"name": d["name"], "at": at, "w": w * float(d["size"]) * _u, "tex": t,
+		to.append({"id": d["id"], "name": d["name"], "at": at, "w": w * float(d["size"]) * _u, "tex": t,
 			"from": int(d.get("from", -9999)), "to": int(d.get("to", 9999)), "dir": deg_to_rad(float(d.get("dir", 0)))})
 
 
@@ -201,7 +201,7 @@ func _draw() -> void:
 		_place(show, taken, m, m["w"] * grow, z, 20.0 * _u)
 	if zn >= SITE_ZOOM:
 		for s in _sites:
-			if map.year() >= s["from"] and map.year() < s["to"] and not (map.year() >= 1953 and s["from"] >= 1953 and GameData.variant != ""):
+			if map.site_shown(s) and not (map.year() >= 1953 and s["from"] >= 1953 and GameData.variant != ""):
 				_place(show, taken, s, s["w"] * grow, z, 26.0 * _u)
 	for p in _peaks:
 		var size := Vector2(p[1], p[1] * p[2].get_height() / p[2].get_width())
