@@ -10,6 +10,7 @@ const LEVY_REACH := 2        # 군사를 보태는 우리 성까지의 걸음
 const LEVY_KEEP := 5000      # 보태는 성에 남기는 군사 (이웃한 적이 많으면 더 남긴다)
 const ENOUGH := 1.6          # 지키는 힘(군사·성벽·지형)의 이만큼을 모으면 더 부르지 않는다
 const MIN_TROOPS := 3000     # 이보다 적은 군사로는 나서지 않는다
+const BLIND := 10            # 사정을 모르는 성을 치자고 할 때 깎이는 가망 (spy.gd)
 const HOPELESS := 0.3        # 승산이 이보다 낮으면 왕이 듣지 않는다
 const SIMS := 24             # 승산을 어림하는 모의 싸움 수
 ## 왕의 대답 (말투는 건의와 같다)
@@ -20,6 +21,7 @@ const NO := {
 	"peace": ["모처럼 얻은 평화를 깨고 싶지 않다.", "그 나라와는 다툴 까닭이 없다."],
 	"food": ["군량이 모자란다. 굶으며 싸울 수는 없다.", "창고부터 채운 뒤에 말하라."],
 	"far": ["그대를 아직 잘 모른다. 공으로 먼저 보이라.", "큰일이다. 가벼이 정할 수 없다. 물러가라."],
+	"blind": ["저 성의 형편도 모르고 군사를 낼 수는 없다. 먼저 알아보라.", "군사가 얼마인지도 모르는 성을 치자는 말인가."],
 	"any": ["들었다. 그러나 이번에는 군사를 움직이지 않겠다.", "다른 신하들의 뜻도 들어 보겠다."],
 }
 
@@ -56,7 +58,10 @@ static func _muster(game, src: Dictionary, tgt: Dictionary) -> Dictionary:
 		n = mini(n, int(raid["troops"])) if game.raid_ready(raid) else 0
 		return {"n": n, "levy": {}} if n >= MIN_TROOPS else none
 	# 넉넉히 이길 만큼만 모은다. 온 나라의 군사가 한 성에 몰려 다른 국경이 비지 않게.
-	var need := maxi(MIN_TROOPS, int((tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"]))) * (1.0 + tgt["def"] / Battle.WALL_DIV) \
+	# 사정을 모르는 성은 어림한 군사와 성벽으로 셈한다. 모으는 군사의 수로 그 성의 병력이 새지 않게
+	var known: bool = Spy.sees(game, tgt["id"])
+	var foe: Dictionary = {"tr": tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"])), "def": tgt["def"]} if known else Spy.guess(game)
+	var need := maxi(MIN_TROOPS, int(foe["tr"] * (1.0 + foe["def"] / Battle.WALL_DIV) \
 		* Battle.terrain_mult(game.battlefield(src["id"], tgt["id"])) * ENOUGH))
 	n = mini(n, need)
 	var levy := {}
@@ -91,7 +96,7 @@ static func general(game, src: Dictionary) -> String:
 	return best
 
 
-## 고를 수 있는 길: [{src, tgt, n(군사 모두), levy(보태는 성), gen, tactic, odds(승산), sum(가망 %), why}]. 가망이 높은 순.
+## 고를 수 있는 길: [{src, tgt, n(군사 모두), levy(보태는 성), gen, tactic, known(사정을 아는 성인가), odds(승산. 모르면 0.5), sum(가망 %), why}]. 가망이 높은 순.
 static func routes(game) -> Array:
 	var out: Array = []
 	if not eligible(game):
@@ -114,9 +119,10 @@ static func plan(game, src: Dictionary, tgt: Dictionary, n: int, gen: String) ->
 	var dg: String = game.best_gen(tgt["id"], tgt["f"])
 	var ter: Dictionary = game.battlefield(src["id"], tgt["id"])
 	var tac: String = AI._pick_tactic(game, gen, dg, ter)
-	var odds: float = Battle.odds(game, {"g": gen, "f": src["f"], "tr": n, "train": src["train"], "tactic": tac},
+	var known: bool = Spy.sees(game, tgt["id"])
+	var odds: float = 0.5 if not known else Battle.odds(game, {"g": gen, "f": src["f"], "tr": n, "train": src["train"], "tactic": tac},
 		{"g": dg, "f": tgt["f"], "tr": tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"])), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, SIMS)
-	var p := {"src": src["id"], "tgt": tgt["id"], "n": n, "gen": gen, "tactic": tac, "odds": odds}
+	var p := {"src": src["id"], "tgt": tgt["id"], "n": n, "gen": gen, "tactic": tac, "known": known, "odds": odds}
 	p.merge(weigh(game, src, tgt, n, odds))
 	return p
 
@@ -146,7 +152,10 @@ static func weigh(game, src: Dictionary, tgt: Dictionary, n: int, odds: float) -
 	if F["food"] < game.total_troops(f) / game.UPKEEP_DIV * 4 + n / 20.0:
 		sum -= 20
 		why = "food" if tie >= 0 else why
-	if odds < 0.5:
+	if not Spy.sees(game, tgt["id"]):
+		sum -= BLIND
+		why = "blind" if tie >= 0 else why
+	elif odds < 0.5:
 		why = "weak"
 	return {"sum": 0 if odds < HOPELESS else clampi(roundi(sum), 5, 85), "why": why}
 

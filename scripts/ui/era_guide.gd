@@ -21,7 +21,9 @@ func _init(main: Node) -> void:
 		state["kind"] = kind()
 		state["t0"] = Game.t
 	var who: String = state["kind"]
-	steps = steps.filter(func(x): return not x.has("for") or who in x["for"])
+	var affairs := func(x: Dictionary) -> bool: return not x.has("affairs") or x["affairs"] == Affairs.on(Game)
+	steps = steps.filter(func(x): return (not x.has("for") or who in x["for"]) and affairs.call(x))
+	topics = topics.filter(affairs)
 	var e := era_text()
 	for x in steps + topics:
 		if x["id"] == "era":
@@ -81,7 +83,7 @@ func update() -> void:
 
 
 func step_read(id: String) -> bool:
-	return not id in ["capital", "lord_city", "cmd", "end"] and not (id.begins_with("act_"))
+	return not id in ["capital", "lord_city", "cmd", "end", "affair"] and not (id.begins_with("act_"))
 
 
 func step_done(id: String) -> bool:
@@ -97,6 +99,8 @@ func step_done(id: String) -> bool:
 			return state.has("met")
 		"petition":
 			return not Petition.eligible(Game) or Petition.left(Game) == 0
+		"affair":
+			return late or not Affairs.eligible(Game) or not Game.affairs["picks"].is_empty() or Game.affairs["cards"].is_empty()
 		"end":
 			return Game.t > state["t0"]
 		"wed":
@@ -192,7 +196,7 @@ func _guest() -> String:
 ## 가리킬 것의 이름들. main.gd의 spots와 지도 위의 성("@성 id")
 func _keys(id: String) -> Array:
 	# 주인공이나 나라 화면에서 할 일인데 성을 보고 있으면 돌아가는 단추부터 가리킨다
-	if host.selected != "" and (HERO_JOBS.has(id) or id in ["give", "rich", "r_king", "meet", "party", "petition", "campaign"]):
+	if host.selected != "" and (HERO_JOBS.has(id) or id in ["give", "rich", "r_king", "meet", "affair", "party", "petition", "campaign"]):
 		return ["back"]
 	if HERO_JOBS.has(id):
 		# 여럿이면 지금 할 수 있는 첫 일
@@ -209,6 +213,7 @@ func _keys(id: String) -> Array:
 		"hire": return ["cmd:hire"] if host.selected == _guest() else ["@" + _guest()]
 		"meet", "party": return ["people"]
 		"petition": return ["petition"]
+		"affair": return ["affair:0"]
 		"campaign": return ["campaign"]
 		"end": return ["end"]
 		"trade": return ["trade"]
@@ -276,6 +281,6 @@ func values() -> Dictionary:
 		"woe": "" if omen.is_empty() else Woes.label(omen["w"]), "woe_city": "" if omen.is_empty() else cname.call(omen["c"]),
 		"people_more": "" if kind() == "lord" else "\n도읍처럼 장수가 셋 넘게 모인 성에서 [b]관리 이동[/b]으로 나누어 보내도 좋습니다.",
 		"hero_ap": Game.HERO_AP, "meet_ap": Bonds.MEET_AP, "learn": Bonds.LEARN_BOND, "recommend": Bonds.RECOMMEND_BOND, "join": Party.JOIN_BOND,
-		"up1": Game.MERIT_UP[1], "up2": Game.MERIT_UP[2], "up3": Game.MERIT_UP[3], "probe": Court.PROBE_COST, "seek": Talent.SEEK_COST, "petition": Petition.COST,
+		"up1": Game.MERIT_UP[1], "up2": Game.MERIT_UP[2], "up3": Game.MERIT_UP[3], "probe": Court.PROBE_COST, "seek": Talent.SEEK_COST, "spy": Spy.COST, "spy_last": Spy.LAST, "spy_held": Spy.HELD, "petition": Petition.COST,
 		"war_yes": Campaign.WAIT_YES, "war_no": Campaign.WAIT_NO, "turns": Skirmish.TURNS, "sea_turns": Naval.SEA_TURNS, "flow_turns": Naval.FLOW_TURNS,
 		"plans": ", ".join(Steward.PLANS.values().map(func(p): return p["name"]))}

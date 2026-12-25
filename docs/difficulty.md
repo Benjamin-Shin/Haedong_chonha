@@ -18,5 +18,6 @@
 | 재해 | `rate` 우리나라에 드는 횟수 | 50% | 100% | 140% | `Woes._roll` |
 | | `harm` 피해 | 70% | 100% | 120% | `Woes._hurt` |
 | 외교 | `chance` 제안을 받아들일 가망 | +15%p | 0 | -10%p | `Game.diplomacy`, `vassal_chance` |
+| | `spy` 첩보의 가망. 우리 성에 오는 첩자에게는 거꾸로 든다 | +15%p | 0 | -10%p | `Spy.chance`, `Prowl.chance` |
 
 새 값을 더할 때는 `knobs`에 키를 더하고 `Difficulty.v(game, 칸, 키)`로 읽는다.
