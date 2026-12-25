@@ -236,8 +236,8 @@ func _rules() -> void:
 	Corp.use_world(Corp.saved_info()["variant"], Corp.saved_info()["stage"])
 	var b = Corp.new()
 	_check(b.load_game() and b.open_cities().size() == n, "불러와도 도시가 열려 있다")
-	# 큰물은 공장을 부순다
-	var sum := func(): return b.alive_firms().reduce(func(a, x): return a + x["plants"].reduce(func(q, p): return q + p["cap"], 0.0), 0.0)
+	# 큰물은 공장을 부순다. 경쟁 기업이 고치는 것은 다음 계절에 돈다
+	var sum := func(): return b.alive_firms().reduce(func(a, x): return a + x["plants"].reduce(func(q, p): return q + (p["cap"] if p["at"] <= b.t else 0.0), 0.0), 0.0)
 	var was: float = sum.call()
 	F.effect(b, "flood", 0.2)
 	_check(sum.call() < was, "큰물")
