@@ -60,6 +60,7 @@
   {"id": "eras_1", "era": "common", "name": "시대를 건너", "desc": "한 판을 이어 다음 시대로 넘어간다.", "when": {"eras": 1}},
   {"id": "eras_4", "era": "common", "name": "사국에서 근대까지", "desc": "한 판을 이어 네 번 시대를 넘는다.", "when": {"eras": 4}},
   {"id": "trade_3", "era": "common", "name": "사방으로 열린 길", "desc": "교역로 세 곳을 한꺼번에 열어 둔다.", "when": {"trade": 3}},
-  {"id": "hard_100", "era": "common", "name": "모진 세월", "desc": "난이도 네 칸을 모두 어려움에 두고 한 판을 100년 잇는다.", "when": {"hard": 100}}
+  {"id": "foe_wed", "era": "common", "name": "원수를 사돈으로", "desc": "원한이 깊던 가문과 혼인한다.", "when": {"foe_wed": true}},
+  {"id": "hard_100", "era": "common", "name": "모진 세월", "desc": "난이도 다섯 칸을 모두 어려움에 두고 한 판을 100년 잇는다.", "when": {"hard": 100}}
  ]
 }

@@ -162,7 +162,7 @@ static func scheme_chance(game, g: Dictionary) -> float:
 	# 큰 계파를 이끌면 시샘을 받는다
 	if Party.leader_of(game, g["id"]) == g["id"]:
 		p += Party.my_share(game, g["id"]) * 0.05
-	return minf(0.08, p * (1.4 - wise / 125.0))
+	return minf(0.08, p * (1.4 - wise / 125.0)) * Difficulty.v(game, "court", "rival") * (1.0 - 0.15 * Houses.way(game, "loyal"))
 
 static func _rival(game, g: Dictionary) -> String:
 	var best := ""
@@ -170,7 +170,10 @@ static func _rival(game, g: Dictionary) -> String:
 	for o in game.gens_of(g["f"]):
 		if o["id"] == g["id"] or o["clan"] == g["clan"] and str(g["clan"]) != "" or game.facs[g["f"]]["ruler"] == o["id"]:
 			continue
-		var sc: float = o["s"][2] + game.pv(o)["infl"] + randf() * 30
+		var m := Houses.malice(game, o["id"])
+		if m <= 0.0:
+			continue   # 사돈은 모함하지 않는다
+		var sc: float = o["s"][2] + game.pv(o)["infl"] + randf() * 30 + (m - 1.0) * 40
 		# 같은 계파는 모함하지 않고, 다른 계파의 우두머리는 앞장선다
 		var l := Party.leader_of(game, o["id"])
 		if l != "" and l == Party.leader_of(game, g["id"]):
@@ -277,6 +280,8 @@ static func _answer_scheme(game, g: Dictionary, r: Dictionary, id: String) -> St
 	var o: Dictionary = game.pv(game.people[r["by"]])
 	var city: String = game.cities[r["city"]]["name"]
 	var alive: bool = o["st"] == "act" and o["f"] == g["f"]
+	if id in ["go", "plead"] or r["known"]:
+		Houses.with(game, o["id"], -30, "모함을 당함")
 	match id:
 		"go":
 			replace_lord(game, r["city"], o["id"] if alive else "")
