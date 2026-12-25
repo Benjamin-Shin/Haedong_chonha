@@ -55,6 +55,8 @@ godot --headless --path . --script res://tests/era_test.gd -- 80
 godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 # 재야의 유랑, 수소문, 왕에게 인재 청하기
 godot --headless --path . --script res://tests/talent_test.gd
+# 상납: 국경 성 30%, 안쪽 성 50%, 국경이 옮겨질 때, 화면
+godot --headless --path . --script res://tests/dues_test.gd
 # 왕에게 출전 건의하기
 godot --headless --path . --script res://tests/campaign_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
