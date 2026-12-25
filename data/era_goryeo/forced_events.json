@@ -1418,6 +1418,29 @@
    },
    "chron": "백두산이 크게 터지다. 재가 동해를 건너 일본까지 날아가다.",
    "script": "baekdu_946"
+  },
+  {
+   "id": "daesik_1024",
+   "year": 1024,
+   "season": 2,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "goryeo"
+    ]
+   },
+   "effects": [
+    {
+     "type": "gold",
+     "faction": "goryeo",
+     "add": 300
+    }
+   ],
+   "chron": "대식국의 상인 백 명이 와서 토산물을 바치다.",
+   "script": "daesik_1024",
+   "sources": [
+    "고려사 세가 현종 15년 9월"
+   ]
   }
  ]
 }

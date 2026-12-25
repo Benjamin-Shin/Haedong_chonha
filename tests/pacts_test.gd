@@ -74,9 +74,10 @@ func _initialize() -> void:
 	_check(P.has(Game, me, "wa", "trade") and JSON.stringify(JSON.parse_string(had)) == JSON.stringify(JSON.parse_string(JSON.stringify(Game.dip))), "저장하고 읽는다")
 	Game.set_rel(me, "wa", 20)
 	Game.t = 4 * 5
-	var gold: int = Game.facs[me]["gold"]
+	P.sign_pact(Game, "wa", "liang", "trade")
+	var gold: int = Game.facs["liang"]["gold"]
 	P._spring(Game)
-	_check(Game.facs[me]["gold"] > gold, "봄마다 교역으로 번다")
+	_check(Game.facs["liang"]["gold"] > gold, "컴퓨터 나라끼리도 봄마다 교역으로 번다")
 	# 역사 속 원정
 	var ev: Dictionary = GameData.forced_events.filter(func(e): return e["id"] == "sui_campaign_598")[0]
 	Game.set_rel(me, "china", 100); Game.dip["trust"][me] = 90

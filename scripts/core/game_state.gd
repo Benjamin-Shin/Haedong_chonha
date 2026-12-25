@@ -23,6 +23,7 @@ var cities: Dictionary = {}
 var people: Dictionary = {}
 var rel: Dictionary = {}
 var ally: Dictionary = {}
+var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
@@ -102,6 +103,7 @@ func _reset() -> void:
 	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 	dip = Pacts.fresh()
+	trade = Trade.fresh()
 
 
 ## 판을 접는다. 시작 화면에서는 시대를 바꿔 고를 때마다 GameData가 달라지므로, 끝난 판이 남아 있으면 지도가 없는 성과 세력을 찾다 멈춘다.
@@ -415,14 +417,18 @@ func train_block(c: Dictionary) -> Array:
 func cmd_train(c: Dictionary) -> String:
 	if not train_block(c).is_empty():
 		return ""
-	var inc = roundi(8 + best(c["id"], c["f"], 0) * 0.12 + randf() * 4)
+	var inc = roundi((8 + best(c["id"], c["f"], 0) * 0.12 + randf() * 4) * (1.0 + Trade.arms(self, c["f"])))
 	c["train"] = mini(100, c["train"] + inc)
 	c["trained"] = true
 	c["used"] += 1
 	return "%s 훈련 +%d" % [c["name"], inc]
 
+## 천 명을 뽑는 데 드는 금. 말과 쇠를 들여오는 교역로가 있으면 싸진다.
+func recruit_price(c: Dictionary) -> int:
+	return roundi(100 * (1.0 - Trade.arms(self, c["f"])))
+
 func recruit_max(c: Dictionary) -> int:
-	return maxi(0, mini(mini(int(c["pop"] * 0.15 / 1000) * 1000, int(purse(c)["gold"] / 100) * 1000), 10000))
+	return maxi(0, mini(mini(int(c["pop"] * 0.15 / 1000) * 1000, int(purse(c)["gold"] / recruit_price(c)) * 1000), 10000))
 
 ## 징병할 수 없는 까닭: [버튼에 쓸 짧은 말, 풀어 쓴 설명]. 할 수 있으면 [].
 func recruit_block(c: Dictionary) -> Array:
@@ -432,7 +438,7 @@ func recruit_block(c: Dictionary) -> Array:
 		return []
 	if int(c["pop"] * 0.15 / 1000) < 1:
 		return ["인구 부족", "인구가 모자랍니다. 한 번에 인구의 15%까지만 뽑을 수 있어, 천 명을 뽑으려면 인구가 약 6,700명은 있어야 합니다."]
-	var why := "%s의 금이 모자랍니다 (금 %d, 천 명에 금 100)." % ["성 창고" if c.has("store") else "나라 창고", purse(c)["gold"]]
+	var why := "%s의 금이 모자랍니다 (금 %d, 천 명에 금 %d)." % ["성 창고" if c.has("store") else "나라 창고", purse(c)["gold"], recruit_price(c)]
 	if mode == "clan" and people.has(hero):
 		why += " 주인공의 재산은 징병에 쓰이지 않습니다."
 	return ["금 부족", why]
@@ -441,7 +447,7 @@ func cmd_recruit(c: Dictionary, n: int) -> String:
 	n = mini(n, recruit_max(c))
 	if n < 1000:
 		return ""
-	purse(c)["gold"] -= n / 10
+	purse(c)["gold"] -= n / 1000 * recruit_price(c)
 	c["pop"] -= n
 	c["train"] = roundi((c["train"] * c["tr"] + 25 * n) / float(c["tr"] + n))
 	c["tr"] += n
@@ -1178,7 +1184,8 @@ func hero_actions() -> Array:
 		"civ":
 			match g["cls"]:
 				"merchant":
-					out.append(["trade", "장사", "성의 상업과 바닷길에 따라 재산을 번다", ok])
+					out.append(["caravan", "상단을 꾸린다", "갈 곳과 물건을 골라 밑천을 건다. 멀고 귀할수록 많이 남지만 풍랑과 도적에게 잃기도 한다", ok and g["gold"] >= Trade.STAKES[0]])
+					out.append(["trade", "가게를 본다", "머무는 성에서 장사한다. 성의 상업과 바닷길에 따라 재산을 벌고, 잃지 않는다", ok])
 					out.append(["donate", "헌납 · 금 600", "나라에 재물을 바쳐 벼슬을 얻는다 (매관)", ok and g["gold"] >= 600])
 				"artisan":
 					out.append(["craft", "제작", "물건을 만들어 판다 (재산 +, 성 상업·성벽 +)", ok])
@@ -1902,6 +1909,7 @@ func end_turn() -> void:
 	if hero != "" and people.has(hero) and Pacts.held(self, people[hero]):
 		hero_ap = 0
 	Pacts.season(self)
+	Trade.season(self)
 	if season() == 0:
 		_yearly()
 		_checkpoints()
@@ -2869,7 +2877,7 @@ func advance_era() -> bool:
 	if not can_advance():
 		return false
 	var prev = {"era": GameData.era["name"], "year": year(), "facs": facs.duplicate(true), "cities": cities.duplicate(true),
-		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "dip": dip.duplicate(true), "t": t, "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
+		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "dip": dip.duplicate(true), "trade": trade.duplicate(true), "t": t, "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = _kept_clans()
@@ -3068,9 +3076,11 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 		var b2: String = fmap.get(ab2[1], ab2[1])
 		if images.has(a2) and images.has(b2) and a2 != b2 and facs[a2]["alive"] and facs[b2]["alive"]:
 			ally[key(a2, b2)] = true
-	Pacts.carry(self, prev["dip"], prev["t"], func(f):
+	var now_id := func(f):
 		var n: String = fmap.get(f, f)
-		return n if images.has(n) else "")
+		return n if images.has(n) else ""
+	Pacts.carry(self, prev["dip"], prev["t"], now_id)
+	Trade.carry(self, prev["trade"], now_id)
 	for f in facs:
 		if facs[f]["alive"]:
 			capital(f)
@@ -3498,7 +3508,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3545,6 +3555,7 @@ func load_game() -> bool:
 	diff = data.get("diff", {}); diff_low = data.get("diff_low", {})
 	woes = data.get("woes", []); big_woe = data.get("big_woe", {})
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
+	trade = Trade.fresh().merged(data.get("trade", {}), true)
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):

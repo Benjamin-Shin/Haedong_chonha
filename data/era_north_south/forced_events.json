@@ -742,6 +742,35 @@
    "sources": [
     "삼국사기 신라본기 혜공왕 15년"
    ]
+  },
+  {
+   "id": "balhae_japan_824",
+   "year": 824,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "balhae",
+     "wa"
+    ]
+   },
+   "effects": [
+    {
+     "type": "fact",
+     "name": "balhae_12y"
+    },
+    {
+     "type": "relation",
+     "a": "balhae",
+     "b": "wa",
+     "add": -5
+    }
+   ],
+   "chron": "일본이 발해의 사신을 열두 해에 한 번만 받기로 하다.",
+   "script": "balhae_japan_824",
+   "sources": [
+    "유취삼대격 덴초 원년 6월 20일 태정관부"
+   ]
   }
  ]
 }

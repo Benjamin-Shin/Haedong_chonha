@@ -260,14 +260,14 @@ static func _hurt(game, w: Dictionary, c: Dictionary) -> void:
 		c["sick_t"] = game.t
 
 
-## 역병은 길을 따라 이웃 성으로 번진다. 국경도 넘는다.
+## 역병은 길과 교역로를 따라 번진다. 국경도 넘는다.
 static func _spread(game, w: Dictionary) -> void:
 	w["spread"] -= 1
 	for id in w["cities"].duplicate():
 		var c: Dictionary = game.cities[id]
 		if c.has("shut") or randf() > 0.3 * _guard(c, "clinic"):
 			continue
-		var to: Array = game.neighbors(id).filter(func(o): return not o.has("shut") and game.t - int(o.get("sick_t", -99)) > IMMUNE)
+		var to: Array = (game.neighbors(id) + Trade.joined(game, id)).filter(func(o): return not o.has("shut") and game.t - int(o.get("sick_t", -99)) > IMMUNE)
 		if to.is_empty():
 			continue
 		var o: Dictionary = to.pick_random()
@@ -359,12 +359,12 @@ static func _doctor_cost(game, w: Dictionary) -> int:
 		n += game.cities[id]["pop"] / 10000.0 * DOCTOR_PER
 	return maxi(30, roundi(n))
 
-## 곡식을 팔 나라: 사이가 20 이상이고 군량이 넉넉한 나라 가운데 가장 사이좋은 나라
+## 곡식을 팔 나라: 사이가 20 이상(교역 약속이 있으면 0 이상)이고 군량이 넉넉한 나라 가운데 가장 사이좋은 나라
 static func seller(game, w: Dictionary) -> String:
 	var need := food_need(game, w)
 	var best := ""
 	for f in game.facs:
-		if f == w["f"] or not game.facs[f]["alive"] or game.facs[f]["food"] < need * 2 or game.get_rel(w["f"], f) < 20:
+		if f == w["f"] or not game.facs[f]["alive"] or game.facs[f]["food"] < need * 2 or game.get_rel(w["f"], f) < (0 if Pacts.has(game, w["f"], f, "trade") else 20):
 			continue
 		if best == "" or game.get_rel(w["f"], f) > game.get_rel(w["f"], best):
 			best = f
