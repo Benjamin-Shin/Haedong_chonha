@@ -89,6 +89,8 @@ static func chance(game, kind: String, lead: String, who: String = "") -> int:
 static func can_act(game, kind: String, lead: String, who: String = "") -> bool:
 	if not ready(game) or not KINDS.has(kind) or not rival(game, lead):
 		return false
+	if kind == "slander" and Houses.on(game) and Houses.kin(game, Houses.of(game, game.people[lead])):
+		return false   # 사돈은 모함하지 않는다
 	if kind == "rift" and not rift_targets(game, lead).any(func(g): return g["id"] == who):
 		return false
 	return int(game.pv(game.people[Bonds.me(game)])["gold"]) >= KINDS[kind][1]
@@ -146,6 +148,7 @@ static func _slandered(game, my: String, lead: String) -> String:
 	var h: Dictionary = game.people[lead]
 	_smear(game, h, 20, 0)
 	h["off"] = maxi(1, int(h["off"]) - 1)
+	Houses.with(game, lead, -40, "왕에게 고발함")
 	h["loy"] = maxi(0, int(h["loy"]) - 15)
 	var msg := "왕이 우리 말을 믿었다. %s의 벼슬이 낮아졌다. (영향력 -20)" % h["name"]
 	if Court.is_lord(game, h):
@@ -168,6 +171,7 @@ static func _failed(game, kind: String, lead: String) -> String:
 	if randf() >= caught:
 		return Bonds._done(game, "%s은(는) 뜻대로 되지 않았다. 다행히 누가 꾸몄는지는 드러나지 않았다." % KINDS[kind][0], "info")
 	h["grudge_t"] = game.t
+	Houses.with(game, lead, -40 if kind == "slander" else -12, "모함이 들킴" if kind == "slander" else "계략이 들킴")
 	var said := Bonds._quote(game, lead, "caught")
 	Bonds.add(game, lead, my, -20)
 	if kind != "slander":
@@ -189,7 +193,7 @@ static func _failed(game, kind: String, lead: String) -> String:
 static func plot_chance(game, lead: String) -> float:
 	var my := Bonds.me(game)
 	var p: float = 0.015 + Party.share(game, my) * 0.06 - Bonds.bond(game, lead, my) * 0.0004
-	return clampf(p + (0.1 if grudge(game, lead) else 0.0), 0.0, 0.2)
+	return clampf((p + (0.1 if grudge(game, lead) else 0.0)) * Houses.malice(game, lead), 0.0, 0.25)
 
 
 ## 계절마다: 답하지 않은 계략은 그대로 당하고, 새 계략이 생기는지 본다.
@@ -298,6 +302,8 @@ static func answer(game, id: String) -> String:
 		"counter": won = roll <= counter_chance(game)
 		"pay": won = true
 	game.plot = {}
+	if r["known"] and id != "counter":
+		Houses.with(game, by["id"], -10, "계략을 당함")
 	if won:
 		if id == "pay":
 			g["gold"] -= cost
@@ -310,6 +316,7 @@ static func answer(game, id: String) -> String:
 		if id == "counter":
 			_smear(game, by, 12, 8)
 			by["grudge_t"] = game.t
+			Houses.with(game, by["id"], -12, "계략을 밝혀냄")
 			msg = "%s이(가) 꾸민 일임을 조정에 밝혔다. %s의 영향력이 12, 명성이 8 떨어졌다. " % [by["name"], by["name"]] + msg
 		return Bonds._done(game, msg)
 	var why := "" if id == "ignore" else ("증거를 대지 못했다. " if id == "counter" else "말이 통하지 않았다. ")
