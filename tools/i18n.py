@@ -23,7 +23,7 @@ OLD = ["era_four", "era_north_south", "era_goryeo", "era_joseon", "era_modern"]
 NEW = ["era_contemporary", "era_future"]
 GROUPS = {
     "ui": ["scripts/**/*.gd"],
-    "world": ["data/eras.json", "data/battle.json", "data/troops.json", "data/ships.json", "data/endings.json", "data/sounds.json", "data/world/offices.json", "data/world/speech.json", "data/world/difficulty.json", "data/world/woes.json"]
+    "world": ["data/eras.json", "data/battle.json", "data/troops.json", "data/ships.json", "data/endings.json", "data/sounds.json", "data/world/offices.json", "data/world/speech.json", "data/world/difficulty.json", "data/world/woes.json", "data/world/trade.json"]
     + ["data/%s/%s.json" % (e, f) for e in OLD + NEW for f in ("era", "factions", "clans")] + ["data/era_four/variant_*.json"],
     "events": ["data/%s/%s.json" % (e, f) for e in OLD for f in ("event_scripts", "forced_events", "forks", "life_events", "goguryeo")],
     "guide": ["data/world/guide.json"] + ["data/%s/guide.json" % e for e in OLD + NEW],

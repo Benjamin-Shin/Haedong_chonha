@@ -148,6 +148,8 @@ func tip_ready(id: String) -> bool:
 			return kind() == "lord" and ctl[0].has("store") and ctl[0]["store"]["gold"] >= STORE_RICH
 		"woe":
 			return not _omen().is_empty()
+		"trade":
+			return rule and not Game.trade["routes"].is_empty()
 		"loy":
 			return _sad() != ""
 		"hire":
@@ -207,6 +209,7 @@ func _keys(id: String) -> Array:
 		"petition": return ["petition"]
 		"campaign": return ["campaign"]
 		"end": return ["end"]
+		"trade": return ["trade"]
 		"war": return ["dip"]
 		"phase": return ["phase"]
 		"free": return ["help"]

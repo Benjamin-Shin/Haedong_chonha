@@ -10,6 +10,8 @@ signal empty_clicked
 const MASK_SCALE := 2.0
 const INK := Color("2a1d12")
 const ROAD := Color(0.30, 0.20, 0.11, 0.42)
+const TRADE_ROUTE := Color(0.95, 0.75, 0.25, 0.9)
+const TRADE_CUT := Color(0.85, 0.25, 0.18, 0.9)
 const SEA_ROUTE := Color(0.85, 0.92, 0.93, 0.32)
 const PLATE := Color(0.10, 0.07, 0.05, 0.78)
 const PAPER_HI := Color("fbf3e0")
@@ -273,6 +275,10 @@ func _draw() -> void:
 			_dashed_curve(a, b, SEA_ROUTE, 1.4 / z + 0.3, 6.0)
 		else:
 			_dotted(a, b, ROAD, minf(1.0 / sqrt(z) + 0.4, 4.0 / z), minf(6.0, 26.0 / z))
+	# 우리 교역로: 금빛 선. 막힌 길은 붉게
+	for r in Game.trade["routes"]:
+		if GameData.city_pos.has(r["from"]) and GameData.city_pos.has(r["to"]):
+			_dashed_curve(GameData.city_pos[r["from"]], GameData.city_pos[r["to"]], TRADE_CUT if int(r["cut"]) > Game.t else TRADE_ROUTE, 2.2 / z + 0.4, 3.0)
 	# 길 위의 지형: 강을 건너는 곳(물결 두 줄)과 산을 넘는 고갯길(봉우리 꺾쇠). 전투에서 수비 측이 유리하다
 	var seen := {}
 	var boats: Array = []
