@@ -108,8 +108,8 @@ func _data() -> void:
 			for f in w.get("nation", []):
 				if not f in D.faction_ids():
 					wrong.append([d["id"], f])
-	_check(ids.size() == 60 and Feats.list().size() == 60, "업적 60개, 겹치는 id 없음")
-	_check(D.eras.all(func(e): return Feats.of_era(e["id"]).size() == 6) and Feats.of_era("common").size() == 18, "시대마다 6개, 공통 18개")
+	_check(ids.size() == 61 and Feats.list().size() == 61, "업적 61개, 겹치는 id 없음")
+	_check(D.eras.all(func(e): return Feats.of_era(e["id"]).size() == 6) and Feats.of_era("common").size() == 19, "시대마다 6개, 공통 19개")
 	_check(wrong.is_empty(), "조건의 id가 자료에 있다 %s" % [wrong])
 
 func _dir(era: String) -> String:

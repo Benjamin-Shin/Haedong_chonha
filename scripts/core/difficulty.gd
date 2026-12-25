@@ -1,6 +1,6 @@
 class_name Difficulty
 extends RefCounted
-## 난이도: 싸움, 살림, 재해, 외교 네 칸을 이야기·보통·어려움으로 맞춘다. 설명은 docs/difficulty.md, 값은 data/world/difficulty.json.
+## 난이도: 싸움, 살림, 재해, 외교, 조정 다섯 칸을 이야기·보통·어려움으로 맞춘다. 설명은 docs/difficulty.md, 값은 data/world/difficulty.json.
 ## 상태는 Game.diff {칸: 단계 id}와 Game.diff_low {칸: 가장 낮았던 단계의 번호}에 담겨 함께 저장된다. 현대와 미래는 Corp의 같은 이름에 담긴다. 적히지 않은 칸은 보통이다.
 
 const FILE := "res://data/world/difficulty.json"
