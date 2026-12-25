@@ -2319,5 +2319,7 @@
 "대장선": ["Flagship", "大将船", "旗舰"],
 "물살 · 차례마다 한 칸 밀린다. 물살을 타고 치면 %d%% 세고, 거스르면 그만큼 약하다": ["Current · pushes ships one tile each turn. Attacks with the current are {0}% stronger, against it as much weaker", "潮の流れ · 手ごとに一マス流される。流れに乗って打てば{0}%強く、逆らえばその分弱い", "潮流 · 每回合推动一格。顺流攻击强{0}%，逆流则相应减弱"],
 "[color=#9fd08a]에워싸기 +%d%%[/color]": ["[color=#9fd08a]Surrounding +{0}%[/color]", "[color=#9fd08a]包囲 +{0}%[/color]", "[color=#9fd08a]包围 +{0}%[/color]"],
-"[b]%s[/b]\n%s.\n공격 함대 손실 %d명\n막는 함대 손실 %d명": ["[b]{0}[/b]\n{1}.\nAttacking fleet lost {2} men\nDefending fleet lost {3} men", "[b]{0}[/b]\n{1}。\n攻撃側の艦隊の損失{2}人\n守る艦隊の損失{3}人", "[b]{0}[/b]\n{1}。\n进攻舰队损失{2}人\n防守舰队损失{3}人"]
+"[b]%s[/b]\n%s.\n공격 함대 손실 %d명\n막는 함대 손실 %d명": ["[b]{0}[/b]\n{1}.\nAttacking fleet lost {2} men\nDefending fleet lost {3} men", "[b]{0}[/b]\n{1}。\n攻撃側の艦隊の損失{2}人\n守る艦隊の損失{3}人", "[b]{0}[/b]\n{1}。\n进攻舰队损失{2}人\n防守舰队损失{3}人"],
+"곡 폴더 열기": ["Open Music Folder", "曲のフォルダーを開く", "打开歌曲文件夹"],
+"넣은 곡은 게임을 다시 켜면 나옵니다.": ["Added songs play after you restart the game.", "入れた曲はゲームを起動し直すと流れます。", "添加的歌曲在重新启动游戏后播放。"]
 }

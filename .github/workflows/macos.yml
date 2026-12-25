@@ -1,0 +1,77 @@
+# 맥 앱을 만들고, 서명을 검사하고, 깃허브의 맥에서 켜 본다 (docs/linux_macos.md).
+name: macOS
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - export_presets.cfg
+      - tools/build_macos.sh
+      - tools/macos_zip.py
+      - .github/workflows/macos.yml
+permissions:
+  contents: read
+jobs:
+  build:
+    # 애플 칩과 인텔
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 고도와 내보내기 틀
+        run: |
+          B=https://github.com/godotengine/godot/releases/download/4.8-stable
+          mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
+          curl -sSLf -O "$B/Godot_v4.8-stable_macos.$(uname -m).zip" -O "$B/Godot_v4.8-stable_export_templates.tpz" -O "$B/SHA512-SUMS.txt"
+          grep -E " (Godot_v4.8-stable_macos.$(uname -m).zip|Godot_v4.8-stable_export_templates.tpz)\$" SHA512-SUMS.txt | shasum -a 512 -c
+          unzip -q Godot_v4.8-stable_macos.$(uname -m).zip
+          T="$HOME/Library/Application Support/Godot/export_templates/4.8.stable"
+          mkdir -p "$T"
+          unzip -qoj Godot_v4.8-stable_export_templates.tpz templates/macos.zip templates/version.txt -d "$T"
+      - name: 만들기
+        run: sh tools/build_macos.sh "$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: 서명 검사
+        run: |
+          mkdir out && ditto -x -k export/macos/haedong_macos.zip out
+          codesign -dvv "out/haedong/Haedong Cheonha.app"
+          codesign --verify --deep --strict --verbose=4 "out/haedong/Haedong Cheonha.app" && exit 0
+          # 무엇이 다른지 보이게, 애플 도구로 다시 서명한 것과 견준다
+          cp -R "out/haedong/Haedong Cheonha.app" again.app
+          codesign --force --deep -s - again.app
+          codesign --verify --deep --strict --verbose=4 again.app || true
+          diff "out/haedong/Haedong Cheonha.app/Contents/_CodeSignature/CodeResources" again.app/Contents/_CodeSignature/CodeResources | cat -v || true
+          exit 1
+      - name: 켜 보기
+        run: |
+          APP="out/haedong/Haedong Cheonha.app"
+          # 더블클릭처럼 켜서 화면을 찍고, 그다음 직접 켜서 기록을 본다 (기록 파일은 게임이 꺼져야 다 적힌다)
+          open -n "$APP"
+          sleep 25
+          pgrep -f "$APP/Contents/MacOS" || { echo '::error::게임이 꺼졌다'; exit 1; }
+          screencapture -x screen.png
+          pkill -f "$APP/Contents/MacOS"; sleep 2
+          mkdir frames
+          "$APP/Contents/MacOS/Haedong Cheonha" --verbose --quit-after 60 --write-movie "$PWD/frames/f.png" --fixed-fps 10 --log-file "$PWD/game.log" > run.log 2>&1 &
+          P=$!
+          for i in $(seq 60); do kill -0 $P 2>/dev/null || break; sleep 2; done
+          if kill -0 $P 2>/dev/null; then echo '::error::끝나지 않는다'; kill -9 $P; head -100 run.log; exit 1; fi
+          wait $P || { echo '::error::잘못 끝났다'; tail -100 run.log; exit 1; }
+          grep -vE '^(Loading resource|Orphan|Leaked)' run.log | head -80
+          if grep -q 'SCRIPT ERROR' run.log; then echo '::error::스크립트 오류'; exit 1; fi
+          ls -l screen.png; ls -l frames | tail -3
+          echo "::notice::켜짐 $(uname -m) macOS $(sw_vers -productVersion) · $(grep -m1 -E '^(Metal|Vulkan|OpenGL)' run.log)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            screen.png
+            frames/f00000059.png
+            build.log
+            run.log

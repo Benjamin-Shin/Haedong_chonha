@@ -52,9 +52,20 @@ func _ready() -> void:
 
 
 # ───────────── 곡 찾기 ─────────────
-## 내보낸 게임에서 곡을 넣는 폴더 (실행 파일 옆 music). 편집기에서 돌릴 때는 빈 값
+## 내보낸 게임에서 곡을 넣는 폴더: 실행 파일 옆 music. 편집기에서 돌릴 때는 빈 값.
+## 맥은 받은 앱을 다른 자리에서 켜기도 해서(App Translocation) 옆을 믿을 수 없으므로 저장 폴더의 music을 쓴다.
 func beside() -> String:
-	return "" if OS.has_feature("editor") else OS.get_executable_path().get_base_dir().path_join("music")
+	return "" if OS.has_feature("editor") else folder(OS.get_name(), OS.get_executable_path())
+
+
+static func folder(os: String, exe: String) -> String:
+	return ProjectSettings.globalize_path("user://music") if os == "macOS" else exe.get_base_dir().path_join("music")
+
+
+## 곡 폴더를 파일 창으로 연다. 없으면 만든다
+func open_folder() -> void:
+	DirAccess.make_dir_recursive_absolute(beside())
+	OS.shell_open(beside())
 
 
 func scan() -> void:
@@ -69,7 +80,7 @@ func scan() -> void:
 		else:
 			names[f] = dir.path_join(f)
 	_look(dir, names)
-	# 내보낸 게임은 실행 파일 옆 music 폴더의 곡도 튼다. 이름이 같으면 이쪽을 쓴다
+	# 내보낸 게임은 따로 둔 music 폴더(beside)의 곡도 튼다. 이름이 같으면 이쪽을 쓴다
 	var out_dir := beside()
 	if out_dir != "":
 		_look(out_dir, names)
@@ -359,7 +370,7 @@ func _apply() -> void:
 ## 소리 설정 창에 보일 한 줄 안내
 func status() -> String:
 	if songs.is_empty():
-		return "넣은 곡이 없습니다. %s 폴더에 김_1.ogg처럼 넣으면 나옵니다." % ("assets/music" if beside() == "" else "실행 파일 옆 music")
+		return "넣은 곡이 없습니다. %s 폴더에 김_1.ogg처럼 넣으면 나옵니다." % ("assets/music" if beside() == "" else "music" if OS.get_name() == "macOS" else "실행 파일 옆 music")
 	var n := 0
 	for k in songs:
 		n += songs[k].size()
