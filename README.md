@@ -29,7 +29,8 @@
 - 직접 지휘하는 싸움(`docs/skirmish.md`): 플레이어가 공격하거나 공격받으면 칸 위에서 부대를 움직여 싸운다 (이동, 공격, 책략, 일기토, 성문, 구원군, 후퇴). 자동으로 처리할 수도 있고, 컴퓨터끼리는 늘 자동이다. 바다를 건널 때와 임진왜란 같은 역사 속 해전에서는 배로 싸운다(`docs/naval.md`)
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
-- ESC 메뉴: 저장, 옵션(전체 화면, 소리, 게임 설정), 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
+- 업적(`docs/achievements.md`): 판이 끝나도 남는 기록 60개. 시작 화면과 ESC 메뉴에서 본다
+- ESC 메뉴: 저장, 옵션(전체 화면, 소리, 게임 설정), 업적, 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
 - 다국어(`docs/i18n.md`): 한국어, 영어, 일본어, 중국어 간체. 시작 화면이나 옵션 창에서 고른다. 아직 번역하지 않은 글은 한국어로 보인다
 - 창작마당(`docs/mods.md`): 플레이어가 만든 인물, 가문, 사건, 시작 판도, 그림, 곡, 번역을 꾸러미로 넣고 켠다. 본보기 셋이 `mods` 폴더에 있다
 - 길잡이와 도움말(`docs/guide.md`): 처음 하는 사람에게 나라, 왕, 성주, 벼슬아치, 상인, 노예 같은 처지에 맞는 첫 할 일을 한 걸음씩 알려 준다. 도움말은 위쪽 단추나 F1
@@ -62,6 +63,8 @@ godot --headless --path . --script res://tests/steward_test.gd
 godot --headless --path . --script res://tests/woes_test.gd
 # 관리 이동: 길, 계절마다 3칸, 끊긴 길, 저장, 화면
 godot --headless --path . --script res://tests/travel_test.gd
+# 업적: 목록의 조건, 얻기, 난이도, 저장, 화면
+godot --headless --path . --script res://tests/feats_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
 godot --headless --path . --script res://tests/game_menu_test.gd
 # 옛 시대 길잡이: 처지마다 시키는 대로 따라가기, 귀띔, 도움말, 저장

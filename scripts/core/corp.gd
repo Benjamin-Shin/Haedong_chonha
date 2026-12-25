@@ -69,12 +69,13 @@ var births: Array = []           # 이번 계절에 우리 가문에 태어났�
 var over := ""                   # "" | "bankrupt" | "line" | "end" | "mars" | "union"
 var gen := 1                     # 몇 대 회장인가
 var next_id := 0
+var feats: Dictionary = {}       # 이 회사가 이룬 업적 {id: 해} (feats.gd)
 var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
 var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 내수 전체
 var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail", "feats"]
 
 
 func _init() -> void:
@@ -1282,9 +1283,11 @@ func end_turn() -> void:
 		return
 	Future.season(self)
 	if over != "":
+		Feats.check_corp(self)
 		return
 	if year() > end_year:
 		over = "end"
+		Feats.check_corp(self)
 		return
 	if t == (2001 - start_year) * 4 and start_year < 2000:
 		_millennium()
@@ -1292,6 +1295,7 @@ func end_turn() -> void:
 	_offers()
 	_strikes()
 	_market()   # 지도와 창에 이번 계절의 전망을 보여 준다
+	Feats.check_corp(self)
 
 func _bankrupt(f: Dictionary) -> void:
 	if f["id"] != me and not f.get("saved", false):

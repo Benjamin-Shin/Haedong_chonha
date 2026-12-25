@@ -560,6 +560,15 @@ func _show_title(force_bg: String = "") -> void:
 		await ModWindow.open(self)
 		_show_title(force_bg if force_bg != "" else bg_path))
 	title_screen.add_child(mb2)
+	var fb = Button.new()
+	fb.text = "업적"
+	fb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	fb.offset_left = -560
+	fb.offset_right = -440
+	fb.offset_top = -62
+	fb.offset_bottom = -20
+	fb.pressed.connect(func(): FeatsWindow.open(self))
+	title_screen.add_child(fb)
 	var qb = Button.new()
 	qb.text = "게임 종료"
 	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -672,6 +681,7 @@ func _pick_options(life: bool = false) -> bool:
 	var pack_checks: Array = []
 	if not packs.is_empty():
 		box.add_child(_section("창작마당에서 켠 이야기"))
+		box.add_child(_text("[color=#b9aa92]이야기를 하나라도 켜고 시작한 판에서는 업적을 얻지 못합니다.[/color]"))
 	for p in packs:
 		var cb = CheckBox.new()
 		cb.text = "%s · 만든 사람 %s" % [p.info["name"], p.info["author"]]
@@ -2646,6 +2656,8 @@ func _on_end_turn() -> void:
 
 ## 턴이나 전투 뒤에 생긴 일(분기점 선택, 통일, 멸망)을 차례로 보여 준다.
 func _after_events() -> void:
+	Feats.check(Game)      # 턴 사이에 치른 전투로 통일했을 수도 있다
+	FeatsWindow.tell(self)
 	await _show_stories()
 	while not Game.pending_choices.is_empty():
 		var fk: Dictionary = Game.pending_choices[0]
@@ -2668,6 +2680,7 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
 		await Game.run_sea()
+		FeatsWindow.tell(self)
 		await _show_stories()
 	await _show_woes()
 	await _show_envoy()
