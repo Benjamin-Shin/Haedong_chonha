@@ -5,6 +5,8 @@ extends RefCounted
 ## 떠난 사람도 어느 성엔가 있으므로 "c"는 늘 at과 같다. 다른 일(부름, 함락 …)로 "c"나 섬기는 나라가 바뀌면 이동은 저절로 무효가 된다 (on).
 
 const STEP := 3   # 한 계절에 지나는 성의 수
+const RAIL := 6   # 철도가 놓인 나라
+const HAUL := 3   # 철도로 부대가 한 번에 지나는 성의 수
 
 
 ## 길을 가는 중인가. 길 위의 사람은 어느 성에서도 일하지 않는다 (Game.gens_in이 뺀다).
@@ -50,8 +52,28 @@ static func route(game, f: String, from: String, to: String) -> Array:
 	return out
 
 
-static func seasons(steps: int) -> int:
-	return ceili(steps / float(STEP))
+static func step(game, f: String) -> int:
+	return RAIL if Tech.k(game, f, "rail") > 0 else STEP
+
+
+static func seasons(steps: int, pace: int = STEP) -> int:
+	return ceili(steps / float(pace))
+
+
+## 부대가 곧바로 옮겨 갈 수 있는 우리 성들: 맞닿은 성, 철도가 있으면 이어진 우리 성을 셋까지
+static func haul(game, src: Dictionary) -> Array:
+	var f: String = src["f"]
+	var dist := {src["id"]: 0}
+	var queue: Array = [src["id"]]
+	var far := HAUL if Tech.k(game, f, "rail") > 0 else 1
+	while not queue.is_empty():
+		var id: String = queue.pop_front()
+		if dist[id] < far:
+			for n in near(game, id):
+				if not dist.has(n) and game.cities[n]["f"] == f:
+					dist[n] = dist[id] + 1
+					queue.append(n)
+	return dist.keys().slice(1)
 
 
 ## 이 성에서 사람을 보낼 수 있는 우리 성들
@@ -61,7 +83,7 @@ static func targets(game, src: Dictionary) -> Array:
 
 ## 앞으로 몇 계절 뒤에 닿는가. 길이 끊겼으면 0
 static func left(game, g: Dictionary) -> int:
-	return seasons(route(game, g["f"], g["trip"]["at"], g["trip"]["to"]).size())
+	return seasons(route(game, g["f"], g["trip"]["at"], g["trip"]["to"]).size(), step(game, g["f"]))
 
 
 # ───────────── 떠나기와 멈추기 ─────────────
@@ -74,7 +96,7 @@ static func cmd_go(game, src: Dictionary, dst: Dictionary, gids: Array) -> Strin
 	for g in who:
 		g["trip"] = {"f": g["f"], "from": src["id"], "at": src["id"], "to": dst["id"]}
 	_after(game, who)
-	return Josa.fix("%s이(가) %s에서 %s(으)로 길을 떠났다. %d칸, %d계절 뒤 도착." % [names(who), src["name"], dst["name"], path.size(), seasons(path.size())])
+	return Josa.fix("%s이(가) %s에서 %s(으)로 길을 떠났다. %d칸, %d계절 뒤 도착." % [names(who), src["name"], dst["name"], path.size(), seasons(path.size(), step(game, src["f"]))])
 
 
 ## 플레이어가 이 사람의 이동을 멈출 수 있는가: 우리 성에 머무는 동안, 나라를 다스리거나 그 성의 성주이거나 주인공 자신일 때
@@ -126,7 +148,7 @@ static func season(game) -> void:
 			var why := "%s이(가) 남의 땅이 되어" % game.cities[to]["name"] if lost else "%s(으)로 가는 길이 끊겨" % game.cities[to]["name"]
 			_halt(game, g, why)
 			continue
-		var next: String = path[mini(STEP, path.size()) - 1]
+		var next: String = path[mini(step(game, g["f"]), path.size()) - 1]
 		g["c"] = next
 		trip["at"] = next
 		if next == to:

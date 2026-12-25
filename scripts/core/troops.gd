@@ -21,15 +21,20 @@ static func spec(game, id: String) -> Dictionary:
 	return out
 
 
-static func _fits(r: Dictionary, f: String, era: String, year: int) -> bool:
-	return year >= int(r.get("year", 0)) and (not r.has("era") or era in r["era"]) and (not r.has("f") or f in r["f"])
+## 이 줄이 지금 이 나라에 맞는가. tech가 적힌 줄은 플레이어의 나라에서는 해가 아니라 기술이 연다 (tech.gd).
+static func fits(game, r: Dictionary, f: String) -> bool:
+	if r.has("era") and not game.era_id in r["era"]:
+		return false
+	if r.has("tech") and f == game.player:
+		return Tech.has(game, f, r["tech"]) and (r.get("any", false) or not r.has("f") or f in r["f"]) and not f in r.get("not", [])
+	return game.year() >= int(r.get("year", 0)) and (not r.has("f") or f in r["f"])
 
 
 ## 이 나라가 지금 세울 수 있는 부대: 역할 → 부대 id들 (새것이 앞)
 static func roster(game, f: String) -> Dictionary:
 	var out := {}
 	for r in game.troops_data()["roster"]:
-		if not _fits(r, f, game.era_id, game.year()):
+		if not fits(game, r, f):
 			continue
 		if r["unit"] == "":
 			out.erase(r["role"])
@@ -43,7 +48,7 @@ static func roster(game, f: String) -> Dictionary:
 static func level(game, f: String) -> int:
 	var lv := 1
 	for r in game.troops_data()["levels"]:
-		if _fits(r, f, game.era_id, game.year()):
+		if fits(game, r, f):
 			lv = int(r["level"])
 	return lv
 
@@ -54,7 +59,13 @@ static func edge(game, af: String, df: String) -> Array:
 		return [1.0, 1.0]
 	var gap := level(game, af) - level(game, df)
 	var k := 1.0 + minf(absf(gap) * float(game.troops_data()["step"]), float(game.troops_data()["most"]))
-	return [k, 1.0] if gap > 0 else [1.0, k]
+	var out := [k, 1.0] if gap > 0 else [1.0, k]
+	# 비행기처럼 세대와 따로 힘을 보태는 기술. 둘 다 가졌으면 비긴다
+	var air := Tech.war(game, af) - Tech.war(game, df)
+	if absf(air) > 0.001:
+		out[0 if air > 0 else 1] *= 1.0 + absf(air)
+	var low := minf(out[0], out[1])
+	return [out[0] / low, out[1] / low]
 
 
 static func edge_text(game, af: String, df: String) -> String:

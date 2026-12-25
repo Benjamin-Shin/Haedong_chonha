@@ -150,6 +150,8 @@ func tip_ready(id: String) -> bool:
 			return not _omen().is_empty()
 		"trade":
 			return rule and not Game.trade["routes"].is_empty()
+		"tech":
+			return rule and Game.t >= state["t0"] + 2 and Game.tech["now"] == "" and Game.facs[Game.player]["gold"] >= Tech.COST * 3 and not Tech.open(Game).is_empty()
 		"loy":
 			return _sad() != ""
 		"hire":
@@ -210,6 +212,7 @@ func _keys(id: String) -> Array:
 		"campaign": return ["campaign"]
 		"end": return ["end"]
 		"trade": return ["trade"]
+		"tech": return ["tech"]
 		"war": return ["dip"]
 		"phase": return ["phase"]
 		"free": return ["help"]
@@ -269,7 +272,7 @@ func values() -> Dictionary:
 		"hero": g.get("name", ""), "role": Game.role(g) if not g.is_empty() else "", "city": cname.call(h),
 		"acts": Game.max_act(Game.cities[h]) if Game.cities.has(h) else 1, "sad": cname.call(_sad()), "guest": cname.call(_guest()),
 		"duty": "출전·순찰" if not g.is_empty() and Offices.track(g) == "mil" else "정무 보좌",
-		"travel": Travel.STEP,
+		"travel": Travel.step(Game, Game.player), "tech_cost": Tech.COST, "tech_late": Tech.LATE,
 		"woe": "" if omen.is_empty() else Woes.label(omen["w"]), "woe_city": "" if omen.is_empty() else cname.call(omen["c"]),
 		"people_more": "" if kind() == "lord" else "\n도읍처럼 장수가 셋 넘게 모인 성에서 [b]관리 이동[/b]으로 나누어 보내도 좋습니다.",
 		"hero_ap": Game.HERO_AP, "meet_ap": Bonds.MEET_AP, "learn": Bonds.LEARN_BOND, "recommend": Bonds.RECOMMEND_BOND, "join": Party.JOIN_BOND,
