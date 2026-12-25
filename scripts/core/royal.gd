@@ -60,6 +60,11 @@ static func _born(g: Dictionary) -> String:
 	return "normal"
 
 
+## 왕의 성격이 moods 가운데 하나이고, 기록에 남은 씀씀이가 정해진 왕이면 topic도 그것인가
+static func fits(game, f: String, moods: Array, topic := "") -> bool:
+	return kind(game, f) in moods and (topic == "" or topic in record(game, game.facs[f]["ruler"]).get("only", [topic]))
+
+
 static func def(game, f: String) -> Dictionary:
 	return data()["kinds"][kind(game, f)]
 
@@ -154,7 +159,8 @@ static func _whim(game, f: String) -> void:
 	var gold: int = mini(F["gold"], roundi(income(game, f)["gold"] * d["whim"] * WHIM_EVERY / 4.0))
 	if gold <= 0:
 		return
-	F["whim"] = {"id": data()["whims"].pick_random()["id"], "gold": gold, "king": F["ruler"], "kind": kind(game, f)}
+	var ids: Array = data()["whims"].map(func(x): return x["id"]).filter(func(x): return x in record(game, F["ruler"]).get("only", [x]))
+	F["whim"] = {"id": ids.pick_random(), "gold": gold, "king": F["ruler"], "kind": kind(game, f)}
 	if not game.commands_nation():
 		answer(game, "let")
 
