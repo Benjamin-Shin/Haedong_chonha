@@ -2497,10 +2497,10 @@
 "벼슬 %+d칸": ["Rank {0} step", "官位 {0}段", "官阶 {0}级"],
 "지난 일의 책임을 지고 한 칸 내려갔다.": ["Held responsible for a past matter and lowered one rank.", "過去の事の責めを負い、一段下がった。", "因往事担责，降了一级。"],
 "공적 %d": ["Merit {0}", "功績 {0}", "功绩 {0}"],
-"%s을 걸은 지 또 한 해. %s": ["Another year on the {0}. {1}", "{0}を歩んでまた一年。{1}", "走在{0}又一年。{1}"],
+"%s을(를) 걸은 지 또 한 해. %s": ["Another year on the {0}. {1}", "{0}を歩んでまた一年。{1}", "走在{0}又一年。{1}"],
 "%s에 올랐다.": ["Rose to {0}.", "{0}に上がった。", "升至{0}。"],
 "이제 %s.": ["Now: {0}.", "これからは：{0}。", "今后：{0}。"],
 "문관 %s · 무관 %s": ["Civil {0} · Military {1}", "文官 {0} · 武官 {1}", "文官 {0} · 武官 {1}"],
-"정3품 당상에 오르려면 왕과의 친밀도가 %d은 되어야 합니다. 저울이 공론 쪽으로 많이 기울었으면 왕도 막지 못합니다.": ["To reach the upper senior 3rd rank you need friendship {0} with the king. If the scale leans far toward public opinion, even the king cannot stop it.", "正三品堂上に上るには王との親密度が{0}必要です。天秤が公論へ大きく傾いていれば、王も止められません。", "升至正三品堂上需与国王亲密度达到{0}。若天平大幅偏向公论，国王也无法阻拦。"],
+"정3품 당상에 오르려면 왕과의 친밀도가 %d은(는) 되어야 합니다. 저울이 공론 쪽으로 많이 기울었으면 왕도 막지 못합니다.": ["To reach the upper senior 3rd rank you need friendship {0} with the king. If the scale leans far toward public opinion, even the king cannot stop it.", "正三品堂上に上るには王との親密度が{0}必要です。天秤が公論へ大きく傾いていれば、王も止められません。", "升至正三品堂上需与国王亲密度达到{0}。若天平大幅偏向公论，国王也无法阻拦。"],
 "일손이 들지 않는다. 고를 때까지 남아 있다": ["Costs no action. It stays until you choose", "手間はかからない。選ぶまで残る", "不耗行动次数。会保留到你选择为止"]
 }

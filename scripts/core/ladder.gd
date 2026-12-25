@@ -112,7 +112,7 @@ static func season(game) -> void:
 	if game.season() == 0 and game.affairs["path"] != "":
 		var p: Dictionary = system(g["f"])["paths"][game.affairs["path"]]
 		var told := Affairs.apply_plain(game, p["yearly"])
-		game.add_log("%s을 걸은 지 또 한 해. %s" % [p["name"], told], "info")
+		game.add_log("%s을(를) 걸은 지 또 한 해. %s" % [p["name"], told], "info")
 	var nx := next(game)
 	if nx.is_empty() or int(nx[2]) > 0 or int(g["merit"]) < int(nx[1]):
 		return
@@ -172,6 +172,6 @@ static func table_text(game, f: String) -> String:
 		t += "[color=#%s]%s[/color]  문관 %s · 무관 %s\n" % ["9fd0ff" if i == mine else "e8b64a", r["name"], _name(f, i, "civ", game.year()), _name(f, i, "mil", game.year())]
 		if r["gain"] != "":
 			t += "　　%s\n" % r["gain"]
-	t += "\n[color=#e8b64a]당상[/color]  정3품 당상에 오르려면 왕과의 친밀도가 %d은 되어야 합니다. 저울이 공론 쪽으로 많이 기울었으면 왕도 막지 못합니다.\n" % KING_NEED
+	t += "\n[color=#e8b64a]당상[/color]  정3품 당상에 오르려면 왕과의 친밀도가 %d은(는) 되어야 합니다. 저울이 공론 쪽으로 많이 기울었으면 왕도 막지 못합니다.\n" % KING_NEED
 	t += "\n[color=#9fd0ff]기록에 있는 것[/color]\n" + "".join(s["source"].map(func(x): return "· %s\n" % x))
 	return t + "\n[color=#f0a48f]게임에서 정한 것[/color]\n" + "".join(s["invented"].map(func(x): return "· %s\n" % x))
