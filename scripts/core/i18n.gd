@@ -125,8 +125,23 @@ func _load(id: String) -> void:
 			var d = JSON.parse_string(FileAccess.get_file_as_string(DIR.path_join(f)))
 			if d is Dictionary:
 				_add_file(d, id, f)
+	for p in Mods.live():
+		_add_mod(p, id)
 	for i in tpls.size():
 		_index(i)
+
+
+## 켠 꾸러미의 번역. 게임이 이미 옮긴 글은 바꾸지 않는다
+func _add_mod(p: ModCheck, id: String) -> void:
+	var who := {}
+	for e in p.story.get("eras", {}):
+		for x in p.story["eras"][e]["people"]:
+			who[x["name"]] = true
+	var d: Dictionary = p.langs.get(id, {})
+	for k in d:
+		if who.has(k):
+			people[k] = d[k]
+		add(k, d[k])
 
 
 func _add_file(d: Dictionary, id: String, file: String) -> void:

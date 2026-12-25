@@ -1,0 +1,21 @@
+{
+ "people": [
+  {
+   "id": "sejong10_seo",
+   "name": "서다온",
+   "gender": "m",
+   "faction": "joseon",
+   "home": "hanseong",
+   "stats": {
+    "lead": 35,
+    "war": 25,
+    "int": 86,
+    "pol": 72,
+    "cha": 74
+   },
+   "appear": 1445,
+   "death": 1482,
+   "bio": "임금의 병을 돌본 젊은 의원. 지어낸 인물이다."
+  }
+ ]
+}

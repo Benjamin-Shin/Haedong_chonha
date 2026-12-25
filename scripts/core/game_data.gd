@@ -28,6 +28,10 @@ var roster := 1                  # 인물 규모 (ROSTER의 열쇠). load_era가
 var variant := ""                # 시작 판도 (era.json variants의 id). ""이면 사료를 따른 기본 판도
 var _base := ""                    # 이 시대가 빌려 쓰는 시대 팩의 자리 (era.json의 base). 없으면 ""
 var variant_data: Dictionary = {}  # 고른 시작 판도의 자료 파일. 현대(corp.gd)가 단지·경쟁 기업·사건을 여기서 읽는다
+var mods: Array = []             # 이 판에 넣은 이야기 꾸러미 (ModCheck.snapshot). 저장에 함께 남는다 (docs/mods.md)
+var mod_people: Dictionary = {}  # 꾸러미가 새로 만든 인물 id -> 꾸러미 이름
+var mod_events: Dictionary = {}  # 꾸러미의 사건 id -> 꾸러미 이름
+var mod_start := ""              # 이 시대에 쓰는 꾸러미 시작 판도의 이름
 var start_vassals: Array = []    # 시작할 때의 속국 [{vassal, to}] (시작 판도에서 온다)
 var worlds: Array = []           # 이 시대의 가상 세계 자료 (era.json의 worlds)
 var forks: Dictionary = {}
@@ -104,6 +108,7 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 	for c in _read(_file(dir, "/clans.json"))["clans"]:
 		clans[c["id"]] = c
 	_apply_variant(dir)
+	_apply_mods()
 	portraits = _read("res://data/portraits.json")
 	battle = _read("res://data/battle.json")
 	adj.clear()
@@ -204,6 +209,47 @@ func _apply_variant(dir: String) -> void:
 		rules[k] = rules.get(k, []) + d["rules_add"][k]
 	era["rules"] = rules
 	start_vassals = d.get("vassals", [])
+
+
+## 고른 꾸러미의 인물·가문·사건·시작 판도를 더한다. 자료는 ModCheck가 검사하고 빠진 칸을 채운 것이다.
+## 시작 판도는 그 시대에서 시작할 때만 들어 있고, 다음 시대로 넘어가면 시대가 달라 쓰지 않는다.
+func _apply_mods() -> void:
+	mod_people = {}
+	mod_events = {}
+	mod_start = ""
+	for src in mods:
+		var m: Dictionary = src.duplicate(true)
+		var s: Dictionary = m["start"]
+		if s.get("era", "") == era_id:
+			mod_start = s["name"]
+			for c in map["cities"]:
+				c["owner"] = s["owners"].get(c["id"], c["owner"])
+			_merge_by_id(factions, s["factions"])
+			for r in s["relations"]:
+				relations = relations.filter(func(o): return not (o["a"] in [r["a"], r["b"]] and o["b"] in [r["a"], r["b"]]))
+				relations.append(r)
+			start_vassals = start_vassals.filter(func(o): return not s["vassals"].any(func(v): return v["vassal"] == o["vassal"])) + s["vassals"]
+		var d: Dictionary = m["eras"].get(era_id, {})
+		_merge_by_id(people, d.get("people", []))
+		for p in d.get("people", []):
+			if p.get("new", false):
+				mod_people[p["id"]] = m["name"]
+		for c in d.get("clans", []):
+			clans[c["id"]] = c
+		for ev in d.get("events", []):
+			ev["fiction"] = true
+			mod_events[ev["id"]] = m["name"]
+			forced_events.append(ev)
+		for sc in d.get("scripts", []):
+			sc["fiction"] = true
+			sc["mod"] = m["name"]
+			sc["by"] = m["author"]
+			scripts[sc["id"]] = [sc]
+		if s.get("era", "") == era_id:
+			for p in people:
+				if s["rulers"].has(p["faction"]):
+					p["ruler"] = s["rulers"][p["faction"]] == p["id"]
+					p["royal"] = p["royal"] or p["ruler"]
 
 
 static func _merge_by_id(base: Array, extra: Array) -> void:

@@ -1,0 +1,46 @@
+{
+ "events": [
+  {
+   "id": "gaya_river_562",
+   "year": 562,
+   "season": 3,
+   "needs": {
+    "holds": {
+     "gaya": [
+      "daegaya",
+      "geumgwan"
+     ]
+    }
+   },
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "gaya",
+     "add": 10
+    },
+    {
+     "type": "gold",
+     "faction": "gaya",
+     "add": 500
+    }
+   ],
+   "chron": "대가야와 금관이 함께 562년을 넘기다.",
+   "script": "gaya_river_562"
+  }
+ ],
+ "scripts": [
+  {
+   "id": "gaya_river_562",
+   "title": "562년, 무너지지 않은 가야",
+   "lines": [
+    {
+     "text": "강가의 대장간마다 불이 꺼지지 않았다. 대가야와 금관의 배가 낙동강을 오르내렸다."
+    },
+    {
+     "who": "ruler:gaya",
+     "text": "강이 우리 것인 동안 가야는 흩어지지 않는다."
+    }
+   ]
+  }
+ ]
+}

@@ -34,7 +34,7 @@ static var _named: Dictionary = {}
 
 ## 분기점과 사건에 이름이 나오는 인물. 이들은 역사대로 자기 나라에 나아간다.
 static func _in_history(id: String) -> bool:
-	var at: String = GameData.era_id + "|" + GameData.variant
+	var at: String = GameData.era_id + "|" + GameData.variant + "|" + str(GameData.mod_events.keys())
 	if _named_in != at:
 		_named_in = at
 		_named = {}
