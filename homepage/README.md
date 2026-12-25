@@ -16,7 +16,7 @@
 
 1. Vercel에서 **Add New → Project**를 누르고 `haedong_chonha` 저장소를 고른다.
 2. **Root Directory**를 `homepage`로 바꾼다.
-3. **Framework Preset**은 `Other`로 두고, Build Command와 Output Directory는 비워 둔다.
+3. **Framework Preset**은 `Other`로 두고, **Build Command**는 Override를 켠 채 비워 둔다. 나머지는 그대로 둔다.
 4. **Deploy**를 누른다. 그 뒤로는 `main`에 합칠 때마다 저절로 다시 올라간다.
 
 게임만 고쳤을 때 다시 올리지 않으려면 프로젝트의 Settings에서 **Ignored Build Step**에 `git diff --quiet HEAD^ HEAD ./`를 적는다.
