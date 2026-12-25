@@ -426,7 +426,8 @@
    "keep_dynasty": true,
    "depose": true,
    "depose_why": "물러났다",
-   "script": "ieyasu_1603"
+   "script": "ieyasu_1603",
+   "capital": "musashi"
   },
   {
    "id": "tongsinsa_1607",
