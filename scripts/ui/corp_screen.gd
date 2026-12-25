@@ -340,6 +340,7 @@ func refresh() -> void:
 	name_l.add_theme_font_size_override("font_size", 24 if name_l.text.length() <= 6 else 17)   # 긴 이름이 위쪽 단추를 밀어내지 않게
 	if c.stage == "future" and name_l.text.length() > 6:   # 미래는 단추가 하나 더 있어 긴 이름을 두 줄로 적는다
 		name_l.add_theme_font_size_override("font_size", 15)
+		name_l.add_theme_constant_override("line_spacing", -5)   # 두 줄이 줄의 높이를 넘지 않게
 		name_l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 		name_l.custom_minimum_size.x = 84
 	name_l.add_theme_color_override("font_color", Color(f["color"]).lightened(0.5))
@@ -378,32 +379,28 @@ func refresh() -> void:
 	guide.update()
 
 
-## 다른 말은 단추의 글이 길다. 넘치면 글씨를 줄이고 그림을 떼어 다음 계절 단추가 화면 밖으로 밀려나지 않게 한다.
+## 위쪽 줄이 화면보다 길면 한 단계씩 좁혀 다음 계절 단추가 밀려나지 않게 한다. 아이콘은 어느 단계에서도 떼지 않는다.
+## 마지막 단계에서는 아이콘이 있는 단추의 글을 떼고 풍선말로 알린다.
 func _fit_top() -> void:
-	if I18n.lang == "ko":
-		return
 	var bar: HBoxContainer = chips.get_parent()
-	if I18n.t(name_l.text).length() > 10:
+	if I18n.lang != "ko" and I18n.t(name_l.text).length() > 10:
 		name_l.add_theme_font_size_override("font_size", 15)
-	for level in 4:
+	for level in 5:
 		for b in bar.get_children():
 			if b is Button:
-				if not b.has_meta("icon"):
-					b.set_meta("icon", b.icon)
-				b.icon = b.get_meta("icon") if level < 2 or b == end_btn and level < 3 else null
+				if not b.has_meta("name"):
+					b.set_meta("name", b.text)
+					b.set_meta("tip", b.tooltip_text)
+				var bare: bool = level == 4 and b.icon != null and b != end_btn
+				b.text = "" if bare else b.get_meta("name")
+				b.tooltip_text = b.get_meta("name") + "\n" + b.get_meta("tip") if bare else b.get_meta("tip")
 				b.custom_minimum_size.x = 0
 				b.add_theme_constant_override("h_separation", 4)
-				b.add_theme_font_size_override("font_size", [16, 14, 14, 13][level])
-		bar.add_theme_constant_override("separation", [8, 5, 4, 3][level])
-		chips.add_theme_constant_override("separation", [6, 4, 3, 2][level])
-		var wide := 0.0
-		for x in bar.get_children():
-			if x.visible and x != chips:
-				wide += x.get_combined_minimum_size().x + bar.get_theme_constant("separation")
-		for x in chips.get_children():
-			if not x.is_queued_for_deletion():
-				wide += x.get_combined_minimum_size().x + chips.get_theme_constant("separation")
-		if wide + 16.0 <= get_viewport_rect().size.x:
+				b.add_theme_constant_override("icon_max_width", [24, 22, 20, 18, 24][level])
+				b.add_theme_font_size_override("font_size", [16, 14, 13, 12, 13][level])
+		bar.add_theme_constant_override("separation", [8, 5, 4, 3, 4][level])
+		chips.add_theme_constant_override("separation", [6, 4, 3, 2, 3][level])
+		if host._wide(bar) + 16.0 <= get_viewport_rect().size.x:
 			return
 
 
@@ -433,7 +430,7 @@ func _side_firm(f: Dictionary) -> void:
 		s.tooltip_text = x[3]
 		g.add_child(s)
 	side.add_child(g)
-	side.add_child(host._section("우리 사업 (눌러서 다스리기)"))
+	side.add_child(host._section("우리 사업 (눌러서 다스리기)", "공장을 지으려면 지도에서 도시를 누르십시오. 땅의 색은 그 도시에서 가장 많이 파는 기업입니다."))
 	for id in c.businesses(f):
 		var cp := c.cap(f, id)
 		var sold: float = f["sales"].get(id, 0.0)
@@ -457,7 +454,6 @@ func _side_firm(f: Dictionary) -> void:
 	nb.tooltip_text = "지점이 있는 도시에서 더 잘 팔리지만 계절마다 유지비가 든다.\n가동이 높을 때는 팔 물건이 없으니 공장이 먼저다. (결재 1)"
 	side.add_child(nb)
 	side.add_child(_button("광고와 사회 공헌 (%s)" % Corp.money(c.scale() * 0.5), func(): _done(c.act_ad()), Vector2(0, 40), "ad"))
-	side.add_child(host._hint("공장을 지으려면 지도에서 도시를 누르십시오. 땅의 색은 그 도시에서 가장 많이 파는 기업입니다."))
 
 
 func _side_city(id: String) -> void:
