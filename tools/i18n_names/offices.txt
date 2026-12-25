@@ -1,0 +1,1706 @@
+# 기관 (@영어)
+이조¦吏曹¦@the Ministry of Personnel
+호조¦戶曹¦@the Ministry of Taxation
+예조¦禮曹¦@the Ministry of Rites
+병조¦兵曹¦@the Ministry of War
+형조¦刑曹¦@the Ministry of Justice
+공조¦工曹¦@the Ministry of Works
+이부¦吏部¦@the Ministry of Personnel
+호부¦戶部¦@the Ministry of Revenue
+예부¦禮部¦@the Ministry of Rites
+병부¦兵部¦@the Ministry of War
+형부¦刑部¦@the Ministry of Justice
+공부¦工部¦@the Ministry of Works
+민부¦民部¦@the Ministry of Revenue
+선부¦選部¦@the Ministry of Personnel
+언부¦讞部¦@the Ministry of Justice
+전리¦典理¦@the Ministry of Personnel
+전리사¦典理司¦@the Ministry of Personnel
+판도¦版圖¦@the Ministry of Revenue
+군부¦軍簿¦@the Ministry of War
+전법¦典法¦@the Ministry of Justice
+전법사¦典法司¦@the Ministry of Justice
+예의¦禮儀¦@the Ministry of Rites
+전공¦典工¦@the Ministry of Works
+정공¦正工¦@the Ministry of Works
+의정부¦議政府¦@the State Council
+정부¦政府¦@the State Council
+승정원¦承政院¦@the Royal Secretariat
+사헌부¦司憲府¦@the Office of the Inspector-General
+사헌¦司憲¦@the Office of the Inspector-General
+사간원¦司諫院¦@the Office of the Censor-General
+홍문관¦弘文館¦@the Office of Special Advisers
+홍문¦弘文¦@the Office of Special Advisers
+예문관¦藝文館¦@the Office of Royal Decrees
+예문¦藝文¦@the Office of Royal Decrees
+예문춘추관¦藝文春秋館¦@the Office of Decrees and Annals
+춘추관¦春秋館¦@the Office of Annals
+춘추¦春秋¦@the Office of Annals
+집현전¦集賢殿¦@the Hall of Worthies
+규장각¦奎章閣¦@the Royal Library
+내각¦內閣¦@the Royal Library
+성균관¦成均館¦@the National Academy
+성균감¦成均監¦@the National Academy
+성균¦成均¦@the National Academy
+국자감¦國子監¦@the National Academy
+국자¦國子¦@the National Academy
+국학¦國學¦@the National Academy
+태학¦太學¦@the Imperial Academy
+교서관¦校書館¦@the Office of Printing
+교서감¦校書監¦@the Office of Printing
+승문원¦承文院¦@the Office of Diplomatic Papers
+전교시¦典校寺¦@the Palace Library
+전교¦典校¦@the Palace Library
+비서감¦秘書監¦@the Palace Library
+비서성¦秘書省¦@the Palace Library
+비서시¦秘書寺¦@the Palace Library
+비서¦秘書¦@the Palace Library
+의금부¦義禁府¦@the State Tribunal
+금부¦禁府¦@the State Tribunal
+한성부¦漢城府¦@Hanseong
+한상부¦漢陽府¦@Hanyang
+개성부¦開城府¦@Gaeseong
+개성유후사¦開城留後司¦@Gaeseong
+중추원¦中樞院¦@the Privy Council
+충추원¦中樞院¦@the Privy Council
+중추부¦中樞府¦@the Office of Ministers-without-Portfolio
+중추¦中樞¦@the Privy Council
+추밀원¦樞密院¦@the Privy Council
+추밀¦樞密¦@the Privy Council
+밀직사¦密直司¦@the Privy Council
+밀직¦密直¦@the Privy Council
+승추부¦承樞府¦@the Privy Council
+삼사¦三司¦@the State Finance Commission
+돈녕부¦敦寧府¦@the Office of Royal Kinsmen
+돈녕¦敦寧¦@the Office of Royal Kinsmen
+돈령부¦敦寧府¦@the Office of Royal Kinsmen
+돈영부¦敦寧府¦@the Office of Royal Kinsmen
+종친부¦宗親府¦@the Office of the Royal Clan
+종부시¦宗簿寺¦@the Office of Royal Genealogy
+의빈부¦儀賓府¦@the Office of Royal Sons-in-law
+의빈¦儀賓¦@the Office of Royal Sons-in-law
+충훈부¦忠勳府¦@the Office of Merit Subjects
+오위도총부¦五衛都摠府¦@the Five Guards Headquarters
+도총부¦都摠府¦@the Five Guards Headquarters
+오위¦五衛¦@the Five Guards
+오위도¦五衛都¦@the Five Guards
+용양위¦龍驤衛¦@the Yongyang Guard
+호분위¦虎賁衛¦@the Hobun Guard
+충무위¦忠武衛¦@the Chungmu Guard
+의흥위¦義興衛¦@the Uiheung Guard
+충장위¦忠壯衛¦@the Chungjang Guard
+공현위¦控賢衛¦@the Gonghyeon Guard
+의용위¦義勇衛¦@the Uiyong Guard
+내금위¦內禁衛¦@the Palace Guard
+금위¦禁衛¦@the Royal Guard Division
+어영청¦御營廳¦@the Royal Defence Division
+어영¦御營¦@the Royal Defence Division
+우영¦右營¦@the Right Camp
+훈련도감¦訓鍊都監¦@the Military Training Command
+훈련¦訓鍊¦@the Military Training Command
+훈련원¦訓鍊院¦@the Military Training Agency
+훈련관¦訓鍊觀¦@the Military Training Agency
+포도청¦捕盜廳¦@the Police Bureau
+비변사¦備邊司¦@the Border Defence Council
+삼군부¦三軍府¦@the Three Armies Command
+삼군도¦三軍都¦@the Three Armies Command
+중군도총제부¦中軍都摠制府¦@the Central Army Command
+우군도총제부¦右軍都摠制府¦@the Right Army Command
+좌군도총제부¦左軍都摠制府¦@the Left Army Command
+의흥삼군부¦義興三軍府¦@the Three Armies Command
+의흥친군위¦義興親軍衛¦@the Uiheung Royal Guard
+중군¦中軍¦@the Central Army
+우군¦右軍¦@the Right Army
+좌군¦左軍¦@the Left Army
+후군¦後軍¦@the Rear Army
+좌우기군¦左右奇軍¦@the Left and Right Reserve Armies
+세자시강원¦世子侍講院¦@the Crown Prince's Tutorial Office
+시강원¦侍講院¦@the Crown Prince's Tutorial Office
+세손강서원¦世孫講書院¦@the Royal Grandson's Tutorial Office
+원손¦元孫¦@the Royal Grandson
+춘방¦春坊¦@the Crown Prince's Tutorial Office
+동궁¦東宮¦@the Crown Prince
+세자¦世子¦@the Crown Prince
+태자¦太子¦@the Crown Prince
+태자궁¦太子宮¦@the Crown Prince's Palace
+왕자¦王子¦@the Princes
+세자익위사¦世子翊衛司¦@the Crown Prince's Guard
+세제익위사¦世弟翊衛司¦@the Royal Heir's Guard
+태자익위사¦太子翊衛司¦@the Crown Prince's Guard
+익위사¦翊衛司¦@the Crown Prince's Guard
+첨사부¦詹事府¦@the Crown Prince's Household
+선경부¦膳敬府¦@the Seongyeong Office
+내시부¦內侍府¦@the Eunuch Bureau
+내부시¦內府寺¦@the Palace Treasury
+장례원¦掌隸院¦@the Slave Agency
+상서원¦尙瑞院¦@the Office of the Royal Seal
+상의원¦尙衣院¦@the Royal Clothing Office
+사옹원¦司饔院¦@the Royal Kitchens
+내의원¦內醫院¦@the Royal Infirmary
+태의원¦太醫院¦@the Royal Infirmary
+내약방¦內藥房¦@the Royal Infirmary
+다방¦茶房¦@the Tea Office
+전의감¦典醫監¦@the Medical Office
+전의시¦典醫寺¦@the Medical Office
+태의감¦太醫監¦@the Medical Office
+혜민서¦惠民署¦@the Public Dispensary
+활인서¦活人署¦@the Relief Hospital
+관상감¦觀象監¦@the Royal Observatory
+서운관¦書雲觀¦@the Royal Observatory
+서운¦書雲¦@the Royal Observatory
+사천국¦司天局¦@the Royal Observatory
+태사국¦太史局¦@the Royal Observatory
+사역원¦司譯院¦@the Interpreters' Office
+이문¦吏文¦@Diplomatic Documents
+봉상시¦奉常寺¦@the Office of Rites and Sacrifices
+태상시¦太常寺¦@the Office of Rites and Sacrifices
+문하부태상시¦門下府太常寺¦@the Office of Rites and Sacrifices
+사복시¦司僕寺¦@the Royal Stables
+사복¦司僕¦@the Royal Stables
+태복시¦太僕寺¦@the Royal Stables
+태복¦太僕¦@the Royal Stables
+대복¦大僕¦@the Royal Stables
+군기시¦軍器寺¦@the Weapons Office
+군기감¦軍器監¦@the Weapons Office
+군기¦軍器¦@the Weapons Office
+시군기¦試軍器¦@the Weapons Office
+군자감¦軍資監¦@the Military Supplies Office
+내자시¦內資寺¦@the Palace Supplies Office
+내섬시¦內贍寺¦@the Palace Provisions Office
+사도시¦司䆃寺¦@the Royal Granary Office
+사섬시¦司贍寺¦@the Paper Money Office
+자섬사¦資贍司¦@the Paper Money Office
+제용감¦濟用監¦@the Royal Textiles Office
+선공감¦繕工監¦@the Office of Construction
+선공¦繕工¦@the Office of Construction
+장작감¦將作監¦@the Office of Construction
+장작¦將作¦@the Office of Construction
+장악원¦掌樂院¦@the Royal Music Office
+대악서¦大樂署¦@the Royal Music Office
+장원서¦掌苑署¦@the Royal Gardens
+사포서¦司圃署¦@the Royal Vegetable Gardens
+사축서¦司畜署¦@the Livestock Office
+전생서¦典牲署¦@the Sacrificial Animals Office
+사온서¦司醞署¦@the Royal Brewery
+양온령¦良醞令¦@the Royal Brewery
+사재감¦司宰監¦@the Fuel and Fish Office
+사재시¦司宰寺¦@the Fuel and Fish Office
+사재¦司宰¦@the Fuel and Fish Office
+빙고¦氷庫¦@the Royal Ice Store
+도화서¦圖畫署¦@the Royal Painting Bureau
+도화원¦圖畫院¦@the Royal Painting Bureau
+조지서¦造紙署¦@the Paper Manufactory
+조지¦造紙¦@the Paper Manufactory
+귀후서¦歸厚署¦@the Funeral Supplies Office
+전옥서¦典獄署¦@the Royal Prison
+평시서¦平市署¦@the Market Office
+경시서¦京市署¦@the Market Office
+사직서¦社稷署¦@the Altars of State
+사직¦社稷¦@the Altars of State
+종묘서¦宗廟署¦@the Royal Ancestral Shrine
+예빈시¦禮賓寺¦@the Office of State Guests
+예빈성¦禮賓省¦@the Office of State Guests
+예빈¦禮賓¦@the Office of State Guests
+전객시¦典客寺¦@the Office of State Guests
+전객¦典客¦@the Office of State Guests
+통례문¦通禮門¦@the Office of Court Ceremonies
+통례원¦通禮院¦@the Office of Court Ceremonies
+합문¦閤門¦@the Office of Court Ceremonies
+시합문¦試閤門¦@the Office of Court Ceremonies
+각문¦閣門¦@the Office of Court Ceremonies
+전중시¦殿中寺¦@the Office of the Palace Interior
+전중성¦殿中省¦@the Office of the Palace Interior
+전중¦殿中¦@the Office of the Palace Interior
+전농시¦典農寺¦@the Office of Farming
+위위시¦衛尉寺¦@the Office of the Guards
+위위¦衛尉¦@the Office of the Guards
+태부¦太府¦@the Palace Treasury
+대부¦大府¦@the Palace Treasury
+소부감¦少府監¦@the Royal Workshops
+소부시¦少府寺¦@the Royal Workshops
+소부¦小府¦@the Royal Workshops
+홍로시¦鴻臚寺¦@the Office of State Ceremonies
+의영고¦義盈庫¦@the Uiyeong Storehouse
+장흥고¦長興庫¦@the Jangheung Storehouse
+광흥창¦廣興倉¦@the Gwangheung Granary
+광흥¦廣興¦@the Gwangheung Granary
+광응창¦廣興倉¦@the Gwangheung Granary
+풍저창¦豐儲倉¦@the Pungjeo Granary
+내수사¦內需司¦@the Royal Household Estates
+선혜청¦宣惠廳¦@the Tribute Tax Office
+별사금¦別司禁¦@the Special Guards
+어사대¦御史臺¦@the Censorate
+감찰사¦監察司¦@the Censorate
+감찰¦監察¦@the Censorate
+문하부¦門下府¦@the Chancellery
+문하¦門下¦@the Chancellery
+문하성¦門下省¦@the Chancellery
+내사¦內史¦@the Secretariat
+중서¦中書¦@the Secretariat
+첨의부¦僉議府¦@the Council of State
+첨의¦僉議¦@the Council of State
+도첨의부¦都僉議府¦@the Council of State
+도첨의사사¦都僉議使司¦@the Council of State
+도첨의¦都僉議¦@the Council of State
+상서¦尙書¦@the Department of State Affairs
+도평의사사¦都評議使司¦@the Supreme Council
+회의도감¦會議都監¦@the Council Directorate
+식목도감¦式目都監¦@the Legislative Directorate
+식목¦式目¦@the Legislative Directorate
+정방¦政房¦@the Personnel Authority
+교정¦敎定¦@the Directorate of General Policy
+정치도감¦整治都監¦@the Reform Directorate
+변정도감¦辨正都監¦@the Land and Slave Directorate
+전민변정도감¦田民辨正都監¦@the Land and Slave Directorate
+응방도감¦鷹坊都監¦@the Falconry Directorate
+출배도감¦出排都監¦@the Chulbae Directorate
+이학도감¦吏學都監¦@the Directorate of Clerical Studies
+축성도감¦築城都監¦@the Fortification Directorate
+개천도감¦開川都監¦@the Stream Works Directorate
+산릉도감¦山陵都監¦@the Royal Tomb Directorate
+산정도감¦刪定都監¦@the Compilation Directorate
+단송도감¦斷訟都監¦@the Litigation Directorate
+빈전도감¦殯殿都監¦@the Royal Funeral Directorate
+국장도감¦國葬都監¦@the State Funeral Directorate
+신도궁궐조성도감¦新都宮闕造成都監¦@the New Capital Palace Directorate
+경사도감¦慶事都監¦@the Celebrations Directorate
+동문원¦同文院¦@the Dongmun Office
+통문관¦通文館¦@the Interpreters' Office
+문한서¦文翰署¦@the Academy of Letters
+한림원¦翰林院¦@the Hallim Academy
+한림¦翰林¦@the Hallim Academy
+한립¦翰林¦@the Hallim Academy
+보문각¦寶文閣¦@the Bomun Hall
+수문전¦修文殿¦@the Sumun Hall
+우문관¦右文館¦@the Umun Hall
+진현관¦進賢館¦@the Jinhyeon Hall
+숭문관¦崇文館¦@the Sungmun Hall
+사관¦史館¦@the Office of History
+양현고¦養賢庫¦@the Academy Endowment
+종학¦宗學¦@the Royal Clan School
+동학¦東學¦@the East School
+서학¦西學¦@the West School
+남학¦南學¦@the South School
+중학¦中學¦@the Central School
+한학¦漢學¦@Chinese
+주학¦籌學¦@Mathematics
+천문학¦天文學¦@Astronomy
+의학¦醫學¦@Medicine
+역학¦譯學¦@Foreign Languages
+경연¦經筵¦@the Royal Lectures
+경연청¦經筵廳¦@the Royal Lectures
+동몽¦童蒙¦@Boys' Schooling
+감문위¦監門衛¦@the Gate Guard
+금오위¦金吾衛¦@the Geumo Guard
+천우위¦千牛衛¦@the Cheonu Guard
+좌우위¦左右衛¦@the Left and Right Guard
+응양군¦鷹揚軍¦@the Eungyang Army
+응양위¦鷹揚衛¦@the Eungyang Guard
+응양¦鷹揚¦@the Eungyang Army
+용호군¦龍虎軍¦@the Yongho Army
+신호위¦神虎衛¦@the Sinho Guard
+순군¦巡軍¦@the Patrol Office
+순군만호부¦巡軍萬戶府¦@the Patrol Office
+호위¦扈衛¦@the Royal Escort
+장용영¦壯勇營¦@the Jangyong Garrison
+장용위¦壯勇衛¦@the Jangyong Guard
+금군¦禁軍¦@the Palace Guard
+금군청¦禁軍廳¦@the Palace Guard
+겸사복¦兼司僕¦@the Royal Mounted Guard
+이남군영¦二南軍營¦@the Southern Garrison
+승녕부¦承寧府¦@the Seungnyeong Office
+인녕부¦仁寧府¦@the Innyeong Office
+인령부¦仁寧府¦@the Innyeong Office
+인수부¦仁壽府¦@the Insu Office
+인순부¦仁順府¦@the Insun Office
+경승부¦敬承府¦@the Gyeongseung Office
+경창부¦慶昌府¦@the Gyeongchang Office
+공안부¦恭安府¦@the Gongan Office
+문예부¦文睿府¦@the Munye Office
+덕창부¦德昌府¦@the Deokchang Office
+자혜부¦慈惠府¦@the Jahye Office
+후덕부¦厚德府¦@the Hudeok Office
+숭경부¦崇敬府¦@the Sunggyeong Office
+순경부¦純敬府¦@the Sungyeong Office
+통의부¦通義府¦@the Tongui Office
+자정원¦資政院¦@the Zizheng Yuan
+정동행성¦征東行省¦@the Eastern Expedition Secretariat
+행성¦行省¦@the Eastern Expedition Secretariat
+요양행성¦遼陽行省¦@the Liaoyang Branch Secretariat
+요양성¦遼陽省¦@the Liaoyang Branch Secretariat
+동녕부¦東寧府¦@Dongnyeong Prefecture
+쌍성총관부¦雙城摠管府¦@Ssangseong Commandery
+궁내부¦宮內府¦@the Royal Household Ministry
+시종원¦侍從院¦@the Office of Chamberlains
+통리기무아문¦統理機務衙門¦@the Office for State Affairs
+실록청¦實錄廳¦@the Annals Bureau
+실록¦實錄¦@the Annals Bureau
+빈궁¦嬪宮¦@the Crown Princess's Funeral
+왕경¦王京¦@the capital
+경기¦京畿¦@Gyeonggi
+경기도¦京畿道¦@Gyeonggi
+경기우도¦京畿右道¦@Right Gyeonggi
+경기좌도¦京畿左道¦@Left Gyeonggi
+강원¦江原¦@Gangwon
+강원도¦江原道¦@Gangwon
+경상¦慶尙¦@Gyeongsang
+경상도¦慶尙道¦@Gyeongsang
+경상도중도¦慶尙道中道¦@Central Gyeongsang
+경상우도¦慶尙右道¦@Right Gyeongsang
+경상좌도¦慶尙左道¦@Left Gyeongsang
+경상도우¦慶尙道右¦@Right Gyeongsang
+경상우¦慶尙右¦@Right Gyeongsang
+경상좌¦慶尙左¦@Left Gyeongsang
+경상삼도¦慶尙三道¦@the three southern provinces
+경상전라도¦慶尙全羅道¦@Gyeongsang and Jeolla
+경상전라양광¦慶尙全羅楊廣¦@Gyeongsang, Jeolla and Yanggwang
+전라¦全羅¦@Jeolla
+전라도¦全羅道¦@Jeolla
+전라우도¦全羅右道¦@Right Jeolla
+전라좌도¦全羅左道¦@Left Jeolla
+전라우¦全羅右¦@Right Jeolla
+전라좌¦全羅左¦@Left Jeolla
+전라북도¦全羅北道¦@North Jeolla
+전라도해도¦全羅道海道¦@the Jeolla seaways
+전라도양광도¦全羅道楊廣道¦@Jeolla and Yanggwang
+충청¦忠淸¦@Chungcheong
+충청도¦忠淸道¦@Chungcheong
+충청우도¦忠淸右道¦@Right Chungcheong
+충청전라도¦忠淸全羅道¦@Chungcheong and Jeolla
+공청¦公淸¦@Gongcheong
+공청도¦公淸道¦@Gongcheong
+공충도¦公忠道¦@Gongchung
+공홍도¦公洪道¦@Gonghong
+청홍도¦淸洪道¦@Cheonghong
+충홍도¦忠洪道¦@Chunghong
+홍충¦洪忠¦@Hongchung
+홍충도¦洪忠道¦@Hongchung
+황해¦黃海¦@Hwanghae
+황해도¦黃海道¦@Hwanghae
+해서¦海西¦@Hwanghae
+풍해도¦豐海道¦@Punghae
+서해도¦西海道¦@Seohae
+평안¦平安¦@Pyeongan
+평안도¦平安道¦@Pyeongan
+평안중도¦平安中道¦@Central Pyeongan
+평안북도¦平安北道¦@North Pyeongan
+양서¦兩西¦@the two western provinces
+함경¦咸鏡¦@Hamgyeong
+함경도¦咸鏡道¦@Hamgyeong
+함경남도¦咸鏡南道¦@South Hamgyeong
+함경남¦咸鏡南¦@South Hamgyeong
+함경북도¦咸鏡北道¦@North Hamgyeong
+함길도¦咸吉道¦@Hamgil
+함길남도¦咸吉南道¦@South Hamgil
+영안도¦永安道¦@Yeongan
+영안남도¦永安南道¦@South Yeongan
+영안북도¦永安北道¦@North Yeongan
+영남¦嶺南¦@Yeongnam
+호남¦湖南¦@Honam
+양남¦兩南¦@Yeongnam and Honam
+관서¦關西¦@Gwanseo
+관동¦關東¦@Gwandong
+삼남¦三南¦@the three southern provinces
+삼도¦三道¦@the three southern provinces
+산동남충경상주¦山東南忠慶尙州¦@the southern provinces
+양광도¦楊廣道¦@Yanggwang
+양광전라경상도¦楊廣全羅慶尙道¦@Yanggwang, Jeolla and Gyeongsang
+양충주도¦楊忠州道¦@the Yang-Chungju circuit
+충주단양도¦忠州丹陽道¦@the Chungju-Danyang circuit
+교주도¦交州道¦@Gyoju
+교주강릉도¦交州江陵道¦@Gyoju and Gangneung
+강릉도¦江陵道¦@Gangneung
+강양도¦江陽道¦@Gangyang
+안주도¦安州道¦@the Anju circuit
+강계도¦江界道¦@the Ganggye circuit
+나주도¦羅州道¦@the Naju circuit
+공주도¦公州道¦@the Gongju circuit
+경상주도¦慶尙州道¦@the Gyeong-Sangju circuit
+명주도¦溟州道¦@the Myeongju circuit
+인주도¦麟州道¦@Inju
+흥화도¦興化道¦@the Heunghwa circuit
+동북면¦東北面¦@the Northeast Frontier
+서북면¦西北面¦@the Northwest Frontier
+동계¦東界¦@the Eastern Frontier
+북계¦北界¦@the Northern Frontier
+동로¦東路¦@the Eastern Route
+동북로¦東北路¦@the Northeast Route
+북로¦北路¦@the Northern Route
+남로¦南路¦@the Southern Route
+서면¦西面¦@the Western Front
+우도¦右道¦@the Right Circuit
+서경¦西京¦@the Western Capital
+남경¦南京¦@the Southern Capital
+동경¦東京¦@the Eastern Capital
+송도¦松都¦@Gaeseong
+동부¦東部¦@the East District of the capital
+북부¦北部¦@the North District of the capital
+중부¦中部¦@the Central District of the capital
+우포도¦右捕盜¦@the Right Police Bureau
+좌포도¦左捕盜¦@the Left Police Bureau
+우변포도¦右邊捕盜¦@the Right Police Bureau
+좌변포도¦左邊捕盜¦@the Left Police Bureau
+포도¦捕盜¦@the Police Bureau
+탐라도¦耽羅道¦@Tamna
+완산부¦完山府¦@Wansan
+황주목¦黃州牧¦@Hwangju
+전주목¦全州牧¦@Jeonju
+전주부¦全州府¦@Jeonju
+충주목¦忠州牧¦@Chungju
+상주목¦尙州牧¦@Sangju
+강릉부¦江陵府¦@Gangneung
+강화부¦江華府¦@Ganghwa
+강계부¦江界府¦@Ganggye
+경성부¦鏡城府¦@Gyeongseong
+안동부¦安東府¦@Andong
+광주부¦廣州府¦@Gwangju
+수원부¦水原府¦@Suwon
+평양부¦平壤府¦@Pyongyang
+평양군¦平壤郡¦@Pyongyang
+북청도호부¦北靑都護府¦@Bukcheong
+안변도호부¦安邊都護府¦@Anbyeon
+안서도호부¦安西都護府¦@Anseo
+익양부¦益陽府¦@the Ikyang Household
+신의군도령¦神義軍都領¦@the Sinui Army
+야별초¦夜別抄¦@the Night Patrol
+별초¦別抄¦@the Special Patrol
+서북면병마사영¦西北面兵馬使營¦@the Northwest Frontier Command
+기해격주홍적¦己亥擊走紅賊¦@the 1359 repulse of the Red Turbans
+을해격주홍적¦乙亥擊走紅賊¦@the repulse of the Red Turbans
+경성수복¦京城收復¦@the recapture of the capital
+수복경성¦收復京城¦@the recapture of the capital
+신축호종¦辛丑扈從¦@the 1361 royal escort
+신축호종일등¦辛丑扈從一等¦@the 1361 royal escort, first class
+연저수종¦燕邸隨從¦@the Yanjing suite
+흥왕토적¦興王討賊¦@the Heungwang Temple suppression
+첨병제사¦僉兵濟師¦@the raising of troops
+부시피난¦扶侍避難¦@the royal flight
+호종¦扈從¦@the royal escort
+# 관직 ({}: 기관·땅, {m}: 부처 이름만)
+판서¦判書¦Minister of {m}
+상서¦尙書¦Minister of {m}
+전서¦典書¦Minister of {m}
+참판¦參判¦Vice Minister of {m}
+시랑¦侍郞¦Vice Minister of {m}
+참의¦參議¦Third Minister of {m}
+참지¦參知¦Fourth Minister of {m}
+참¦參¦Councillor of {}
+정랑¦正郞¦Section Chief in {}
+정란¦正郞¦Section Chief in {}
+좌랑¦佐郞¦Assistant Section Chief in {}
+낭중¦郞中¦Section Chief in {}
+원외랑¦員外郞¦Assistant Section Chief in {}
+의랑¦議郞¦Deputy Director in {}
+총랑¦摠郞¦Deputy Director in {}
+전랑¦銓郞¦Section Chief in {}
+낭관¦郞官¦Junior Official in {}
+낭청¦郞廳¦Junior Official in {}
+도관¦都官¦Slave Affairs Officer in {}
+상훈¦賞勳¦Honours Officer in {}
+부경¦部卿¦Vice Minister of {m}
+우참판¦右參判¦Right Vice Minister of {m}
+좌참판¦左參判¦Left Vice Minister of {m}
+영의정¦領議政¦Chief State Councillor
+영의정부사¦領議政府事¦Chief State Councillor
+좌의정¦左議政¦Left State Councillor
+우의정¦右議政¦Right State Councillor
+곤의정¦右議政¦Right State Councillor
+참의정승¦僉議政丞¦Chancellor
+좌정승¦左政丞¦Left Chancellor
+우정승¦右政丞¦Right Chancellor
+정승¦政丞¦Chancellor
+우찬성¦右贊成¦Right Associate State Councillor
+좌찬성¦左贊成¦Left Associate State Councillor
+찬성¦贊成¦Associate State Councillor
+찬성사¦贊成事¦Associate Councillor of {}
+우참찬¦右參贊¦Right Assistant State Councillor
+좌참찬¦左參贊¦Left Assistant State Councillor
+좌우참찬¦左右參贊¦Left and Right Assistant State Councillor
+참찬¦參贊¦Assistant State Councillor
+의정부사¦議政府事¦Official of the State Council
+참찬의정부사¦參贊議政府事¦Assistant Councillor of the State Council
+참지의정부사¦參知議政府事¦Assistant Councillor of the State Council
+지의정부사¦知議政府事¦Councillor of the State Council
+사인¦舍人¦Drafting Official of {}
+검상¦檢詳¦Legal Examiner of {}
+도승지¦都承旨¦Chief Royal Secretary
+좌승지¦左承旨¦Left Royal Secretary
+우승지¦右承旨¦Right Royal Secretary
+좌부승지¦左副承旨¦Left Deputy Royal Secretary
+우부승지¦右副承旨¦Right Deputy Royal Secretary
+좌우부승지¦左右副承旨¦Left and Right Deputy Royal Secretary
+동부승지¦同副承旨¦Junior Royal Secretary
+부승지¦副承旨¦Deputy Royal Secretary
+분승지¦分承旨¦Royal Secretary of the Divided Court
+예방승지¦禮房承旨¦Royal Secretary for Rites
+전전승지¦殿前承旨¦Palace Attendant
+승지¦承旨¦Royal Secretary
+지신사¦知申事¦Chief Royal Secretary
+도대언¦都代言¦Chief Royal Secretary
+대언¦代言¦Royal Secretary
+좌대언¦左代言¦Left Royal Secretary
+우대언¦右代言¦Right Royal Secretary
+좌부대언¦左副代言¦Left Deputy Royal Secretary
+우부대언¦右副代言¦Right Deputy Royal Secretary
+승선¦承宣¦Royal Secretary
+좌승선¦左承宣¦Left Royal Secretary
+우승선¦右承宣¦Right Royal Secretary
+좌우승선¦左右承宣¦Left and Right Royal Secretary
+좌부승선¦左副承宣¦Left Deputy Royal Secretary
+우부승선¦右副承宣¦Right Deputy Royal Secretary
+주서¦注書¦Recorder of {}
+가주서¦假注書¦Acting Recorder of {}
+대사헌¦大司憲¦Inspector-General
+집의¦執義¦Deputy Inspector-General
+장령¦掌令¦Inspector
+지평¦持平¦Junior Inspector
+감찰관¦監察官¦Investigator
+규정¦糾正¦Investigator
+헌납¦獻納¦Junior Censor
+좌헌납¦左獻納¦Left Junior Censor
+우헌납¦右獻納¦Right Junior Censor
+대사간¦大司諫¦Censor-General
+사간¦司諫¦Deputy Censor-General
+좌사간¦左司諫¦Left Censor
+우사간¦右司諫¦Right Censor
+좌사간대부¦左司諫大夫¦Left Censor-General
+우사간대부¦右司諫大夫¦Right Censor-General
+정언¦正言¦Censor
+사가원정언¦司諫院正言¦Censor of the Office of the Censor-General
+좌정언¦左正言¦Left Censor
+우정언¦右正言¦Right Censor
+간관¦諫官¦Remonstrance Official
+간의¦諫議¦Remonstrator
+간의대부¦諫議大夫¦Grand Remonstrator
+좌간의대부¦左諫議大夫¦Left Grand Remonstrator
+우간의대부¦右諫議大夫¦Right Grand Remonstrator
+사의대부¦司議大夫¦Grand Remonstrator
+좌사의대부¦左司議大夫¦Left Grand Remonstrator
+우사의¦右司議¦Right Remonstrator
+우사보¦右思補¦Right Reminder
+좌보궐¦左補闕¦Left Remonstrator
+좌습유¦左拾遺¦Left Reminder
+우습유¦右拾遺¦Right Reminder
+어사¦御史¦Censor
+암행어사¦暗行御史¦Secret Royal Inspector for {}
+안핵어사¦按覈御史¦Investigating Censor
+순안어사¦巡按御史¦Touring Censor
+심찰어사¦審察御史¦Investigating Censor in {}
+재어사¦災御史¦Relief Censor in {}
+시재어사¦試才御史¦Examining Censor in {}
+삼강어사¦三綱御史¦Moral Affairs Censor in {}
+안집어사¦安集御史¦Pacification Censor in {}
+별견어의¦別遣御醫¦Royal Physician on special mission
+어의¦御醫¦Royal Physician
+감찰어사¦監察御史¦Investigating Censor
+어사대부¦御史大夫¦Censor-in-Chief
+어사중승¦御史中丞¦Deputy Censor-in-Chief
+어사대사¦御史臺事¦Commissioner of the Censorate
+판어사대사¦判御史臺事¦Superintendent of the Censorate
+지어사대사¦知御史臺事¦Administrator of the Censorate
+어사잡단¦御史雜端¦Censorate Officer
+중승¦中丞¦Deputy Chief of {}
+시어¦侍御¦Attendant Censor
+시어사¦侍御史¦Attendant Censor
+시어사헌¦侍御司憲¦Attendant Censor
+시사¦侍史¦Attendant Inspector
+대간¦臺諫¦Censorial Official
+대관¦臺官¦Censorial Official
+민관어사¦民官御史¦Censor for Revenue
+형관어사¦刑官御史¦Censor for Justice
+어사사¦御史事¦Censor
+감찰시사¦監察侍史¦Attendant Inspector
+대부¦大夫¦Grand Master of {}
+대제학¦大提學¦Director of {}
+양관대제학¦兩館大提學¦Director of both Royal Academies
+태학사¦太學士¦Grand Academician of {}
+대학사¦大學士¦Grand Academician of {}
+제학¦提學¦Deputy Director of {}
+부제학¦副提學¦First Counsellor of {}
+직제학¦直提學¦Second Counsellor of {}
+학사¦學士¦Academician of {}
+직학사¦直學士¦Auxiliary Academician of {}
+시학사¦侍學士¦Attendant Academician of {}
+시독학사¦侍讀學士¦Reader-Academician of {}
+시강학사¦侍講學士¦Lecturer-Academician of {}
+학사승지¦學士承旨¦Chief Academician of {}
+문한학사¦文翰學士¦Academician of Letters
+전한¦典翰¦Third Counsellor of {}
+응교¦應敎¦Fourth Counsellor of {}
+부응교¦副應敎¦Deputy Fourth Counsellor of {}
+교리¦校理¦Fifth Counsellor of {}
+수교리¦守校理¦Acting Fifth Counsellor
+부교리¦副校理¦Deputy Fifth Counsellor of {}
+수찬¦修撰¦Compiler of {}
+부수찬¦副修撰¦Junior Compiler of {}
+찬수낭관¦纂修郞官¦Junior Compiling Official
+박사¦博士¦Erudite of {}
+저작¦著作¦Assistant Compiler of {}
+저작랑¦著作郞¦Assistant Compiler of {}
+정자¦正字¦Proofreader of {}
+부정자¦副正字¦Junior Proofreader of {}
+대교¦待敎¦Drafter of {}
+봉교¦奉敎¦Senior Drafter of {}
+검열¦檢閱¦Junior Historian of {}
+겸열¦檢閱¦Junior Historian of {}
+대제¦待制¦Drafter-in-waiting of {}
+지제교¦知製敎¦Drafter of Royal Edicts
+지제고¦知制誥¦Drafter of Royal Edicts
+교감¦校勘¦Collator of {}
+교검¦校檢¦Collator of {}
+교정관¦校正官¦Collating Officer of {}
+경서교정관¦經書校正官¦Collating Officer of the Classics
+교서감교감¦校書監校勘¦Collator of the Office of Printing
+참교¦參校¦Reviewer of {}
+판교¦判校¦Chief Reviewer of {}
+검서¦檢書¦Librarian of {}
+검서관¦檢書官¦Librarian of {}
+초계문신¦抄啓文臣¦Selected Scholar of {}
+차비대령화원¦差備待令畫員¦Court Painter-in-waiting of {}
+학관¦學官¦Instructor of {}
+학록¦學錄¦Registrar of {}
+학유¦學諭¦Instructor of {}
+학정¦學正¦Proctor of {}
+대사성¦大司成¦Headmaster of {}
+대서성¦大司成¦Headmaster of {}
+대성¦大司成¦Headmaster
+좨주¦祭酒¦Libationer of {}
+사성¦司成¦Vice Headmaster of {}
+사업¦司業¦Vice Headmaster of {}
+사예¦司藝¦Senior Lecturer of {}
+직강¦直講¦Lecturer of {}
+전적¦典籍¦Librarian-Lecturer of {}
+생원¦生員¦Classics Licentiate
+진사¦進士¦Literary Licentiate
+사문박사¦四門博士¦Erudite of the Four Gates
+교수¦敎授¦Professor of {}
+겸교수¦兼敎授¦Adjunct Professor of {}
+교수관¦敎授官¦Professor of {}
+훈도¦訓導¦Instructor of {}
+도훈장¦都訓長¦Head Schoolmaster of {}
+교관¦敎官¦Teacher of {}
+습독관¦習讀官¦Trainee of {}
+사회¦司誨¦Instructor of {}
+경학교수¦經學敎授¦Professor of the Classics
+제독¦提督¦School Superintendent of {}
+영사¦領事¦Superintendent of {}
+지사¦知事¦Commissioner of {}
+동지사¦同知事¦Associate Commissioner of {}
+동지¦同知¦Associate Commissioner
+판사¦判事¦Superintendent of {}
+첨지사¦僉知事¦Junior Commissioner of {}
+첨지¦僉知¦Junior Commissioner of {}
+부사¦府使¦Magistrate of {}
+사사¦使事¦Commissioner of {}
+첨서¦簽書¦Junior Secretary of {}
+영중추부사¦領中樞府事¦Superintendent of the Office of Ministers-without-Portfolio
+판중추부사¦判中樞府事¦Senior Minister-without-Portfolio
+지중추부사¦知中樞府事¦Minister-without-Portfolio
+동지중추부사¦同知中樞府事¦Associate Minister-without-Portfolio
+동지중추¦同知中樞¦Associate Minister-without-Portfolio
+첨지중추부사¦僉知中樞府事¦Junior Minister-without-Portfolio
+영중추원사¦領中樞院事¦Superintendent of the Privy Council
+판중추원사¦判中樞院事¦Superintendent of the Privy Council
+지중추원사¦知中樞院事¦Commissioner of the Privy Council
+지충추원사¦知中樞院事¦Commissioner of the Privy Council
+지중추사¦知中樞事¦Commissioner of the Privy Council
+동지중추원사¦同知中樞院事¦Associate Commissioner of the Privy Council
+동지중추원학사¦同知中樞院學士¦Academician of the Privy Council
+첨지중추원사¦僉知中樞院事¦Junior Commissioner of the Privy Council
+참지중추원사¦參知中樞院事¦Assistant Commissioner of the Privy Council
+상의중추원사¦商議中樞院事¦Consulting Commissioner of the Privy Council
+중추원사¦中樞院使¦Commissioner of the Privy Council
+중추사¦中樞使¦Commissioner of the Privy Council
+중추원부사¦中樞院副使¦Vice Commissioner of the Privy Council
+중추부사¦中樞副使¦Vice Commissioner of the Privy Council
+중추원도승지¦中樞院都承旨¦Chief Royal Secretary of the Privy Council
+추밀원사¦樞密院使¦Commissioner of the Privy Council
+추밀사¦樞密使¦Commissioner of the Privy Council
+추밀원부사¦樞密院副使¦Vice Commissioner of the Privy Council
+추밀부사¦樞密副使¦Vice Commissioner of the Privy Council
+판추밀원사¦判樞密院事¦Superintendent of the Privy Council
+지추밀원사¦知樞密院事¦Administrator of the Privy Council
+동지추밀원사¦同知樞密院事¦Associate Administrator of the Privy Council
+동지추밀사¦同知樞密事¦Associate Administrator of the Privy Council
+첨서추밀원사¦簽書樞密院事¦Junior Secretary of the Privy Council
+추밀원지주사¦樞密院知奏事¦Chief Royal Secretary of the Privy Council
+지주사¦知奏事¦Chief Royal Secretary
+지금주사¦知今州事¦Administrator of Geumju
+밀직사사¦密直司使¦Commissioner of the Privy Council
+밀직사사¦密直司使¦Commissioner of the Privy Council
+밀직부사¦密直副使¦Vice Commissioner of the Privy Council
+밀직부사상의¦密直副使商議¦Consulting Vice Commissioner of the Privy Council
+밀직사상의¦密直使商議¦Consulting Commissioner of the Privy Council
+판밀직사사¦判密直司事¦Superintendent of the Privy Council
+판밀직사¦判密直事¦Superintendent of the Privy Council
+판밀직¦判密直¦Superintendent of the Privy Council
+동판밀직사사¦同判密直司事¦Associate Superintendent of the Privy Council
+지밀직사사¦知密直司事¦Administrator of the Privy Council
+지밀직¦知密直¦Administrator of the Privy Council
+동지밀직사사¦同知密直司事¦Associate Administrator of the Privy Council
+동지밀직¦同知密直¦Associate Administrator of the Privy Council
+부지밀직사사¦副知密直司事¦Deputy Administrator of the Privy Council
+부지밀직¦副知密直¦Deputy Administrator of the Privy Council
+첨서밀직사사¦簽書密直司事¦Junior Secretary of the Privy Council
+첨서밀직¦簽書密直¦Junior Secretary of the Privy Council
+첨서승추부사¦簽書承樞府事¦Junior Secretary of the Privy Council
+겸밀직사사¦兼密直司事¦concurrent Commissioner of the Privy Council
+판승추부사¦判承樞府事¦Superintendent of the Privy Council
+영돈녕부사¦領敦寧府事¦Superintendent of the Office of Royal Kinsmen
+판돈녕부사¦判敦寧府事¦Senior Commissioner of the Office of Royal Kinsmen
+지돈녕부사¦知敦寧府事¦Commissioner of the Office of Royal Kinsmen
+동지돈녕부사¦同知敦寧府事¦Associate Commissioner of the Office of Royal Kinsmen
+돈지돈녕부사¦同知敦寧府事¦Associate Commissioner of the Office of Royal Kinsmen
+동지돈령부사¦同知敦寧府事¦Associate Commissioner of the Office of Royal Kinsmen
+돈녕부사¦敦寧府事¦Commissioner of the Office of Royal Kinsmen
+판의금부사¦判義禁府事¦Chief Magistrate of the State Tribunal
+지의금부사¦知義禁府事¦Magistrate of the State Tribunal
+지의금¦知義禁¦Magistrate of the State Tribunal
+동의금부사¦同義禁府事¦Associate Magistrate of the State Tribunal
+동지의금부사¦同知義禁府事¦Associate Magistrate of the State Tribunal
+의금부사¦義禁府事¦Magistrate of the State Tribunal
+금부당상¦禁府堂上¦Senior Magistrate of the State Tribunal
+금오랑¦金吾郞¦Officer of the State Tribunal
+지춘추관사¦知春秋館事¦Commissioner of the Office of Annals
+지춘추사¦知春秋事¦Commissioner of the Office of Annals
+지춘주사¦知春秋事¦Commissioner of the Office of Annals
+전지춘주사¦前知春秋事¦former Commissioner of the Office of Annals
+동지춘추관사¦同知春秋館事¦Associate Commissioner of the Office of Annals
+감춘추관사¦監春秋館事¦Supervisor of the Office of Annals
+춘추관동지관사¦春秋館同知館事¦Associate Commissioner of the Office of Annals
+동지성균관사¦同知成均館事¦Associate Commissioner of the National Academy
+성균관동지사¦成均館同知事¦Associate Commissioner of the National Academy
+성균관사¦成均館事¦Commissioner of the National Academy
+동지경연사¦同知經筵事¦Associate Director of the Royal Lectures
+동지경연¦同知經筵¦Associate Director of the Royal Lectures
+지경연사¦知經筵事¦Director of the Royal Lectures
+지훈련원사¦知訓鍊院事¦Commissioner of the Military Training Agency
+지훈련관사¦知訓鍊觀事¦Commissioner of the Military Training Agency
+지사간원사¦知司諫院事¦Administrator of the Office of the Censor-General
+지사간¦知司諫¦Administrator of the Office of the Censor-General
+우사간지제고¦右司諫知制誥¦Right Censor and Drafter of Royal Edicts
+판한성부사¦判漢城府事¦Mayor of Hanseong
+판개성부사¦判開城府事¦Mayor of Gaeseong
+판안동대도호부사¦判安東大都護府事¦Magistrate of Andong
+판강릉부사¦判江陵府事¦Magistrate of Gangneung
+판경흥부사¦判敬興府事¦Superintendent of the Gyeongheung Office
+판여연부사¦判閭延府事¦Magistrate of Yeoyeon
+판회령도호부사¦判會寧都護府事¦Magistrate of Hoeryeong
+판공안부사¦判恭安府事¦Superintendent of the Gongan Office
+판승녕부사¦判承寧府事¦Superintendent of the Seungnyeong Office
+판덕창부사¦判德昌府事¦Superintendent of the Deokchang Office
+판자혜부사¦判慈惠府事¦Superintendent of the Jahye Office
+판후덕부사¦判厚德府事¦Superintendent of the Hudeok Office
+판숭경부사¦判崇敬府事¦Superintendent of the Sunggyeong Office
+판선경부사¦判膳敬府事¦Superintendent of the Seongyeong Office
+승녕부판사¦承寧府判事¦Superintendent of the Seungnyeong Office
+영삼군부사¦領三軍府事¦Superintendent of the Three Armies Command
+판삼군부사¦判三軍府事¦Superintendent of the Three Armies Command
+지삼군부사¦知三軍府事¦Commissioner of the Three Armies Command
+판중군도총제¦判中軍都摠制¦Commander of the Central Army
+판우군도총제¦判右軍都摠制¦Commander of the Right Army
+판우군도총제부사¦判右軍都摠制府事¦Superintendent of the Right Army Command
+판좌군도총제부사¦判左軍都摠制府事¦Superintendent of the Left Army Command
+판좌군부사¦判左軍府事¦Superintendent of the Left Army Command
+판삼사사¦判三司事¦Superintendent of the State Finance Commission
+영삼사사¦領三司事¦Superintendent of the State Finance Commission
+영사평부사¦領司平府事¦Superintendent of the State Finance Office
+사평¦司評¦Judge of {}
+삼사사¦三司使¦Commissioner of the State Finance Commission
+삼사부사¦三司副使¦Vice Commissioner of the State Finance Commission
+겸삼사사¦兼三司使¦concurrent Commissioner of the State Finance Commission
+좌사¦左使¦Left Commissioner of {}
+우사¦右使¦Right Commissioner of {}
+좌윤¦左尹¦Left Vice Magistrate of {}
+우윤¦右尹¦Right Vice Magistrate of {}
+좌우윤¦左右尹¦Left and Right Vice Magistrate of {}
+판윤¦判尹¦Mayor of {}
+부윤¦府尹¦Governor of {}
+윤¦尹¦Governor of {}
+소윤¦少尹¦Vice Director of {}
+서윤¦庶尹¦Deputy Governor of {}
+우사윤¦右司尹¦Right Steward of {}
+좌사윤¦左司尹¦Left Steward of {}
+우복야¦右僕射¦Right Vice Director of {}
+좌복야¦左僕射¦Left Vice Director of {}
+복야¦僕射¦Vice Director of the Department of State Affairs
+우승¦右丞¦Right Assistant Director of {}
+좌승¦左丞¦Left Assistant Director of {}
+우사원외랑¦右司員外郞¦Right Assistant Section Chief of {}
+이랑¦吏郞¦Officer of {}
+동정¦同正¦(supernumerary)
+영동정¦令同正¦Supernumerary Director of {}
+문하시중¦門下侍中¦Chief Minister
+시중¦侍中¦Chief Minister
+수시중¦守侍中¦Vice Chief Minister
+수문하시중¦守門下侍中¦Vice Chief Minister
+문하우시중¦門下右侍中¦Right Chief Minister
+도첨의시중¦都僉議侍中¦Chief Minister
+중찬¦中贊¦Chief Minister of {}
+우중찬¦右中贊¦Right Chief Minister of {}
+문하시랑평장사¦門下侍郞平章事¦Vice Director of the Chancellery
+문하시랑동중서문하평장사¦門下侍郞同中書門下平章事¦Vice Director of the Chancellery
+문하시랑동내사문하평장사¦門下侍郞同內史門下平章事¦Vice Director of the Chancellery
+문하시랑동평장사¦門下侍郞同平章事¦Vice Director of the Chancellery
+문하시랑찬성사¦門下侍郞贊成事¦Vice Director of the Chancellery
+문하시랑¦門下侍郞¦Vice Director of the Chancellery
+중서시랑평장사¦中書侍郞平章事¦Vice Director of the Secretariat
+중서시랑동중서문하평장사¦中書侍郞同中書門下平章事¦Vice Director of the Secretariat
+중서문하시랑평장사¦中書門下侍郞平章事¦Vice Director of the Secretariat-Chancellery
+중서문하평장사¦中書門下平章事¦Grand Councillor of the Secretariat-Chancellery
+중서시랑¦中書侍郞¦Vice Director of the Secretariat
+중서평장사¦中書平章事¦Grand Councillor of the Secretariat
+내사시랑평장사¦內史侍郞平章事¦Vice Director of the Secretariat
+내사시랑동내사문하평장사¦內史侍郞同內史門下平章事¦Vice Director of the Secretariat
+내사시랑동내사문하평장사¦內史侍郞同內史門下平章事¦Vice Director of the Secretariat
+동중서문하평장사¦同中書門下平章事¦Grand Councillor
+동내사문하평장사¦同內史門下平章事¦Grand Councillor
+동중서시랑평장사¦同中書侍郞平章事¦Grand Councillor
+첨의시랑찬성사¦僉議侍郞贊成事¦Vice Director of the Council of State
+문하평장사¦門下平章事¦Grand Councillor of the Chancellery
+평장사¦平章事¦Grand Councillor
+평장정사¦平章政事¦Grand Councillor
+태사평장사¦太師平章事¦Grand Preceptor and Grand Councillor
+삼재¦三宰¦Third Councillor
+참지정사¦參知政事¦Assistant Grand Councillor
+지문하성사¦知門下省事¦Administrator of the Chancellery
+지문하부사¦知門下府事¦Administrator of the Chancellery
+지문하부사상의¦知門下府事商議¦Consulting Administrator of the Chancellery
+지문하사¦知門下事¦Administrator of the Chancellery
+참지문하부사¦參知門下府事¦Assistant Administrator of the Chancellery
+참지문하¦參知門下¦Assistant Administrator of the Chancellery
+참찬문하부사¦參贊門下府事¦Assistant Councillor of the Chancellery
+찬성문하부사¦贊成門下府事¦Associate Councillor of the Chancellery
+직문하성¦直門下省¦Auxiliary of the Chancellery
+정당문학¦政堂文學¦Grand Councillor of Letters
+참리¦參理¦Associate Councillor of {}
+평리¦評理¦Associate Councillor of {}
+상의평리¦商議評理¦Consulting Associate Councillor of {}
+평리상의회의도감사¦評理商議會議都監事¦Associate Councillor and Commissioner of the Council Directorate of {}
+상의회의도감사¦商議會議都監事¦Consulting Commissioner of the Council Directorate
+상의도첨의사사찬성사¦商議都僉議使司贊成事¦Consulting Associate Councillor of the Council of State
+제조도첨의사사¦提調都僉議使司¦Superintendent of the Council of State
+지도첨의사사¦知都僉議司事¦Administrator of the Council of State
+지도첨의부사¦知都僉議府事¦Administrator of the Council of State
+지도첨의사¦知都僉議事¦Administrator of the Council of State
+지도첨의상의¦知都僉議商議¦Consulting Administrator of the Council of State
+지도첨의¦知都僉議¦Administrator of the Council of State
+지첨의부사¦知僉議府事¦Administrator of the Council of State
+전첨의¦前僉議¦former Councillor of State
+권수찬성사¦權授贊成事¦Acting Associate Councillor of State
+중호¦中護¦Junior Guardian of {}
+이사¦貳師¦Second Preceptor of {}
+지공거¦知貢擧¦Chief Examiner of the state examinations
+동지공거¦同知貢擧¦Associate Examiner of the state examinations
+급사중¦給事中¦Supervising Secretary
+내급사¦內給事¦Palace Attendant
+기거주¦起居注¦Diarist of the royal court
+지기거주¦知起居注¦Diarist of the royal court
+기거랑¦起居郞¦Diarist of the royal court
+기거사인¦起居舍人¦Diarist of the royal court
+산기상시¦散騎常侍¦Royal Attendant-Adviser
+좌산기상시¦左散騎常侍¦Left Royal Attendant-Adviser
+우산기상시¦右散騎常侍¦Right Royal Attendant-Adviser
+상시¦常侍¦Royal Attendant-Adviser
+좌상시¦左常侍¦Left Royal Attendant-Adviser
+우상시¦右常侍¦Right Royal Attendant-Adviser
+지내지¦知內旨¦Drafter of Palace Edicts
+지후¦祗候¦Usher of {}
+차지후¦借祗候¦Provisional Usher
+주지사¦注之事¦Recorder
+주사¦主事¦Clerk of {}
+감수국사¦監修國史¦Supervisor of the State History
+수국사¦修國史¦Compiler of the State History
+동수국사¦同修國史¦Associate Compiler of the State History
+국사¦國史¦Compiler of the State History
+사관수찬¦史館修撰¦Compiler of the Office of History
+수찬관¦修撰官¦Compiling Officer of {}
+편수관¦編修官¦Editing Officer of {}
+기주관¦記注官¦Recording Officer of {}
+기사관¦記事官¦Recording Officer of {}
+전사관편수관¦前史館編修官¦former Editing Officer of the Office of History
+직사관¦直史館¦Auxiliary of the Office of History
+직한림원¦直翰林院¦Auxiliary of the Hallim Academy
+직예문관¦直藝文館¦Auxiliary of the Office of Royal Decrees
+직보문각¦直寶文閣¦Auxiliary of the Bomun Hall
+직집현전¦直集賢殿¦Auxiliary of the Hall of Worthies
+직성사인¦直省舍人¦Drafting Official on duty
+지한림원사¦知翰林院事¦Administrator of the Hallim Academy
+판한림원사¦判翰林院事¦Superintendent of the Hallim Academy
+지서경유수사¦知西京留守事¦Administrator of the Western Capital
+권서경유수사¦權西京留守使¦Acting Governor of the Western Capital
+서경유수사¦西京留守使¦Governor of the Western Capital
+감서경유수사¦監西京留守使¦Supervisor of the Western Capital
+사공서경유수평양부윤¦司空西京留守平壤府尹¦Minister of Works, Governor of the Western Capital
+태사¦太師¦Grand Preceptor
+태부¦太傅¦Grand Tutor
+태보¦太保¦Grand Guardian
+태위¦太尉¦Grand Marshal
+사도¦司徒¦Grand Minister of Education
+사공¦司空¦Grand Minister of Works
+태자태사¦太子太師¦Grand Preceptor of the Crown Prince
+태자태부¦太子太傅¦Grand Tutor of the Crown Prince
+태자태보¦太子太保¦Grand Guardian of the Crown Prince
+태자소사¦太子少師¦Junior Preceptor of the Crown Prince
+태자소부¦太子少傅¦Junior Tutor of the Crown Prince
+태자소보¦太子少保¦Junior Guardian of the Crown Prince
+태사아부¦太師亞父¦Grand Preceptor and Second Father
+아보¦亞保¦Junior Guardian
+상주국¦上柱國¦Supreme Pillar of State
+주국¦柱國¦Pillar of State
+보국¦輔國¦Bulwark of the State
+빈객¦賓客¦Mentor of {}
+좌빈객¦左賓客¦Left Mentor of {}
+우빈객¦右賓客¦Right Mentor of the Crown Prince
+좌부빈객¦左副賓客¦Left Deputy Mentor of the Crown Prince
+우부빈객¦右副賓客¦Right Deputy Mentor of the Crown Prince
+찬선¦贊善¦Moral Adviser to {}
+좌찬선¦左贊善¦Left Moral Adviser to {}
+보덕¦輔德¦Senior Tutor of {}
+필선¦弼善¦Tutor of {}
+익선¦翊善¦Tutor of {}
+문학¦文學¦Tutor of Letters in {}
+사서¦司書¦Tutor of the Classics in {}
+설서¦說書¦Junior Tutor in {}
+자의¦諮議¦Adviser in the Crown Prince's Tutorial Office
+유선¦諭善¦Moral Tutor of {}
+강학관¦講學官¦Lecturer to {}
+시학¦侍學¦Study Companion of {}
+시학관¦侍學官¦Study Companion
+서연관¦書筵官¦Lecturer of {}
+시강관¦侍講官¦Lecturer in the Royal Lectures
+시독관¦侍讀官¦Reader in {}
+검토관¦檢討官¦Examiner of {}
+참찬관¦參贊官¦Participating Officer of {}
+경연관¦經筵官¦Lecturer in the Royal Lectures
+특진관¦特進官¦Special Adviser of {}
+사부¦師傅¦Tutor to {}
+대군사부¦大君師傅¦Tutor to the Grand Princes
+익위¦翊衛¦Guard Commander of {}
+사어¦司禦¦Guard Officer of {}
+익찬¦翊贊¦Guard Officer of {}
+좌익찬¦左翊贊¦Left Guard Officer of the Crown Prince
+위수¦衛率¦Guard Officer of {}
+부수¦副率¦Junior Guard Officer of {}
+부솔¦副率¦Junior Guard Officer of {}
+시직¦侍直¦Guard Attendant of {}
+세마¦洗馬¦Groom of {}
+좌우위수¦左右衛率¦Guard Officer of {}
+도총관¦都摠管¦Commander-in-Chief of {}
+도총부도총관¦都摠府都摠管¦Commander-in-Chief of the Five Guards Headquarters
+총관¦摠管¦Commander of {}
+부총관¦副摠管¦Deputy Commander of {}
+경력¦經歷¦Registrar of {}
+도사¦都事¦Inspector-Secretary of {}
+부사직¦副司直¦Junior Officer of {}
+사직관¦司直官¦Officer
+부사과¦副司果¦Junior Officer of {}
+사과¦司果¦Officer of {}
+부사정¦副司正¦Junior Officer of {}
+부사용¦副司勇¦Junior Officer of {}
+사용¦司勇¦Junior Officer of {}
+상호군¦上護軍¦Senior Colonel of {}
+대호군¦大護軍¦Grand Colonel of {}
+호군¦護軍¦Colonel of {}
+부호군¦副護軍¦Deputy Colonel of {}
+전호군¦前護軍¦former Colonel
+장군¦將軍¦General of {}
+부방장군¦赴防將軍¦Frontier General
+상장군¦上將軍¦Senior General of {}
+섭상장군¦攝上將軍¦Acting Senior General of {}
+상군¦上將軍¦Senior General
+대장군¦大將軍¦Grand General of {}
+중랑장¦中郞將¦Major of {}
+중낭장¦中郞將¦Major of {}
+낭장¦郞將¦Captain of {}
+별장¦別將¦Lieutenant of {}
+산원¦散員¦Sub-lieutenant of {}
+교위¦校尉¦Ensign
+전영장군¦前營將軍¦Vanguard General of {}
+영장군¦領將軍¦Commanding General of {}
+분도장군¦分道將軍¦Circuit General of {}
+방수장군¦防戍將軍¦Garrison General
+방수장¦防戍將¦Garrison Commander
+오위장¦五衛將¦General of the Five Guards
+조사오위장¦曹司五衛將¦Duty General of the Five Guards
+부장¦部將¦Company Commander of {}
+좌부장¦左部將¦Left Company Commander of {}
+우부장¦右部將¦Right Company Commander
+위장¦衛將¦General of {}
+우위장¦右衛將¦General of the Right Guard
+장¦將¦Commander of {}
+대장¦大將¦General of {}
+어영대장¦御營大將¦General of the Royal Defence Division
+훈련대장¦訓鍊大將¦General of the Military Training Command
+훈련금위대장¦訓鍊禁衛大將¦General of the Training Command and Royal Guard Division
+금위대장¦禁衛大將¦General of the Royal Guard Division
+영대장¦營大將¦Garrison Commander
+영장¦營將¦Garrison Commander of {}
+중군¦中軍¦Deputy Commander of {}
+천총¦千摠¦Battalion Commander of {}
+군문천총¦軍門千摠¦Battalion Commander
+청천총¦廳千摠¦Battalion Commander
+부천총¦副千摠¦Deputy Battalion Commander
+우부천총¦右部千摠¦Right Battalion Commander
+초관¦哨官¦Company Officer
+훈국초관¦訓局哨官¦Company Officer of the Military Training Command
+종사관¦從事官¦Staff Officer of {}
+내승¦內乘¦Royal Groom
+선전관¦宣傳官¦Royal Herald Officer
+남행선전관¦南行宣傳官¦Royal Herald Officer by protected appointment
+수문장¦守門將¦Gate Guard Commander
+겸사복장¦兼司僕將¦Commander of the Royal Mounted Guard
+삼번절제사¦三番節制使¦Third-watch Commander of {}
+영추¦營摠¦Commander of {}
+어영총관¦御營摠管¦Commander of the Royal Defence Division in {}
+영부장¦營部將¦Camp Officer
+도정¦都正¦Director of {}
+정¦正¦Director of {}
+부정¦副正¦Vice Director of {}
+부령¦副令¦Vice Director of {}
+령¦令¦Director of {}
+영¦令¦Director of {}
+승¦丞¦Assistant Director of {}
+부승¦副丞¦Junior Assistant Director of {}
+첨정¦僉正¦Associate Director of {}
+첩정¦僉正¦Associate Director of {}
+판관¦判官¦Assistant Magistrate of {}
+부판관¦府判官¦Assistant Magistrate of {}
+주부¦主簿¦Recorder of {}
+직장¦直長¦Officer of {}
+봉사¦奉事¦Junior Officer of {}
+부봉사¦副奉事¦Junior Assistant of {}
+참봉¦參奉¦Junior Caretaker of {}
+별제¦別提¦Superintendent Officer of {}
+별좌¦別坐¦Special Officer of {}
+사포¦司圃¦Chief Gardener of {}
+장원¦掌苑¦Chief Gardener of {}
+사축¦司畜¦Livestock Officer
+별검¦別檢¦Special Inspector of {}
+제조¦提調¦Superintendent of {}
+부제조¦副提調¦Deputy Superintendent of {}
+도제조¦都提調¦Chief Superintendent of {}
+제조관¦提調官¦Superintendent of {}
+원제조¦院提調¦Superintendent of {}
+당상¦堂上¦Senior Official of {}
+당상관¦堂上官¦Senior Official
+낭청관¦郞廳官¦Junior Official of {}
+녹사¦錄事¦Clerk of {}
+감역¦監役¦Works Supervisor of {}
+가감역¦假監役¦Acting Works Supervisor of {}
+역¦役¦Works Officer of {}
+수의¦首醫¦Chief Physician of {}
+의원¦醫員¦Physician of {}
+내의¦內醫¦Royal Physician of {}
+전의¦典醫¦Physician of {}
+의관¦醫官¦Physician of {}
+의약¦議藥¦Medical Adviser of {}
+교수의¦敎授醫¦Medical Professor
+침의¦鍼醫¦Acupuncturist
+시약청어의¦侍藥廳御醫¦Royal Physician of the Medicine Bureau
+주별제¦主別提¦Chief Superintendent Officer
+화원¦畫員¦Court Painter of {}
+서리¦書吏¦Clerk of {}
+판결사¦判決事¦Chief Judge of {}
+봉례¦奉禮¦Usher of {}
+봉례랑¦奉禮郞¦Usher of {}
+상례¦相禮¦Master of Ceremonies of {}
+인의¦引儀¦Ceremonial Guide of {}
+통례¦通禮¦Chief of Ceremonies
+좌통례¦左通禮¦Left Chief of Ceremonies
+우통례¦右通禮¦Right Chief of Ceremonies
+태감¦太監¦Grand Director of {}
+감¦監¦Director of {}
+소감¦少監¦Vice Director of {}
+경¦卿¦Director of {}
+소경¦少卿¦Vice Director of {}
+랑¦郞¦Secretary of {}
+중상령¦中尙令¦Palace Workshops Director
+봉어¦奉御¦Palace Steward
+상식봉어¦尙食奉御¦Steward of the Royal Table
+상사봉어¦尙舍奉御¦Steward of the Royal Residence
+첨사¦詹事¦Household Steward of {}
+부첨사¦副詹事¦Vice Household Steward
+사력¦司曆¦Calendar Officer of {}
+사재승¦司宰丞¦Assistant Director of the Fuel and Fish Office
+관찰사¦觀察使¦Governor of {}
+관찰자¦觀察使¦Governor of {}
+관찰서¦觀察使¦Governor of {}
+도관찰사¦都觀察使¦Governor of {}
+관찰출척사¦觀察黜陟使¦Governor of {}
+도관찰출척사¦都觀察黜陟使¦Governor of {}
+감사¦監司¦Governor of {}
+안찰사¦按察使¦Circuit Inspector of {}
+안렴사¦按廉使¦Circuit Inspector of {}
+안렴존무사¦按廉存撫使¦Circuit Inspector of {}
+존무사¦存撫使¦Pacification Commissioner of {}
+재상사¦災傷使¦Disaster Commissioner of {}
+목민관¦牧民官¦local governor in {}
+병마절도사¦兵馬節度使¦Army Commander of {}
+절도사¦節度使¦Military Commander of {}
+병사절도사¦兵馬節度使¦Army Commander of {}
+병사¦兵使¦Army Commander of {}
+병마수군절도사¦兵馬水軍節度使¦Army and Navy Commander of {}
+병수사¦兵水使¦Army and Navy Commander of {}
+수군절도사¦水軍節度使¦Navy Commander of {}
+수사¦水使¦Navy Commander of {}
+병마도절제사¦兵馬都節制使¦Chief Army Commander of {}
+도절제사¦都節制使¦Chief Military Commander of {}
+병마절제사¦兵馬節制使¦Army Commander of {}
+절제사¦節制使¦Military Commander of {}
+절제¦節制¦Commander of {}
+동지절제사¦同知節制使¦Associate Commander of {}
+조전절제사¦助戰節制使¦Auxiliary Commander of {}
+수군도절제사¦水軍都節制使¦Chief Navy Commander of {}
+도수군절제사¦都水軍節制使¦Chief Navy Commander of {}
+수군절제사¦水軍節制使¦Navy Commander of {}
+수군도안무처치사¦水軍都安撫處置使¦Navy Commander of {}
+도안무처치사¦都安撫處置使¦Navy Commander of {}
+수군처치사¦水軍處置使¦Navy Commander of {}
+처치사¦處置使¦Navy Commander of {}
+도처치사¦都處置使¦Navy Commander of {}
+첨절제사¦僉節制使¦Garrison Commander of {}
+병마첨절제사¦兵馬僉節制使¦Garrison Commander of {}
+수군첨절제사¦水軍僉節制使¦Naval Garrison Commander of {}
+첨사¦僉使¦Garrison Commander of {}
+만호¦萬戶¦Sub-area Commander of {}
+부만호¦副萬戶¦Deputy Sub-area Commander of {}
+도만호¦都萬戶¦Chief Naval Commander of {}
+수군식읍만호¦水軍食邑萬戶¦Naval Sub-area Commander of {}
+권관¦權管¦Fort Commander of {}
+변장¦邊將¦frontier commander
+병마우후¦兵馬虞候¦Deputy Army Commander of {}
+우후¦虞候¦Deputy Commander of {}
+병마평사¦兵馬評事¦Army Adjutant of {}
+도병마평사¦道兵馬評事¦Army Adjutant of {}
+평사¦評事¦Army Adjutant of {}
+북평사¦北評事¦Northern Army Adjutant of {}
+통제사¦統制使¦Commander-in-Chief of the Navy
+수군통제사¦水軍統制使¦Commander-in-Chief of the Navy of {}
+통어사¦統禦使¦Naval Commander of {}
+통판¦通判¦Assistant Magistrate of {}
+방어사¦防禦使¦Defence Commander of {}
+좌방어사¦左防禦使¦Left Defence Commander of {}
+방호사¦防護使¦Defence Commander of {}
+부방어사¦府防禦使¦Defence Commander of {}
+조방장¦助防將¦Assistant Defence Commander of {}
+방호별감¦防護別監¦Special Defence Commander of {}
+순변사¦巡邊使¦Frontier Patrol Commander of {}
+진변사¦鎭邊使¦Frontier Commander of {}
+진변만호¦鎭邊萬戶¦Frontier Sub-area Commander
+순찰사¦巡察使¦Touring Inspector of {}
+도순찰사¦都巡察使¦Chief Touring Inspector of {}
+도검찰사¦都檢察使¦Chief Investigator of {}
+검찰사¦檢察使¦Investigator of {}
+검찰관¦檢察官¦Investigating Officer
+체찰사¦體察使¦Supreme Inspector of {}
+도체찰사¦都體察使¦Supreme Commander of {}
+도체찰부사¦都體察副使¦Deputy Supreme Commander of {}
+부체찰사¦副體察使¦Deputy Supreme Inspector
+체복사¦體覆使¦Royal Investigator
+도체복사¦都體覆使¦Chief Royal Investigator of {}
+도지휘사¦都指揮使¦Chief Commander of {}
+지휘사¦指揮使¦Commander of {}
+도순문사¦都巡問使¦Chief Military Commissioner of {}
+순문사¦巡問使¦Military Commissioner of {}
+도순문진변사¦都巡問鎭邊使¦Chief Military Commissioner of {}
+도순위사¦都巡慰使¦Chief Pacification Commissioner of {}
+도순토사¦都巡討使¦Chief Punitive Commander of {}
+도순검부사¦都巡檢副使¦Vice Patrol Commander of {}
+순검사¦巡檢使¦Patrol Commander of {}
+도무문사¦都撫問使¦Chief Relief Commissioner of {}
+안무사¦安撫使¦Pacification Commissioner of {}
+도안무사¦都安撫使¦Chief Pacification Commissioner of {}
+안집사¦安集使¦Resettlement Commissioner of {}
+안도관찰사¦按道觀察使¦Provincial Governor
+도제찰사¦都提察使¦Chief Commissioner of {}
+찰리사¦察理使¦Investigating Commissioner of {}
+찰방사¦察訪使¦Investigating Commissioner of {}
+도찰방사¦都察訪使¦Chief Investigating Commissioner of {}
+찰방별감¦察訪別監¦Special Investigator of {}
+염문계점사¦廉問計點使¦Investigating Commissioner of {}
+경차관¦敬差官¦Special Royal Commissioner to {}
+재상경차관¦災傷敬差官¦Disaster Commissioner to {}
+조전경차관¦漕轉敬差官¦Grain Transport Commissioner to {}
+쇄경차관¦刷敬差官¦Commissioner
+추쇄경차관¦推刷敬差官¦Runaway Slave Commissioner
+선위사¦宣慰使¦Royal Consolation Envoy to {}
+선위별감¦宣慰別監¦Special Consolation Envoy to {}
+선유사¦宣諭使¦Royal Proclamation Envoy of {}
+선유관¦宣諭官¦Royal Proclamation Officer of {}
+선무사¦宣撫使¦Pacification Envoy
+위무사¦慰撫使¦Pacification Envoy
+문안사¦問安使¦Goodwill Envoy to {}
+관향사¦管餉使¦Military Provisions Commissioner of {}
+운향검찰사¦運餉檢察使¦Provisions Transport Investigator
+점마관¦點馬官¦Horse Inspector of {}
+균전관¦均田官¦Land Equalization Officer of {}
+응방사¦鷹坊使¦Falconry Commissioner of {}
+채방사¦採訪使¦Investigating Commissioner of {}
+왕지별감¦王旨別監¦Special Royal Commissioner to {}
+왕지사용별감¦王旨使用別監¦Special Royal Commissioner to {}
+구당사¦勾當使¦Administrator of {}
+도구당사¦道勾當使¦Administrator of {}
+작목사¦斫木使¦Timber Commissioner of {}
+울릉도작목사¦鬱陵島斫木使¦Timber Commissioner of Ulleungdo
+감창사¦監倉使¦Granary Inspector of {}
+도감창사¦都監倉使¦Granary Inspector of {}
+도감창전중내급사¦道監倉殿中內給事¦Granary Inspector and Palace Attendant
+도사¦都事¦Inspector-Secretary of {}
+영도통사¦領都統使¦Supreme Commander
+도통사¦都統使¦Supreme Commander of {}
+도통¦都統¦Supreme Commander of {}
+홍적방어제군도통사¦紅賊防禦諸軍都統使¦Supreme Commander against the Red Turbans in {}
+팔도도통사¦八道都統使¦Supreme Commander of the Eight Provinces
+병마도통사¦兵馬都統使¦Supreme Army Commander of {}
+병마도총사¦兵馬都摠使¦Supreme Army Commander
+사도병마도총사¦四道兵馬都摠使¦Supreme Army Commander of Four Provinces
+원수¦元帥¦Marshal of {}
+부원수¦副元帥¦Deputy Marshal of {}
+도원수¦都元帥¦Supreme Marshal of {}
+도부원수¦都副元帥¦Deputy Marshal of {}
+상원수¦上元帥¦Senior Marshal of {}
+조전원수¦助戰元帥¦Auxiliary Marshal of {}
+조존원수¦助戰元帥¦Auxiliary Marshal of {}
+서강도원수¦西江都元帥¦Supreme Marshal of the West River
+동강도원수¦東江都元帥¦Supreme Marshal of the East River
+동남도지휘사¦東南道指揮使¦Commander of the Southeast
+병마사¦兵馬使¦Army Commander of {}
+도병마사¦都兵馬使¦Chief Army Commander of {}
+지병마사¦知兵馬使¦Associate Army Commander of {}
+병마부사¦兵馬副使¦Vice Army Commander of {}
+병마판관¦兵馬判官¦Army Staff Officer of {}
+병마녹사¦兵馬錄事¦Army Clerk of {}
+도지병마사¦都知兵馬使¦Associate Chief Army Commander of {}
+도지병마영할사¦都知兵馬鈴轄使¦Associate Chief Army Commander
+가발병마사¦加發兵馬使¦Reinforcement Commander of {}
+행영병마사¦行營兵馬使¦Field Army Commander of {}
+행영¦行營¦Field Headquarters of {}
+추동번병마사¦秋冬番兵馬使¦Autumn-Winter Army Commander of {}
+추동번병마부사¦秋冬番兵馬副使¦Autumn-Winter Vice Army Commander of {}
+춘하번병마부사¦春夏番兵馬副使¦Spring-Summer Vice Army Commander of {}
+착적병마사¦捉賊兵馬使¦Bandit Suppression Commander of {}
+병마도감사¦兵馬都監使¦Army Directorate Commissioner of {}
+등처병마사¦等處兵馬使¦Army Commander of the {} area
+병마절제도위¦兵馬節制都尉¦Assistant Garrison Commander
+초토처치병마중도사¦招討處置兵馬中道使¦Punitive Army Commissioner of the Central Circuit
+초토처치병마우도부사¦招討處置兵馬右道副使¦Vice Punitive Army Commissioner of the Right Circuit
+선군별감¦選軍別監¦Special Recruiting Officer
+소모사¦召募使¦Recruiting Commissioner
+소모별감¦召募別監¦Special Recruiting Commissioner
+소모장¦召募將¦Recruiting Commander
+창의사¦倡義使¦Righteous Army Commissioner of {}
+겸창의사¦兼倡義使¦concurrent Righteous Army Commissioner
+토포사¦討捕使¦Bandit Suppression Officer of {}
+진무사¦鎭撫使¦Pacification Commander of {}
+진무¦鎭撫¦Adjutant of {}
+상진무¦上鎭撫¦Senior Adjutant of {}
+도진무¦都鎭撫¦Chief Adjutant of {}
+진무사¦鎭撫使¦Pacification Commander of {}
+도총제¦都摠制¦Commander-in-Chief of {}
+도총제사¦都摠制使¦Commander-in-Chief of {}
+총제¦摠制¦Commander of {}
+부총제¦副摠制¦Deputy Commander of {}
+동지총제¦同知摠制¦Associate Commander of {}
+첨총제¦僉摠制¦Junior Commander
+우군사¦右軍使¦Commander of the Right Army
+좌군사¦左軍使¦Commander of the Left Army
+총융사¦摠戎使¦Commander of the Northern Approaches
+수어사¦守禦使¦Commander of Namhansanseong
+수성원수¦守城元帥¦Marshal of the city defence
+진변도감¦鎭邊都監¦Frontier Directorate
+검수사¦檢獲使¦Escort Commissioner
+수획사¦搜獲使¦Search Commissioner of {}
+목사¦牧使¦Magistrate of {}
+목부사¦牧副使¦Vice Magistrate of {}
+주목사¦州牧使¦Magistrate
+대도호부사¦大都護府使¦Magistrate of {}
+도호부사¦都護府使¦Magistrate of {}
+영흥대도호부사¦永興大都護府使¦Magistrate of Yeongheung
+대도호부수¦大都護府守¦Magistrate of {}
+군수¦郡守¦Magistrate of {}
+군태수¦郡太守¦Magistrate of {}
+군사¦郡事¦Magistrate of {}
+군지사¦郡知事¦Magistrate of {}
+현령¦縣令¦Magistrate of {}
+현감¦縣監¦Magistrate of {}
+감무¦監務¦Magistrate of {}
+수령¦守令¦Magistrate of {}
+주자사¦州刺史¦Prefect
+자사¦刺史¦Prefect of {}
+부유수¦副留守¦Deputy Governor of {}
+유수¦留守¦Governor of {}
+유수관¦留守官¦Governor of {}
+유수판관¦留守判官¦Assistant Governor of {}
+유수병마사¦留守兵馬使¦Governor and Army Commander of {}
+유후¦留後¦Governor of {}
+사록¦司錄¦Recorder of {}
+부사록¦府司錄¦Recorder of {}
+서기¦書記¦Secretary of {}
+참군¦參軍¦Aide of {}
+부참군¦副參軍¦Junior Aide
+부녹사¦府錄事¦Clerk of {}
+호장¦戶長¦Head Local Clerk of {}
+향리¦鄕吏¦Local Clerk of {}
+찰방¦察訪¦Post Station Superintendent of {}
+도찰방¦道察訪¦Post Station Superintendent of {}
+역찰방¦驛察訪¦Post Station Superintendent of {}
+도역승¦道驛丞¦Post Station Master of {}
+마승¦馬丞¦Horse Station Master of {}
+도마승¦道馬丞¦Horse Station Master of {}
+역리¦驛吏¦Post Station Clerk of {}
+관역사¦館驛使¦Post Station Commissioner of {}
+도관역사¦道館驛使¦Post Station Commissioner of {}
+감목관¦監牧官¦Ranch Superintendent of {}
+감목¦監牧¦Ranch Superintendent of {}
+진관¦鎭管¦Garrison Commander of {}
+기관¦記官¦Clerk of {}
+수호¦守護¦Guardian
+주관¦州官¦Local Official of {}
+부관¦副官¦Junior Official of {}
+창사¦倉史¦Granary Clerk of {}
+도방¦都房¦Private Guard
+침랑¦寢郞¦Caretaker of {}
+수릉관¦守陵官¦Tomb Keeper of {}
+수판관¦輸判官¦Transport Officer
+수운판관¦水運判官¦Water Transport Officer
+해운판관¦海運判官¦Sea Transport Officer
+부녹사관¦府錄事官¦Clerk
+동지사은사¦冬至謝恩使¦Winter Solstice Envoy
+성절사¦聖節使¦Imperial Birthday Envoy
+성절부사¦聖節副使¦Deputy Imperial Birthday Envoy
+천추사¦千秋使¦Crown Prince's Birthday Envoy
+정조사¦正朝使¦New Year Envoy
+정조부사¦正朝副使¦Deputy New Year Envoy
+하정사¦賀正使¦New Year Envoy
+하절사¦賀節使¦Congratulatory Envoy
+절일사¦節日使¦Birthday Envoy
+사은사¦謝恩使¦Envoy of Thanks
+사은부사¦謝恩副使¦Deputy Envoy of Thanks
+사은정사¦謝恩正使¦Chief Envoy of Thanks
+사은진주¦謝恩陳奏¦Envoy of Thanks and Report
+사은¦謝恩¦Envoy of Thanks
+진주사¦陳奏使¦Report Envoy
+진하사¦進賀使¦Congratulatory Envoy
+진향사¦進香使¦Condolence Envoy
+진헌부사¦進獻副使¦Deputy Tribute Envoy
+진봉부사¦進奉副使¦Deputy Tribute Envoy
+진응사¦進鷹使¦Falcon Envoy
+주청사¦奏請使¦Petition Envoy
+주청부사¦奏請副使¦Deputy Petition Envoy
+변무사¦辨誣使¦Rectification Envoy
+계품사¦計稟使¦Report Envoy
+고애사¦告哀使¦Mourning Envoy
+고부청시청승습사¦告訃請諡請承襲使¦Mourning and Succession Envoy
+동지부사¦冬至副使¦Deputy Winter Solstice Envoy
+동지정사¦冬至正使¦Chief Winter Solstice Envoy
+동지사서장관¦冬至使書狀官¦Secretary of the Winter Solstice Embassy
+동진사¦東眞使¦Envoy to Dongzhen
+서장관¦書狀官¦Embassy Secretary
+질정관¦質正官¦Embassy Language Officer
+통신사¦通信使¦Envoy to Japan
+통신부사¦通信副使¦Deputy Envoy to Japan
+일본통신사수행원¦日本通信使隨行員¦Member of the Embassy to Japan
+통신사사자관¦通信使寫字官¦Calligrapher of the Embassy to Japan
+통신사행수행화원¦通信使行隨行畫員¦Painter with the Embassy to Japan
+일본국회례사통사¦日本國回禮使通事¦Interpreter of the Return Embassy to Japan
+회례부사¦回禮副使¦Deputy Return Envoy
+여진통사¦女眞通事¦Jurchen Interpreter
+왜통사¦倭通事¦Japanese Interpreter
+왜관통사¦倭館通事¦Interpreter at the Japan House
+역관¦譯官¦Interpreter
+한어역관¦漢語譯官¦Chinese Interpreter
+차사자관¦差使者官¦Dispatched Officer
+차비역관¦差備譯官¦Interpreter on duty
+사자관¦寫字官¦Calligrapher
+제술관¦製述官¦Drafting Officer
+관반사¦館伴使¦Reception Officer for envoys
+보빙사¦報聘使¦Special Mission to the United States
+조제사¦弔祭使¦Condolence Envoy
+제전사¦祭奠使¦Condolence Envoy
+주차일본조선공사관참서관¦駐箚日本朝鮮公使館參書官¦Secretary of the Korean Legation in Japan
+대리공사¦代理公使¦Chargé d'Affaires
+의관직¦議官¦Councillor
+도청¦都廳¦Office Chief of {}
+도청부사과¦都廳副司果¦Office Chief and Junior Officer
+상전¦尙傳¦Eunuch Messenger
+승언색¦承言色¦Eunuch Messenger of the Crown Prince
+신문색¦申聞色¦Court Messenger
+내시¦內侍¦Palace Attendant
+환관¦宦官¦Eunuch
+내료¦內僚¦Palace Attendant
+남별궁감조관¦南別宮監造官¦Works Supervisor of the Southern Detached Palace
+신궁건축감독관¦新宮建築監督官¦Supervisor of the New Palace Works
+축성감독사¦築城監督使¦Fortification Supervisor
+제공¦提控¦Supervisor
+별감¦別監¦Special Commissioner of {}
+교정별감¦敎定別監¦Director-General of Policy
+대정문별감¦大政門別監¦Daejeong Gate Commissioner
+흥왕사별감¦興王寺別監¦Commissioner of Heungwang Temple
+별첨춘추부사¦別添春秋府使¦Special Commissioner
+판관창부원외랑¦判官倉部員外郞¦Assistant Section Chief of the Granary Ministry
+행수¦行首¦Head of {}
+지유¦指諭¦Squad Officer of {}
+행수지유¦行首指諭¦Head Squad Officer
+견룡¦牽龍¦@the Royal Mounted Escort
+견룡행수별장¦牽龍行首別將¦Head Lieutenant of the Royal Mounted Escort
+초군사¦抄軍使¦Selected Troops Commissioner
+백호¦百戶¦Company Commander
+관군천호¦管軍千戶¦Battalion Commander
+천호¦千戶¦Battalion Commander
+관군총관¦管軍摠管¦Army Commander
+토관¦土官¦Local Officer
+서반¦西班¦Military Officer
+교위직¦校尉職¦Ensign
+의병장¦義兵將¦Righteous Army Leader
+의병대장¦義兵大將¦Righteous Army General
+의병¦義兵¦Righteous Army Volunteer
+복수장¦復讐將¦Vengeance Army Commander
+향병대장¦鄕兵大將¦Local Militia General
+의곡계운장¦義穀繼運將¦Relief Grain Transport Leader
+의병조사관¦義兵調査官¦Righteous Army Investigator
+정제장¦整齊將¦Marshalling Officer
+합천가장¦陜川假將¦Acting Commander of Hapcheon
+장교¦將校¦Army Officer
+솔경¦率更¦Watch Officer of the Crown Prince
+사빈경¦司賓卿¦Director of State Guests
+정윤¦正尹¦Jeongyun (court rank)
+원윤¦元尹¦Wonyun (court rank)
+대광¦大匡¦Daegwang (court rank)
+중대광¦重大匡¦Jungdaegwang (court rank)
+삼중대광¦三重大匡¦Samjungdaegwang (court rank)
+벽상삼한삼중대광¦壁上三韓三重大匡¦Samjungdaegwang of the Three Han
+대상¦大相¦Daesang (court rank)
+벽상공신¦壁上功臣¦Portrait-Hall Merit Subject
+삼한벽상공신¦三韓壁上功臣¦Portrait-Hall Merit Subject of the Three Han
+벽상삼한십자공신¦壁上三韓十字功臣¦Portrait-Hall Merit Subject of the Three Han
+일등벽상공신¦一等壁上功臣¦First-class Portrait-Hall Merit Subject
+공신¦功臣¦Merit Subject
+개국원종공신¦開國原從功臣¦Minor Merit Subject of the Founding
+조선개국공신¦朝鮮開國功臣¦Merit Subject of the Founding of Joseon
+원종공신¦原從功臣¦Minor Merit Subject
+좌익원종공신¦佐翼原從功臣¦Minor Merit Subject of the Jwaik roll
+적개공신¦敵愾功臣¦Jeokgae Merit Subject
+회군공신¦回軍功臣¦Merit Subject of the Wihwado Return
+안사공신¦安社功臣¦Merit Subject for Securing the State
+위사공신¦衛社功臣¦Merit Subject for Defending the State
+수종공신¦隨從功臣¦Escort Merit Subject
+일등공신¦一等功臣¦First-class Merit Subject of {}
+1등공신¦一等功臣¦First-class Merit Subject of {}
+이등공신¦二等功臣¦Second-class Merit Subject of {}
+2등공신¦二等功臣¦Second-class Merit Subject of {}
+익대공신2등¦翊戴功臣二等¦Second-class Ikdae Merit Subject
+분의정국공신¦奮義靖國功臣¦Merit Subject for Restoring the State
+치사¦致仕¦(retired)
+부마¦駙馬¦Royal Son-in-law
+시조¦始祖¦Clan Founder
+왕비¦王妃¦queen consort
+자제위¦子弟衛¦Member of the Royal Youth Guard
+사륜¦絲綸¦Edict Drafter
+문한관¦文翰官¦Document Drafter
+문형¦文衡¦Arbiter of Letters
+옥당¦玉堂¦Official of the Office of Special Advisers
+홍문록¦弘文錄¦Nominee for the Office of Special Advisers
+한성시관¦漢城試官¦Examiner
+시관¦試官¦Examiner of {}
+도고시관¦都考試官¦Chief Examiner
+독축관¦讀祝官¦Reader of Ritual Prayers
+전향관¦傳香官¦Incense Bearer of {}
+대전관¦代奠官¦Offering Deputy
+노부판관¦鹵簿判官¦Royal Procession Officer
+어진도사화원¦御眞圖寫畫員¦Royal Portrait Painter
+소리¦小吏¦Petty Clerk
+나졸¦邏卒¦Constable
+하급관리¦下級官吏¦Minor Official
+낭사¦郞舍¦Remonstrance Official
+장무낭사¦掌務郞舍¦Managing Remonstrance Official
+검교¦檢校¦!Honorary
+권지¦權知¦!Probationary
+겸¦兼¦+
+행¦行¦!Acting
+수¦守¦!Acting
+섭¦攝¦!Acting
+시¦試¦!Probationary
+전¦前¦!former
+분사¦分司¦!Branch-capital
+분병조¦分兵曹¦@the Divided Court's Ministry of War
+분호조¦分戶曹¦@the Divided Court's Ministry of Taxation
+분사호부¦分司戶部¦@the Branch-capital Ministry of Revenue
+판이부사¦判吏部事¦Superintendent of the Ministry of Personnel
+판호부사¦判戶部事¦Superintendent of the Ministry of Revenue
+판예부사¦判禮部事¦Superintendent of the Ministry of Rites
+판병부사¦判兵部事¦Superintendent of the Ministry of War
+판형부사¦判刑部事¦Superintendent of the Ministry of Justice
+판공부사¦判工部事¦Superintendent of the Ministry of Works
+판리부사¦判吏部事¦Superintendent of the Ministry of Personnel
+판선부사¦判選部事¦Superintendent of the Ministry of Personnel
+판상서이부사¦判尙書吏部事¦Superintendent of the Ministry of Personnel
+판상서호부사¦判尙書戶部事¦Superintendent of the Ministry of Revenue
+판상서예부사¦判尙書禮部事¦Superintendent of the Ministry of Rites
+판상서병부사¦判尙書兵部事¦Superintendent of the Ministry of War
+판병부서¦判兵部事¦Superintendent of the Ministry of War
+판상서형부사¦判尙書刑部事¦Superintendent of the Ministry of Justice
+판이조사¦判吏曹事¦Superintendent of the Ministry of Personnel
+판예조사¦判禮曹事¦Superintendent of the Ministry of Rites
+판형조사¦判刑曹事¦Superintendent of the Ministry of Justice
+지병조사¦知兵曹事¦Administrator of the Ministry of War
+지병부사¦知兵部事¦Administrator of the Ministry of War
+지선부사¦知選部事¦Administrator of the Ministry of Personnel
+판도평의사사¦判都評議使司事¦Superintendent of the Supreme Council
+동판도평의사사¦同判都評議使司事¦Associate Superintendent of the Supreme Council
+판판도사사¦判版圖司事¦Superintendent of the Ministry of Revenue
+판감찰사사¦判監察司事¦Superintendent of the Censorate
+판내부시사¦判內府寺事¦Superintendent of the Palace Treasury
+판내시부사¦判內侍府事¦Superintendent of the Eunuch Bureau
+지내시부사¦知內侍府事¦Administrator of the Eunuch Bureau
+지첨사부사¦知詹事府事¦Administrator of the Crown Prince's Household
+권판이부사¦權判吏部事¦Acting Superintendent of the Ministry of Personnel
+겸판사헌부사¦兼判司憲府事¦concurrent Superintendent of the Office of the Inspector-General
+사헌부사¦司憲府事¦Commissioner of the Office of the Inspector-General
+지다방사¦知茶房事¦Administrator of the Tea Office
+판통례¦判通禮¦Superintendent of the Office of Court Ceremonies
+판대부사¦判大府事¦Superintendent of the Palace Treasury
+판비서성사¦判秘書省事¦Superintendent of the Palace Library
+광정원사¦光政院使¦Commissioner of the Gwangjeong Office
+참지기무¦參知機務¦Participant in State Affairs
+동지자정원사¦同知資政院事¦Associate Administrator of the Zizheng Yuan
+사어관¦司禦官¦Guard Officer
+세자부¦世子傅¦Tutor of the Crown Prince
+세자원빈¦世子元賓¦Chief Mentor of the Crown Prince
+왕부단사관¦王府斷事官¦Judge of the Royal Office
+단사관¦斷事官¦Judge of {}
+탈탈화손¦脫脫禾孫¦Totqosun (relay inspector)
+필도치¦必闍赤¦Bichechi (secretary)
+참정¦參政¦Vice Councillor of {}
+조라치¦照剌赤¦Attendant
+대사¦大使¦Commissioner
+중대부사¦中臺副使¦Vice Commissioner of the Central Terrace
+차호부시랑¦借戶部侍郞¦Provisional Vice Minister of Revenue
+호예부원외랑¦戶禮部員外郞¦Assistant Section Chief of Revenue and Rites
+이부상서판어사대사¦吏部尙書判御史臺事¦Minister of Personnel and Superintendent of the Censorate
+숙용¦淑容¦Royal Consort (Sugyong)
+영빈부사¦領賓府事¦Superintendent of the Guest Office
+영송판관¦迎送判官¦Reception Officer
+농경¦農卿¦Director of Farming
+태승¦太丞¦Grand Assistant
+화자태감¦火者太監¦Eunuch Grand Director
+세자호위병¦世子護衛兵¦Guard of the Crown Prince
+규장각서리¦奎章閣書吏¦Clerk of the Royal Library
+총섭¦摠攝¦Head of the Monks of {}
+천주교회여성회장¦天主敎會女性會長¦Women's Leader of the Catholic Church
+향교훈장¦鄕校訓長¦Local School Master
+부령향교장의¦富寧鄕校掌議¦Student Head of the Buryeong Local School
+장의¦掌議¦Student Head
+경선점녹사¦慶仙店錄事¦Clerk of Gyeongseonjeom
+미상¦未詳¦an unknown office
+재랑¦齋郞¦Shrine Attendant
+역참¦驛站¦Post Station
+사복시정¦司僕寺正¦Director of the Royal Stables
+내간수리총감역관¦內間修理摠監役官¦Chief Works Officer of Palace Repairs
+정조실록찬수당상¦正祖實錄纂修堂上¦Senior Compiler of King Jeongjo's Annals
+도청당상¦都廳堂上¦Senior Official of {}
+수정청당상¦修正廳堂上¦Senior Official for the Revision of {}
+삼정이정청의구관당상¦三政釐整廳句管堂上¦Senior Official of the Three Taxes Reform Bureau
+문묘조성제조¦文廟造成提調¦Superintendent of the Confucian Shrine Works
+보원고제조¦寶源庫提調¦Superintendent of the Bowon Storehouse
+관마색제조¦官馬色提調¦Superintendent of State Horses
+호조급전사판사¦戶曹給田司判事¦Superintendent of the Land Grants Office
+권농사¦勸農使¦Agriculture Commissioner
+부시정¦副寺正¦Vice Director
+왕사¦王師¦Royal Preceptor
+국상¦國相¦Chief Minister of State
+수사공¦守司空¦Acting Grand Minister of Works
+수사도¦守司徒¦Acting Grand Minister of Education
+수태위¦守太尉¦Acting Grand Marshal
+수태사¦守太師¦Acting Grand Preceptor
+수태부¦守太傅¦Acting Grand Tutor
+수태보주국¦守太保柱國¦Acting Grand Guardian and Pillar of State
+전경¦典經¦Keeper of the Classics
+안찰부사¦按察副使¦Vice Circuit Inspector of {}
+주부동정¦主簿同正¦Supernumerary Recorder
+별장동정¦別將同正¦Supernumerary Lieutenant
+위위승동정¦衛尉丞同正¦Supernumerary Assistant Director of the Office of the Guards
+도병마녹사¦都兵馬錄事¦Clerk of the Chief Army Command
+# 능과 전각
+건원릉¦健元陵¦@Geonwolleung Tomb
+경기전¦慶基殿¦@Gyeonggijeon Shrine
+경릉¦敬陵¦@Gyeongneung Tomb
+공릉¦恭陵¦@Gongneung Tomb
+광릉¦光陵¦@Gwangneung Tomb
+덕릉¦德陵¦@Deongneung Tomb
+두성¦豆城¦@Duseong
+명릉¦明陵¦@Myeongneung Tomb
+봉선전¦奉先殿¦@Bongseonjeon Shrine
+사릉¦思陵¦@Sareung Tomb
+선릉¦宣陵¦@Seolleung Tomb
+선원전¦璿源殿¦@Seonwonjeon Shrine
+순강원수봉¦順康園守奉¦@Sungangwon Tomb
+순릉¦順陵¦@Sulleung Tomb
+숭령¦崇靈¦@Sungnyeongjeon Shrine
+숭령전¦崇靈殿¦@Sungnyeongjeon Shrine
+승릉¦崇陵¦@Sungneung Tomb
+안릉¦安陵¦@Alleung Tomb
+연은전¦延恩殿¦@Yeoneunjeon Shrine
+영릉¦英陵¦@Yeongneung Tomb
+영경전¦永慶殿¦@Yeonggyeongjeon Shrine
+영휘전¦永徽殿¦@Yeonghwijeon Shrine
+영희전¦永禧殿¦@Yeonghuijeon Shrine
+온릉¦溫陵¦@Olleung Tomb
+원릉¦元陵¦@Wolleung Tomb
+장릉¦長陵¦@Jangneung Tomb
+정릉¦貞陵¦@Jeongneung Tomb
+제릉¦齊陵¦@Jereung Tomb
+준원전¦濬源殿¦@Junwonjeon Shrine
+지릉¦智陵¦@Jireung Tomb
+집경전¦集慶殿¦@Jipgyeongjeon Shrine
+창릉¦昌陵¦@Changneung Tomb
+태릉¦泰陵¦@Taereung Tomb
+태능¦泰陵¦@Taereung Tomb
+헌릉¦獻陵¦@Heolleung Tomb
+현릉¦顯陵¦@Hyeolleung Tomb
+혜릉¦惠陵¦@Hyereung Tomb
+효경전¦孝敬殿¦@Hyogyeongjeon Shrine
+효릉¦孝陵¦@Hyoreung Tomb
+후릉¦厚陵¦@Hureung Tomb
+휘릉¦徽陵¦@Hwireung Tomb
+희릉¦禧陵¦@Huireung Tomb
+봉선고¦奉先庫¦@the Bongseon Storehouse
+# 역참
+경양¦景陽¦@Gyeongyang
+금교¦金郊¦@Geumgyo
+금교도¦金郊道¦@Geumgyo
+대동¦大同¦@Daedong
+벽사¦碧沙¦@Byeoksa
+사근¦沙斤¦@Sageun
+사근도¦沙斤道¦@Sageun
+삼례¦參禮¦@Samnye
+성현¦省峴¦@Seonghyeon
+성환¦成歡¦@Seonghwan
+소촌¦召村¦@Sochon
+소촌도¦召村道¦@Sochon
+송라도¦松羅道¦@Songna
+양재¦良才¦@Yangjae
+어천¦魚川¦@Eocheon
+연서¦延曙¦@Yeonseo
+연원¦連原¦@Yeonwon
+오수¦獒樹¦@Osu
+유곡¦幽谷¦@Yugok
+율봉¦栗峯¦@Yulbong
+이인¦利仁¦@Iin
+자여¦自如¦@Jayeo
+제원¦濟原¦@Jewon
+중림¦重林¦@Jungnim
+청암¦靑巖¦@Cheongam
+평릉¦平陵¦@Pyeongneung
+황산¦黃山¦@Hwangsan
+흥교¦興郊¦@Heunggyo
+# 덧붙임
+검교사도¦檢校司徒¦Honorary Grand Minister of Education
+검교사공¦檢校司空¦Honorary Grand Minister of Works
+감찰¦監察¦Investigator of {}
+감찰사¦監察使¦Inspector of {}
+상서이부¦尙書吏部¦@the Ministry of Personnel
+상서호부¦尙書戶部¦@the Ministry of Revenue
+상서형부¦尙書刑部¦@the Ministry of Justice
+대관승¦大官丞¦Assistant Director of the Royal Kitchens
+효경전¦孝敬殿¦@Hyogyeongjeon Shrine

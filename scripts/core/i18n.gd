@@ -47,6 +47,11 @@ static func t(text: String) -> String:
 	return text if it == null else it.translate(text)
 
 
+## 다른 말과 겹치는 짧은 말(본관 "정주", 성 "정(鄭)")을 무엇인지 밝혀 옮긴다. 번역은 "본관 정주"처럼 앞에 이름표를 붙여 적어 둔다.
+static func tagged(tag: String, text: String) -> String:
+	return text if it == null else it.exact.get(tag + " " + text, it.translate(text))
+
+
 ## 고른 언어로 본 이름에 찾는 말이 들어 있는가 (사람 찾기 칸에서 쓴다)
 static func known(name: String, q: String) -> bool:
 	if it == null or q == "":

@@ -222,7 +222,10 @@ func clan_name(id: String) -> String:
 	var p: Dictionary = people.get(id, {})
 	if p.is_empty() or p["s"] == NO_SURNAME:
 		return ""
-	return ((p["b"] + " ") if p["b"] != NO_BON else "") + str(labels[p["s"]]).get_slice(" ", 0) + "씨"
+	var label: String = labels[p["s"]]
+	if I18n.lang != "ko":                    # "정씨"만으로는 鄭인지 丁인지 몰라 한자까지 보고 옮긴다
+		return ((I18n.tagged("본관", p["b"]) + " ") if p["b"] != NO_BON else "") + I18n.tagged("성씨", label.replace(" ", ""))
+	return ((p["b"] + " ") if p["b"] != NO_BON else "") + label.get_slice(" ", 0) + "씨"
 
 
 func years(id: String) -> String:

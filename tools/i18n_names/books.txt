@@ -1,0 +1,436 @@
+# 사료 이름 (한국어¦한자¦영어, 한자만으로 적을 수 없으면 한국어¦일본어¦영어¦중국어).
+고려사¦高麗史¦Goryeosa
+고려사절요¦高麗史節要¦Goryeosa Jeoryo
+고려사요절¦高麗史節要¦Goryeosa Jeoryo
+고려세계¦高麗世系¦Genealogy of the Goryeo Kings
+삼국사기¦三國史記¦Samguk Sagi
+역주 삼국사기¦譯註 三國史記¦Samguk Sagi, annotated translation
+삼국유사¦三國遺事¦Samguk Yusa
+구당서¦舊唐書¦Old Book of Tang
+신당서¦新唐書¦New Book of Tang
+일본서기¦日本書紀¦Nihon Shoki
+속일본기¦續日本紀¦Shoku Nihongi
+속일본기(續日本紀¦續日本紀¦Shoku Nihongi
+일본후기¦日本後紀¦Nihon Koki
+속일본후기¦續日本後紀¦Shoku Nihon Koki
+일본삼대실록¦日本三代實錄¦Nihon Sandai Jitsuroku
+삼대실록¦三代實錄¦Sandai Jitsuroku
+유취국사¦類聚國史¦Ruiju Kokushi
+일본기략¦日本紀略¦Nihon Kiryaku
+부상략기¦扶桑略記¦Fuso Ryakuki
+쇼몬키¦將門記¦Shomonki
+문화수려집¦文華秀麗集¦Bunka Shureishu
+소우기¦小右記¦Shoyuki
+미도칸파쿠키¦御堂關白記¦Mido Kanpakuki
+헤이케 이야기¦平家物語¦The Tale of the Heike
+아즈마카가미¦吾妻鏡¦Azuma Kagami
+태평기¦太平記¦Taiheiki
+선린국보기¦善隣國寶記¦Zenrin Kokuhoki
+태합기¦太閤記¦Taikoki
+덕천실기¦德川實紀¦Tokugawa Jikki
+명치천황기¦明治天皇紀¦Annals of Emperor Meiji
+메이지 천황기¦明治天皇紀¦Annals of Emperor Meiji
+다이쇼 천황실록¦大正天皇實錄¦Veritable Records of Emperor Taisho
+쇼와 천황실록¦昭和天皇實錄¦Veritable Records of Emperor Showa
+조선총독부 관보¦朝鮮總督府官報¦Gazette of the Government-General of Korea
+대서향전¦大西鄕傳¦Biography of the Great Saigo
+북제서¦北齊書¦Book of Northern Qi
+수서¦隋書¦Book of Sui
+주서¦周書¦Book of Zhou
+양서¦梁書¦Book of Liang
+진서¦陳書¦Book of Chen
+북사¦北史¦History of the Northern Dynasties
+구오대사¦舊五代史¦Old History of the Five Dynasties
+요사¦遼史¦History of Liao
+금사¦金史¦History of Jin
+송사¦宋史¦History of Song
+원사¦元史¦History of Yuan
+명사¦明史¦History of Ming
+청사고¦淸史稿¦Draft History of Qing
+원조비사¦元朝秘史¦Secret History of the Mongols
+몽골원류¦蒙古源流¦Mongol Chronicle Erdeni-yin Tobchi
+책부원구¦冊府元龜¦Cefu Yuangui
+자치통감¦資治通鑑¦Zizhi Tongjian
+당회요¦唐會要¦Tang Huiyao
+송고승전¦宋高僧傳¦Song Biographies of Eminent Monks
+속고승전¦續高僧傳¦Continued Biographies of Eminent Monks
+해동고승전¦海東高僧傳¦Biographies of Eminent Korean Monks
+경덕전등록¦景德傳燈錄¦Jingde Record of the Transmission of the Lamp
+조당집¦祖堂集¦Anthology of the Patriarchal Hall
+속선전¦續仙傳¦Continued Lives of the Immortals
+입당구법순례행기¦入唐求法巡禮行記¦Ennin's Diary of a Pilgrimage to Tang
+왕오천축국전¦往五天竺國傳¦Wang Ocheonchukguk Jeon (Journey to the Five Indian Kingdoms)
+단양 신라 적성비¦丹陽 新羅 赤城碑¦Silla Jeokseong Stele, Danyang
+원형석서¦元馨石誓¦Won Hyeong's Stone Oath
+사택지적비¦砂宅智積碑¦Stele of Sataek Jijeok
+미륵사지 사리봉영기¦彌勒寺址 舍利奉迎記¦Reliquary Inscription of Mireuksa Temple
+미륵사지 서탑 사리봉영기¦彌勒寺址 西塔 舍利奉迎記¦Reliquary Inscription of the West Pagoda, Mireuksa Temple
+미륵사지 서탑 금제사리봉영기¦彌勒寺址 西塔 金製舍利奉迎記¦Gold Reliquary Inscription of the West Pagoda, Mireuksa Temple
+대당평백제국비명¦大唐平百濟國碑銘¦Inscription on the Tang Conquest of Baekje
+미륵불광사사적¦彌勒佛光寺事蹟¦Record of Mireukbulgwangsa Temple
+서당화상비¦誓幢和尙碑¦Stele of Master Seodang
+신증동국여지승람¦新增東國輿地勝覽¦Sinjeung Dongguk Yeoji Seungnam
+동국여지승람¦東國輿地勝覽¦Dongguk Yeoji Seungnam
+여지도서¦輿地圖書¦Yeoji Doseo
+열하일기¦熱河日記¦Yeolha Ilgi (Jehol Diary)
+동춘당선생별집¦同春堂先生別集¦Supplementary Works of Dongchundang
+동문선¦東文選¦Dongmunseon
+속동문선¦續東文選¦Sok Dongmunseon
+동문선 사불허북국거상표¦東文選 謝不許北國居上表¦Dongmunseon, memorial thanking Tang for not seating Balhae above Silla
+최치원 사불허북국거상표¦崔致遠 謝不許北國居上表¦Choe Chiwon, memorial thanking Tang for not seating Balhae above Silla
+최치원 신라왕여당강서고대부상장¦崔致遠 新羅王與唐江西高大夫湘狀¦Choe Chiwon, letter from the king of Silla to Gao Xiang of Jiangxi
+동사강목¦東史綱目¦Dongsa Gangmok
+해동역사¦海東繹史¦Haedong Yeoksa
+연려실기술¦燃藜室記述¦Yeollyeosil Gisul
+연려실기술별집¦燃藜室記述別集¦Yeollyeosil Gisul, supplement
+조선금석총람¦朝鮮金石總覽¦Survey of Korean Epigraphy
+조선금석총람 상¦朝鮮金石總覽 上¦Survey of Korean Epigraphy, part 1
+한국금석유문¦韓國金石遺文¦Surviving Inscriptions of Korea
+한국금석전문¦韓國金石全文¦Complete Korean Inscriptions
+한국금석전문-중세 상¦韓國金石全文 中世 上¦Complete Korean Inscriptions, Medieval, part 1
+한국금석전문 중세 상¦韓國金石全文 中世 上¦Complete Korean Inscriptions, Medieval, part 1
+한국금석전문: 중세 상¦韓國金石全文 中世 上¦Complete Korean Inscriptions, Medieval, part 1
+한국금석문추보¦韓國金石文追補¦Supplement to Korean Inscriptions
+해동금석원¦海東金石苑¦Haedong Geumseogwon
+해동금석총목¦海東金石總目¦Catalogue of Korean Inscriptions
+조선금석고¦朝鮮金石攷¦Study of Korean Inscriptions
+대동금석서¦大東金石書¦Daedong Geumseokseo
+금석록¦金石錄¦Record of Inscriptions
+금석집¦金石集¦Collected Inscriptions
+은진송씨금석록¦恩津宋氏金石錄¦Inscriptions of the Eunjin Song Family
+고려묘지명집성¦高麗墓誌銘集成¦Collected Goryeo Epitaphs
+역주고려묘지명집성¦譯註 高麗墓誌銘集成¦Collected Goryeo Epitaphs, annotated translation
+역주 고려묘지명집성¦譯註 高麗墓誌銘集成¦Collected Goryeo Epitaphs, annotated translation
+보령 성주사지 낭혜화상탑비¦保寧 聖住寺址 朗慧和尙塔碑¦Pagoda Stele of Master Nanghye, Seongjusa Temple, Boryeong
+옥룡사 선각국사비¦玉龍寺 先覺國師碑¦Stele of National Preceptor Seongak, Ongnyongsa Temple
+보림사 보조선사창성탑비¦寶林寺 普照禪師彰聖塔碑¦Pagoda Stele of Seon Master Bojo, Borimsa Temple
+봉림사 진경대사탑비¦鳳林寺 眞鏡大師塔碑¦Pagoda Stele of Great Master Jingyeong, Bongnimsa Temple
+봉암사 지증대사탑비¦鳳巖寺 智證大師塔碑¦Pagoda Stele of Great Master Jijeung, Bongamsa Temple
+흥법사 염거화상탑지¦興法寺 廉居和尙塔誌¦Pagoda Record of Master Yeomgeo, Heungbeopsa Temple
+쌍계사 진감선사탑비¦雙磎寺 眞鑑禪師塔碑¦Pagoda Stele of Seon Master Jingam, Ssanggyesa Temple
+태안사 적인선사탑비¦泰安寺 寂忍禪師塔碑¦Pagoda Stele of Seon Master Jeogin, Taeansa Temple
+흥녕사 징효대사탑비¦興寧寺 澄曉大師塔碑¦Pagoda Stele of Great Master Jinghyo, Heungnyeongsa Temple
+실상사 수철화상탑비¦實相寺 秀澈和尙塔碑¦Pagoda Stele of Master Sucheol, Silsangsa Temple
+태자사 낭공대사탑비¦太子寺 朗空大師塔碑¦Pagoda Stele of Great Master Nanggong, Taejasa Temple
+보현사 낭원대사탑비¦普賢寺 朗圓大師塔碑¦Pagoda Stele of Great Master Nangwon, Bohyeonsa Temple
+오룡사 법경대사탑비¦五龍寺 法鏡大師塔碑¦Pagoda Stele of Great Master Beopgyeong, Oryongsa Temple
+무위사 선각대사탑비¦無爲寺 先覺大師塔碑¦Pagoda Stele of Great Master Seongak, Muwisa Temple
+광조사 진철대사탑비¦廣照寺 眞澈大師塔碑¦Pagoda Stele of Great Master Jincheol, Gwangjosa Temple
+보리사 대경대사탑비¦菩提寺 大鏡大師塔碑¦Pagoda Stele of Great Master Daegyeong, Borisa Temple
+옥룡사 통진대사탑비¦玉龍寺 洞眞大師塔碑¦Pagoda Stele of Great Master Tongjin, Ongnyongsa Temple
+감산사 석조미륵보살입상 조상기¦甘山寺 石造彌勒菩薩立像 造像記¦Inscription on the Stone Maitreya of Gamsansa Temple
+감산사 미륵보살 조상기¦甘山寺 彌勒菩薩 造像記¦Inscription on the Maitreya of Gamsansa Temple
+대각국사비¦大覺國師碑¦Stele of National Preceptor Daegak
+대각국사문집¦大覺國師文集¦Collected Works of National Preceptor Daegak
+송광사 보조국사비¦松廣寺 普照國師碑¦Stele of National Preceptor Bojo, Songgwangsa Temple
+보조국사비명¦普照國師碑銘¦Stele Inscription of National Preceptor Bojo
+인각사 보각국사비¦麟角寺 普覺國師碑¦Stele of National Preceptor Bogak, Ingaksa Temple
+보각국존비명¦普覺國尊碑銘¦Stele Inscription of National Preceptor Bogak
+신원사¦新元史¦New History of Yuan
+고려 열전: 영웅부터 경계인까지 인물로 읽는 고려사¦高麗列伝：人物で読む高麗史¦Goryeo Lives: Goryeo History through Its People (modern study)¦高丽列传：从人物读高丽史
+고려사회와 문벌귀족가문¦高麗社会と門閥貴族家門¦Goryeo Society and Its Aristocratic Families (modern study)¦高丽社会与门阀贵族家族
+고려시대 금석문·문자자료¦高麗時代 金石文·文字資料¦Goryeo Inscriptions and Written Materials
+고려사의 제문제¦高麗史の諸問題¦Problems in Goryeo History (modern study)¦高丽史诸问题
+해동전도록¦海東傳道錄¦Haedong Jeondorok
+해동전도록에 나타난 도교사상¦海東伝道録に見える道教思想¦Daoist Thought in the Haedong Jeondorok (modern study)¦海东传道录中的道教思想
+조선왕조실록의 서화사료¦朝鮮王朝実録の書画史料¦Painting and Calligraphy Sources in the Veritable Records (modern study)¦朝鲜王朝实录的书画史料
+삼강행실도¦三綱行實圖¦Illustrated Conduct of the Three Bonds
+삼강행실¦三綱行實¦Conduct of the Three Bonds
+삼강행록¦三綱行錄¦Record of the Three Bonds
+삼강록¦三綱錄¦Record of the Three Bonds
+동국신속삼강행실도¦東國新續三綱行實圖¦New Illustrated Conduct of the Three Bonds
+동국신속삼강행실¦東國新續三綱行實¦New Conduct of the Three Bonds
+호남삼강록¦湖南三綱錄¦Record of the Three Bonds in Honam
+호남삼강녹¦湖南三綱錄¦Record of the Three Bonds in Honam
+영남삼강록¦嶺南三綱錄¦Record of the Three Bonds in Yeongnam
+직하삼강록¦稷下三綱錄¦Jikha Record of the Three Bonds
+직하삼강실록¦稷下三綱實錄¦Jikha Record of the Three Bonds
+해동삼강록¦海東三綱錄¦Haedong Record of the Three Bonds
+해동삼강실록¦海東三綱實錄¦Haedong Record of the Three Bonds
+조선왕조실록¦朝鮮王朝實錄¦Veritable Records of Joseon
+태조실록¦太祖實錄¦Veritable Records of Taejo
+정종실록¦定宗實錄¦Veritable Records of Jeongjong
+태종실록¦太宗實錄¦Veritable Records of Taejong
+세종실록¦世宗實錄¦Veritable Records of Sejong
+세종실록(世宗實錄¦世宗實錄¦Veritable Records of Sejong
+문종실록¦文宗實錄¦Veritable Records of Munjong
+단종실록¦端宗實錄¦Veritable Records of Danjong
+세조실록¦世祖實錄¦Veritable Records of Sejo
+예종실록¦睿宗實錄¦Veritable Records of Yejong
+성종실록¦成宗實錄¦Veritable Records of Seongjong
+연산군일기¦燕山君日記¦Daily Records of Yeonsan-gun
+중종실록¦中宗實錄¦Veritable Records of Jungjong
+인종실록¦仁宗實錄¦Veritable Records of Injong
+명종실록¦明宗實錄¦Veritable Records of Myeongjong
+선조실록¦宣祖實錄¦Veritable Records of Seonjo
+선조수정실록¦宣祖修正實錄¦Revised Veritable Records of Seonjo
+선조실록 - 『송자대전¦宣祖實錄·宋子大全¦Veritable Records of Seonjo; Songja Daejeon
+광해군일기¦光海君日記¦Daily Records of Gwanghae-gun
+인조실록¦仁祖實錄¦Veritable Records of Injo
+효종실록¦孝宗實錄¦Veritable Records of Hyojong
+효종실록 宗實錄)¦孝宗實錄¦Veritable Records of Hyojong
+현종실록¦顯宗實錄¦Veritable Records of Hyeonjong
+현종실록 宗實錄)¦顯宗實錄¦Veritable Records of Hyeonjong
+현종개수실록¦顯宗改修實錄¦Revised Veritable Records of Hyeonjong
+현종개수실록 宗改修實錄)¦顯宗改修實錄¦Revised Veritable Records of Hyeonjong
+현종수정실록¦顯宗修正實錄¦Revised Veritable Records of Hyeonjong
+숙종실록¦肅宗實錄¦Veritable Records of Sukjong
+경종실록¦景宗實錄¦Veritable Records of Gyeongjong
+경종개수실록¦景宗改修實錄¦Revised Veritable Records of Gyeongjong
+경종수정실록¦景宗修正實錄¦Revised Veritable Records of Gyeongjong
+영조실록¦英祖實錄¦Veritable Records of Yeongjo
+정조실록¦正祖實錄¦Veritable Records of Jeongjo
+순조실록¦純祖實錄¦Veritable Records of Sunjo
+순조실록(純祖實錄¦純祖實錄¦Veritable Records of Sunjo
+헌종실록¦憲宗實錄¦Veritable Records of Heonjong
+철종실록¦哲宗實錄¦Veritable Records of Cheoljong
+고종실록¦高宗實錄¦Veritable Records of Gojong
+순종실록¦純宗實錄¦Veritable Records of Sunjong
+고순종실록¦高純宗實錄¦Veritable Records of Gojong and Sunjong
+실록 재계백화¦實錄 財界百話¦A Hundred True Stories of the Business World
+승정원일기¦承政院日記¦Diaries of the Royal Secretariat
+국역승정원일기¦國譯 承政院日記¦Diaries of the Royal Secretariat, Korean translation
+승정원개수일기¦承政院改修日記¦Revised Diaries of the Royal Secretariat
+비변사등록¦備邊司謄錄¦Records of the Border Defense Council
+의정부등록¦議政府謄錄¦Records of the State Council
+서원등록¦書院謄錄¦Records of Private Academies
+우포도청등록¦右捕盜廳謄錄¦Records of the Right Police Bureau
+각사등록 근대편¦各司謄錄 近代篇¦Records of Government Offices, Modern Series
+내각일기¦內閣日記¦Diary of the Royal Library
+일성록¦日省錄¦Ilseongnok (Royal Daily Record)
+동궁일기¦東宮日記¦Diary of the Crown Prince's Palace
+통리교섭통상사무아문일기¦統理交涉通商事務衙門日記¦Diary of the Foreign Office
+국조보감¦國朝寶鑑¦Precious Mirror of the Dynasty
+국조인물고¦國朝人物考¦Eminent Figures of the Dynasty
+국역 국조인물고¦國譯 國朝人物考¦Eminent Figures of the Dynasty, Korean translation
+국조인물지¦國朝人物志¦Figures of the Dynasty
+국조명신록¦國朝名臣錄¦Famous Officials of the Dynasty
+국조공신록¦國朝功臣錄¦Merit Subjects of the Dynasty
+국조역상고¦國朝曆象考¦Astronomy and Calendars of the Dynasty
+국조상훈록¦國朝賞勳錄¦Honors of the Dynasty
+국조고사대전¦國朝故事大典¦Great Compendium of the Dynasty's Precedents
+국조방목¦國朝榜目¦Examination Rosters of the Dynasty
+국조방록¦國朝榜錄¦Examination Rosters of the Dynasty
+국조방명록¦國朝榜名錄¦Examination Rosters of the Dynasty
+국조문과방목¦國朝文科榜目¦Civil Examination Rosters of the Dynasty
+문과방목¦文科榜目¦Civil Examination Rosters
+사마방목¦司馬榜目¦Licentiate Examination Rosters
+의과방목¦醫科榜目¦Medical Examination Rosters
+역과방목¦譯科榜目¦Interpreter Examination Rosters
+용호방목¦龍虎榜目¦Civil and Military Examination Rosters
+해동방목¦海東榜目¦Haedong Examination Rosters
+전고대방¦典故大方¦Jeongo Daebang
+청선고¦淸選考¦Cheongseongo (Register of Appointments)
+영남인물고¦嶺南人物考¦Figures of Yeongnam
+령남인물고¦嶺南人物考¦Figures of Yeongnam
+인물고¦人物考¦Study of Figures
+인물지¦人物志¦Record of Figures
+해동인물지¦海東人物志¦Haedong Record of Figures
+한밭인물지¦大田人物誌¦Figures of Daejeon
+해동명신록¦海東名臣錄¦Famous Officials of Korea
+해동명신전¦海東名臣傳¦Lives of Famous Korean Officials
+해동명장전¦海東名將傳¦Lives of Famous Korean Generals
+해동잡록¦海東雜錄¦Haedong Japnok
+해동잡조¦海東雜俎¦Haedong Japjo
+해동잡집¦海東雜輯¦Haedong Japjip
+해동악부¦海東樂府¦Haedong Akbu
+해동야언¦海東野言¦Haedong Yaeon
+해동운부군옥¦海東韻府群玉¦Haedong Unbu Gunok
+해동호보¦海東號譜¦Register of Korean Pen Names
+해동가요¦海東歌謠¦Haedong Gayo (Songs of Korea)
+교주본 해동가요¦校註本 海東歌謠¦Haedong Gayo, annotated edition
+해동문헌총록¦海東文獻總錄¦Comprehensive Catalogue of Korean Books
+해동돈사¦海東惇史¦Haedong Donsa
+한치윤의 사학사상-해동역사를 중심으로-」(황원구, 『인문과학¦韓致奫の史学思想¦Han Chiyun's Historical Thought (Hwang Wongu, modern study)¦韩致奫的史学思想
+한국서화인명사서¦韓國書畫人名辭書¦Dictionary of Korean Painters and Calligraphers
+한국서화가인명사전¦韓國書畫家人名辭典¦Dictionary of Korean Painters and Calligraphers
+조선인명사서¦朝鮮人名辭書¦Biographical Dictionary of Korea
+친일인명사전¦親日人名辭典¦Dictionary of Pro-Japanese Collaborators
+대동야승¦大東野乘¦Daedong Yaseung
+조야집요¦朝野輯要¦Joya Jibyo
+속조야집요¦續朝野輯要¦Joya Jibyo, continued
+속조야집록¦續朝野輯錄¦Joya Jimnok, continued
+조야첨재¦朝野僉載¦Joya Cheomjae
+조야기문¦朝野記聞¦Joya Gimun
+조야회통¦朝野會通¦Joya Hoetong
+기년편고¦紀年便攷¦Ginyeon Pyeongo
+당의통략¦黨議通略¦Outline of the Factional Disputes
+한국문집총간-간이집¦韓國文集叢刊 簡易集¦Collected Works of Gani (Comprehensive Collection of Korean Literary Works)
+조선역대여류문집¦朝鮮歷代女流文集¦Collected Works of Korean Women Writers
+영남문집해제¦嶺南文集解題¦Bibliography of Yeongnam Literary Works
+삼봉집¦三峰集¦Collected Works of Sambong
+야은집¦冶隱集¦Collected Works of Yaeun
+퇴계집¦退溪集¦Collected Works of Toegye
+율곡전서¦栗谷全書¦Complete Works of Yulgok
+남명집¦南冥集¦Collected Works of Nammyeong
+완당전집¦阮堂全集¦Complete Works of Wandang
+면암집¦勉菴集¦Collected Works of Myeonam
+의암집¦毅菴集¦Collected Works of Uiam
+수서집¦水西集¦Collected Works of Suseo
+여유당전서¦與猶堂全書¦Complete Works of Yeoyudang (Jeong Yakyong)
+육신전¦六臣傳¦Lives of the Six Loyal Subjects
+심양장계¦瀋陽狀啓¦Dispatches from Shenyang
+한중록¦閑中錄¦Memoirs of Lady Hyegyeong
+난중일기¦亂中日記¦Nanjung Ilgi (War Diary of Yi Sunsin)
+동의보감¦東醫寶鑑¦Dongui Bogam
+북학의¦北學議¦Bukhagui
+대동여지도¦大東輿地圖¦Daedong Yeojido
+갑신일록¦甲申日錄¦Gapsin Illok
+전봉준공초¦全琫準供招¦Interrogation Records of Jeon Bongjun
+서유견문¦西遊見聞¦Seoyu Gyeonmun
+한국민족문화대백과사전¦韓國民族文化大百科事典¦Encyclopedia of Korean Culture
+독립유공자 공훈록¦獨立有功者功勳錄¦Merit Records of Independence Patriots
+독립유공자공훈록¦獨立有功者功勳錄¦Merit Records of Independence Patriots
+국가보훈부 독립유공자 공훈록¦國家報勳部 獨立有功者功勳錄¦Merit Records of Independence Patriots, Ministry of Patriots and Veterans Affairs
+대한민국독립운동공훈사¦大韓民國獨立運動功勳史¦History of Merit in the Korean Independence Movement
+한국독립운동사¦韓國獨立運動史¦History of the Korean Independence Movement
+한국독립운동사의 인식¦韓国独立運動史の認識¦Understanding the Korean Independence Movement (modern study)¦韩国独立运动史的认识
+한국독립운동사자료¦韓國獨立運動史資料¦Sources on the Korean Independence Movement
+한국독립운동사 자료¦韓國獨立運動史資料¦Sources on the Korean Independence Movement
+계명사학¦啓明史學¦Keimyung Historical Review
+녹훈도감의궤¦錄勳都監儀軌¦Royal Protocol of the Merit Award Office
+영정모사도감의궤¦影幀模寫都監儀軌¦Royal Protocol for Copying the Royal Portraits
+원행을묘정리의궤¦園幸乙卯整理儀軌¦Royal Protocol of the 1795 Royal Procession
+진작의궤¦進爵儀軌¦Royal Protocol of a Court Banquet
+진찬의궤¦進饌儀軌¦Royal Protocol of a Court Banquet
+진연의궤¦進宴儀軌¦Royal Protocol of a Court Banquet
+순조정해진작의궤¦純祖丁亥進爵儀軌¦Royal Protocol of the 1827 Court Banquet
+순조기축진찬의궤¦純祖己丑進饌儀軌¦Royal Protocol of the 1829 Court Banquet
+임신진연의궤¦壬申進宴儀軌¦Royal Protocol of the 1812 Court Banquet
+고종 정해·임신·신축 진찬의궤¦高宗 丁亥·壬申·辛丑 進饌儀軌¦Royal Protocols of Gojong's Court Banquets
+송고승전 의상¦宋高僧傳 義湘¦Song Biographies of Eminent Monks, Uisang
+조당집 범일¦祖堂集 梵日¦Anthology of the Patriarchal Hall, Beomil
+오주서종박물고변¦五洲書種博物考辨¦Oju Seojong Bangmul Gobyeon
+기려수필¦騎驢隨筆¦Giryeo Supil
+매천야록¦梅泉野錄¦Maecheon Yarok
+최선생문집도원기서¦崔先生文集道源記書¦Record of the Origins of Master Choe's Teaching
+만은 이규원의 울릉도 검찰일기¦晩隠李奎遠の鬱陵島検察日記¦Yi Gyuwon's Inspection Diary of Ulleungdo¦晚隐李奎远的郁陵岛检察日记
+역주 감계사등록¦譯註 勘界使謄錄¦Records of the Boundary Commissioner, annotated translation
+고등경찰요사¦高等警察要史¦Summary History of the Special Higher Police
+뮈텔주교일기¦ミューテル主教日記¦Diary of Bishop Mutel¦闵德孝主教日记
+물 수 없다면 짖지도 마라: 윤치호 일기로 보는 식민지 시기 역사¦噛めないなら吠えるな：尹致昊日記で見る植民地期の歴史¦If You Can't Bite, Don't Bark: Colonial History through Yun Chiho's Diary (modern study)¦不能咬就别吠：从尹致昊日记看殖民地时期历史
+순무선봉등록¦巡撫先鋒謄錄¦Records of the Pacification Vanguard
+갑오동학혁명사¦甲午東學革命史¦History of the 1894 Donghak Revolution
+홍주의병실록¦洪州義兵實錄¦True Record of the Hongju Righteous Army
+달성 서씨 족보 (한국학중앙연구원 디지털인문학 위키 '달성 서씨')¦達城徐氏族譜¦Genealogy of the Dalseong Seo (Academy of Korean Studies digital humanities wiki)
+국어문법¦國語文法¦Korean Grammar
+황성신문¦皇城新聞¦Hwangseong Sinmun
+대한매일신보¦大韓每日申報¦Daehan Maeil Sinbo (Korea Daily News)
+안응칠 역사¦安應七歷史¦The Story of An Eungchil
+동양평화론¦東洋平和論¦On Peace in East Asia
+도산 안창호 전집¦島山 安昌浩 全集¦Complete Works of An Changho (Dosan)
+님의 침묵¦ニムの沈黙¦The Silence of My Beloved¦你的沉默
+우당 이회영 약전¦友堂 李會榮 略傳¦Short Biography of Yi Hoeyeong (Udang)
+석주유고¦石洲遺稿¦Posthumous Works of Seokju
+백범일지¦白凡逸志¦Baekbeom Ilji (Journal of Kim Gu)
+한국통사¦韓國痛史¦The Tragic History of Korea
+조선상고사¦朝鮮上古史¦Early History of Joseon
+광야¦曠野¦The Wide Plain
+하늘과 바람과 별과 시¦空と風と星と詩¦The Sky, the Wind, the Stars, and Poetry¦天、风、星星与诗
+열하일기 등 후대 기록 (삼국사기에는 이름 없음)¦熱河日記 等 後代 記錄¦Yeolha Ilgi and other later records (no name in the Samguk Sagi)
+신증동국여지승람 고령현¦新增東國輿地勝覽 高靈縣¦Sinjeung Dongguk Yeoji Seungnam, Goryeong-hyeon
+좌소산인문집¦左蘇山人文集¦Collected Works of Jwaso Sanin
+여문집성¦儷文集成¦Collection of Parallel Prose
+덕천급문집¦德川及門錄¦Disciples of Deokcheon Academy
+사육신문집¦死六臣文集¦Collected Works of the Six Martyred Subjects
+장문기¦將門記¦Shomonki
+평산 신씨 족보¦平山申氏族譜¦Genealogy of the Pyeongsan Sin
+김해 허씨 족보¦金海許氏族譜¦Genealogy of the Gimhae Heo
+미암일기초¦眉巖日記草¦Diary of Miam, draft
+계축【만력41년】증광사마방목¦癸丑【萬曆41年】增廣司馬榜目¦Licentiate Examination Roster, Wanli 41, Gyechuk year
+병술3월○일을유식년사마방목¦丙戌3月○日乙酉式年司馬榜目¦Licentiate Examination Roster, Byeongsul year
+선광7년정사3월일문생진[사시방목]¦宣光7年丁巳3月日文生進[司試榜目]¦Licentiate Examination Roster, Xuanguang 7, Jeongsa year
+윤치호 일기¦尹致昊日記¦Diary of Yun Chiho
+송서¦宋書¦Book of Song
+통전¦通典¦Tongdian
+고사기¦古事記¦Kojiki
+남제서¦南齊書¦Book of Southern Qi
+송막기문¦松漠紀聞¦Songmo Jiwen
+선원계보기략¦璿源系譜紀略¦Seonwon Gyebo Giryak (Royal Genealogy)
+연암집¦燕巖集¦Collected Works of Yeonam
+사계전서¦沙溪全書¦Complete Works of Sagye
+송자대전¦宋子大全¦Songja Daejeon
+송강가사¦松江歌辭¦Songs of Songgang
+고산유고¦孤山遺稿¦Posthumous Works of Gosan
+성호사설¦星湖僿說¦Seongho Saseol
+임원경제지¦林園經濟志¦Imwon Gyeongje Ji
+대통령기록관¦大統領記錄館¦Presidential Archives of Korea
+신증동국여지승람 고령현 (최치원 석이정전 인용)¦新增東國輿地勝覽 高靈縣（崔致遠 釋利貞傳 引用）¦Sinjeung Dongguk Yeoji Seungnam, Goryeong-hyeon (quoting Choe Chiwon's Life of the monk Ijeong)
+대한민국명사감¦大韓民國名士鑑¦Who's Who in the Republic of Korea
+현대한국인명사전¦現代韓國人名辭典¦Biographical Dictionary of Modern Korea
+한국독립운동사 자료 42: 중국동북지역편 IV¦韓國獨立運動史 資料 42：中國東北地域篇 IV¦Sources on the Korean Independence Movement 42: Northeast China IV
+한국 가요사 1·2¦韓國歌謠史 1·2¦History of Korean Popular Song 1, 2
+한국 가요사 1¦韓國歌謠史 1¦History of Korean Popular Song 1
+한국 가요사 2¦韓國歌謠史 2¦History of Korean Popular Song 2
+한국가요사 1¦韓國歌謠史 1¦History of Korean Popular Song 1
+한국가요사¦韓國歌謠史¦History of Korean Popular Song
+대한민국독립유공공훈록¦大韓民國獨立有功功勳錄¦Merit Records of Independence Patriots
+한국인명사전¦韓國人名辭典¦Biographical Dictionary of Korea
+한국인명사전 1998¦韓國人名辭典 1998¦Biographical Dictionary of Korea 1998
+현대인명사전¦現代人名辭典¦Dictionary of Contemporary Figures
+역대위인실록¦歷代偉人實錄¦True Lives of Great Figures
+한국독립운동사략 상편¦韓國獨立運動史略 上篇¦Brief History of the Korean Independence Movement, part 1
+한국독립운동사략¦韓國獨立運動史略¦Brief History of the Korean Independence Movement
+임오십현순교실록¦壬午十賢殉敎實錄¦True Record of the Ten Martyrs of 1942
+북한인명사전¦北韓人名辭典¦Biographical Dictionary of North Korea
+북조선인명사전¦北朝鮮人名辭典¦Biographical Dictionary of North Korea
+한국방송사¦韓國放送史¦History of Korean Broadcasting
+해룡 김원규선생 20주기기념문집¦金元圭先生 20周忌記念文集¦Essays on the 20th Anniversary of Kim Wongyu's Death
+중국조선족인물전¦中國朝鮮族人物傳¦Lives of Ethnic Koreans in China
+한국조각의 오늘¦韓国彫刻の今日¦Korean Sculpture Today¦今日韩国雕塑
+해남인물지¦海南人物誌¦Figures of Haenam
+한국여성명사집¦韓國女性名士集¦Notable Women of Korea
+한국불교인명사전¦韓國佛敎人名辭典¦Biographical Dictionary of Korean Buddhism
+민족수난기의 대중가요사¦民族受難期の大衆歌謡史¦History of Popular Song in the Years of National Suffering¦民族受难期的大众歌谣史
+역주한국고대금석문3¦譯註 韓國古代金石文 3¦Ancient Korean Inscriptions 3, annotated translation
+오일육군사혁명사¦五一六軍事革命史¦History of the May 16 Military Revolution
+한국군사혁명사¦韓國軍事革命史¦History of the Korean Military Revolution
+낭청 박재규학장 정년기념문집: 낭청의 생애와 교육¦朴在圭學長 停年記念文集¦Essays on the Retirement of Dean Park Jaegyu
+실록 친일파¦實錄 親日派¦The Pro-Japanese Collaborators: A True Record
+코민테른인명사전¦コミンテルン人名事典¦Biographical Dictionary of the Comintern¦共产国际人名辞典
+한국독립운동사자료총서¦韓國獨立運動史資料叢書¦Source Series on the Korean Independence Movement
+태극무공훈장에 빛나는 625전쟁 영웅¦太極武功勲章に輝く朝鮮戦争の英雄¦Heroes of the Korean War Awarded the Taegeuk Medal¦荣获太极武功勋章的韩国战争英雄
+위서¦魏書¦Book of Wei
+독립운동자공훈록¦獨立運動者功勳錄¦Merit Records of Independence Activists
+독립유공자공훈록(¦獨立有功者功勳錄¦Merit Records of Independence Patriots
+실록재계백화¦實錄 財界百話¦A Hundred True Stories of the Business World
+그리고 사랑을 그리다: 이남규 화백 화문집¦李南奎画伯 画文集¦Paintings and Writings of Yi Namgyu¦李南奎画伯画文集
+각세도원사¦覺世道源史¦History of the Origins of Gaksedo
+한국언론인물지¦韓國言論人物誌¦Figures of the Korean Press
+고종신축진연의궤¦高宗辛丑進宴儀軌¦Royal Protocol of the 1901 Court Banquet
+한국명현명사교훈보¦韓國名賢名士敎訓譜¦Teachings of Korea's Sages and Notables
+한국체육인명사전¦韓國體育人名辭典¦Biographical Dictionary of Korean Sports
+혜산문집―빛은 동방에서―¦Hyesan 文集¦Collected Works of Hyesan: Light from the East¦Hyesan 文集
+한국과학기술인명사전¦韓國科學技術人名辭典¦Biographical Dictionary of Korean Science and Technology
+한상동 목사 서거 40주년 기념문집-고려파교회의 정체성 개관¦韓尙東牧師 逝去40周年 記念文集¦Essays on the 40th Anniversary of Pastor Han Sangdong's Death
+한국 사회주의운동 인명사전¦韓國 社會主義運動 人名辭典¦Biographical Dictionary of the Korean Socialist Movement
+안악3호분 묵서명¦安岳3號墳 墨書銘¦Ink Inscription of Anak Tomb No. 3
+덕흥리 고분 묵서명¦德興里 古墳 墨書銘¦Ink Inscription of the Deokheung-ri Tomb
+모두루 묘지 묵서명¦牟頭婁 墓誌 墨書銘¦Ink Epitaph of Moduru
+고승전¦高僧傳¦Biographies of Eminent Monks
+진주 강씨 족보¦晉州姜氏族譜¦Genealogy of the Jinju Gang
+서곽잡록¦西郭雜錄¦Seogwak Japnok
+균여전¦均如傳¦Life of Gyunyeo
+천태사교의¦天台四敎儀¦Outline of the Tiantai Fourfold Teachings
+서하집¦西河集¦Collected Works of Seoha
+진각국사비명¦眞覺國師碑銘¦Stele Inscription of National Preceptor Jingak
+태고화상어록¦太古和尙語錄¦Sayings of Master Taego
+보제존자 사리석종비¦普濟尊者 舍利石鐘碑¦Stele of the Stone Bell Stupa of Venerable Boje
+백운화상어록¦白雲和尙語錄¦Sayings of Master Baegun
+운곡시사¦耘谷詩史¦Poetic History of Ungok
+매월당집¦梅月堂集¦Collected Works of Maewoldang
+화담집¦花潭集¦Collected Works of Hwadam
+어우야담¦於于野談¦Eou Yadam
+송도기이¦松都記異¦Strange Tales of Songdo
+고봉집¦高峯集¦Collected Works of Gobong
+난설헌집¦蘭雪軒集¦Collected Works of Nanseolheon
+하멜표류기¦ハメル漂流記¦Hamel's Journal¦哈梅尔漂流记
+반계수록¦磻溪隨錄¦Bangye Surok
+담헌서¦湛軒書¦Writings of Damheon
+청장관전서¦靑莊館全書¦Complete Works of Cheongjanggwan
+발해고¦渤海考¦Study of Balhae
+혜원전신첩¦蕙園傳神帖¦Hyewon's Genre Album
+인왕제색도¦仁王霽色圖¦Inwang jesaekdo (Scene of Inwangsan after Rain)
+가포집¦稼圃集¦Collected Works of Gapo
+화서집¦華西集¦Collected Works of Hwaseo
+화랑세기(필사본)¦花郞世紀（筆寫本）¦Hwarang Segi (manuscript)

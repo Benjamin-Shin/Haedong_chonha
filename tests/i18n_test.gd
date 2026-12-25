@@ -24,6 +24,27 @@ func _check(ok: bool, what: String) -> void:
 func _initialize() -> void:
 	_run.call_deferred()
 
+## 백과: 소개는 모두, 한 사람의 화면 전체는 서른 명마다 하나씩 본다. 한국어나 채우지 못한 자리가 남으면 안 된다.
+func _encyclopedia(l: String) -> void:
+	var gd = root.get_node("GameData")
+	var ui = load("res://scripts/ui/main.gd").new()
+	var n := 0
+	for era in gd.eras:
+		if not gd.era_ready(era["id"]):
+			continue
+		gd.pack_def(era["id"], "people", "")
+		var all: Dictionary = gd._packs[era["id"]]["people"]
+		for id in all:
+			var p: Dictionary = all[id]
+			if str(p.get("bio", "")) == "":
+				continue
+			n += 1
+			var text: String = p["bio"] if n % 30 != 0 else ui._enc_person({"era": era["id"], "id": id, "name": p["name"], "y": 560, "how": "이야기를 나눔"})
+			var r := I18n.t(text)
+			_check(not I18n.has_hangul(r) and not "%s" in r and not "{0}" in r, "%s 백과 %s: %s" % [l, p["name"], r])
+	_check(n > 9000, "백과에 실린 소개 %d" % n)
+	ui.free()
+
 func _run() -> void:
 	await process_frame
 	var Lang = root.get_node("Lang")
@@ -48,6 +69,9 @@ func _run() -> void:
 		_check(I18n.t("이런 글은 번역에 아직 없어서 그대로 나와야 한다") == "이런 글은 번역에 아직 없어서 그대로 나와야 한다", "없는 글은 한국어로")
 		for i in 40:
 			_check(not I18n.has_hangul(I18n.t(G._heir_name("silla_kim", i % 2 == 0))), "%s 지어낸 이름" % l)
+		_encyclopedia(l)
+		var two := [I18n.tagged("성씨", "정(鄭)"), I18n.tagged("성씨", "정(丁)"), I18n.tagged("본관", "정주")]
+		_check(two[0] != two[1] and not two.any(func(x): return I18n.has_hangul(x)), "성과 본관 %s %s" % [l, two])
 		_check(I18n.known("김유신", I18n.t("김유신").left(2)), "이름으로 찾기 %s" % l)
 	_check(G.log_lines[-1]["t"] == "사비를 함락했다.", "기록은 한국어로 남는다")
 	var given := Naming.full("みなと", {"pre": "", "given": "", "post": "", "style": "kr", "max": 8})
