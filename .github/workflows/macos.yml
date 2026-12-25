@@ -34,9 +34,16 @@ jobs:
       - name: 서명 검사
         run: |
           mkdir out && ditto -x -k export/macos/haedong_macos.zip out
-          codesign --verify --deep --strict --verbose=2 "out/haedong/해동천하.app"
-          codesign -dv "out/haedong/해동천하.app"
+          codesign -dvv "out/haedong/해동천하.app"
+          codesign --verify --deep --strict --verbose=4 "out/haedong/해동천하.app" && exit 0
+          # 무엇이 다른지 보이게, 애플 도구로 다시 서명한 것과 견준다
+          cp -R "out/haedong/해동천하.app" again.app
+          codesign --force --deep -s - again.app
+          codesign --verify --deep --strict --verbose=4 again.app || true
+          diff "out/haedong/해동천하.app/Contents/_CodeSignature/CodeResources" again.app/Contents/_CodeSignature/CodeResources | cat -v || true
+          exit 1
       - name: 켜 보기
+        if: always()
         run: |
           open -n "out/haedong/해동천하.app" --args --log-file "$RUNNER_TEMP/game.log"
           sleep 40
