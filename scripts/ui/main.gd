@@ -1017,15 +1017,17 @@ func _refresh() -> void:
 
 
 ## 위쪽 줄이 화면보다 길면 한 단계씩 좁혀 턴 종료가 밀려나지 않게 한다. 아이콘은 어느 단계에서도 떼지 않는다.
-## 0 보통, 1 간격과 글씨를 줄이고 날짜 아래에 주인공을 적는다, 2 더 줄인다, 3 원정군을 짧게 적는다, 4 아이콘이 있는 단추는 글을 떼고 풍선말로 알린다
+## 0 보통, 1 간격과 글씨를 줄이고 날짜 아래에 주인공을 적는다, 2 더 줄인다, 3 원정군을 짧게 적는다, 4 아이콘이 있는 단추는 글을 떼고 풍선말로 알린다, 5 나라 이름과 수치 사이도 좁힌다
 func _fit_top() -> void:
 	var bar: HBoxContainer = top_res.get_parent()
 	var date: String = top_info.text.replace("\n" + Game.mode_label(), " · " + Game.mode_label())
-	for level in 5:
+	for level in 6:
 		var small: int = mini(level, 2)
 		bar.add_theme_constant_override("separation", [10, 5, 3][small])
 		top_info.text = date if level == 0 or Game.mode == "nation" else date.replace(" · " + Game.mode_label(), "\n" + Game.mode_label())
-		top_info.add_theme_font_size_override("font_size", 15 if level == 0 else 13)
+		top_info.add_theme_font_size_override("font_size", 15 if level == 0 else (13 if level < 5 else 11))
+		top_name.add_theme_font_size_override("font_size", 24 if level < 5 else 17)
+		top_res.add_theme_constant_override("separation", 6 if level < 5 else 2)
 		for b in bar.get_children():
 			if b is Button and b != end_btn:
 				b.add_theme_font_size_override("font_size", [16, 14, 13][small])
@@ -1033,7 +1035,7 @@ func _fit_top() -> void:
 				b.add_theme_constant_override("icon_max_width", [26, 24, 22][small])
 				b.custom_minimum_size.x = b.get_meta("wide") if level == 0 else 0.0
 		for x in top_btns:
-			var bare: bool = level == 4
+			var bare: bool = level >= 4
 			x[0].text = "" if bare else x[1]
 			var tip: String = x[0].tooltip_text.trim_prefix(x[1]).trim_prefix("\n")
 			x[0].tooltip_text = (x[1] + ("\n" + tip if tip != "" else "")) if bare else tip
