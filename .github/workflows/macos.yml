@@ -62,8 +62,15 @@ jobs:
           sed -n 1,120p short.log
           if [ $R != 0 ]; then
             echo "::error::끝난 값 $R"; tail -40 run.log
-            sleep 5; find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; || true
             system_profiler SPDisplaysDataType || true
+            # 우리 게임 탓인지 견준다: 빈 프로젝트와, 그리는 방식만 바꾼 우리 게임
+            mkdir empty && printf 'config_version=5\n[application]\nconfig/name="empty"\n' > empty/project.godot
+            "$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" --path empty --editor --quit-after 60 > empty.log 2>&1 && echo '빈 프로젝트: 켜짐' || { echo "빈 프로젝트: 끝난 값 $?"; tail -5 empty.log; }
+            "$EXE" --rendering-driver opengl3 --quit-after 60 > gl.log 2>&1 && echo 'OpenGL: 켜짐' || echo "OpenGL: 끝난 값 $?"
+            tail -20 gl.log
+            sleep 15; for f in $(ls -t ~/Library/Logs/DiagnosticReports/ | grep -i -E '^(haedong|godot)' | tr ' ' '?' | head -2); do
+              python3 -c "import json,sys;d=json.loads(open(sys.argv[1]).read().split(chr(10),1)[1]);print(d['procName'],d.get('termination'),d.get('asi'));t=d['threads'][d.get('faultingThread',0)];[print(' ',d['usedImages'][f['imageIndex']].get('name'),f.get('symbol')) for f in t['frames'][:30]]" ~/Library/Logs/DiagnosticReports/$f || true
+            done
             exit 1
           fi
           if grep -q 'SCRIPT ERROR' run.log; then echo '::error::스크립트 오류'; exit 1; fi
