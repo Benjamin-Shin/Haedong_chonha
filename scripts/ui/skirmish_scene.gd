@@ -6,6 +6,8 @@ extends Control
 const PANEL_W := 340
 const HELP := "부대를 누르면 갈 수 있는 칸이 파랗게 보입니다. 적을 바로 누르면 다가가 공격합니다. 오른쪽 단추는 취소."
 
+const HELP_SEA := "배를 누르면 갈 수 있는 칸이 파랗게 보입니다. 여러 배로 같은 적을 에워싸면 더 세게 칩니다. 오른쪽 단추는 취소."
+
 signal _said(kind: String, val: Variant)     # 플레이어의 입력: cell, cancel, menu, end, auto, skip, relief, retreat, start, close
 
 var sk: Skirmish
@@ -22,6 +24,7 @@ var foot: GridContainer
 var caption: Label
 var banner: Label
 var menu_open := Callable()  # ESC 메뉴를 열고 닫힐 때까지 기다린다 (main.gd가 넣는다)
+var title := ""             # 해전의 이름. 비어 있으면 "○○ 공방전"
 var auto := false            # 남은 싸움을 맡겼다
 var _btn := {}
 var _from: Dictionary = {}   # 고른 부대가 갈 수 있는 길 (마우스를 올린 칸까지 길을 그린다)
@@ -72,7 +75,7 @@ func _deploy() -> void:
 		_say("%s의 부대를 맡았습니다. 나머지 부대는 성을 지키는 장수가 이끕니다." % Game.people[Game.hero]["name"])
 	else:
 		board.zone_cells = sk.deploy_zone()
-		_say("노란 칸 안에서 부대를 눌러 자리와 병종을 바꿀 수 있습니다. 준비되면 싸움을 시작하십시오.")
+		_say("노란 칸 안에서 배를 눌러 자리와 배의 종류를 바꿀 수 있습니다. 준비되면 싸움을 시작하십시오." if sk is Naval else "노란 칸 안에서 부대를 눌러 자리와 병종을 바꿀 수 있습니다. 준비되면 싸움을 시작하십시오.")
 	_foot_state(false)
 	while true:
 		var items: Array = []
@@ -123,7 +126,7 @@ func _deploy() -> void:
 
 ## 우리 부대를 하나씩 움직인다. 차례를 끝내거나 맡기거나 싸움이 끝나면 돌아간다.
 func _my_turn() -> void:
-	_say(HELP)
+	_say(HELP_SEA if sk is Naval else HELP)
 	while not sk.done and not sk.ready_units().is_empty():
 		_foot_state(true)
 		_menu([])
@@ -152,7 +155,7 @@ func _my_turn() -> void:
 				_say(t)
 				Sfx.play("march")
 			"retreat":
-				if await _confirm("군사를 거두어 물러날까요?" if sk.me == "a" else "성을 버리고 이웃 성으로 물러날까요? 군사 85%와 장수들이 빠져나갑니다."):
+				if await _confirm("군사를 거두어 물러날까요?" if sk.me == "a" or sk is Naval else "성을 버리고 이웃 성으로 물러날까요? 군사 85%와 장수들이 빠져나갑니다."):
 					await _play(sk.retreat())
 			"cell":
 				var u = sk.unit_at(x[1])
@@ -409,7 +412,7 @@ func _build() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	side.add_child(col)
-	col.add_child(_label("%s 공방전" % sk.tgt["name"], 25, Color("f6e7c4"), true))
+	col.add_child(_label(title if title != "" else "%s 공방전" % sk.tgt["name"], 25, Color("f6e7c4"), true))
 	turn_l = _label("", 15, UITheme.GOLD)
 	turn_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 지형 설명이 길면 옆 판이 화면 밖으로 밀려난다
 	turn_l.custom_minimum_size = Vector2(PANEL_W - 40, 0)
@@ -486,12 +489,14 @@ func _label(text: String, px: int, col: Color, big: bool = false) -> Label:
 
 
 func _refresh_top() -> void:
-	turn_l.text = "%d / %d차례 · %s" % [mini(sk.turn, Skirmish.TURNS), Skirmish.TURNS, Battle.terrain_text(sk.field)]
+	turn_l.text = "%d / %d차례 · %s" % [mini(sk.turn, sk.turns), sk.turns, sk.sea_text() if sk is Naval else Battle.terrain_text(sk.field)]
 	if sk.weather != "clear":
 		turn_l.text += "\n%s: %s" % [sk.weather_def()["name"], sk.weather_def()["desc"]]
 	var goal := "%d차례를 버티거나 적의 대장 부대를 무너뜨리면 이긴다." % Skirmish.TURNS
 	if sk.me == "a":
 		goal = "%d차례 안에 본성을 밟거나 적을 모두 무너뜨리면 이긴다." % Skirmish.TURNS
+	if sk is Naval:
+		goal = "%d차례 안에 적의 대장선을 가라앉히거나 함대를 흩어 놓으면 이긴다." % sk.turns if sk.me == "a" else "%d차례를 막아 내거나 적의 대장선을 가라앉히면 이긴다." % sk.turns
 	score_l.text = "[color=#%s]%s %d명[/color]  對  [color=#%s]%s %d명[/color]\n[color=#b9aa92]%s[/color]" % [
 		Game.color_of(sk.src["f"]).lightened(0.3).to_html(false), Game.fname(sk.src["f"]), roundi(sk.troops("a")),
 		Game.color_of(sk.tgt["f"]).lightened(0.3).to_html(false), Game.fname(sk.tgt["f"]), roundi(sk.troops("d")), goal]
@@ -512,7 +517,7 @@ func _show_unit(u: Dictionary) -> void:
 	if u["gid"] != "":
 		pic.set_portrait(Game.portrait(u["gid"]), Game.color_of(u["f"]))
 	var t := "[b]%s[/b]\n%s %s%s\n병력 %d / %d\n통솔 %d · 무력 %d · 지력 %d" % [u["name"], Game.fname(u["f"]), u["spec"]["name"],
-		" · 대장" if u["lead"] else "", roundi(u["tr"]), roundi(u["max"]), u["s"][0], u["s"][1], u["s"][2]]
+		(" · 대장선" if sk is Naval else " · 대장") if u["lead"] else "", roundi(u["tr"]), roundi(u["max"]), u["s"][0], u["s"][1], u["s"][2]]
 	if u["gid"] != "":
 		t += "\n책략치 %d / %d" % [u["mp"], u["mp_max"]]
 	t += "\n[color=#d8c79f]%s[/color]" % u["spec"]["desc"]
@@ -529,6 +534,8 @@ func _terrain_line(p: Vector2i) -> String:
 	var s := "%s · 방어 %+d%%" % [t["name"], roundi((t["def"] - 1.0) * 100)]
 	if t["foot"] >= Skirmish.BLOCK:
 		s = "%s · 지나갈 수 없다" % t["name"]
+	elif sk.terrain_at(p) == "current":
+		s = "물살 · 차례마다 한 칸 밀린다. 물살을 타고 치면 %d%% 세고, 거스르면 그만큼 약하다" % roundi(Naval.FLOW * 100)
 	elif sk.terrain_at(p) in Skirmish.HIGH:
 		s += " · 활이 한 칸 더 나간다"
 	if sk.gate_closed(p):
@@ -560,6 +567,8 @@ func _preview(p: Vector2i) -> void:
 	match _aim["act"]:
 		"strike":
 			var fc := sk.forecast(u, v, u["pos"])
+			if sk is Naval and sk.ring(u, v) > 0:
+				card_text.text += "\n[color=#9fd08a]에워싸기 +%d%%[/color]" % roundi(sk.ring(u, v) * Naval.RING * 100)
 			_say("%s 공격: 적 약 %d명 손실 · %s" % [v["name"], roundi(fc["deal"]), "반격으로 우리 약 %d명 손실" % roundi(fc["take"]) if fc["take"] > 0.0 else "반격 없음"])
 		"duel":
 			_say("%s과(와) 일기토: 이길 확률 %d%% (무력 %d 대 %d)" % [v["name"], roundi(Skirmish.duel_chance(u, v) * 100), u["s"][1], v["s"][1]])
@@ -679,7 +688,9 @@ func _show_result() -> void:
 	pic.visible = false
 	var r := sk.result()
 	var t := "[b]%s[/b]\n%s.\n공격군 손실 %d명\n" % [head, sk.reason, roundi(sk.A["tr"] - r["at"])]
-	if sk.retreated == "":
+	if sk is Naval:
+		t = "[b]%s[/b]\n%s.\n공격 함대 손실 %d명\n막는 함대 손실 %d명" % [head, sk.reason, roundi(sk.A["tr"] - r["at"]), roundi(sk.D["tr"] - r["dt"])]
+	elif sk.retreated == "":
 		t += "수비군 손실 %d명" % roundi(sk.D["tr"] + sk.relief_total - r["dt"])
 	card_text.text = t
 	_menu([["닫기", "close", null, ""]])

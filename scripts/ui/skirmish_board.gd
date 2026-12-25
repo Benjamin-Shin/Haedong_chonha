@@ -187,8 +187,20 @@ func play(events: Array, caption: Callable, sound: Callable) -> void:
 				_add("text", center(Vector2(e["at"])), 0.9, "-%d" % roundi(e["n"]), Color("ffffff"))
 				_ground.queue_redraw()
 				await _pause(0.5)
+			"drift":
+				var dst := Vector2(e["to"])
+				var go: Dictionary = _show[e["u"]["id"]]
+				var was: Vector2 = go["pos"]
+				var k := 0.0
+				while k < 1.0:
+					await get_tree().process_frame
+					k = minf(1.0, k + get_process_delta_time() * 7.0 * speed)
+					go["pos"] = was.lerp(dst, k)
 			"rout":
 				_add("dust", center(Vector2(e["v"]["pos"])), 0.8)
+				if sk is Naval:
+					_add("wreck", center(Vector2(e["v"]["pos"])), 2.4)
+					sound.call("flood")
 				await _pause(0.3)
 			"arrive":
 				_track(e["v"])
@@ -263,15 +275,19 @@ func _draw_ground() -> void:
 				"court", "keep": base = Color("b8a27c")
 				"wall", "gate", "rubble": base = stone["ground"]
 				"sea": base = Color("3a6a86")
+				"water", "isle": base = Color("35708c")
+				"shoal": base = Color("4b8a98")
+				"current": base = Color("2b5f80")
+				"land": base = grass.darkened(0.1)
 				"sand": base = Color("d9c795")
 				"ice": base = Color("cfe3ea")
 				"slope": base = grass.lerp(Color("8a7350"), 0.35)
 				"paddy": base = Color("dfe2dc") if winter else (Color("c9a63f") if autumn else Color("6f9a6a"))
 				"street", "house": base = Color("a59a88")
-			g.draw_rect(r, base.lightened(rng.randf_range(-0.05, 0.05)))
+			g.draw_rect(r, base.lightened(rng.randf_range(-0.05, 0.05) * (0.35 if sk is Naval else 1.0)))
 			for i in 5:
 				var q := r.position + Vector2(rng.randf(), rng.randf()) * cell
-				if t in ["sea", "ice", "paddy", "street", "house"]:
+				if t in ["sea", "ice", "paddy", "street", "house", "water", "isle", "shoal", "current"]:
 					continue
 				if base == grass or t == "slope":
 					g.draw_line(q, q + Vector2(rng.randf_range(-3, 3), -6), grass.darkened(0.2), 1.5)
@@ -328,8 +344,23 @@ func _draw_ground() -> void:
 					for i in 3:
 						var y0 := o.y + cell * (0.2 + i * 0.3)
 						g.draw_polyline(PackedVector2Array([Vector2(o.x + cell * 0.1, y0 + 5), Vector2(o.x + cell * 0.45, y0), Vector2(o.x + cell * 0.9, y0 + 7)]), Color(0.2, 0.14, 0.08, 0.28), 2.0, true)
-				"sea", "sand":
+				"sea", "sand", "water", "current":
 					_shore(g, p, o)
+				"shoal":
+					_pic(g, "troops/reef", o, 0.95)
+				"isle":
+					_pic(g, "troops/islet", o, 1.15)
+				"land":
+					# 물과 맞닿은 가장자리의 흰 물결
+					for dv in Skirmish.DIRS:
+						var n: Vector2i = p + dv
+						if sk.inside(n) and sk.terrain_at(n) != "land":
+							var at := o + (Vector2(0.5, 0.5) + Vector2(dv) * 0.47) * cell
+							var along := Vector2(absf(dv.y), absf(dv.x)) * cell * 0.5
+							g.draw_line(at - along, at + along, Color("d9c795"), cell * 0.12)
+							g.draw_line(at - along + Vector2(dv) * 4.0, at + along + Vector2(dv) * 4.0, Color(1, 1, 1, 0.7), 2.5)
+					if rng.randf() < 0.75:
+						_pic(g, "troops/forest_" + ("winter" if winter else ("autumn" if autumn else "green")) if rng.randf() < 0.5 else "scenery/hill_a", o, 1.1)
 				"ice":
 					g.draw_polyline(PackedVector2Array([o + Vector2(0.15, 0.2) * cell, o + Vector2(0.45, 0.5) * cell, o + Vector2(0.35, 0.85) * cell]), Color(1, 1, 1, 0.8), 2.0, true)
 					g.draw_line(o + Vector2(0.45, 0.5) * cell, o + Vector2(0.85, 0.4) * cell, Color("9dbecb"), 1.5, true)
@@ -484,6 +515,8 @@ func _draw_front() -> void:
 		_mark(p, Color(1.0, 0.2, 0.12, 0.38 * glow), Color(1.0, 0.6, 0.5, 0.8))
 	for p in art_cells:
 		_mark(p, Color(0.65, 0.3, 1.0, 0.38 * glow), Color(0.88, 0.7, 1.0, 0.8))
+	if sk is Naval and sk.flow != 0:
+		_flow()
 	if path.size() > 1:
 		var pts := PackedVector2Array()
 		for p in path:
@@ -505,10 +538,22 @@ func _draw_front() -> void:
 	_front.draw_set_transform(Vector2.ZERO)
 
 
+## 물살: 흐르는 쪽으로 움직이는 갈매기표
+func _flow() -> void:
+	for y in Skirmish.H:
+		for x in Skirmish.W:
+			if sk.terrain_at(Vector2i(x, y)) != "current":
+				continue
+			var k := fposmod(_t * 0.5 + (y % 3) * 0.33, 1.0)
+			var c := origin + Vector2(x + (k if sk.flow > 0 else 1.0 - k), y + 0.5) * cell
+			var d: float = cell * 0.12 * sk.flow
+			_front.draw_polyline(PackedVector2Array([c + Vector2(-d, -absf(d)), c, c + Vector2(-d, absf(d))]), Color(0.8, 0.95, 1.0, 0.55 * sin(k * PI)), 3.0, true)
+
+
 ## 비, 눈, 안개
 func _sky() -> void:
 	var area := Vector2(Skirmish.W, Skirmish.H) * cell
-	match sk.weather:
+	match "rain" if sk is Naval and sk.stormy() else sk.weather:
 		"rain":
 			_front.draw_rect(Rect2(origin, area), Color(0.12, 0.17, 0.26, 0.22))
 			for i in 110:
@@ -544,7 +589,7 @@ func _unit(u: Dictionary) -> void:
 	var k: float = s["tr"] / maxf(1.0, u["max"])
 	var men := clampi(ceili(k * 4.0), 1, 4)
 	var spots := [Vector2(0.0, 0.1), Vector2(-0.27, -0.04), Vector2(0.27, -0.04), Vector2(0.0, -0.18)]
-	var art := Art.tex("troops/" + str(u["spec"]["id"]))
+	var art := Art.tex("troops/" + str(u["spec"].get("art", u["spec"]["id"])))
 	if art != null:
 		_squad(art, c, s, col, a, tired, u["id"])
 		men = 0
@@ -733,6 +778,13 @@ func _effect(f: Dictionary) -> void:
 				var q := from.lerp(at, minf(1.0, k * (1.0 + i * 0.06))) + Vector2(sin(i * 2.1) * 0.25, cos(i * 1.7) * 0.2 - absf(sin(k * PI * 3.0)) * 0.18) * cell
 				_front.draw_circle(q, cell * (0.08 + i % 3 * 0.02), Color("6e624e"))
 				_front.draw_arc(q, cell * (0.08 + i % 3 * 0.02), 0, TAU, 10, INK, 1.2, true)
+		"wreck":
+			# 가라앉는 배: 기울며 물에 잠긴다
+			var t := Art.tex("troops/" + ("wreck_steel" if Game.year() >= 1890 else "wreck"))
+			if t != null:
+				var sz := Vector2(1.0, float(t.get_height()) / t.get_width()) * cell * 1.05
+				var sink := maxf(0.0, k - 0.45) / 0.55
+				_front.draw_texture_rect(t, Rect2(at + Vector2(-sz.x / 2.0, cell * 0.45 - sz.y + sink * cell * 0.15), sz), false, Color(1, 1, 1, 1.0 - sink))
 		"dust":
 			for i in 8:
 				var an: float = i * TAU / 8.0 + f["s"]

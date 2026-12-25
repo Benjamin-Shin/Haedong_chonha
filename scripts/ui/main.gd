@@ -2303,6 +2303,9 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		box.add_child(_text("원군: " + ", ".join(aid.map(func(a): return "%s %d명" % [Game.fname(a["f"]), a["n"]]))))
 	var ter: Dictionary = Game.battlefield(src_id, tgt_id)
 	box.add_child(_text("지형: " + Battle.terrain_text(ter)))
+	var sea_s: Dictionary = Game.sea_sides({"g": gs[0]["id"] if not gs.is_empty() else "", "f": src["f"], "tr": src["tr"], "train": src["train"]}, {"f": tgt["f"], "terrain": ter}, src, tgt) if ter["sea"] else {}
+	if not sea_s.is_empty():
+		box.add_child(_text("바다: 적의 수군 %d명이 나와 바닷길을 막을 수 있다" % sea_s["D"]["tr"]))
 	var arms := Troops.edge_text(Game, src["f"], tgt["f"])
 	if arms != "":
 		box.add_child(_text("무기: " + arms))
@@ -2449,8 +2452,9 @@ func _travel_rows(title: String, who: Array, into: Container) -> void:
 ## 플레이어가 낀 싸움이 벌어졌다 (공격이든 수비든 여기서 멈춰 기다린다).
 ## 직접 지휘하면 끝난 Skirmish를, 자동으로 맡기면 null을 돌려준다. ctx = Game._fight가 넘기는 싸움의 사정
 func _on_battle(ctx: Dictionary) -> Variant:
+	var sea: Dictionary = ctx.get("sea", {})
 	if auto_battles and Game.in_turn:
-		return null
+		return "stay" if sea.get("stay", false) and not sea["sortie"] else null
 	var A: Dictionary = ctx["A"]
 	var D: Dictionary = ctx["D"]
 	var gname = func(id): return Game.people[id]["name"] if id != "" else "장수 없음"
@@ -2462,18 +2466,36 @@ func _on_battle(ctx: Dictionary) -> Variant:
 	var arms := Troops.edge_text(Game, ctx["src"]["f"], ctx["tgt"]["f"])
 	if arms != "":
 		text += "\n무기: " + arms
+	if not sea.is_empty():
+		text = "[b]%s[/b] %s · 함대 %d명\n[b]%s[/b] %s · 함대 %d명" % [Game.fname(A["f"]), gname.call(A["g"]), A["tr"], Game.fname(D["f"]), gname.call(D["g"]), D["tr"]]
+		if sea.has("desc"):
+			text = I18n.t(sea["desc"]) + "\n\n" + text
+		var fleets := Naval.sea_edge_text(Game, A, D)
+		if fleets != "":
+			text += "\n" + fleets
+		if D.get("weather", "clear") != "clear":
+			text += "\n%s: %s" % [Game.weather_def(D["weather"])["name"], Game.weather_def(D["weather"])["desc"]]
+		if sea.get("stay", false):
+			text += "\n\n바다에서 이기면 적은 뭍에 오르지 못합니다. 지면 그만큼 적은 군사로 성을 지켜야 하고, 적이 거침없이 상륙합니다."
+		elif not sea.has("set"):
+			text += "\n\n적의 수군이 바닷길을 막아섰습니다. 이겨야 상륙할 수 있고, 이기면 상륙이 쉬워집니다."
 	if ctx["role"] == "officer":
 		text += "\n\n%s은(는) 성을 지키는 한 부대를 맡습니다." % Game.people[Game.hero]["name"]
 	var opts = ["직접 싸운다", "자동으로 처리"]
+	if sea.has("set"):
+		opts[1] = "역사에 맡긴다"
+	elif sea.get("stay", false):
+		opts = ["나가서 직접 싸운다", "나가서 자동으로 처리", "성에서 기다린다"]
 	if Game.in_turn:
 		opts.append("이번 계절은 모두 자동으로")
 	Sfx.play("horn")
-	var i = await _choose("%s 공방전" % ctx["tgt"]["name"], text, opts)
+	var i = await _choose(sea.get("title", "%s 공방전" % ctx["tgt"]["name"]), text, opts)
 	if i != 0:
-		auto_battles = i == 2
-		return null
-	var sk = Skirmish.new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
+		auto_battles = Game.in_turn and i == opts.size() - 1
+		return "stay" if sea.get("stay", false) and (i == 2 or auto_battles and not sea["sortie"]) else null
+	var sk = (Naval if not sea.is_empty() else Skirmish).new(Game, A, D, ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
 	var scene = SkirmishScene.new(sk)
+	scene.title = sea.get("title", "")
 	scene.menu_open = func(): await GameMenu.open(self, Callable(), _option_rows)
 	_keep_wheel(scene)
 	ui.add_child(scene)
@@ -2632,6 +2654,7 @@ func _after_events() -> void:
 		Sfx.play("fork")
 		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
+		await Game.run_sea()
 		await _show_stories()
 	await _show_woes()
 	await _show_envoy()
