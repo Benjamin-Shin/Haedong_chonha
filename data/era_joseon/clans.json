@@ -400,6 +400,150 @@
     "한국민족문화대백과사전"
    ],
    "surname": "서"
+  },
+  {
+   "id": "imagawa",
+   "name": "이마가와씨",
+   "desc": "스루가의 수호 가문",
+   "sources": [],
+   "surname": "이마가와 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "ouchi",
+   "name": "오우치씨",
+   "desc": "야마구치의 영주. 백제 임성태자의 후손이라 일컬었다",
+   "sources": [],
+   "surname": "오우치 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "yamana",
+   "name": "야마나씨",
+   "desc": "산인의 수호 가문",
+   "sources": [],
+   "surname": "야마나 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "gohojo",
+   "name": "후호조씨",
+   "desc": "오다와라의 영주. 가마쿠라의 호조씨와는 다른 집안이다",
+   "sources": [],
+   "surname": "호조 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "shimazu",
+   "name": "시마즈씨",
+   "desc": "사쓰마를 칠백 년 다스린 가문",
+   "sources": [],
+   "surname": "시마즈 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "mori",
+   "name": "모리씨",
+   "desc": "아키에서 일어나 주고쿠를 다스린 가문",
+   "sources": [],
+   "surname": "모리 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "ukita",
+   "name": "우키타씨",
+   "desc": "비젠의 영주 가문",
+   "sources": [],
+   "surname": "우키타 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "amago",
+   "name": "아마고씨",
+   "desc": "이즈모의 영주 가문",
+   "sources": [],
+   "surname": "아마고 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "chosokabe",
+   "name": "조소카베씨",
+   "desc": "도사의 영주 가문",
+   "sources": [],
+   "surname": "조소카베 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "murakami",
+   "name": "무라카미씨",
+   "desc": "세토 내해의 수군 가문",
+   "sources": [],
+   "surname": "무라카미 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "otomo",
+   "name": "오토모씨",
+   "desc": "분고의 수호 가문",
+   "sources": [],
+   "surname": "오토모 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "kuroda",
+   "name": "구로다씨",
+   "desc": "후쿠오카의 영주 가문",
+   "sources": [],
+   "surname": "구로다 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "nabeshima",
+   "name": "나베시마씨",
+   "desc": "사가의 영주 가문",
+   "sources": [],
+   "surname": "나베시마 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "matsura",
+   "name": "마쓰라씨",
+   "desc": "히라도의 영주 가문. 마쓰라당의 뒤를 이었다",
+   "sources": [],
+   "surname": "마쓰라 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "maeda",
+   "name": "마에다씨",
+   "desc": "가나자와의 영주 가문",
+   "sources": [],
+   "surname": "마에다 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "takeda",
+   "name": "다케다씨",
+   "desc": "가이와 시나노의 영주 가문",
+   "sources": [],
+   "surname": "다케다 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "uesugi",
+   "name": "우에스기씨",
+   "desc": "에치고의 영주 가문",
+   "sources": [],
+   "surname": "우에스기 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "date",
+   "name": "다테씨",
+   "desc": "센다이의 영주 가문",
+   "sources": [],
+   "surname": "다테 ",
+   "name_style": "jp"
   }
  ]
 }

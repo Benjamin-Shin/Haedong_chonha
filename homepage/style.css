@@ -96,7 +96,7 @@ dt{font-size:24px;color:var(--gold)}
 .more{background:var(--paper2);color:var(--ink);padding-block:clamp(48px,6vw,84px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:end}
 .more article{display:grid;gap:8px}
 .more img{width:100%;margin-bottom:10px}
-.more p+h3{margin-top:22px}
+.more .pair{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
 
 .corp{background:var(--ink)}
 .wide{width:100%;height:clamp(240px,42vw,620px);object-fit:cover}
@@ -124,7 +124,7 @@ footer a{margin-left:auto;padding:10px 0;flex:none}
 .reel article>div{align-self:start;padding-inline:var(--side)}
 .pairs{grid-template-columns:1fr 1fr;gap:16px}
 .pairs h3{grid-column:1/-1;margin-top:12px}
-.more,.mods ul{grid-template-columns:minmax(0,1fr)}
+.more,.more .pair,.mods ul{grid-template-columns:minmax(0,1fr)}
 .fields{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side);padding-inline:var(--side);gap:14px}
 .fields figure{flex:0 0 84%;scroll-snap-align:start}
 .fields figcaption{padding-inline:0}

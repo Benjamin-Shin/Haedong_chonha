@@ -302,6 +302,102 @@
     "한국민족문화대백과사전"
    ],
    "surname": "서"
+  },
+  {
+   "id": "oshu_fujiwara",
+   "name": "오슈 후지와라씨",
+   "desc": "히라이즈미에서 무쓰와 데와를 다스린 가문",
+   "sources": [],
+   "surname": "후지와라노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "shoni",
+   "name": "쇼니씨",
+   "desc": "다자이후를 맡은 규슈의 수호 가문",
+   "sources": [],
+   "surname": "쇼니 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "so",
+   "name": "소씨",
+   "desc": "대마도주 가문",
+   "sources": [],
+   "surname": "소 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "otomo",
+   "name": "오토모씨",
+   "desc": "분고의 수호 가문",
+   "sources": [],
+   "surname": "오토모 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "kikuchi",
+   "name": "기쿠치씨",
+   "desc": "히고의 무사 가문. 규슈의 남조를 떠받쳤다",
+   "sources": [],
+   "surname": "기쿠치 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "shimazu",
+   "name": "시마즈씨",
+   "desc": "사쓰마를 칠백 년 다스린 가문",
+   "sources": [],
+   "surname": "시마즈 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "kono",
+   "name": "고노씨",
+   "desc": "이요의 수군 가문",
+   "sources": [],
+   "surname": "고노 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "kusunoki",
+   "name": "구스노키씨",
+   "desc": "가와치의 무사 가문. 남조의 장수를 냈다",
+   "sources": [],
+   "surname": "구스노키 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "nitta",
+   "name": "닛타씨",
+   "desc": "고즈케의 겐지 무사 가문",
+   "sources": [],
+   "surname": "닛타 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "imagawa",
+   "name": "이마가와씨",
+   "desc": "스루가의 수호 가문",
+   "sources": [],
+   "surname": "이마가와 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "ouchi",
+   "name": "오우치씨",
+   "desc": "야마구치의 영주. 백제 임성태자의 후손이라 일컬었다",
+   "sources": [],
+   "surname": "오우치 ",
+   "name_style": "jp"
+  },
+  {
+   "id": "yamana",
+   "name": "야마나씨",
+   "desc": "산인의 수호 가문",
+   "sources": [],
+   "surname": "야마나 ",
+   "name_style": "jp"
   }
  ]
 }
