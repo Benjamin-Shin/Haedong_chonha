@@ -663,6 +663,7 @@ static func carry(game, old_era: String, new_era: String) -> void:
 					game.houses["weds"].append({"who": w["who"], "house": b, "y": w["y"]})
 	game.houses.erase("rank")
 	game.houses.erase("asked")
+	game.houses.erase("crown")
 	_pick_foes(game)
 
 

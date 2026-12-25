@@ -973,31 +973,39 @@ func kill_gen(gid: String, why: String) -> void:
 		add_chron("%s의 군주 %s, %s." % [fname(f), g["name"], why], "fork")
 		succeed(f, gid)
 
-## 왕위 계승. 역사 인물인 왕족을 먼저(등장이 이른 순), 없으면 죽은 군주의 자녀, 그다음 다른 가상 왕족.
-func succeed(f: String, prev: String = "") -> void:
-	var gs = gens_of(f)
-	var royals = gs.filter(func(g): return g["royal"])
-	var n = null
-	var crown := Heirs.crown(self, f, prev)   # 왕인 주인공이 태자를 세워 두었으면 그 사람이 잇는다
-	if crown != "":
-		n = people[crown]
-		royals = []
+## 이 나라의 왕위를 이을 수 있는 왕족들. 다툼이 없으면 맨 앞 사람이 잇는다. prev는 앞 군주.
+func royals_of(f: String, prev: String) -> Array:
+	var royals: Array = gens_of(f).filter(func(g): return g["royal"])
 	if HOUSES.has(f):
 		# 한 왕실이 끝까지 이어진 나라는 다른 성의 왕족(예: 훗날 발해를 세울 대씨)에게 왕위가 넘어가지 않는다. 찬탈했으면 찬탈한 가문이 왕실이다
 		var house := _house_of(f, prev)
 		royals = royals.filter(func(g): return g["clan"] == house)
+	# 이 나라에서 난 왕족이 먼저다. 붙잡아 온 남의 나라 왕족이 왕위를 잇지 않게 한다 (예: 북제에 끌려간 백제 왕자)
+	var own: Array = royals.filter(func(g): return g.get("of", f) == f)
+	if not own.is_empty():
+		royals = own
+	var rank = func(g): return 0 if not g.get("fic", false) else (1 if g["father"] == prev and prev != "" else 2)
+	# 형제가 같은 해에 등장하면 명단에 먼저 적힌 쪽(형)이 잇는다 (예: 성왕의 맏아들 부여창과 둘째 부여계)
+	var order: Array = people.keys()
+	var pos := {}
+	for r in royals:
+		pos[r["id"]] = order.find(r["id"])
+	royals.sort_custom(func(a, b): return [rank.call(a), a["a"], pos[a["id"]]] < [rank.call(b), b["a"], pos[b["id"]]])
+	return royals
+
+## 왕위 계승. 역사 인물인 왕족을 먼저(등장이 이른 순), 없으면 죽은 군주의 자녀, 그다음 다른 가상 왕족.
+func succeed(f: String, prev: String = "") -> void:
+	var gs = gens_of(f)
+	var royals: Array = royals_of(f, prev)
+	var n = null
+	var crown := Heirs.crown(self, f, prev)   # 왕인 주인공이 태자를 세워 두었으면 그 사람이 잇는다
+	if crown == "":
+		crown = Princes.decide(self, f, prev, royals[0]["id"] if not royals.is_empty() else "")   # 왕자들이 왕위를 다툰다
+	if crown != "":
+		n = people[crown]
+		n["royal"] = true
+		royals = []
 	if not royals.is_empty():
-		# 이 나라에서 난 왕족이 먼저다. 붙잡아 온 남의 나라 왕족이 왕위를 잇지 않게 한다 (예: 북제에 끌려간 백제 왕자)
-		var own = royals.filter(func(g): return g.get("of", f) == f)
-		if not own.is_empty():
-			royals = own
-		var rank = func(g): return 0 if not g.get("fic", false) else (1 if g["father"] == prev and prev != "" else 2)
-		# 형제가 같은 해에 등장하면 명단에 먼저 적힌 쪽(형)이 잇는다 (예: 성왕의 맏아들 부여창과 둘째 부여계)
-		var order: Array = people.keys()
-		var pos := {}
-		for r in royals:
-			pos[r["id"]] = order.find(r["id"])
-		royals.sort_custom(func(a, b): return [rank.call(a), a["a"], pos[a["id"]]] < [rank.call(b), b["a"], pos[b["id"]]])
 		n = royals[0]
 	elif n != null:
 		pass
@@ -1014,6 +1022,7 @@ func succeed(f: String, prev: String = "") -> void:
 			facs[f]["house"] = n["clan"]
 		_log_crown(f, n["id"])
 		add_chron("%s, %s의 군주가 되다." % [n["name"], fname(f)])
+		Princes.settle(self, f, n["id"])
 
 ## 이 시대 팩에는 없고 앞 시대에서 이어져 온 나라인가
 func _from_before(f: String) -> bool:
@@ -2297,6 +2306,7 @@ func _yearly() -> void:
 	Party.yearly(self)
 	Houses.yearly(self)
 	Heirs.yearly(self)
+	Princes.yearly(self)
 
 
 ## 지도 밖 본국을 둔 세력(중원 왕조, 돌궐)은 해마다 본국에서 병력과 물자가 온다.
