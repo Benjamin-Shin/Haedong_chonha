@@ -15,7 +15,7 @@ const DEFAULT_VOLUME := 0.8
 const HERO := {
 	"train": "train", "socialize": "hire", "child": "birth", "feast": "hire", "duty": "march", "ask_city": "march", "remonstrate": "page",
 	"faction": "market", "usurp": "horn", "leave": "page", "serve": "stamp", "wander": "march", "trade": "market", "caravan": "market",
-	"donate": "market", "craft": "wall", "farm": "farm", "enlist": "recruit", "become_merchant": "market",
+	"donate": "market", "craft": "wall", "research": "wall", "farm": "farm", "enlist": "recruit", "become_merchant": "market",
 	"labor": "farm", "teach": "page", "freedom": "birth", "flee": "march",
 }
 

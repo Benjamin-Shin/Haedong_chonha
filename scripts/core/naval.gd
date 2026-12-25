@@ -49,7 +49,7 @@ static func ship(game, id: String) -> Dictionary:
 static func fleet(game, f: String) -> Dictionary:
 	var out := {}
 	for r in data(game)["roster"]:
-		if Troops._fits(r, f, game.era_id, game.year()):
+		if Troops.fits(game, r, f):
 			var kind: String = data(game)["units"][r["unit"]]["role"]
 			out[kind] = [r["unit"]] + (out.get(kind, []) if r.get("also", false) else [])
 	return out
@@ -58,7 +58,7 @@ static func fleet(game, f: String) -> Dictionary:
 static func navy(game, f: String) -> float:
 	var k := 1.0
 	for r in data(game)["navy"]:
-		if Troops._fits(r, f, game.era_id, game.year()):
+		if Troops.fits(game, r, f):
 			k = float(r["k"])
 	return k
 

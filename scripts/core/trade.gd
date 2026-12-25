@@ -97,7 +97,8 @@ static func landing(game, from: String, f: String) -> String:
 static func seats(game, c: Dictionary) -> int:
 	if not (Woes.coastal(c["id"]) or game.neighbors(c["id"]).any(func(o): return o["f"] != c["f"])):
 		return 0
-	return int(c["comm"] / SEAT) + (1 if hub(game, c["id"]) else 0)
+	var n := int(c["comm"] / SEAT) + (1 if hub(game, c["id"]) else 0)
+	return n + int(Tech.k(game, c["f"], "seat")) if n > 0 else 0
 
 
 static func used(game, cid: String) -> int:
@@ -186,7 +187,7 @@ static func _raw(game, r: Dictionary) -> float:
 	for l in data()["laws"]:      # 역사 속 제한 (일본이 발해 사신의 횟수를 줄인 일)
 		if game.facts.has(l["fact"]) and [game.player, r["f"]] in [[l["a"], l["b"]], [l["b"], l["a"]]]:
 			v *= l["k"]
-	return v * Difficulty.v(game, "purse", "income")
+	return v * (1.0 + Tech.k(game, game.player, "trade")) * Difficulty.v(game, "purse", "income")
 
 
 ## 길마다 한 해의 벌이(금으로 친 값). 다 합쳐 나라 수입의 4분의 1을 넘지 않게 고루 줄인다.
@@ -301,7 +302,7 @@ static func _trouble(game) -> void:
 			n = 1
 			r["why"] = "전쟁"
 		if n == 0 and by_sea(r["from"], r["to"]):
-			if game.season() == 2 and randf() < STORM:
+			if game.season() == 2 and randf() < STORM * Tech.mul(game, game.player, "storm"):
 				n = 1
 				r["why"] = "풍랑"
 			elif randf() < pirates(game, r):
