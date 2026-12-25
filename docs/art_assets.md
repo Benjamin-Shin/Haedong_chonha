@@ -16,6 +16,7 @@
 | P1 | `icons/sheet_menu.webp`, `_meet`, `_hero`, `_life`, `_war`, `_corp` | 1024×1024, 3×3. 칸의 순서는 `Art.SHEETS` | 투명 |
 | P1 | `scenery/<id>.webp` | 폭 320쯤, 그림에 맞춰 자름. 산줄기 9장, 명산 18장, 명소 36장 (목록은 `data/world/landmarks.json`) | 투명 |
 | P1 | `troops/<id>.webp` | 긴 변 256. 전장의 부대 28장 (목록은 `data/troops.json`의 units), 배 3장, 숲 3장, 집 2장. 부대는 오른쪽을 보고, 깃발은 그리지 않는다 | 투명 |
+| P1 | `troops/ship_*.webp`, `islet`, `reef`, `wreck`, `wreck_steel` | 긴 변 256. 해전의 배 23장(목록은 `data/ships.json`의 `art`), 섬, 암초, 부서진 배 2장. 배는 오른쪽을 본다 | 투명 |
 | P1 | `ui/title_<시대 id>_01.webp` … (그 시대를 고르면 `title_bg` 대신) | 1920×1080 | 불투명 |
 | P1 | `events/intro_<시대 id>.webp` (시대의 첫 장면, 없으면 `events/intro.webp`) | 1536×640 | 불투명 |
 | P1 | `icon.png` (앱 아이콘) | 1024×1024 | 불투명 |
