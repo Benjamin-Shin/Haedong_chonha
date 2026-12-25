@@ -2971,6 +2971,14 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 				resolved[id] = true
 	# 3. 새로 생긴 성: 앞 시대에 이어지는 세력이나 바깥 세력(external)의 성이면 그대로 두고,
 	#    아니면 (예: 고구려가 살아 있는데 발해의 성) 가장 가까운 이어진 성의 주인에게 간다
+	#    일본 열도의 성은 두 시대의 지도에 함께 있는 가장 가까운 열도의 성을 따른다
+	var carried: Array = resolved.keys()
+	for c in GameData.map["cities"]:
+		if not resolved.has(c["id"]):
+			var o := _island_owner(c, carried)
+			if o != "":
+				cities[c["id"]]["f"] = o
+				resolved[c["id"]] = true
 	var keep = func(o): return images.has(o) or GameData.faction_def(o).get("external", false)
 	for id in cities:
 		if not resolved.has(id) and keep.call(cities[id]["f"]):
@@ -3570,6 +3578,21 @@ func load_game() -> bool:
 	changed.emit()
 	return true
 
+## 일본 열도의 새 성은 열도 안에서 가장 가까운 옛 성(old)의 주인을 따른다. 바다 건너 부산이 더 가까워도, 플레이어가 일본을 이미 차지했어도 어긋나지 않게.
+## 열도의 성이 아니거나 견줄 옛 성이 없으면 "".
+func _island_owner(c: Dictionary, old: Array) -> String:
+	if c.get("region", "") != "japan":
+		return ""
+	var best := ""
+	var gap := INF
+	for o in GameData.map["cities"]:
+		if o.get("region", "") == "japan" and o["id"] in old:
+			var d: float = GameData.city_pos[c["id"]].distance_squared_to(GameData.city_pos[o["id"]])
+			if d < gap:
+				gap = d
+				best = cities[o["id"]]["f"]
+	return best
+
 ## 저장한 뒤에 지도에 더해진 성은 가장 가까운 저장된 성의 주인에게 준다. 이게 없으면 옛 저장이 이웃 성을 찾다 멈춘다.
 ## 바깥 세력(external)의 성은 본디 주인이, 그 주인도 저장에 없던 세력이면 뒤를 잇는 세력(heir)이 갖는다 (예: 서위의 장안은 북제나 당에게).
 func _add_new_cities() -> void:
@@ -3583,6 +3606,7 @@ func _add_new_cities() -> void:
 	for c in GameData.map["cities"]:
 		if cities.has(c["id"]):
 			continue
+		var island := _island_owner(c, saved)
 		var pos: Vector2 = GameData.city_pos[c["id"]]
 		var near: String = saved[0]
 		for id in saved:
@@ -3598,7 +3622,7 @@ func _add_new_cities() -> void:
 			own = heir
 		elif not own in born and not facs[own]["alive"]:
 			own = cities[near]["f"]
-		cities[c["id"]]["f"] = own
+		cities[c["id"]]["f"] = island if island != "" and not own in born else own
 	for f in born:
 		if not cities_of(f).is_empty():
 			facs[f]["alive"] = true
