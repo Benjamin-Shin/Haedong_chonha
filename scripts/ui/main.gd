@@ -1851,6 +1851,8 @@ func _hero_panel() -> void:
 		side_box.add_child(_party_button())
 	side_box.add_child(_talent_button(Game.player))
 	side_box.add_child(_house_button())
+	if Heirs.on(Game):
+		side_box.add_child(_heir_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	if Pacts.held(Game, g):
@@ -1952,6 +1954,23 @@ func _house_button() -> Button:
 		await HouseWindow.open(self)
 		_refresh())
 	spots["house"] = b
+	return b
+
+
+func _heir_button() -> Button:
+	var b = Button.new()
+	var n := Heirs.named(Game)
+	b.text = "후계" + (" · " + Game.people[n]["name"] if Game.people.has(n) else "")
+	if not Heirs.pupils(Game).is_empty():
+		b.text += " · 스승을 붙일 아이가 있음"
+	Art.set_icon(b, "learn", 26)
+	b.tooltip_text = "자녀를 가르치고, 뒤를 이을 사람을 정한다. 밀려난 형제를 달래고, 자녀가 없으면 양자를 들인다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(func():
+		await HeirWindow.open(self)
+		_refresh())
+	spots["heirs"] = b
 	return b
 
 

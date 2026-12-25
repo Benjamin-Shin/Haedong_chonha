@@ -39,6 +39,7 @@
 - 찾아오는 일(`docs/affairs.md`): 조선의 벼슬아치에게 계절마다 오는 일. 답마다 얻고 잃는 것이 다르고, 승진에는 머문 햇수와 큰일이 든다
 - 벼슬 사다리(`docs/ladder.md`): 조선의 벼슬을 정9품부터 정1품까지 열한 칸으로 나누고, 칸마다 권한과 일과 갈림길을 준다
 - 벼슬길의 위기(`docs/peril.md`): 조선에서 탄핵과 모함, 사화에 휘말려 강등·낙향·귀양·처형을 당하고, 처형되면 먼 친족이 가문을 잇는다
+- 후계(`docs/heirs.md`): 자녀에게 스승을 붙이고 뒤를 이을 사람을 정한다. 밀려난 형제는 갈라져 나가 맞수가 되기도 한다
 - 길잡이와 도움말(`docs/guide.md`): 처음 하는 사람에게 나라, 왕, 성주, 벼슬아치, 상인, 노예 같은 처지에 맞는 첫 할 일을 한 걸음씩 알려 준다. 도움말은 위쪽 단추나 F1
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
@@ -128,6 +129,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/woes.gd` | 자연재해와 대응, 대비 시설 |
 | `scripts/core/difficulty.gd` | 난이도 다섯 칸 |
 | `scripts/core/houses.gd` | 세도 순위, 맞수 가문, 은혜와 원한, 혼담, 가풍 (docs/houses.md) |
+| `scripts/core/heirs.gd` | 후계 점수, 자녀 교육과 성격, 분가와 양자 (docs/heirs.md) |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
 | `scripts/ui/guide.gd`, `era_guide.gd`, `corp_guide.gd` | 길잡이와 도움말의 틀, 옛 시대, 현대·미래 (`docs/guide.md`) |
