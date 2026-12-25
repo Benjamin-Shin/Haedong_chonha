@@ -984,8 +984,8 @@ func _refresh() -> void:
 ## 왕은 재산과 나라 창고가 함께 나와 위쪽 줄이 화면보다 길어진다. 넘치면 단추의 아이콘을 떼고 칸을 좁혀 턴 종료가 밀려나지 않게 한다.
 func _fit_top() -> void:
 	var bar: HBoxContainer = top_res.get_parent()
-	var foreign := I18n.lang != "ko"   # 다른 말은 글이 더 길어 나머지 단추도 좁힌다
-	for level in [0, 1, 2]:
+	var foreign := I18n.lang != "ko"   # 다른 말은 글이 더 길어 한 단계 더 좁힌다
+	for level in ([0, 1, 2] if foreign else [0, 1]):
 		var tight: bool = level > 0
 		if foreign:
 			for b in bar.get_children():
@@ -1006,7 +1006,10 @@ func _fit_top() -> void:
 			top_info.text = top_info.text.replace(" · " + Game.mode_label(), "\n" + Game.mode_label())
 		top_info.add_theme_font_size_override("font_size", 13 if tight else 15)
 		if bar.get_combined_minimum_size().x + 16.0 <= hud.size.x:
-			return
+			break
+	# 두 줄로 줄인 글의 폭은 한 박자 늦게 잡힌다. 그 뒤에 다시 늘어놓아야 턴 종료가 밀려나지 않는다
+	await get_tree().process_frame
+	(bar.get_parent() as Container).queue_sort()
 
 
 ## 다른 말은 단추의 글이 옆 패널보다 길 수 있다. 줄을 바꿔 패널이 화면 밖으로 넓어지지 않게 한다.
