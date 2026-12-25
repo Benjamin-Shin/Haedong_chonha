@@ -19,6 +19,8 @@
 - 플레이어는 한반도 세력(고구려·백제·신라·가야) 중 하나를 고르고, 나머지 세력은 모두 AI
 - 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·부대 이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·속국·항복 권고)
 - 성주에게 성 맡기기(`docs/steward.md`): 나라를 다스릴 때 성을 하나씩 또는 한꺼번에 맡기면 계절마다 성주가 방침에 따라 내정, 훈련, 징병을 한다
+- 난이도(`docs/difficulty.md`): 싸움, 살림, 재해, 외교를 따로 맞추고 놀다가 바꾼다
+- 자연재해(`docs/woes.md`): 조짐, 닥침, 대응, 뒤끝. 둑과 저수지, 구휼 창고, 의원으로 대비한다
 - 관리 이동(`docs/travel.md`): 군사 없이 사람만 먼 우리 성으로 보낸다. 길은 게임이 찾고, 한 계절에 3칸을 간다
 - 재야의 유랑과 인재 구하기(`docs/offices.md`): 재야 인물이 계절마다 성 사이를 떠돌고, 성을 맡으면 이웃 성의 재야를 수소문하거나 왕에게 사람을 보내 달라고 청한다
 - 왕에게 출전 건의하기(`docs/offices.md`): 왕을 섬기는 벼슬아치가 칠 성을 골라 청하고, 왕이 받아들이면 곧바로 출진한다. 직접 이끌 수도 있다
@@ -27,6 +29,7 @@
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
 - ESC 메뉴: 저장, 옵션(전체 화면, 소리, 게임 설정), 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
 - 다국어(`docs/i18n.md`): 한국어, 영어, 일본어, 중국어 간체. 시작 화면이나 옵션 창에서 고른다. 아직 번역하지 않은 글은 한국어로 보인다
+- 창작마당(`docs/mods.md`): 플레이어가 만든 인물, 가문, 사건, 시작 판도, 그림, 곡, 번역을 꾸러미로 넣고 켠다. 본보기 셋이 `mods` 폴더에 있다
 - 길잡이와 도움말(`docs/guide.md`): 처음 하는 사람에게 나라, 왕, 성주, 벼슬아치, 상인, 노예 같은 처지에 맞는 첫 할 일을 한 걸음씩 알려 준다. 도움말은 위쪽 단추나 F1
 - 고구려가 멸망하면 668년 이후 발해가 강제로 생겨남
 - 인물의 성별·가문·부자 관계, 초상화(출처 목록 + 남녀 기본 초상화)
@@ -54,6 +57,7 @@ godot --headless --path . --script res://tests/campaign_test.gd
 godot --headless --path . --script res://tests/train_test.gd
 # 성주에게 성 맡기기
 godot --headless --path . --script res://tests/steward_test.gd
+godot --headless --path . --script res://tests/woes_test.gd
 # 관리 이동: 길, 계절마다 3칸, 끊긴 길, 저장, 화면
 godot --headless --path . --script res://tests/travel_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
@@ -74,6 +78,8 @@ godot --headless --path . --script res://tests/ending_test.gd
 godot --headless --path . --script res://tests/josa_test.gd
 # 다국어: 언어 바꾸기, 이름과 수, 한국어로 남는 저장 (docs/i18n.md)
 godot --headless --path . --script res://tests/i18n_test.gd
+# 창작마당: 검사기, 켜기, 놀이와 저장, 시험 판 (docs/mods.md)
+godot --headless --path . --script res://tests/mods_test.gd
 # 시대별 판도 흐름: 20년마다 세력별 성 수
 godot --headless --path . --script res://tests/era_balance.gd -- north_south silla 4 952
 ```
@@ -89,6 +95,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/game_data.gd` | 시대 팩을 읽는 자동 로드 `GameData` |
 | `scripts/core/game_state.gd` | 게임 상태와 규칙, 턴 진행, 분기점, 저장 (자동 로드 `Game`) |
 | `scripts/core/legacy.gd` | 근대까지의 결과를 현대의 기업 가문으로 잇기 (`docs/worlds.md`) |
+| `scripts/core/mods.gd`, `scripts/core/mod_check.gd`, `scripts/ui/mod_window.gd` | 창작마당: 꾸러미 찾기와 켜기, 검사기, 창 (`docs/mods.md`) |
 | `scripts/core/josa.gd` | 앞말에 맞는 조사 고르기 (`docs/josa.md`) |
 | `scripts/core/i18n.gd`, `scripts/ui/lang.gd` | 화면의 글을 고른 언어로 옮기기, 언어 고르기 (`docs/i18n.md`) |
 | `scripts/core/battle.gd` | 공성전 판정 자동 처리 (컴퓨터끼리의 싸움과 자동으로 맡긴 싸움) |
@@ -99,6 +106,8 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/travel.gd` | 관리 이동: 길 찾기와 계절마다의 걸음 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
+| `scripts/core/woes.gd` | 자연재해와 대응, 대비 시설 |
+| `scripts/core/difficulty.gd` | 난이도 네 칸 |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
 | `scripts/ui/guide.gd`, `era_guide.gd`, `corp_guide.gd` | 길잡이와 도움말의 틀, 옛 시대, 현대·미래 (`docs/guide.md`) |

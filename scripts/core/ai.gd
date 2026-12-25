@@ -2,7 +2,7 @@ class_name AI
 extends RefCounted
 ## 컴퓨터 세력의 한 계절 행동. 플레이어 외의 모든 세력은 이 규칙으로 움직인다.
 
-const GRACE_TURNS := 8   # 시작 후 2년은 플레이어를 공격하지 않는다
+const WORKS_RICH := 2000 # 나라 금이 이만큼은 있어야 재해 대비 시설을 짓는다
 const ARMY_SHARE := 0.2  # 나라 전체 병력이 인구의 이 비율을 넘으면 더 뽑지 않는다
 
 
@@ -16,7 +16,7 @@ static func run(game, f: String) -> void:
 	if r != "" and game.people.has(r):
 		agg = clampf(agg + (game.people[r]["s"][0] - 60) / 200.0, 0.1, 0.9)
 	var attacks = 0
-	var max_attacks = 1
+	var raids := int(Difficulty.v(game, "fight", "raids"))   # 한 계절의 출진. 두 번째부터는 플레이어의 나라만 노린다
 	# 재야 인물 등용
 	Talent.ai_hire(game, f)
 	var mine: Array = game.cities_of(f)
@@ -28,8 +28,9 @@ static func run(game, f: String) -> void:
 		while c["f"] == f and c["used"] < game.max_act(c) and guard < 5:
 			guard += 1
 			var foes: Array = game.neighbors(c["id"]).filter(func(o): return o["f"] != f)
-			if not foes.is_empty() and attacks < max_attacks and randf() < agg:
-				var pick = _choose_target(game, f, c, foes, agg)
+			var prey: Array = foes if attacks == 0 else (foes.filter(func(o): return o["f"] == game.player) if attacks < raids else [])
+			if not prey.is_empty() and randf() < agg:
+				var pick = _choose_target(game, f, c, prey, agg)
 				if not pick.is_empty():
 					await game.attack(c, pick["city"], pick["gen"], pick["n"], pick.get("tactic", "front"))
 					attacks += 1
@@ -70,7 +71,7 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 			continue
 		if _far_village(c["id"], o["id"]):
 			continue
-		if o["f"] == game.player and game.t < GRACE_TURNS:
+		if o["f"] == game.player and game.t < Difficulty.v(game, "fight", "grace"):
 			continue
 		# 바다 건너 노략질은 배에 실을 만큼만, 몇 해에 한 번 나선다 (era.json rules.sea_raid)
 		var n: int = full
@@ -86,6 +87,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		var p = Battle.odds(game, {"g": g, "f": f, "tr": n, "train": c["train"], "tactic": tac},
 			{"g": dg, "f": o["f"], "tr": o["tr"] + game.aid_total(game.aid_for(o, f)), "train": o["train"], "def": o["def"], "terrain": ter}, 16)
 		var bonus: float = game.dammul_bonus(f, o["id"])
+		if o["f"] == game.player:
+			bonus += Difficulty.v(game, "fight", "bold")
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
 			best = {"city": o, "gen": g, "n": n, "p": p + bonus, "tactic": tac}
 	return best
@@ -136,8 +139,11 @@ static func develop(game, F: Dictionary, c: Dictionary, foes: Array) -> void:
 		r = game.cmd_recruit(c, mini(5000, game.recruit_max(c)))
 	if r == "" and c["train"] < 70:
 		r = game.cmd_train(c)
-	if r == "" and c["loy"] < 50:
+	if r == "" and (c["loy"] < 50 or (c["loy"] < 70 and Woes.at_city(game, c["id"]).get("st", "") == "after")):
 		r = game.cmd_relief(c)
+	if r == "" and F["gold"] >= WORKS_RICH and randf() < 0.1:
+		var k: String = Woes.next_work(c)
+		r = game.cmd_works(c, k) if k != "" else ""
 	if r == "":
 		var k = "def" if not foes.is_empty() and c["def"] < 700 else ("agri" if c["agri"] <= c["comm"] or not fed else "comm")
 		r = game.cmd_dev(c, k)
@@ -170,7 +176,7 @@ static func _stage(game, f: String) -> void:
 		for o in game.neighbors(c["id"]):
 			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
 				continue
-			if o["f"] == game.player and game.t < GRACE_TURNS:
+			if o["f"] == game.player and game.t < Difficulty.v(game, "fight", "grace"):
 				continue
 			if _far_village(c["id"], o["id"]):
 				continue

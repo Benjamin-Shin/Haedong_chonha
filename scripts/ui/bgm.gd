@@ -73,6 +73,7 @@ func scan() -> void:
 	var out_dir := beside()
 	if out_dir != "":
 		_look(out_dir, names)
+	names.merge(Mods.songs(), true)     # 켠 꾸러미의 곡 (docs/mods.md)
 	var known := {COMMON: true, TITLE: true, BATTLE: true}
 	for s in GameData.surnames:
 		known[s["surname"]] = true

@@ -323,6 +323,8 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 func _show_title(force_bg: String = "") -> void:
 	Bgm.scene("title")
 	Game.close()
+	if not GameData.mods.is_empty():
+		_drop_options()
 	I18n.corp = null
 	hud.visible = false
 	title_screen.visible = true
@@ -536,12 +538,24 @@ func _show_title(force_bg: String = "") -> void:
 	var sb2 = Button.new()
 	sb2.text = "옵션"
 	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	sb2.offset_left = -310
+	sb2.offset_left = -270
 	sb2.offset_right = -160
 	sb2.offset_top = -62
 	sb2.offset_bottom = -20
 	sb2.pressed.connect(func(): _show_options([]))
 	title_screen.add_child(sb2)
+	var mb2 = Button.new()
+	mb2.text = "창작마당"
+	mb2.tooltip_text = "플레이어가 만든 인물, 사건, 그림, 곡을 켜고 끕니다."
+	mb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	mb2.offset_left = -430
+	mb2.offset_right = -280
+	mb2.offset_top = -62
+	mb2.offset_bottom = -20
+	mb2.pressed.connect(func():
+		await ModWindow.open(self)
+		_show_title(force_bg if force_bg != "" else bg_path))
+	title_screen.add_child(mb2)
 	var qb = Button.new()
 	qb.text = "게임 종료"
 	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -566,7 +580,7 @@ func _show_title(force_bg: String = "") -> void:
 		v.add_child(lb)
 
 
-## 시작 화면의 세력 카드: 문장, 이름, 난이도, 소개.
+## 시작 화면의 세력 카드: 문장, 이름, 시작 형편(나라마다 다른 처음의 처지. 난이도 설정과는 다르다), 소개.
 func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	var col = Color(f["color"])
 	var b = Button.new()
@@ -607,7 +621,7 @@ func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	nm.add_theme_color_override("font_color", Color("f6e7c4"))
 	hr.add_child(nm)
 	var dl = Label.new()
-	dl.text = "  난이도 " + f["difficulty"]
+	dl.text = "  시작 형편 " + f["difficulty"]
 	dl.add_theme_color_override("font_color", {"쉬움": Color("9fd08a"), "보통": GOLD, "어려움": Color("f0a48f")}.get(f["difficulty"], MUTE))
 	dl.add_theme_font_size_override("font_size", 14)
 	dl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -623,11 +637,21 @@ func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	return b
 
 
-## 시작 설정: 이 시대에 고를 수 있는 가상 설정(era.json variants의 option)을 켜고 끈다. 없으면 묻지 않는다. 취소하면 false.
-func _pick_options() -> bool:
+## 시작 화면에 이 판의 가상 설정과 꾸러미를 남기지 않는다.
+func _drop_options() -> void:
+	GameData.mods = []
 	GameData.variant = ""
-	var opts: Array = GameData.era.get("variants", []).filter(func(v): return v.has("option"))
-	if opts.is_empty():
+	GameData.load_era(sel_era)
+
+
+## 시작 설정: 이 시대에 고를 수 있는 가상 설정(era.json variants의 option)과 이야기 꾸러미(창작마당에서 켠 것)를 켜고 끈다.
+## 없으면 묻지 않는다. 취소하면 false. 인물의 일생(life)은 역사를 흘려보내고 시작하므로 판도를 바꾸는 것은 뺀다.
+func _pick_options(life: bool = false) -> bool:
+	GameData.variant = ""
+	GameData.mods = []
+	var packs: Array = Mods.stories_for(sel_era).filter(func(p): return not (life and Mods.starts(p, sel_era)))
+	var opts: Array = GameData.era.get("variants", []).filter(func(v): return v.has("option") and not life)
+	if opts.is_empty() and packs.is_empty():
 		return true
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
@@ -641,6 +665,22 @@ func _pick_options() -> bool:
 		checks.append(cb)
 		box.add_child(cb)
 		box.add_child(_text("[color=#b9aa92]%s[/color]" % v["desc"]))
+	var pack_checks: Array = []
+	if not packs.is_empty():
+		box.add_child(_section("창작마당에서 켠 이야기"))
+	for p in packs:
+		var cb = CheckBox.new()
+		cb.text = "%s · 만든 사람 %s" % [p.info["name"], p.info["author"]]
+		cb.set_meta("pack", p)
+		box.add_child(cb)
+		pack_checks.append(cb)
+		if Mods.starts(p, sel_era):
+			box.add_child(_text("[color=#b9aa92]%s[/color]" % ("시작 판도: %s. %s" % [p.story["start"]["name"], p.story["start"]["desc"]])))
+			checks.append(cb)      # 다른 판도와 함께 켤 수 없다
+		else:
+			if p.info["desc"] != "":
+				box.add_child(_text("[color=#b9aa92]%s[/color]" % p.info["desc"]))
+			cb.button_pressed = true
 	for cb in checks:
 		# 판도는 한 번에 하나만 켤 수 있다
 		cb.toggled.connect(func(on):
@@ -651,25 +691,37 @@ func _pick_options() -> bool:
 	if not await _wait(_dialog("시작 설정", box, "시작", "취소")):
 		return false
 	for cb in checks:
-		if cb.button_pressed:
+		if cb.button_pressed and cb.has_meta("id"):
 			GameData.variant = cb.get_meta("id")
+	for cb in pack_checks:
+		if cb.button_pressed:
+			GameData.mods.append(cb.get_meta("pack").snapshot())
 	return true
 
 
 func _start(fid: String) -> void:
 	var pick: Array = []
 	var fx = "silrok"
+	# 꾸러미의 인물과 가문도 고를 수 있게 시작 설정을 먼저 묻는다
+	if not await _pick_options():
+		return
+	GameData.load_era(sel_era)
 	if sel_mode == "clan":
 		pick = await _pick_clan(fid)
 		if pick.is_empty():
+			_drop_options()
 			return
 		fx = await _pick_fixity()
 		if fx == "":
+			_drop_options()
 			return
-	if not await _pick_options():
+	var dif := await _pick_difficulty()
+	if dif.is_empty():
+		_drop_options()
 		return
 	Game.new_game(fid, sel_era)
 	Game.fixity = fx
+	Difficulty.begin(Game, dif)
 	if sel_mode == "clan":
 		var hero_id: String = pick[1]
 		if pick[0] == "":
@@ -698,10 +750,62 @@ func _pick_fixity() -> String:
 	return "" if i < 0 else ids[i]
 
 
+## 난이도 고르기: 세 단계 가운데 하나, 또는 네 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
+func _pick_difficulty() -> Dictionary:
+	var ls: Array = Difficulty.levels()
+	var opts: Array = ls.map(func(l): return "%s · %s" % [l["name"], l["desc"]])
+	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교를 따로 고릅니다.")
+	var i := await _pick_list("난이도", "얼마나 어렵게 할까요? 놀다가 ESC 메뉴의 옵션에서 언제든 바꿀 수 있습니다. 어느 단계든 컴퓨터 나라가 공짜로 금이나 병사를 얻지는 않습니다.", opts)
+	if i < 0:
+		return {}
+	var picks := {}
+	for k in Difficulty.knobs():
+		picks[k["id"]] = ls[i]["id"] if i < ls.size() else Difficulty.NORMAL
+	if i == ls.size():
+		var box = VBoxContainer.new()
+		box.add_theme_constant_override("separation", 10)
+		for k in Difficulty.knobs():
+			box.add_child(_difficulty_row(k, picks[k["id"]], func(l): picks[k["id"]] = l))
+		if not await _wait(_dialog("난이도 직접 맞추기", box, "확인", "취소")):
+			return {}
+	return picks
+
+
+## 난이도 한 칸: 이름과 고르개. told면 아래에 무엇이 달라지는지 적는다
+func _difficulty_row(k: Dictionary, now: String, on_pick: Callable, told := true) -> Control:
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	var row = HBoxContainer.new()
+	var name_lb = Label.new()
+	name_lb.text = k["name"]
+	name_lb.custom_minimum_size = Vector2(90, 0)
+	row.add_child(name_lb)
+	var ob = OptionButton.new()
+	for l in Difficulty.levels():
+		ob.add_item(l["name"])
+		if l["id"] == now:
+			ob.select(ob.item_count - 1)
+	ob.custom_minimum_size = Vector2(150, 0)
+	ob.item_selected.connect(func(i): on_pick.call(Difficulty.levels()[i]["id"]))
+	row.add_child(ob)
+	v.add_child(row)
+	ob.tooltip_text = k["desc"]
+	if told:
+		v.add_child(_wide_hint(k["desc"]))
+	return v
+
+
 ## 인물의 일생: 그 인물이 등장하는 해까지 역사를 흘려보낸 뒤 주인공으로 시작한다.
 func _start_life(sc: Dictionary) -> void:
+	if not await _pick_options(true):
+		return
 	var fx = await _pick_fixity()
 	if fx == "":
+		_drop_options()
+		return
+	var dif := await _pick_difficulty()
+	if dif.is_empty():
+		_drop_options()
 		return
 	var ally_f = "silla"
 	for f in GameData.factions:
@@ -710,6 +814,7 @@ func _start_life(sc: Dictionary) -> void:
 			break
 	Game.new_game(ally_f, sel_era)
 	Game.fixity = fx
+	Difficulty.begin(Game, dif)
 	var wait = _dialog("역사가 흐르는 중", _text("%d년부터 %d년까지의 역사를 흘려보내고 있습니다..." % [Game.year(), int(sc["year"])]))
 	wait.get_ok_button().visible = false
 	await get_tree().process_frame
@@ -933,6 +1038,11 @@ func _refresh_side() -> void:
 			side_box.add_child(_party_button())
 		if Game.commands_nation():
 			_travel_rows("길을 가는 관리", Travel.travellers(Game, Game.player), side_box)
+		var hit: Array = Woes.of(Game, Game.player)
+		if not hit.is_empty():
+			side_box.add_child(_section("재해"))
+			for w in hit:
+				side_box.add_child(_hint("%s: %s" % [Woes.label(w), Woes.places(Game, w["cities"])]))
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
 			side_box.add_child(_section("명령할 수 있는 성"))
@@ -988,6 +1098,11 @@ func _refresh_side() -> void:
 	var CF: Dictionary = Game.facs[c["f"]]
 	side_box.add_child(_hint("이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % ["군락" if GameData.is_village(c["id"]) else "성",
 		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
+	var woe: Dictionary = Woes.at_city(Game, c["id"])
+	if not woe.is_empty():
+		side_box.add_child(_hint(_woe_text(woe)))
+	if mine or c.has("works"):
+		side_box.add_child(_hint("재해 대비: 둑과 저수지 %d · 구휼 창고 %d · 의원 %d" % [Woes.level(c, "dike"), Woes.level(c, "granary"), Woes.level(c, "clinic")]))
 	if c.has("store"):
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
 		var tk: String = Game.tribute_key()
@@ -1036,6 +1151,7 @@ func _refresh_side() -> void:
 	_cmd("상업\n금 80", can and F["gold"] >= 80, func(): _do(Game.cmd_dev(c, "comm"), "market"), "comm")
 	_cmd("%s\n금 100" % ("울타리" if GameData.is_village(c["id"]) else "성벽"), can and F["gold"] >= 100, func(): _do(Game.cmd_dev(c, "def"), "wall"), "def")
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
+	_cmd("재해 대비\n금 %d부터" % int(Woes.data()["works_cost"][0]), can and Woes.next_work(c) != "", func(): _on_works(c), "craft", "둑과 저수지, 구휼 창고, 의원을 짓는다. 명령 하나를 쓴다")
 	var block: Array = Game.recruit_block(c)
 	if not block.is_empty():
 		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
@@ -1052,6 +1168,28 @@ func _refresh_side() -> void:
 	if Talent.eligible(Game):
 		var tw: int = Talent.wait(Game)
 		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
+
+
+## 성 화면에 적는 재해 한 줄
+func _woe_text(w: Dictionary) -> String:
+	match w["st"]:
+		"omen": return "%s: %s. 다음 계절에 닥칠 수 있습니다." % [Woes.label(w), Woes.kind(w)["omen"]]
+		"after": return "%s: 민심이 내리고 사람이 떠나고 있습니다. 구휼하면 이 성의 뒤끝이 가십니다." % Woes.label(w)
+	return "%s: %s." % [Woes.label(w), Woes.kind(w)["hit"]]
+
+
+## 재해 대비 시설 짓기
+func _on_works(c: Dictionary) -> void:
+	var ks: Array = Woes.data()["works"].filter(func(w): return Woes.work_cost(c, w["id"]) > 0)
+	var gold: int = Game.purse(c)["gold"]
+	var i := await _pick_list("재해 대비 · %s" % c["name"], "무엇을 지을까요? 시설마다 세 단계까지 지을 수 있습니다. 창고의 금 %d." % gold,
+		ks.map(func(w): return "%s %d단계 · 금 %d · %s" % [w["name"], Woes.level(c, w["id"]) + 1, Woes.work_cost(c, w["id"]), w["desc"]]))
+	if i < 0:
+		return
+	if not Woes.can_build(Game, c, ks[i]["id"]):
+		await _message("금이 모자랍니다", "%s을(를) 지으려면 금 %d이(가) 있어야 합니다." % [ks[i]["name"], Woes.work_cost(c, ks[i]["id"])])
+		return
+	_do(Game.cmd_works(c, ks[i]["id"]), "wall")
 
 
 # ───────────── 성주에게 맡기기 (steward.gd) ─────────────
@@ -2046,7 +2184,7 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, b
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var pic_w := 0.0
 		if i < pics.size() and pics[i] != "":
-			b.icon = load(pics[i])
+			b.icon = Art.picture(pics[i])
 			b.add_theme_constant_override("icon_max_width", 48)
 			b.add_theme_constant_override("h_separation", 12)
 			pic_w = 60.0
@@ -2397,7 +2535,7 @@ func _show_options(rows: Array) -> void:
 	box.add_child(_section("언어"))
 	box.add_child(Lang.row())
 	box.add_child(_section("소리"))
-	box.add_child(Sfx.settings_panel(230.0))
+	box.add_child(Sfx.settings_panel(230.0 if rows.is_empty() else 110.0))   # 놀이 중에는 줄이 더 많다
 	await _wait(_dialog("옵션", box, "닫기"))
 	Sfx.save_settings()
 
@@ -2409,8 +2547,7 @@ func _on_menu() -> void:
 	if await GameMenu.open(self, _save, _option_rows):
 		mode = ""
 		sel_era = Game.era_id
-		GameData.variant = ""          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
-		GameData.load_era(sel_era)
+		_drop_options()          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
 		_show_title()
 
 
@@ -2420,7 +2557,13 @@ func _on_help() -> void:
 
 
 func _option_rows() -> Array:
-	return [guide.option_row(), _crown_check("왕 교체는 로그로만 보기")]
+	# 옵션 창이 화면보다 길어지지 않게 난이도 네 칸은 두 줄로 놓고 설명은 풍선말로 보인다
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	for k in Difficulty.knobs():
+		grid.add_child(_difficulty_row(k, Difficulty.level(Game, k["id"]), func(l): Difficulty.put(Game, k["id"], l), false))
+	return [guide.option_row(), _crown_check("왕 교체는 로그로만 보기"), _section("난이도"), grid]
 
 
 func _save() -> bool:
@@ -2475,6 +2618,7 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
+	await _show_woes()
 	await _show_crowns()
 	await _show_posting()
 	await _show_births()
@@ -2564,6 +2708,27 @@ func _era_end_dialog() -> void:
 
 # ───────────── 사건 설명 화면 ─────────────
 ## 쌓인 사건 스크립트를 차례로 보여 준다. 장면마다 초상화·이름·대사, [다음]과 [건너뛰기].
+## 큰 재해에 어떻게 답할지 묻는다. 닫으면 내버려 두는 것이 아니라 다시 묻는다.
+func _show_woes() -> void:
+	for w in Game.woes.filter(func(x): return x.get("ask", false)):
+		if Game.over:
+			return
+		var P: Dictionary = Game.purse(Game.cities[w["cities"][0]])
+		var opts: Array = Woes.options(Game, w)
+		var open: Array = opts.filter(func(o): return o["ok"])
+		var names := "·".join(w["cities"].map(func(id): return Game.cities[id]["name"]))
+		var text := "%s에 %s이(가) 들었습니다. 어떻게 하시겠습니까?\n창고: 금 %d · 군량 %d" % [names, Woes.title(w), P["gold"], P["food"]]
+		for o in opts:
+			if not o["ok"]:
+				text += "\n[color=#b9aa92]창고가 모자라 고를 수 없음: %s[/color]" % o["text"]
+		var i := -1
+		while i < 0:
+			i = await _choose("재해 대응 · %s" % Game.date_str(), text, open.map(func(o): return o["text"]))
+		Woes.answer(Game, w, open[i]["id"])
+		Game.add_log("%s 대응: %s." % [Woes.title(w), Woes.said(open[i]["id"])], "info")
+	_refresh()
+
+
 func _show_stories() -> void:
 	while not Game.stories.is_empty():
 		var st: Dictionary = Game.stories.pop_front()
@@ -2722,7 +2887,7 @@ func _story_dialog(st: Dictionary) -> void:
 	for l in st["lines"]:
 		Game.meet(l.get("who", ""), "사건 「%s」" % st["title"])
 	var d = AcceptDialog.new()
-	d.title = Josa.fix("%s%s · %s" % ["가상 역사 · " if st.get("fiction", false) else "", st["date"], st["title"]])
+	d.title = Josa.fix("%s%s · %s" % ["창작 · " if st.get("mod", "") != "" else ("가상 역사 · " if st.get("fiction", false) else ""), st["date"], st["title"]])
 	d.min_size = Vector2i(820, 320)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
@@ -2748,6 +2913,17 @@ func _story_dialog(st: Dictionary) -> void:
 	var page = Label.new()
 	page.add_theme_color_override("font_color", MUTE)
 	col.add_child(page)
+	if st.get("mod", "") != "":
+		# 게임이 말하는 역사와 섞이지 않게 누가 지은 글인지 늘 밝힌다
+		var made = Label.new()
+		made.text = "꾸러미 「%s」, 만든 사람 %s" % [st["mod"], st["by"]]
+		if not st["sources"].is_empty():
+			made.text += "\n" + I18n.t("만든 사람이 적은 출처: %s" % ", ".join(st["sources"]))
+		made.custom_minimum_size.x = 580    # 폭을 모르면 한 글자씩 접힌 높이로 창이 길어진다
+		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		made.add_theme_font_size_override("font_size", 14)
+		made.add_theme_color_override("font_color", MUTE if Art.tex("ui/paper_tile") == null else Color("6b5536"))
+		col.add_child(made)
 	row.add_child(col)
 	# 한지 종이(assets/art/ui/paper_tile.png)가 있으면 장면 본문을 종이 위에 먹색 글씨로
 	var paper_tex = Art.tex("ui/paper_tile")
@@ -2796,7 +2972,7 @@ func _story_dialog(st: Dictionary) -> void:
 		who.text = "" if narr else l["name"]
 		pic.visible = not narr
 		if not narr:
-			pic.texture = load(l["portrait"])
+			pic.texture = Art.picture(l["portrait"])
 		body.text = Josa.fix(l["text"] if l.get("plain", false) else ("[i]%s[/i]" if narr else "“%s”") % l["text"])
 		page.text = "%d / %d" % [idx[0] + 1, lines.size()]
 		d.ok_button_text = "닫기" if idx[0] == lines.size() - 1 else "다음 ▶"
@@ -2862,6 +3038,7 @@ func _on_diplomacy() -> void:
 		await _after_events()
 
 
+const ModWindow = preload("res://scripts/ui/mod_window.gd")
 const HistoryWindow = preload("res://scripts/ui/history_window.gd")
 const EndingWindow = preload("res://scripts/ui/ending_window.gd")
 const GenealogyView = preload("res://scripts/ui/genealogy_view.gd")
@@ -2932,8 +3109,10 @@ func _on_chronicle() -> void:
 		var link := ""
 		if GameData.backgrounds.has(e.get("bg", "")) and (i == Game.chron.size() - 1 or Game.chron[i + 1].get("bg", "") != e["bg"]):
 			link = "  [url=%s|%s][color=#9fc5d8]역사 배경[/color][/url]" % [e["bg"], "none" if e["k"] in ["fork", "lost"] else ""]
+		if e.has("mod"):
+			link += "  [color=#b9aa92]창작 「%s」[/color]" % e["mod"]
 		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]%s\n" % [e["d"], c, e["t"], link]
-	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점, 보랏빛 줄은 이 세계에서만 있는 가상 역사입니다.[/color]\n\n" + t)
+	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점, 보랏빛 줄은 이 세계에서만 있는 가상 역사입니다. 「창작」은 플레이어가 만든 꾸러미의 사건입니다.[/color]\n\n" + t)
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(620, 480)
 	var d = _dialog("연표 · 내가 쓴 역사", r)

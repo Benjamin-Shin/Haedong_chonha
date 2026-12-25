@@ -1,0 +1,15 @@
+{
+ "name": "낙동강을 쥔 가야",
+ "desc": "금관이 가야의 성이고, 백제와 가야가 가깝습니다. 사료에 없는 가상의 판도입니다.",
+ "owners": {
+  "geumgwan": "gaya"
+ },
+ "relations": [
+  {
+   "a": "gaya",
+   "b": "baekje",
+   "value": 40,
+   "allied": false
+  }
+ ]
+}

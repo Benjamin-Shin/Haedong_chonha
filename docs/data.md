@@ -119,6 +119,8 @@
 - `annex`: 정해진 해에 한 세력이 다른 세력에 귀순한다 (935년 신라 → 고려). 플레이어 세력은 귀순하지 않는다. `requires_name`이면 받는 세력의 이름이 맞을 때만. `conquest`는 귀순이 아닌 정복일 때 기록에 적을 말, `keep_royal`은 넘어온 왕족의 대우를 지킨다 (577년 북주).
 - `special_phase`: 원정 같은 특수 국면 (아래).
 
+효과나 조건(`needs`)의 낱말을 새로 만들면 `scripts/core/mod_check.gd`의 표에도 넣는다. 넣지 않으면 창작마당 꾸러미에서 쓸 수 없다.
+
 분기점·생애 사건·`effects` 사건의 효과: `move_people`, `break_alliance`, `relation`(`add` 또는 `set`), `kill_people`(인물이 죽음), `transfer_city`(`from` 세력의 성이면 `to`로 넘김), `cede`(`from`이 쥔 성만 `to`로 넘기고 인물은 도읍으로 물러남. 도읍은 넘기지 않음), `gold`,
 `fact`(사실을 남김), `calamity`(재난), `revolt`(성들이 `to` 세력으로 돌아섬), `make_ruler`(인물을 군주로. `kill_prev`면 앞 군주가 죽음), `gain`(인물의 공적·명성·영향력·재산·관직),
 `loyalty`(세력 전체 민심), `city_loyalty`(성 민심 상한), `invasion`(효과 자체가 원정 정의. 서희가 담판 대신 싸우면 거란의 1차 침입),
