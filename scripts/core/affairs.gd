@@ -19,7 +19,11 @@ const LEAN := 40                      # 저울이 이만큼 기울면 그쪽 길
 const STATS := {"lead": 0, "war": 1, "int": 2, "pol": 3, "cha": 4}
 const STAT_NAMES := ["통솔", "무력", "지력", "정치", "매력"]
 ## 답하지 않고 계절을 넘겼을 때 잃는 것
-const MISS := {"king": {"king": -4}, "people": {"pop": -2}, "any": {"who": -4}}
+const MISS := {"king": {"king": -4}, "people": {"pop": -2}, "any": {"who": -4},
+	"foe": {"house": -3}, "grudge": {"house": -2}, "kin": {"house": -6}, "friend": {"house": -3}, "suitor": {"house": -4}}
+## 가문 사이의 일을 가져오는 자리 (Houses.callers)
+const HOUSES := ["foe", "grudge", "kin", "friend", "suitor"]
+const NEAR := 8                       # near가 붙은 일은 승진까지 남은 계절이 이보다 적을 때만 온다
 
 static var _packs: Dictionary = {}
 
@@ -37,6 +41,10 @@ static func pack() -> Dictionary:
 			var a: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/world/affairs.json"))
 			var b: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 			out = {"scale": b["scale"], "cards": a["cards"] + b["cards"], "after": a["after"].merged(b["after"])}
+			var pp := path.replace("affairs.json", "peril.json")
+			if FileAccess.file_exists(pp):
+				out["peril"] = JSON.parse_string(FileAccess.get_file_as_string(pp))
+				out["cards"] += out["peril"]["cards"]
 		_packs[era] = out
 	return _packs[era]
 
@@ -170,8 +178,9 @@ static func season(game) -> void:
 		return
 	sync(game)
 	var a: Dictionary = game.affairs
-	for card in a["cards"]:
-		if not card.get("done", false) and eligible(game) and not def(card["id"]).has("path"):
+	var left: Array = a["cards"].filter(func(c): return not c.get("done", false))
+	for card in left:
+		if eligible(game) and not def(card["id"]).has("path") and Peril.kind(card) == "":
 			var fx: Dictionary = MISS.get(def(card["id"]).get("from", ""), MISS["any"])
 			_apply(game, card, fx)
 			game.add_log("「%s」의 일은 그대로 지나갔다. %s" % [def(card["id"])["title"], fx_text(game, card, fx)], "info")
@@ -179,6 +188,7 @@ static func season(game) -> void:
 	if game.season() == 0:
 		a["scale"] = int(a["scale"]) * 95 / 100
 	Ladder.season(game)
+	Peril.season(game, left)
 	if eligible(game):
 		_fork(game)
 		_returns(game)
@@ -203,7 +213,7 @@ static func _returns(game) -> void:
 		var d: Dictionary = pack()["after"].get(l["id"], {})
 		if d.is_empty() or not game.cities.has(l["city"]):
 			return
-		var card := {"id": l["id"], "who": l["who"], "other": l["other"], "city": l["city"], "done": true, "after": true}
+		var card := {"id": l["id"], "who": l["who"], "other": l["other"], "city": l["city"], "house": l.get("house", ""), "done": true, "after": true}
 		card["result"] = fill(game, card, d["text"]) + "\n" + _apply(game, card, d["fx"])
 		a["cards"].append(card)
 		game.add_log(d["title"] + ": " + fill(game, card, d["text"]), "bad")
@@ -248,10 +258,14 @@ static func _ready(game) -> Array:
 	var cast := {}
 	for role in ["patron", "rival", "senior", "junior", "peer"]:
 		cast[role] = _person(game, role)
+	var callers := Houses.callers(game)
+	for role in HOUSES:
+		cast[role] = callers.get(role, "")
+	var mate := Houses.mate(game)
 	var rung := Ladder.at(game, g)
 	var out: Array = []
 	for d in pack()["cards"]:
-		if d.has("path"):
+		if d.has("path") or d.has("peril"):
 			continue
 		var steps: Array = d.get("rung", [-1, 99])
 		if rung < steps[0] or rung > steps[1] or d.has("on") and d["on"] != a["path"]:
@@ -266,6 +280,14 @@ static func _ready(game) -> Array:
 		if a["cards"].any(func(c): return c["id"] == d["id"]):
 			continue
 		var card := {"id": d["id"], "who": cast.get(d["from"], ""), "other": cast.get(d.get("other", ""), ""), "city": _city(game, d.get("city", "here"))}
+		if d["from"] in HOUSES and card["who"] != "":
+			card["house"] = Houses.of(game, game.people[card["who"]])
+		if d.has("mate"):
+			card["mate"] = mate
+			if mate == "":
+				continue
+		if d.has("near") and wait_left(game) > NEAR:
+			continue
 		if cast.has(d["from"]) and card["who"] == "" or d.has("other") and card["other"] == "":
 			continue
 		out.append([d, card])
@@ -305,7 +327,10 @@ static func _name(game, id: String) -> String:
 	return game.people[id]["name"] if game.people.has(id) else ""
 
 static func fill(game, card: Dictionary, text: String) -> String:
-	return Josa.fix(text.format({"who": _name(game, card["who"]), "other": _name(game, card["other"]), "city": game.cities[card["city"]]["name"]}))
+	# 위기의 카드는 마땅한 사람이 없어도 놓인다
+	var named := func(id: String) -> String: return _name(game, id) if _name(game, id) != "" else "아는 이"
+	return Josa.fix(text.format({"who": named.call(card["who"]), "other": named.call(card["other"]), "city": game.cities[card["city"]]["name"],
+		"mate": _name(game, card.get("mate", "")), "house": Houses.name_of(game, card["house"]) if card.get("house", "") != "" else ""}))
 
 static func title(card: Dictionary) -> String:
 	return pack()["after"][card["id"]]["title"] if card.get("after", false) else def(card["id"])["title"]
@@ -315,22 +340,29 @@ static func is_big(card: Dictionary) -> bool:
 
 ## 갈림길처럼 일손이 들지 않는 일인가
 static func is_free(card: Dictionary) -> bool:
-	return not card.get("after", false) and def(card["id"]).has("path")
+	return not card.get("after", false) and (def(card["id"]).has("path") or def(card["id"]).get("peril", "") == "trial")
 
 ## 누가 가져온 일인가
 static func from(game, card: Dictionary) -> String:
 	if card.get("after", false):
 		return "지난 일의 뒤끝"
 	match def(card["id"])["from"]:
+		"peril": return def(card["id"])["by"]
 		"king": return "왕의 명"
 		"people": return "%s에서 온 소식" % game.cities[card["city"]]["name"]
 		"patron": return "%s의 부탁" % _name(game, card["who"])
+		"foe": return "맞수 가문 · %s" % Houses.name_of(game, card["house"])
+		"grudge": return "원한이 있는 가문 · %s" % Houses.name_of(game, card["house"])
+		"kin", "friend": return "가까운 가문 · %s" % Houses.name_of(game, card["house"])
+		"suitor": return "혼담 · %s" % Houses.name_of(game, card["house"])
 	return "%s의 일" % _name(game, card["who"])
 
 ## 카드 창의 글
 static func body(game, card: Dictionary) -> String:
 	var d := def(card["id"])
 	var t := fill(game, card, d["text"])
+	if d.get("peril", "") in ["omen", "trial"]:
+		t = Peril.cause_text(game) + "\n\n" + t + "\n\n지금 혐의는 %d. 이대로면 판결은 「%s」이다." % [game.peril["heat"], Peril.outlook(game.peril["heat"])]
 	if game.affairs["picks"].has(d["id"]):
 		t += "\n\n지난번에는 「%s」 쪽을 골랐다." % fill(game, card, d["opts"][game.affairs["picks"][d["id"]]]["t"])
 	return t
@@ -346,6 +378,10 @@ static func real(game, card: Dictionary, fx: Dictionary) -> Dictionary:
 		out.erase("patron")
 	if card["who"] == "":
 		out.erase("who")
+	if card.get("house", "") == "":
+		out.erase("house")
+	if card["other"] == "":
+		out.erase("other")
 	return out
 
 static func _part(game, card: Dictionary, k: String, v: int) -> String:
@@ -363,6 +399,12 @@ static func _part(game, card: Dictionary, k: String, v: int) -> String:
 		"off": return "벼슬 %+d단계" % v
 		"rung": return "벼슬 %+d칸" % v
 		"big": return "큰일 %+d" % v
+		"house": return "%s과(와) 집안 사이 %+d" % [Houses.name_of(game, card["house"]), v]
+		"wed": return "%s의 혼인" % _name(game, card["mate"]) + " · " + "%s과(와) 집안 사이 %+d" % [Houses.name_of(game, card["house"]), Houses.wed_gain(game, card["house"])]
+		"rise": return "%s의 공적 %+d" % [_name(game, card["who"]), v]
+		"heat": return "혐의 %+d" % v
+		"term": return "귀양살이 %+d계절" % v
+		"clean": return "억울함 풀기 %+d" % v
 	return ""
 
 ## 얻고 잃는 것을 한 줄로. sign이 1이면 얻는 것만, -1이면 잃는 것만
@@ -370,7 +412,9 @@ static func fx_text(game, card: Dictionary, fx: Dictionary, sign := 0) -> String
 	var r := real(game, card, fx)
 	var out: Array = []
 	for k in r:
-		if k != "scale" and (sign == 0 or signi(int(r[k])) == sign):
+		# 혐의와 귀양살이는 줄어드는 것이 얻는 것이고, 다른 사람의 공적이 오르는 것은 우리에게는 잃는 것이다
+		var good := signi(int(r[k])) * (-1 if k in ["heat", "term", "rise"] else 1)
+		if k != "scale" and (sign == 0 or good == sign):
 			out.append(Josa.fix(_part(game, card, k, int(r[k]))))
 	return " · ".join(out)
 
@@ -393,11 +437,15 @@ static func option_text(game, card: Dictionary, o: Dictionary) -> String:
 		t += "\n저울이 %s 쪽으로 기운다" % pack()["scale"]["left" if lean < 0 else "right"]
 	if o.has("hint"):
 		t += "\n" + o["hint"]
+	if o.get("risk", false):
+		t += "\n목숨을 건 답이다. 혐의가 %d 이상이면 처형될 수 있다" % Peril.DEATH_HEAT
 	return t
 
-## 재산이나 나라 창고가 모자라면 고를 수 없다
-static func can(game, o: Dictionary) -> bool:
+## 재산이나 나라 창고가 모자라거나, 혼인할 사람이 그사이 짝을 찾았으면 고를 수 없다
+static func can(game, o: Dictionary, card := {}) -> bool:
 	var g: Dictionary = game.people[game.hero]
+	if o["fx"].has("wed") and not Houses.singles(game).any(func(x): return x["id"] == card.get("mate", "")):
+		return false
 	return g["gold"] + mini(0, o["fx"].get("gold", 0)) >= 0 and game.facs[g["f"]]["gold"] + mini(0, o["fx"].get("store", 0)) >= 0
 
 ## 저울이 어디에 있는가
@@ -415,15 +463,15 @@ static func scale_text(game) -> String:
 # ───────────── 답 ─────────────
 ## 일을 맡아 답을 고른다. 결과 글을 돌려주고, 할 수 없으면 "".
 static func answer(game, card: Dictionary, i: int) -> String:
-	if card.get("done", false) or not card in game.affairs["cards"] or (game.hero_ap <= 0 and not is_free(card)) or not eligible(game):
+	if card.get("done", false) or not card in game.affairs["cards"] or (game.hero_ap <= 0 and not is_free(card)) or not Peril.can_take(game, card):
 		return ""
 	var d := def(card["id"])
-	if i < 0 or i >= d["opts"].size() or not can(game, d["opts"][i]):
+	if i < 0 or i >= d["opts"].size() or not can(game, d["opts"][i], card):
 		return ""
 	var o: Dictionary = d["opts"][i]
 	if o.has("path"):
 		game.affairs["path"] = o["path"]
-	else:
+	elif not is_free(card):
 		game.hero_ap -= 1
 	game.affairs["picks"][d["id"]] = i
 	var fx: Dictionary = o["fx"].duplicate()
@@ -435,7 +483,7 @@ static func answer(game, card: Dictionary, i: int) -> String:
 			fx[k] = fx.get(k, 0) + res["fx"][k]
 	if o.has("later") and randf() < o["later"]["p"]:
 		var l: Dictionary = o["later"]
-		game.affairs["later"].append({"t": game.t + randi_range(l["in"][0], l["in"][1]), "id": l["id"], "who": card["who"], "other": card["other"], "city": card["city"]})
+		game.affairs["later"].append({"t": game.t + randi_range(l["in"][0], l["in"][1]), "id": l["id"], "who": card["who"], "other": card["other"], "city": card["city"], "house": card.get("house", "")})
 	text = fill(game, card, text)
 	card["done"] = true
 	card["result"] = text + "\n" + _apply(game, card, fx)
@@ -447,8 +495,14 @@ static func answer(game, card: Dictionary, i: int) -> String:
 	for id in [card["who"], card["other"]]:
 		if id != "":
 			game.meet(id, "「%s」의 일" % d["title"])
+	if d.has("peril"):
+		var more := Josa.fix(Peril.answered(game, card, o))
+		if more != "":
+			card["result"] += "\n\n" + more
+			game.add_log(more, "info")
+	var told: String = card["result"]
 	game.changed.emit()
-	return card["result"]
+	return told
 
 ## 카드 없이 값만 바꾼다 (걷는 길이 해마다 주는 것)
 static func apply_plain(game, fx: Dictionary) -> String:
@@ -458,7 +512,9 @@ static func apply_plain(game, fx: Dictionary) -> String:
 static func _apply(game, card: Dictionary, fx: Dictionary) -> String:
 	var g: Dictionary = game.pv(game.people[game.hero])
 	var r := real(game, card, fx)
-	var told := fx_text(game, card, fx)
+	var rest := fx.duplicate()
+	rest.erase("wed")   # 혼인은 Houses.join이 돌려준 글로 알린다
+	var told := fx_text(game, card, rest)
 	var king: String = game.facs[g["f"]]["ruler"]
 	for k in r:
 		var v := int(r[k])
@@ -476,6 +532,10 @@ static func _apply(game, card: Dictionary, fx: Dictionary) -> String:
 			"store": game.facs[g["f"]]["gold"] = maxi(0, game.facs[g["f"]]["gold"] + v)
 			"scale": game.affairs["scale"] = clampi(int(game.affairs["scale"]) + v, -100, 100)
 			"big": game.affairs["big"] = int(game.affairs["big"]) + v
+			"house": Houses.add(game, game.lead, card["house"], v, title(card))
+			"wed": told += "\n" + Houses.join(game, card["mate"], card["house"])
+			"rise": game.people[card["who"]]["merit"] += v
+			"heat", "term", "clean": Peril.apply(game, k, v)
 			"off":
 				g["off"] = maxi(1, g["off"] + v)
 				g["merit"] /= 2

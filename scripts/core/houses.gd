@@ -313,11 +313,20 @@ static func propose(game, pid: String, h: String) -> String:
 		hero["gold"] -= WED_COST / 2
 		return _said(game, "%s이(가) 혼담을 정중히 물리쳤다. 예물로 금 %d이(가) 들었다." % [nm, WED_COST / 2], "bad")
 	hero["gold"] -= WED_COST
-	game._wed(g, h)
 	if h == "":
+		game._wed(g, h)
 		return _said(game, "%s이(가) %s을(를) 배우자로 맞았다. 이제 봄마다 자녀가 태어날 수 있다." % [g["name"], g["spouse"]])
+	return join(game, pid, h, m[0]["royal"])
+
+
+## 우리 가문의 pid를 이 집안 사람과 맺는다. 금과 할 일은 부르는 쪽이 치른다 (propose, 찾아온 혼담).
+static func join(game, pid: String, h: String, to_royal := false) -> String:
+	var g: Dictionary = game.people[pid]
+	var nm := name_of(game, h)
+	var gain := wed_gain(game, h)
+	game._wed(g, h)
 	var foe_wed: bool = ours(game, h) <= DEEP
-	var v := add(game, game.lead, h, m[0]["gain"], "혼인")
+	var v := add(game, game.lead, h, gain, "혼인")
 	if not game.houses.has("weds"):
 		game.houses["weds"] = []
 	game.houses["weds"].append({"who": pid, "house": h, "y": game.year()})
@@ -325,8 +334,8 @@ static func propose(game, pid: String, h: String) -> String:
 		game.houses["foe_wed"] = game.year()
 	_mark(game, "wed:%d" % mini(WED_MARKS, game.houses["weds"].size()), 1)
 	game.add_chron("%s, %s의 %s과(와) 혼인하다." % [g["name"], nm, g["spouse"]], "turn")
-	var msg := "%s이(가) %s의 %s과(와) 혼인했다. 두 집안은 사돈이 되었다. (사이 %+d, %s)" % [g["name"], nm, g["spouse"], int(m[0]["gain"]), label(v)]
-	if m[0]["royal"]:
+	var msg := "%s이(가) %s의 %s과(와) 혼인했다. 두 집안은 사돈이 되었다. (사이 %+d, %s)" % [g["name"], nm, g["spouse"], gain, label(v)]
+	if to_royal:
 		# 왕실의 사돈이 되면 세도가 오르고 다른 집안의 시샘을 산다
 		var envy: Array = list(game, game.player).filter(func(r): return r["id"] != game.lead and not kin(game, r["id"])).slice(0, FOES)
 		for r in envy:
@@ -352,6 +361,54 @@ static func _sur_of(game, full: String) -> String:
 		if x.length() > best.length() and full.begins_with(x) and full.length() >= x.length() + 1 and full.length() <= x.length() + 2:
 			best = x
 	return best
+
+
+# ───────────── 먼저 찾아오는 집안 ─────────────
+const CALL_GRUDGE := -25   # 이보다 나쁘면 원한 있는 집안으로 찾아온다
+const CALL_FRIEND := 40    # 이보다 가까우면 은혜를 갚으러 온다
+
+## 「찾아온 일」을 가져올 사람: {자리: 인물 id}. 맞는 집안이 없는 자리는 빠진다.
+## foe 맞수, grudge 원한 있는 집안, kin 사돈이나 가까운 집안, friend 신세를 많이 진 집안, suitor 혼담을 넣을 만한 집안
+static func callers(game) -> Dictionary:
+	var out := {}
+	if not on(game):
+		return out
+	var ls := list(game, game.player)
+	var mine := 0
+	var by := {"foe": [], "grudge": [], "kin": [], "friend": [], "suitor": []}
+	for r in ls:
+		if r["id"] == game.lead:
+			mine = r["power"]
+	for r in ls:
+		var h: String = r["id"]
+		var men: Array = r["men"].filter(func(g): return g["st"] == "act" and g["id"] != game.hero)
+		if h == game.lead or men.is_empty():
+			continue
+		men.sort_custom(func(a, b): return a["off"] > b["off"] or a["off"] == b["off"] and a["fame"] > b["fame"])
+		var x := [men[0]["id"], absi(int(r["power"]) - mine)]
+		var v := ours(game, h)
+		if foe(game, h):
+			by["foe"].append(x)
+		if v <= CALL_GRUDGE:
+			by["grudge"].append(x)
+		if v >= 20 or kin(game, h):
+			by["kin"].append(x)
+		if v >= CALL_FRIEND:
+			by["friend"].append(x)
+		if v > CALL_GRUDGE and not foe(game, h) and not kin(game, h):
+			by["suitor"].append(x)
+	by["suitor"].sort_custom(func(a, b): return a[1] < b[1])
+	by["suitor"] = by["suitor"].slice(0, 8)   # 세도가 우리와 비슷한 집안
+	for role in by:
+		if not by[role].is_empty():
+			out[role] = by[role].pick_random()[0]
+	return out
+
+
+## 혼담이 들어올 만한 우리 사람. 없으면 "".
+static func mate(game) -> String:
+	var xs: Array = singles(game).filter(func(g): return not g.get("cls", "noble") in LOW)
+	return xs.pick_random()["id"] if not xs.is_empty() else ""
 
 
 # ───────────── 화해 ─────────────
