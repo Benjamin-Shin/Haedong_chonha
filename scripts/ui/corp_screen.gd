@@ -650,7 +650,7 @@ func _on_rivals() -> void:
 	var labels: Array = []
 	for i in rk.size():
 		var r: Dictionary = rk[i]
-		labels.append("%d위 %s%s · 기업 가치 %s · 빚 %s%s\n회장 %s · %s" % [i + 1, r["name"], " (우리)" if r["id"] == c.me else (" (사돈)" if c.in_laws(c.me, r["id"]) else ""), Corp.money(c.value(r)), Corp.money(c.debt(r)),
+		labels.append("%d위 %s%s · 기업 가치 %s · 빚 %s%s\n회장 %s · %s" % [i + 1, r["name"], " (우리)" if r["id"] == c.me else (" (사돈)" if c.in_laws(c.me, r["id"]) else "") + (" · 사이 %+d" % CorpKin.tie(c, r["id"]) if CorpKin.tie(c, r["id"]) != 0 else ""), Corp.money(c.value(r)), Corp.money(c.debt(r)),
 			" · 자금난!" if r["distress"] > 0 else "", c.person(r["chair"])["name"], ", ".join(c.businesses(r).map(func(x): return c.iname(x)))])
 	var n := rk.size()
 	for s in c.sale:
@@ -666,7 +666,7 @@ func _on_rivals() -> void:
 		_select("")
 		return
 	var bs := c.businesses(r)
-	var j: int = await host._pick_list(r["name"], "%s\n어느 사업을 노릴까요?" % r["desc"], bs.map(func(x): return "%s · 시장 몫 %s · 장부가 %s · 지난 계절 이익 %s" % [c.iname(x), _pct(c.market.get(x, {}).get("share", {}).get(r["id"], 0.0)), Corp.money(c.book_of(r, x)), Corp.money(r["gain"].get(x, 0.0))]))
+	var j: int = await host._pick_list(r["name"], "%s\n%s어느 사업을 노릴까요?" % [r["desc"], CorpKin.about(c, r["id"]) + "\n" if c.ties.has(r["id"]) else ""], bs.map(func(x): return "%s · 시장 몫 %s · 장부가 %s · 지난 계절 이익 %s" % [c.iname(x), _pct(c.market.get(x, {}).get("share", {}).get(r["id"], 0.0)), Corp.money(c.book_of(r, x)), Corp.money(r["gain"].get(x, 0.0))]))
 	if j < 0:
 		return
 	var why := c.bid_block(r["id"], bs[j])
@@ -853,8 +853,10 @@ func _on_family() -> void:
 	for r in roots:
 		walk.call(walk, r, 0)
 	var labels: Array = []
+	var ls := CorpKin.rivals(c)
 	for x in ps:
 		var p: Dictionary = x[0]
+		var score: Array = ls.filter(func(r): return r["id"] == p["id"])
 		var tag: Array = []
 		if p["id"] == f["chair"]:
 			tag.append("회장")
@@ -865,12 +867,12 @@ func _on_family() -> void:
 		if p["spouse"] != "":
 			tag.append("배우자 " + p["spouse"] + (" (%s 가문)" % c.firm(p["kin_firm"])["name"] if p["kin_firm"] != "" else ""))
 		labels.append("%s%s %s %s%s%s" % ["　".repeat(x[1]), "└" if x[1] > 0 else "", p["name"], ("%d세" % c.age(p)) if p["alive"] else "† %d–%d" % [int(p["born"]), int(p["died"])],
-			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), "   우애 %d" % p["bond"] if p["id"] != f["chair"] else ""] if p["alive"] and c.age(p) >= 15 else ""])
+			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), ("   우애 %d" % p["bond"] if p["id"] != f["chair"] else "") + ("\n" + "　".repeat(x[1] + 1) + CorpKin.line(score[0]) if not score.is_empty() else "")] if p["alive"] and c.age(p) >= 15 else ""])
 	# 어린이 그림은 열 살 남짓이라 여섯 살이 안 된 아이는 글만 둔다
 	labels.append("회장 자리를 물려준다 · 후계자가 서른을 넘어야 한다 (결재 1)")
 	if c.year() >= 2000:
 		labels.append("아이를 입양한다 · %s, 네 살에서 열한 살 (결재 1)" % Corp.money(c.adopt_cost()))
-	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 우애가 낮은 형제는 대가 바뀔 때 사업을 들고 갈라설 수 있습니다.", labels, ps.map(func(x): return portrait(x[0]) if c.age(x[0]) >= 6 else ""))
+	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 네 점수가 비슷하고 우애가 낮은 형제는 회장이 세상을 떠났을 때 지분을 다투거나 사업을 들고 갈라설 수 있습니다.", labels, ps.map(func(x): return portrait(x[0]) if c.age(x[0]) >= 6 else ""))
 	if i < 0:
 		return
 	if i == ps.size():
@@ -885,11 +887,20 @@ func _on_family() -> void:
 	var opts: Array = ["후계자로 정한다", "경영 수업을 한다 · 능력과 우애가 오른다 (결재 1)", "사장 자리를 맡긴다"]
 	if p in c.singles(c.me):
 		opts.append("혼처를 찾는다 (결재 1)")
+	var calm_at := opts.size()
+	if CorpKin.can_soothe(c, p["id"]):
+		opts.append("주식을 나누어 달랜다 · 우애 +%d, 가문 지분 -%d%%p (결재 1)" % [CorpKin.SOOTHE_BOND, CorpKin.SOOTHE_STAKE])
 	if c.age(p) < 12:
 		_done({"ok": false, "msg": "%s은(는) 아직 어리다." % p["name"]})
 		return
-	match await host._pick_list(p["name"], "%d세 · %s" % [c.age(p), Corp.stat_line(p)], opts):
+	var pick: int = await host._pick_list(p["name"], "%d세 · %s" % [c.age(p), Corp.stat_line(p)], opts)
+	if pick == calm_at:
+		_done(CorpKin.soothe(c, p["id"]))
+		return
+	match pick:
 		0:
+			if f["heir"] != "" and CorpKin.heir_block(c, p["id"]) == "" and await host._choose("후계자", Josa.fix("후계자를 %s(으)로 바꿉니다. 평판이 %d 내리고, 밀려난 사람의 우애가 크게 내립니다." % [p["name"], CorpKin.CHANGE_REP]), ["그만둔다", "바꾼다"]) != 1:
+				return
 			_done(c.act_heir(p["id"]))
 		1:
 			_done(c.act_mentor(p["id"]))
