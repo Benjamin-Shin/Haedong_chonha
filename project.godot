@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="해동천하"
+config/name.macos="Haedong Cheonha"
 config/description="사국시대부터 미래까지 이어지는 한반도 역사 전략 게임"
 run/main_scene="res://scenes/main.tscn"
 config/icon="res://assets/art/icon.png"
@@ -44,4 +45,5 @@ texture={
 
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.141, 0.282, 0.357, 1)

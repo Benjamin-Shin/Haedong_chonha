@@ -1,5 +1,57 @@
 {
  "_note": "조선 시대 도시와 길. 지형은 data/world/geo.json. 같은 자리의 성은 고려 시대와 같은 id를 써서 판도를 잇는다.",
+ "projection": {
+  "lon0": 116,
+  "lat0": 45,
+  "sx": 50,
+  "sy": 63,
+  "width": 1290,
+  "height": 880
+ },
+ "lands": [
+  {
+   "name": "에조 (홋카이도)",
+   "_doc": "아이누의 땅. 일본은 1869년에야 자기 땅으로 삼았다",
+   "area": [
+    [
+     139,
+     41.3
+    ],
+    [
+     140.5,
+     41.33
+    ],
+    [
+     140.85,
+     41.65
+    ],
+    [
+     142,
+     41.65
+    ],
+    [
+     150,
+     41.65
+    ],
+    [
+     150,
+     55
+    ],
+    [
+     141.5,
+     55
+    ],
+    [
+     141.5,
+     47
+    ],
+    [
+     139,
+     45
+    ]
+   ]
+  }
+ ],
  "cities": [
   {
    "id": "hanseong",
@@ -924,49 +976,260 @@
    "comm": 240,
    "def": 400,
    "troops": 3000,
-   "region": "japan"
+   "region": "japan",
+   "site": "쓰시마시 이즈하라",
+   "site_certainty": "likely",
+   "sources": [
+    "세종실록"
+   ]
   },
   {
    "id": "tsukushi",
    "look": "japan_castle",
-   "name": "규슈",
+   "name": "하카타",
    "owner": "wa",
    "lon": 130.4,
    "lat": 33.6,
-   "pop": 90000,
-   "agri": 440,
-   "comm": 360,
+   "pop": 70000,
+   "agri": 430,
+   "comm": 460,
    "def": 500,
-   "troops": 10000,
-   "region": "japan"
+   "troops": 6500,
+   "region": "japan",
+   "site": "후쿠오카시 하카타",
+   "site_certainty": "likely",
+   "sources": [
+    "해동제국기"
+   ]
+  },
+  {
+   "id": "matsura",
+   "look": "japan_castle",
+   "name": "히라도",
+   "owner": "wa",
+   "lon": 129.6,
+   "lat": 33.35,
+   "pop": 26000,
+   "agri": 180,
+   "comm": 360,
+   "def": 380,
+   "troops": 3500,
+   "region": "japan",
+   "site": "히라도시 히라도성",
+   "site_certainty": "likely",
+   "sources": [
+    "해동제국기"
+   ]
+  },
+  {
+   "id": "hi",
+   "look": "japan_castle",
+   "name": "히고",
+   "owner": "wa",
+   "lon": 130.71,
+   "lat": 32.81,
+   "pop": 55000,
+   "agri": 430,
+   "comm": 260,
+   "def": 520,
+   "troops": 5000,
+   "region": "japan",
+   "site": "구마모토시 구마모토성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "toyo",
+   "look": "japan_castle",
+   "name": "분고",
+   "owner": "wa",
+   "lon": 131.61,
+   "lat": 33.24,
+   "pop": 42000,
+   "agri": 330,
+   "comm": 340,
+   "def": 380,
+   "troops": 4000,
+   "region": "japan",
+   "site": "오이타시 후나이",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "hyuga",
+   "look": "japan_castle",
+   "name": "휴가",
+   "owner": "wa",
+   "lon": 131.45,
+   "lat": 32.1,
+   "pop": 28000,
+   "agri": 280,
+   "comm": 160,
+   "def": 300,
+   "troops": 2500,
+   "region": "japan",
+   "site": "미야자키시와 사이토시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "satsuma",
+   "look": "japan_castle",
+   "name": "사쓰마",
+   "owner": "wa",
+   "lon": 130.56,
+   "lat": 31.6,
+   "pop": 45000,
+   "agri": 280,
+   "comm": 280,
+   "def": 450,
+   "troops": 5500,
+   "region": "japan",
+   "site": "가고시마시",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "nagato",
+   "look": "japan_castle",
+   "name": "야마구치",
+   "owner": "wa",
+   "lon": 131.4,
+   "lat": 34.18,
+   "pop": 48000,
+   "agri": 340,
+   "comm": 380,
+   "def": 400,
+   "troops": 4500,
+   "region": "japan",
+   "site": "야마구치시 오우치씨 관",
+   "site_certainty": "likely",
+   "sources": [
+    "해동제국기"
+   ]
+  },
+  {
+   "id": "aki",
+   "look": "japan_castle",
+   "name": "아키",
+   "owner": "wa",
+   "lon": 132.46,
+   "lat": 34.4,
+   "pop": 45000,
+   "agri": 340,
+   "comm": 300,
+   "def": 420,
+   "troops": 4500,
+   "region": "japan",
+   "site": "히로시마시 히로시마성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "iyo",
+   "look": "japan_castle",
+   "name": "이요",
+   "owner": "wa",
+   "lon": 132.77,
+   "lat": 33.84,
+   "pop": 40000,
+   "agri": 320,
+   "comm": 270,
+   "def": 420,
+   "troops": 4000,
+   "region": "japan",
+   "site": "마쓰야마시와 게이요 제도",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "tosa",
+   "look": "japan_castle",
+   "name": "도사",
+   "owner": "wa",
+   "lon": 133.55,
+   "lat": 33.55,
+   "pop": 34000,
+   "agri": 280,
+   "comm": 190,
+   "def": 380,
+   "troops": 3500,
+   "region": "japan",
+   "site": "고치시",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
   },
   {
    "id": "izumo",
+   "field": "fort",
    "look": "japan_castle",
    "name": "이즈모",
    "owner": "wa",
-   "lon": 132.75,
-   "lat": 35.37,
-   "pop": 60000,
-   "agri": 360,
+   "lon": 133.1,
+   "lat": 35.4,
+   "pop": 48000,
+   "agri": 350,
    "comm": 260,
-   "def": 400,
-   "troops": 7000,
-   "region": "japan"
+   "def": 460,
+   "troops": 4500,
+   "region": "japan",
+   "site": "야스기시 갓산토다성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
   },
   {
    "id": "kibi",
    "look": "japan_castle",
-   "name": "산요",
+   "name": "비젠",
    "owner": "wa",
-   "lon": 133.9,
+   "lon": 133.93,
    "lat": 34.66,
-   "pop": 70000,
-   "agri": 420,
-   "comm": 320,
-   "def": 400,
-   "troops": 8000,
-   "region": "japan"
+   "pop": 58000,
+   "agri": 430,
+   "comm": 330,
+   "def": 440,
+   "troops": 4500,
+   "region": "japan",
+   "site": "오카야마시 오카야마성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "naniwa",
+   "look": "japan_castle",
+   "name": "오사카",
+   "owner": "wa",
+   "lon": 135.48,
+   "lat": 34.65,
+   "pop": 90000,
+   "agri": 440,
+   "comm": 640,
+   "def": 600,
+   "troops": 7000,
+   "region": "japan",
+   "site": "오사카시 오사카성",
+   "site_certainty": "likely",
+   "sources": [
+    "신장공기"
+   ]
   },
   {
    "id": "yamato",
@@ -975,12 +1238,184 @@
    "owner": "wa",
    "lon": 135.75,
    "lat": 35.0,
-   "pop": 160000,
-   "agri": 560,
-   "comm": 520,
-   "def": 650,
-   "troops": 16000,
+   "pop": 150000,
+   "agri": 540,
+   "comm": 540,
+   "def": 560,
+   "troops": 9000,
    "region": "japan"
+  },
+  {
+   "id": "kaga",
+   "look": "japan_castle",
+   "name": "가가",
+   "owner": "wa",
+   "lon": 136.65,
+   "lat": 36.55,
+   "pop": 50000,
+   "agri": 420,
+   "comm": 280,
+   "def": 420,
+   "troops": 4500,
+   "region": "japan",
+   "site": "가나자와시 가나자와성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "owari",
+   "look": "japan_castle",
+   "name": "오와리",
+   "owner": "wa",
+   "lon": 136.92,
+   "lat": 35.2,
+   "pop": 62000,
+   "agri": 440,
+   "comm": 340,
+   "def": 460,
+   "troops": 5500,
+   "region": "japan",
+   "site": "나고야시와 기요스시",
+   "site_certainty": "likely",
+   "sources": [
+    "신장공기"
+   ]
+  },
+  {
+   "id": "suruga",
+   "look": "japan_castle",
+   "name": "스루가",
+   "owner": "wa",
+   "lon": 138.4,
+   "lat": 34.97,
+   "pop": 45000,
+   "agri": 350,
+   "comm": 280,
+   "def": 420,
+   "troops": 4500,
+   "region": "japan",
+   "site": "시즈오카시 슨푸성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "shinano",
+   "look": "japan_castle",
+   "name": "시나노",
+   "owner": "wa",
+   "lon": 138.15,
+   "lat": 36.45,
+   "pop": 42000,
+   "agri": 330,
+   "comm": 200,
+   "def": 420,
+   "troops": 4500,
+   "region": "japan",
+   "site": "나가노시와 우에다시 일대",
+   "site_certainty": "area",
+   "sources": [
+    "갑양군감"
+   ]
+  },
+  {
+   "id": "echigo",
+   "field": "fort",
+   "look": "japan_castle",
+   "name": "에치고",
+   "owner": "wa",
+   "lon": 138.25,
+   "lat": 37.15,
+   "pop": 42000,
+   "agri": 390,
+   "comm": 240,
+   "def": 480,
+   "troops": 4500,
+   "region": "japan",
+   "site": "조에쓰시 가스가야마성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "sagami",
+   "look": "japan_castle",
+   "name": "사가미",
+   "owner": "wa",
+   "lon": 139.15,
+   "lat": 35.25,
+   "pop": 48000,
+   "agri": 340,
+   "comm": 280,
+   "def": 560,
+   "troops": 4500,
+   "region": "japan",
+   "site": "오다와라시 오다와라성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "musashi",
+   "look": "japan_castle",
+   "name": "에도",
+   "owner": "wa",
+   "lon": 139.75,
+   "lat": 35.69,
+   "pop": 80000,
+   "agri": 450,
+   "comm": 440,
+   "def": 560,
+   "troops": 7000,
+   "region": "japan",
+   "site": "도쿄도 지요다구 에도성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "emishi",
+   "look": "japan_castle",
+   "name": "센다이",
+   "owner": "wa",
+   "lon": 140.86,
+   "lat": 38.25,
+   "pop": 48000,
+   "agri": 390,
+   "comm": 220,
+   "def": 440,
+   "troops": 5000,
+   "region": "japan",
+   "site": "센다이시 센다이성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "akita",
+   "look": "japan_castle",
+   "name": "데와",
+   "owner": "wa",
+   "lon": 140.1,
+   "lat": 39.7,
+   "pop": 26000,
+   "agri": 260,
+   "comm": 160,
+   "def": 320,
+   "troops": 2500,
+   "region": "japan",
+   "site": "아키타시 구보타성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
   }
  ],
  "edges": [
@@ -1550,6 +1985,121 @@
    "sea": false
   },
   {
+   "a": "geumgwan",
+   "b": "tsushima",
+   "sea": true
+  },
+  {
+   "a": "tongyeong",
+   "b": "tsushima",
+   "sea": true
+  },
+  {
+   "a": "tsushima",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "geumgwan",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "chaek",
+   "b": "izumo",
+   "sea": true
+  },
+  {
+   "a": "tsushima",
+   "b": "matsura",
+   "sea": true
+  },
+  {
+   "a": "tsukushi",
+   "b": "matsura",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "hi",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "toyo",
+   "sea": false
+  },
+  {
+   "a": "hi",
+   "b": "matsura",
+   "sea": false
+  },
+  {
+   "a": "hi",
+   "b": "satsuma",
+   "sea": false
+  },
+  {
+   "a": "hi",
+   "b": "toyo",
+   "sea": false
+  },
+  {
+   "a": "hyuga",
+   "b": "satsuma",
+   "sea": false
+  },
+  {
+   "a": "toyo",
+   "b": "hyuga",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "nagato",
+   "sea": true
+  },
+  {
+   "a": "nagato",
+   "b": "izumo",
+   "sea": false
+  },
+  {
+   "a": "nagato",
+   "b": "aki",
+   "sea": false
+  },
+  {
+   "a": "aki",
+   "b": "izumo",
+   "sea": false
+  },
+  {
+   "a": "aki",
+   "b": "kibi",
+   "sea": false
+  },
+  {
+   "a": "toyo",
+   "b": "iyo",
+   "sea": true
+  },
+  {
+   "a": "iyo",
+   "b": "aki",
+   "sea": true
+  },
+  {
+   "a": "iyo",
+   "b": "tosa",
+   "sea": false
+  },
+  {
+   "a": "tosa",
+   "b": "naniwa",
+   "sea": true
+  },
+  {
    "a": "izumo",
    "b": "kibi",
    "sea": false
@@ -1561,17 +2111,82 @@
   },
   {
    "a": "kibi",
-   "b": "yamato",
+   "b": "naniwa",
    "sea": false
   },
   {
-   "a": "tsukushi",
-   "b": "izumo",
+   "a": "yamato",
+   "b": "naniwa",
    "sea": false
   },
   {
-   "a": "tsukushi",
-   "b": "kibi",
+   "a": "yamato",
+   "b": "kaga",
+   "sea": false
+  },
+  {
+   "a": "yamato",
+   "b": "owari",
+   "sea": false
+  },
+  {
+   "a": "kaga",
+   "b": "owari",
+   "sea": false
+  },
+  {
+   "a": "kaga",
+   "b": "echigo",
+   "sea": false
+  },
+  {
+   "a": "owari",
+   "b": "suruga",
+   "sea": false
+  },
+  {
+   "a": "owari",
+   "b": "shinano",
+   "sea": false
+  },
+  {
+   "a": "shinano",
+   "b": "echigo",
+   "sea": false
+  },
+  {
+   "a": "shinano",
+   "b": "musashi",
+   "sea": false
+  },
+  {
+   "a": "suruga",
+   "b": "sagami",
+   "sea": false
+  },
+  {
+   "a": "suruga",
+   "b": "shinano",
+   "sea": false
+  },
+  {
+   "a": "sagami",
+   "b": "musashi",
+   "sea": false
+  },
+  {
+   "a": "musashi",
+   "b": "emishi",
+   "sea": false
+  },
+  {
+   "a": "echigo",
+   "b": "akita",
+   "sea": false
+  },
+  {
+   "a": "emishi",
+   "b": "akita",
    "sea": false
   },
   {
@@ -1597,11 +2212,6 @@
   {
    "a": "haseulla",
    "b": "usan",
-   "sea": true
-  },
-  {
-   "a": "chaek",
-   "b": "izumo",
    "sea": true
   },
   {
@@ -1632,26 +2242,6 @@
   {
    "a": "tongyeong",
    "b": "jindo",
-   "sea": true
-  },
-  {
-   "a": "geumgwan",
-   "b": "tsushima",
-   "sea": true
-  },
-  {
-   "a": "tongyeong",
-   "b": "tsushima",
-   "sea": true
-  },
-  {
-   "a": "tsushima",
-   "b": "tsukushi",
-   "sea": true
-  },
-  {
-   "a": "geumgwan",
-   "b": "tsukushi",
    "sea": true
   },
   {

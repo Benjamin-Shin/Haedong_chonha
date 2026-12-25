@@ -35,6 +35,8 @@ func _run() -> void:
 	Game.met_path = ""
 	tmp = OS.get_temp_dir().path_join("haedong_mods_%d" % OS.get_process_id())
 	DirAccess.make_dir_recursive_absolute(tmp)
+	_check(M.samples("Windows", "C:/g/haedong.exe") == "C:/g/mods", "본보기는 실행 파일 옆")
+	_check(M.samples("macOS", "/g/해동천하.app/Contents/MacOS/해동천하") == "/g/해동천하.app/Contents/Resources/mods", "맥의 본보기는 앱 안")
 	_checker()
 	_files()
 	await _play()

@@ -22,9 +22,15 @@ static func places() -> Array:
 		return roots
 	if I18n.testing():
 		return []
-	# 게임에 딸려 오는 본보기: 내보낸 게임은 실행 파일 옆, 편집기는 저장소의 mods
-	var beside := ProjectSettings.globalize_path("res://mods") if OS.has_feature("editor") else OS.get_executable_path().get_base_dir().path_join("mods")
-	return [beside, ProjectSettings.globalize_path(MINE)]
+	# 게임에 딸려 오는 본보기: 내보낸 게임은 samples(), 편집기는 저장소의 mods
+	var home := ProjectSettings.globalize_path("res://mods") if OS.has_feature("editor") else samples(OS.get_name(), OS.get_executable_path())
+	return [home, ProjectSettings.globalize_path(MINE)]
+
+
+## 내보낸 게임의 본보기 자리: 실행 파일 옆 mods. 맥은 앱 묶음 안의 Contents/Resources/mods (tools/build_macos.sh가 넣는다)
+static func samples(os: String, exe: String) -> String:
+	var d := exe.get_base_dir()
+	return d.get_base_dir().path_join("Resources/mods") if os == "macOS" else d.path_join("mods")
 
 
 ## 켠 꾸러미만 읽는다. 게임이 뜰 때 한 번 (다른 것은 창을 열 때 검사한다)

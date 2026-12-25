@@ -2136,7 +2136,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "nagato",
    "stats": {
     "lead": 86,
     "war": 70,
@@ -2192,7 +2192,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "tsukushi",
+   "home": "satsuma",
    "stats": {
     "lead": 92,
     "war": 76,
@@ -2220,7 +2220,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "nagato",
    "stats": {
     "lead": 80,
     "war": 76,
@@ -2248,7 +2248,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "tsukushi",
+   "home": "satsuma",
    "stats": {
     "lead": 94,
     "war": 80,
@@ -2332,7 +2332,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "nagato",
    "stats": {
     "lead": 80,
     "war": 60,
@@ -2360,7 +2360,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "nagato",
    "stats": {
     "lead": 82,
     "war": 70,
@@ -2388,7 +2388,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "emishi",
    "stats": {
     "lead": 70,
     "war": 50,
@@ -2472,7 +2472,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "iyo",
    "stats": {
     "lead": 80,
     "war": 66,
@@ -2500,7 +2500,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "tokyo",
+   "home": "emishi",
    "stats": {
     "lead": 82,
     "war": 70,
@@ -3517,6 +3517,428 @@
     "한국민족문화대백과사전 '이재순'"
    ],
    "bio": "궁내부대신을 지낸 종친. 고종을 가까이에서 모셨다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jm1",
+   "name": "미우라 고로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 66,
+    "war": 60,
+    "int": 56,
+    "pol": 50,
+    "cha": 26
+   },
+   "appear": 1868,
+   "death": 1926,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록"
+   ],
+   "bio": "1895년 일본 공사로 와서 명성황후를 시해한 을미사변을 꾸몄다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md1",
+   "name": "고다마 겐타로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 84,
+    "war": 60,
+    "int": 90,
+    "pol": 80,
+    "cha": 62
+   },
+   "appear": 1872,
+   "death": 1906,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "러일전쟁에서 만주군의 총참모장을 지냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md2",
+   "name": "구로키 다메모토",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 84,
+    "war": 76,
+    "int": 60,
+    "pol": 50,
+    "cha": 58
+   },
+   "appear": 1868,
+   "death": 1923,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록"
+   ],
+   "bio": "1904년 1군을 이끌고 한반도를 거슬러 올라 압록강을 건넜다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md3",
+   "name": "아키야마 요시후루",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 82,
+    "war": 80,
+    "int": 68,
+    "pol": 56,
+    "cha": 74
+   },
+   "appear": 1879,
+   "death": 1930,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "마쓰야마 사람으로 러일전쟁에서 기병을 이끌었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md4",
+   "name": "아키야마 사네유키",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 76,
+    "war": 60,
+    "int": 90,
+    "pol": 50,
+    "cha": 64
+   },
+   "appear": 1890,
+   "death": 1918,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "요시후루의 아우로, 쓰시마 해전의 작전을 짠 참모.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md5",
+   "name": "야마모토 곤노효에",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 78,
+    "war": 58,
+    "int": 80,
+    "pol": 82,
+    "cha": 58
+   },
+   "appear": 1874,
+   "death": 1933,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "일본 해군을 키운 해군대신으로, 간토 대지진 직후 총리를 맡았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md6",
+   "name": "하라 다카시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 56,
+    "war": 26,
+    "int": 82,
+    "pol": 88,
+    "cha": 68
+   },
+   "appear": 1885,
+   "death": 1921,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1921,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "평민 재상이라 불린 총리로, 3·1운동 뒤 조선 통치의 겉모습을 문화통치로 바꾸었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md7",
+   "name": "우가키 가즈시게",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 74,
+    "war": 56,
+    "int": 78,
+    "pol": 80,
+    "cha": 50
+   },
+   "appear": 1897,
+   "death": 1956,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "동아일보"
+   ],
+   "bio": "1931년부터 조선 총독을 지내며 농촌진흥운동과 병참기지화를 밀어붙였다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md8",
+   "name": "아베 노부유키",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 66,
+    "war": 46,
+    "int": 64,
+    "pol": 70,
+    "cha": 36
+   },
+   "appear": 1905,
+   "death": 1953,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "매일신보"
+   ],
+   "bio": "마지막 조선 총독으로, 1945년 9월 서울에서 항복 문서에 이름을 적었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md9",
+   "name": "이시와라 간지",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 84,
+    "war": 60,
+    "int": 90,
+    "pol": 56,
+    "cha": 56
+   },
+   "appear": 1912,
+   "death": 1949,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "관동군 참모로 1931년 만주사변을 꾸몄다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md10",
+   "name": "야마모토 이소로쿠",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 86,
+    "war": 60,
+    "int": 86,
+    "pol": 60,
+    "cha": 76
+   },
+   "appear": 1908,
+   "death": 1943,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1943,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "연합함대를 이끌고 1941년 진주만을 쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md11",
+   "name": "고노에 후미마로",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": null,
+   "faction": "wa",
+   "home": "kyoto",
+   "stats": {
+    "lead": 50,
+    "war": 22,
+    "int": 66,
+    "pol": 70,
+    "cha": 60
+   },
+   "appear": 1916,
+   "death": 1945,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1945,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "중일전쟁이 터졌을 때의 총리로, 국가총동원법을 만들었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md12",
+   "name": "후세 다쓰지",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 26,
+    "war": 24,
+    "int": 86,
+    "pol": 78,
+    "cha": 90
+   },
+   "appear": 1903,
+   "death": 1953,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "동아일보",
+    "독립유공자 공훈록"
+   ],
+   "bio": "조선 독립운동가들을 변호해 2004년 대한민국 건국훈장을 받은 변호사.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md13",
+   "name": "가네코 후미코",
+   "gender": "f",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tokyo",
+   "stats": {
+    "lead": 24,
+    "war": 26,
+    "int": 80,
+    "pol": 40,
+    "cha": 80
+   },
+   "appear": 1919,
+   "death": 1926,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1926,
+   "portrait": null,
+   "sources": [
+    "동아일보",
+    "독립유공자 공훈록"
+   ],
+   "bio": "박열과 함께 천황제에 맞서다 옥에서 죽었고, 2018년 대한민국 건국훈장을 받았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_md14",
+   "name": "야나기 무네요시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tokyo",
+   "stats": {
+    "lead": 18,
+    "war": 18,
+    "int": 84,
+    "pol": 60,
+    "cha": 82
+   },
+   "appear": 1909,
+   "death": 1961,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "동아일보"
+   ],
+   "bio": "조선의 그릇을 사랑해 광화문을 헐지 말라는 글을 썼다.",
    "approx_years": false
   }
  ]

@@ -5103,7 +5103,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "musashi",
    "stats": {
     "lead": 82,
     "war": 86,
@@ -5517,6 +5517,711 @@
     "한국민족문화대백과사전 '신숭겸'"
    ],
    "bio": "신숭겸의 아들. 927년 아버지가 왕건을 대신해 죽자 태조가 원윤으로 삼았다. 족보에는 신보장으로 적혀 있다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns1",
+   "name": "오토모노 야카모치",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 60,
+    "war": 50,
+    "int": 82,
+    "pol": 70,
+    "cha": 74
+   },
+   "appear": 745,
+   "death": 785,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "만요슈에 노래를 가장 많이 남긴 시인으로, 말년에 무쓰의 안찰사로 다가성을 맡았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns2",
+   "name": "후지와라노 히로쓰구",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 70,
+    "war": 72,
+    "int": 66,
+    "pol": 44,
+    "cha": 52
+   },
+   "appear": 735,
+   "death": 740,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 740,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "다자이후에서 군사를 일으켰다가 한 달 만에 무너져 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns3",
+   "name": "오노노 아즈마비토",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 80,
+    "war": 74,
+    "int": 66,
+    "pol": 66,
+    "cha": 62
+   },
+   "appear": 715,
+   "death": 742,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "724년 다가성을 쌓고, 740년에는 후지와라노 히로쓰구의 난을 눌렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns4",
+   "name": "이지노 아자마로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 70,
+    "war": 76,
+    "int": 58,
+    "pol": 40,
+    "cha": 66
+   },
+   "appear": 767,
+   "death": 800,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "야마토에 벼슬한 에미시의 우두머리였으나, 780년 안찰사를 죽이고 다가성을 불태웠다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns5",
+   "name": "아테루이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "emishi",
+   "home": "isawa",
+   "stats": {
+    "lead": 84,
+    "war": 82,
+    "int": 66,
+    "pol": 46,
+    "cha": 82
+   },
+   "appear": 780,
+   "death": 825,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 802,
+   "portrait": null,
+   "sources": [
+    "속일본기",
+    "일본후기"
+   ],
+   "bio": "이사와의 에미시를 이끌고 789년 야마토의 대군을 물리쳤으나, 802년 항복한 뒤 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns6",
+   "name": "모레",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "emishi",
+   "home": "isawa",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 56,
+    "pol": 40,
+    "cha": 64
+   },
+   "appear": 780,
+   "death": 825,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 802,
+   "portrait": null,
+   "sources": [
+    "일본후기"
+   ],
+   "bio": "아테루이와 함께 싸우고 함께 항복해 가와치에서 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns7",
+   "name": "훈야노 와타마로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 80,
+    "war": 76,
+    "int": 60,
+    "pol": 62,
+    "cha": 60
+   },
+   "appear": 795,
+   "death": 823,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본후기"
+   ],
+   "bio": "811년 정이장군이 되어 38년에 걸친 에미시와의 싸움을 끝맺었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns8",
+   "name": "기노 고사미",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 52,
+    "war": 50,
+    "int": 56,
+    "pol": 66,
+    "cha": 54
+   },
+   "appear": 765,
+   "death": 797,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "789년 정동대장군으로 나섰다가 아테루이에게 크게 졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns9",
+   "name": "오토모노 다비토",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 72,
+    "war": 60,
+    "int": 80,
+    "pol": 68,
+    "cha": 74
+   },
+   "appear": 698,
+   "death": 731,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "720년 하야토의 난을 치러 규슈로 갔고, 뒤에 다자이후의 장관으로 술을 노래한 시를 남겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns10",
+   "name": "오노노 하루카제",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 72,
+    "war": 70,
+    "int": 62,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 860,
+   "death": 900,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본삼대실록"
+   ],
+   "bio": "신라 배를 막으려고 870년 쓰시마의 수령으로 보내졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns11",
+   "name": "훈야노 요시토모",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 70,
+    "war": 72,
+    "int": 54,
+    "pol": 52,
+    "cha": 58
+   },
+   "appear": 883,
+   "death": 910,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "부상략기"
+   ],
+   "bio": "894년 쓰시마의 수령으로 신라 해적을 물리쳤다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns12",
+   "name": "훈야노 미야타마로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 40,
+    "war": 34,
+    "int": 68,
+    "pol": 58,
+    "cha": 52
+   },
+   "appear": 830,
+   "death": 860,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본후기"
+   ],
+   "bio": "지쿠젠의 수령을 지내며 장보고와 장사하려고 비단을 건넸고, 843년 모반의 혐의로 귀양 갔다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns13",
+   "name": "후지와라노 야스노리",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 64,
+    "war": 44,
+    "int": 80,
+    "pol": 88,
+    "cha": 84
+   },
+   "appear": 860,
+   "death": 895,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본삼대실록"
+   ],
+   "bio": "빗추와 비젠을 어질게 다스렸고, 878년 데와의 에미시 봉기를 싸우지 않고 달랬다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns14",
+   "name": "후지와라노 모토쓰네",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": "w119",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 56,
+    "war": 36,
+    "int": 84,
+    "pol": 90,
+    "cha": 60
+   },
+   "appear": 860,
+   "death": 891,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본삼대실록"
+   ],
+   "bio": "요시후사의 양자로, 일본의 첫 관백이 되어 천황을 갈아 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns15",
+   "name": "이즈모노 하타야스",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "izumo",
+   "stats": {
+    "lead": 44,
+    "war": 34,
+    "int": 60,
+    "pol": 66,
+    "cha": 70
+   },
+   "appear": 708,
+   "death": 721,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "이즈모의 구니노미야쓰코로 716년 도읍에서 신의 축하 말을 올렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns16",
+   "name": "이즈모노 히로시마",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "izumo",
+   "stats": {
+    "lead": 44,
+    "war": 34,
+    "int": 70,
+    "pol": 66,
+    "cha": 64
+   },
+   "appear": 721,
+   "death": 746,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기",
+    "이즈모국 풍토기"
+   ],
+   "bio": "이즈모의 구니노미야쓰코로 733년 이즈모국 풍토기를 엮었다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns17",
+   "name": "기노 나쓰이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 50,
+    "war": 36,
+    "int": 74,
+    "pol": 82,
+    "cha": 86
+   },
+   "appear": 850,
+   "death": 880,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본삼대실록"
+   ],
+   "bio": "히고의 수령으로 백성이 따랐으나, 866년 응천문 사건에 얽혀 도사로 귀양 갔다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns18",
+   "name": "미치노 시마타리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 70,
+    "war": 78,
+    "int": 50,
+    "pol": 50,
+    "cha": 58
+   },
+   "appear": 750,
+   "death": 783,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "무쓰 오시카 사람으로 활을 잘 쏘아 도읍에서 높은 벼슬에 올랐다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns19",
+   "name": "와케노 기요마로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 54,
+    "war": 40,
+    "int": 82,
+    "pol": 84,
+    "cha": 76
+   },
+   "appear": 760,
+   "death": 799,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기",
+    "일본후기"
+   ],
+   "bio": "비젠 사람으로 승려 도쿄가 천황이 되려는 것을 막았고, 헤이안으로 옮기는 일을 권했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_nm1",
+   "name": "후지와라노 스미토모",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 62,
+    "pol": 44,
+    "cha": 72
+   },
+   "appear": 931,
+   "death": 941,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 941,
+   "portrait": null,
+   "sources": [
+    "일본기략",
+    "부상략기"
+   ],
+   "bio": "이요의 벼슬아치였다가 세토 내해 해적의 우두머리가 되어 다자이후까지 불태웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_nm2",
+   "name": "다이라노 사다모리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 74,
+    "war": 78,
+    "int": 62,
+    "pol": 58,
+    "cha": 60
+   },
+   "appear": 930,
+   "death": 989,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "장문기"
+   ],
+   "bio": "940년 후지와라노 히데사토와 함께 다이라노 마사카도를 쓰러뜨렸다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_nm3",
+   "name": "후지와라노 히데사토",
+   "gender": "m",
+   "clan": "fujiwara",
+   "father": null,
+   "faction": "wa",
+   "home": "keno",
+   "stats": {
+    "lead": 80,
+    "war": 86,
+    "int": 56,
+    "pol": 50,
+    "cha": 68
+   },
+   "appear": 916,
+   "death": 960,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "장문기",
+    "부상략기"
+   ],
+   "bio": "시모쓰케의 호족으로 다이라노 마사카도를 쳤고, 지네를 잡은 이야기의 주인공이 되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_nm4",
+   "name": "오노노 요시후루",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 76,
+    "war": 68,
+    "int": 68,
+    "pol": 66,
+    "cha": 62
+   },
+   "appear": 920,
+   "death": 968,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "일본기략"
+   ],
+   "bio": "941년 하카타에서 후지와라노 스미토모의 해적 배를 무찔렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_ns20",
+   "name": "스가노 고마히루",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "emishi",
+   "home": "isawa",
+   "stats": {
+    "lead": 56,
+    "war": 58,
+    "int": 52,
+    "pol": 54,
+    "cha": 64
+   },
+   "appear": 698,
+   "death": 735,
+   "ruler": true,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "대대로 다시마를 바쳐 온 에미시의 우두머리로, 715년 마을 가까이에 고을 관아를 두게 해 달라고 청했다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_ns21",
+   "name": "우카메노 스쿠나마로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "emishi",
+   "home": "isawa",
+   "stats": {
+    "lead": 66,
+    "war": 70,
+    "int": 50,
+    "pol": 36,
+    "cha": 60
+   },
+   "appear": 735,
+   "death": 782,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "속일본기"
+   ],
+   "bio": "야마토에서 벼슬을 받았으나 770년 무리를 이끌고 에미시의 땅으로 돌아가 성을 치겠다고 말했다.",
    "approx_years": true
   }
  ]

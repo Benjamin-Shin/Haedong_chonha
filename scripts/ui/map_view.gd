@@ -161,6 +161,18 @@ func _build_cells() -> void:
 			for piece in Geometry2D.intersect_polygons(poly, land):
 				parts.append(piece)
 		cells[i] = parts
+	# 가까운 성을 따르면 역사와 어긋나는 땅(lands)은 잘라 내어 정해 둔 성(city)에 준다. 성이 없으면 색을 칠하지 않는다
+	for area in GameData.map.get("lands", []):
+		var edge := _proj(area["area"])
+		var cut: Array = []
+		for i in cells:
+			var kept: Array = []
+			for piece in cells[i]:
+				cut.append_array(Geometry2D.intersect_polygons(piece, edge))
+				kept.append_array(Geometry2D.clip_polygons(piece, edge))
+			cells[i] = kept
+		if cells.has(area.get("city", "")):
+			cells[area["city"]].append_array(cut)
 
 
 ## 육지 마스크와 세력 영역을 오프스크린 뷰포트에 그려 셰이더에 넘긴다.

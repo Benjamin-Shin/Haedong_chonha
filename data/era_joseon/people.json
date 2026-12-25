@@ -4110,40 +4110,11 @@
    "approx_years": false
   },
   {
-   "id": "jp06",
-   "name": "아시카가 요시미쓰",
-   "gender": "m",
-   "clan": "ashikaga",
-   "father": null,
-   "faction": "wa",
-   "home": "yamato",
-   "stats": {
-    "lead": 80,
-    "war": 60,
-    "int": 84,
-    "pol": 88,
-    "cha": 80
-   },
-   "appear": 1368,
-   "death": 1408,
-   "ruler": true,
-   "royal": true,
-   "unnamed": false,
-   "historical_violent_death": null,
-   "portrait": null,
-   "sources": [
-    "태조실록",
-    "선린국보기"
-   ],
-   "bio": "무로마치 막부의 3대 쇼군. 조선과 국교를 열었다.",
-   "approx_years": false
-  },
-  {
    "id": "jw01",
    "name": "아시카가 요시모치",
    "gender": "m",
    "clan": "ashikaga",
-   "father": "jp06",
+   "father": "jl_gm1",
    "faction": "wa",
    "home": "yamato",
    "stats": {
@@ -4201,7 +4172,7 @@
    "clan": "oda",
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "owari",
    "stats": {
     "lead": 94,
     "war": 86,
@@ -4229,7 +4200,7 @@
    "clan": "toyotomi",
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "naniwa",
    "stats": {
     "lead": 92,
     "war": 70,
@@ -4258,7 +4229,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "tsukushi",
+   "home": "hi",
    "stats": {
     "lead": 80,
     "war": 76,
@@ -4286,7 +4257,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "tsukushi",
+   "home": "hi",
    "stats": {
     "lead": 86,
     "war": 90,
@@ -4342,7 +4313,7 @@
    "clan": "tokugawa",
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "musashi",
    "stats": {
     "lead": 94,
     "war": 80,
@@ -4370,7 +4341,7 @@
    "clan": "tokugawa",
    "father": null,
    "faction": "wa",
-   "home": "yamato",
+   "home": "musashi",
    "stats": {
     "lead": 70,
     "war": 60,
@@ -4381,7 +4352,7 @@
    "appear": 1716,
    "death": 1751,
    "ruler": false,
-   "royal": false,
+   "royal": true,
    "unnamed": false,
    "historical_violent_death": null,
    "portrait": null,
@@ -4454,7 +4425,7 @@
    "clan": null,
    "father": null,
    "faction": "wa",
-   "home": "tsukushi",
+   "home": "satsuma",
    "stats": {
     "lead": 86,
     "war": 80,
@@ -4619,6 +4590,2456 @@
    ],
    "bio": "정몽주에게 배우고 고려가 망하자 고향 달성에서 학문을 닦았다. 세종 때 나라가 달성을 요새로 삼으려 하자 땅을 내놓고, 상 대신 고을 백성의 환곡 이자를 줄여 달라고 청했다. 뒤에 전라도처치사를 지냈다. 서균형의 아들.",
    "approx_years": true
+  },
+  {
+   "id": "jl_gm1",
+   "name": "아시카가 요시미쓰",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 80,
+    "war": 60,
+    "int": 84,
+    "pol": 88,
+    "cha": 80
+   },
+   "appear": 1368,
+   "death": 1408,
+   "ruler": true,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "태종실록"
+   ],
+   "bio": "남북조를 통일한 무로마치 쇼군으로, 조선과 국교를 텄다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_gm2",
+   "name": "이마가와 료슌",
+   "gender": "m",
+   "clan": "imagawa",
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 82,
+    "war": 68,
+    "int": 84,
+    "pol": 76,
+    "cha": 70
+   },
+   "appear": 1346,
+   "death": 1420,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사",
+    "태조실록"
+   ],
+   "bio": "규슈 탄다이로 스물다섯 해를 지내며 왜구를 누르고, 정몽주의 청에 잡혀간 고려 사람 수백 명을 돌려보냈다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_gm3",
+   "name": "오우치 요시히로",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 82,
+    "war": 80,
+    "int": 68,
+    "pol": 70,
+    "cha": 70
+   },
+   "appear": 1371,
+   "death": 1399,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1399,
+   "portrait": null,
+   "sources": [
+    "고려사",
+    "정종실록"
+   ],
+   "bio": "백제의 후손이라 일컬으며 조선에 땅을 청했고, 1399년 사카이에서 막부와 싸우다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js1",
+   "name": "오우치 모리미",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 74,
+    "war": 72,
+    "int": 72,
+    "pol": 72,
+    "cha": 66
+   },
+   "appear": 1397,
+   "death": 1431,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1431,
+   "portrait": null,
+   "sources": [
+    "세종실록"
+   ],
+   "bio": "요시히로의 아우로 조선에 거듭 사신을 보내 대장경을 얻어 갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js2",
+   "name": "오우치 요시오키",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 82,
+    "war": 74,
+    "int": 72,
+    "pol": 78,
+    "cha": 70
+   },
+   "appear": 1494,
+   "death": 1529,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "중종실록"
+   ],
+   "bio": "군사를 이끌고 교토에 올라 열 해 동안 막부를 떠받쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js3",
+   "name": "오우치 요시타카",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": "jl_js2",
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 58,
+    "war": 44,
+    "int": 76,
+    "pol": 72,
+    "cha": 66
+   },
+   "appear": 1527,
+   "death": 1551,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1551,
+   "portrait": null,
+   "sources": [
+    "중종실록"
+   ],
+   "bio": "야마구치를 서쪽의 교토로 꾸몄으나 신하 스에 하루카타의 반란으로 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js4",
+   "name": "소 사다시게",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 68,
+    "war": 62,
+    "int": 66,
+    "pol": 70,
+    "cha": 68
+   },
+   "appear": 1398,
+   "death": 1418,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "태종실록",
+    "세종실록"
+   ],
+   "bio": "왜구를 눌러 조선의 믿음을 얻은 대마도주로, 이듬해 기해동정이 있었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js5",
+   "name": "소다 사에몬타로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 64,
+    "war": 72,
+    "int": 62,
+    "pol": 50,
+    "cha": 58
+   },
+   "appear": 1405,
+   "death": 1435,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "세종실록"
+   ],
+   "bio": "쓰시마 왜구의 우두머리로, 1420년 송희경에게 대마도가 조선 땅이 아니라고 따졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_js6",
+   "name": "시부카와 미쓰요리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 62,
+    "war": 54,
+    "int": 62,
+    "pol": 68,
+    "cha": 56
+   },
+   "appear": 1396,
+   "death": 1446,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "태종실록",
+    "세종실록"
+   ],
+   "bio": "이마가와 료슌의 뒤를 이은 규슈 탄다이로, 조선실록에 원도진으로 나온다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js7",
+   "name": "소킨",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 24,
+    "war": 20,
+    "int": 78,
+    "pol": 74,
+    "cha": 72
+   },
+   "appear": 1415,
+   "death": 1455,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "세종실록"
+   ],
+   "bio": "하카타의 상인으로 조선과 명을 오가며 장사하고 사신 노릇을 했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js8",
+   "name": "아시카가 요시노리",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": "jl_gm1",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 74,
+    "war": 56,
+    "int": 74,
+    "pol": 70,
+    "cha": 36
+   },
+   "appear": 1428,
+   "death": 1441,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": 1441,
+   "portrait": null,
+   "sources": [
+    "세종실록"
+   ],
+   "bio": "제비로 뽑힌 쇼군으로, 모질게 다스리다 잔치 자리에서 아카마쓰씨에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js9",
+   "name": "아시카가 요시마사",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": "jl_js8",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 34,
+    "war": 26,
+    "int": 70,
+    "pol": 44,
+    "cha": 58
+   },
+   "appear": 1449,
+   "death": 1490,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "해동제국기"
+   ],
+   "bio": "오닌의 난을 막지 못했으나 긴카쿠지를 짓고 히가시야마 문화를 꽃피웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js10",
+   "name": "호소카와 가쓰모토",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 76,
+    "war": 58,
+    "int": 82,
+    "pol": 82,
+    "cha": 64
+   },
+   "appear": 1445,
+   "death": 1473,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "해동제국기"
+   ],
+   "bio": "오닌의 난에서 동군을 이끈 간레이.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js11",
+   "name": "야마나 소젠",
+   "gender": "m",
+   "clan": "yamana",
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 66,
+    "pol": 62,
+    "cha": 58
+   },
+   "appear": 1425,
+   "death": 1473,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "해동제국기"
+   ],
+   "bio": "오닌의 난에서 서군을 이끌어 얼굴 붉은 중이라 불렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js12",
+   "name": "오타 도칸",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 84,
+    "war": 76,
+    "int": 86,
+    "pol": 74,
+    "cha": 76
+   },
+   "appear": 1452,
+   "death": 1486,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1486,
+   "portrait": null,
+   "sources": [
+    "가마쿠라 대초지"
+   ],
+   "bio": "1457년 에도성을 쌓은 무장이자 시인으로, 주군에게 의심받아 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js13",
+   "name": "호조 소운",
+   "gender": "m",
+   "clan": "gohojo",
+   "father": null,
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 86,
+    "war": 70,
+    "int": 88,
+    "pol": 86,
+    "cha": 78
+   },
+   "appear": 1476,
+   "death": 1519,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "호조 오대기"
+   ],
+   "bio": "떠돌이에 가까운 처지에서 이즈와 사가미를 빼앗아 전국 시대를 열었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js14",
+   "name": "호조 우지야스",
+   "gender": "m",
+   "clan": "gohojo",
+   "father": null,
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 90,
+    "war": 82,
+    "int": 84,
+    "pol": 92,
+    "cha": 80
+   },
+   "appear": 1535,
+   "death": 1571,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "호조 오대기"
+   ],
+   "bio": "오다와라성에서 우에스기와 다케다를 모두 막아 내고 간토를 다스렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js15",
+   "name": "호조 우지마사",
+   "gender": "m",
+   "clan": "gohojo",
+   "father": "jl_js14",
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 64,
+    "war": 60,
+    "int": 58,
+    "pol": 74,
+    "cha": 58
+   },
+   "appear": 1556,
+   "death": 1590,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1590,
+   "portrait": null,
+   "sources": [
+    "호조 오대기"
+   ],
+   "bio": "히데요시에게 맞서 오다와라성에서 버티다 져서 스스로 목숨을 끊었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js16",
+   "name": "시마즈 다카히사",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 84,
+    "war": 78,
+    "int": 72,
+    "pol": 80,
+    "cha": 78
+   },
+   "appear": 1530,
+   "death": 1571,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "시마즈가 문서"
+   ],
+   "bio": "사쓰마를 하나로 묶고 일본에서 처음으로 싸움에 조총을 썼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js17",
+   "name": "시마즈 요시히사",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": "jl_js16",
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 84,
+    "war": 66,
+    "int": 80,
+    "pol": 84,
+    "cha": 78
+   },
+   "appear": 1552,
+   "death": 1611,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "시마즈가 문서"
+   ],
+   "bio": "네 형제를 거느리고 규슈를 거의 손에 넣었다가 히데요시에게 굽혔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js18",
+   "name": "시마즈 요시히로",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": "jl_js16",
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 90,
+    "war": 94,
+    "int": 72,
+    "pol": 62,
+    "cha": 82
+   },
+   "appear": 1555,
+   "death": 1619,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "시마즈가 문서"
+   ],
+   "bio": "정유재란 때 사천성을 지켰고, 남원의 도공들을 사쓰마로 끌고 갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js19",
+   "name": "시마즈 다다쓰네",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": "jl_js18",
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 66,
+    "war": 68,
+    "int": 60,
+    "pol": 68,
+    "cha": 50
+   },
+   "appear": 1596,
+   "death": 1638,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "1609년 류큐를 쳐서 굴복시켰다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js20",
+   "name": "시마즈 나리아키라",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 70,
+    "war": 40,
+    "int": 90,
+    "pol": 92,
+    "cha": 86
+   },
+   "appear": 1829,
+   "death": 1858,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "시마즈가 문서"
+   ],
+   "bio": "사쓰마에 용광로와 조선소를 세운 번주로, 사이고 다카모리를 키웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js21",
+   "name": "모리 모토나리",
+   "gender": "m",
+   "clan": "mori",
+   "father": null,
+   "faction": "wa",
+   "home": "aki",
+   "stats": {
+    "lead": 90,
+    "war": 68,
+    "int": 96,
+    "pol": 90,
+    "cha": 80
+   },
+   "appear": 1517,
+   "death": 1571,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "아키의 작은 성주에서 일어나 꾀로 주고쿠 열 고을을 차지했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js22",
+   "name": "고바야카와 다카카게",
+   "gender": "m",
+   "clan": "mori",
+   "father": "jl_js21",
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 88,
+    "war": 74,
+    "int": 92,
+    "pol": 86,
+    "cha": 80
+   },
+   "appear": 1550,
+   "death": 1597,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "모리가 문서"
+   ],
+   "bio": "임진왜란의 6군을 맡아 벽제관에서 이여송의 군사를 막았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js23",
+   "name": "깃카와 모토하루",
+   "gender": "m",
+   "clan": "mori",
+   "father": "jl_js21",
+   "faction": "wa",
+   "home": "izumo",
+   "stats": {
+    "lead": 84,
+    "war": 88,
+    "int": 66,
+    "pol": 56,
+    "cha": 66
+   },
+   "appear": 1547,
+   "death": 1586,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "모리씨의 산인 쪽을 맡아 아마고씨를 무너뜨렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js24",
+   "name": "모리 데루모토",
+   "gender": "m",
+   "clan": "mori",
+   "father": null,
+   "faction": "wa",
+   "home": "aki",
+   "stats": {
+    "lead": 66,
+    "war": 58,
+    "int": 64,
+    "pol": 72,
+    "cha": 64
+   },
+   "appear": 1571,
+   "death": 1625,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "모리가 문서"
+   ],
+   "bio": "1589년 히로시마성을 쌓았고, 임진왜란의 7군으로 경상도에 머물렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js25",
+   "name": "모리 히데모토",
+   "gender": "m",
+   "clan": "mori",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 74,
+    "war": 72,
+    "int": 62,
+    "pol": 60,
+    "cha": 64
+   },
+   "appear": 1595,
+   "death": 1650,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "1597년 우군을 이끌고 북으로 오르다 직산에서 명군과 싸웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js26",
+   "name": "깃카와 히로이에",
+   "gender": "m",
+   "clan": "mori",
+   "father": "jl_js23",
+   "faction": "wa",
+   "home": "izumo",
+   "stats": {
+    "lead": 76,
+    "war": 72,
+    "int": 72,
+    "pol": 68,
+    "cha": 62
+   },
+   "appear": 1580,
+   "death": 1625,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "행주와 울산에서 싸웠고, 세키가하라에서는 모리군을 묶어 두어 집안을 살렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js27",
+   "name": "우키타 나오이에",
+   "gender": "m",
+   "clan": "ukita",
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 74,
+    "war": 64,
+    "int": 90,
+    "pol": 72,
+    "cha": 34
+   },
+   "appear": 1545,
+   "death": 1582,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "비젠 군기"
+   ],
+   "bio": "몰래 죽이는 꾀로 비젠을 차지하고 오카야마에 성을 두었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js28",
+   "name": "우키타 히데이에",
+   "gender": "m",
+   "clan": "ukita",
+   "father": "jl_js27",
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 74,
+    "war": 70,
+    "int": 54,
+    "pol": 54,
+    "cha": 70
+   },
+   "appear": 1585,
+   "death": 1655,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "임진왜란의 총대장으로 한양에 머물렀고, 행주산성에서 다쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js29",
+   "name": "고바야카와 히데아키",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 52,
+    "war": 54,
+    "int": 36,
+    "pol": 40,
+    "cha": 42
+   },
+   "appear": 1594,
+   "death": 1602,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "정유재란의 총대장으로 부산에 머물렀고, 세키가하라에서 동군으로 돌아섰다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js30",
+   "name": "아마고 쓰네히사",
+   "gender": "m",
+   "clan": "amago",
+   "father": null,
+   "faction": "wa",
+   "home": "izumo",
+   "stats": {
+    "lead": 86,
+    "war": 74,
+    "int": 90,
+    "pol": 74,
+    "cha": 74
+   },
+   "appear": 1478,
+   "death": 1541,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "운요 군실기"
+   ],
+   "bio": "쫓겨났던 갓산토다성을 꾀로 되찾고 산인을 휩쓸었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js31",
+   "name": "야마나카 시카노스케",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "izumo",
+   "stats": {
+    "lead": 72,
+    "war": 90,
+    "int": 60,
+    "pol": 42,
+    "cha": 82
+   },
+   "appear": 1563,
+   "death": 1578,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1578,
+   "portrait": null,
+   "sources": [
+    "운요 군실기"
+   ],
+   "bio": "무너진 아마고씨를 일으키려고 초승달에 칠난팔고를 달라고 빌었다는 무사.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js32",
+   "name": "조소카베 모토치카",
+   "gender": "m",
+   "clan": "chosokabe",
+   "father": null,
+   "faction": "wa",
+   "home": "tosa",
+   "stats": {
+    "lead": 84,
+    "war": 80,
+    "int": 78,
+    "pol": 76,
+    "cha": 76
+   },
+   "appear": 1560,
+   "death": 1599,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "도사 이야기"
+   ],
+   "bio": "시코쿠를 거의 하나로 묶었고, 임진왜란에 5군으로 바다를 건넜다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js33",
+   "name": "야마우치 요도",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tosa",
+   "stats": {
+    "lead": 60,
+    "war": 44,
+    "int": 80,
+    "pol": 76,
+    "cha": 62
+   },
+   "appear": 1848,
+   "death": 1872,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "도사의 번주로, 1867년 쇼군에게 정권을 조정에 돌려주라고 권했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js34",
+   "name": "사카모토 료마",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tosa",
+   "stats": {
+    "lead": 66,
+    "war": 76,
+    "int": 86,
+    "pol": 72,
+    "cha": 92
+   },
+   "appear": 1855,
+   "death": 1867,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1867,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "도사의 낭인으로 사쓰마와 조슈의 손을 맞잡게 했고, 교토에서 칼을 맞아 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js35",
+   "name": "무라카미 다케요시",
+   "gender": "m",
+   "clan": "murakami",
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 82,
+    "war": 78,
+    "int": 74,
+    "pol": 60,
+    "cha": 66
+   },
+   "appear": 1553,
+   "death": 1604,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "노시마에 터를 두고 세토 내해의 뱃길을 쥔 수군의 우두머리.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js36",
+   "name": "구루시마 미치후사",
+   "gender": "m",
+   "clan": "murakami",
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 52,
+    "pol": 48,
+    "cha": 54
+   },
+   "appear": 1578,
+   "death": 1597,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1597,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "구루시마의 수군을 이끌고 와 명량에서 이순신에게 죽었다. 난중일기의 마다시로 짐작된다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js37",
+   "name": "도도 다카토라",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 80,
+    "war": 76,
+    "int": 82,
+    "pol": 80,
+    "cha": 62
+   },
+   "appear": 1575,
+   "death": 1630,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "옥포에서 이순신에게 지고 칠천량에서 이긴 수군 장수로, 성을 잘 쌓았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js38",
+   "name": "가토 요시아키",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 78,
+    "war": 80,
+    "int": 60,
+    "pol": 62,
+    "cha": 60
+   },
+   "appear": 1580,
+   "death": 1631,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "안골포에서 이순신에게 졌고, 뒤에 마쓰야마성을 쌓았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js39",
+   "name": "구키 요시타카",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "owari",
+   "stats": {
+    "lead": 80,
+    "war": 74,
+    "int": 68,
+    "pol": 54,
+    "cha": 58
+   },
+   "appear": 1560,
+   "death": 1600,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1600,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "신장공기"
+   ],
+   "bio": "오다 노부나가의 쇠배를 만든 수군 장수로, 안골포에서 이순신에게 졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js40",
+   "name": "오토모 소린",
+   "gender": "m",
+   "clan": "otomo",
+   "father": null,
+   "faction": "wa",
+   "home": "toyo",
+   "stats": {
+    "lead": 74,
+    "war": 50,
+    "int": 84,
+    "pol": 80,
+    "cha": 70
+   },
+   "appear": 1550,
+   "death": 1587,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "분고 후나이에서 남만과 장사하고 세례를 받아 규슈 여섯 고을을 다스렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js41",
+   "name": "오토모 요시무네",
+   "gender": "m",
+   "clan": "otomo",
+   "father": "jl_js40",
+   "faction": "wa",
+   "home": "toyo",
+   "stats": {
+    "lead": 40,
+    "war": 40,
+    "int": 36,
+    "pol": 40,
+    "cha": 42
+   },
+   "appear": 1576,
+   "death": 1610,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "평양에서 고니시를 돕지 않고 달아났다가 땅을 빼앗겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js42",
+   "name": "구로다 요시타카",
+   "gender": "m",
+   "clan": "kuroda",
+   "father": null,
+   "faction": "wa",
+   "home": "toyo",
+   "stats": {
+    "lead": 82,
+    "war": 64,
+    "int": 96,
+    "pol": 84,
+    "cha": 76
+   },
+   "appear": 1567,
+   "death": 1604,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "구로다 가보"
+   ],
+   "bio": "간베에라 불린 히데요시의 군사로, 조선에 쌓은 왜성의 터를 잡았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js43",
+   "name": "구로다 나가마사",
+   "gender": "m",
+   "clan": "kuroda",
+   "father": "jl_js42",
+   "faction": "wa",
+   "home": "toyo",
+   "stats": {
+    "lead": 82,
+    "war": 82,
+    "int": 70,
+    "pol": 74,
+    "cha": 66
+   },
+   "appear": 1584,
+   "death": 1623,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "구로다 가보"
+   ],
+   "bio": "임진왜란의 3군을 이끌고 황해도를 짓밟았고, 뒤에 후쿠오카성을 쌓았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js44",
+   "name": "류조지 다카노부",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 82,
+    "war": 84,
+    "int": 66,
+    "pol": 58,
+    "cha": 36
+   },
+   "appear": 1548,
+   "death": 1584,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1584,
+   "portrait": null,
+   "sources": [
+    "히젠 군기"
+   ],
+   "bio": "히젠의 곰이라 불리며 다섯 고을을 차지했다가 시마즈군에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js45",
+   "name": "나베시마 나오시게",
+   "gender": "m",
+   "clan": "nabeshima",
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 84,
+    "war": 78,
+    "int": 86,
+    "pol": 84,
+    "cha": 72
+   },
+   "appear": 1558,
+   "death": 1618,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "가토 기요마사와 함경도로 갔고, 데려간 도공들이 아리타 도자기를 열었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js46",
+   "name": "마쓰라 시게노부",
+   "gender": "m",
+   "clan": "matsura",
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 72,
+    "war": 72,
+    "int": 66,
+    "pol": 70,
+    "cha": 58
+   },
+   "appear": 1568,
+   "death": 1614,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "고니시의 1군에 들어 일곱 해를 조선에서 싸운 히라도의 영주.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js47",
+   "name": "다치바나 무네시게",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 88,
+    "war": 90,
+    "int": 70,
+    "pol": 64,
+    "cha": 82
+   },
+   "appear": 1583,
+   "death": 1643,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "벽제관에서 앞장서 싸웠고, 잃은 야나가와를 되찾은 드문 영주.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js48",
+   "name": "소 요시토시",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 66,
+    "war": 64,
+    "int": 72,
+    "pol": 74,
+    "cha": 60
+   },
+   "appear": 1579,
+   "death": 1615,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "고니시의 사위로 전쟁의 앞장에 섰고, 뒤에 국서를 고쳐 가며 조선과 화친을 이었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js49",
+   "name": "야나가와 시게노부",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 44,
+    "war": 46,
+    "int": 80,
+    "pol": 76,
+    "cha": 58
+   },
+   "appear": 1575,
+   "death": 1605,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "소씨의 가신으로 전쟁 앞뒤에 조선과의 말을 이은 사람.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js50",
+   "name": "게이테쓰 겐소",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 18,
+    "war": 12,
+    "int": 84,
+    "pol": 78,
+    "cha": 62
+   },
+   "appear": 1570,
+   "death": 1611,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "대마도의 외교를 맡은 승려로, 1590년 통신사와 함께 다니며 전쟁을 귀띔했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js51",
+   "name": "아케치 미쓰히데",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 82,
+    "war": 70,
+    "int": 90,
+    "pol": 84,
+    "cha": 56
+   },
+   "appear": 1565,
+   "death": 1582,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1582,
+   "portrait": null,
+   "sources": [
+    "신장공기"
+   ],
+   "bio": "1582년 혼노지에서 주군 오다 노부나가를 치고 열하루 만에 무너졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js52",
+   "name": "시바타 가쓰이에",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 82,
+    "war": 88,
+    "int": 50,
+    "pol": 60,
+    "cha": 64
+   },
+   "appear": 1551,
+   "death": 1583,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1583,
+   "portrait": null,
+   "sources": [
+    "신장공기"
+   ],
+   "bio": "오다씨의 으뜸 장수로 호쿠리쿠를 맡았고, 시즈가타케에서 히데요시에게 졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js53",
+   "name": "마에다 도시이에",
+   "gender": "m",
+   "clan": "maeda",
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 82,
+    "war": 82,
+    "int": 68,
+    "pol": 80,
+    "cha": 82
+   },
+   "appear": 1557,
+   "death": 1599,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "신장공기"
+   ],
+   "bio": "창의 마타자라 불린 무사로 가나자와에 백만 석의 터를 닦았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js54",
+   "name": "마에다 도시쓰네",
+   "gender": "m",
+   "clan": "maeda",
+   "father": "jl_js53",
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 64,
+    "war": 58,
+    "int": 76,
+    "pol": 88,
+    "cha": 70
+   },
+   "appear": 1605,
+   "death": 1658,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "에도 막부의 의심을 피해 가며 가가의 농사와 공예를 일으켰다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js55",
+   "name": "이시다 미쓰나리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 62,
+    "war": 46,
+    "int": 88,
+    "pol": 94,
+    "cha": 44
+   },
+   "appear": 1580,
+   "death": 1600,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1600,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "임진왜란 때 한양에 와 군량과 군사를 살핀 봉행으로, 세키가하라에서 져서 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js56",
+   "name": "오타니 요시쓰구",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 76,
+    "war": 66,
+    "int": 84,
+    "pol": 82,
+    "cha": 76
+   },
+   "appear": 1583,
+   "death": 1600,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1600,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "미쓰나리와 함께 조선에 온 봉행으로, 병든 몸으로 세키가하라에서 싸우다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js57",
+   "name": "마시타 나가모리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 50,
+    "war": 42,
+    "int": 74,
+    "pol": 84,
+    "cha": 52
+   },
+   "appear": 1573,
+   "death": 1615,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1615,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "임진왜란의 세 봉행 가운데 한 사람으로 군량과 강화를 다루었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js58",
+   "name": "후쿠시마 마사노리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "owari",
+   "stats": {
+    "lead": 80,
+    "war": 88,
+    "int": 42,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 1578,
+   "death": 1624,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "임진왜란의 5군으로 충청도에 왔고, 세키가하라에서 앞장섰다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js59",
+   "name": "아사노 요시나가",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 54,
+    "pol": 62,
+    "cha": 62
+   },
+   "appear": 1590,
+   "death": 1613,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록"
+   ],
+   "bio": "1597년 겨울 울산왜성에서 물도 없이 조명 연합군의 포위를 버텼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js60",
+   "name": "다케다 신겐",
+   "gender": "m",
+   "clan": "takeda",
+   "father": null,
+   "faction": "wa",
+   "home": "shinano",
+   "stats": {
+    "lead": 98,
+    "war": 86,
+    "int": 92,
+    "pol": 92,
+    "cha": 88
+   },
+   "appear": 1536,
+   "death": 1573,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "갑양군감"
+   ],
+   "bio": "가이에서 일어나 시나노를 차지한 기마군의 주인으로, 우에스기 겐신과 다섯 번 맞섰다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js61",
+   "name": "다케다 가쓰요리",
+   "gender": "m",
+   "clan": "takeda",
+   "father": "jl_js60",
+   "faction": "wa",
+   "home": "shinano",
+   "stats": {
+    "lead": 74,
+    "war": 82,
+    "int": 54,
+    "pol": 52,
+    "cha": 56
+   },
+   "appear": 1562,
+   "death": 1582,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1582,
+   "portrait": null,
+   "sources": [
+    "갑양군감"
+   ],
+   "bio": "1575년 나가시노에서 조총 앞에 기마군을 잃고 집안을 마감했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js62",
+   "name": "사나다 노부시게",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "shinano",
+   "stats": {
+    "lead": 86,
+    "war": 92,
+    "int": 86,
+    "pol": 56,
+    "cha": 84
+   },
+   "appear": 1585,
+   "death": 1615,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1615,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "유키무라로 알려진 무사로, 오사카성에서 이에야스의 본진까지 쳐들어갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js63",
+   "name": "우에스기 겐신",
+   "gender": "m",
+   "clan": "uesugi",
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 100,
+    "war": 94,
+    "int": 78,
+    "pol": 66,
+    "cha": 88
+   },
+   "appear": 1548,
+   "death": 1578,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "우에스기 가보"
+   ],
+   "bio": "가스가야마성의 주인으로 스스로 비사문천의 화신이라 믿은 싸움의 명수.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js64",
+   "name": "우에스기 가게카쓰",
+   "gender": "m",
+   "clan": "uesugi",
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 80,
+    "war": 74,
+    "int": 64,
+    "pol": 70,
+    "cha": 66
+   },
+   "appear": 1573,
+   "death": 1623,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "우에스기 가보"
+   ],
+   "bio": "겐신의 조카이자 양자로, 1593년 웅천에 왜성을 쌓는 일을 맡았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js65",
+   "name": "나오에 가네쓰구",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 78,
+    "war": 72,
+    "int": 86,
+    "pol": 90,
+    "cha": 78
+   },
+   "appear": 1580,
+   "death": 1620,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "우에스기 가보"
+   ],
+   "bio": "우에스기씨의 살림을 맡은 가신으로, 이에야스에게 맞서는 편지를 썼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js66",
+   "name": "이마가와 요시모토",
+   "gender": "m",
+   "clan": "imagawa",
+   "father": null,
+   "faction": "wa",
+   "home": "suruga",
+   "stats": {
+    "lead": 74,
+    "war": 60,
+    "int": 78,
+    "pol": 84,
+    "cha": 72
+   },
+   "appear": 1536,
+   "death": 1560,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1560,
+   "portrait": null,
+   "sources": [
+    "신장공기"
+   ],
+   "bio": "스루가와 도토미, 미카와를 다스리다 오케하자마에서 오다 노부나가에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js67",
+   "name": "다테 마사무네",
+   "gender": "m",
+   "clan": "date",
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 88,
+    "war": 84,
+    "int": 86,
+    "pol": 84,
+    "cha": 84
+   },
+   "appear": 1584,
+   "death": 1636,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "선조실록",
+    "다테 치가기록"
+   ],
+   "bio": "독안룡이라 불린 무쓰의 영주로, 1593년 진주성 싸움에 왔고 뒤에 센다이를 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js68",
+   "name": "다테 다다무네",
+   "gender": "m",
+   "clan": "date",
+   "father": "jl_js67",
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 62,
+    "war": 56,
+    "int": 66,
+    "pol": 82,
+    "cha": 68
+   },
+   "appear": 1618,
+   "death": 1658,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "다테 치가기록"
+   ],
+   "bio": "새 논을 일구고 법을 다듬어 센다이번의 틀을 갖추었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js69",
+   "name": "도쿠가와 히데타다",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jw08",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 60,
+    "war": 48,
+    "int": 72,
+    "pol": 86,
+    "cha": 66
+   },
+   "appear": 1598,
+   "death": 1632,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "두 번째 쇼군으로, 1607년 조선의 사절을 에도에서 맞았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js70",
+   "name": "도쿠가와 이에미쓰",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_js69",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 70,
+    "war": 52,
+    "int": 74,
+    "pol": 86,
+    "cha": 62
+   },
+   "appear": 1620,
+   "death": 1651,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기",
+    "인조실록"
+   ],
+   "bio": "세 번째 쇼군으로 참근교대를 굳히고 바닷길을 좁게 닫았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js71",
+   "name": "도쿠가와 쓰나요시",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_js70",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 42,
+    "war": 26,
+    "int": 72,
+    "pol": 70,
+    "cha": 48
+   },
+   "appear": 1663,
+   "death": 1709,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기",
+    "숙종실록"
+   ],
+   "bio": "산 것을 가엾게 여기라는 영을 내린 다섯 번째 쇼군.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js72",
+   "name": "도쿠가와 요시노부",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 58,
+    "war": 46,
+    "int": 86,
+    "pol": 80,
+    "cha": 60
+   },
+   "appear": 1853,
+   "death": 1913,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "마지막 쇼군으로, 1867년 정권을 천황에게 돌려주었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js73",
+   "name": "아라이 하쿠세키",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 26,
+    "war": 26,
+    "int": 94,
+    "pol": 88,
+    "cha": 54
+   },
+   "appear": 1682,
+   "death": 1725,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "숙종실록"
+   ],
+   "bio": "1711년 통신사의 대접을 줄이고 조태억과 필담을 나눈 학자.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js74",
+   "name": "아메노모리 호슈",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 16,
+    "war": 20,
+    "int": 90,
+    "pol": 76,
+    "cha": 86
+   },
+   "appear": 1689,
+   "death": 1755,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "해유록"
+   ],
+   "bio": "조선말을 배워 대마도의 외교를 맡았고, 속이지 않고 다투지 않는 성신의 사귐을 말했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js75",
+   "name": "하야시 라잔",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 14,
+    "war": 14,
+    "int": 88,
+    "pol": 80,
+    "cha": 48
+   },
+   "appear": 1605,
+   "death": 1657,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "강항에게 배운 후지와라 세이카의 제자로 에도 막부의 유학을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js76",
+   "name": "이이 나오스케",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "owari",
+   "stats": {
+    "lead": 60,
+    "war": 58,
+    "int": 80,
+    "pol": 80,
+    "cha": 40
+   },
+   "appear": 1850,
+   "death": 1860,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1860,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "반대하는 이들을 잡아들이고 나라를 열었다가 에도성 문 앞에서 죽임을 당했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js77",
+   "name": "가쓰 가이슈",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 66,
+    "war": 54,
+    "int": 88,
+    "pol": 82,
+    "cha": 80
+   },
+   "appear": 1850,
+   "death": 1899,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "막부의 해군을 만들었고, 1868년 싸우지 않고 에도성을 넘겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js78",
+   "name": "오쿠보 도시미치",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 68,
+    "war": 46,
+    "int": 90,
+    "pol": 94,
+    "cha": 54
+   },
+   "appear": 1855,
+   "death": 1878,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1878,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "메이지 정부를 이끌며 정한론을 막았으나 강화도에 배를 보낸 정부의 중심이었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js79",
+   "name": "기도 다카요시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 60,
+    "war": 64,
+    "int": 84,
+    "pol": 84,
+    "cha": 72
+   },
+   "appear": 1855,
+   "death": 1877,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "조슈를 이끌어 막부를 무너뜨렸고, 일찍부터 조선을 치자고 말한 사람이기도 하다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js80",
+   "name": "요시다 쇼인",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 40,
+    "war": 36,
+    "int": 88,
+    "pol": 54,
+    "cha": 80
+   },
+   "appear": 1848,
+   "death": 1859,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1859,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "하기의 글방에서 메이지의 주역을 길러 냈고, 조선과 만주를 차지하자는 글도 남겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js81",
+   "name": "다카스기 신사쿠",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 82,
+    "war": 76,
+    "int": 82,
+    "pol": 60,
+    "cha": 82
+   },
+   "appear": 1858,
+   "death": 1867,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "백성도 무사도 함께 싸우는 기병대를 만들어 조슈를 막부에서 떼어 냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js82",
+   "name": "구로다 기요타카",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 72,
+    "war": 66,
+    "int": 70,
+    "pol": 72,
+    "cha": 50
+   },
+   "appear": 1864,
+   "death": 1900,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록"
+   ],
+   "bio": "1876년 군함을 이끌고 와 강화도 조약을 맺게 한 전권대신.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_js83",
+   "name": "마쓰다이라 가타모리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 70,
+    "war": 60,
+    "int": 60,
+    "pol": 62,
+    "cha": 70
+   },
+   "appear": 1853,
+   "death": 1893,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "국사대사전"
+   ],
+   "bio": "아이즈의 번주로 끝까지 막부 편에 서서 한 달을 성에서 버텼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jm1",
+   "name": "미우라 고로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 66,
+    "war": 60,
+    "int": 56,
+    "pol": 50,
+    "cha": 26
+   },
+   "appear": 1868,
+   "death": 1926,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고종실록"
+   ],
+   "bio": "1895년 일본 공사로 와서 명성황후를 시해한 을미사변을 꾸몄다.",
+   "approx_years": false
   }
  ]
 }
