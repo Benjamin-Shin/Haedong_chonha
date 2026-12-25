@@ -375,6 +375,18 @@ func _draw() -> void:
 		if force or not placed.any(func(r): return r.intersects(tr_r)):
 			placed.append(tr_r)
 			_plate(tr_r, _fmt(c["tr"]), fs * 0.78, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+	# 재해: 성 옆에 갈래를 적는다. 조짐은 누렇게, 닥친 것은 붉게, 뒤끝은 잿빛
+	for id in order:
+		if not below.has(id):
+			continue
+		var w: Dictionary = Woes.at_city(Game, id)
+		if w.is_empty() or (Game.cities[id]["f"] != Game.player and w["st"] == "omen"):
+			continue
+		var s = _city_size(id, k)
+		var text: String = Woes.label(w)
+		var wr = _plate_rect(GameData.city_pos[id] + Vector2(s * 1.6 + fs * 1.4, 0), text, fs * 0.72, font)
+		wr.position.x += maxf(0.0, GameData.city_pos[id].x + s * 1.3 - wr.position.x)
+		_plate(wr, text, fs * 0.72, Color.WHITE, font, {"omen": Color(0.62, 0.44, 0.08, 0.92), "after": Color(0.32, 0.30, 0.28, 0.9)}.get(w["st"], Color(0.66, 0.16, 0.10, 0.94)))
 
 
 func _label_rank(id: String) -> float:

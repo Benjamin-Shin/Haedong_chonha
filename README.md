@@ -19,6 +19,8 @@
 - 플레이어는 한반도 세력(고구려·백제·신라·가야) 중 하나를 고르고, 나머지 세력은 모두 AI
 - 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·부대 이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·속국·항복 권고)
 - 성주에게 성 맡기기(`docs/steward.md`): 나라를 다스릴 때 성을 하나씩 또는 한꺼번에 맡기면 계절마다 성주가 방침에 따라 내정, 훈련, 징병을 한다
+- 난이도(`docs/difficulty.md`): 싸움, 살림, 재해, 외교를 따로 맞추고 놀다가 바꾼다
+- 자연재해(`docs/woes.md`): 조짐, 닥침, 대응, 뒤끝. 둑과 저수지, 구휼 창고, 의원으로 대비한다
 - 관리 이동(`docs/travel.md`): 군사 없이 사람만 먼 우리 성으로 보낸다. 길은 게임이 찾고, 한 계절에 3칸을 간다
 - 재야의 유랑과 인재 구하기(`docs/offices.md`): 재야 인물이 계절마다 성 사이를 떠돌고, 성을 맡으면 이웃 성의 재야를 수소문하거나 왕에게 사람을 보내 달라고 청한다
 - 왕에게 출전 건의하기(`docs/offices.md`): 왕을 섬기는 벼슬아치가 칠 성을 골라 청하고, 왕이 받아들이면 곧바로 출진한다. 직접 이끌 수도 있다
@@ -55,6 +57,7 @@ godot --headless --path . --script res://tests/campaign_test.gd
 godot --headless --path . --script res://tests/train_test.gd
 # 성주에게 성 맡기기
 godot --headless --path . --script res://tests/steward_test.gd
+godot --headless --path . --script res://tests/woes_test.gd
 # 관리 이동: 길, 계절마다 3칸, 끊긴 길, 저장, 화면
 godot --headless --path . --script res://tests/travel_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
@@ -103,6 +106,8 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/ai.gd` | 컴퓨터 세력 행동 |
 | `scripts/core/travel.gd` | 관리 이동: 길 찾기와 계절마다의 걸음 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
+| `scripts/core/woes.gd` | 자연재해와 대응, 대비 시설 |
+| `scripts/core/difficulty.gd` | 난이도 네 칸 |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
 | `scripts/ui/guide.gd`, `era_guide.gd`, `corp_guide.gd` | 길잡이와 도움말의 틀, 옛 시대, 현대·미래 (`docs/guide.md`) |

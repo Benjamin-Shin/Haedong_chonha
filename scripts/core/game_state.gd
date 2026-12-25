@@ -48,6 +48,10 @@ var over_reason = ""              # "fall"(나라 멸망) | "line"(가문·혈�
 var facts: Dictionary = {}        # 세계에 남은 사실: 이름 -> 일어난 해 (생애 사건·분기점의 결과)
 var fixity = "silrok"             # 역사 고정도: silrok(실록) | yeonui(연의) | cheonha(천하)
 var battle_ui := Callable()       # 플레이어가 낀 싸움을 직접 지휘하는 화면. 끝난 Skirmish나 null(자동 처리)을 돌려준다. 비어 있으면 자동 판정
+var diff: Dictionary = {}         # 난이도 {칸: 단계} (difficulty.gd). 비어 있으면 모두 보통
+var diff_low: Dictionary = {}     # 이 판에서 가장 낮았던 단계 {칸: 번호}
+var woes: Array = []              # 다가오거나 닥친 자연재해 (woes.gd)
+var big_woe: Dictionary = {}      # 나라마다 마지막으로 큰 재해가 든 해
 var in_turn := false              # end_turn이 도는 중 (자동 처리한 싸움은 턴 끝에 보고한다)
 var skipping = false              # 인물의 일생 시작 전, 역사를 빨리 흘려보내는 중
 
@@ -89,6 +93,7 @@ func _reset() -> void:
 	trail.clear(); trail_who.clear()
 	log_lines.clear(); chron.clear(); pending_choices.clear(); reports.clear(); fired.clear()
 	stories.clear(); outcomes.clear(); phases.clear()
+	woes.clear(); big_woe.clear(); diff = {}; diff_low = {}
 	births.clear()
 	guide = {}
 	steward_keep = Steward.KEEP; steward_news.clear(); travel_news.clear()
@@ -375,7 +380,20 @@ func cmd_relief(c: Dictionary) -> String:
 	var inc = roundi(5 + best(c["id"], c["f"], 4) / 12.0 + randf() * 3)
 	c["loy"] = mini(100, c["loy"] + inc)
 	c["used"] += 1
+	Woes.soothe(self, c)
 	return "%s 민심 +%d" % [c["name"], inc]
+
+## 재해 대비 시설을 한 단계 짓는다: dike(둑과 저수지), granary(구휼 창고), clinic(의원)
+func cmd_works(c: Dictionary, k: String) -> String:
+	if not Woes.can_build(self, c, k):
+		return ""
+	purse(c)["gold"] -= Woes.work_cost(c, k)
+	if not c.has("works"):
+		c["works"] = {}
+	c["works"][k] = Woes.level(c, k) + 1
+	c["loy"] = mini(100, c["loy"] + 2)
+	c["used"] += 1
+	return "%s %s %d단계" % [c["name"], Woes.work_def(k)["name"], c["works"][k]]
 
 ## 훈련할 수 없는 까닭: [버튼에 쓸 짧은 말, 풀어 쓴 설명]. 할 수 있으면 [].
 ## 금이 들지 않으므로 성마다 한 계절에 한 번만 한다 (남은 명령을 몰아 써서 한 계절에 100까지 올리지 못하게).
@@ -1051,16 +1069,17 @@ func hero_act(id: String) -> String:
 			msg = "%s(으)로 옮겨 갔다." % to["name"]
 		"trade":
 			var earn = roundi(c["comm"] * 0.35 * _trade_mult(c) * (0.7 + randf() * 0.6) + g["s"][3] / 2.0)
+			earn = roundi(earn * Difficulty.v(self, "purse", "income"))
 			g["gold"] += earn
 			msg = "장사로 금 %d을(를) 벌었다." % earn
 		"craft":
-			var earn2 = 50 + g["s"][2] / 2 + randi_range(0, 40)
+			var earn2 = roundi((50 + g["s"][2] / 2 + randi_range(0, 40)) * Difficulty.v(self, "purse", "income"))
 			g["gold"] += earn2
 			raise_dev(c, "comm", 3)
 			raise_dev(c, "def", 3)
 			msg = "물건을 만들어 금 %d을(를) 벌었다." % earn2
 		"farm":
-			g["gold"] += 25 + randi_range(0, 15)
+			g["gold"] += roundi((25 + randi_range(0, 15)) * Difficulty.v(self, "purse", "income"))
 			raise_dev(c, "agri", 2)
 			msg = "땅을 일구었다."
 		"enlist":
@@ -1508,7 +1527,7 @@ func diplomacy(f: String, action: String) -> String:
 			set_rel(me, f, get_rel(me, f) + inc)
 			msg = "%s에 예물을 보냈다. 관계 +%d" % [fname(f), inc]
 		"ally":
-			var p = clampf((get_rel(me, f) - 30) * 1.6 + cha / 5.0, 0, 95)
+			var p = clampf((get_rel(me, f) - 30) * 1.6 + cha / 5.0 + Difficulty.v(self, "dip", "chance"), 0, 95)
 			if randf() * 100 < p:
 				ally[key(me, f)] = true
 				msg = "%s과(와) 동맹을 맺었다!" % fname(f)
@@ -1538,7 +1557,7 @@ func diplomacy(f: String, action: String) -> String:
 				return "%s은(는) 다른 나라의 속국이라 섬길 수 없다." % fname(f)
 			if total_troops(f) <= total_troops(me):
 				return "우리보다 약한 나라를 섬길 까닭이 없다."
-			var p := clampf(70 + get_rel(me, f) / 2.0, 10, 95)
+			var p := clampf(70 + get_rel(me, f) / 2.0 + Difficulty.v(self, "dip", "chance"), 10, 95)
 			if randf() * 100 < p:
 				make_vassal(me, f)
 				msg = "%s을(를) 종주국으로 섬기기로 했다. 해마다 봄에 조공을 바친다." % fname(f)
@@ -1558,7 +1577,7 @@ func diplomacy(f: String, action: String) -> String:
 			msg = "%s에 조공을 끊고 독립을 선언했다. 관계 -40" % fname(f)
 		"surrender":
 			var ratio = total_troops(me) / maxf(1.0, total_troops(f))
-			var p = clampf((ratio - 3) * 12 + get_rel(me, f) / 3.0 + cha / 10.0 - cities_of(f).size() * 6, 0, 90)
+			var p = clampf((ratio - 3) * 12 + get_rel(me, f) / 3.0 + cha / 10.0 - cities_of(f).size() * 6 + Difficulty.v(self, "dip", "chance"), 0, 90)
 			if randf() * 100 < p:
 				for c in cities_of(f):
 					c["f"] = me
@@ -1601,7 +1620,8 @@ func vassal_chance(me: String, f: String) -> float:
 	var cha: int = people[r]["s"][4] if r != "" else 50
 	var ratio: float = total_troops(me) / maxf(1.0, total_troops(f))
 	var near: bool = cities_of(me).any(func(c): return neighbors(c["id"]).any(func(o): return o["f"] == f))
-	return clampf((ratio - 1.5) * 18 + get_rel(me, f) / 2.0 + cha / 10.0 - cities_of(f).size() * 3 - (0 if near else 25), 0, 90)
+	return clampf((ratio - 1.5) * 18 + get_rel(me, f) / 2.0 + cha / 10.0 - cities_of(f).size() * 3 - (0 if near else 25)
+		+ (Difficulty.v(self, "dip", "chance") if me == player else 0.0), 0, 90)
 
 func make_vassal(v: String, l: String) -> void:
 	for x in vassals_of(v):
@@ -1673,6 +1693,7 @@ func end_turn() -> void:
 	hero_ap = HERO_AP
 	meet_ap = Bonds.MEET_AP
 	Travel.season(self)   # 봄의 죽음과 왕의 부름보다 먼저, 길 가는 관리들이 걸음을 옮긴다
+	Woes.season(self)     # 재해가 추수를 깎으므로 살림보다 먼저
 	_economy()
 	_pay_salaries()
 	_drift_relations()
@@ -1697,7 +1718,7 @@ func end_turn() -> void:
 	if (era_end == "" or (era_end == "unified" and fired.has("_era_prompt_unified"))) and year() >= int(GameData.era["end_year"]):
 		era_end = "year"
 		add_chron("%s이(가) 저물다." % GameData.era["name"], "turn")
-	if randf() < 0.12:
+	if randf() < 0.06:
 		_random_event()
 	add_log("── %s ──" % date_str(), "good")
 	Steward.sync(self)
@@ -1831,11 +1852,14 @@ const TAX_AGRI := 0.25
 const TAX_POP := 0.002
 const HARVEST_RATE := 5.0
 
+## 난이도의 살림 칸은 플레이어가 살림을 맡은 성에만 든다. 재해는 추수(blight)를 깎고, 덜어 준 세금(taxfree)과 닫은 장터(shut)는 걷지 않는다.
 func city_income(c: Dictionary) -> Dictionary:
 	var lf: float = 0.5 + c["loy"] / 200.0
-	return {"market": roundi(c["comm"] * MARKET_RATE * lf * _trade_mult(c)),
-		"tax": roundi((c["agri"] * TAX_AGRI + c["pop"] * TAX_POP) * lf),
-		"harvest": roundi(c["agri"] * HARVEST_RATE * lf), "eat": roundi(c["tr"] / UPKEEP_DIV)}
+	if c.has("store") or (c["f"] == player and commands_nation()):
+		lf *= Difficulty.v(self, "purse", "income")
+	return {"market": 0 if c.has("shut") else roundi(c["comm"] * MARKET_RATE * lf * _trade_mult(c)),
+		"tax": 0 if c.get("taxfree", false) else roundi((c["agri"] * TAX_AGRI + c["pop"] * TAX_POP) * lf),
+		"harvest": roundi(c["agri"] * HARVEST_RATE * lf * (1.0 - float(c.get("blight", 0.0)))), "eat": roundi(c["tr"] / UPKEEP_DIV)}
 
 func _economy() -> void:
 	var got_tax = 0
@@ -1856,6 +1880,7 @@ func _economy() -> void:
 		if c.has("store") and season() in [0, 2]:
 			# 군량은 이 성 병사가 한 해 먹을 몫을 남긴 나머지에서만 바친다
 			_pay_tribute(c, inc["tax"] if season() == 0 else 0, maxi(0, inc["harvest"] - inc["eat"] * 4) if season() == 2 else 0)
+		c.erase("taxfree" if season() == 0 else ("blight" if season() == 2 else ""))
 		F["food"] -= inc["eat"]
 		if c.has("store") and F["food"] < 0:
 			F["food"] = 0
@@ -2345,8 +2370,11 @@ func _mod_happens(ev: Dictionary) -> void:
 
 ## 재난과 수탈: 기근·역병·가렴주구가 한 나라의 성들을 깎는다.
 ## loyalty(민심 더하기), troops·pop·agri(곱하기), food·gold(나라 창고 곱하기). cities를 주면 그 성만, 아니면 모든 성.
+## woe {k, hurt}를 주면 자연재해로 이어져 대응을 고른다 (docs/woes.md)
 func calamity(e: Dictionary) -> void:
 	var f: String = e["faction"]
+	if cities.has(e.get("at", "")):
+		f = cities[e["at"]]["f"]   # 땅에 닥치는 일은 그 성을 쥔 나라가 겪는다 (예: 백두산 분화)
 	if not facs.has(f) or not facs[f]["alive"]:
 		return
 	for c in cities_of(f):
@@ -2360,6 +2388,8 @@ func calamity(e: Dictionary) -> void:
 		c["agri"] = int(c["agri"] * float(e.get("agri", 1.0)))
 	facs[f]["food"] = int(facs[f]["food"] * float(e.get("food", 1.0)))
 	facs[f]["gold"] = int(facs[f]["gold"] * float(e.get("gold", 1.0)))
+	if e.has("woe"):
+		Woes.from_history(self, f, e["woe"], e.get("cities", []))
 
 ## 이 사건이 지금 세계에 맞는가 (사건의 needs, 낱말은 _cond와 같다). 맞지 않으면 창도 연표도 남기지 않고 지나간다.
 ## 예: 고구려가 한반도를 쥔 세계에는 조선이 없으므로 을미사변도 3·1운동도 일어나지 않는다. 규칙은 docs/worlds.md
@@ -2622,7 +2652,7 @@ func advance_era() -> bool:
 	for n in facts:
 		if str(n).begins_with("gg_") or GameData.mods.any(func(m): return str(n).begins_with(m["id"] + "_")):
 			kept[n] = facts[n]
-	var keep = [mode, lead, hero, steward_keep]
+	var keep = [mode, lead, hero, steward_keep, diff, diff_low]
 	GameData.load_era(GameData.era["next_era"])
 	for c in custom:
 		if not GameData.clans.has(c["id"]):
@@ -2640,7 +2670,7 @@ func advance_era() -> bool:
 	plot = {}
 	plot_t = 0
 	scheme_t = -1
-	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]
+	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]; diff = keep[4]; diff_low = keep[5]
 	var fmap: Dictionary = GameData.era.get("carryover", {}).get("faction_map", {})
 	player = fmap.get(old_player, old_player)
 	_populate()
@@ -2698,6 +2728,8 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 			if facs.has(o):
 				cities[id]["f"] = o
 				cities[id]["loy"] = int(pc["loy"])
+				if pc.has("works"):
+					cities[id]["works"] = pc["works"].duplicate()
 				if pc.has("steward"):
 					cities[id]["steward"] = pc["steward"].duplicate()
 					cities[id]["steward"]["f"] = o
@@ -2841,12 +2873,15 @@ func start_invasion(ev: Dictionary) -> void:
 				gen = g["id"]
 	if lord_of(d) == a:
 		_end_vassal(d, "%s이(가) 종주국 %s의 원정을 맞다." % [fname(d), fname(a)])
-	phases.append({"id": ev["id"], "name": ev["name"], "attacker": a, "target": d, "army": int(ev["army"]),
-		"max": int(ev["army"]), "gen": gen, "waves": int(ev["waves"]), "attr": float(ev["attrition"]),
+	var army := int(ev["army"])
+	if d == player and not skipping:
+		army = roundi(army * Difficulty.v(self, "fight", "invasion") / 1000.0) * 1000
+	phases.append({"id": ev["id"], "name": ev["name"], "attacker": a, "target": d, "army": army,
+		"max": army, "gen": gen, "waves": int(ev["waves"]), "attr": float(ev["attrition"]),
 		"train": int(ev["train"]), "took": [], "took_ids": [], "withdraw": ev.get("withdraw", false), "script": sc})
 	story(sc + "_start")
-	add_chron("%s이(가) 시작되다. 원정군 %d명." % [ev["name"], int(ev["army"])], "turn")
-	add_log("%s! 원정군 %d명이 국경에 나타났다." % [ev["name"], int(ev["army"])], "bad" if d == player else "info")
+	add_chron("%s이(가) 시작되다. 원정군 %d명." % [ev["name"], army], "turn")
+	add_log("%s! 원정군 %d명이 국경에 나타났다." % [ev["name"], army], "bad" if d == player else "info")
 
 ## 원정군이 칠 수 있는 성: 공격 세력의 성과 맞닿은 대상 세력의 성.
 func _invasion_targets(a: String, d: String) -> Array:
@@ -3086,19 +3121,14 @@ func portrait(gid: String) -> String:
 	var own := Mods.pic("portraits/" + gid)     # 켠 꾸러미의 초상화가 먼저다
 	return own if own != "" else GameData.portrait_path(gid, g.get("gender", "m"))
 
+## 뜻밖의 좋은 일. 나쁜 일은 자연재해(woes.gd)가 맡는다
 func _random_event() -> void:
 	var c: Dictionary = cities.values().pick_random()
 	var r = randf()
 	var mine: bool = c["f"] == player
-	if r < 0.35:
+	if r < 0.7:
 		raise_dev(c, "agri", 20); c["loy"] = mini(100, c["loy"] + 5)
 		add_log("%s에 풍년이 들었다." % c["name"], "good" if mine else "")
-	elif r < 0.65:
-		c["pop"] = roundi(c["pop"] * 0.93); c["loy"] = maxi(0, c["loy"] - 6)
-		add_log("%s에 역병이 돌았다." % c["name"], "bad" if mine else "")
-	elif r < 0.85:
-		c["agri"] = maxi(0, c["agri"] - 25)
-		add_log("%s에 메뚜기 떼가 덮쳤다." % c["name"], "bad" if mine else "")
 	else:
 		raise_dev(c, "comm", 25)
 		add_log("%s에 먼 곳의 상인들이 모여들었다." % c["name"], "good" if mine else "")
@@ -3232,7 +3262,8 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": _kept_clans(),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide}
+		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide,
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3276,6 +3307,8 @@ func load_game() -> bool:
 	for ph in phases:
 		for k in ["army", "max", "waves", "train"]:
 			ph[k] = int(ph[k])
+	diff = data.get("diff", {}); diff_low = data.get("diff_low", {})
+	woes = data.get("woes", []); big_woe = data.get("big_woe", {})
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):
@@ -3333,6 +3366,17 @@ func _fix_ints() -> void:
 	for c in cities.values():
 		for k in ["pop", "agri", "comm", "def", "tr", "train", "loy", "used"]:
 			c[k] = int(c[k])
+		for k in ["shut", "sick_t"]:
+			if c.has(k):
+				c[k] = int(c[k])
+		for k in c.get("works", {}):
+			c["works"][k] = int(c["works"][k])
+	for w in woes:
+		for k in ["at", "spread", "left", "soft"]:
+			w[k] = int(w[k])
+	for d in [diff_low, big_woe]:
+		for k in d:
+			d[k] = int(d[k])
 	for F in facs.values():
 		F["gold"] = int(F["gold"]); F["food"] = int(F["food"])
 	for g in people.values():

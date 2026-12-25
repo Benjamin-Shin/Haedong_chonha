@@ -107,6 +107,7 @@ static func build(game, kind: String) -> Dictionary:
 
 	var facts: Array = out["facts"]
 	facts.append(["이어 온 해", "%d년" % span])
+	facts.append(["난이도 (가장 낮았던 때)", Difficulty.lowest(game)])
 	if clan:
 		facts.append(["가장 컸던 가문 위세", str(game.best_prestige)])
 	elif whole:
