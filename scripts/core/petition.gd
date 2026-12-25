@@ -46,20 +46,20 @@ static func eligible(game) -> bool:
 	return g["st"] == "act" and not Travel.on(g) and g["off"] >= 1 and game.facs.has(g["f"]) and game.facs[g["f"]]["alive"] and game.facs[g["f"]]["ruler"] != "" \
 		and not game.hero_is_ruler() and not Court.is_lord(game, g)
 
-static func limit(g: Dictionary) -> int:
-	return PER_SEASON[clampi(g["off"], 0, 4)]
+static func limit(game, g: Dictionary) -> int:
+	return maxi(PER_SEASON[clampi(g["off"], 0, 4)], 2 if Ladder.reached(game, Ladder.TWICE_AT) else 0)
 
 static func left(game) -> int:
 	if not eligible(game):
 		return 0
 	var g: Dictionary = game.people[game.hero]
-	return limit(g) - (int(g.get("pet_n", 0)) if int(g.get("pet_t", -1)) == game.t else 0)
+	return limit(game, g) - (int(g.get("pet_n", 0)) if int(g.get("pet_t", -1)) == game.t else 0)
 
 ## 건의할 수 있는 성. 도읍의 중급 관리부터는 나라의 모든 성, 그 밖에는 머무는 성만. 값이 낮은 성부터.
 static func targets(game, kind: String) -> Array:
 	var g: Dictionary = game.people[game.hero]
 	var key: String = KINDS[kind][2]
-	var wide: bool = g["off"] >= 2 and g["c"] == game.capital(g["f"])
+	var wide: bool = (g["off"] >= 2 or Ladder.reached(game, Ladder.WIDE_AT)) and g["c"] == game.capital(g["f"])
 	var out: Array = game.cities_of(g["f"]).filter(func(c): return c[key] < _top(game, c["id"], key) and (wide or c["id"] == g["c"]))
 	out.sort_custom(func(a, b): return a[key] < b[key])
 	return out

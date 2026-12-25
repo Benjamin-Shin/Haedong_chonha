@@ -133,10 +133,20 @@ static func found(h: Node, o: Dictionary, past: Dictionary = {}) -> bool:
 		city.add_item(g.city_def(x)["name"] + (" · " + e if e != "" else ""))
 	city.select(maxi(0, cs.find(o["city"])))
 	row.call("창업할 도시", city)
+	var lv := OptionButton.new()
+	for x in Difficulty.levels():
+		lv.add_item(x["name"])
+	lv.select(1)
+	row.call("난이도", lv)
+	var about: Label = h._wide_hint("")
+	var tell := func(i: int): about.text = Difficulty.data()["corp_levels"][Difficulty.levels()[i]["id"]]
+	tell.call(1)
+	lv.item_selected.connect(tell)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	v.add_child(h._text("[color=#e8b64a]%s[/color] 출신. %s 공장 %s, 돈 %s(으)로 시작합니다.\n[color=#b9aa92]나오는 기업과 총수는 모두 가상입니다. 돈의 단위는 물가를 지운 게임용 값입니다.[/color]" % [o["name"], "·".join((o["inds"] if future else [first]).map(func(x): return g.iname(x))), "둘" if future else "하나", Corp.money(cash)]))
 	v.add_child(box)
+	v.add_child(about)
 	if not await h._wait(h._dialog("%d년, 창업" % g.start_year, v, "문을 연다", "취소")):
 		Corp.use_world("", era)
 		return false
@@ -146,6 +156,9 @@ static func found(h: Node, o: Dictionary, past: Dictionary = {}) -> bool:
 		who["legacy"] = past
 	if future:
 		g = Corp.new()
+	for k in Difficulty.knobs(g):
+		Difficulty.put(g, k["id"], Difficulty.levels()[lv.selected]["id"])
+	if future:
 		g.new_future(who)
 	else:
 		g.new_game(who)
@@ -453,6 +466,9 @@ func _side_firm(f: Dictionary) -> void:
 	nb.disabled = br <= 0
 	nb.tooltip_text = "지점이 있는 도시에서 더 잘 팔리지만 계절마다 유지비가 든다.\n가동이 높을 때는 팔 물건이 없으니 공장이 먼저다. (결재 1)"
 	side.add_child(nb)
+	spots["export"] = _button("수출과 해외 지사", _on_export, Vector2(0, 40), "market")
+	spots["export"].tooltip_text = "미국, 일본, 중국, 그 밖의 네 시장이 우리 물건을 얼마나 사는지 보고 지사를 키운다"
+	side.add_child(spots["export"])
 	side.add_child(_button("광고와 사회 공헌 (%s)" % Corp.money(c.scale() * 0.5), func(): _done(c.act_ad()), Vector2(0, 40), "ad"))
 
 
@@ -489,6 +505,13 @@ func _side_city(id: String) -> void:
 		h.add_child(l)
 		h.add_child(_button("팔기", _on_sell.bind(id, i), Vector2(64, 34), "sell"))
 		side.add_child(h)
+	if not mine.is_empty():
+		if c.guarded(f, id):
+			side.add_child(host._hint("공장 둘레에 둑을 쌓았습니다. 태풍과 큰물의 피해가 절반입니다."))
+		else:
+			var gb := _button("둑과 배수로 쌓기 (%s)" % Corp.money(c.guard_cost(f, id)), func(): _done(c.act_guard(id)), Vector2(0, 40), "plant")
+			gb.tooltip_text = "이 도시의 우리 공장이 태풍과 큰물에 다치는 정도가 절반이 된다. 태풍은 항구 도시와 그 이웃에 온다. (결재 1)"
+			side.add_child(gb)
 	var lv: int = f["branch"].get(id, 0)
 	spots["build"] = _button("공장 짓기·늘리기", _on_build.bind(id), Vector2(0, 46), "plant")
 	side.add_child(spots["build"])
@@ -665,8 +688,13 @@ func _on_market() -> void:
 		if d.get("license", false):
 			tag += " · 인가 받음" if c.firm()["lic"].get(id, false) else " · 인가 필요"
 		var trend := c.demand(id) / maxf(0.01, Corp.at(d["demand"], c.now() - 1.0)) - 1.0
-		t += "\n[font_size=18][color=#e8b64a]%s[/color][/font_size]  %s (한 해 %+d%%)%s%s\n%s\n" % [d["name"], Corp.money(c.demand(id)), roundi(trend * 100), tag,
-			" · 품질 %d" % roundi(c.rel(c.firm(), id) * 100) if c.cap(c.firm(), id, false) > 0 else "", _shares(id)]
+		var to := c.outside(id)
+		var tos: Array = c.exports.filter(func(m): return to[m["id"]] > 0.0).map(func(m): return "%s %s" % [m["name"], Corp.money(to[m["id"]])])
+		t += "\n[font_size=18][color=#e8b64a]%s[/color][/font_size]  %s (한 해 %+d%%)%s%s\n" % [d["name"], Corp.money(c.size_of(id)), roundi(trend * 100), tag,
+			" · 품질 %d" % roundi(c.rel(c.firm(), id) * 100) if c.cap(c.firm(), id, false) > 0 else ""]
+		if d["dom"] < 1.0:
+			t += "[color=#b9aa92]수출: %s[/color]\n" % " · ".join(tos)
+		t += _shares(id) + "\n"
 	for d in c.inds:
 		if c.year() < int(d["from"]) and int(d["from"]) - c.year() <= 5:
 			t += "\n[color=#b9aa92]%d년에 열릴 시장: %s. %s[/color]" % [int(d["from"]), d["name"], d["desc"]]
@@ -674,6 +702,36 @@ func _on_market() -> void:
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(640, 540)
 	await host._wait(host._dialog("시장", r, "닫기"))
+
+## 네 수출 시장: 크기, 지금 부는 바람, 우리 수출, 지사
+func _on_export() -> void:
+	if busy:
+		return
+	var f := c.firm()
+	var ids: Array = c.open_inds().map(func(d): return d["id"])
+	var labels: Array = []
+	for m in c.exports:
+		var size := 0.0
+		var calm := 0.0
+		for i in ids:
+			var q: float = c.outside(i)[m["id"]]
+			size += q
+			calm += q / c.export_mod(m["id"], i)
+		var wind := size / calm - 1.0 if calm > 0.0 else 0.0
+		var lv := c.office(f, m["id"])
+		var act := "지사가 가장 크다"
+		if c.year() < int(m["from"]):
+			act = "%d년부터 지사를 낼 수 있다" % int(m["from"])
+		elif lv < Corp.REACH.size() - 1:
+			act = "지사 키우기 %s" % Corp.money(c.office_cost(f, m["id"]))
+		var ours := Corp.money(f.get("out", {}).get(m["id"], 0.0))
+		var head := "%s · 한 계절 %s · 우리 수출 %s" % [m["name"], Corp.money(size), ours]
+		if absf(wind) >= 0.01:
+			head = "%s · 한 계절 %s (지금 %+d%%) · 우리 수출 %s" % [m["name"], Corp.money(size), roundi(wind * 100), ours]
+		labels.append(head + "\n지사 %d단계 · %s · %s" % [lv, act, m["desc"]])
+	var i: int = await host._pick_list("수출과 해외 지사", "나라를 누르면 지사를 한 단계 키웁니다 (결재 1). 지사가 크면 그 나라 손님이 더 찾아오지만 계절마다 유지비가 듭니다. 가동이 이미 90%를 넘으면 공장이 먼저입니다.", labels)
+	if i >= 0:
+		_done(c.act_office(c.exports[i]["id"]))
 
 func _on_money() -> void:
 	if busy:
@@ -763,7 +821,12 @@ func _save() -> bool:
 	return ok
 
 func _option_rows() -> Array:
-	return [guide.option_row()]
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	for k in Difficulty.knobs(c):
+		grid.add_child(host._difficulty_row(k, Difficulty.level(c, k["id"]), func(l): Difficulty.put(c, k["id"], l), false))
+	return [guide.option_row(), host._section("난이도"), grid]
 
 func close() -> void:
 	map.queue_free()

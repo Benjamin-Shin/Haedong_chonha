@@ -162,7 +162,7 @@ static func act_crisis(c: Corp, id: String) -> Dictionary:
 
 static func growth(c: Corp, id: String) -> float:
 	var v: float = GROW[id] - SLOW_BY * SLOW[id].filter(func(x): return done(c, x)).size()
-	return v * (1.0 if c.year() < 2050 else 0.5)
+	return v * (1.0 if c.year() < 2050 else 0.5) * Difficulty.v(c, "crisis", "harm")
 
 static func _crises(c: Corp) -> void:
 	var cr: Dictionary = c.fut["crisis"]
@@ -172,7 +172,7 @@ static func _crises(c: Corp) -> void:
 			add_fame(c, -1)
 	for f in c.alive_firms():
 		f["labor"] = clampf(f["labor"] - maxf(0, cr["pop"] - PAIN) / 20.0 - maxf(0, cr["ai"] - PAIN) / 10.0, 0, 100)
-	if c.rng.randf() < maxf(0, cr["climate"] - PAIN) / 140.0:
+	if c.rng.randf() < maxf(0, cr["climate"] - PAIN) / 140.0 * Difficulty.v(c, "crisis", "rate"):
 		effect(c, "flood", 0.12)
 	if c.year() == 2050:
 		var avg: float = (cr["pop"] + cr["ai"] + cr["climate"]) / 3.0
@@ -570,7 +570,7 @@ static func effect(c: Corp, k: String, v: Variant) -> void:
 	match k:
 		"crisis":
 			for id in v:
-				c.fut["crisis"][id] = clampf(c.fut["crisis"][id] + v[id], 0, 100)
+				c.fut["crisis"][id] = clampf(c.fut["crisis"][id] + v[id] * (Difficulty.v(c, "crisis", "harm") if v[id] > 0 else 1.0), 0, 100)
 		"fame":
 			add_fame(c, v)
 		"mood":
@@ -585,13 +585,8 @@ static func effect(c: Corp, k: String, v: Variant) -> void:
 			if ports.is_empty():
 				return
 			var city: String = c._pick(ports)
-			var hurt := false
-			for f in c.alive_firms():
-				for p in f["plants"]:
-					if p["city"] == city:
-						p["cap"] *= 1.0 - v
-						hurt = hurt or f["id"] == c.me
-			c._log("큰물이 %s을(를) 덮쳤다.%s" % [c.city_def(city)["name"], " 우리 공장도 %d%% 부서졌다." % roundi(v * 100) if hurt else ""], "bad" if hurt else "")
+			c._log("큰물이 %s을(를) 덮쳤다." % c.city_def(city)["name"])
+			c.storm([city], v, "큰물")
 
 
 # ───────────── 결산 ─────────────
