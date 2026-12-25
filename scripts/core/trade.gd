@@ -2,8 +2,9 @@ class_name Trade
 extends RefCounted
 ## 교역로와 상단. 교역 조약(Pacts "trade")을 맺은 나라와 성에서 성으로 길을 열어 두면 해마다 봄에 저절로 벌어 온다.
 ## 설명은 docs/trade.md, 값과 물건은 data/world/trade.json.
-## Game.trade = {routes: [{from, to, f: 상대 나라, want: 받아 올 것, grain: 군량도 싣는가, lost: 올해 끊긴 계절, cut: 다시 이어지는 계절, why, made}],
-##   off: {나라: true} 플레이어가 길을 모두 닫은 나라, arms: 말과 쇠를 들여온 길의 수, last: 지난봄의 결과}
+## 지도에 성이 없는 먼 나라(trade.json의 fars)와는 약속 없이 배나 대상을 보낸다. 그 길은 far에 먼 나라의 id가 있고 f와 to는 비어 있다.
+## Game.trade = {routes: [{from, to, f: 상대 나라, far: 먼 나라, want: 받아 올 것, grain: 군량도 싣는가, lost: 올해 끊긴 계절, cut: 다시 이어지는 계절, why, made}],
+##   off: {나라: true} 플레이어가 길을 모두 닫은 나라, met: {먼 나라: true} 알린 먼 나라, arms: 말과 쇠를 들여온 길의 수, last: 지난봄의 결과}
 
 const FILE := "res://data/world/trade.json"
 const OPEN_COST := 200       # 교역로 하나를 여는 금
@@ -17,6 +18,10 @@ const GRAIN_PRICE := 8.0     # 금 1을 받는 군량. 흉년인 나라에서는
 const LORD_SHARE := 0.25     # 성주의 성에서 떠난 길은 이만큼이 성 창고로 간다
 const GUARD := 5000          # 떠나는 항구에 병사가 이만큼 있으면 해적이 노리지 않는다
 const PIRATE := 0.02
+const FAR_COST := 500        # 먼 나라로 가는 길을 여는 금
+const FAR_GAIN := 1.3        # 먼 길의 벌이
+const FAR_CAP := 0.05        # 먼 길 하나가 올려 주는 상한 (둘까지)
+const FAR_STORM := 2.5       # 먼 바닷길이 풍랑을 만날 몫의 배수
 const STORM := 0.06          # 가을마다 바닷길 하나가 풍랑을 만날 몫
 
 static var _d: Dictionary = {}
@@ -29,7 +34,7 @@ static func data() -> Dictionary:
 
 
 static func fresh() -> Dictionary:
-	return {"routes": [], "off": {}, "arms": 0, "last": {}}
+	return {"routes": [], "off": {}, "met": {}, "arms": 0, "last": {}}
 
 
 static func want_def(k: String) -> Dictionary:
@@ -58,6 +63,90 @@ static func cargo(game, from: String, to: String) -> Array:
 	var ours := goods(game, from)
 	var out: Array = ours.filter(func(g): return not g in theirs)
 	return (out if not out.is_empty() else ours).slice(0, 2)
+
+
+# ───────────── 먼 나라 ─────────────
+static func far_def(id: String) -> Dictionary:
+	for f in data()["fars"]:
+		if f["id"] == id:
+			return f
+	return {}
+
+
+## 이 해에 오갈 수 있는 먼 나라들
+static func fars(game) -> Array:
+	return data()["fars"].filter(func(f): return game.year() >= f["from"] and game.year() <= f["to"])
+
+
+## 이 성이 먼 나라의 배나 대상이 들르는 곳인가: 교역로 자리가 있는 성 가운데 바닷길은 항구, 뭍길은 초원과 이어지는 북쪽(lat)의 국경 성
+static func gate(game, c: Dictionary, far: Dictionary) -> bool:
+	if seats(game, c) == 0:
+		return false
+	return Woes.coastal(c["id"]) if far["way"] == "sea" else GameData.city_def(c["id"])["lat"] >= far["lat"] and game.neighbors(c["id"]).any(func(o): return o["f"] != c["f"])
+
+
+static func far_routes(game) -> Array:
+	return game.trade["routes"].filter(func(r): return r.get("far", "") != "")
+
+
+static func far_ports(game, far: Dictionary) -> Array:
+	var out: Array = game.cities_of(game.player).filter(func(c): return gate(game, c, far) and seats(game, c) > used(game, c["id"]))
+	out.sort_custom(func(a, b): return a["comm"] > b["comm"])
+	return out
+
+
+## 먼 나라로 길을 열 수 없는 까닭. 열 수 있으면 ""
+static func far_block(game, far: Dictionary) -> String:
+	if far_routes(game).any(func(r): return r["far"] == far["id"]):
+		return "먼 나라와는 길을 하나만 엽니다."
+	if far_ports(game, far).is_empty():
+		return ("먼 나라의 배가 들를 항구가 없습니다. 바닷가 성의 상업 %d마다 한 자리가 생깁니다." if far["way"] == "sea" else "먼 나라의 대상이 들를 성이 없습니다. 북쪽 국경에 있는 성의 상업 %d마다 한 자리가 생깁니다.") % SEAT
+	return ""
+
+
+static func open_far(game, from: String, id: String, want: String) -> Dictionary:
+	var far := far_def(id)
+	if far_block(game, far) != "" or game.facs[game.player]["gold"] < FAR_COST:
+		return {}
+	game.facs[game.player]["gold"] -= FAR_COST
+	var r := {"from": from, "to": "", "f": "", "far": id, "want": want, "grain": false, "lost": 0, "cut": 0, "why": "", "made": 0, "since": game.t}
+	game.trade["routes"].append(r)
+	game.add_log("%s에서 먼 나라 %s(으)로 가는 교역로가 열렸다." % [game.cities[from]["name"], far["name"]], "good")
+	return r
+
+
+## 길이 닿는 나라의 이름
+static func partner_name(game, r: Dictionary) -> String:
+	return far_def(r["far"])["name"] if r.get("far", "") != "" else game.fname(r["f"])
+
+
+## 이 길이 보내는 물건: 먼 나라가 찾던 것부터
+static func sends(game, r: Dictionary) -> Array:
+	if r.get("far", "") == "":
+		return cargo(game, r["from"], r["to"])
+	var far := far_def(r["far"])
+	var ours := goods(game, r["from"]).filter(func(g): return not g in far["brings"])
+	var out: Array = ours.filter(func(g): return g in far["takes"])
+	return (out + ours.filter(func(g): return not g in out)).slice(0, 2)
+
+
+## 새로 오갈 수 있게 된 먼 나라를 알리고, 왕이 다스리는 나라에서는 넉넉할 때 해마다 봄에 길을 하나 연다.
+static func _meet(game) -> void:
+	for far in fars(game):
+		if game.trade["met"].has(far["id"]):
+			continue
+		var at: Array = game.cities_of(game.player).filter(func(c): return gate(game, c, far))
+		if at.is_empty():
+			continue
+		at.sort_custom(func(a, b): return a["comm"] > b["comm"])
+		game.trade["met"][far["id"]] = true
+		game.add_log("먼 나라 %s의 상인이 %s에 왔다. 이제 교역로를 열 수 있다." % [far["name"], at[0]["name"]], "good")
+	if game.commands_nation() or game.season() != 0 or game.facs[game.player]["gold"] < FAR_COST * 4 or far_routes(game).size() >= 2:
+		return
+	for far in fars(game):
+		if far_block(game, far) == "":
+			open_far(game, far_ports(game, far)[0]["id"], far["id"], far["best"])
+			return
 
 
 static func hub(game, cid: String) -> bool:
@@ -178,6 +267,9 @@ static func yearly(game, f: String) -> int:
 
 ## 한 해를 온전히 다닌 길의 벌이를 금으로 친 값. 다 합친 상한은 worths가 맞춘다.
 static func _raw(game, r: Dictionary) -> float:
+	if r.get("far", "") != "":
+		var u := (300.0 + 200.0 * clampf(game.cities[r["from"]]["comm"] / 800.0, 0.0, 1.0)) * FAR_GAIN * (1.1 if hub(game, r["from"]) else 1.0)
+		return u * (1.0 + Tech.k(game, game.player, "trade")) * Difficulty.v(game, "purse", "income")
 	var both: float = game.cities[r["from"]]["comm"] + game.cities[r["to"]]["comm"]
 	var v := 300.0 + 200.0 * clampf(both / 1200.0, 0.0, 1.0)
 	if hub(game, r["from"]) or hub(game, r["to"]):
@@ -190,22 +282,27 @@ static func _raw(game, r: Dictionary) -> float:
 	return v * (1.0 + Tech.k(game, game.player, "trade")) * Difficulty.v(game, "purse", "income")
 
 
-## 길마다 한 해의 벌이(금으로 친 값). 다 합쳐 나라 수입의 4분의 1을 넘지 않게 고루 줄인다.
+## 다 합친 벌이의 상한: 나라 수입의 4분의 1. 먼 길이 있으면 하나에 5%씩 둘까지 는다.
+static func cap(game) -> float:
+	return yearly(game, game.player) * (CAP + FAR_CAP * mini(2, far_routes(game).size()))
+
+
+## 길마다 한 해의 벌이(금으로 친 값). 다 합쳐 상한을 넘지 않게 고루 줄인다.
 static func worths(game) -> Array:
 	var rs: Array = game.trade["routes"]
 	var raw: Array = rs.map(func(r): return _raw(game, r))
 	var sum: float = raw.reduce(func(s, v): return s + v, 0.0)
-	var k := minf(1.0, yearly(game, game.player) * CAP / maxf(1.0, sum))
+	var k := minf(1.0, cap(game) / maxf(1.0, sum))
 	return raw.map(func(v): return v * k)
 
 
 ## 이미 상한에 닿아 길을 더 열어도 벌이가 늘지 않는가
 static func full(game) -> bool:
-	return game.trade["routes"].reduce(func(s, r): return s + _raw(game, r), 0.0) >= yearly(game, game.player) * CAP and not game.trade["routes"].is_empty()
+	return game.trade["routes"].reduce(func(s, r): return s + _raw(game, r), 0.0) >= cap(game) and not game.trade["routes"].is_empty()
 
 
 static func best_at(r: Dictionary) -> bool:
-	return land(r["to"])["best"] == r["want"]
+	return (far_def(r["far"]) if r.get("far", "") != "" else land(r["to"]))["best"] == r["want"]
 
 
 ## 이 길이 올봄에 가져올 것: {gold, food, dev, loy, arms}. share는 한 해 가운데 이어진 몫.
@@ -245,6 +342,7 @@ static func season(game) -> void:
 	if game.season() == 0:
 		_spring(game)
 	_auto(game)
+	_meet(game)
 	_trouble(game)
 
 
@@ -253,7 +351,12 @@ static func _check(game) -> void:
 	for r in game.trade["routes"].duplicate():
 		var from: Dictionary = game.cities[r["from"]]
 		var why := ""
-		if not game.facs[r["f"]]["alive"] or not Pacts.has(game, game.player, r["f"], "trade"):
+		if r.get("far", "") != "":
+			if from["f"] != game.player:
+				why = "떠나는 성을 잃어"
+			elif game.year() > int(far_def(r["far"])["to"]):
+				why = "먼 나라의 상인이 더 오지 않아"
+		elif not game.facs[r["f"]]["alive"] or not Pacts.has(game, game.player, r["f"], "trade"):
 			why = "교역 약속이 없어져"
 		elif from["f"] != game.player:
 			why = "떠나는 성을 잃어"
@@ -265,7 +368,7 @@ static func _check(game) -> void:
 				r["to"] = to
 		if why != "":
 			game.trade["routes"].erase(r)
-			game.add_log("%s %s에서 %s(으)로 가던 교역로가 끊겼다." % [why, from["name"], game.fname(r["f"])], "bad")
+			game.add_log("%s %s에서 %s(으)로 가던 교역로가 끊겼다." % [why, from["name"], partner_name(game, r)], "bad")
 
 
 ## 약속은 있는데 길이 없으면 하나를 저절로 연다 (플레이어가 닫은 나라는 빼고).
@@ -293,17 +396,18 @@ static func _trouble(game) -> void:
 		r["why"] = ""
 		var n := 0
 		var name: String = game.cities[r["from"]]["name"]
-		for id in [r["from"], r["to"]]:
+		var away: bool = r.get("far", "") != ""
+		for id in [r["from"]] if away else [r["from"], r["to"]]:
 			var w: Dictionary = Woes.at_city(game, id)
 			if game.cities[id].has("shut") or (not w.is_empty() and w["st"] == "on"):
 				n = 2
 				r["why"] = "재해"
-		if n == 0 and game.phases.any(func(ph): return ph["target"] in [game.player, r["f"]]):
+		if n == 0 and game.phases.any(func(ph): return ph["target"] == game.player or (not away and ph["target"] == r["f"])):
 			n = 1
 			r["why"] = "전쟁"
-		if n == 0 and by_sea(r["from"], r["to"]):
-			if game.season() == 2 and randf() < STORM * Tech.mul(game, game.player, "storm"):
-				n = 1
+		if n == 0 and (far_def(r["far"])["way"] == "sea" if away else by_sea(r["from"], r["to"])):
+			if game.season() == 2 and randf() < STORM * (FAR_STORM if away else 1.0) * Tech.mul(game, game.player, "storm"):
+				n = 2 if away else 1
 				r["why"] = "풍랑"
 			elif randf() < pirates(game, r):
 				n = 2
@@ -312,7 +416,7 @@ static func _trouble(game) -> void:
 			r["cut"] = game.t + n
 			r["lost"] = mini(4, int(r["lost"]) + 1)
 			game.add_log({"재해": "재해로 %s에서 %s(으)로 가는 교역로가 막혔다.", "전쟁": "전쟁으로 %s에서 %s(으)로 가는 교역로가 막혔다.",
-				"풍랑": "%s에서 %s(으)로 가던 배가 풍랑을 만났다.", "해적": "%s에서 %s(으)로 가던 배가 해적에게 털렸다."}[r["why"]] % [name, game.fname(r["f"])], "bad")
+				"풍랑": "%s에서 %s(으)로 가던 배가 풍랑을 만났다.", "해적": "%s에서 %s(으)로 가던 배가 해적에게 털렸다."}[r["why"]] % [name, partner_name(game, r)], "bad")
 
 
 ## 이번 계절에 해적을 만날 몫. 떠나는 항구에 병사가 넉넉하면 노리지 않는다.
@@ -336,7 +440,8 @@ static func _spring(game) -> void:
 		var share: float = minf(4.0 - int(r["lost"]), game.t - int(r["since"])) / 4.0
 		var y := yield_of(r, vs[i], share)
 		var from: Dictionary = game.cities[r["from"]]
-		if r.get("grain", false) and share > 0:
+		var away: bool = r.get("far", "") != ""
+		if r.get("grain", false) and share > 0 and not away:
 			var n := mini(roundi(GRAIN * share), maxi(0, F["food"] - spare(game)))
 			var hungry: bool = Pacts.suffering(game, r["f"])
 			F["food"] -= n
@@ -349,7 +454,8 @@ static func _spring(game) -> void:
 			if to_lord > 0:
 				from["store"][k] += to_lord
 			F[k] += y[k] - to_lord
-		game.facs[r["f"]]["gold"] += roundi(vs[i] * share / 2.0)
+		if not away:
+			game.facs[r["f"]]["gold"] += roundi(vs[i] * share / 2.0)
 		if y["dev"] > 0:
 			for id in {r["from"]: 1, game.capital(game.player): 1}:
 				game.raise_dev(game.cities[id], "agri", y["dev"])
@@ -382,8 +488,8 @@ static func spare(game) -> int:
 static func joined(game, cid: String) -> Array:
 	var out: Array = []
 	for r in game.trade["routes"]:
-		if int(r["cut"]) > game.t:
-			continue
+		if int(r["cut"]) > game.t or r.get("far", "") != "":
+			continue      # 먼 길은 돌림병이 배에서 끝난다
 		if r["from"] == cid: out.append(game.cities[r["to"]])
 		elif r["to"] == cid: out.append(game.cities[r["from"]])
 	return out
@@ -391,7 +497,13 @@ static func joined(game, cid: String) -> Array:
 
 ## 시대를 넘길 때: 이어진 나라와의 길만 잇는다. 성이 바뀌었으면 저절로 여는 길에 맡긴다.
 static func carry(game, old: Dictionary, now_id: Callable) -> void:
+	game.trade["met"] = old.get("met", {}).duplicate()
 	for r in old.get("routes", []):
+		if r.get("far", "") != "":
+			var far := far_def(r["far"])
+			if not far.is_empty() and game.year() <= int(far["to"]) and game.cities.has(r["from"]) and game.cities[r["from"]]["f"] == game.player:
+				game.trade["routes"].append(r.merged({"cut": 0, "lost": 0, "since": game.t - 4}, true))
+			continue
 		var f: String = now_id.call(r["f"])
 		if f == "" or f == game.player or not game.cities.has(r["from"]) or not game.cities.has(r["to"]):
 			continue
@@ -407,9 +519,10 @@ const CARGO := [
 	{"id": "rare", "name": "귀한 물건", "gain": 1.6, "risk": 1.8, "min": 200},
 ]
 const STAKES := [100, 200, 400, 600]
+const FAR := "far:"   # 상단의 갈 곳 가운데 먼 나라의 앞머리
 
 
-## 갈 수 있는 곳 여덟까지: 이웃 성과, 바닷가라면 배로 닿는 항구. 싸우는 나라로는 못 간다.
+## 갈 수 있는 곳 여덟까지: 이웃 성과, 바닷가라면 배로 닿는 항구. 싸우는 나라로는 못 간다. 머무는 성에 먼 나라의 배가 들르면 그 나라도 ("far:id")
 static func trips(game) -> Array:
 	var g: Dictionary = game.pv(game.people[game.hero])
 	var from: String = g["c"]
@@ -423,7 +536,7 @@ static func trips(game) -> Array:
 			continue
 		out.append(id)
 	out.sort_custom(func(a, b): return _pull(game, from, a) > _pull(game, from, b))
-	return out.slice(0, 8)
+	return out.slice(0, 8) + fars(game).filter(func(x): return gate(game, game.cities[from], x)).map(func(x): return FAR + x["id"])
 
 
 static func _pull(game, from: String, to: String) -> float:
@@ -434,6 +547,12 @@ static func _pull(game, from: String, to: String) -> float:
 static func trip(game, to: String, kind: Dictionary) -> Dictionary:
 	var g: Dictionary = game.pv(game.people[game.hero])
 	var from: String = g["c"]
+	if to.begins_with(FAR):
+		var land_far := far_def(to.trim_prefix(FAR))
+		var k: float = (0.55 + g["s"][3] / 1000.0 + (0.05 if hub(game, from) else 0.0)) * kind["gain"]
+		var p: float = (0.20 + (0.04 if game.season() == 2 and land_far["way"] == "sea" else 0.0)) * kind["risk"]
+		var what := sends(game, {"from": from, "far": land_far["id"]})
+		return {"gain": k * Difficulty.v(game, "purse", "income"), "risk": minf(0.45, p), "name": what[0] if kind["id"] == "goods" and not what.is_empty() else kind["name"]}
 	var far := _far(from, to)
 	var f: String = game.cities[to]["f"]
 	var home: String = game.cities[from]["f"]
@@ -459,12 +578,13 @@ static func go(game, to: String, kind: Dictionary, stake: int) -> String:
 		return "이번 계절에는 떠날 수 없다."
 	game.hero_ap -= 1
 	var p := trip(game, to, kind)
-	var there: Dictionary = game.cities[to]
+	var away := far_def(to.trim_prefix(FAR)) if to.begins_with(FAR) else {}
+	var there: Dictionary = game.cities[to] if away.is_empty() else away
 	var msg := ""
 	if randf() < p["risk"]:
 		var lost := roundi(stake * randf_range(0.4, 1.0))
 		g["gold"] -= lost
-		var how: String = "풍랑을 만나" if by_sea(g["c"], to) else "도적을 만나"
+		var how: String = "풍랑을 만나" if (by_sea(g["c"], to) if away.is_empty() else away["way"] == "sea") else "도적을 만나"
 		msg = "%s(으)로 가던 길에 %s 금 %d을(를) 잃었다." % [there["name"], how, lost]
 	else:
 		var won := roundi(stake * p["gain"] * randf_range(0.6, 1.4))
@@ -473,7 +593,8 @@ static func go(game, to: String, kind: Dictionary, stake: int) -> String:
 		if stake >= 400:
 			g["infl"] = mini(100, g["infl"] + 1)
 		game.raise_dev(game.cities[g["c"]], "comm", 2)
-		game.raise_dev(there, "comm", 2)
+		if away.is_empty():
+			game.raise_dev(there, "comm", 2)
 		msg = "%s에 %s을(를) 팔아 금 %d을(를) 남겼다." % [there["name"], p["name"], won]
 	game.add_log(msg, "info")
 	game.changed.emit()
