@@ -13,7 +13,7 @@
 | P0 | `emblems/china_qi.webp`, `_sui`, `_tang`, `_song`, `_ming`, `_qing` (선택) | 512×512 | 투명 |
 | P0 | `icons/sheet_stats.webp` | 1024×1024, 3×3: 금 군량 병력 / 인구 농업 상업 / 성벽 민심 훈련 | 투명 |
 | P0 | `icons/sheet_commands.webp` | 1024×1024, 3×3: 구휼 징병 출진 / 이동 등용 외교 / 연표 저장 턴종료 | 투명 |
-| P1 | `icons/sheet_menu.webp`, `_meet`, `_hero`, `_life`, `_war`, `_corp` | 1024×1024, 3×3. 칸의 순서는 `Art.SHEETS` | 투명 |
+| P1 | `icons/sheet_menu.webp`, `_meet`, `_hero`, `_life`, `_war`, `_corp`, `_house` | 1024×1024, 3×3. 칸의 순서는 `Art.SHEETS` | 투명 |
 | P1 | `scenery/<id>.webp` | 폭 320쯤, 그림에 맞춰 자름. 산줄기 9장, 명산 18장, 명소 36장 (목록은 `data/world/landmarks.json`) | 투명 |
 | P1 | `troops/<id>.webp` | 긴 변 256. 전장의 부대 28장 (목록은 `data/troops.json`의 units), 배 3장, 숲 3장, 집 2장. 부대는 오른쪽을 보고, 깃발은 그리지 않는다 | 투명 |
 | P1 | `troops/ship_*.webp`, `islet`, `reef`, `wreck`, `wreck_steel` | 긴 변 256. 해전의 배 23장(목록은 `data/ships.json`의 `art`), 섬, 암초, 부서진 배 2장. 배는 오른쪽을 본다 | 투명 |
