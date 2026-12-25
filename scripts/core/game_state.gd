@@ -1287,15 +1287,18 @@ func hero_act(id: String) -> String:
 				msg = "정무를 도왔다."
 			msg += " 공적 %d" % g["merit"] + tail
 		"remonstrate":
-			if randf() < 0.75:
+			if randf() < 0.75 or Ladder.reached(self, Ladder.TRUST_AT):
 				g["loy"] = mini(100, g["loy"] + 5)
 				g["fame"] += 5
 				_gain(g, 3, 0)
 				msg = "왕이 간언을 받아들였다. 충신이라는 이름을 얻었다."
 			else:
 				g["infl"] = maxi(0, g["infl"] - 10)
-				g["off"] = maxi(1, g["off"] - 1)
-				msg = "왕의 노여움을 사서 %s(으)로 밀려났다." % Offices.court_post(g["f"], Offices.track(g), g["off"], year())
+				if Ladder.on(self):
+					Ladder.demote(self)
+				else:
+					g["off"] = maxi(1, g["off"] - 1)
+				msg = "왕의 노여움을 사서 %s(으)로 밀려났다." % Offices.own_post(self, g)
 		"faction":
 			g["gold"] -= 150
 			g["infl"] = mini(100, g["infl"] + 6 + g["s"][4] / 20)
@@ -1958,7 +1961,7 @@ func end_turn() -> void:
 		changed.emit()
 		return
 	t += 1
-	hero_ap = HERO_AP
+	hero_ap = HERO_AP + Ladder.hands(self)
 	meet_ap = Bonds.MEET_AP
 	Travel.season(self)   # 봄의 죽음과 왕의 부름보다 먼저, 길 가는 관리들이 걸음을 옮긴다
 	Woes.season(self)     # 재해가 추수를 깎으므로 살림보다 먼저
@@ -2006,7 +2009,7 @@ func end_turn() -> void:
 func salary(g: Dictionary) -> int:
 	if g.get("st", "") != "act" or not g.has("cls") or not facs.has(g["f"]) or facs[g["f"]]["ruler"] == g["id"]:
 		return 0
-	var pay: int = SALARY[clampi(int(g["off"]), 0, SALARY.size() - 1)]
+	var pay: int = SALARY[clampi(int(g["off"]), 0, SALARY.size() - 1)] + Ladder.pay(self, g)
 	if cities.has(g["c"]) and governor(g["c"]) == g["id"]:
 		pay += GOVERNOR_PAY + (Court.HON_PAY * mini(5, g.get("hon", 0)) if g["off"] <= 2 else 0)
 	return pay
