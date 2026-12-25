@@ -5,10 +5,43 @@
   "lat0": 46.6,
   "sx": 39.5,
   "sy": 50,
-  "width": 1030,
+  "width": 1085,
   "height": 785,
   "margin": 160
  },
+ "lands": [
+  {
+   "name": "연해주 북쪽",
+   "_doc": "바다 건너 삿포로가 더 가깝지만 러시아 땅이다",
+   "city": "vladivostok",
+   "area": [
+    [
+     134,
+     44.5
+    ],
+    [
+     138,
+     43
+    ],
+    [
+     139,
+     45
+    ],
+    [
+     141.5,
+     47.5
+    ],
+    [
+     141.5,
+     55
+    ],
+    [
+     134,
+     55
+    ]
+   ]
+  }
+ ],
  "cities": [
   {
    "id": "hanseong",
@@ -1051,11 +1084,11 @@
    "owner": "wa",
    "lon": 130.4,
    "lat": 33.6,
-   "pop": 150000,
-   "agri": 440,
-   "comm": 500,
+   "pop": 140000,
+   "agri": 430,
+   "comm": 480,
    "def": 500,
-   "troops": 15000,
+   "troops": 12000,
    "region": "japan"
   },
   {
@@ -1068,10 +1101,64 @@
    "lat": 32.75,
    "pop": 100000,
    "agri": 300,
-   "comm": 520,
+   "comm": 500,
    "def": 500,
    "troops": 8000,
    "region": "japan"
+  },
+  {
+   "id": "hi",
+   "look": "japan_modern",
+   "name": "구마모토",
+   "owner": "wa",
+   "lon": 130.71,
+   "lat": 32.81,
+   "pop": 110000,
+   "agri": 430,
+   "comm": 340,
+   "def": 500,
+   "troops": 9000,
+   "region": "japan",
+   "site": "구마모토시 구마모토성",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "satsuma",
+   "field": "town",
+   "look": "japan_modern",
+   "name": "가고시마",
+   "owner": "wa",
+   "lon": 130.56,
+   "lat": 31.6,
+   "pop": 90000,
+   "agri": 320,
+   "comm": 320,
+   "def": 400,
+   "troops": 6000,
+   "region": "japan"
+  },
+  {
+   "id": "nagato",
+   "field": "fort",
+   "look": "japan_modern",
+   "name": "시모노세키",
+   "owner": "wa",
+   "lon": 130.94,
+   "lat": 33.96,
+   "pop": 80000,
+   "agri": 280,
+   "comm": 460,
+   "def": 500,
+   "troops": 6000,
+   "region": "japan",
+   "site": "시모노세키시 해협 포대",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
   },
   {
    "id": "izumo",
@@ -1081,10 +1168,10 @@
    "lon": 133.05,
    "lat": 35.47,
    "pop": 60000,
-   "agri": 360,
+   "agri": 350,
    "comm": 260,
    "def": 300,
-   "troops": 5000,
+   "troops": 4000,
    "region": "japan"
   },
   {
@@ -1096,10 +1183,24 @@
    "lon": 132.46,
    "lat": 34.39,
    "pop": 120000,
-   "agri": 420,
+   "agri": 400,
    "comm": 420,
    "def": 600,
-   "troops": 15000,
+   "troops": 13000,
+   "region": "japan"
+  },
+  {
+   "id": "iyo",
+   "look": "japan_modern",
+   "name": "마쓰야마",
+   "owner": "wa",
+   "lon": 132.77,
+   "lat": 33.84,
+   "pop": 70000,
+   "agri": 330,
+   "comm": 300,
+   "def": 350,
+   "troops": 5000,
    "region": "japan"
   },
   {
@@ -1110,11 +1211,70 @@
    "owner": "wa",
    "lon": 135.5,
    "lat": 34.69,
-   "pop": 500000,
-   "agri": 560,
-   "comm": 900,
-   "def": 600,
-   "troops": 20000,
+   "pop": 480000,
+   "agri": 520,
+   "comm": 860,
+   "def": 560,
+   "troops": 14000,
+   "region": "japan"
+  },
+  {
+   "id": "kyoto",
+   "field": "town",
+   "look": "japan_modern",
+   "name": "교토",
+   "owner": "wa",
+   "lon": 135.77,
+   "lat": 35.03,
+   "pop": 300000,
+   "agri": 460,
+   "comm": 640,
+   "def": 400,
+   "troops": 9000,
+   "region": "japan"
+  },
+  {
+   "id": "kaga",
+   "look": "japan_modern",
+   "name": "가나자와",
+   "owner": "wa",
+   "lon": 136.65,
+   "lat": 36.55,
+   "pop": 90000,
+   "agri": 420,
+   "comm": 340,
+   "def": 380,
+   "troops": 7000,
+   "region": "japan"
+  },
+  {
+   "id": "owari",
+   "field": "town",
+   "look": "japan_modern",
+   "name": "나고야",
+   "owner": "wa",
+   "lon": 136.92,
+   "lat": 35.2,
+   "pop": 230000,
+   "agri": 460,
+   "comm": 560,
+   "def": 500,
+   "troops": 11000,
+   "region": "japan"
+  },
+  {
+   "id": "echigo",
+   "field": "town",
+   "look": "japan_modern",
+   "name": "니가타",
+   "owner": "wa",
+   "lon": 139.05,
+   "lat": 37.92,
+   "pop": 80000,
+   "agri": 450,
+   "comm": 320,
+   "def": 300,
+   "troops": 4000,
    "region": "japan"
   },
   {
@@ -1125,11 +1285,60 @@
    "owner": "wa",
    "lon": 139.69,
    "lat": 35.69,
-   "pop": 1200000,
-   "agri": 600,
-   "comm": 1000,
+   "pop": 1100000,
+   "agri": 560,
+   "comm": 980,
    "def": 800,
-   "troops": 30000,
+   "troops": 27000,
+   "region": "japan"
+  },
+  {
+   "id": "emishi",
+   "look": "japan_modern",
+   "name": "센다이",
+   "owner": "wa",
+   "lon": 140.87,
+   "lat": 38.26,
+   "pop": 100000,
+   "agri": 430,
+   "comm": 330,
+   "def": 420,
+   "troops": 9000,
+   "region": "japan"
+  },
+  {
+   "id": "hakodate",
+   "field": "fort",
+   "look": "japan_modern",
+   "name": "하코다테",
+   "owner": "wa",
+   "lon": 140.73,
+   "lat": 41.77,
+   "pop": 60000,
+   "agri": 180,
+   "comm": 380,
+   "def": 480,
+   "troops": 4000,
+   "region": "japan",
+   "site": "하코다테시 하코다테산 요새",
+   "site_certainty": "likely",
+   "sources": [
+    "국사대사전"
+   ]
+  },
+  {
+   "id": "sapporo",
+   "field": "town",
+   "look": "japan_modern",
+   "name": "삿포로",
+   "owner": "wa",
+   "lon": 141.35,
+   "lat": 43.06,
+   "pop": 70000,
+   "agri": 300,
+   "comm": 260,
+   "def": 300,
+   "troops": 6000,
    "region": "japan"
   }
  ],
@@ -1750,13 +1959,93 @@
    "sea": false
   },
   {
+   "a": "geumgwan",
+   "b": "tsushima",
+   "sea": true
+  },
+  {
+   "a": "tongyeong",
+   "b": "tsushima",
+   "sea": true
+  },
+  {
+   "a": "tsushima",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "geumgwan",
+   "b": "tsukushi",
+   "sea": true
+  },
+  {
+   "a": "nagasaki",
+   "b": "bisa",
+   "sea": true
+  },
+  {
+   "a": "shanghai",
+   "b": "nagasaki",
+   "sea": true
+  },
+  {
    "a": "izumo",
+   "b": "biyeol",
+   "sea": true
+  },
+  {
+   "a": "tsukushi",
+   "b": "nagasaki",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "hi",
+   "sea": false
+  },
+  {
+   "a": "hi",
+   "b": "nagasaki",
+   "sea": false
+  },
+  {
+   "a": "hi",
+   "b": "satsuma",
+   "sea": false
+  },
+  {
+   "a": "tsukushi",
+   "b": "nagato",
+   "sea": true
+  },
+  {
+   "a": "nagato",
+   "b": "izumo",
+   "sea": false
+  },
+  {
+   "a": "nagato",
    "b": "kibi",
    "sea": false
   },
   {
    "a": "izumo",
+   "b": "kibi",
+   "sea": false
+  },
+  {
+   "a": "kibi",
+   "b": "iyo",
+   "sea": true
+  },
+  {
+   "a": "iyo",
    "b": "yamato",
+   "sea": true
+  },
+  {
+   "a": "izumo",
+   "b": "kyoto",
    "sea": false
   },
   {
@@ -1765,23 +2054,58 @@
    "sea": false
   },
   {
-   "a": "tsukushi",
-   "b": "izumo",
-   "sea": false
-  },
-  {
-   "a": "tsukushi",
-   "b": "kibi",
-   "sea": false
-  },
-  {
-   "a": "tsukushi",
-   "b": "nagasaki",
-   "sea": false
-  },
-  {
    "a": "yamato",
+   "b": "kyoto",
+   "sea": false
+  },
+  {
+   "a": "kyoto",
+   "b": "kaga",
+   "sea": false
+  },
+  {
+   "a": "kyoto",
+   "b": "owari",
+   "sea": false
+  },
+  {
+   "a": "kaga",
+   "b": "owari",
+   "sea": false
+  },
+  {
+   "a": "kaga",
+   "b": "echigo",
+   "sea": false
+  },
+  {
+   "a": "owari",
    "b": "tokyo",
+   "sea": false
+  },
+  {
+   "a": "echigo",
+   "b": "tokyo",
+   "sea": false
+  },
+  {
+   "a": "tokyo",
+   "b": "emishi",
+   "sea": false
+  },
+  {
+   "a": "echigo",
+   "b": "emishi",
+   "sea": false
+  },
+  {
+   "a": "emishi",
+   "b": "hakodate",
+   "sea": true
+  },
+  {
+   "a": "hakodate",
+   "b": "sapporo",
    "sea": false
   },
   {
@@ -1840,26 +2164,6 @@
    "sea": true
   },
   {
-   "a": "geumgwan",
-   "b": "tsushima",
-   "sea": true
-  },
-  {
-   "a": "tongyeong",
-   "b": "tsushima",
-   "sea": true
-  },
-  {
-   "a": "tsushima",
-   "b": "tsukushi",
-   "sea": true
-  },
-  {
-   "a": "geumgwan",
-   "b": "tsukushi",
-   "sea": true
-  },
-  {
    "a": "mujin",
    "b": "milju",
    "sea": true
@@ -1880,18 +2184,8 @@
    "sea": true
   },
   {
-   "a": "nagasaki",
-   "b": "bisa",
-   "sea": true
-  },
-  {
    "a": "bisa",
    "b": "tianjin",
-   "sea": true
-  },
-  {
-   "a": "shanghai",
-   "b": "nagasaki",
    "sea": true
   },
   {
@@ -1907,11 +2201,6 @@
   {
    "a": "gyeongseong",
    "b": "vladivostok",
-   "sea": true
-  },
-  {
-   "a": "izumo",
-   "b": "biyeol",
    "sea": true
   },
   {
