@@ -26,6 +26,7 @@ var ally: Dictionary = {}
 var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
 var tech: Dictionary = Tech.fresh()     # 기술 (tech.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
+var affairs: Dictionary = Affairs.fresh()   # 찾아오는 일과 저울, 큰일, 벼슬에 머문 햇수 (affairs.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
 var chron: Array = []
@@ -109,6 +110,7 @@ func _reset() -> void:
 	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 	dip = Pacts.fresh()
+	affairs = Affairs.fresh()
 	trade = Trade.fresh()
 	tech = Tech.fresh()
 
@@ -556,6 +558,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	var g2 = gid if gid != "" and people[gid]["st"] == "act" else ""
 	if gid != "" and people.has(gid):
 		_gain(people[gid], 12 if res["win"] else 3, 6 if res["win"] else 0)
+		if res["win"]:
+			Affairs.deed(self, gid)
 	if res["win"] and res["raid"]:
 		_plunder(src, tgt, res, raid)
 	elif res["win"]:
@@ -1188,7 +1192,7 @@ func hero_actions() -> Array:
 			if r == "왕":
 				out.append(["feast", "연회 · 금 200", "신하들의 충성을 높인다", ok and facs[g["f"]]["gold"] >= 200])
 			else:
-				out.append(["duty", "출전·순찰" if military else "정무 보좌", "공을 세운다 (공적, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +)", here])
+				out.append(["duty", "출전·순찰" if military else "정무 보좌", ("공을 세운다 (공적, 머무는 성 민심 +%d, 같은 계절에 또 하면 +%d, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +%d, 같은 계절에 또 하면 +%d)") % Affairs.DUTY_LOY, here])
 				out.append(["remonstrate", "간언", "왕에게 바른말을 올린다 (충성·명성, 미움을 살 수도 있다)", here and g["off"] >= 2])
 				if g["infl"] >= 100:
 					out.append(["faction", "세력 모으기 · 금 150", "영향력이 이미 100이라 더 오를 수 없습니다", false])
@@ -1258,17 +1262,22 @@ func hero_act(id: String) -> String:
 				o["loy"] = mini(100, o["loy"] + 5)
 			msg = "연회를 열어 신하들을 위로했다."
 		"duty":
+			var got: Array = Affairs.duty(self)
+			var calm := 0
+			if not c.is_empty():
+				calm = mini(100, c["loy"] + got[1]) - int(c["loy"])
+				c["loy"] = mini(100, c["loy"] + got[1])
+			var tail: String = " · %s 민심 +%d" % [c["name"], calm] if calm > 0 else ""
 			if military:
-				_gain(g, randi_range(4, 9), 2)
-				msg = "변경을 지키며 공을 세웠다. 공적 %d" % g["merit"]
+				_gain(g, got[0], 2)
+				msg = "변경을 지키며 공을 세웠다."
 				if randf() < 0.04:
 					g["s"][1] = maxi(10, g["s"][1] - 3)
 					msg += " 그러나 크게 다쳤다."
 			else:
-				_gain(g, randi_range(4, 9), 1)
-				if not c.is_empty():
-					c["loy"] = mini(100, c["loy"] + 3)
-				msg = "정무를 도왔다. 공적 %d" % g["merit"]
+				_gain(g, got[0], 1)
+				msg = "정무를 도왔다."
+			msg += " 공적 %d" % g["merit"] + tail
 		"remonstrate":
 			if randf() < 0.75:
 				g["loy"] = mini(100, g["loy"] + 5)
@@ -1569,6 +1578,9 @@ func start_clan(clan: String, hero_id: String) -> void:
 	Tech.settle(self)
 	Party.setup(self)
 	Houses.setup(self)
+	affairs = Affairs.fresh()
+	Affairs.sync(self)
+	Affairs.draw(self, 1)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
 	Epilogue.mark(self)
@@ -1965,6 +1977,7 @@ func end_turn() -> void:
 		follow_line()
 		Court.season(self)
 		Scheme.season(self)
+		Affairs.season(self)
 		best_prestige = maxi(best_prestige, prestige(lead))
 		sync_fief()
 	Epilogue.mark(self)
@@ -3564,7 +3577,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "houses": houses, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "tech": tech}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "tech": tech, "affairs": affairs}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3613,6 +3626,7 @@ func load_game() -> bool:
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
 	trade = Trade.fresh().merged(data.get("trade", {}), true)
 	tech = Tech.fresh().merged(data.get("tech", {}), true)   # 옛 저장이면 비어 있다. 아래에서 채운다
+	affairs = Affairs.load_state(data.get("affairs", {}))
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):
