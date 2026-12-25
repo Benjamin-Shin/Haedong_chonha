@@ -6,7 +6,7 @@ var G
 var D
 var A    # Affairs. autoload를 쓰는 스크립트라 실행한 뒤에 부른다
 var Co   # Court
-const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "scale", "off", "rung", "big", "house", "wed", "rise"]
+const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "army", "scale", "off", "rung", "big", "house", "wed", "rise"]
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -233,6 +233,35 @@ func _rivals() -> void:
 	print("25년에 온 일 %d, 그 가운데 가문의 일 %d" % [all, n])
 	_check(n >= 6 and n <= all / 2, "가문의 일의 몫")
 
+## 왕의 성격을 따르는 일: 맞는 왕 밑에서만 오고, 기록이 궁궐뿐인 왕에게는 잔치의 일이 오지 않는다
+func _moods() -> void:
+	var g := _setup(2)
+	var F: Dictionary = G.facs["joseon"]
+	var king: Dictionary = G.people[F["ruler"]]
+	var came := func() -> Array: return A._ready(G).map(func(x): return x[0]).filter(func(d): return d.has("mood")).map(func(d): return d["id"])
+	for d in A.pack()["cards"].filter(func(x): return x.has("mood")):
+		_check(d["mood"].all(func(m): return m in Royal.data()["kinds"]) and d.get("topic", "palace") in Royal.data()["whims"].map(func(w): return w["id"]), "성격과 씀씀이: " + d["id"])
+	var recs: Array = Royal.data()["kings"]
+	var fake := {"id": king["id"], "name": king["name"], "kind": "normal"}
+	recs.append(fake)
+	_check(came.call().is_empty(), "보통 왕에게서 옴")
+	fake["kind"] = "tyrant"
+	_check("last_word" in came.call() and "jailed_voice" in came.call() and not "king_granary" in came.call(), "포악한 왕의 일")
+	fake["kind"] = "kind"
+	_check(came.call() == ["king_granary"], "어진 왕의 일")
+	fake["kind"] = "lavish"
+	_check("feast_grain" in came.call() and not "last_word" in came.call(), "사치스러운 왕의 일")
+	fake["only"] = ["palace"]
+	_check("palace_men" in came.call() and not "feast_grain" in came.call() and not "king_purse" in came.call(), "기록에 없는 씀씀이가 옴")
+	recs.erase(fake)
+	# 군량이 드는 답: 나라의 군량에서 나가고, 모자라면 고를 수 없다
+	F["food"] = 5000
+	var k := _card("feast_grain")
+	A.answer(G, k, 0)
+	_check(F["food"] == 1000 and "나라 군량 -4000" in k["result"], "군량이 나가지 않음: " + k["result"])
+	k = _card("feast_grain")
+	_check(not A.can(G, A.def("feast_grain")["opts"][0], k) and A.can(G, A.def("feast_grain")["opts"][2], k), "없는 군량을 냄")
+
 func _keep() -> void:
 	_setup(2)
 	A.draw(G, 1)
@@ -263,6 +292,7 @@ func _run() -> void:
 	_rules()
 	_seasons()
 	_rivals()
+	_moods()
 	_keep()
 	_others()
 	print("찾아오는 일: ", "통과" if bad == 0 else "실패 %d" % bad)
