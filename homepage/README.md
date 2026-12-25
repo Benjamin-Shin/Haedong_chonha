@@ -21,7 +21,7 @@
 
 게임만 고쳤을 때 다시 올리지 않으려면 프로젝트의 Settings에서 **Ignored Build Step**에 `git diff --quiet HEAD^ HEAD ./`를 적는다.
 
-주소가 정해지면 `index.html`의 `og:image`를 `https://주소/img/og.jpg`로 바꾼다. 카카오톡 같은 곳에 링크를 붙일 때 나오는 그림이라 전체 주소가 있어야 한다.
+지금 주소는 https://haedongchonha-homepage-hegt.vercel.app 이다. 주소를 바꾸면 `index.html`의 `canonical`, `og:url`, `og:image`도 바꾼다. 카카오톡 같은 곳에 링크를 붙일 때 나오는 제목과 그림이라 전체 주소가 있어야 한다.
 
 ## 고칠 때
 
