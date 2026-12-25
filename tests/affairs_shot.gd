@@ -70,6 +70,6 @@ func _run() -> void:
 	main._on_affair(Game.affairs["cards"][0])
 	await _snap("fork")
 	await _close(main)
-	main._message("관직표", load("res://scripts/core/ladder.gd").table_text(Game, "joseon"))
+	main._on_offices()
 	await _snap("table")
 	quit()

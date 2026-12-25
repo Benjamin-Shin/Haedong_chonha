@@ -1789,7 +1789,7 @@ func _hero_panel() -> void:
 	tb.text = "관직표 보기"
 	Art.set_icon(tb, "offices")
 	tb.add_theme_font_size_override("font_size", 13)
-	tb.pressed.connect(func(): await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year()) if Ladder.system(Game.player).is_empty() else Ladder.table_text(Game, Game.player)))
+	tb.pressed.connect(_on_offices)
 	side_box.add_child(tb)
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
@@ -2314,6 +2314,14 @@ func _text(t: String) -> RichTextLabel:
 
 func _message(title: String, text: String) -> void:
 	await _wait(_dialog(title, _text(text)))
+
+
+## 관직표. 벼슬 사다리가 있는 나라는 글이 화면보다 길어 굴려서 본다
+func _on_offices() -> void:
+	if Ladder.system(Game.player).is_empty():
+		await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year()))
+	else:
+		await _choose("관직표", Ladder.table_text(Game, Game.player), ["닫기"])
 
 
 ## 여러 선택지 중 하나를 고른다. 고른 번호(0부터), 닫으면 -1.

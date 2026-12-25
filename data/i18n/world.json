@@ -1985,5 +1985,7 @@
 "간관의 길": ["Road of the Remonstrator", "諫官の道", "谏官之路"],
 "근시의 길": ["Road of the Close Attendant", "近侍の道", "近侍之路"],
 "변방의 길": ["Road of the Frontier", "辺境の道", "边疆之路"],
-"금군의 길": ["Road of the Royal Guard", "禁軍の道", "禁军之路"]
+"금군의 길": ["Road of the Royal Guard", "禁軍の道", "禁军之路"],
+"위(尉)": ["Wi", "尉", "尉"],
+"당상": ["Upper ranks", "堂上", "堂上"]
 }
