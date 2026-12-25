@@ -12,6 +12,7 @@ const COOLDOWN := 20                  # 같은 일이 다시 오기까지의 계
 const BIG_P := 0.2                    # 큰일이 뽑힐 몫
 const DUTY := [2, 4]                  # 한 계절의 첫 정무 보좌·출전·순찰이 주는 공적
 const DUTY_MORE := 1                  # 같은 계절에 또 하면
+const DUTY_LOY := [3, 1]              # 그때 머무는 성의 민심: 한 계절의 첫 번째, 두 번째부터
 const YEARS := [2, 4, 5, 5]           # 벼슬 단계마다 머물러야 하는 햇수
 const BIG_NEED := {2: 1, 3: 3}        # 대신, 재상에 오르기까지 해내야 하는 큰일
 const LEAN := 40                      # 저울이 이만큼 기울면 그쪽 길이 열린다
@@ -126,11 +127,14 @@ static func goal(game) -> String:
 		out.append("%d년 더 머물기" % ceili(w / 4.0) if w > 3 else "%d계절 더 머물기" % w)
 	return " · ".join(out)
 
-## 정무 보좌와 출전·순찰의 공적
-static func duty_merit(game) -> int:
+## 정무 보좌와 출전·순찰이 주는 [공적, 머무는 성의 민심]. 민심은 어느 시대에서나, 공적은 일 묶음이 있는 시대에서만 되풀이하면 준다.
+static func duty(game) -> Array:
 	var first: bool = int(game.affairs["duty_t"]) != game.t
 	game.affairs["duty_t"] = game.t
-	return randi_range(DUTY[0], DUTY[1]) if first else DUTY_MORE
+	var merit: int = randi_range(4, 9)
+	if on(game):
+		merit = randi_range(DUTY[0], DUTY[1]) if first else DUTY_MORE
+	return [merit, DUTY_LOY[0] if first else DUTY_LOY[1]]
 
 ## 카드 밖에서 세운 큰 공 (이긴 싸움, 사신으로 맺은 약속)
 static func deed(game, id: String) -> void:

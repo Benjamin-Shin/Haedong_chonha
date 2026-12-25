@@ -1186,7 +1186,7 @@ func hero_actions() -> Array:
 			if r == "왕":
 				out.append(["feast", "연회 · 금 200", "신하들의 충성을 높인다", ok and facs[g["f"]]["gold"] >= 200])
 			else:
-				out.append(["duty", "출전·순찰" if military else "정무 보좌", "공을 세운다 (공적, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +)", here])
+				out.append(["duty", "출전·순찰" if military else "정무 보좌", ("공을 세운다 (공적, 머무는 성 민심 +%d, 같은 계절에 또 하면 +%d, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +%d, 같은 계절에 또 하면 +%d)") % Affairs.DUTY_LOY, here])
 				out.append(["remonstrate", "간언", "왕에게 바른말을 올린다 (충성·명성, 미움을 살 수도 있다)", here and g["off"] >= 2])
 				if g["infl"] >= 100:
 					out.append(["faction", "세력 모으기 · 금 150", "영향력이 이미 100이라 더 오를 수 없습니다", false])
@@ -1256,18 +1256,22 @@ func hero_act(id: String) -> String:
 				o["loy"] = mini(100, o["loy"] + 5)
 			msg = "연회를 열어 신하들을 위로했다."
 		"duty":
-			var up: int = Affairs.duty_merit(self) if Affairs.on(self) else randi_range(4, 9)
+			var got: Array = Affairs.duty(self)
+			var calm := 0
+			if not c.is_empty():
+				calm = mini(100, c["loy"] + got[1]) - int(c["loy"])
+				c["loy"] = mini(100, c["loy"] + got[1])
+			var tail: String = " · %s 민심 +%d" % [c["name"], calm] if calm > 0 else ""
 			if military:
-				_gain(g, up, 2)
-				msg = "변경을 지키며 공을 세웠다. 공적 %d" % g["merit"]
+				_gain(g, got[0], 2)
+				msg = "변경을 지키며 공을 세웠다."
 				if randf() < 0.04:
 					g["s"][1] = maxi(10, g["s"][1] - 3)
 					msg += " 그러나 크게 다쳤다."
 			else:
-				_gain(g, up, 1)
-				if not c.is_empty():
-					c["loy"] = mini(100, c["loy"] + 3)
-				msg = "정무를 도왔다. 공적 %d" % g["merit"]
+				_gain(g, got[0], 1)
+				msg = "정무를 도왔다."
+			msg += " 공적 %d" % g["merit"] + tail
 		"remonstrate":
 			if randf() < 0.75:
 				g["loy"] = mini(100, g["loy"] + 5)

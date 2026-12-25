@@ -107,8 +107,24 @@ func _rules() -> void:
 	_check(A.may_rise(G, other), "다른 사람의 승진을 막음")
 	# 정무 보좌는 한 계절에 처음 한 번만 제대로
 	g = _setup(1)
-	var first: int = A.duty_merit(G)
-	_check(first >= A.DUTY[0] and A.duty_merit(G) == A.DUTY_MORE, "정무 보좌의 공적")
+	var first: Array = A.duty(G)
+	_check(first[0] >= A.DUTY[0] and first[1] == A.DUTY_LOY[0] and A.duty(G) == [A.DUTY_MORE, A.DUTY_LOY[1]], "정무 보좌의 공적과 민심")
+	# 출전·순찰도 정무 보좌와 똑같이 머무는 성의 민심을 올린다
+	for track in ["civ", "mil"]:
+		g = _setup(1)
+		g["trk"] = track
+		_check(Offices.track(g) == track, "갈래를 바꾸지 못함: " + track)
+		var c: Dictionary = G.cities[g["c"]]
+		c["loy"] = 50
+		var merit: int = g["merit"]
+		G.hero_ap = 2
+		var said: String = G.hero_act("duty")
+		_check(c["loy"] == 53 and g["merit"] > merit and said.contains("민심 +3"), "%s: 첫 일의 민심과 공적" % track)
+		G.hero_act("duty")
+		_check(c["loy"] == 54, "%s: 같은 계절에 되풀이한 민심" % track)
+		c["loy"] = 100
+		G.hero_ap = 1
+		_check(not G.hero_act("duty").contains("민심") and c["loy"] == 100, "%s: 민심이 100을 넘음" % track)
 	# 공론으로 기울면 명성이 절반 더
 	G.affairs["scale"] = 60
 	_check(A.real(G, _card("water"), {"fame": 10})["fame"] == 15, "공론의 명성")
