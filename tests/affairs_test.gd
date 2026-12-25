@@ -6,7 +6,7 @@ var G
 var D
 var A    # Affairs. autoload를 쓰는 스크립트라 실행한 뒤에 부른다
 var Co   # Court
-const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "scale", "off", "big"]
+const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "scale", "off", "rung", "big", "house", "wed", "rise"]
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -37,6 +37,12 @@ func _card(id: String) -> Dictionary:
 		if who != "":
 			k["who"] = who
 			k["other"] = who
+	var d: Dictionary = A.def(id)
+	if d["from"] in A.HOUSES:
+		k["house"] = Houses.of(G, G.people[k["who"]])
+	if d.has("mate"):
+		G.people[G.hero].erase("spouse")
+		k["mate"] = G.hero
 	G.affairs["cards"] = [k]
 	return k
 
@@ -44,13 +50,15 @@ func _data() -> void:
 	var ids := {}
 	var after: Dictionary = A.pack()["after"]
 	var used := {}
-	for d in A.pack()["cards"]:
+	for d in A.pack()["cards"].filter(func(x): return not x.has("peril")):   # 위기의 카드는 peril_test에서 본다
 		_check(not ids.has(d["id"]), "같은 id: " + d["id"])
 		ids[d["id"]] = true
-		_check(d["from"] in ["king", "people", "patron", "rival", "senior", "junior", "peer"] and d["opts"].size() in [2, 3], "일의 틀: " + d["id"])
+		_check(d["from"] in ["king", "people", "patron", "rival", "senior", "junior", "peer"] + A.HOUSES and d["opts"].size() in [2, 3], "일의 틀: " + d["id"])
 		_check(not d["title"].is_empty() and not "—" in str(d), "글: " + d["id"])
 		if "{who}" in str(d):
-			_check(d["from"] in ["patron", "rival", "senior", "junior", "peer"], "{who}가 없는 일: " + d["id"])
+			_check(d["from"] in ["patron", "rival", "senior", "junior", "peer"] + A.HOUSES, "{who}가 없는 일: " + d["id"])
+		if "{mate}" in str(d) or "\"wed\"" in str(d["opts"]):
+			_check(d.has("mate"), "{mate}가 없는 일: " + d["id"])
 		if "{other}" in str(d):
 			_check(d.has("other"), "{other}가 없는 일: " + d["id"])
 		for o in d["opts"]:
@@ -62,9 +70,9 @@ func _data() -> void:
 			for fx in fxs:
 				for k in fx:
 					_check(k in FX, "모르는 효과 %s: %s" % [k, d["id"]])
-			# 잃는 것 없이 얻기만 하는 답은 없다
+			# 잃는 것 없이 얻기만 하는 답은 없다 (갈림길은 해마다 잃는 것이 있다)
 			var loss: bool = o.has("later") or fxs.any(func(fx): return fx.keys().any(func(k): return k != "scale" and fx[k] < 0))
-			_check(loss or o["fx"].size() <= 4 and d["opts"].size() == 3 and (o["fx"].get("merit", 0) + o["fx"].get("fame", 0)) <= 9, "값이 없는 답: %s %s" % [d["id"], o["t"]])
+			_check(loss or d.has("path") or o["fx"].size() <= 4 and d["opts"].size() == 3 and (o["fx"].get("merit", 0) + o["fx"].get("fame", 0)) <= 9, "값이 없는 답: %s %s" % [d["id"], o["t"]])
 			if o.has("later"):
 				_check(after.has(o["later"]["id"]) and o.has("hint"), "뒤끝: " + d["id"])
 				used[o["later"]["id"]] = true
@@ -74,14 +82,14 @@ func _data() -> void:
 
 func _answers() -> void:
 	# 모든 일의 모든 답: 일손 하나를 쓰고, 빈칸이 남지 않고, 값이 끝을 넘지 않는다
-	for d in A.pack()["cards"]:
+	for d in A.pack()["cards"].filter(func(x): return not x.has("peril")):   # 위기의 카드는 peril_test에서 본다
 		for i in d["opts"].size():
 			for off in [1, 3]:
 				_setup(off)
 				var c := _card(d["id"])
 				var said: String = A.body(G, c) + A.from(G, c) + A.option_text(G, c, d["opts"][i])
 				var res: String = A.answer(G, c, i)
-				_check(res != "" and G.hero_ap == G.HERO_AP - 1, "답할 수 없음: %s %d" % [d["id"], i])
+				_check(res != "" and G.hero_ap == G.HERO_AP - (0 if d.has("path") else 1), "답할 수 없음: %s %d" % [d["id"], i])
 				_check(not "{" in said + res and not "(이)" in said + res and not "이(가)" in said + res and not "(과)" in said + res and not "(와)" in said + res, "빈칸: %s" % said)
 				var g: Dictionary = G.people[G.hero]
 				_check(g["off"] >= 1 and g["merit"] >= 0 and g["gold"] >= 0 and g["infl"] in range(0, 101), "값: " + d["id"])
@@ -91,6 +99,8 @@ func _rules() -> void:
 	var g := _setup(2)
 	g["merit"] = 500
 	var need: int = A.YEARS[2] * 4
+	G.affairs["rung"] = 3   # 이 단계의 끝 칸. 칸을 오르는 규칙은 ladder_test가 본다
+	Bonds.add(G, G.facs["joseon"]["ruler"], G.hero, 200)
 	_check(A.wait_left(G) == need and not A.may_rise(G, g), "머문 햇수가 없는데 오름")
 	G.t += need
 	_check(A.wait_left(G) == 0 and not A.may_rise(G, g), "큰일 없이 대신이 됨")
@@ -167,6 +177,62 @@ func _seasons() -> void:
 	A.season(G)
 	_check(G.affairs["cards"].is_empty(), "재야에게 카드가 남음")
 
+## 맞수 가문이 가져오는 일: 자리마다 맞는 집안이 오고, 집안 사이와 혼인이 실제로 바뀐다
+func _rivals() -> void:
+	var g := _setup(2)
+	g.erase("spouse")
+	Houses.setup(G)
+	var foes: Array = G.houses["foes"]
+	_check(not foes.is_empty(), "맞수가 없음")
+	var who: String = Houses.callers(G)["foe"]
+	_check(Houses.of(G, G.people[who]) in foes, "맞수가 아닌 집안이 옴")
+	var ids := func() -> Array: return A._ready(G).map(func(x): return x[0]["id"])
+	_check("foe_feast" in ids.call() and "suitor" in ids.call(), "맞수나 혼담이 오지 않음")
+	_check(not "grudge_letter" in ids.call() and not "kin_loan" in ids.call(), "원한도 은혜도 없는데 옴")
+	_check(not "post_contest" in ids.call(), "승진이 먼데 자리를 다툼")
+	G.t += A.YEARS[2] * 4 - A.NEAR
+	_check("post_contest" in ids.call(), "승진이 가까운데 다투지 않음")
+	var h: String = foes[0]
+	Houses.add(G, G.lead, h, -60, "시험")
+	_check("grudge_letter" in ids.call() and "grudge_match" in ids.call(), "원한 있는 집안이 오지 않음")
+	# 원수와 혼인하면 사돈이 되고 업적의 조건이 찬다
+	var man: Dictionary = G.gens_of("joseon").filter(func(o): return Houses.of(G, o) == h)[0]
+	var k := {"id": "grudge_match", "who": man["id"], "other": "", "city": g["c"], "house": h, "mate": G.hero}
+	G.affairs["cards"] = [k]
+	var gold: int = g["gold"]
+	var res: String = A.answer(G, k, 0)
+	_check(g.has("spouse") and Houses.kin(G, h) and Houses.ours(G, h) == 0 and G.houses.has("foe_wed") and g["gold"] == gold - 120, "혼담이 이루어지지 않음: " + res)
+	_check("suitor" not in ids.call() or Houses.mate(G) != G.hero, "혼인한 사람에게 혼담이 옴")
+	# 짝이 이미 생겼으면 받아들일 수 없다
+	k = {"id": "suitor", "who": man["id"], "other": "", "city": g["c"], "house": h, "mate": G.hero}
+	_check(not A.can(G, A.def("suitor")["opts"][0], k) and A.can(G, A.def("suitor")["opts"][1], k), "짝이 있는데 혼담을 받음")
+	# 양보하면 가까워지고 상대의 공적이 오른다. 그냥 두면 조금 멀어진다
+	h = foes[1]
+	man = G.gens_of("joseon").filter(func(o): return Houses.of(G, o) == h)[0]
+	k = {"id": "post_contest", "who": man["id"], "other": "", "city": g["c"], "house": h}
+	G.affairs["cards"] = [k]
+	var v: int = Houses.ours(G, h)
+	var merit: int = man["merit"]
+	A.answer(G, k, 2)
+	_check(Houses.ours(G, h) == v + 25 and man["merit"] == merit + 15, "양보의 값")
+	k = {"id": "foe_feast", "who": man["id"], "other": "", "city": g["c"], "house": h}
+	G.affairs["cards"] = [k]
+	A.season(G)
+	_check(Houses.ours(G, h) == v + 22, "그냥 둔 일의 집안 사이")
+	# 25년 동안 가문의 일이 얼마나 오는가
+	var n := 0
+	var all := 0
+	_setup(2)
+	for i in 100:
+		G.t += 1
+		G.affairs["cards"] = []
+		A.draw(G)
+		for c in G.affairs["cards"]:
+			all += 1
+			n += 1 if c.get("house", "") != "" else 0
+	print("25년에 온 일 %d, 그 가운데 가문의 일 %d" % [all, n])
+	_check(n >= 6 and n <= all / 2, "가문의 일의 몫")
+
 func _keep() -> void:
 	_setup(2)
 	A.draw(G, 1)
@@ -196,6 +262,7 @@ func _run() -> void:
 	_answers()
 	_rules()
 	_seasons()
+	_rivals()
 	_keep()
 	_others()
 	print("찾아오는 일: ", "통과" if bad == 0 else "실패 %d" % bad)

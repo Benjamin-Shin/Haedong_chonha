@@ -1105,8 +1105,10 @@ func _refresh_side() -> void:
 		if Game.mode == "clan":
 			_hero_panel()
 		else:
-			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
+			var royal: String = Royal.title(Game, Game.player)
+			_side_header(Game.player, Game.fname(Game.player), "군주 %s" % Game.ruler_name(Game.player) + (" · " + royal if royal != "" else ""), _royal_tip())
 			side_box.add_child(_party_button())
+			side_box.add_child(_talent_button(Game.player))
 		if Game.commands_nation():
 			_travel_rows("길을 가는 관리", Travel.travellers(Game, Game.player), side_box)
 		var hit: Array = Woes.of(Game, Game.player)
@@ -1149,7 +1151,7 @@ func _refresh_side() -> void:
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
 		var dues: String = "이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.tribute_label(c, Game.tribute_key())]
 		if Game.on_border(c):
-			dues += "\n\n" + "남의 나라와 맞닿은 국경 성이라 규정이 %d%%입니다. 군사를 먹이고 성벽을 쌓으라고 왕이 덜어 준 몫입니다. 안쪽 성은 %d%%입니다." % [roundi(Game.TRIBUTE_EDGE * 100), roundi(Game.TRIBUTE_RULE * 100)]
+			dues += "\n\n" + "남의 나라와 맞닿은 국경 성이라 규정이 %d%%입니다. 군사를 먹이고 성벽을 쌓으라고 왕이 덜어 준 몫입니다. 안쪽 성은 %d%%입니다." % [roundi(Game.tribute_rule(c) * 100), roundi((Game.tribute_rule(c) - Game.TRIBUTE_EDGE + Game.TRIBUTE_RULE) * 100)]
 		side_box.add_child(_store_row("성 창고", c["store"], living + "\n\n" + dues))
 	elif mine:
 		side_box.add_child(_store_row("나라 창고", Game.facs[c["f"]], living + "\n\n" + "금과 군량은 나라 창고 하나에 모입니다. 명령에 드는 금도 여기서 나갑니다."))
@@ -1163,6 +1165,7 @@ func _refresh_side() -> void:
 		_refresh())
 	side_box.add_child(back)
 	spots["back"] = back
+	side_box.add_child(_talent_button(c["f"]))
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
@@ -1195,6 +1198,8 @@ func _refresh_side() -> void:
 	if mine or c.has("works"):
 		side_box.add_child(_works_row(c))
 	if c.has("store"):
+		if Royal.title(Game, c["f"]) != "":
+			side_box.add_child(_noted(_hint("군주 %s" % Game.ruler_name(c["f"]) + " · " + Royal.title(Game, c["f"])), _royal_tip()))
 		var tb = Button.new()
 		tb.text = "상납 몫 바꾸기"
 		Art.set_icon(tb, "tribute")
@@ -1249,6 +1254,16 @@ func _refresh_side() -> void:
 	if Talent.eligible(Game):
 		var tw: int = Talent.wait(Game)
 		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
+
+
+## 왕의 성격과 그 근거. 보통이면 ""
+func _royal_tip() -> String:
+	var f: String = Game.player
+	if Royal.title(Game, f) == "":
+		return ""
+	var d: Dictionary = Royal.def(Game, f)
+	var r: Dictionary = Royal.record(Game, Game.facs[f]["ruler"])
+	return "%s은(는) %s입니다. %s." % [Game.ruler_name(f), d["name"], d["desc"]] + "\n\n" + ("가상 역사의 왕이라 성격도 지어낸 것입니다." if r.is_empty() else "기록: %s." % r["why"])
 
 
 ## 재해 대비 시설: 그림과 단계
@@ -1697,6 +1712,39 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 		right.add_child(l)
 
 
+func _talent_button(f: String) -> Button:
+	var b = Button.new()
+	b.text = "나라별 인재" if f == Game.player else "%s의 인재 보기" % Game.fname(f)
+	Art.set_icon(b, "people", 26)
+	b.tooltip_text = "나라마다 누가 무엇에 뛰어난지 한눈에 본다. 다른 나라는 첩보로 알아낸 만큼만 보인다 (F2)"
+	b.disabled = busy
+	b.pressed.connect(func(): _on_talents(f))
+	return b
+
+
+## 나라별 인재. 사람을 보러 가면 그 창을 닫은 뒤 이 창으로 돌아온다
+func _on_talents(f: String) -> void:
+	if busy:
+		return
+	var st := {"f": f}
+	var go := ["people", ""]
+	while go[0] == "people":
+		go = ["", ""]
+		var w := TalentWindow.new(self, st)
+		var d := _dialog("나라별 인재", w, "닫기")
+		w.leave.connect(func(what, id):
+			go[0] = what
+			go[1] = id
+			d.hide())
+		await _wait(d)
+		if go[0] == "people":
+			await _on_people(Game.people[go[1]]["c"], go[1])
+	if go[0] == "map":
+		selected = Game.people[go[1]]["c"]
+		map_view.focus(selected)
+	_refresh()
+
+
 ## 대화 상자 안의 작은 글. 폭을 정해 두어야 창 높이가 줄 수에 맞는다.
 func _wide_hint(text: String) -> Label:
 	var l := _hint(text)
@@ -1709,11 +1757,15 @@ func _wide_hint(text: String) -> Label:
 func _affair_rows() -> void:
 	var goal := Affairs.goal(Game)
 	if goal != "":
-		var up: String = Game.OFFICES[int(Game.affairs["off"]) + 1]
-		var gl := _hint("%s(으)로 오르려면\n%s" % [up, goal])
+		var gl := _hint(Josa.fix("%s(으)로 오르려면\n%s" % [Affairs.goal_name(Game), goal]))
 		gl.add_theme_color_override("font_color", GOLD)
 		side_box.add_child(_noted(gl, "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"))
-	if not Affairs.eligible(Game):
+	var peril := Peril.status(Game)
+	if peril != "":
+		var pl := _hint(peril)
+		pl.add_theme_color_override("font_color", Color("f0a48f"))
+		side_box.add_child(_noted(pl, "혐의가 %d 아래면 무사하고, %d부터 강등, %d부터 낙향, %d부터 귀양입니다. 처형은 무거운 죄에서 조짐과 추국을 모두 외면했거나 목숨을 건 답을 골랐을 때만 일어납니다." % [Peril.LINES[0], Peril.LINES[0], Peril.LINES[2], Peril.LINES[3]]))
+	if not Affairs.eligible(Game) and not Peril.exiled(Game, Game.people[Game.hero]):
 		return
 	var sl := _hint(Affairs.scale_text(Game))
 	side_box.add_child(_noted(sl, "왕의 뜻으로 많이 기울면 승진이 한 해 빨라지지만 탄핵을 받기 쉽다. 공론으로 많이 기울면 명성을 절반 더 얻지만 왕의 노여움을 산다"))
@@ -1730,7 +1782,7 @@ func _affair_rows() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 48)
 		b.add_theme_font_size_override("font_size", 14)
-		b.tooltip_text = "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다"
+		b.tooltip_text = "일손이 들지 않는다. 고를 때까지 남아 있다" if Affairs.is_free(card) else "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다"
 		b.disabled = busy
 		b.pressed.connect(func(): await _on_affair(card))
 		if not card.get("done", false):
@@ -1745,21 +1797,26 @@ func _on_affair(card: Dictionary) -> void:
 	if card.get("done", false):
 		await _message(name_l, card["result"])
 		return
-	if Game.hero_ap <= 0:
+	if Game.hero_ap <= 0 and not Affairs.is_free(card):
 		await _message(name_l, Affairs.body(Game, card) + "\n\n이번 계절에는 일할 틈이 없습니다.")
 		return
 	var opts: Array = Affairs.def(card["id"])["opts"]
-	var ok: Array = range(opts.size()).filter(func(i): return Affairs.can(Game, opts[i]))
+	var ok: Array = range(opts.size()).filter(func(i): return Affairs.can(Game, opts[i], card))
 	var text := Affairs.body(Game, card)
 	if ok.size() < opts.size():
-		text += "\n\n금이 모자라 고를 수 없는 답이 있습니다."
+		text += "\n\n금이 모자라거나 형편이 바뀌어 고를 수 없는 답이 있습니다."
 	var i: int = await _choose(name_l, text, ok.map(func(k): return Affairs.option_text(Game, card, opts[k])) + ["나중에 정한다"])
 	if i < 0 or i >= ok.size():
 		return
 	var res := Affairs.answer(Game, card, ok[i])
+	Game.follow_line()   # 추국의 답으로 목숨을 잃었을 수 있다
 	_refresh()
 	if res != "":
 		await _message(name_l, res)
+	if Peril.pack().size() > 0 and await _show_posting():
+		_refresh()
+	if Game.over:
+		await _after_events()
 
 
 func _hero_panel() -> void:
@@ -1781,7 +1838,7 @@ func _hero_panel() -> void:
 	side_box.add_child(_noted(_hint("%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d" % [track, Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"]]),
 		"녹봉: %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [
 			("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
-		+ "\n\n" + "벼슬은 조건이 차면 봄에 오릅니다. 명성은 출사와 가문 위세에 보탬이 됩니다. 영향력은 조정에서의 힘이고, 충성이 낮으면 의심을 삽니다."))
+		+ "\n\n" + "벼슬은 조건이 차면 오릅니다. 명성은 출사와 가문 위세에 보탬이 됩니다. 영향력은 조정에서의 힘이고, 충성이 낮으면 의심을 삽니다."))
 	if Affairs.on(Game):
 		_affair_rows()
 	if Travel.on(g) and not Game.commands_nation():
@@ -1792,6 +1849,7 @@ func _hero_panel() -> void:
 		spots["people"] = pb
 	if g["st"] == "act":
 		side_box.add_child(_party_button())
+	side_box.add_child(_talent_button(Game.player))
 	side_box.add_child(_house_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
@@ -1840,7 +1898,7 @@ func _hero_panel() -> void:
 	tb.text = "관직표 보기"
 	Art.set_icon(tb, "offices")
 	tb.add_theme_font_size_override("font_size", 13)
-	tb.pressed.connect(func(): await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year())))
+	tb.pressed.connect(_on_offices)
 	side_box.add_child(tb)
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
@@ -2031,7 +2089,7 @@ func _on_scheme(lead: String) -> void:
 func _petition_buttons(g: Dictionary) -> void:
 	var left: int = Petition.left(Game)
 	var b = Button.new()
-	b.text = "왕에게 건의한다 · 남은 %d/%d" % [left, Petition.limit(g)]
+	b.text = "왕에게 건의한다 · 남은 %d/%d" % [left, Petition.limit(Game, g)]
 	Art.set_icon(b, "petition")
 	b.tooltip_text = "%s에 관한 일을 왕에게 청한다. 받아들여지면 나라 창고의 금으로 이루어지고 공적을 얻는다" % "·".join(Petition.kinds(g).map(func(k): return Petition.KINDS[k][0]))
 	b.disabled = busy or left <= 0
@@ -2388,6 +2446,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_on_help()
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2 and hud.visible:
+		get_viewport().set_input_as_handled()
+		_on_talents(Game.player if selected == "" else Game.cities[selected]["f"])
+		return
 	# 현대, 싸움, 시작 화면에서는 hud가 꺼져 있다
 	if not event.is_action_pressed("ui_cancel") or not hud.visible:
 		return
@@ -2435,6 +2497,14 @@ func _text(t: String) -> RichTextLabel:
 
 func _message(title: String, text: String) -> void:
 	await _wait(_dialog(title, _text(text)))
+
+
+## 관직표. 벼슬 사다리가 있는 나라는 글이 화면보다 길어 굴려서 본다
+func _on_offices() -> void:
+	if Ladder.system(Game.player).is_empty():
+		await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year()))
+	else:
+		await _choose("관직표", Ladder.table_text(Game, Game.player), ["닫기"])
 
 
 ## 여러 선택지 중 하나를 고른다. 고른 번호(0부터), 닫으면 -1.
@@ -2969,6 +3039,7 @@ func _after_events() -> void:
 		FeatsWindow.tell(self)
 		await _show_stories()
 	await _show_woes()
+	await _show_whim()
 	await _show_envoy()
 	await _show_prowl()
 	await _show_crowns()
@@ -3078,6 +3149,24 @@ func _show_woes() -> void:
 			i = await _choose("재해 대응 · %s" % Game.date_str(), text, open.map(func(o): return o["text"]))
 		Woes.answer(Game, w, open[i]["id"])
 		Game.add_log("%s 대응: %s." % [Woes.title(w), Woes.said(open[i]["id"])], "info")
+	_refresh()
+
+
+## 왕의 고집: 나라를 맡은 플레이어가 왕을 말릴지 정한다. 닫으면 다시 묻는다.
+func _show_whim() -> void:
+	var w: Dictionary = Royal.whim(Game)
+	if w.is_empty() or Game.over or not Game.commands_nation():
+		return
+	var W: Dictionary = Royal.whim_def(w)
+	var opts: Array = Royal.options(Game)
+	var text := "%s\n나라 창고: 금 %d · 이 일에 드는 금 %d" % [W["text"], Game.facs[Game.player]["gold"], int(w["gold"])]
+	Sfx.play("story")
+	var i := -1
+	while i < 0:
+		i = await _choose("가상 역사 · 왕의 고집 · %s" % W["title"], text, opts.map(func(o): return o[1]))
+	var msg: String = Royal.answer(Game, opts[i][0])
+	if msg != "":
+		await _message("왕의 고집", msg)
 	_refresh()
 
 
@@ -3786,7 +3875,7 @@ func _enc_person(m: Dictionary) -> String:
 	if g.get("name", "") == m["name"]:
 		var now = {"act": "활동 중", "wait": "아직 등장 전", "free": "재야", "captive": "포로", "dead": "고인"}.get(g["st"], "초야에 있음")
 		t += "\n[color=#e8b64a]이 판에서[/color]  %s%s\n" % [now, (" · " + Game.fname(g["f"])) if g["st"] == "act" and Game.facs.has(g["f"]) else ""]
-		if Travel.on(g):
+		if Travel.on(g) and (g["f"] == Game.player or Spy.sees(Game, g["c"])):
 			t += Josa.fix("%s(으)로 길을 가는 중\n" % Game.cities[g["trip"]["to"]]["name"])
 	var c: Dictionary = GameData.pack_def(m["era"], "clans", p.get("clan"))
 	if not c.is_empty():

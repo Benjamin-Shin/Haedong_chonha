@@ -62,6 +62,64 @@ func _overlap(a) -> void:
 			if of.size() * 2 <= fs[sex].size():
 				_check(kinds.size() == of.size(), "%s에서 얼굴이 겹친다 (%d명 가운데 %d가지)" % [f["name"], of.size(), kinds.size()])
 
+## 난이도, 수출 시장, 태풍과 둑
+func _systems() -> void:
+	var Corp = load("res://scripts/core/corp.gd")
+	var D = load("res://scripts/core/difficulty.gd")
+	var c = Corp.new()
+	c.new_game({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "mill", "city": "daegu"}, 7)
+	var f: Dictionary = c.firm()
+	# 수출: 시장을 나누어도 합은 그대로이고, 사건은 그 시장만 흔든다
+	for y in [1953, 1970, 1993, 2025, 2060]:
+		c.t = (y - c.start_year) * 4
+		c.mods.clear()
+		for d in c.open_inds():
+			_check(absf(c.size_of(d["id"]) - c.demand(d["id"])) < 0.01, "%d년 %s 시장의 합" % [y, d["id"]])
+	c.t = (2025 - c.start_year) * 4
+	var was: Dictionary = c.outside("auto")
+	c._apply([{"mod": "export", "to": "us", "ind": "auto", "v": 0.8, "turns": 4}])
+	var now: Dictionary = c.outside("auto")
+	_check(absf(now["us"] / was["us"] - 0.8) < 0.001 and is_equal_approx(now["cn"], was["cn"]), "관세는 미국만 흔든다")
+	_check(c.export_mod("us", "ship") == 1.0, "관세는 자동차만 흔든다")
+	c.mods.clear()
+	# 지사
+	c.t = (1970 - c.start_year) * 4
+	f["cash"] = 1000.0
+	c._market()
+	var sold: float = f["out"]["us"]
+	_check(not c.act_office("cn")["ok"] or c.variant != "", "수교 전에는 중국 지사를 내지 못한다")
+	_check(c.act_office("us")["ok"] and c.office(f, "us") == 1, "지사를 낸다")
+	c._market()
+	_check(f["out"]["us"] > sold, "지사가 그 나라 수출을 늘린다 %.2f %.2f" % [sold, f["out"]["us"]])
+	# 재해: 둑이 절반을 막고, 고치면 돌아온다
+	var cp: float = c.cap(f, "textile", false)
+	c.prompts.clear()
+	_check(c.storm(["daegu"], 0.2, "태풍") and is_equal_approx(c.cap(f, "textile", false), cp * 0.8), "태풍이 공장을 부순다")
+	c.resolve(0)
+	_check(absf(c.cap(f, "textile", false) - cp) < 0.01 and c.cap(f, "textile") < cp, "고친 공장은 다음 계절에 돈다")
+	c.ap = 4
+	_check(c.act_guard("daegu")["ok"] and not c.act_guard("daegu")["ok"], "둑은 한 번만 쌓는다")
+	c.storm(["daegu"], 0.2, "태풍")
+	_check(absf(c.cap(f, "textile", false) - cp * 0.9) < 0.01, "둑이 피해를 절반으로")
+	c.prompts.clear()
+	_check(not c.storm(["jeju"], 0.2, "태풍") and c.prompts.is_empty(), "공장이 없는 곳은 묻지 않는다")
+	# 난이도: 보통은 사건의 값 그대로, 나쁜 것만 깊어진다
+	for x in [["story", 0.86], ["normal", 0.8], ["hard", 0.76]]:
+		D.put(c, "crisis", x[0])
+		_check(is_equal_approx(c._deep("demand", 0.8), x[1]) and c._deep("demand", 1.2) == 1.2 and c._deep("rate", -0.05) == -0.05, "난이도 " + x[0])
+	_check(D.level(c, "market") == "normal" and D.lowest(c).contains("이야기"), "가장 낮았던 난이도")
+	_check(load("res://scripts/core/feats.gd").level(c) == 0, "업적에 적을 난이도")
+	_check(c.save_game(), "저장")
+	var b = Corp.new()
+	_check(b.load_game() and b.diff == c.diff and b.diff_low == c.diff_low and c.office(b.firm(), "us") == 1 and b.guarded(b.firm(), "daegu"), "난이도, 지사, 둑이 저장된다")
+	# 역사 속 태풍은 그해에 온다
+	var e: Array = c.event_defs.filter(func(x): return x.get("effects", []) != null and x.get("effects", []).any(func(k): return k.has("storm")))
+	_check(e.size() == (2 if c.variant == "" else 0), "역사 속 태풍 %d" % e.size())
+	for x in e:
+		for k in x["effects"]:
+			if k.has("storm"):
+				_check(k["storm"]["at"].all(func(i): return i in c.open_cities()), "태풍의 도시 " + x["id"])
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -193,6 +251,7 @@ func _run() -> void:
 	var b = Corp.new()
 	_check(b.load_game() and b.firms == a.firms and b.people == a.people and b.t == a.t, "불러오기")
 	_faces(a, b)
+	_systems()
 	print("한 기업의 같은 성별 가족과 직원 최대 %d명" % most)
 	_births()
 	print("CORP_TEST ", "OK" if bad == 0 else "FAIL %d" % bad)
