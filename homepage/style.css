@@ -71,6 +71,12 @@ dt{font-size:24px;color:var(--gold)}
 .fields figcaption{padding:16px clamp(16px,2vw,28px) 0}
 .fields b{color:var(--gold);font-size:22px}
 
+.sea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:clamp(48px,6vw,80px)}
+.sea>div{grid-column:1/-1;display:grid;gap:14px;max-width:46em}
+.sea h3{font-size:clamp(26px,3vw,38px)}
+.sea ul{display:flex;flex-wrap:wrap;gap:4px 22px;font:700 20px/1.5 var(--serif);color:var(--gold)}
+.sea img{width:100%}
+
 .whatif{background:var(--red);padding-block:clamp(56px,8vw,110px)}
 .note{font-size:15px;opacity:.92}
 .pairs{display:grid;grid-template-columns:auto 1fr 1fr;gap:28px 24px;margin-top:44px;align-items:start}
@@ -132,7 +138,7 @@ body{font-size:16px}
 .top nav{width:100%;margin-inline:calc(var(--side)*-1);width:100vw;padding-inline:8px}
 .top nav a{padding-inline:10px;font-size:15px}
 html{scroll-padding-top:108px}
-.ways,.two,.nums dl{grid-template-columns:minmax(0,1fr)}
+.ways,.two,.sea,.nums dl{grid-template-columns:minmax(0,1fr)}
 .faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
 .faces b{font-size:18px}
 }
