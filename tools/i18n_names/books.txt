@@ -462,3 +462,20 @@
 해유록¦海游錄¦Haeyurok
 동아일보¦東亞日報¦Dong-A Ilbo
 매일신보¦每日申報¦Maeil Sinbo
+고려도경¦高麗圖經¦Gaoli Tujing
+곤자쿠 이야기집¦今昔物語集¦Konjaku Monogatarishu
+구쓰나가 문서¦忽那家文書¦Kutsuna Family Documents
+기쿠치 무조장¦菊池武朝申狀¦Petition of Kikuchi Taketomo
+명덕기¦明德記¦Meitokuki
+모가미가보¦最上家譜¦Mogami Family Chronicle
+산타이야쿠¦三代曆¦Sandaiyaku
+쇼몬기¦將門記¦Shomonki
+오슈 후삼년기¦奧州後三年記¦Oshu Gosannenki
+옥엽¦玉葉¦Gyokuyo
+입정안국론¦立正安國論¦Rissho Ankokuron
+조야군재¦朝野群載¦Choya Gunsai
+종씨가보¦宗氏家譜¦So Family Chronicle
+증경¦增鏡¦Masukagami
+호랴쿠 간기¦保曆間記¦Horyaku Kanki
+홍안사년일기초¦弘安四年日記抄¦Koan Yonen Nikki-sho
+휴가기¦日向記¦Hyugaki

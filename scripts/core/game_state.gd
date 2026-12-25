@@ -3695,6 +3695,7 @@ func load_game() -> bool:
 	stories.clear()
 	births.clear()
 	_add_new_cities()
+	_add_new_people()
 	_fix_ints()
 	if tech["f"] == "":
 		Tech.settle(self)
@@ -3757,6 +3758,23 @@ func _add_new_cities() -> void:
 					people[p["id"]] = _person(p)
 					people[p["id"]]["st"] = "act"
 			succeed(f)
+
+## 저장한 뒤에 명단에 더해진 바깥 나라 사람(일본·송·거란 등)은 하던 판에도 나온다. 이미 죽었을 사람은 빼고, 아직 때가 아닌 사람은 제 해를 기다린다.
+## 우리 쪽 나라는 이 판에서 이미 다른 길을 갔을 수 있어 그대로 둔다. 군주는 바꾸지 않는다.
+func _add_new_people() -> void:
+	for p in GameData.people:
+		var f: String = p["faction"]
+		if people.has(p["id"]) or not GameData.faction_def(f).get("external", false) or int(p["death"]) <= year():
+			continue
+		var g := _person(p)
+		people[g["id"]] = g
+		if g["a"] > year():
+			g["st"] = "wait"
+		elif facs[f]["alive"]:
+			g["st"] = "act"
+			g["c"] = g["home"] if cities[g["home"]]["f"] == f else capital(f)
+		else:
+			g["st"] = "free"
 
 ## JSON은 숫자를 실수로 읽으므로 정수 필드를 되돌린다.
 func _fix_ints() -> void:
