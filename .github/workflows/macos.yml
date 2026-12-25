@@ -12,7 +12,12 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    # 애플 칩과 인텔
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
@@ -23,9 +28,9 @@ jobs:
         run: |
           B=https://github.com/godotengine/godot/releases/download/4.8-stable
           mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
-          curl -sSLf -O "$B/Godot_v4.8-stable_macos.arm64.zip" -O "$B/Godot_v4.8-stable_export_templates.tpz" -O "$B/SHA512-SUMS.txt"
-          grep -E ' (Godot_v4.8-stable_macos.arm64.zip|Godot_v4.8-stable_export_templates.tpz)$' SHA512-SUMS.txt | shasum -a 512 -c
-          unzip -q Godot_v4.8-stable_macos.arm64.zip
+          curl -sSLf -O "$B/Godot_v4.8-stable_macos.$(uname -m).zip" -O "$B/Godot_v4.8-stable_export_templates.tpz" -O "$B/SHA512-SUMS.txt"
+          grep -E " (Godot_v4.8-stable_macos.$(uname -m).zip|Godot_v4.8-stable_export_templates.tpz)\$" SHA512-SUMS.txt | shasum -a 512 -c
+          unzip -q Godot_v4.8-stable_macos.$(uname -m).zip
           T="$HOME/Library/Application Support/Godot/export_templates/4.8.stable"
           mkdir -p "$T"
           unzip -qoj Godot_v4.8-stable_export_templates.tpz templates/macos.zip templates/version.txt -d "$T"
@@ -64,7 +69,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: macos
+          name: ${{ matrix.os }}
           path: |
             screen.png
             frames/f00000059.png
