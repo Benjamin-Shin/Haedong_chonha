@@ -57,6 +57,9 @@ static func show(host: Node, e: Dictionary, ok_text: String) -> void:
 		grid.add_child(r)
 	v.add_child(grid)
 
+	if not e.get("feats", []).is_empty():
+		v.add_child(host._section("이 판에서 얻은 업적"))
+		v.add_child(_rich(host, "\n".join(e["feats"].map(func(n): return "[color=#e8b64a]◆[/color] %s" % I18n.t(n)))))
 	if not e["chart"].is_empty():
 		v.add_child(host._section(e["chart"]["title"]))
 		v.add_child(Chart.new(e["chart"]))

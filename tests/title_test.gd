@@ -39,23 +39,26 @@ func _run() -> void:
 		await process_frame
 	var main = current_scene
 	var data = root.get_node("GameData")
-	for era in data.eras:
-		if era["status"] != "ready":
-			continue
-		for m in ["clan", "life", "nation"]:
-			main.sel_era = era["id"]
-			main.sel_mode = m
-			main._show_title()
-			await process_frame   # 앞 화면이 지워진 뒤에 센다
-			# 인물 규모 줄이 아직 없는 시대도, 인물이 늘어 줄이 생겼을 때처럼 한 줄을 더해 잰다
-			var has_row: bool = main.title_screen.find_children("*", "Button", true, false).any(func(b): return b.text.begins_with("인물 핵심"))
-			if not has_row:
-				var extra = Button.new()
-				extra.text = "인물 핵심 (시험용 줄)"
-				extra.add_theme_font_size_override("font_size", 14)
-				var box: Node = main.title_screen.find_children("*", "GridContainer", true, false)[-1].get_parent()
-				box.add_child(extra)
-				box.move_child(extra, 5)
-			await _look("%s_%s" % [era["id"], m], m == "life")   # 일생 목록은 길어서 굴려 본다
+	for lang in ["ko", "en"]:   # 영어는 제목 아래에 부제가 한 줄 더 있다
+		I18n.set_lang(lang)
+		for era in data.eras:
+			if era["status"] != "ready":
+				continue
+			for m in ["clan", "life", "nation"]:
+				main.sel_era = era["id"]
+				main.sel_mode = m
+				main._show_title()
+				await process_frame   # 앞 화면이 지워진 뒤에 센다
+				# 인물 규모 줄이 아직 없는 시대도, 인물이 늘어 줄이 생겼을 때처럼 한 줄을 더해 잰다
+				var has_row: bool = main.title_screen.find_children("*", "Button", true, false).any(func(b): return b.text.begins_with("인물 핵심"))
+				if not has_row:
+					var extra = Button.new()
+					extra.text = "인물 핵심 (시험용 줄)"
+					extra.add_theme_font_size_override("font_size", 14)
+					var box: Node = main.title_screen.find_children("*", "GridContainer", true, false)[-1].get_parent()
+					box.add_child(extra)
+					box.move_child(extra, 5)
+				await _look("%s_%s_%s" % [lang, era["id"], m], m == "life")   # 일생 목록은 길어서 굴려 본다
+	I18n.set_lang("ko")
 	print("TITLE_TEST ", "OK" if bad == 0 else "FAIL")
 	quit(0 if bad == 0 else 1)

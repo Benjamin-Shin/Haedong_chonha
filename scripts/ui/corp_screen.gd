@@ -870,6 +870,7 @@ func _after() -> void:
 	if busy:
 		return
 	busy = true
+	FeatsWindow.tell(host)
 	while not c.stories.is_empty() or not c.births.is_empty() or not c.prompts.is_empty():
 		if not c.stories.is_empty():
 			var st: Dictionary = c.stories.pop_front()
@@ -912,6 +913,8 @@ func _show_births() -> void:
 	refresh()
 
 func _finish() -> void:
+	Feats.check_corp(c)
+	FeatsWindow.tell(host)
 	var on: bool = c.over == "end" and c.stage == "contemporary"
 	await EndingWindow.show(host, Epilogue.build_corp(c), "다음" if on else "시작 화면으로")
 	if on:

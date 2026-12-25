@@ -225,13 +225,12 @@ func open_help(topic: String = "") -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 16)
 	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 5)
-	# 항목이 늘어도 창이 화면을 넘지 않게 목록만 굴린다
-	var roll := ScrollContainer.new()
-	roll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	roll.custom_minimum_size = Vector2(0, 560)
-	roll.add_child(list)
-	h.add_child(roll)
+	list.add_theme_constant_override("separation", 3)
+	# 항목이 늘어 화면보다 길어지면 목록만 굴린다
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.add_child(list)
+	h.add_child(scroll)
 	var text: RichTextLabel = host._text("")
 	text.fit_content = false
 	text.custom_minimum_size = Vector2(620, 500)
@@ -247,6 +246,7 @@ func open_help(topic: String = "") -> void:
 		if b.button_pressed:
 			_show_topic(text, x)
 		list.add_child(b)
+	scroll.custom_minimum_size.y = minf(700, list.get_combined_minimum_size().y)
 	var d: AcceptDialog = host._dialog("도움말", h, "닫기")
 	d.add_button("길잡이 처음부터 다시 보기", false, "restart")
 	d.custom_action.connect(func(_a):
