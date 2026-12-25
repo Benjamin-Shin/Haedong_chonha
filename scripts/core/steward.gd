@@ -2,7 +2,7 @@ class_name Steward
 extends RefCounted
 ## 성 맡기기: 나라를 명령하는 플레이어가 성을 성주에게 맡기면, 계절이 끝날 때 남은 명령을 성주가 쓴다. 설명은 docs/steward.md.
 ## 맡긴 성에는 cities[성]["steward"] = {f: 맡긴 나라, id: 맡은 성주(없으면 ""), plan: 방침, did: 지난 계절에 한 일, idle: 쉰 까닭}이 붙는다.
-## 출진, 부대와 장수 이동, 등용, 외교는 맡기지 않는다. 플레이어의 일로 남는다.
+## 출진, 부대 이동과 관리 이동, 등용, 외교는 맡기지 않는다. 플레이어의 일로 남는다.
 
 const KEEP := 500                                  # 나라 창고에 남겨 둘 금 (처음 값)
 const KEEPS := [0, 500, 1000, 2000, 5000, 10000]
@@ -127,6 +127,8 @@ static func _gone(game, c: Dictionary, id: String) -> String:
 		what = "세상을 떠났다"
 	elif g["st"] == "act" and g["f"] != c["f"]:
 		what = "%s(으)로 돌아섰다" % game.fname(g["f"])
+	elif Travel.on(g):
+		what = "%s(으)로 길을 떠났다" % game.cities[g["trip"]["to"]]["name"]
 	elif g["st"] == "act" and g["c"] != c["id"]:
 		what = "%s(으)로 옮겨 갔다" % game.cities[g["c"]]["name"]
 	return "%s 성주 %s이(가) %s." % [c["name"], g["name"], what]

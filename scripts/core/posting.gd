@@ -12,14 +12,16 @@ static func _now(game) -> Dictionary:
 	var g: Dictionary = game.pv(game.people[game.hero])
 	if g["st"] in ["dead", "wait"]:
 		return {}
-	var c: Dictionary = game.cities.get(g["c"], {})
+	# 길을 가는 동안에는 떠난 성에 있는 것으로 친다. 지나는 성마다 알리지 않고 닿았을 때 한 번 알린다
+	var at: String = g["trip"]["from"] if Travel.on(g) else g["c"]
+	var c: Dictionary = game.cities.get(at, {})
 	var act: bool = g["st"] == "act"
 	var king: bool = game.hero_is_ruler()
 	var gov: bool = act and not king and not c.is_empty() and c["f"] == g["f"] and game.governor(c["id"]) == g["id"]
 	return {"id": g["id"], "name": g["name"], "act": act, "king": king, "off": int(g["off"]),
 		"post": "군주" if king else (Offices.court_post(g["f"], Offices.track(g), g["off"], game.year()) if act else "벼슬 없음"),
 		"f": g["f"], "fname": game.fname(g["f"]) if game.facs.has(g["f"]) else "",
-		"c": g["c"], "cname": c.get("name", ""), "gov": c["id"] if gov else "", "gname": c["name"] if gov else ""}
+		"c": at, "cname": c.get("name", ""), "gov": c["id"] if gov else "", "gname": c["name"] if gov else ""}
 
 
 ## 지금 모습을 이미 알린 것으로 친다 (새 판, 불러오기, 스스로 고른 이동)
