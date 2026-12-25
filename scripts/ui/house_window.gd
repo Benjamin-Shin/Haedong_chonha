@@ -133,7 +133,8 @@ static func _detail(host: Node, right: VBoxContainer, h: String, ls: Array, act:
 	right.add_child(host._section(Houses.name_of(Game, h)))
 	var men: Array = Game.people.values().filter(func(g): return g["f"] == Game.player and g["st"] == "act" and Houses.of(Game, g) == h) if h != Game.lead else \
 		Game.people.values().filter(func(g): return g["clan"] == Game.lead and g["st"] in ["act", "free", "civ"])
-	men.sort_custom(func(a, b): return Houses.weight(Game, a) > Houses.weight(Game, b))
+	var lords := Houses.lords(Game, Game.player)
+	men.sort_custom(func(a, b): return Houses.weight(Game, a, lords.has(a["id"])) > Houses.weight(Game, b, lords.has(b["id"])))
 	var who := ", ".join(men.slice(0, 6).map(func(g): return "%s(%s)" % [I18n.t(g["name"]), I18n.t(Offices.label(Game, g) if g["st"] == "act" else Game.role(g))]))
 	if men.size() > 6:
 		who += I18n.t(" 외 %d명" % (men.size() - 6))

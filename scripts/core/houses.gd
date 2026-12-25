@@ -46,6 +46,7 @@ static func on(game) -> bool:
 	return game.mode != "nation" and game.lead != ""
 
 
+static var _seen := {}
 static var _bon := {}   # 행적과 이름 → "@본관 성". 같은 글을 되풀이해 읽지 않는다
 static var _named := {}   # 이 시대 가문의 이름 → id
 
@@ -108,16 +109,27 @@ static func royal(game, f: String) -> String:
 
 
 # ───────────── 세도 ─────────────
-static func weight(game, g: Dictionary) -> int:
+## 도읍 밖 성을 맡은 사람들. 한 사람씩 물으면 성마다 온 나라 사람을 훑으므로 한 번에 모은다.
+static func lords(game, f: String) -> Dictionary:
+	var out := {}
+	var cap: String = game.capital(f)
+	for c in game.cities_of(f):
+		if c["id"] != cap:
+			out[game.governor(c["id"])] = true
+	return out
+
+
+static func weight(game, g: Dictionary, lord: bool) -> int:
 	game.pv(g)
 	var w: int = int(g["off"]) * 10 + int(g.get("hon", 0)) * 4 + mini(300, int(g["fame"])) / 10
-	return w + (15 if Court.is_lord(game, g) else 0)
+	return w + (15 if lord else 0)
 
 
 ## 그 나라의 집안을 세도가 큰 순으로: [{id, power, men}]. 왕실은 겨루지 않으므로 빼고, 우리 가문은 늘 넣는다.
 static func list(game, f: String) -> Array:
 	var by := {}
 	var king := royal(game, f)
+	var ls := lords(game, f)
 	for g in game.people.values():
 		if g["f"] != f or g["st"] != "act" and not (g["clan"] == game.lead and g["st"] in ["free", "civ"]):
 			continue
@@ -131,7 +143,7 @@ static func list(game, f: String) -> Array:
 	var more: Array = []
 	for h in by:
 		var men: Array = by[h]
-		var ws: Array = men.map(func(g): return weight(game, g))
+		var ws: Array = men.map(func(g): return weight(game, g, ls.has(g["id"])))
 		ws.sort()
 		ws.reverse()
 		var p: int = ws.slice(0, TOP).reduce(func(m, x): return m + x, 0)
@@ -150,6 +162,13 @@ static func list(game, f: String) -> Array:
 ## 목록에서 우리 가문이 몇째인가 (1부터). 왕실이거나 이 나라에 없으면 0.
 static func place(game, ls: Array) -> int:
 	return place_of(ls, game.lead)
+
+## 화면을 다시 그릴 때마다 묻는 우리 순위. 한 계절에 한 번만 센다.
+static func place_now(game) -> int:
+	var k := [game.t, game.player, game.lead, game.hero]
+	if _seen.get("k", []) != k:
+		_seen = {"k": k, "at": place(game, list(game, game.player))}
+	return _seen["at"]
 
 static func place_of(ls: Array, h: String) -> int:
 	for i in ls.size():

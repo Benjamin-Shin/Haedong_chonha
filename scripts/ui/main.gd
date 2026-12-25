@@ -1715,7 +1715,7 @@ func _hero_panel() -> void:
 
 func _house_button() -> Button:
 	var b = Button.new()
-	var at := Houses.place(Game, Houses.list(Game, Game.player))
+	var at := Houses.place_now(Game)
 	b.text = "가문" + (" · " + "세도 %d위" % at if at > 0 else "")
 	if Houses.can_pick_way(Game):
 		b.text += " · 가풍을 고를 수 있음"
