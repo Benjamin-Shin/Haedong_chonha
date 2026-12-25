@@ -22,6 +22,7 @@
 - 난이도(`docs/difficulty.md`): 싸움, 살림, 재해, 외교를 따로 맞추고 놀다가 바꾼다
 - 자연재해(`docs/woes.md`): 조짐, 닥침, 대응, 뒤끝. 둑과 저수지, 구휼 창고, 의원으로 대비한다
 - 외교(`docs/diplomacy.md`): 기한 있는 약속, 신의, 찾아오는 사신, 역사 속 원정과 외교
+- 무역(`docs/trade.md`): 교역 약속을 맺은 나라와 여는 교역로, 받아 올 것, 상인의 상단
 - 관리 이동(`docs/travel.md`): 군사 없이 사람만 먼 우리 성으로 보낸다. 길은 게임이 찾고, 한 계절에 3칸을 간다
 - 재야의 유랑과 인재 구하기(`docs/offices.md`): 재야 인물이 계절마다 성 사이를 떠돌고, 성을 맡으면 이웃 성의 재야를 수소문하거나 왕에게 사람을 보내 달라고 청한다
 - 왕에게 출전 건의하기(`docs/offices.md`): 왕을 섬기는 벼슬아치가 칠 성을 골라 청하고, 왕이 받아들이면 곧바로 출진한다. 직접 이끌 수도 있다
@@ -120,6 +121,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/ui/skirmish_scene.gd` | 직접 지휘하는 싸움의 화면 (`skirmish_board.gd` 격자 전장 그림과 연출) |
 | `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |
 | `scripts/ui/bgm.gd` | 배경 음악 (자동 로드 `Bgm`). 곡 넣는 법은 `docs/music.md` |
+| `homepage/` | 홍보 웹페이지. 게임과 따로 돈다 (`homepage/README.md`) |
 | `tests/` | 스모크 테스트, 밸런스 측정, 화면 캡처 스크립트 |
 
 규칙은 화면과 분리되어 있어서 새 시대를 더할 때는 `data/<시대>/` 폴더를 만들고 엔진 코드는 최소한으로 고칩니다.

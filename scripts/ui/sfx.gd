@@ -14,7 +14,7 @@ const DEFAULT_VOLUME := 0.8
 ## 주인공의 행동(Game.hero_act) → 소리
 const HERO := {
 	"train": "train", "socialize": "hire", "child": "birth", "feast": "hire", "duty": "march", "ask_city": "march", "remonstrate": "page",
-	"faction": "market", "usurp": "horn", "leave": "page", "serve": "stamp", "wander": "march", "trade": "market",
+	"faction": "market", "usurp": "horn", "leave": "page", "serve": "stamp", "wander": "march", "trade": "market", "caravan": "market",
 	"donate": "market", "craft": "wall", "farm": "farm", "enlist": "recruit", "become_merchant": "market",
 	"labor": "farm", "teach": "page", "freedom": "birth", "flee": "march",
 }
