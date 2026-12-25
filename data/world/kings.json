@@ -1,11 +1,11 @@
 {
  "_note": "왕의 성격. kinds의 share는 성주가 바칠 규정에 더하는 몫, house는 해마다 저절로 쓰는 금(한 해 금 수입에서), whim은 왕이 고집하는 금(한 해 몫, 두 해에 한 번 묻는다). kings는 기록으로 확인한 왕만 적는다. from이 없으면 처음부터 그 성격이다. 설명은 docs/kings.md",
  "kinds": {
-  "kind": {"name": "어진 왕", "desc": "성주에게서 덜 걷고 궁궐 살림을 아낀다", "share": -0.1, "house": 0.05, "whim": 0.0},
-  "frugal": {"name": "검소한 왕", "desc": "궁궐 살림을 크게 줄인다", "share": 0.0, "house": 0.03, "whim": 0.0},
-  "normal": {"name": "보통", "desc": "규정대로 걷고 쓴다", "share": 0.0, "house": 0.1, "whim": 0.0},
-  "lavish": {"name": "사치스러운 왕", "desc": "성주에게서 더 걷고, 공사와 잔치에 곳간을 쓴다", "share": 0.1, "house": 0.1, "whim": 0.15, "loy": 2, "calm": 15, "grudge": 10},
-  "tyrant": {"name": "포악한 왕", "desc": "성주에게서 크게 걷고, 말리는 신하를 벌한다", "share": 0.2, "house": 0.1, "whim": 0.25, "loy": 3, "calm": -10, "grudge": 20}
+  "kind": {"name": "어진 왕", "desc": "성주에게서 덜 걷고 궁궐 살림을 아낀다", "share": -0.1, "house": 0.05, "whim": 0.0, "aid": 0.9},
+  "frugal": {"name": "검소한 왕", "desc": "궁궐 살림을 크게 줄인다", "share": 0.0, "house": 0.03, "whim": 0.0, "aid": 0.7},
+  "normal": {"name": "보통", "desc": "규정대로 걷고 쓴다", "share": 0.0, "house": 0.1, "whim": 0.0, "aid": 0.5},
+  "lavish": {"name": "사치스러운 왕", "desc": "성주에게서 더 걷고, 공사와 잔치에 곳간을 쓴다", "share": 0.1, "house": 0.1, "whim": 0.15, "aid": 0.25, "loy": 2, "calm": 15, "grudge": 10},
+  "tyrant": {"name": "포악한 왕", "desc": "성주에게서 크게 걷고, 말리는 신하를 벌한다", "share": 0.2, "house": 0.1, "whim": 0.25, "aid": 0.05, "loy": 3, "calm": -10, "grudge": 20}
  },
  "whims": [
   {"id": "palace", "title": "새 궁궐", "text": "왕이 새 궁궐을 짓겠다고 합니다.", "did": "새 궁궐을 짓는 데"},
