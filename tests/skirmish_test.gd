@@ -313,7 +313,12 @@ func _roles() -> void:
 
 ## 화면 대신: 번갈아 자동 처리하거나, 한 수마다 한 프레임씩 쉬며 끝까지 둔다
 func _ui(ctx: Dictionary):
-	if asked.size() % 2 == 1:
+	if ctx.has("sea"):      # 해전은 늘 끝까지 둔다. 보고는 이어지는 상륙전에서만 센다
+		asked.append("sea")
+		var n := Naval.new(Game, ctx["A"], ctx["D"], ctx["src"], ctx["tgt"], ctx["side"], ctx["role"])
+		n.finish_auto()
+		return n
+	if (asked.count("direct") + asked.count("auto")) % 2 == 1:
 		asked.append("auto")
 		return null
 	asked.append("direct")

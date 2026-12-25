@@ -3,6 +3,8 @@
 플레이어가 공격하거나 공격받으면 "직접 싸운다"와 "자동으로 처리" 가운데 고른다. 턴 중에 걸려 온 싸움은 "이번 계절은 모두 자동으로"도 고를 수 있다.
 직접 싸우면 칸 위에서 부대를 움직인다. 자동으로 맡긴 싸움과 컴퓨터끼리의 싸움은 `Battle.fight`로 바로 판정한다.
 
+바다에서 배로 싸우는 해전은 `docs/naval.md`에 있다.
+
 규칙은 `scripts/core/skirmish.gd`, 화면은 `scripts/ui/skirmish_scene.gd`와 `skirmish_board.gd`에 있다.
 
 ## 전장

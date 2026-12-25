@@ -61,7 +61,7 @@ static func terrain_mult(ter: Dictionary) -> float:
 		m *= RIVER_DEF
 	if str(ter.get("pass", "")) != "":
 		m *= PASS_DEF
-	if ter.get("sea", false):
+	if ter.get("sea", false) and not ter.get("sea_won", false):
 		m *= SEA_DEF
 	if ter.get("site", "") == "fort":
 		m *= FORT_DEF
@@ -77,7 +77,9 @@ static func terrain_text(ter: Dictionary) -> String:
 		parts.append("%s 건너기 (수비 +%d%%)" % [ter["river"], roundi((RIVER_DEF - 1.0) * 100)])
 	if str(ter.get("pass", "")) != "":
 		parts.append("%s 고갯길 (수비 +%d%%)" % [ter["pass"], roundi((PASS_DEF - 1.0) * 100)])
-	if ter.get("sea", false):
+	if ter.get("sea_won", false):
+		parts.append("바다에서 이겨 거침없이 상륙")
+	elif ter.get("sea", false):
 		parts.append("바다를 건너 상륙 (수비 +%d%%)" % roundi((SEA_DEF - 1.0) * 100))
 	if ter.get("site", "") == "fort":
 		parts.append("비탈 위의 %s (수비 +%d%%)" % [fort_name(ter), roundi((FORT_DEF - 1.0) * 100)])
@@ -165,7 +167,7 @@ static func open(game, a: Dictionary, d: Dictionary) -> Dictionary:
 		tmul *= RIVER_DEF
 	if pass_:
 		tmul *= PASS_DEF
-	var sea: bool = ter.get("sea", false)
+	var sea: bool = ter.get("sea", false) and not ter.get("sea_won", false)
 	var fort: bool = ter.get("site", "") == "fort" and walls      # 유인에 넘어가 들판으로 내려오면 비탈의 이점도 없다
 	if sea:
 		tmul *= SEA_DEF
