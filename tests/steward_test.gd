@@ -188,6 +188,7 @@ func _run() -> void:
 	# 턴을 이어 가도 멈추지 않고, 남길 금을 지킨다
 	main.auto_battles = true   # 적이 쳐들어오면 묻는 창에서 멈추지 않게
 	S.give_all(Game, "auto")
+	main.auto_battles = true   # 쳐들어온 적과 직접 싸울지 묻는 창에서 멈추지 않게
 	for i in 12:
 		await Game.end_turn()
 		Game.pending_choices.clear(); Game.stories.clear(); Game.steward_news.clear()
