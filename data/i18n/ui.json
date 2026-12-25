@@ -2368,7 +2368,7 @@
 "%s의 후원을 받다.": ["Receives the patronage of {0}.", "{0}の後援を受ける。", "接受{0}的庇护。"],
 "%s, %s을(를) 가풍으로 삼다.": ["{0} takes {1} as its family tradition.", "{0}、{1}を家風とする。", "{0}以{1}为家风。"],
 "이제 %s이(가) 우리 가문의 가풍이다.": ["{0} is now our family tradition.", "これより{0}が当家の家風である。", "从此{0}就是我家的家风。"],
-"가풍을 정할 수 있게 되었다. 「가문」에서 고른다.": ["You can now choose a family tradition. Choose it under \"Houses\".", "家風を定められるようになった。「家門」で選ぶ。", "可以确立家风了。请在“家族”中选择。"],
+"가풍을 정할 수 있게 되었다. 「가문」에서 고른다.": ["You can now choose a family tradition. Choose it under \"Family\".", "家風を定められるようになった。「一族」で選ぶ。", "可以确立家风了。请在“家族”中选择。"],
 "가풍 「%s」이(가) %d단계가 되었다.": ["The family tradition \"{0}\" has reached level {1}.", "家風「{0}」が{1}段階になった。", "家风“{0}”升至{1}级。"],
 "%s이(가) %s에서 세도가 가장 큰 집안이 되다.": ["{0} becomes the most powerful house in {1}.", "{0}が{1}で最も勢いのある家となる。", "{0}成为{1}权势最大的家族。"],
 "%s의 후원이 끝났다.": ["The patronage of {0} has ended.", "{0}の後援が終わった。", "{0}的庇护结束了。"],

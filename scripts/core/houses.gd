@@ -42,14 +42,20 @@ const LOW := ["merchant", "artisan", "commoner", "servant", "slave"]
 
 
 # ───────────── 집안 ─────────────
+## GameData를 이름으로 바로 쓰면, 화면 없이 Bonds나 Court를 먼저 여는 시험에서 이 스크립트가 열리지 않는다
+static func _pack(game) -> Node:
+	return game.get_node("/root/GameData")
+
+
 static func on(game) -> bool:
 	return game.mode != "nation" and game.lead != ""
 
 
 static var _bon := {}   # 행적과 이름 → "@본관 성". 같은 글을 되풀이해 읽지 않는다
+static var _named := {}   # 이 시대 가문의 이름 → id
 
 ## 행적에 적힌 본관으로 집안을 안다. 이미 있는 가문이면 그 id. 적혀 있지 않으면 "".
-static func _recorded(g: Dictionary) -> String:
+static func _recorded(game, g: Dictionary) -> String:
 	var bio := str(g.get("bio", ""))
 	var k := bio + str(g["name"])
 	if not _bon.has(k):
@@ -57,11 +63,14 @@ static func _recorded(g: Dictionary) -> String:
 		var sur := "" if m == null else str(g["name"]).left(2 if str(g["name"]).left(2) in TWO else 1)
 		_bon[k] = "" if m == null else "@%s %s" % [m.get_string(1), sur]
 	var h: String = _bon[k]
-	if h != "":
-		for c in GameData.clans:
-			if GameData.clans[c].get("name", "") == h.substr(1) + "씨":
-				return c
-	return h
+	if h == "":
+		return ""
+	var clans: Dictionary = _pack(game).clans
+	if _named.get("n", -1) != clans.size() or _named.get("era", "") != game.era_id:
+		_named = {"n": clans.size(), "era": game.era_id, "ids": {}}
+		for c in clans:
+			_named["ids"][clans[c].get("name", "")] = c
+	return _named["ids"].get(h.substr(1) + "씨", h)
 
 
 ## 출가한 사람. 집안을 이루지 않으므로 순위에서 뺀다.
@@ -76,7 +85,7 @@ static func of(game, g: Dictionary) -> String:
 	for i in 20:
 		if r["clan"] != null and str(r["clan"]) != "":
 			return str(r["clan"])
-		var b := _recorded(r)
+		var b := _recorded(game, r)
 		if b != "":
 			return b
 		if r["father"] == null or not game.people.has(r["father"]):
@@ -89,7 +98,7 @@ static func name_of(game, h: String) -> String:
 	if h.begins_with("@"):
 		return h.substr(1) + "씨"
 	if not h.begins_with("~"):
-		return GameData.clans.get(h, {}).get("name", game.houses.get("names", {}).get(h, h))
+		return _pack(game).clans.get(h, {}).get("name", game.houses.get("names", {}).get(h, h))
 	var id := h.substr(1)
 	if game.people.has(id):
 		return "%s의 집안" % game.people[id]["name"]
@@ -318,13 +327,13 @@ static func surname(game, h: String) -> String:
 	if h.begins_with("@"):
 		return h.get_slice(" ", 1)
 	if not h.begins_with("~"):
-		return GameData.clans.get(h, {}).get("surname", "")
-	return _sur_of(game.people[h.substr(1)]["name"]) if game.people.has(h.substr(1)) else ""
+		return _pack(game).clans.get(h, {}).get("surname", "")
+	return _sur_of(game, game.people[h.substr(1)]["name"]) if game.people.has(h.substr(1)) else ""
 
 
-static func _sur_of(full: String) -> String:
+static func _sur_of(game, full: String) -> String:
 	var best := ""
-	for s in GameData.surnames:
+	for s in _pack(game).surnames:
 		var x := str(s.get("surname", ""))
 		if x.length() > best.length() and full.begins_with(x) and full.length() >= x.length() + 1 and full.length() <= x.length() + 2:
 			best = x
@@ -569,7 +578,7 @@ static func keeps(game, g: Dictionary) -> bool:
 ## 시대가 바뀌면 같은 성씨의 새 가문 id로도 사이를 이어 준다 (surnames.json의 clans).
 static func carry(game, old_era: String, new_era: String) -> void:
 	var ties: Dictionary = game.houses.get("ties", {})
-	for s in GameData.surnames:
+	for s in _pack(game).surnames:
 		var m: Dictionary = s.get("clans", {}) if s.get("clans") is Dictionary else {}
 		var a := str(m.get(old_era, ""))
 		var b := str(m.get(new_era, ""))
