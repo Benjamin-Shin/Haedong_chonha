@@ -15,6 +15,7 @@ const SHEETS := {
 	"icons/sheet_life": ["donate", "craft", "labor", "freedom", "flee", "strike", "duel", "retreat", "signal"],
 	"icons/sheet_war": ["fire", "water", "confuse", "rally", "wait", "speed", "result", "horn", "year"],
 	"icons/sheet_corp": ["rivals", "market", "money", "house", "gov", "plant", "branch", "ad", "sell"],
+	"icons/sheet_house": ["fame", "prestige", "years", "dike", "granary", "clinic"],
 }
 ## 주인공의 할 일(Game.hero_actions의 id) → 아이콘
 const HERO_ICONS := {"train": "practice", "socialize": "socialize", "child": "wed", "feast": "feast", "duty": "duty",
