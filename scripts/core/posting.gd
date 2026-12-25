@@ -19,7 +19,8 @@ static func _now(game) -> Dictionary:
 	var king: bool = game.hero_is_ruler()
 	var gov: bool = act and not king and not c.is_empty() and c["f"] == g["f"] and game.governor(c["id"]) == g["id"]
 	return {"id": g["id"], "name": g["name"], "act": act, "king": king, "off": int(g["off"]),
-		"post": "군주" if king else (Offices.court_post(g["f"], Offices.track(g), g["off"], game.year()) if act else "벼슬 없음"),
+		"post": "군주" if king else (Offices.own_post(game, g) if act else "벼슬 없음"),
+		"step": int(g["off"]) * 20 + maxi(0, Ladder.at(game, g)),
 		"f": g["f"], "fname": game.fname(g["f"]) if game.facs.has(g["f"]) else "",
 		"c": at, "cname": c.get("name", ""), "gov": c["id"] if gov else "", "gname": c["name"] if gov else ""}
 
@@ -48,8 +49,8 @@ static func take(game) -> Dictionary:
 		return {}
 	var heir: bool = a["id"] != b["id"]
 	var moved: bool = a["c"] != b["c"]
-	var rose: bool = b["act"] and (b["off"] > a["off"] or b["king"] and not a["king"])
-	var fell: bool = a["act"] and (not b["act"] or b["off"] < a["off"] or a["king"] and not b["king"])
+	var rose: bool = b["act"] and (b["step"] > a.get("step", b["step"]) or b["king"] and not a["king"])
+	var fell: bool = a["act"] and (not b["act"] or b["step"] < a.get("step", b["step"]) or a["king"] and not b["king"])
 	var served: bool = a["act"] and b["act"] and a["f"] != b["f"]
 	var gov: bool = a["gov"] != b["gov"]
 	if not (heir or moved or rose or fell or served or gov):

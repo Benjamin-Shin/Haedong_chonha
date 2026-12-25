@@ -30,7 +30,7 @@ static func track_name(g: Dictionary) -> String:
 
 
 ## [시작 해, 이름] 목록에서 그 해의 이름
-static func _at(rows: Array, y: int) -> String:
+static func at_year(rows: Array, y: int) -> String:
 	var out := ""
 	for r in rows:
 		if y >= int(r[0]):
@@ -57,8 +57,16 @@ static func capped(game, g: Dictionary) -> bool:
 
 ## 관직 단계의 이름 (지금 맡은 성은 따지지 않는다)
 static func court_post(f: String, trk: String, off: int, y: int) -> String:
+	var rung := Ladder.first_post(f, trk, off, y)
+	if rung != "":
+		return rung
 	var rows: Dictionary = system(f).get("posts", {}).get(trk, {})
-	return _at(rows[str(off)], y) if rows.has(str(off)) else COMMON[trk][clampi(off, 0, 5)]
+	return at_year(rows[str(off)], y) if rows.has(str(off)) else COMMON[trk][clampi(off, 0, 5)]
+
+## 이 사람의 관직 이름 (맡은 성은 따지지 않는다). 벼슬 사다리가 있는 나라는 품계까지 적는다
+static func own_post(game, g: Dictionary) -> String:
+	var rung := Ladder.post(game, g)
+	return "%s %s" % [Ladder.rank(game, g), rung] if rung != "" else court_post(g["f"], track(g), g["off"], game.year())
 
 ## 성을 맡은 사람의 직함: 큰 고을인지, 작은 성인지에 따라 다르다
 static func governor_title(f: String, cid: String, trk: String, y: int) -> String:
@@ -68,10 +76,10 @@ static func governor_title(f: String, cid: String, trk: String, y: int) -> Strin
 	if gov["special"].has(cid):
 		return gov["special"][cid]
 	if y >= int(gov["secondary"]["from"]) and cid in gov["secondary"]["cities"]:
-		return _at(gov["secondary"]["any"], y)
+		return at_year(gov["secondary"]["any"], y)
 	if cid in gov["province"]["cities"]:
-		return _at(gov["province"]["any"], y)
-	return _at(gov["town"][trk], y)
+		return at_year(gov["province"]["any"], y)
+	return at_year(gov["town"][trk], y)
 
 ## 이 사람이 지금 맡은 자리의 이름
 static func post(game, g: Dictionary) -> String:
@@ -82,7 +90,8 @@ static func post(game, g: Dictionary) -> String:
 		return "군주"
 	if Court.is_lord(game, g):
 		return "%s %s" % [game.cities[g["c"]]["name"], governor_title(g["f"], g["c"], track(g), game.year())]
-	return court_post(g["f"], track(g), g["off"], game.year())
+	var rung := Ladder.post(game, g)
+	return rung if rung != "" else court_post(g["f"], track(g), g["off"], game.year())
 
 
 ## 관등의 이름. 관직 단계와 공적으로 정해지고, 명예 관등이 더 높으면 그것을 쓴다. 관등이 없는 나라는 공신 등급만 있다.
@@ -94,7 +103,9 @@ static func grade(game, g: Dictionary) -> String:
 	var sys := system(g["f"])
 	var hon: int = g.get("hon", 0)
 	if sys.is_empty():
-		return COMMON_HON[clampi(hon, 0, HON_MAX)]
+		var rank := Ladder.rank(game, g)
+		var given: String = COMMON_HON[clampi(hon, 0, HON_MAX)]
+		return rank + " · " + given if rank != "" and given != "" else rank + given
 	if capped(game, g):
 		if hon > 0:
 			return sys["low_honors"][mini(hon, LOW_HON_MAX) - 1]
