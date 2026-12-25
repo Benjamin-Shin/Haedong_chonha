@@ -250,6 +250,7 @@ static func _hurt(game, w: Dictionary, c: Dictionary) -> void:
 		m *= Difficulty.v(game, "woe", "harm")
 	if w.get("again", false):
 		m *= 0.6
+	m *= Tech.mul(game, c["f"], w["k"], c["id"])
 	if e.has("blight"):
 		c["blight"] = clampf(maxf(float(c.get("blight", 0.0)), e["blight"] * m), 0.0, 0.9)
 	c["loy"] = maxi(0, c["loy"] - roundi(e.get("loy", 0) * m))

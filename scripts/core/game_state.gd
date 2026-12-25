@@ -24,6 +24,7 @@ var people: Dictionary = {}
 var rel: Dictionary = {}
 var ally: Dictionary = {}
 var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
+var tech: Dictionary = Tech.fresh()     # 기술 (tech.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
 var affairs: Dictionary = Affairs.fresh()   # 찾아오는 일과 저울, 큰일, 벼슬에 머문 햇수 (affairs.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
@@ -74,6 +75,7 @@ func new_game(faction_id: String, era: String = "", play_mode: String = "nation"
 	hero = lead_id if play_mode == "person" else ""
 	player = faction_id
 	_populate()
+	Tech.settle(self)
 	_begin()
 
 
@@ -108,6 +110,7 @@ func _reset() -> void:
 	dip = Pacts.fresh()
 	affairs = Affairs.fresh()
 	trade = Trade.fresh()
+	tech = Tech.fresh()
 
 
 ## 판을 접는다. 시작 화면에서는 시대를 바꿔 고를 때마다 GameData가 달라지므로, 끝난 판이 남아 있으면 지도가 없는 성과 세력을 찾다 멈춘다.
@@ -428,8 +431,18 @@ func cmd_train(c: Dictionary) -> String:
 	return "%s 훈련 +%d" % [c["name"], inc]
 
 ## 천 명을 뽑는 데 드는 금. 말과 쇠를 들여오는 교역로가 있으면 싸진다.
+## 기술. Troops와 Travel은 Tech를 바로 부르지 않는다: 자동 로드보다 먼저 읽히는 시험에서도 열리게.
+func has_tech(f: String, id: String) -> bool:
+	return Tech.has(self, f, id)
+
+func tech_k(f: String, key: String) -> float:
+	return Tech.k(self, f, key)
+
+func tech_war(f: String) -> float:
+	return Tech.war(self, f)
+
 func recruit_price(c: Dictionary) -> int:
-	return roundi(100 * (1.0 - Trade.arms(self, c["f"])))
+	return roundi(100 * (1.0 - Trade.arms(self, c["f"])) * (1.0 - Tech.k(self, c["f"], "recruit")))
 
 func recruit_max(c: Dictionary) -> int:
 	return maxi(0, mini(mini(int(c["pop"] * 0.15 / 1000) * 1000, int(purse(c)["gold"] / recruit_price(c)) * 1000), 10000))
@@ -1182,6 +1195,8 @@ func hero_actions() -> Array:
 				out.append(["usurp", "왕위를 노린다", "영향력과 병력으로 왕위를 빼앗는다. 실패하면 목숨을 잃는다", here and (g["off"] >= 3 or g.get("hon", 0) >= 3) and g["infl"] >= 70])
 				if Court.can_ask_city(self, g):
 					out.append(["ask_city", "외직을 청한다", "도읍의 자리를 내놓고 성주로 나간다. 대신·재상이면 명예 관등을 받는다", ok])
+				if Tech.can_help(self):
+					out.append(["research", "연구를 돌본다", "맡은 %s 연구를 앞당긴다 (공적 +2)" % Tech.def(tech["now"])["name"], here])
 				out.append(["leave", "벼슬을 버린다", "재야로 물러난다", ok])
 		"free":
 			out.append(["serve", "출사 청원", "%s에 벼슬을 청한다" % fname(c.get("f", "")), ok and not c.is_empty() and facs[c["f"]]["alive"]])
@@ -1195,6 +1210,8 @@ func hero_actions() -> Array:
 					out.append(["donate", "헌납 · 금 600", "나라에 재물을 바쳐 벼슬을 얻는다 (매관)", ok and g["gold"] >= 600])
 				"artisan":
 					out.append(["craft", "제작", "물건을 만들어 판다 (재산 +, 성 상업·성벽 +)", ok])
+					if Tech.can_help(self):
+						out.append(["research", "연구를 돕는다", "나라의 %s 연구에 손을 보탠다 (재산 조금, 명성 +2). 이룰 때까지 네 번 도우면 벼슬을 얻는다" % Tech.def(tech["now"])["name"], ok])
 					out.append(["donate", "헌납 · 금 600", "나라에 재물을 바쳐 벼슬을 얻는다", ok and g["gold"] >= 600])
 				"commoner":
 					out.append(["farm", "농사", "땅을 일군다 (재산 +, 성 농업 +)", ok])
@@ -1305,6 +1322,8 @@ func hero_act(id: String) -> String:
 			raise_dev(c, "comm", 3)
 			raise_dev(c, "def", 3)
 			msg = "물건을 만들어 금 %d을(를) 벌었다." % earn2
+		"research":
+			msg = Tech.help(self)
 		"farm":
 			g["gold"] += roundi((25 + randi_range(0, 15)) * Difficulty.v(self, "purse", "income"))
 			raise_dev(c, "agri", 2)
@@ -1541,6 +1560,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 		player = hf
 	elif cities.has(people[hero]["c"]):
 		player = cities[people[hero]["c"]]["f"]
+	Tech.settle(self)
 	Party.setup(self)
 	affairs = Affairs.fresh()
 	Affairs.sync(self)
@@ -1920,6 +1940,7 @@ func end_turn() -> void:
 		hero_ap = 0
 	Pacts.season(self)
 	Trade.season(self)
+	Tech.season(self)
 	if season() == 0:
 		_yearly()
 		_checkpoints()
@@ -2082,9 +2103,9 @@ func city_income(c: Dictionary) -> Dictionary:
 	var lf: float = 0.5 + c["loy"] / 200.0
 	if c.has("store") or (c["f"] == player and commands_nation()):
 		lf *= Difficulty.v(self, "purse", "income")
-	return {"market": 0 if c.has("shut") else roundi(c["comm"] * MARKET_RATE * lf * _trade_mult(c)),
+	return {"market": 0 if c.has("shut") else roundi(c["comm"] * MARKET_RATE * lf * _trade_mult(c) * (1.0 + Tech.k(self, c["f"], "market", c["id"]))),
 		"tax": 0 if c.get("taxfree", false) else roundi((c["agri"] * TAX_AGRI + c["pop"] * TAX_POP) * lf),
-		"harvest": roundi(c["agri"] * HARVEST_RATE * lf * (1.0 - float(c.get("blight", 0.0)))), "eat": roundi(c["tr"] / UPKEEP_DIV)}
+		"harvest": roundi(c["agri"] * HARVEST_RATE * lf * (1.0 - float(c.get("blight", 0.0))) * (1.0 + Tech.k(self, c["f"], "harvest", c["id"]))), "eat": roundi(c["tr"] / UPKEEP_DIV)}
 
 func _economy() -> void:
 	var got_tax = 0
@@ -2891,7 +2912,7 @@ func advance_era() -> bool:
 	if not can_advance():
 		return false
 	var prev = {"era": GameData.era["name"], "year": year(), "facs": facs.duplicate(true), "cities": cities.duplicate(true),
-		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "dip": dip.duplicate(true), "trade": trade.duplicate(true), "t": t, "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
+		"people": people.duplicate(true), "rel": rel.duplicate(), "ally": ally.duplicate(), "dip": dip.duplicate(true), "trade": trade.duplicate(true), "tech": tech.duplicate(true), "t": t, "lords": lords.duplicate(true), "chron": chron.duplicate(), "trail": trail.duplicate(), "trail_who": trail_who.duplicate(),
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = _kept_clans()
@@ -3103,6 +3124,7 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 		return n if images.has(n) else ""
 	Pacts.carry(self, prev["dip"], prev["t"], now_id)
 	Trade.carry(self, prev["trade"], now_id)
+	Tech.carry(self, prev["tech"])
 	for f in facs:
 		if facs[f]["alive"]:
 			capital(f)
@@ -3530,7 +3552,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "affairs": affairs}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "tech": tech, "affairs": affairs}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3578,6 +3600,7 @@ func load_game() -> bool:
 	woes = data.get("woes", []); big_woe = data.get("big_woe", {})
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
 	trade = Trade.fresh().merged(data.get("trade", {}), true)
+	tech = Tech.fresh().merged(data.get("tech", {}), true)   # 옛 저장이면 비어 있다. 아래에서 채운다
 	affairs = Affairs.load_state(data.get("affairs", {}))
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
@@ -3587,6 +3610,8 @@ func load_game() -> bool:
 	births.clear()
 	_add_new_cities()
 	_fix_ints()
+	if tech["f"] == "":
+		Tech.settle(self)
 	pending_choices.clear(); reports.clear(); dip_used = data.get("dip_used", false)
 	Posting.seen(self)
 	Crown.seen(self)

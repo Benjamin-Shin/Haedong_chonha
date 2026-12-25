@@ -29,6 +29,7 @@ var crown_log_only = false       # 켜면 왕이 바뀐 것을 창으로 띄우�
 var end_btn: Button
 var dip_btn: Button
 var trade_btn: Button
+var tech_btn: Button
 var auto_btn: Button
 var top_btns: Array = []         # [단추, 아이콘]. 자리가 모자라면 아이콘을 뗀다
 var side_scroll: ScrollContainer
@@ -186,7 +187,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["무역", _on_trade, "market"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["도움말", _on_help, ""], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["무역", _on_trade, "market"], ["기술", _on_tech, "learn"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["도움말", _on_help, ""], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -216,6 +217,9 @@ func _build_ui() -> void:
 		if b[0] == "무역":
 			trade_btn = btn
 			spots["trade"] = btn
+		if b[0] == "기술":
+			tech_btn = btn
+			spots["tech"] = btn
 		if b[0] == "자동 내정":
 			auto_btn = btn
 
@@ -990,6 +994,8 @@ func _refresh() -> void:
 	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
 	trade_btn.disabled = busy or not (Game.commands_nation() or not Game.fief().is_empty())
 	trade_btn.tooltip_text = "교역 약속을 맺은 나라와 길을 열고, 받아 올 것을 고른다" if not trade_btn.disabled else "나라를 다스리거나 성주일 때 정할 수 있다"
+	tech_btn.disabled = busy
+	tech_btn.tooltip_text = "연구하는 것: %s · %d계절 남음" % [Tech.def(Game.tech["now"])["name"], Tech.left(Game, Tech.def(Game.tech["now"]), Game.tech["who"])] if Game.tech["now"] != "" else "나라가 가진 기술을 보고, 새 기술을 연구한다"
 	# 이번 계절에 명령이 남은 성이 없으면 자동 내정을 누를 수 없다
 	auto_btn.disabled = busy or not Game.can_auto_develop()
 	auto_btn.tooltip_text = "이번 계절에 명령이 남은 성의 내정을 컴퓨터에게 맡긴다. 성주에게 맡긴 성은 성주가 하므로 뺀다" if not auto_btn.disabled else "이번 계절에 직접 명령할 성이 남아 있지 않다"
@@ -1197,8 +1203,8 @@ func _refresh_side() -> void:
 	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
 		"금이 들지 않는다. 명령 하나를 쓰고, 성마다 한 계절에 한 번만 할 수 있다" if tired.is_empty() else tired[1])
 	_cmd("출진", can and foes and c["tr"] >= 1000, func(): _set_mode("attack"), "attack")
-	_cmd("부대 이동\n이웃 성", can and friends, func(): _set_mode("move"), "move", "군사와 장수를 맞닿은 우리 성으로 곧바로 보낸다. 명령 하나를 쓴다")
-	_cmd("관리 이동\n계절에 %d칸" % Travel.STEP, not busy and not gs.is_empty() and not Travel.targets(Game, c).is_empty(), func(): _set_mode("travel"), "people",
+	_cmd("부대 이동\n" + ("철도로 %d칸" % Travel.HAUL if Travel.step(Game, Game.player) > Travel.STEP else "이웃 성"), can and friends, func(): _set_mode("move"), "move", "군사와 장수를 맞닿은 우리 성으로 곧바로 보낸다. 명령 하나를 쓴다")
+	_cmd("관리 이동\n계절에 %d칸" % Travel.step(Game, Game.player), not busy and not gs.is_empty() and not Travel.targets(Game, c).is_empty(), func(): _set_mode("travel"), "people",
 		"군사 없이 사람만 먼 우리 성으로 보낸다. 이 성의 명령은 쓰지 않는다. 도착할 때까지는 어느 성에서도 일하지 못한다")
 	_cmd("등용\n재야 %d명" % fr.size(), can and not fr.is_empty(), _on_hire, "hire")
 	_cmd("수소문\n금 %d" % Talent.SEEK_COST, can and F["gold"] >= Talent.SEEK_COST, _on_seek, "seek", "가까운 다른 성에 있는 재야를 찾아 이 성으로 부른다")
@@ -1696,6 +1702,16 @@ func _hero_panel() -> void:
 		mb.pressed.connect(_on_mission)
 		spots["mission"] = mb
 		side_box.add_child(mb)
+	if Tech.can_ask(Game):
+		var rb = Button.new()
+		var rw: int = Tech.ask_wait(Game)
+		rb.text = "왕에게 연구를 건의한다" + ("" if rw == 0 else " · %d계절 뒤" % rw)
+		Art.set_icon(rb, "learn")
+		rb.tooltip_text = "기술을 골라 연구하자고 청한다. 받아들여지면 내가 맡는다. 계절의 할 일 횟수는 쓰지 않는다"
+		rb.disabled = busy or rw > 0 or Tech.open(Game).is_empty()
+		rb.pressed.connect(_on_tech)
+		spots["ask_tech"] = rb
+		side_box.add_child(rb)
 	if Campaign.eligible(Game):
 		var wb = Button.new()
 		var ww: int = Campaign.wait(Game)
@@ -2152,8 +2168,9 @@ func _targets() -> Array:
 		return []
 	if mode == "travel":
 		return Travel.targets(Game, Game.cities[mode_src])
-	return GameData.adj[mode_src].filter(func(id):
-		return Game.cities[id]["f"] != Game.player if mode == "attack" else Game.cities[id]["f"] == Game.player)
+	if mode == "move":
+		return Travel.haul(Game, Game.cities[mode_src])
+	return GameData.adj[mode_src].filter(func(id): return Game.cities[id]["f"] != Game.player)
 
 
 func _set_mode(m: String) -> void:
@@ -2496,7 +2513,7 @@ func _travel_dialog(src_id: String, dst_id: String) -> void:
 	var path: Array = Travel.route(Game, src["f"], src_id, dst_id)
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
-	box.add_child(_section("%d칸 · %d계절 뒤 도착" % [path.size(), Travel.seasons(path.size())]))
+	box.add_child(_section("%d칸 · %d계절 뒤 도착" % [path.size(), Travel.seasons(path.size(), Travel.step(Game, src["f"]))]))
 	var gov: String = Game.governor(src_id)
 	var text: String = "가는 길: " + " → ".join(([src_id] + path).map(func(id): return Game.cities[id]["name"]))
 	text += "\n떠난 사람은 도착할 때까지 어느 성에서도 일하거나 싸우지 못합니다."
@@ -3214,6 +3231,13 @@ func _on_trade() -> void:
 	if busy:
 		return
 	await _wait(_dialog("무역", TradeWindow.new(self), "닫기"))
+	_refresh()
+
+
+func _on_tech() -> void:
+	if busy:
+		return
+	await _wait(_dialog("기술", TechWindow.new(self), "닫기"))
 	_refresh()
 
 
