@@ -25,24 +25,28 @@ func _initialize() -> void:
 	GD = root.get_node("GameData")
 	GD.load_era()
 
-	# 1. 모든 길에서: 자리가 겹치지 않고, 공격군이 본성까지 갈 수 있다
-	Game.new_game("goguryeo")
+	# 1. 시대마다 모든 길에서: 자리가 겹치지 않고, 공격군이 본성까지 갈 수 있다
 	var maps := 0
-	for id in GD.adj:
-		for to in GD.adj[id]:
-			var c: Dictionary = Game.cities[id]
-			var o: Dictionary = Game.cities[to]
-			for tac in Battle.tactics_for(Game, Game.best_gen(id, c["f"]), GD.terrain(id, to)):
-				var s = _make(c, o, 15000, tac, "d", "command")
-				maps += 1
-				var seen := {}
-				for u in s.units:
-					_check(s.inside(u["pos"]) and not seen.has(u["pos"]) and s.step_cost(u, u["pos"]) < 99, "%s→%s %s: %s의 자리가 잘못됨 %s" % [id, to, tac, u["name"], u["pos"]])
-					seen[u["pos"]] = true
-				var f: Dictionary = s._field_to(Skirmish.KEEP, "a")
-				for u in s.alive("a"):
-					_check(f.has(u["pos"]), "%s→%s %s: 본성으로 갈 길이 없다" % [id, to, tac])
-	print("전장 %d개 확인" % maps)
+	var kinds := {}
+	for era in [["goguryeo", "four_kingdoms"], ["silla", "north_south"], ["goryeo", "goryeo"], ["joseon", "joseon"], ["joseon", "modern"]]:
+		Game.new_game(era[0], era[1])
+		for season in [1, 3]:
+			Game.t = season
+			for id in GD.adj:
+				for to in GD.adj[id]:
+					var ter: Dictionary = Game.battlefield(id, to)
+					var tacs: Array = Battle.tactics_for(Game, Game.best_gen(id, Game.cities[id]["f"]), ter)
+					for tac in tacs if era[1] == "four_kingdoms" and season == 1 else [tacs.back()]:
+						_field(id, to, tac)
+						maps += 1
+					for k in ["river", "pass", "sea", "frozen", "site"]:
+						if ter[k] and not ter[k] is String or ter[k] is String and ter[k] != "":
+							kinds[k + (":" + ter[k] if k == "site" else "")] = true
+	print("전장 %d개 확인, 갈래 %s" % [maps, ", ".join(kinds.keys())])
+	for k in ["river", "pass", "sea", "frozen", "site:fort", "site:town"]:
+		_check(kinds.has(k), "%s 전장이 나오지 않는다" % k)
+	Game.new_game("goguryeo")
+	_weather()
 
 	# 2. 컴퓨터끼리 끝까지: 병력 비율별 공격 승률
 	var bucket := {}
@@ -54,7 +58,7 @@ func _initialize() -> void:
 			continue
 		n -= 1
 		var k := float(randi_range(1, 4))
-		var s = _make(c, o, int(o["tr"] * k), Battle.tactics_for(Game, Game.best_gen(c["id"], c["f"]), GD.terrain(c["id"], o["id"])).pick_random(), "d", "command")
+		var s = _make(c, o, int(o["tr"] * k), Battle.tactics_for(Game, Game.best_gen(c["id"], c["f"]), Game.battlefield(c["id"], o["id"])).pick_random(), "d", "command")
 		s.finish_auto()
 		var r: Dictionary = s.result()
 		_check(s.done and s.turn <= Skirmish.TURNS + 1, "싸움이 끝나지 않았다")
@@ -101,7 +105,70 @@ func _initialize() -> void:
 
 func _make(c: Dictionary, o: Dictionary, n: int, tac: String, side: String, role: String):
 	return Skirmish.new(Game, {"g": Game.best_gen(c["id"], c["f"]), "tr": n, "train": 60, "tactic": tac},
-		{"g": Game.best_gen(o["id"], o["f"]), "tr": o["tr"], "train": 60, "def": o["def"], "terrain": GD.terrain(c["id"], o["id"])}, c, o, side, role)
+		{"g": Game.best_gen(o["id"], o["f"]), "tr": o["tr"], "train": 60, "def": o["def"], "terrain": Game.battlefield(c["id"], o["id"])}, c, o, side, role)
+
+
+func _field(id: String, to: String, tac: String) -> void:
+	var at := "%s→%s %s" % [id, to, tac]
+	var s = _make(Game.cities[id], Game.cities[to], 15000, tac, "d", "command")
+	var seen := {}
+	for u in s.units:
+		_check(s.inside(u["pos"]) and not seen.has(u["pos"]) and s.step_cost(u, u["pos"]) < 99, "%s: %s의 자리가 잘못됨 %s %s" % [at, u["name"], u["pos"], s.terrain_at(u["pos"])])
+		seen[u["pos"]] = true
+	var f: Dictionary = s._field_to(Skirmish.KEEP, "a")
+	for u in s.alive("a"):
+		_check(f.has(u["pos"]), "%s: 본성으로 갈 길이 없다" % at)
+	_check(s.gates.size() == {"fort": 1, "town": 0}.get(s.site(), 2), "%s: 성문 수가 다르다" % at)
+
+
+## 날씨와 높은 곳, 상륙
+func _weather() -> void:
+	var c: Dictionary = Game.cities["yodong"]
+	var o: Dictionary = Game.cities["ansi"]
+	var s = _make(c, o, 15000, "front", "d", "command")
+	var a: Dictionary = s.leader("a")
+	var d: Dictionary = s.leader("d")
+	a["pos"] = Vector2i(10, 6)
+	d["pos"] = Vector2i(12, 6)
+	d["type"] = "bow"
+	d["gid"] = Game.gens_of("goguryeo")[0]["id"]
+	d["mp"] = 99
+	d["s"] = [60, 60, 90, 50, 50]
+	s.side = "d"
+	s.grid[6][10] = "slope"
+	s.grid[6][12] = "wall"
+	_check(s.range_of(d, d["pos"]) == 3, "성벽 위의 활이 멀리 나가지 않는다")
+	_check("rocks" in s.arts_of(d) and a in s.art_targets(d, "rocks", d["pos"]), "산성에서 돌을 굴릴 수 없다")
+	s.grid[6][12] = "court"
+	_check(s.range_of(d, d["pos"]) == 2 and s.art_targets(d, "rocks", d["pos"]).is_empty(), "낮은 곳에서 높은 곳의 이점을 얻는다")
+	var dry: float = s.damage(d, a, d["pos"], a["pos"])
+	s.weather = "rain"
+	_check(not "fire" in s.arts_of(d) and s.damage(d, a, d["pos"], a["pos"]) < dry, "비가 와도 불과 활이 그대로다")
+	s.weather = "fog"
+	_check(s.range_of(d, d["pos"]) == 1, "안개 속에서 활이 멀리 나간다")
+	s.weather = "clear"
+	var far: int = s.reach(a).size()
+	s.weather = "snow"
+	_check(s.reach(a).size() < far, "눈이 와도 걸음이 그대로다")
+	s.weather = "clear"
+	# 산성은 열째 차례부터 군량이 떨어진다
+	var n: float = s.troops("d")
+	while s.turn < Skirmish.FORT_FOOD and not s.done:
+		_check(s.troops("d") == n, "산성의 군사가 너무 일찍 흩어진다")
+		s.end_side()
+	_check(s.troops("d") < n, "산성의 군량이 떨어지지 않는다")
+	# 상륙: 처음 두 차례는 치는 힘이 약하다
+	var l = _make(Game.cities["bisa"], Game.cities["deungju"], 15000, "front", "a", "command")
+	var u: Dictionary = l.leader("a")
+	_check(l.terrain_at(u["pos"]) == "sea" and l.step_cost(l.leader("d"), u["pos"]) >= 99, "바다에서 내리지 않거나 수비군이 바다로 들어간다")
+	var weak: float = l.damage(u, l.leader("d"), Vector2i(5, 5), Vector2i(6, 5))
+	l.turn = Skirmish.LANDING_TURNS + 1
+	_check(l.damage(u, l.leader("d"), Vector2i(5, 5), Vector2i(6, 5)) > weak, "상륙한 군사가 처음부터 제 힘을 낸다")
+	# 침략도 지형과 날씨를 받는다
+	for season in 4:
+		Game.t = season
+		for i in 40:
+			_check(GD.battle["weather"].has(Game.roll_weather()), "없는 날씨가 나왔다")
 
 
 func _actions() -> void:

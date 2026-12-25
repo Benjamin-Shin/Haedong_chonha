@@ -253,7 +253,7 @@
    "phase": "invasion",
    "attacker": "china",
    "target": "goguryeo",
-   "army": 120000,
+   "army": 140000,
    "waves": 4,
    "attrition": 0.85,
    "train": 70,

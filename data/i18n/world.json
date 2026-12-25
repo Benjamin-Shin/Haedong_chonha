@@ -713,5 +713,12 @@
 "하늘에서 재가 내려 들을 덮었다": ["Ash has fallen from the sky and covered the fields", "空から灰が降り、野を覆った", "天降灰烬，覆盖田野"],
 "하늘이 어두워지고 재가 눈처럼 내렸다.": ["The sky grew dark and ash fell like snow.", "空が暗くなり、灰が雪のように降った。", "天色昏暗，灰烬如雪飘落。"],
 "{cities}의 들이 재에 덮였다.": ["The fields of {cities} are covered with ash.", "{cities}の野が灰に覆われた。", "{cities}的田野被灰烬覆盖。"],
-"물난리": ["Flood", "洪水", "水灾"]
+"물난리": ["Flood", "洪水", "水灾"],
+"맑음": ["Clear", "晴れ", "晴"],
+"화계를 쓸 수 없고 활이 약해진다": ["Fire attacks are impossible and bows are weaker", "火計が使えず、弓が弱まる", "无法使用火计，弓箭变弱"],
+"안개": ["Fog", "霧", "雾"],
+"멀리 쏘지 못한다": ["Bows cannot reach far", "遠くへ射られない", "无法远射"],
+"눈": ["Snow", "雪", "雪"],
+"걸음이 한 칸 준다": ["Units move one square less", "歩みが一マス減る", "行动减少一格"],
+"비바람": ["Storm", "風雨", "风雨"]
 }

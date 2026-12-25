@@ -2286,7 +2286,7 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	var aid: Array = Game.aid_for(tgt, Game.player)
 	if not aid.is_empty():
 		box.add_child(_text("원군: " + ", ".join(aid.map(func(a): return "%s %d명" % [Game.fname(a["f"]), a["n"]]))))
-	var ter: Dictionary = GameData.terrain(src_id, tgt_id)
+	var ter: Dictionary = Game.battlefield(src_id, tgt_id)
 	box.add_child(_text("지형: " + Battle.terrain_text(ter)))
 	var ob = OptionButton.new()
 	for g in gs:
@@ -2438,6 +2438,9 @@ func _on_battle(ctx: Dictionary) -> Variant:
 	var gname = func(id): return Game.people[id]["name"] if id != "" else "장수 없음"
 	var text = "[b]%s[/b] %s · 병력 %d\n[b]%s[/b] %s · 병력 %d · 성벽 %d\n지형: %s" % [Game.fname(ctx["src"]["f"]), gname.call(A["g"]), A["tr"],
 		Game.fname(ctx["tgt"]["f"]), gname.call(D["g"]), D["tr"], D["def"], Battle.terrain_text(D.get("terrain", {}))]
+	if D.get("weather", "clear") != "clear":
+		var sky: Dictionary = Game.weather_def(D["weather"])
+		text += "\n%s: %s" % [sky["name"], sky["desc"]]
 	if ctx["role"] == "officer":
 		text += "\n\n%s은(는) 성을 지키는 한 부대를 맡습니다." % Game.people[Game.hero]["name"]
 	var opts = ["직접 싸운다", "자동으로 처리"]

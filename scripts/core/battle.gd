@@ -6,9 +6,12 @@ extends RefCounted
 const BASE_STATS := [40, 40, 40, 40, 40]
 const WALL_DIV := 1000.0   # 성벽 999면 수비력 2배
 
-## 지형: 수비 측이 강 건너, 고개 너머에서 막으면 더 강하다 (d["terrain"] = GameData.terrain(공격 성, 수비 성))
+## 지형: 수비 측이 강 건너, 고개 너머에서 막으면 더 강하다 (d["terrain"] = Game.battlefield(공격 성, 수비 성))
 const RIVER_DEF := 1.25
 const PASS_DEF := 1.2
+## 배에서 내려야 하는 싸움, 비탈 위의 산성
+const SEA_DEF := 1.1
+const FORT_DEF := 1.1
 
 ## 전술: 공격하는 장수가 고른다. need = 그 지형이 있어야 쓸 수 있다. min_int = 장수 지력이 이만큼은 되어야 한다
 const TACTICS := {
@@ -58,7 +61,15 @@ static func terrain_mult(ter: Dictionary) -> float:
 		m *= RIVER_DEF
 	if str(ter.get("pass", "")) != "":
 		m *= PASS_DEF
+	if ter.get("sea", false):
+		m *= SEA_DEF
+	if ter.get("site", "") == "fort":
+		m *= FORT_DEF
 	return m
+
+static func fort_name(ter: Dictionary) -> String:
+	return "요새" if str(ter.get("look", "")).ends_with("_modern") else "산성"
+
 
 static func terrain_text(ter: Dictionary) -> String:
 	var parts: Array = []
@@ -66,7 +77,15 @@ static func terrain_text(ter: Dictionary) -> String:
 		parts.append("%s 건너기 (수비 +%d%%)" % [ter["river"], roundi((RIVER_DEF - 1.0) * 100)])
 	if str(ter.get("pass", "")) != "":
 		parts.append("%s 고갯길 (수비 +%d%%)" % [ter["pass"], roundi((PASS_DEF - 1.0) * 100)])
-	return " · ".join(parts) if not parts.is_empty() else "평지"
+	if ter.get("sea", false):
+		parts.append("바다를 건너 상륙 (수비 +%d%%)" % roundi((SEA_DEF - 1.0) * 100))
+	if ter.get("site", "") == "fort":
+		parts.append("비탈 위의 %s (수비 +%d%%)" % [fort_name(ter), roundi((FORT_DEF - 1.0) * 100)])
+	elif ter.get("site", "") == "town":
+		parts.append("성벽 없는 시가")
+	if str(ter.get("frozen", "")) != "":
+		parts.append("%s이(가) 얼어 어디로든 건넌다" % ter["frozen"])
+	return Josa.fix(" · ".join(parts)) if not parts.is_empty() else "평지"
 
 
 static func stats_of(game, gid: String) -> Array:
@@ -143,9 +162,15 @@ static func open(game, a: Dictionary, d: Dictionary) -> Dictionary:
 		tmul *= RIVER_DEF
 	if pass_:
 		tmul *= PASS_DEF
+	var sea: bool = ter.get("sea", false)
+	var fort: bool = ter.get("site", "") == "fort" and walls      # 유인에 넘어가 들판으로 내려오면 비탈의 이점도 없다
+	if sea:
+		tmul *= SEA_DEF
+	if fort:
+		tmul *= FORT_DEF
 	if tmul > 1.0:
 		rounds.append({"at": at, "dt": dt, "def": def, "key": true, "text": "지형: 수비군이 %s의 이점을 안고 싸운다." % " · ".join(
-			([str(ter["river"]) + " 강변"] if river else []) + ([str(ter["pass"]) + " 고갯길"] if pass_ else []))})
+			([str(ter["river"]) + " 강변"] if river else []) + ([str(ter["pass"]) + " 고갯길"] if pass_ else []) + (["물가"] if sea else []) + ([fort_name(ter) + " 비탈"] if fort else []))})
 	return {"a": a, "d": d, "sa": stats_of(game, a["g"]), "sd": stats_of(game, d["g"]), "at": at, "dt": dt, "def": def,
 		"walls": walls, "tmul": tmul, "rounds": rounds, "duel": null, "tactic": tac, "tactic_ok": tac_ok,
 		"r": 0, "deal": 1.0, "take": 1.0, "win": false, "rout": false}
@@ -194,7 +219,7 @@ static func step(st: Dictionary) -> bool:
 	var da = pd * 0.06 * randf_range(0.8, 1.2) * st["deal"]
 	var dd = pa * 0.06 * randf_range(0.8, 1.2) * st["take"]
 	var text = ""
-	if sa[2] > sd[2] + 10 and randf() < 0.2:
+	if sa[2] > sd[2] + 10 and d.get("weather", "") != "rain" and randf() < 0.2:
 		dd += dt * 0.08
 		text = "계략: 화공이 성안을 덮쳤다."
 	elif sd[2] > sa[2] + 10 and randf() < 0.2:
