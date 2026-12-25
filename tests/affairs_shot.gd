@@ -72,4 +72,43 @@ func _run() -> void:
 	await _close(main)
 	main._on_offices()
 	await _snap("table")
+	await _close(main)
+	# 벼슬길의 위기: 조짐, 추국의 알림과 답, 귀양살이, 먼 친족의 후계
+	var peril = load("res://scripts/core/peril.gd")
+	var posting = load("res://scripts/core/posting.gd")
+	peril.sync(Game)
+	Game.affairs["cards"] = []
+	peril.start(Game, "frame")
+	Game.peril["heat"] = 60
+	peril._open(Game)
+	peril._put(Game, "trial")
+	main._refresh()
+	main._story_dialog(Game.stories.pop_back())
+	await _snap("trial")
+	for d in main.ui.get_children():
+		if d is AcceptDialog and d.visible:
+			d.confirmed.emit()
+	await _close(main)
+	main._on_affair(Game.affairs["cards"][0])
+	await _snap("trial_ask")
+	await _close(main)
+	posting.seen(Game)
+	peril._send(Game, me, "exile", 12, 1)
+	Game.peril["stage"] = ""
+	Game.affairs["cards"] = []
+	peril._put(Game, "exile")
+	main._refresh()
+	main._show_posting()
+	await _snap("exile")
+	for d in main.ui.get_children():
+		if d is AcceptDialog and d.visible:
+			d.confirmed.emit()
+	await _close(main)
+	peril.condemn(Game, me["id"])
+	Game.kill_gen(me["id"], "역적으로 몰려 처형되었다")
+	Game.follow_line()
+	peril.sync(Game)
+	main._refresh()
+	main._show_posting()
+	await _snap("heir")
 	quit()

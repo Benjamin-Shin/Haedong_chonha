@@ -44,7 +44,7 @@ func _data() -> void:
 	var ids := {}
 	var after: Dictionary = A.pack()["after"]
 	var used := {}
-	for d in A.pack()["cards"]:
+	for d in A.pack()["cards"].filter(func(x): return not x.has("peril")):   # 위기의 카드는 peril_test에서 본다
 		_check(not ids.has(d["id"]), "같은 id: " + d["id"])
 		ids[d["id"]] = true
 		_check(d["from"] in ["king", "people", "patron", "rival", "senior", "junior", "peer"] and d["opts"].size() in [2, 3], "일의 틀: " + d["id"])
@@ -74,7 +74,7 @@ func _data() -> void:
 
 func _answers() -> void:
 	# 모든 일의 모든 답: 일손 하나를 쓰고, 빈칸이 남지 않고, 값이 끝을 넘지 않는다
-	for d in A.pack()["cards"]:
+	for d in A.pack()["cards"].filter(func(x): return not x.has("peril")):   # 위기의 카드는 peril_test에서 본다
 		for i in d["opts"].size():
 			for off in [1, 3]:
 				_setup(off)
