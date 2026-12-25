@@ -19,7 +19,7 @@ const SHEETS := {
 ## 주인공의 할 일(Game.hero_actions의 id) → 아이콘
 const HERO_ICONS := {"train": "practice", "socialize": "socialize", "child": "wed", "feast": "feast", "duty": "duty",
 	"remonstrate": "remonstrate", "faction": "party", "usurp": "usurp", "ask_city": "ask_city", "leave": "leave",
-	"serve": "hire", "wander": "move", "teach": "learn", "trade": "comm", "donate": "donate", "craft": "craft",
+	"serve": "hire", "wander": "move", "teach": "learn", "trade": "comm", "caravan": "market", "donate": "donate", "craft": "craft",
 	"farm": "agri", "enlist": "recruit", "become_merchant": "gold", "labor": "labor", "freedom": "freedom", "flee": "flee"}
 
 const ICON_PX := 52

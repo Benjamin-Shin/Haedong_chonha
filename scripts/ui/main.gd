@@ -28,6 +28,7 @@ var crown_cb: CheckBox           # 기록 위의 "왕 교체는 로그로만 보
 var crown_log_only = false       # 켜면 왕이 바뀐 것을 창으로 띄우지 않는다 (모든 판에 이어지는 설정)
 var end_btn: Button
 var dip_btn: Button
+var trade_btn: Button
 var auto_btn: Button
 var top_btns: Array = []         # [단추, 아이콘]. 자리가 모자라면 아이콘을 뗀다
 var side_scroll: ScrollContainer
@@ -185,7 +186,7 @@ func _build_ui() -> void:
 	top_res.add_theme_constant_override("separation", 6)
 	top_res.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_res)
-	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["도움말", _on_help, ""], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
+	for b in [["자동 내정", _on_auto, "auto"], ["외교", _on_diplomacy, "diplomacy"], ["무역", _on_trade, "market"], ["연표", _on_chronicle, "chronicle"], ["족보", _on_family, "family"], ["백과", _on_encyclopedia, "book"], ["도움말", _on_help, ""], ["메뉴", _on_menu, ""], ["턴 종료", _on_end_turn, "end_turn"]]:
 		var btn = Button.new()
 		btn.text = b[0]
 		btn.icon = Art.icon(b[2]) if b[2] != "" else null
@@ -212,6 +213,9 @@ func _build_ui() -> void:
 		if b[0] == "외교":
 			dip_btn = btn
 			spots["dip"] = btn
+		if b[0] == "무역":
+			trade_btn = btn
+			spots["trade"] = btn
 		if b[0] == "자동 내정":
 			auto_btn = btn
 
@@ -956,6 +960,8 @@ func _refresh() -> void:
 			spots["phase"] = top_res.get_child(-1)
 	_fit_top()
 	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
+	trade_btn.disabled = busy or not (Game.commands_nation() or not Game.fief().is_empty())
+	trade_btn.tooltip_text = "교역 약속을 맺은 나라와 길을 열고, 받아 올 것을 고른다" if not trade_btn.disabled else "나라를 다스리거나 성주일 때 정할 수 있다"
 	# 이번 계절에 명령이 남은 성이 없으면 자동 내정을 누를 수 없다
 	auto_btn.disabled = busy or not Game.can_auto_develop()
 	auto_btn.tooltip_text = "이번 계절에 명령이 남은 성의 내정을 컴퓨터에게 맡긴다. 성주에게 맡긴 성은 성주가 하므로 뺀다" if not auto_btn.disabled else "이번 계절에 직접 명령할 성이 남아 있지 않다"
@@ -978,8 +984,8 @@ func _refresh() -> void:
 ## 왕은 재산과 나라 창고가 함께 나와 위쪽 줄이 화면보다 길어진다. 넘치면 단추의 아이콘을 떼고 칸을 좁혀 턴 종료가 밀려나지 않게 한다.
 func _fit_top() -> void:
 	var bar: HBoxContainer = top_res.get_parent()
-	var foreign := I18n.lang != "ko"   # 다른 말은 글이 더 길어 한 단계 더 좁힌다
-	for level in ([0, 1, 2] if foreign else [0, 1]):
+	var foreign := I18n.lang != "ko"   # 다른 말은 글이 더 길어 나머지 단추도 좁힌다
+	for level in [0, 1, 2]:
 		var tight: bool = level > 0
 		if foreign:
 			for b in bar.get_children():
@@ -1155,7 +1161,7 @@ func _refresh_side() -> void:
 	var block: Array = Game.recruit_block(c)
 	if not block.is_empty():
 		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
-	_cmd("징병\n" + ("천 명 금 100" if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
+	_cmd("징병\n" + ("천 명 금 %d" % Game.recruit_price(c) if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
 	var tired: Array = Game.train_block(c)
 	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
 		"금이 들지 않는다. 명령 하나를 쓰고, 성마다 한 계절에 한 번만 할 수 있다" if tired.is_empty() else tired[1])
@@ -1633,6 +1639,10 @@ func _hero_panel() -> void:
 		b.add_theme_font_size_override("font_size", 14)
 		var aid: String = a[0]
 		spots["hero:" + aid] = b
+		if aid == "caravan":
+			b.pressed.connect(_on_caravan)
+			side_box.add_child(b)
+			continue
 		b.pressed.connect(func():
 			var msg: String = Game.hero_act(aid)
 			Sfx.hero(aid)
@@ -2234,7 +2244,7 @@ func _slider(min_v: int, max_v: int, value: int, step: int, label_fn: Callable) 
 func _on_recruit() -> void:
 	var c: Dictionary = Game.cities[selected]
 	var mx = Game.recruit_max(c)
-	var sl = _slider(1000, mx, mini(3000, mx), 1000, func(v): return "%d명 · 금 %d · 민심 -%d" % [v, v / 10, roundi(v / 1000.0 * 1.5)])
+	var sl = _slider(1000, mx, mini(3000, mx), 1000, func(v): return "%d명 · 금 %d · 민심 -%d" % [v, int(v) / 1000 * Game.recruit_price(c), roundi(v / 1000.0 * 1.5)])
 	if await _wait(_dialog("%s 징병" % c["name"], sl[0], "징병", "취소")):
 		_do(Game.cmd_recruit(c, int(sl[1].value)), "recruit")
 
@@ -3078,6 +3088,58 @@ func _on_diplomacy() -> void:
 		var msg = Game.diplomacy(others[fo.selected], acts[ao.selected]["id"], envoy.call())
 		await _message("외교 결과", msg)
 		await _after_events()
+
+
+func _on_trade() -> void:
+	if busy:
+		return
+	await _wait(_dialog("무역", TradeWindow.new(self), "닫기"))
+	_refresh()
+
+
+## 상단: 갈 곳, 물건, 밑천을 고른다
+func _on_caravan() -> void:
+	var g: Dictionary = Game.people[Game.hero]
+	var to: Array = Trade.trips(Game)
+	if to.is_empty():
+		await _message("상단을 꾸린다", "지금은 갈 만한 곳이 없습니다.")
+		return
+	var stakes: Array = Trade.STAKES.filter(func(s): return s <= g["gold"])
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	box.add_child(_text("%s에서 떠나 한 계절에 다녀옵니다. 가진 재산은 금 %d입니다." % [Game.cities[g["c"]]["name"], g["gold"]]))
+	var too = OptionButton.new()
+	for id in to:
+		too.add_item("%s (%s) · 상업 %d · %s" % [Game.cities[id]["name"], Game.fname(Game.cities[id]["f"]), Game.cities[id]["comm"], "바닷길" if Trade.by_sea(g["c"], id) else "뭍길"])
+	var ko = OptionButton.new()
+	var so = OptionButton.new()
+	for s in stakes:
+		so.add_item("밑천 금 %d" % s)
+	so.select(so.item_count - 1 if so.item_count < 3 else 1)
+	for o in [too, ko, so]:
+		box.add_child(o)
+	var tip := _text("")
+	tip.custom_minimum_size = Vector2(500, 52)
+	box.add_child(tip)
+	var kinds: Array = []
+	var fill = func(_i = 0):
+		var was := maxi(0, ko.selected)
+		kinds.assign(Trade.CARGO.filter(func(k): return stakes[so.selected] >= k["min"]))
+		ko.clear()
+		for k in kinds:
+			ko.add_item("싣는 물건: %s" % Trade.trip(Game, to[too.selected], k)["name"])
+		ko.select(mini(was, kinds.size() - 1))
+		var p: Dictionary = Trade.trip(Game, to[too.selected], kinds[ko.selected])
+		var s: int = stakes[so.selected]
+		tip.text = Josa.fix("잘 되면 금 %d에서 %d을(를) 남깁니다.\n[color=#b9aa92]풍랑이나 도적을 만날 가망은 %d%%이고, 그때는 밑천의 절반쯤이나 모두를 잃습니다.[/color]" % [roundi(s * p["gain"] * 0.6), roundi(s * p["gain"] * 1.4), roundi(p["risk"] * 100)])
+	for o in [too, ko, so]:
+		o.item_selected.connect(fill)
+	fill.call()
+	if await _wait(_dialog("상단을 꾸린다", box, "떠난다", "그만둔다")):
+		var msg: String = Trade.go(Game, to[too.selected], kinds[ko.selected], stakes[so.selected])
+		Sfx.hero("trade")
+		await _message("상단이 돌아왔다", msg)
+		_refresh()
 
 
 ## 찾아온 사신과 다가오는 원정의 소문

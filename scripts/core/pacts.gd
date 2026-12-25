@@ -8,7 +8,7 @@ extends RefCounted
 
 const KINDS := {
 	"truce": {"name": "불가침", "years": 5, "desc": "서로 먼저 치지 않고 국경 다툼도 멎습니다."},
-	"trade": {"name": "교역", "years": 10, "desc": "해마다 봄에 두 나라가 금을 벌고 사이가 천천히 좋아집니다."},
+	"trade": {"name": "교역", "years": 10, "desc": "두 나라의 성 사이에 교역로를 열 수 있고, 사이가 천천히 좋아집니다. 길 하나는 저절로 열립니다."},
 	"ally": {"name": "동맹", "years": 10, "desc": "서로 치지 않고, 이웃한 성이 공격받으면 원군을 보냅니다. 함께 치자고 부를 수도 있습니다."},
 	"marriage": {"name": "왕실 혼인", "years": 25, "desc": "관계가 20 오르고 한 세대 동안 천천히 더 좋아집니다."},
 }
@@ -354,12 +354,12 @@ static func season(game) -> void:
 static func _spring(game) -> void:
 	for id in game.dip["pacts"]:
 		var ab: PackedStringArray = id.split("|")
+		if game.player in ab:
+			continue      # 플레이어의 나라는 교역로로 번다 (trade.gd)
 		if has(game, ab[0], ab[1], "trade") and game.facs[ab[0]]["alive"] and game.facs[ab[1]]["alive"]:
 			var g := trade_gold(game, ab[0], ab[1])
 			for f in ab:
 				game.facs[f]["gold"] += g
-			if game.player in ab:
-				game.add_log("%s과(와) 교역해 금 %d을(를) 벌었다." % [game.fname(ab[0] if ab[1] == game.player else ab[1]), g], "good")
 	for f in game.dip["trust"].keys():
 		if trust(game, f) < TRUST:
 			game.dip["trust"][f] = mini(TRUST, trust(game, f) + 2)
