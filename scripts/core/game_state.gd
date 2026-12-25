@@ -2021,10 +2021,40 @@ func _pay_salaries() -> void:
 ## 가문 모드에서 주인공이 (왕이 아닌) 성주로 다스리는 성은 나라 창고와 따로 성 창고(store)를 가진다.
 ## 그 성의 세금·장터 세금·추수는 성 창고로 들어오고, 병사 군량과 성주 몫도 성 창고에서 나간다.
 ## 봄 세금과 가을 추수 때 정한 몫(tribute)을 왕에게 바친다.
-const TRIBUTE := {"more": [0.7, "더 바친다 (70%)", "왕의 신임을 얻는다 (공적·영향력 +)"],
-	"rule": [0.5, "규정대로 (50%)", "아무 일도 없다"],
-	"less": [0.3, "덜 바친다 (30%)", "들키면 문책을 받는다 (공적·영향력 -)"],
-	"none": [0.0, "바치지 않는다", "역심을 의심받아 성을 빼앗기고 도읍으로 불려 갈 수 있다"]}
+## 규정은 TRIBUTE_RULE이고, 군사를 많이 먹여야 하는 국경 성은 TRIBUTE_EDGE로 낮다. 나머지 고를 거리는 규정에서 더하고 뺀 몫이다.
+const TRIBUTE_RULE := 0.5
+const TRIBUTE_EDGE := 0.3
+const TRIBUTE := {"more": [0.2, "더 바친다 (%d%%)", "왕의 신임을 얻는다 (공적·영향력 +)"],
+	"rule": [0.0, "규정대로 (%d%%)", "아무 일도 없다"],
+	"less": [-0.2, "덜 바친다 (%d%%)", "들키면 문책을 받는다 (공적·영향력 -)"],
+	"none": [-1.0, "바치지 않는다", "역심을 의심받아 성을 빼앗기고 도읍으로 불려 갈 수 있다"]}
+
+## 남의 나라 성과 길이나 바닷길로 맞닿은 국경 성인가. 동맹이나 속국도 남의 나라로 친다 (무역의 국경과 같다).
+func on_border(c: Dictionary) -> bool:
+	return neighbors(c["id"]).any(func(o): return o["f"] != c["f"])
+
+## 이 성이 규정대로 왕에게 바칠 몫
+func tribute_rule(c: Dictionary) -> float:
+	return TRIBUTE_EDGE if on_border(c) else TRIBUTE_RULE
+
+## k를 골랐을 때 이 성이 바치는 몫
+func tribute_share(c: Dictionary, k: String) -> float:
+	return clampf(tribute_rule(c) + TRIBUTE[k][0], 0.0, 1.0)
+
+func tribute_label(c: Dictionary, k: String) -> String:
+	var s: String = TRIBUTE[k][1]
+	return s % roundi(tribute_share(c, k) * 100) if "%d" in s else s
+
+## 국경이 옮겨져 규정이 바뀌면 알린다. 바뀐 규정은 다음 봄 세금이나 가을 추수부터 든다.
+func _note_edge(c: Dictionary) -> void:
+	var edge := on_border(c)
+	if c["store"].get("edge", edge) != edge:
+		var p := roundi(tribute_rule(c) * 100)
+		if edge:
+			add_log("%s이(가) 남의 나라와 맞닿은 국경 성이 되었다. 왕에게 바칠 규정이 %d%%로 낮아졌다." % [c["name"], p], "good")
+		else:
+			add_log("%s이(가) 더는 국경 성이 아니다. 왕에게 바칠 규정이 %d%%로 돌아갔다." % [c["name"], p], "")
+	c["store"]["edge"] = edge
 
 func fief() -> Dictionary:
 	for c in cities.values():
@@ -2051,7 +2081,7 @@ func sync_fief() -> void:
 		var food: int = mini(F["food"], roundi(c["tr"] / UPKEEP_DIV) * 4 + 1000)
 		var gold: int = mini(F["gold"], 200)
 		F["food"] -= food; F["gold"] -= gold
-		c["store"] = {"gold": gold, "food": food}
+		c["store"] = {"gold": gold, "food": food, "edge": on_border(c)}
 		add_log("%s의 성주가 되었다. 이제 이 성의 세금과 추수는 성 창고에 쌓이고, 봄·가을에 왕에게 몫을 바친다." % c["name"], "good")
 
 func tribute_key() -> String:
@@ -2064,7 +2094,7 @@ func set_tribute(k: String) -> void:
 ## 봄 세금·가을 추수 가운데 왕에게 바칠 몫을 성 창고에서 나라 창고로 옮기고, 그 결과를 따진다.
 func _pay_tribute(c: Dictionary, tax: int, harvest: int) -> void:
 	var k := tribute_key()
-	var r: float = TRIBUTE[k][0]
+	var r := tribute_share(c, k)
 	var gold: int = mini(c["store"]["gold"], roundi(tax * r))
 	var food: int = mini(c["store"]["food"], roundi(harvest * r))
 	c["store"]["gold"] -= gold; c["store"]["food"] -= food
@@ -2136,6 +2166,8 @@ func _economy() -> void:
 			F["food"] += inc["harvest"]
 			if c["f"] == player and not c.has("store"):
 				got_harvest += inc["harvest"]
+		if c.has("store"):
+			_note_edge(c)
 		if c.has("store") and season() in [0, 2]:
 			# 군량은 이 성 병사가 한 해 먹을 몫을 남긴 나머지에서만 바친다
 			_pay_tribute(c, inc["tax"] if season() == 0 else 0, maxi(0, inc["harvest"] - inc["eat"] * 4) if season() == 2 else 0)

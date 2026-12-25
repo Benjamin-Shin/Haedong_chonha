@@ -1147,7 +1147,10 @@ func _refresh_side() -> void:
 	var living: String = "이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절" % ["군락" if GameData.is_village(c["id"]) else "성", inc["tax"], inc["market"], inc["harvest"], inc["eat"]]
 	if c.has("store"):
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
-		side_box.add_child(_store_row("성 창고", c["store"], living + "\n\n" + "이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.TRIBUTE[Game.tribute_key()][1]]))
+		var dues: String = "이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.tribute_label(c, Game.tribute_key())]
+		if Game.on_border(c):
+			dues += "\n\n" + "남의 나라와 맞닿은 국경 성이라 규정이 %d%%입니다. 군사를 먹이고 성벽을 쌓으라고 왕이 덜어 준 몫입니다. 안쪽 성은 %d%%입니다." % [roundi(Game.TRIBUTE_EDGE * 100), roundi(Game.TRIBUTE_RULE * 100)]
+		side_box.add_child(_store_row("성 창고", c["store"], living + "\n\n" + dues))
 	elif mine:
 		side_box.add_child(_store_row("나라 창고", Game.facs[c["f"]], living + "\n\n" + "금과 군량은 나라 창고 하나에 모입니다. 명령에 드는 금도 여기서 나갑니다."))
 	var back = Button.new()
@@ -1199,7 +1202,7 @@ func _refresh_side() -> void:
 		tb.pressed.connect(func():
 			var keys: Array = Game.TRIBUTE.keys()
 			var i = await _choose("왕에게 바칠 몫", "봄 세금과 가을 추수 가운데 얼마를 왕에게 바칠까요?",
-				keys.map(func(k): return "%s · %s" % [Game.TRIBUTE[k][1], Game.TRIBUTE[k][2]]))
+				keys.map(func(k): return "%s · %s" % [Game.tribute_label(c, k), Game.TRIBUTE[k][2]]))
 			if i >= 0:
 				Game.set_tribute(keys[i])
 			_refresh())
