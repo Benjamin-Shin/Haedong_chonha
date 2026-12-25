@@ -1100,5 +1100,8 @@
 "사방으로 열린 길": ["Roads Open on Every Side", "四方に開いた道", "通向四方的路"],
 "교역로 세 곳을 한꺼번에 열어 둔다.": ["Keep three trade routes open at once.", "交易路を三つ同時に開いておく。", "同时开通三条贸易路线。"],
 "모진 세월": ["Harsh Years", "厳しい歳月", "艰难岁月"],
-"난이도 네 칸을 모두 어려움에 두고 한 판을 100년 잇는다.": ["Carry one game on for 100 years with all four difficulty settings on Hard.", "難易度の四つの欄をすべて「難しい」にして、一回のゲームを100年続ける。", "将四项难度全部设为困难，让一局延续100年。"]
+"맞수 가문과 다른 계파가 우리를 노리는 잦기": ["How often rival houses and other factions move against us", "競い合う家や他の派閥が当家を狙う頻度", "对手家族和其他派系算计我家的频率"],
+"원수를 사돈으로": ["From Enemies to In-laws", "仇敵を姻戚に", "化仇敌为姻亲"],
+"원한이 깊던 가문과 혼인한다.": ["Marry into a house that bore you a deep grudge.", "深い恨みのあった家と婚姻を結ぶ。", "与曾结下深仇的家族联姻。"],
+"난이도 다섯 칸을 모두 어려움에 두고 한 판을 100년 잇는다.": ["Keep all five difficulty settings on Hard and carry one game on for 100 years.", "難易度の五項目をすべて「難しい」にしたまま、一つの対局を100年続ける。", "将五项难度全部设为困难，把一局延续100年。"]
 }

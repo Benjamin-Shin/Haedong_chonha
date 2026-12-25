@@ -48,6 +48,7 @@ var lead = ""                     # 가문 모드의 가문 id, 인물 모드의
 var hero = ""                     # 인물 모드에서 지금 플레이어가 맡은 인물 (죽으면 자녀가 잇는다)
 var over_reason = ""              # "fall"(나라 멸망) | "line"(가문·혈통이 끊김)
 var facts: Dictionary = {}        # 세계에 남은 사실: 이름 -> 일어난 해 (생애 사건·분기점의 결과)
+var houses: Dictionary = {}       # 가문 사이의 은혜와 원한, 맞수, 가풍 (houses.gd)
 var feats: Dictionary = {}        # 이 판에서 이룬 업적 {id: 해} (feats.gd)
 var fixity = "silrok"             # 역사 고정도: silrok(실록) | yeonui(연의) | cheonha(천하)
 var battle_ui := Callable()       # 플레이어가 낀 싸움을 직접 지휘하는 화면. 끝난 Skirmish나 null(자동 처리)을 돌려준다. 비어 있으면 자동 판정
@@ -89,6 +90,7 @@ func _reset() -> void:
 	heir_n = 0
 	facts.clear()
 	feats = {}
+	houses = {}
 	fixity = "silrok"
 	skipping = false
 	dip_used = false
@@ -1281,7 +1283,7 @@ func hero_act(id: String) -> String:
 			else:
 				msg = "%s이(가) 받아 주지 않았다." % fname(c["f"])
 		"teach":
-			var fee = 20 + g["s"][2] / 4 + randi_range(0, 15)
+			var fee = Houses.earn(self, 20 + g["s"][2] / 4 + randi_range(0, 15))
 			g["gold"] += fee
 			g["fame"] += 1
 			msg = "고을 아이들을 가르쳐 금 %d을(를) 받았다." % fee
@@ -1291,17 +1293,17 @@ func hero_act(id: String) -> String:
 			msg = "%s(으)로 옮겨 갔다." % to["name"]
 		"trade":
 			var earn = roundi(c["comm"] * 0.35 * _trade_mult(c) * (0.7 + randf() * 0.6) + g["s"][3] / 2.0)
-			earn = roundi(earn * Difficulty.v(self, "purse", "income"))
+			earn = Houses.earn(self, roundi(earn * Difficulty.v(self, "purse", "income")))
 			g["gold"] += earn
 			msg = "장사로 금 %d을(를) 벌었다." % earn
 		"craft":
-			var earn2 = roundi((50 + g["s"][2] / 2 + randi_range(0, 40)) * Difficulty.v(self, "purse", "income"))
+			var earn2 = Houses.earn(self, roundi((50 + g["s"][2] / 2 + randi_range(0, 40)) * Difficulty.v(self, "purse", "income")))
 			g["gold"] += earn2
 			raise_dev(c, "comm", 3)
 			raise_dev(c, "def", 3)
 			msg = "물건을 만들어 금 %d을(를) 벌었다." % earn2
 		"farm":
-			g["gold"] += roundi((25 + randi_range(0, 15)) * Difficulty.v(self, "purse", "income"))
+			g["gold"] += Houses.earn(self, roundi((25 + randi_range(0, 15)) * Difficulty.v(self, "purse", "income")))
 			raise_dev(c, "agri", 2)
 			msg = "땅을 일구었다."
 		"enlist":
@@ -1360,6 +1362,8 @@ func _usurp(g: Dictionary) -> String:
 			if o["royal"] and o["clan"] != g["clan"]:
 				o["royal"] = false
 				o["loy"] = maxi(20, o["loy"] - 25)
+		if r != "":
+			Houses.with(self, r, -70, "왕위를 빼앗음")
 		g["royal"] = true
 		g["off"] = 5
 		g["loy"] = 100
@@ -1391,8 +1395,8 @@ const FERTILE_TO := {"m": 60, "f": 45}
 const MAX_KIDS := 6
 const BIRTH_P := 0.3
 
-## 배우자를 맞는다. 배우자는 이름만 남는다 (같은 나라의 다른 가문에서 온다).
-func _wed(g: Dictionary) -> void:
+## 배우자를 맞는다. 배우자는 이름만 남는다 (같은 나라의 다른 가문에서 온다). house가 있으면 혼담을 넣은 그 집안의 성씨를 쓴다.
+func _wed(g: Dictionary, house: String = "") -> void:
 	var sur := ""
 	var pool: Array = []
 	for o in people.values():
@@ -1401,6 +1405,8 @@ func _wed(g: Dictionary) -> void:
 			if s2 != "" and not s2 in pool:
 				pool.append(s2)
 	sur = pool.pick_random() if not pool.is_empty() else "박"
+	if house != "":
+		sur = Houses.surname(self, house)
 	var female: bool = g.get("gender", "m") == "m"
 	g["spouse"] = sur + GIVEN_A.pick_random() + (GIVEN_F.pick_random() if female else GIVEN_B.pick_random())
 	g["wed_y"] = year()
@@ -1468,6 +1474,7 @@ func _make_child(g: Dictionary, appear: int) -> Dictionary:
 	var s2: Array = []
 	for v in g["s"]:
 		s2.append(clampi(roundi(v * 0.5 + randf_range(35, 85) * 0.5 + randi_range(-5, 5)), 10, 99))
+	Houses.raise(self, g["clan"], s2)
 	var k = {"id": "x%d" % heir_n, "name": _heir_name(str(g["clan"]), female), "f": g["f"], "home": g["c"] if cities.has(g["c"]) else g["home"], "c": g["c"],
 		"s": s2, "a": appear, "d": appear + randi_range(30, 50), "royal": g["royal"], "unnamed": false,
 		"gender": "f" if female else "m", "clan": g["clan"], "father": g["id"], "bd": null, "fic": true,
@@ -1537,6 +1544,7 @@ func start_clan(clan: String, hero_id: String) -> void:
 	elif cities.has(people[hero]["c"]):
 		player = cities[people[hero]["c"]]["f"]
 	Party.setup(self)
+	Houses.setup(self)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
 	Epilogue.mark(self)
@@ -1630,7 +1638,8 @@ const STEPPE := ["덕", "륭", "적렬", "사온", "해리", "우지", "철", "�
 ## 가문이 있는 인물이 죽으면, 아직 살아 있거나 등장을 기다리는 자녀가 명단에 없을 때 자녀 하나가 뒤를 잇는다.
 ## 자녀는 부모의 세력·고향·왕족 신분을 이어받고, 능력치는 부모를 닮되 절반은 새로 정해진다.
 func _inherit(g: Dictionary) -> void:
-	if g["clan"] == null or str(g["clan"]) == "":
+	var plain: bool = g["clan"] == null or str(g["clan"]) == ""   # 가문이 밝혀지지 않은 사람
+	if plain and not Houses.keeps(self, g):
 		return
 	for o in people.values():
 		if o["father"] == g["id"] and o["st"] != "dead":
@@ -1641,6 +1650,7 @@ func _inherit(g: Dictionary) -> void:
 	var s: Array = []
 	for v in g["s"]:
 		s.append(clampi(roundi(v * 0.5 + randf_range(35, 85) * 0.5 + randi_range(-5, 5)), 10, 99))
+	Houses.raise(self, g["clan"], s)
 	var alive_f: bool = facs.has(g["f"]) and facs[g["f"]]["alive"]
 	var h = {"id": "x%d" % heir_n, "name": _heir_name(str(g["clan"]), female), "f": g["f"], "home": g["home"], "c": g["c"],
 		"s": s, "a": y, "d": y + randi_range(25, 45), "royal": g["royal"], "unnamed": false,
@@ -1649,6 +1659,10 @@ func _inherit(g: Dictionary) -> void:
 		"loy": 100 if g["royal"] else 85, "st": "act" if alive_f and g["f"] != "" else "free"}
 	if h["st"] == "act" and (not cities.has(h["c"]) or cities[h["c"]]["f"] != h["f"]):
 		h["c"] = capital(h["f"])
+	if plain:
+		h["name"] = Houses.surname(self, Houses.of(self, g)) + h["name"]
+		# 높은 벼슬아치의 자손이면 하급 관리로 벼슬길에 나선다
+		h["loy"] = 80
 	people[h["id"]] = h
 	add_log("%s의 %s %s이(가) 가문을 이었다." % [g["name"], "딸" if female else "아들", h["name"]], "good" if g["f"] == player else "")
 
@@ -2191,6 +2205,7 @@ func _yearly() -> void:
 	_promotions()
 	Bonds.yearly(self)
 	Party.yearly(self)
+	Houses.yearly(self)
 
 
 ## 지도 밖 본국을 둔 세력(중원 왕조, 돌궐)은 해마다 본국에서 병력과 물자가 온다.
@@ -2891,7 +2906,7 @@ func advance_era() -> bool:
 	for n in facts:
 		if str(n).begins_with("gg_") or GameData.mods.any(func(m): return str(n).begins_with(m["id"] + "_")):
 			kept[n] = facts[n]
-	var keep = [mode, lead, hero, steward_keep, diff, diff_low, feats]
+	var keep = [mode, lead, hero, steward_keep, diff, diff_low, feats, houses, era_id]
 	GameData.load_era(GameData.era["next_era"])
 	for c in custom:
 		if not GameData.clans.has(c["id"]):
@@ -2909,7 +2924,7 @@ func advance_era() -> bool:
 	plot = {}
 	plot_t = 0
 	scheme_t = -1
-	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]; diff = keep[4]; diff_low = keep[5]; feats = keep[6]
+	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]; diff = keep[4]; diff_low = keep[5]; feats = keep[6]; houses = keep[7]
 	var fmap: Dictionary = GameData.era.get("carryover", {}).get("faction_map", {})
 	player = fmap.get(old_player, old_player)
 	_populate()
@@ -2927,6 +2942,8 @@ func advance_era() -> bool:
 	if stories.is_empty():
 		story("intro")
 	follow_line()
+	if Houses.on(self):
+		Houses.carry(self, keep[8], era_id)
 	Steward.sync(self)
 	Crown.seen(self)
 	changed.emit()
@@ -3520,7 +3537,7 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": _kept_clans(),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "fixity": fixity, "roster": GameData.roster, "guide": guide,
+		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "houses": houses, "fixity": fixity, "roster": GameData.roster, "guide": guide,
 		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -3559,7 +3576,7 @@ func load_game() -> bool:
 	trail = data.get("trail", []); trail_who = data.get("trail_who", {})
 	chron = data["chron"]; over = data["over"]; unified = data["unified"]; fired = data["fired"]
 	outcomes = data.get("outcomes", {}); phases = data.get("phases", [])
-	facts = data.get("facts", {}); feats = data.get("feats", {}); fixity = data.get("fixity", "silrok")
+	facts = data.get("facts", {}); feats = data.get("feats", {}); houses = data.get("houses", {}); fixity = data.get("fixity", "silrok")
 	for n in facts:
 		facts[n] = int(facts[n])
 	for ph in phases:

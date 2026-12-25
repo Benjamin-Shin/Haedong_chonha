@@ -83,11 +83,12 @@ static func who(game) -> String:
 	return game.people[game.hero]["name"] if game.mode != "nation" and game.people.has(game.hero) else game.fname(game.player)
 
 
-## 이 판에서 가장 낮았던 난이도의 번호 (네 칸 가운데 가장 낮은 것)
+## 이 판에서 가장 낮았던 난이도의 번호 (다섯 칸 가운데 가장 낮은 것)
 static func level(game) -> int:
 	var lv := 2
 	for k in Difficulty.knobs():
-		lv = mini(lv, int(game.diff_low.get(k["id"], 1)))
+		# 난이도를 적은 저장에 없는 칸은 나중에 생긴 것이니 세지 않는다
+		lv = mini(lv, int(game.diff_low.get(k["id"], 1 if game.diff_low.is_empty() else 2)))
 	return lv
 
 
@@ -150,9 +151,11 @@ static func _one(game, k: String, v) -> bool:
 			return game.met.size() >= int(v)
 		"eras":        # 한 판에서 넘은 시대
 			return game.chron.filter(Epilogue.is_break).size() >= int(v)
+		"foe_wed":     # 원수였던 집안과 혼인했다
+			return clan and int(game.houses.get("foe_wed", -9999)) >= since(game)
 		"trade":       # 한꺼번에 열린 교역로
 			return game.trade["routes"].size() >= int(v)
-		"hard":        # 네 칸을 한 번도 어려움에서 내리지 않고 버틴 해
+		"hard":        # 다섯 칸을 한 번도 어려움에서 내리지 않고 버틴 해
 			return level(game) == 2 and game.year() - since(game) >= int(v)
 	push_error("업적의 조건을 모른다: " + k)
 	return false

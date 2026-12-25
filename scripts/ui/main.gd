@@ -764,11 +764,11 @@ func _pick_fixity() -> String:
 	return "" if i < 0 else ids[i]
 
 
-## 난이도 고르기: 세 단계 가운데 하나, 또는 네 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
+## 난이도 고르기: 세 단계 가운데 하나, 또는 다섯 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
 func _pick_difficulty() -> Dictionary:
 	var ls: Array = Difficulty.levels()
 	var opts: Array = ls.map(func(l): return "%s · %s" % [l["name"], l["desc"]])
-	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교를 따로 고릅니다.")
+	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교, 조정을 따로 고릅니다.")
 	var i := await _pick_list("난이도", "얼마나 어렵게 할까요? 놀다가 ESC 메뉴의 옵션에서 언제든 바꿀 수 있습니다. 어느 단계든 컴퓨터 나라가 공짜로 금이나 병사를 얻지는 않습니다.", opts)
 	if i < 0:
 		return {}
@@ -1601,6 +1601,7 @@ func _hero_panel() -> void:
 		spots["people"] = pb
 	if g["st"] == "act":
 		side_box.add_child(_party_button())
+	side_box.add_child(_house_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	if Pacts.held(Game, g):
@@ -1656,6 +1657,12 @@ func _hero_panel() -> void:
 			b.pressed.connect(_on_caravan)
 			side_box.add_child(b)
 			continue
+		if aid == "child":
+			b.pressed.connect(func():
+				await HouseWindow.wed(self, Game.hero)
+				_refresh())
+			side_box.add_child(b)
+			continue
 		b.pressed.connect(func():
 			var msg: String = Game.hero_act(aid)
 			Sfx.hero(aid)
@@ -1670,6 +1677,23 @@ func _hero_panel() -> void:
 				await _show_crowns()
 			_refresh())
 		side_box.add_child(b)
+
+
+func _house_button() -> Button:
+	var b = Button.new()
+	var at := Houses.place(Game, Houses.list(Game, Game.player))
+	b.text = "가문" + (" · " + "세도 %d위" % at if at > 0 else "")
+	if Houses.can_pick_way(Game):
+		b.text += " · 가풍을 고를 수 있음"
+	Art.set_icon(b, "family", 26)
+	b.tooltip_text = "이 나라 가문들의 순위와 우리와의 사이를 본다. 혼담을 넣고, 화해를 청하고, 가풍을 고른다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(func():
+		await HouseWindow.open(self)
+		_refresh())
+	spots["house"] = b
+	return b
 
 
 func _party_button() -> Button:
@@ -2617,7 +2641,7 @@ func _on_help() -> void:
 
 
 func _option_rows() -> Array:
-	# 옵션 창이 화면보다 길어지지 않게 난이도 네 칸은 두 줄로 놓고 설명은 풍선말로 보인다
+	# 옵션 창이 화면보다 길어지지 않게 난이도 다섯 칸은 두 줄씩 놓고 설명은 풍선말로 보인다
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)
