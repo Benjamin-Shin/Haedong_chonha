@@ -26,7 +26,7 @@
 - 도시의 `region`: peninsula, manchuria, china, japan, steppe. 중국·일본 확장팩에서 쓴다.
 
 - 도시의 `site`, `site_certainty`, `sources`(선택): 성터의 오늘날 위치, 확실한 정도, 근거. 성 패널에 보인다. `likely`(학계에서 유력하게 보는 자리), `area`(일대로만 짐작), `site_only`(성터는 확인되지만 옛 이름을 모름).
-- 저장한 뒤에 지도에 더해진 성은 불러올 때 가장 가까운 성의 주인이 갖는다 (Game._add_new_cities). 일본 열도(`region: japan`)의 새 성은 바다 건너 성이 아니라 열도 안에서 가장 가까운 성을 따른다. 시대를 넘길 때도 같다 (`_island_owner`). 옛 저장에 새 인물은 더해지지 않는다.
+- 저장한 뒤에 지도에 더해진 성은 불러올 때 가장 가까운 성의 주인이 갖는다 (Game._add_new_cities). 일본 열도(`region: japan`)의 새 성은 바다 건너 성이 아니라 열도 안에서 가장 가까운 성을 따른다. 시대를 넘길 때도 같다 (`_island_owner`). 바깥 세력(`external`)의 명단에 더해진 사람은 하던 판을 불러올 때 함께 들어온다 (`_add_new_people`). 때가 된 사람은 바로 제 나라에서 일하고, 나라가 망했으면 재야로 나온다. 우리 쪽 나라의 새 인물은 더하지 않는다.
 
 ## 시대 (`era.json`)
 

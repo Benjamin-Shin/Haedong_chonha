@@ -585,4 +585,366 @@
 후세 다쓰지¦Fuse Tatsuji¦布施辰治
 가네코 후미코¦Kaneko Fumiko¦金子文子
 야나기 무네요시¦Yanagi Muneyoshi¦柳宗悅
-
+후지와라노 다다히라¦Fujiwara no Tadahira¦藤原忠平
+후지와라노 다다부미¦Fujiwara no Tadabumi¦藤原忠文
+미나모토노 쓰네모토¦Minamoto no Tsunemoto¦源經基
+다치바나노 도야스¦Tachibana no Toyasu¦橘遠保
+후지와라노 모로스케¦Fujiwara no Morosuke¦藤原師輔
+미나모토노 다카아키라¦Minamoto no Takaakira¦源高明
+무라카미 천황¦Emperor Murakami¦村上天皇
+후지와라노 지하루¦Fujiwara no Chiharu¦藤原千晴
+엔유 천황¦Emperor En'yu¦圓融天皇
+미나모토노 요리미쓰¦Minamoto no Yorimitsu¦源賴光
+미나모토노 요리치카¦Minamoto no Yorichika¦源賴親
+이치조 천황¦Emperor Ichijo¦一條天皇
+후지와라노 사네스케¦Fujiwara no Sanesuke¦藤原實資
+후지와라노 고레치카¦Fujiwara no Korechika¦藤原伊周
+다이라노 고레모치¦Taira no Koremochi¦平維茂
+다이라노 고레히라¦Taira no Korehira¦平維衡
+다이라노 무네요리¦Taira no Muneyori¦平致賴
+후지와라노 야스마사¦Fujiwara no Yasumasa¦藤原保昌
+후지와라노 요리미치¦Fujiwara no Yorimichi¦藤原賴通
+훈야노 다다미쓰¦Fun'ya no Tadamitsu¦文屋忠光
+다이라노 나오카타¦Taira no Naokata¦平直方
+다이라노 스에모토¦Taira no Suemoto¦平季基
+후지와라노 쓰네키요¦Fujiwara no Tsunekiyo¦藤原經清
+아베노 무네토¦Abe no Muneto¦安倍宗任
+기요하라노 다케노리¦Kiyohara no Takenori¦淸原武則
+기요하라노 사네히라¦Kiyohara no Sanehira¦淸原眞衡
+기요하라노 이에히라¦Kiyohara no Iehira¦淸原家衡
+미나모토노 요시쓰나¦Minamoto no Yoshitsuna¦源義綱
+미나모토노 요시미쓰¦Minamoto no Yoshimitsu¦源義光
+미나모토노 요시치카¦Minamoto no Yoshichika¦源義親
+다이라노 마사모리¦Taira no Masamori¦平正盛
+고레이제이 천황¦Emperor Go-Reizei¦後冷泉天皇
+시라카와 천황¦Emperor Shirakawa¦白河天皇
+오에노 마사후사¦Oe no Masafusa¦大江匡房
+오 노리사다¦O no Norisada¦王則貞
+후지와라노 고레후사¦Fujiwara no Korefusa¦藤原伊房
+기쿠치 노리타카¦Kikuchi Noritaka¦菊池則隆
+도바 천황¦Emperor Toba¦鳥羽天皇
+미나모토노 다메요시¦Minamoto no Tameyoshi¦源爲義
+후지와라노 요리나가¦Fujiwara no Yorinaga¦藤原賴長
+신제이¦Shinzei¦信西
+고시라카와 천황¦Emperor Go-Shirakawa¦後白河天皇
+다이라노 시게모리¦Taira no Shigemori¦平重盛
+다이라노 무네모리¦Taira no Munemori¦平宗盛
+다이라노 노리쓰네¦Taira no Noritsune¦平敎經
+다이라노 요리모리¦Taira no Yorimori¦平賴盛
+세노오 가네야스¦Senoo Kaneyasu¦妹尾兼康
+미나모토노 요리마사¦Minamoto no Yorimasa¦源賴政
+하라다 다네나오¦Harada Tanenao¦原田種直
+오가타 고레요시¦Ogata Koreyoshi¦緖方惟榮
+기쿠치 다카나오¦Kikuchi Takanao¦菊池隆直
+고노 미치노부¦Kono Michinobu¦河野通信
+미나모토노 노리요리¦Minamoto no Noriyori¦源範賴
+가지와라 가게토키¦Kajiwara Kagetoki¦梶原景時
+와다 요시모리¦Wada Yoshimori¦和田義盛
+하타케야마 시게타다¦Hatakeyama Shigetada¦畠山重忠
+지바 쓰네타네¦Chiba Tsunetane¦千葉常胤
+다케다 노부미쓰¦Takeda Nobumitsu¦武田信光
+오가사와라 나가키요¦Ogasawara Nagakiyo¦小笠原長淸
+아마노 도카게¦Amano Tokage¦天野遠景
+구마가이 나오자네¦Kumagai Naozane¦熊谷直實
+조 나가모치¦Jo Nagamochi¦城長茂
+미나모토노 요리이에¦Minamoto no Yoriie¦源賴家
+미나모토노 사네토모¦Minamoto no Sanetomo¦源實朝
+호조 도키후사¦Hojo Tokifusa¦北條時房
+호조 도모토키¦Hojo Tomotoki¦北條朝時
+미우라 요시무라¦Miura Yoshimura¦三浦義村
+미우라 야스무라¦Miura Yasumura¦三浦泰村
+오토모 요시나오¦Otomo Yoshinao¦大友能直
+오토모 지카히데¦Otomo Chikahide¦大友親秀
+시마즈 다다토키¦Shimazu Tadatoki¦島津忠時
+호조 시게토키¦Hojo Shigetoki¦北條重時
+호조 마사무라¦Hojo Masamura¦北條政村
+고사가 천황¦Emperor Go-Saga¦後嵯峨天皇
+호조 사네토키¦Hojo Sanetoki¦北條實時
+호조 도키스케¦Hojo Tokisuke¦北條時輔
+니치렌¦Nichiren¦日蓮
+아다치 야스모리¦Adachi Yasumori¦安達泰盛
+다이라노 요리쓰나¦Taira no Yoritsuna¦平賴綱
+구사노 쓰네나가¦Kusano Tsunenaga¦草野經永
+시라이시 미치야스¦Shiraishi Michiyasu¦白石通泰
+오야노 다네야스¦Oyano Taneyasu¦大矢野種保
+우쓰노미야 사다쓰나¦Utsunomiya Sadatsuna¦宇都宮貞綱
+가메야마 천황¦Emperor Kameyama¦龜山天皇
+호조 가네토키¦Hojo Kanetoki¦北條兼時
+호조 사네마사¦Hojo Sanemasa¦北條實政
+호조 도키무라¦Hojo Tokimura¦北條時村
+호조 사다토키¦Hojo Sadatoki¦北條貞時
+후시미 천황¦Emperor Fushimi¦伏見天皇
+시마즈 다다무네¦Shimazu Tadamune¦島津忠宗
+소 모리쿠니¦So Morikuni¦宗盛國
+오토모 사다무네¦Otomo Sadamune¦大友貞宗
+쇼니 사다쓰네¦Shoni Sadatsune¦少貳貞經
+기쿠치 다케토키¦Kikuchi Taketoki¦菊池武時
+호조 다카토키¦Hojo Takatoki¦北條高時
+호조 사다아키¦Hojo Sadaaki¦北條貞顯
+호조 히데토키¦Hojo Hidetoki¦北條英時
+호조 나카토키¦Hojo Nakatoki¦北條仲時
+나가사키 다카스케¦Nagasaki Takasuke¦長崎高資
+이토 스케모치¦Ito Sukemochi¦伊東祐持
+하타케야마 다다아키¦Hatakeyama Tadaaki¦畠山直顯
+모리 도키치카¦Mori Tokichika¦毛利時親
+다케다 노부타케¦Takeda Nobutake¦武田信武
+구쓰나 요시노리¦Kutsuna Yoshinori¦忽那義範
+나와 나가토시¦Nawa Nagatoshi¦名和長年
+모리요시 친왕¦Prince Moriyoshi¦護良親王
+고노 모로나오¦Ko no Moronao¦高師直
+고곤 천황¦Emperor Kogon¦光嚴天皇
+와키야 요시스케¦Wakiya Yoshisuke¦脇屋義助
+유키 무네히로¦Yuki Munehiro¦結城宗廣
+다테 유키토모¦Date Yukitomo¦伊達行朝
+시바 가네요리¦Shiba Kaneyori¦斯波兼賴
+오가사와라 사다무네¦Ogasawara Sadamune¦小笠原貞宗
+호소카와 요리하루¦Hosokawa Yoriharu¦細川賴春
+호소카와 요리유키¦Hosokawa Yoriyuki¦細川賴之
+구스노키 마사노리¦Kusunoki Masanori¦楠木正儀
+이치키 노리우지¦Isshiki Noriuji¦一色範氏
+쇼니 요리히사¦Shoni Yorihisa¦少貳賴尙
+쇼니 후유스케¦Shoni Fuyusuke¦少貳冬資
+시마즈 사다히사¦Shimazu Sadahisa¦島津貞久
+시마즈 우지히사¦Shimazu Ujihisa¦島津氏久
+오토모 우지토키¦Otomo Ujitoki¦大友氏時
+오토모 지카요¦Otomo Chikayo¦大友親世
+기쿠치 다케토모¦Kikuchi Taketomo¦菊池武朝
+소 스미시게¦So Sumishige¦宗澄茂
+오우치 히로유키¦Ouchi Hiroyuki¦大內弘幸
+아카마쓰 소쿠유¦Akamatsu Sokuyu¦赤松則祐
+아카마쓰 요시노리¦Akamatsu Yoshinori¦赤松義則
+야마나 우지키요¦Yamana Ujikiyo¦山名氏淸
+야마나 모로요시¦Yamana Moroyoshi¦山名師義
+시바 요시마사¦Shiba Yoshimasa¦斯波義將
+도키 요리야스¦Toki Yoriyasu¦土岐賴康
+이마가와 노리우지¦Imagawa Noriuji¦今川範氏
+이마가와 야스노리¦Imagawa Yasunori¦今川泰範
+아시카가 모토우지¦Ashikaga Motouji¦足利基氏
+아시카가 우지미쓰¦Ashikaga Ujimitsu¦足利氏滿
+우에스기 노리아키¦Uesugi Noriaki¦上杉憲顯
+아시카가 다다후유¦Ashikaga Tadafuyu¦足利直冬
+사사키 도요¦Sasaki Doyo¦佐佐木道譽
+닛타 요시오키¦Nitta Yoshioki¦新田義興
+기타바타케 아키노부¦Kitabatake Akinobu¦北畠顯信
+고엔유 천황¦Emperor Go-En'yu¦後圓融天皇
+고토 다케자네¦Koto Takezane¦厚東武實
+슌오쿠 묘하¦Shun'oku Myoha¦春屋妙葩
+상유한¦Sang Weihan¦桑維翰
+경연광¦Jing Yanguang¦景延廣
+풍도¦Feng Dao¦馮道
+부언경¦Fu Yanqing¦符彦卿
+고행주¦Gao Xingzhou¦高行周
+왕박¦Wang Pu¦王樸
+조보(송)¦Zhao Pu¦趙普
+조빈(송)¦Cao Bin¦曹彬
+반미¦Pan Mei¦潘美
+석수신¦Shi Shouxin¦石守信
+양업¦Yang Ye¦楊業
+이계륭¦Li Jilong¦李繼隆
+여몽정¦Lü Mengzheng¦呂蒙正
+구준¦Kou Zhun¦寇準
+양연소¦Yang Yanzhao¦楊延昭
+왕단¦Wang Dan¦王旦
+조위(송)¦Cao Wei¦曹瑋
+여이간¦Lü Yijian¦呂夷簡
+범중엄¦Fan Zhongyan¦范仲淹
+한기(송)¦Han Qi¦韓琦
+부필¦Fu Bi¦富弼
+적청¦Di Qing¦狄靑
+포증¦Bao Zheng¦包拯
+구양수¦Ouyang Xiu¦歐陽脩
+사마광¦Sima Guang¦司馬光
+심괄¦Shen Kuo¦沈括
+소식¦Su Shi¦蘇軾
+소철¦Su Zhe¦蘇轍
+종악¦Chong E¦种諤
+장돈(송)¦Zhang Dun¦章惇
+채경¦Cai Jing¦蔡京
+동관¦Tong Guan¦童貫
+서긍¦Xu Jing¦徐兢
+종택¦Zong Ze¦宗澤
+이강(송)¦Li Gang¦李綱
+한세충¦Han Shizhong¦韓世忠
+장준¦Zhang Jun¦張俊
+오개¦Wu Jie¦吳玠
+오린¦Wu Lin¦吳璘
+유기(송)¦Liu Qi¦劉錡¦劉錡¦刘錡
+진회¦Qin Hui¦秦檜
+이보(송)¦Li Bao¦李寶
+우윤문¦Yu Yunwen¦虞允文
+범성대¦Fan Chengda¦范成大
+육유¦Lu You¦陸游
+신기질¦Xin Qiji¦辛棄疾
+한탁주¦Han Tuozhou¦韓侂胄
+사미원¦Shi Miyuan¦史彌遠
+필재우¦Bi Zaiyu¦畢再遇
+이전(송)¦Li Quan¦李全
+양묘진¦Yang Miaozhen¦楊妙眞
+맹공¦Meng Gong¦孟珙
+여개¦Yu Jie¦余玠
+조규(송)¦Zhao Kui¦趙葵
+가사도¦Jia Sidao¦賈似道
+여문덕¦Lü Wende¦呂文德
+여문환¦Lü Wenhuan¦呂文煥
+이정지¦Li Tingzhi¦李庭芝
+장세걸¦Zhang Shijie¦張世傑
+육수부¦Lu Xiufu¦陸秀夫
+곽진¦Guo Jin¦郭進
+사마박¦Sima Pu¦司馬樸
+한연휘¦Han Yanhui¦韓延徽
+야율이호¦Yelü Lihu¦耶律李胡
+야율옥질¦Yelü Wuzhi¦耶律屋質
+조연수(요)¦Zhao Yanshou¦趙延壽
+야율달렬¦Yelü Talie¦耶律撻烈
+소사온¦Xiao Siwen¦蕭思溫
+한광사¦Han Kuangsi¦韓匡嗣
+야율현적¦Yelü Xianshi¦耶律賢適
+야율사¦Yelü Sha¦耶律沙
+야율휴가¦Yelü Xiuge¦耶律休哥
+야율사진¦Yelü Xiezhen¦耶律斜軫
+한덕양¦Han Derang¦韓德讓
+소달름¦Xiao Talin¦蕭撻凜
+야율융경¦Yelü Longqing¦耶律隆慶
+야율분노¦Yelü Pennu¦耶律盆奴
+소적렬¦Xiao Dilie¦蕭敵烈
+야율세량¦Yelü Shiliang¦耶律世良
+야율자충¦Yelü Zizhong¦耶律資忠
+대강예¦Da Kangyi¦大康乂
+대연림¦Dae Yeonrim¦大延琳
+소효목¦Xiao Xiaomu¦蕭孝穆
+소혜¦Xiao Hui¦蕭惠
+야율중원¦Yelü Chongyuan¦耶律重元
+야율인선¦Yelü Renxian¦耶律仁先
+야율을신¦Yelü Yixin¦耶律乙辛
+유육부¦Liu Liufu¦劉六符
+소한가노¦Xiao Hanjianu¦蕭韓家奴
+소올납¦Xiao Wuna¦蕭兀納
+야율엄¦Yelü Yan¦耶律儼
+소봉선¦Xiao Fengxian¦蕭奉先
+야율순¦Yelü Chun¦耶律淳
+야율대석¦Yelü Dashi¦耶律大石
+야율여도¦Yelü Yudu¦耶律余睹
+소간¦Xiao Gan¦蕭幹
+고영창¦Go Yeongchang¦高永昌
+마인망¦Ma Renwang¦馬人望
+야율포고¦Yelü Pugu¦耶律蒲古
+완안 석로¦Wanyan Shilu¦完顏石魯
+완안 파랄숙¦Wanyan Polashu¦完顏頗剌淑
+완안 영가¦Wanyan Yingge¦完顏盈歌
+완안 살개¦Wanyan Sagai¦完顏撒改
+석적환¦Shi Shihuan¦石適歡
+완안 알새¦Wanyan Wosai¦完顏斡賽
+요불¦Niaofu¦褭弗
+사현¦Shi Xian¦史顯
+완안 알로¦Wanyan Wolu¦完顏斡魯
+완안 누실¦Wanyan Loushi¦完顏婁室
+완안 종한¦Wanyan Zonghan¦完顏宗翰
+완안 종망¦Wanyan Zongwang¦完顏宗望
+완안 종간¦Wanyan Zonggan¦完顏宗幹
+완안 희윤¦Wanyan Xiyin¦完顏希尹
+완안 은술가¦Wanyan Yinshuke¦完顏銀朮可
+완안 달라¦Wanyan Talan¦完顏撻懶
+곽약사¦Guo Yaoshi¦郭藥師
+장호(금)¦Zhang Hao¦張浩
+흘석렬 지녕¦Heshilie Zhining¦紇石烈志寧
+복산 충의¦Pusan Zhongyi¦僕散忠義
+흘석렬 양필¦Heshilie Liangbi¦紇石烈良弼
+도단 극녕¦Tudan Kening¦徒單克寧
+완안 양¦Wanyan Xiang¦完顏襄
+협곡 청신¦Jiagu Qingchen¦夾谷淸臣
+흘석렬 집중¦Heshilie Zhizhong¦紇石烈執中
+술호 고기¦Zhuhu Gaoqi¦朮虎高琪
+완안 승휘¦Wanyan Chenghui¦完顏承暉
+포선만노¦Puxian Wannu¦蒲鮮萬奴
+우가하¦Yugexia¦亐哥下
+완안 합달¦Wanyan Heda¦完顏合達
+완안 진화상¦Wanyan Chenheshang¦完顏陳和尙
+무선(금)¦Wu Xian¦武仙
+완안 중덕¦Wanyan Zhongde¦完顏仲德
+완안 아리합만¦Wanyan Alihemen¦完顏阿離合懣
+석거¦Shi Ju¦石琚
+이석(금)¦Li Shi¦李石
+포찰 정¦Pucha Zhen¦蒲察貞
+카이두¦Khaidu¦海都¦カイドゥ¦海都
+암바가이¦Ambaghai¦俺巴孩¦アンバガイ¦俺巴孩
+쿠툴라¦Khutula¦忽圖剌¦クトラ¦忽图剌
+토오릴¦Toghrul¦脫斡鄰勒¦トオリル¦脱斡邻勒
+자무카¦Jamukha¦札木合¦ジャムカ¦札木合
+보오르추¦Bo'orchu¦博爾朮¦ボオルチュ¦博尔术
+무칼리¦Muqali¦木華黎¦ムカリ¦木华黎
+제베¦Jebe¦哲別¦ジェベ¦哲别
+수부타이¦Subutai¦速不台¦スブタイ¦速不台
+툴루이¦Tolui¦拖雷¦トルイ¦拖雷
+야율초재¦Yelü Chucai¦耶律楚材
+합진¦Khajin¦哈眞
+저고여¦Jeo Goyeo¦著古與
+야율유가¦Yelü Liuge¦耶律留哥
+탕구¦Tanggu¦唐古
+아모간¦Amukan¦阿母侃
+야굴¦Yeku¦也窟
+사천택¦Shi Tianze¦史天澤
+장유(원)¦Zhang Rou¦張柔
+유병충¦Liu Bingzhong¦劉秉忠
+바얀¦Bayan¦伯顏¦バヤン¦伯颜
+아주¦Aju¦阿朮¦アジュ¦阿术
+흔도¦Hindu¦忻都
+유복형¦Liu Fuheng¦劉復亨
+범문호¦Fan Wenhu¦范文虎
+조양필¦Zhao Liangbi¦趙良弼
+흑적¦Heidi¦黑的
+나얀¦Nayan¦乃顏¦ナヤン¦乃颜
+카다안¦Khada'an¦哈丹¦カダアン¦哈丹
+설도간¦Xuechegan¦薛闍干
+곽수경¦Guo Shoujing¦郭守敬
+장홍범¦Zhang Hongfan¦張弘範
+상가¦Sangge¦桑哥¦サンガ¦桑哥
+옥시테무르¦Üs Temür¦玉昔帖木兒¦ウズ・テムル¦玉昔帖木儿
+왕고¦Wang Go¦王暠
+바이주¦Baiju¦拜住¦バイジュ¦拜住
+엘테무르¦El Temür¦燕帖木兒¦エル・テムル¦燕帖木儿
+메르키트 바얀¦Bayan of the Merkid¦蔑兒乞伯顏¦メルキト・バヤン¦蔑儿乞伯颜
+톡토¦Toqto'a¦脫脫¦トクト¦脱脱
+하마¦Hama¦哈麻¦ハマ¦哈麻
+차칸테무르¦Chaghan Temür¦察罕帖木兒¦チャガン・テムル¦察罕帖木儿
+코케테무르¦Köke Temür¦擴廓帖木兒¦ココ・テムル¦扩廓帖木儿
+볼로드테무르¦Bolod Temür¦孛羅帖木兒¦ボロト・テムル¦孛罗帖木儿
+나하추¦Naghachu¦納哈出¦ナガチュ¦纳哈出
+고가노¦Gao Jianu¦高家奴
+유익(원)¦Liu Yi¦劉益
+장사성¦Zhang Shicheng¦張士誠
+방국진¦Fang Guozhen¦方國珍
+월루 테무르¦Yuelu Temür¦月魯帖木兒¦オルク・テムル¦月鲁帖木儿
+캉리 토크토¦Toqto of the Qangli¦康里脫脫¦カンクリ・トクト¦康里脱脱
+초올¦Chong'ur¦床兀兒¦チョンウル¦床兀儿
+이맹¦Li Meng¦李孟
+상우춘¦Chang Yuchun¦常遇春
+이선장¦Li Shanchang¦李善長
+유기(명)¦Liu Ji¦劉基
+이문충(명)¦Li Wenzhong¦李文忠
+등유¦Deng Yu¦鄧愈
+탕화¦Tang He¦湯和
+풍승¦Feng Sheng¦馮勝
+남옥¦Lan Yu¦藍玉
+부우덕¦Fu Youde¦傅友德
+호유용¦Hu Weiyong¦胡惟庸
+송렴¦Song Lian¦宋濂
+섭왕¦Ye Wang¦葉旺
+마운¦Ma Yun¦馬雲
+설사¦Xie Si¦偰斯
+채빈¦Cai Bin¦蔡斌
+목영¦Mu Ying¦沐英
+요영충¦Liao Yongzhong¦廖永忠
+소무개¦So Mugae¦蘇無蓋
+서을두¦Seo Euldu¦鉏乙豆
+모이라¦Moira¦毛逸羅¦モイラ¦毛逸罗
+니우불¦Niubul¦尼亏弗
+고지문¦Go Jimun¦高之問
+아두간¦Adugan¦阿兜幹
+사이라¦Saira¦沙伊羅
+아가주¦Agaju¦阿加主
+고지지¦Go Jiji¦高之知
+염한¦Yeomhan¦鹽漢
+상곤¦Sanggon¦霜昆
+고사¦Gosa¦高舍
+만두불¦Mandubul¦曼豆弗
+장향¦Jang Hyang¦張向

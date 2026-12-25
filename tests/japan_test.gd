@@ -33,6 +33,36 @@ func _japan() -> Array:
 	return D.map["cities"].filter(func(c): return c.get("region", "") == "japan").map(func(c): return c["id"])
 
 
+## 저장한 뒤에 명단에 더해진 바깥 나라 사람은 하던 판에도 나온다. 우리 쪽 사람은 더하지 않고 군주도 바뀌지 않는다
+func _new_people() -> void:
+	G.new_game("goryeo", "goryeo")
+	G.t = (1050 - G.start_year) * 4
+	G.facs["jurchen"]["alive"] = false
+	var gone := []
+	for p in D.people:
+		if not p["ruler"] and (p["faction"] in ["wa", "china", "khitan", "jurchen", "ming"] or p["faction"] == "goryeo" and p["appear"] > 1050 and p["appear"] < 1060):
+			gone.append(p)
+			G.people.erase(p["id"])
+	var rulers := {}
+	for f in G.facs:
+		rulers[f] = G.facs[f]["ruler"]
+	var n: int = G.people.size()
+	G._add_new_people()
+	_check(G.people.size() > n + 100, "옛 저장에 새 인물이 더해지지 않는다")
+	for p in gone:
+		var g: Dictionary = G.people.get(p["id"], {})
+		if p["faction"] == "goryeo" or p["death"] <= 1050:
+			_check(g.is_empty(), "옛 저장에 더해지면 안 될 사람: " + p["name"])
+		elif p["appear"] > 1050:
+			_check(g.get("st", "") == "wait", "아직 때가 아닌 사람: " + p["name"])
+		elif G.facs[p["faction"]]["alive"]:
+			_check(g.get("st", "") == "act" and G.cities[g["c"]]["f"] == p["faction"], "옛 저장의 새 인물이 제 나라 성에 없다: " + p["name"])
+		else:
+			_check(g.get("st", "") == "free", "망한 나라의 새 인물: " + p["name"])
+	for f in rulers:
+		_check(G.facs[f]["ruler"] == rulers[f], "새 인물이 군주를 바꾼다: " + f)
+
+
 func _rules() -> void:
 	for e in [["north_south", "silla", 20], ["goryeo", "goryeo", 22], ["joseon", "joseon", 24], ["modern", "joseon", 18]]:
 		G.new_game(e[1], e[0])
@@ -64,6 +94,7 @@ func _rules() -> void:
 		G.cities.erase("tsushima")
 		G._add_new_cities()
 		_check(G.cities["tsushima"]["f"] == "wa", "%s: 옛 저장의 대마도가 부산의 주인에게 간다" % e[0])
+	_new_people()
 	# 시대 넘기기: 열도를 모두 차지했으면 새 성도 따라온다
 	G.new_game("silla", "four_kingdoms")
 	for c in G.cities.values():
