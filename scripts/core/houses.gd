@@ -42,11 +42,6 @@ const LOW := ["merchant", "artisan", "commoner", "servant", "slave"]
 
 
 # ───────────── 집안 ─────────────
-## GameData를 이름으로 바로 쓰면, 화면 없이 Bonds나 Court를 먼저 여는 시험에서 이 스크립트가 열리지 않는다
-static func _pack(game) -> Node:
-	return game.get_node("/root/GameData")
-
-
 static func on(game) -> bool:
 	return game.mode != "nation" and game.lead != ""
 
@@ -65,7 +60,7 @@ static func _recorded(game, g: Dictionary) -> String:
 	var h: String = _bon[k]
 	if h == "":
 		return ""
-	var clans: Dictionary = _pack(game).clans
+	var clans: Dictionary = game.pack().clans
 	if _named.get("n", -1) != clans.size() or _named.get("era", "") != game.era_id:
 		_named = {"n": clans.size(), "era": game.era_id, "ids": {}}
 		for c in clans:
@@ -98,7 +93,7 @@ static func name_of(game, h: String) -> String:
 	if h.begins_with("@"):
 		return h.substr(1) + "씨"
 	if not h.begins_with("~"):
-		return _pack(game).clans.get(h, {}).get("name", game.houses.get("names", {}).get(h, h))
+		return game.pack().clans.get(h, {}).get("name", game.houses.get("names", {}).get(h, h))
 	var id := h.substr(1)
 	if game.people.has(id):
 		return "%s의 집안" % game.people[id]["name"]
@@ -327,13 +322,13 @@ static func surname(game, h: String) -> String:
 	if h.begins_with("@"):
 		return h.get_slice(" ", 1)
 	if not h.begins_with("~"):
-		return _pack(game).clans.get(h, {}).get("surname", "")
+		return game.pack().clans.get(h, {}).get("surname", "")
 	return _sur_of(game, game.people[h.substr(1)]["name"]) if game.people.has(h.substr(1)) else ""
 
 
 static func _sur_of(game, full: String) -> String:
 	var best := ""
-	for s in _pack(game).surnames:
+	for s in game.pack().surnames:
 		var x := str(s.get("surname", ""))
 		if x.length() > best.length() and full.begins_with(x) and full.length() >= x.length() + 1 and full.length() <= x.length() + 2:
 			best = x
@@ -578,7 +573,7 @@ static func keeps(game, g: Dictionary) -> bool:
 ## 시대가 바뀌면 같은 성씨의 새 가문 id로도 사이를 이어 준다 (surnames.json의 clans).
 static func carry(game, old_era: String, new_era: String) -> void:
 	var ties: Dictionary = game.houses.get("ties", {})
-	for s in _pack(game).surnames:
+	for s in game.pack().surnames:
 		var m: Dictionary = s.get("clans", {}) if s.get("clans") is Dictionary else {}
 		var a := str(m.get(old_era, ""))
 		var b := str(m.get(new_era, ""))

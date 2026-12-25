@@ -134,11 +134,13 @@ func _troops() -> void:
 			["joseon", "joseon", 1593, "joseon", "bow", "posu"], ["modern", "joseon", 1900, "joseon", "foot", "rifle"], ["modern", "joseon", 1900, "russia", "foot", "russia_rifle"]]:
 		Game.new_game(x[1], x[0])
 		Game.start_year = x[2]
+		load("res://scripts/core/tech.gd").settle(Game)   # 그해까지 역사대로 얻은 기술
 		_check(Troops.roster(Game, x[3]).get(x[4], [""])[0] == x[5], "%d년 %s의 %s: %s" % [x[2], x[3], x[4], Troops.roster(Game, x[3]).get(x[4])])
 	Game.new_game("joseon", "joseon")
 	Game.start_year = 1592
 	_check(Troops.edge(Game, "wa", "joseon") == [1.25, 1.0] and Troops.edge(Game, "joseon", "wa") == [1.0, 1.25], "1592년의 무기 차이가 다르다")
 	Game.start_year = 1600
+	load("res://scripts/core/tech.gd").settle(Game)   # 그해까지 역사대로 얻은 기술
 	_check(Troops.edge(Game, "wa", "joseon") == [1.0, 1.0], "1600년에도 무기가 뒤진다")
 	var s = _make(Game.cities["hanseong"], Game.cities["gwangju"], 15000, "front", "a", "command")
 	var u: Dictionary = s.leader("a")
