@@ -32,7 +32,8 @@ const EFFECTS := {
 	"city_loyalty": {"city": ["city", true], "max": ["int", true, 0, 100]},
 	"grow": {"faction": ["faction", true], "cities": ["cities", false], "agri": ["int", false, 0, 500], "comm": ["int", false, 0, 500], "def": ["int", false, 0, 500]},
 	"calamity": {"faction": ["faction", true], "cities": ["cities", false], "spare_capital": ["bool", false], "loyalty": ["int", false, -100, 100],
-		"troops": ["num", false, 0, 1], "pop": ["num", false, 0.2, 1], "agri": ["num", false, 0.2, 1], "food": ["num", false, 0, 1], "gold": ["num", false, 0, 1]},
+		"troops": ["num", false, 0, 1], "pop": ["num", false, 0.2, 1], "agri": ["num", false, 0.2, 1], "food": ["num", false, 0, 1], "gold": ["num", false, 0, 1],
+		"woe": ["woe", false], "at": ["city", false]},
 	"transfer_city": {"city": ["city", true], "from": ["faction", true], "to": ["faction", true]},
 	"cede": {"cities": ["cities", true], "from": ["faction", true], "to": ["faction", true]},
 	"revolt": {"cities": ["cities", true], "from": ["faction", true], "to": ["faction", true]},
@@ -65,6 +66,9 @@ const RELATION := {"a": ["faction", true], "b": ["faction", true], "value": ["in
 const VASSAL := {"vassal": ["faction", true], "to": ["faction", true]}
 const INFO := {"id": ["word", true], "name": ["text", true, 1, 40], "author": ["text", true, 1, 40], "version": ["text", true, 1, 12], "desc": ["text", false, 0, 300],
 	"eras": ["texts", false], "game": ["text", false, 0, 20]}
+## 자연재해로 이어지는 calamity (docs/woes.md)
+const WOE := {"k": ["woe_kind", true], "hurt": ["bool", false]}
+const WOES := ["drought", "flood", "typhoon", "locust", "plague", "quake", "ash"]
 ## 글에 쓸 수 있는 자리표시 (Game.fill_text). took은 원정이 끝난 글에만
 const MARK := {"year": "", "player": "", "f": "faction", "ruler": "faction", "city": "city", "owner": "city", "took": ""}
 
@@ -615,6 +619,10 @@ func _value(v: Variant, spec: Array) -> void:
 		"kind":
 			if not v in ["effects", "story"]:
 				_bad("effects나 story를 적습니다")
+		"woe": _fields(v, WOE)
+		"woe_kind":
+			if not v in WOES:
+				_bad("%s 가운데 적습니다" % ", ".join(WOES))
 		"color":
 			if not (v is String and Color.html_is_valid(v)):
 				_bad("색은 #c8323a처럼 적습니다")

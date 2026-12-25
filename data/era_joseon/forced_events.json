@@ -1221,7 +1221,10 @@
      "faction": "joseon",
      "pop": 0.92,
      "food": 0.6,
-     "loyalty": -10
+     "loyalty": -10,
+     "woe": {
+      "k": "drought"
+     }
     }
    ],
    "chron": "경신대기근. 이태 동안 흉년과 역병이 겹쳐 백만에 가까운 사람이 죽다.",
@@ -1428,6 +1431,32 @@
    ],
    "chron": "최제우가 경주 용담에서 동학을 열다.",
    "script": "donghak_1860"
+  },
+  {
+   "id": "cholera_1821",
+   "year": 1821,
+   "season": 2,
+   "needs": {
+    "alive": [
+     "joseon"
+    ]
+   },
+   "type": "calamity",
+   "faction": "joseon",
+   "cities": [
+    "pyeongyang",
+    "hwangju",
+    "anju",
+    "guju",
+    "heunghwa",
+    "haeju"
+   ],
+   "woe": {
+    "k": "plague",
+    "hurt": true
+   },
+   "chron": "이름 모를 괴질이 평양에서 번지다. 열흘 사이에 천여 명이 죽다.",
+   "script": "cholera_1821"
   }
  ]
 }

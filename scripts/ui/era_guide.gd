@@ -146,6 +146,8 @@ func tip_ready(id: String) -> bool:
 				and ctl.any(func(c): return c["used"] < Game.max_act(c) and Steward.block(Game, c) == "" and not Steward.on(Game, c))
 		"store":
 			return kind() == "lord" and ctl[0].has("store") and ctl[0]["store"]["gold"] >= STORE_RICH
+		"woe":
+			return not _omen().is_empty()
 		"loy":
 			return _sad() != ""
 		"hire":
@@ -167,6 +169,14 @@ func _sad() -> String:
 	var bad: Array = Game.controlled_cities().filter(func(c): return c["loy"] < 50 and not Steward.on(Game, c))
 	bad.sort_custom(func(a, b): return a["loy"] < b["loy"])
 	return bad[0]["id"] if not bad.is_empty() else ""
+
+## 플레이어가 다스리는 성에 보이는 재해의 조짐. 없으면 {}
+func _omen() -> Dictionary:
+	for c in Game.controlled_cities():
+		var w := Woes.at_city(Game, c["id"])
+		if w.get("st", "") == "omen":
+			return {"w": w, "c": c["id"]}
+	return {}
 
 func _guest() -> String:
 	for c in Game.controlled_cities():
@@ -190,6 +200,7 @@ func _keys(id: String) -> Array:
 		"capital", "lord_city", "r_lord": return ["@" + home()]
 		"cmd": return ["cmd:comm", "cmd:train"] if host.selected == home() else ["@" + home()]
 		"store": return ["@" + home()]
+		"woe": return [] if _omen().is_empty() else (["cmd:craft"] if host.selected == _omen()["c"] else ["@" + _omen()["c"]])
 		"loy": return ["cmd:relief"] if host.selected == _sad() else ["@" + _sad()]
 		"hire": return ["cmd:hire"] if host.selected == _guest() else ["@" + _guest()]
 		"meet", "party": return ["people"]
@@ -249,12 +260,14 @@ func _reveal(id: String) -> void:
 func values() -> Dictionary:
 	var g: Dictionary = Game.pv(Game.people[Game.hero]) if Game.people.has(Game.hero) else {}
 	var h := home()
+	var omen := _omen()
 	var cname := func(id: String) -> String: return Game.cities[id]["name"] if Game.cities.has(id) else ""
 	return {"nation": Game.fname(Game.player), "goal": GameData.era.get("goal_text", ""), "end": int(GameData.era["end_year"]),
 		"hero": g.get("name", ""), "role": Game.role(g) if not g.is_empty() else "", "city": cname.call(h),
 		"acts": Game.max_act(Game.cities[h]) if Game.cities.has(h) else 1, "sad": cname.call(_sad()), "guest": cname.call(_guest()),
 		"duty": "출전·순찰" if not g.is_empty() and Offices.track(g) == "mil" else "정무 보좌",
 		"travel": Travel.STEP,
+		"woe": "" if omen.is_empty() else Woes.label(omen["w"]), "woe_city": "" if omen.is_empty() else cname.call(omen["c"]),
 		"people_more": "" if kind() == "lord" else "\n도읍처럼 장수가 셋 넘게 모인 성에서 [b]관리 이동[/b]으로 나누어 보내도 좋습니다.",
 		"hero_ap": Game.HERO_AP, "meet_ap": Bonds.MEET_AP, "learn": Bonds.LEARN_BOND, "recommend": Bonds.RECOMMEND_BOND, "join": Party.JOIN_BOND,
 		"up1": Game.MERIT_UP[1], "up2": Game.MERIT_UP[2], "up3": Game.MERIT_UP[3], "probe": Court.PROBE_COST, "seek": Talent.SEEK_COST, "petition": Petition.COST,

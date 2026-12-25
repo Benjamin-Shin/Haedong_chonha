@@ -77,7 +77,7 @@ sejong10/
 | `gold`, `loyalty` | `faction`, `add` |
 | `city_loyalty` | `city`, `max` |
 | `grow` | `faction`, `cities`, `agri` `comm` `def` |
-| `calamity` | `faction`, `cities`, `spare_capital`, `loyalty`, `troops` `pop` `agri` `food` `gold`(곱하는 수, 0~1) |
+| `calamity` | `faction`, `cities`, `spare_capital`, `loyalty`, `troops` `pop` `agri` `food` `gold`(곱하는 수, 0~1), `woe`(자연재해로 이어 대응을 묻는다. `{"k": 종류, "hurt": 참거짓}`), `at`(적으면 이 성을 쥔 나라가 겪는다). 재해 종류와 규칙은 `docs/woes.md` |
 | `transfer_city` | `city`, `from`, `to` |
 | `cede`, `revolt` | `cities`, `from`, `to` |
 | `capital` | `faction`, `city` |

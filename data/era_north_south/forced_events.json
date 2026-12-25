@@ -95,7 +95,10 @@
    "script": "famine_821",
    "sources": [
     "삼국사기 신라본기 헌덕왕 13년"
-   ]
+   ],
+   "woe": {
+    "k": "drought"
+   }
   },
   {
    "id": "famine_832",
@@ -116,7 +119,10 @@
    "script": "famine_832",
    "sources": [
     "삼국사기 신라본기 흥덕왕 7년"
-   ]
+   ],
+   "woe": {
+    "k": "drought"
+   }
   },
   {
    "id": "plague_833",
@@ -135,7 +141,10 @@
    "chron": "나라 안에 큰 기근이 들고, 겨울에는 역병이 돌다.",
    "sources": [
     "삼국사기 신라본기 흥덕왕 8년"
-   ]
+   ],
+   "woe": {
+    "k": "plague"
+   }
   },
   {
    "id": "wonjong_889",
@@ -709,6 +718,30 @@
    ],
    "chron": "황소가 장안을 차지하고, 회남의 최치원이 황소를 꾸짖는 격문을 쓰다.",
    "script": "hwangso_881"
+  },
+  {
+   "id": "quake_779",
+   "year": 779,
+   "season": 0,
+   "needs": {
+    "alive": [
+     "silla"
+    ]
+   },
+   "type": "calamity",
+   "faction": "silla",
+   "cities": [
+    "seorabeol"
+   ],
+   "woe": {
+    "k": "quake",
+    "hurt": true
+   },
+   "chron": "서울에 지진이 나 집들이 무너지고 백여 명이 죽다.",
+   "script": "quake_779",
+   "sources": [
+    "삼국사기 신라본기 혜공왕 15년"
+   ]
   }
  ]
 }
