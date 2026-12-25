@@ -32,6 +32,7 @@ static func base(game, a: String, b: String) -> int:
 		v += 25
 	if x["st"] == "act" and game.facs.has(x["f"]) and game.facs[x["f"]]["ruler"] == b:
 		v += (int(x["loy"]) - 50) / 2
+	v += Houses.lean(game, x, y)
 	return clampi(v, -100, 100)
 
 
@@ -316,6 +317,7 @@ static func recommend(game, id: String) -> String:
 	if h["st"] == "free":
 		h["st"] = "act"; h["f"] = g["f"]; h["loy"] = 75; h["off"] = maxi(1, int(h["off"]))
 		game.follow_line()
+		Houses.with(game, id, 5, "벼슬길을 열어 줌")
 		return _done(game, "%s의 추천으로 %s에 출사했다. (친밀도 -5)" % [g["name"], game.fname(g["f"])], "good", said)
 	var m := randi_range(5, 9)
 	game._gain(h, m, 1)

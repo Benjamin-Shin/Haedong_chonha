@@ -19,7 +19,7 @@
 - 플레이어는 한반도 세력(고구려·백제·신라·가야) 중 하나를 고르고, 나머지 세력은 모두 AI
 - 내정(개간·상업·성벽·구휼), 군사(징병·훈련·출진·부대 이동), 인사(재야 등용, 포로 처분), 외교(친선·동맹·파기·속국·항복 권고)
 - 성주에게 성 맡기기(`docs/steward.md`): 나라를 다스릴 때 성을 하나씩 또는 한꺼번에 맡기면 계절마다 성주가 방침에 따라 내정, 훈련, 징병을 한다
-- 난이도(`docs/difficulty.md`): 싸움, 살림, 재해, 외교를 따로 맞추고 놀다가 바꾼다
+- 난이도(`docs/difficulty.md`): 싸움, 살림, 재해, 외교, 조정을 따로 맞추고 놀다가 바꾼다
 - 자연재해(`docs/woes.md`): 조짐, 닥침, 대응, 뒤끝. 둑과 저수지, 구휼 창고, 의원으로 대비한다
 - 외교(`docs/diplomacy.md`): 기한 있는 약속, 신의, 찾아오는 사신, 역사 속 원정과 외교
 - 첩보(`docs/spy.md`): 남의 성은 사정이 가려져 있고, 사람을 보내 알아내야 병력과 승산이 보인다. 그 성에 지력이 높은 사람이 있으면 어렵다
@@ -57,6 +57,8 @@ godot --headless --path . --script res://tests/era_test.gd -- 80
 godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 # 재야의 유랑, 수소문, 왕에게 인재 청하기
 godot --headless --path . --script res://tests/talent_test.gd
+# 상납: 국경 성 30%, 안쪽 성 50%, 국경이 옮겨질 때, 화면
+godot --headless --path . --script res://tests/dues_test.gd
 # 왕에게 출전 건의하기
 godot --headless --path . --script res://tests/campaign_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)
@@ -119,7 +121,8 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/travel.gd` | 관리 이동: 길 찾기와 계절마다의 걸음 |
 | `scripts/core/steward.gd` | 성주에게 맡긴 성의 내정, 훈련, 징병 |
 | `scripts/core/woes.gd` | 자연재해와 대응, 대비 시설 |
-| `scripts/core/difficulty.gd` | 난이도 네 칸 |
+| `scripts/core/difficulty.gd` | 난이도 다섯 칸 |
+| `scripts/core/houses.gd` | 세도 순위, 맞수 가문, 은혜와 원한, 혼담, 가풍 (docs/houses.md) |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
 | `scripts/ui/guide.gd`, `era_guide.gd`, `corp_guide.gd` | 길잡이와 도움말의 틀, 옛 시대, 현대·미래 (`docs/guide.md`) |

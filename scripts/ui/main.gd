@@ -790,11 +790,11 @@ func _pick_fixity() -> String:
 	return "" if i < 0 else ids[i]
 
 
-## 난이도 고르기: 세 단계 가운데 하나, 또는 네 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
+## 난이도 고르기: 세 단계 가운데 하나, 또는 다섯 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
 func _pick_difficulty() -> Dictionary:
 	var ls: Array = Difficulty.levels()
 	var opts: Array = ls.map(func(l): return "%s · %s" % [l["name"], l["desc"]])
-	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교를 따로 고릅니다.")
+	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교, 조정을 따로 고릅니다.")
 	var i := await _pick_list("난이도", "얼마나 어렵게 할까요? 놀다가 ESC 메뉴의 옵션에서 언제든 바꿀 수 있습니다. 어느 단계든 컴퓨터 나라가 공짜로 금이나 병사를 얻지는 않습니다.", opts)
 	if i < 0:
 		return {}
@@ -1148,7 +1148,10 @@ func _refresh_side() -> void:
 	var living: String = "이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절" % ["군락" if GameData.is_village(c["id"]) else "성", inc["tax"], inc["market"], inc["harvest"], inc["eat"]]
 	if c.has("store"):
 		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
-		side_box.add_child(_store_row("성 창고", c["store"], living + "\n\n" + "이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.TRIBUTE[Game.tribute_key()][1]]))
+		var dues: String = "이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.tribute_label(c, Game.tribute_key())]
+		if Game.on_border(c):
+			dues += "\n\n" + "남의 나라와 맞닿은 국경 성이라 규정이 %d%%입니다. 군사를 먹이고 성벽을 쌓으라고 왕이 덜어 준 몫입니다. 안쪽 성은 %d%%입니다." % [roundi(Game.TRIBUTE_EDGE * 100), roundi(Game.TRIBUTE_RULE * 100)]
+		side_box.add_child(_store_row("성 창고", c["store"], living + "\n\n" + dues))
 	elif mine:
 		side_box.add_child(_store_row("나라 창고", Game.facs[c["f"]], living + "\n\n" + "금과 군량은 나라 창고 하나에 모입니다. 명령에 드는 금도 여기서 나갑니다."))
 	var back = Button.new()
@@ -1201,7 +1204,7 @@ func _refresh_side() -> void:
 		tb.pressed.connect(func():
 			var keys: Array = Game.TRIBUTE.keys()
 			var i = await _choose("왕에게 바칠 몫", "봄 세금과 가을 추수 가운데 얼마를 왕에게 바칠까요?",
-				keys.map(func(k): return "%s · %s" % [Game.TRIBUTE[k][1], Game.TRIBUTE[k][2]]))
+				keys.map(func(k): return "%s · %s" % [Game.tribute_label(c, k), Game.TRIBUTE[k][2]]))
 			if i >= 0:
 				Game.set_tribute(keys[i])
 			_refresh())
@@ -1825,6 +1828,7 @@ func _hero_panel() -> void:
 	if g["st"] == "act":
 		side_box.add_child(_party_button())
 	side_box.add_child(_talent_button(Game.player))
+	side_box.add_child(_house_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	if Pacts.held(Game, g):
@@ -1890,6 +1894,12 @@ func _hero_panel() -> void:
 			b.pressed.connect(_on_caravan)
 			side_box.add_child(b)
 			continue
+		if aid == "child":
+			b.pressed.connect(func():
+				await HouseWindow.wed(self, Game.hero)
+				_refresh())
+			side_box.add_child(b)
+			continue
 		b.pressed.connect(func():
 			var msg: String = Game.hero_act(aid)
 			Sfx.hero(aid)
@@ -1904,6 +1914,23 @@ func _hero_panel() -> void:
 				await _show_crowns()
 			_refresh())
 		side_box.add_child(b)
+
+
+func _house_button() -> Button:
+	var b = Button.new()
+	var at := Houses.place_now(Game)
+	b.text = "가문" + (" · " + "세도 %d위" % at if at > 0 else "")
+	if Houses.can_pick_way(Game):
+		b.text += " · 가풍을 고를 수 있음"
+	Art.set_icon(b, "family", 26)
+	b.tooltip_text = "이 나라 가문들의 순위와 우리와의 사이를 본다. 혼담을 넣고, 화해를 청하고, 가풍을 고른다"
+	b.disabled = busy
+	b.custom_minimum_size = Vector2(0, 38)
+	b.pressed.connect(func():
+		await HouseWindow.open(self)
+		_refresh())
+	spots["house"] = b
+	return b
 
 
 func _party_button() -> Button:
@@ -2916,7 +2943,7 @@ func _on_help() -> void:
 
 
 func _option_rows() -> Array:
-	# 옵션 창이 화면보다 길어지지 않게 난이도 네 칸은 두 줄로 놓고 설명은 풍선말로 보인다
+	# 옵션 창이 화면보다 길어지지 않게 난이도 다섯 칸은 두 줄씩 놓고 설명은 풍선말로 보인다
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)

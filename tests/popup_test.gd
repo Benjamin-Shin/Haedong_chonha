@@ -50,7 +50,7 @@ func _run() -> void:
 	for i in 5:
 		await process_frame
 	var G = root.get_node("Game")
-	await _check("왕에게 바칠 몫", false, "봄 세금과 가을 추수 가운데 얼마를 왕에게 바칠까요?", G.TRIBUTE.values().map(func(t): return "%s · %s" % [t[1], t[2]]))
+	await _check("왕에게 바칠 몫", false, "봄 세금과 가을 추수 가운데 얼마를 왕에게 바칠까요?", ["더 바친다 (70%)", "규정대로 (50%)", "덜 바친다 (30%)", "바치지 않는다"].map(func(t): return "%s · %s" % [t, "역심을 의심받아 성을 빼앗기고 도읍으로 불려 갈 수 있다"]))
 	await _check("짧은 선택", false, "포로를 어떻게 할까요?", ["처형", "풀어 준다", "등용 (50%)"])
 	await _check("아주 긴 선택지", false, "어느 길을 가시겠습니까?", ["짧은 길", "신라와 당의 연합군이 백제를 무너뜨린 뒤 고구려까지 치려 하자 요동의 성들을 굳게 지키며 때를 기다린다 (역사대로)"])
 	await _check("긴 설명", false, "\n\n".join(range(20).map(func(i): return "%d째 줄. 재야에 묻혀 지내던 사람으로, 여러 성을 떠돌며 이름을 얻었고 병법과 농사에 두루 밝다고 전한다." % i)), ["그만둔다", "그래도 공격"])
