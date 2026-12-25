@@ -3814,3 +3814,309 @@
 귀덕장군 칭호를 받고 오랫동안 고려를 찾아온 동여진의 우두머리다.¦An Eastern Jurchen chief who held a Goryeo general's title and visited for decades.¦帰徳将軍の号を受け、長く高麗を訪れた東女真の首長。¦受封归德将军、长年往来高丽的东女真首领。
 1073년 거란 쪽 여진과 끊겠다며 고려의 고을로 삼아 달라고 청한 서여진의 우두머리다.¦A Western Jurchen chief who in 1073 asked Goryeo to make his land its district.¦1073年に契丹側の女真と断つとして、高麗の州とするよう請うた西女真の首長。¦1073年请求高丽将其地设为州郡的西女真首领。
 고려를 찾아오다가 1080년 정벌 뒤 끌려가 남쪽으로 귀양 갔다.¦Once a visitor to Goryeo, he was seized after the 1080 campaign and exiled south.¦高麗を訪れていたが、1080年の征伐の後に捕らわれ南へ流された。¦曾来朝高丽，1080年征伐后被押解流放南方。
+가마쿠라에서 동국을 다스린 구보다.¦The Kamakura governor-general who ruled the eastern provinces.¦鎌倉で東国を治めた公方。¦在镰仓统治东国的公方。
+쇼군 요시노리에게 맞서다 패해 자결한 가마쿠라 구보다.¦A Kamakura governor-general who defied the shogun and was forced to die.¦将軍義教に背いて敗れ、自害した鎌倉公方。¦对抗将军义教，兵败自尽的镰仓公方。
+아시카가 학교를 다시 일으킨 간토의 간레이다.¦The Kanto deputy who revived the Ashikaga School.¦足利学校を再興した関東管領。¦复兴足利学校的关东管领。
+제비를 뽑아 쇼군을 정하는 데 앞장선 간레이다.¦The deputy who led the choosing of a shogun by lot.¦くじ引きで将軍を決めることを主導した管領。¦主持抽签选定将军的管领。
+쇼군의 정치 상담을 맡고 자세한 일기를 남긴 승려다.¦A monk who advised the shoguns and left a detailed diary.¦将軍の政治顧問を務め、詳しい日記を残した僧。¦担任将军政治顾问并留下详尽日记的僧人。
+1441년 쇼군 요시노리를 집에 불러 죽인 하리마의 수호다.¦The Harima governor who invited the shogun Yoshinori home and killed him in 1441.¦1441年に将軍義教を邸に招いて討った播磨の守護。¦1441年邀将军义教至宅中并将其杀害的播磨守护。
+규슈의 쇼니씨를 누르고 조선과 사귀었으며 1441년 쇼군과 함께 습격받아 죽었다.¦Checked the Shoni, traded with Joseon and died of the attack that killed the shogun in 1441.¦少弐氏を抑えて朝鮮と通交し、1441年に将軍と共に襲われて死んだ。¦压制少贰氏，与朝鲜通好，1441年与将军同遭袭击而死。
+조선에 거듭 사신을 보내 무역과 대장경을 청했다.¦Sent repeated missions to Joseon seeking trade and the Buddhist canon.¦朝鮮に度々使者を送り、貿易と大蔵経を求めた。¦屡次遣使朝鲜，请求贸易与大藏经。
+오닌의 난에서 서군의 큰 힘이 되었고 야마구치의 문화를 꽃피웠다.¦A pillar of the western army in the Onin War who made Yamaguchi flourish.¦応仁の乱で西軍の主力となり、山口の文化を栄えさせた。¦应仁之乱中西军主力，使山口文化繁荣。
+하카타를 두고 오우치씨와 다투다 싸움에서 죽었다.¦Fought the Ouchi for Hakata and fell in battle.¦博多をめぐり大内氏と争い戦死した。¦与大内氏争夺博多，战死。
+대마도에 몸을 맡기며 잃은 땅을 되찾으려다 죽었다.¦Took refuge on Tsushima and died trying to regain his lands.¦対馬に身を寄せ、失地回復を図って死んだ。¦寄身对马，图谋收复失地而死。
+다자이후를 되찾았으나 오우치씨에게 다시 밀려 자결했다.¦Won back Dazaifu, but the Ouchi drove him to suicide.¦大宰府を回復したが、大内氏に攻められ自害した。¦收复大宰府，后被大内氏所迫自尽。
+흩어진 오토모 집안을 묶고 조선과 명에 배를 보냈다.¦Reunited the Otomo and sent ships to Joseon and Ming.¦分裂した大友家をまとめ、朝鮮と明に船を送った。¦统合分裂的大友家，遣船往朝鲜与明。
+사쓰마, 오스미, 휴가를 다스렸으나 아우와 다툼이 잦았다.¦Ruled Satsuma, Osumi and Hyuga amid quarrels with his brother.¦薩摩・大隅・日向を治めたが、弟との争いが絶えなかった。¦统治萨摩、大隅、日向，常与其弟相争。
+히고에 공자 사당을 세우고 학문을 북돋았다.¦Built a Confucian shrine in Higo and promoted learning.¦肥後に孔子堂を建て、学問を奨励した。¦在肥后建孔子堂，奖励学问。
+조선에서 벼슬을 받은 대마도주다.¦A lord of Tsushima who received a Joseon office.¦朝鮮から官職を受けた対馬島主。¦受朝鲜官职的对马岛主。
+해동제국기에 나오는 대마도주로 삼포의 왜인 문제를 놓고 조선과 줄다리기했다.¦The lord of Tsushima who bargained with Joseon over the Japanese in the three ports.¦三浦の倭人問題で朝鮮と交渉した対馬島主。¦就三浦倭人问题与朝鲜交涉的对马岛主。
+1510년 삼포왜란을 일으켰다가 임신약조로 무역이 반으로 줄었다.¦Backed the Three Ports revolt of 1510 and saw his trade halved by treaty.¦1510年の三浦の乱を支えたが、壬申約条で貿易を半減された。¦支持1510年三浦倭乱，壬申约条后贸易减半。
+삼포왜란 때 군사를 이끌고 왔다가 싸움에서 죽었다.¦Led troops in the Three Ports revolt and was killed.¦三浦の乱で兵を率いて渡り、戦死した。¦三浦倭乱时率兵渡海，战死。
+갈라진 소씨 일족의 성을 하나로 묶고 조선과의 무역을 되살렸다.¦United the branches of the So and revived trade with Joseon.¦分かれた宗氏一族をまとめ、朝鮮貿易を立て直した。¦统合宗氏各支，恢复对朝鲜贸易。
+쇼군을 갈아치워 막부의 실권을 쥐었으나 가신에게 죽었다.¦Replaced a shogun and ruled in his stead, but was murdered by retainers.¦将軍を廃立して幕府の実権を握ったが、家臣に殺された。¦废立将军、掌握幕府实权，后为家臣所杀。
+오우치 요시오키와 손잡고 교토를 다스렸다.¦Governed Kyoto in alliance with Ouchi Yoshioki.¦大内義興と結んで京を治めた。¦与大内义兴联手执掌京都。
+집안 다툼으로 오닌의 난에 불을 붙인 사나운 장수다.¦A fierce captain whose family quarrel lit the Onin War.¦家督争いで応仁の乱の火種となった猛将。¦因家督之争点燃应仁之乱的猛将。
+에치젠을 차지하고 능력으로 사람을 쓰라는 가훈을 남겼다.¦Seized Echizen and left house rules on hiring by ability.¦越前を奪い、能力で人を用いよとの家訓を残した。¦夺取越前，留下量才用人的家训。
+쉬운 편지로 가르침을 퍼뜨려 혼간지를 크게 키운 승려다.¦A monk whose plain letters made Honganji a great force.¦平易な手紙で教えを広め、本願寺を大きくした僧。¦以浅白书信传教、使本愿寺壮大的僧人。
+가가의 잇코 신도 봉기에 성이 떨어져 죽었다.¦Died when the Ikko leagues of Kaga stormed his castle.¦加賀の一向一揆に城を落とされて死んだ。¦加贺一向一揆攻陷其城而死。
+도토미를 차지하고 이마가와 집안의 법을 만들었다.¦Took Totomi and gave the Imagawa a law code.¦遠江を平定し、今川家の分国法を定めた。¦平定远江，制定今川家分国法。
+주군을 쓰러뜨리고 에치고를 쥔 우에스기 겐신의 아버지다.¦Uesugi Kenshin's father, who overthrew his lords and held Echigo.¦主君を倒して越後を握った、上杉謙信の父。¦推翻主君、掌握越后，上杉谦信之父。
+가이를 하나로 묶었으나 아들 신겐에게 쫓겨났다.¦Unified Kai but was expelled by his son Shingen.¦甲斐を統一したが、子の信玄に追放された。¦统一甲斐，却被其子信玄放逐。
+소운의 뒤를 이어 간토로 땅을 넓히고 성을 호조로 바꾸었다.¦Soun's heir, who expanded into Kanto and took the Hojo name.¦早雲の後を継いで関東へ領地を広げ、北条を名乗った。¦继早云之后扩张关东，改姓北条。
+쇼군을 밀어내고 교토 일대를 다스렸다.¦Pushed the shogun aside and ruled the Kyoto region.¦将軍を退けて畿内を治めた。¦排挤将军，支配畿内。
+꾀로 이름난 야마토의 영주로 노부나가에게 맞서다 자결했다.¦A schemer lord of Yamato who defied Nobunaga and killed himself.¦謀略で知られた大和の領主。信長に背いて自害した。¦以谋略闻名的大和领主，反叛信长后自尽。
+주군 오우치 요시타카를 쓰러뜨렸으나 이쓰쿠시마에서 모리 모토나리에게 졌다.¦Overthrew his lord Ouchi Yoshitaka but lost to Mori Motonari at Itsukushima.¦主君大内義隆を倒したが、厳島で毛利元就に敗れた。¦推翻主君大内义隆，后在严岛败于毛利元就。
+혼인으로 동북에 세력을 넓혔으나 아들과 싸워 물러났다.¦Spread his power through marriages, then lost a war to his own son.¦婚姻で奥羽に勢力を広げたが、子と争って隠居した。¦以联姻扩张奥羽势力，后与子相争而隐退。
+아흔이 넘어 다시 일어나 집안을 살려 낸 히젠의 무장이다.¦A Hizen warrior who rose again past ninety to save his house.¦九十を過ぎて再起し、家を救った肥前の武将。¦年过九旬再起、挽救家族的肥前武将。
+명에 건너가 배우고 돌아와 수묵화를 크게 이룬 화승이다.¦A painter-monk who studied in Ming and mastered ink landscape.¦明に渡って学び、水墨画を大成した画僧。¦渡明学习、集水墨画之大成的画僧。
+이에미쓰의 배다른 아우로 어린 쇼군을 도운 아이즈의 영주다.¦Iemitsu's half-brother, lord of Aizu and guardian of the young shogun.¦家光の異母弟で、幼い将軍を補佐した会津の藩主。¦家光异母弟，辅佐幼年将军的会津藩主。
+꾀주머니라 불린 로주로 시마바라의 난을 눌렀다.¦A clever senior councillor who put down the Shimabara Rebellion.¦知恵伊豆と呼ばれた老中で、島原の乱を鎮めた。¦人称智慧伊豆的老中，平定岛原之乱。
+이에미쓰가 가장 믿은 다이로다.¦The great elder whom Iemitsu trusted most.¦家光が最も信頼した大老。¦家光最信赖的大老。
+오사카 싸움에서 이름을 떨친 히코네의 영주다.¦The lord of Hikone who won fame at the siege of Osaka.¦大坂の陣で名を上げた彦根藩主。¦在大坂之阵扬名的彦根藩主。
+쇼군에게 검을 가르치고 다이묘들을 살핀 검객이다.¦A swordsman who taught the shoguns and watched the daimyo.¦将軍に剣を教え、大名を監察した剣豪。¦教授将军剑术、监察大名的剑豪。
+열여섯 살쯤에 시마바라의 난을 이끌다 죽었다.¦Led the Shimabara Rebellion at about sixteen and died in it.¦十六歳ほどで島原の乱を率い、討たれた。¦约十六岁率岛原之乱，战死。
+백성도 배우는 학교를 연 오카야마의 영주다.¦The Okayama lord who opened a school for commoners.¦庶民も学べる学校を開いた岡山藩主。¦开设平民学校的冈山藩主。
+구마모토의 첫 호소카와 영주로 무사시를 손님으로 맞았다.¦First Hosokawa lord of Kumamoto and host to Miyamoto Musashi.¦熊本藩の初代細川藩主。宮本武蔵を客に迎えた。¦熊本藩首任细川藩主，礼聘宫本武藏。
+아버지와 정유재란에 왔고 사가 번의 틀을 세웠다.¦Came with his father in the war of 1597 and founded Saga domain.¦父と共に慶長の役に渡り、佐賀藩の基を築いた。¦随父参加庆长之役，奠定佐贺藩基础。
+국서를 고쳐 쓴 일이 드러났으나 쇼군의 용서를 받고 통신사를 이어 갔다.¦Kept Tsushima and the embassies after the forged letters came to light.¦国書改竄が露見したが許され、通信使の往来を続けた。¦篡改国书事发后获宽恕，维持通信使往来。
+초량왜관을 열어 대마도의 전성기를 이루었다.¦Opened the Choryang Japan House and led Tsushima at its height.¦草梁倭館を開き、対馬藩の全盛期を築いた。¦开设草梁倭馆，造就对马藩全盛期。
+주군이 국서를 고쳤다고 고발했다가 도리어 귀양 갔다.¦Exposed his lord's forged letters and was exiled himself.¦主君の国書改竄を告発し、かえって流罪となった。¦告发主君篡改国书，反遭流放。
+떠돌이 무사를 모아 막부를 뒤엎으려다 들켜 자결했다.¦Gathered masterless samurai to topple the shogunate and killed himself when found out.¦浪人を集めて倒幕を企て、露見して自害した。¦聚集浪人图谋推翻幕府，事泄自尽。
+무사의 도리를 가르친 군사학자다.¦A military scholar who taught the way of the warrior.¦武士の道を説いた兵学者。¦讲授武士之道的兵学家。
+이에쓰나 때 권세를 떨쳐 하마 쇼군이라 불렸다.¦So powerful under Ietsuna that he was called the Geba Shogun.¦家綱の代に権勢を振るい、下馬将軍と呼ばれた。¦家纲时权倾一时，人称下马将军。
+쓰나요시 초기의 개혁을 이끌다 에도성에서 찔려 죽었다.¦Led early reforms under Tsunayoshi and was stabbed in Edo Castle.¦綱吉初期の改革を担い、江戸城中で刺殺された。¦主持纲吉初期改革，在江户城内遇刺。
+쓰나요시의 총애로 작은 벼슬에서 큰 영주까지 올랐다.¦Rose from page to great lord by Tsunayoshi's favour.¦綱吉の寵愛で小身から大名に上った。¦得纲吉宠信，由小吏升至大名。
+대일본사를 엮기 시작한 미토의 영주다.¦The lord of Mito who began the great history of Japan.¦『大日本史』の編纂を始めた水戸藩主。¦开始编纂《大日本史》的水户藩主。
+책을 모으고 농정을 고친 가가의 영주다.¦The Kaga lord who collected books and reformed farming.¦書物を集め、農政を改めた加賀藩主。¦搜集典籍、改革农政的加贺藩主。
+주군의 원수를 갚은 아코 마흔일곱 무사의 우두머리다.¦Leader of the forty-seven ronin who avenged their lord.¦主君の仇を討った赤穂四十七士の頭。¦为主君复仇的赤穗四十七士之首。
+옛 글을 바로 읽자고 한 유학자로 쇼군에게 정책을 올렸다.¦A Confucian who read the ancient texts afresh and advised the shogun.¦古文辞学を唱え、将軍に政策を献じた儒者。¦倡古文辞学、向将军献策的儒者。
+배우에서 로주 격까지 올라 하쿠세키와 정치를 이끌었다.¦A former Noh actor who governed together with Arai Hakuseki.¦能役者から出世し、白石と政を担った。¦由能乐艺人发迹，与白石共掌政务。
+공정한 재판으로 이름난 에도의 부교다.¦The Edo magistrate famed for fair judgments.¦公正な裁きで名高い江戸町奉行。¦以公正断案闻名的江户町奉行。
+1711년과 1719년의 통신사를 에도까지 이끌었다.¦Escorted the Joseon embassies of 1711 and 1719 to Edo.¦1711年と1719年の通信使を江戸まで案内した。¦护送1711年与1719年通信使赴江户。
+검약에 맞서 나고야를 흥청거리게 한 오와리의 영주다.¦The Owari lord who defied frugality and made Nagoya boom.¦倹約令に逆らい、名古屋を賑わせた尾張藩主。¦反对节俭令、使名古屋繁华的尾张藩主。
+열한 살에 오른 넷째 쇼군이다.¦Fourth shogun, who succeeded at eleven.¦十一歳で就いた四代将軍。¦十一岁继位的第四代将军。
+하쿠세키를 써서 정치를 바로잡으려 한 여섯째 쇼군이다.¦Sixth shogun, who sought reform with Arai Hakuseki.¦白石を用いて政を正そうとした六代将軍。¦任用白石整顿政治的第六代将军。
+네 살쯤에 올라 여덟 살에 죽은 일곱째 쇼군이다.¦Seventh shogun, who died as a small child.¦幼くして就き、早世した七代将軍。¦年幼继位、早夭的第七代将军。
+말이 어눌했으나 사람을 가려 쓸 줄 안 아홉째 쇼군이다.¦Ninth shogun, hard of speech but able to choose men.¦言葉が不自由だったが人を見る目のあった九代将軍。¦言语不便却善识人的第九代将军。
+정치를 다누마에게 맡긴 열째 쇼군이다.¦Tenth shogun, who left government to Tanuma.¦政を田沼に任せた十代将軍。¦将政务交给田沼的第十代将军。
+쉰 해 동안 쇼군 자리에 있던 열한째 쇼군이다.¦Eleventh shogun, who held office for fifty years.¦五十年にわたり将軍職にあった十一代将軍。¦在位五十年的第十一代将军。
+페리의 배가 온 해에 죽은 열두째 쇼군이다.¦Twelfth shogun, who died the year Perry's ships came.¦黒船来航の年に没した十二代将軍。¦黑船来航之年去世的第十二代将军。
+몸이 약해 후계 다툼을 부른 열세째 쇼군이다.¦Thirteenth shogun, whose ill health set off a succession fight.¦病弱で後継争いを招いた十三代将軍。¦体弱而引发继嗣之争的第十三代将军。
+조슈를 치다 오사카에서 스물하나에 죽은 열네째 쇼군이다.¦Fourteenth shogun, who died at Osaka during the war on Choshu.¦長州征討の最中に大坂で没した十四代将軍。¦征讨长州时病逝于大坂的第十四代将军。
+장사와 광산에서 세금을 거두려 한 로주다.¦The councillor who sought revenue from commerce and mines.¦商業と鉱山から財を得ようとした老中。¦欲从商业与矿山增收的老中。
+세 쇼군을 섬긴 로주의 우두머리다.¦Chief councillor who served three shoguns.¦三代の将軍に仕えた老中首座。¦历仕三代将军的首席老中。
+간세이 개혁을 이끌고 통신사를 대마도에서 맞자고 했다.¦Led the Kansei Reforms and proposed receiving Joseon envoys on Tsushima.¦寛政の改革を行い、通信使を対馬で迎えることを唱えた。¦推行宽政改革，主张在对马接待通信使。
+빚더미의 요네자와를 살려 낸 영주로 호는 요잔이다.¦The lord, known as Yozan, who rescued debt-ridden Yonezawa.¦借財に沈む米沢藩を立て直した藩主で、号は鷹山。¦重振负债累累的米泽藩，号鹰山。
+학교를 열고 형벌을 고친 구마모토의 영주다.¦The Kumamoto lord who opened a school and reformed punishments.¦藩校を開き刑法を改めた熊本藩主。¦开设藩校、改革刑法的熊本藩主。
+1811년 대마도에서 마지막 통신사를 맞았다.¦Received the last Joseon embassy on Tsushima in 1811.¦1811年に対馬で最後の通信使を迎えた。¦1811年在对马迎接最后一次通信使。
+마찰로 전기를 일으키는 기계를 고쳐 낸 재주꾼이다.¦An inventor who restored an electrostatic generator.¦エレキテルを復元した才人。¦修复摩擦起电机的才子。
+고사기를 풀이해 국학을 크게 이룬 의사다.¦A physician whose study of the Kojiki shaped national learning.¦『古事記伝』を著し国学を大成した医師。¦著《古事记传》、集国学大成的医师。
+네덜란드 해부학 책을 옮긴 해체신서를 냈다.¦Published a translation of a Dutch book of anatomy.¦オランダの解剖書を訳した『解体新書』を出した。¦译出荷兰解剖书《解体新书》。
+조선, 류큐, 에조를 그린 삼국통람도설로 바다 방비를 외쳤다.¦Warned of sea defence and mapped Joseon, Ryukyu and Ezo.¦『三国通覧図説』を著し、海防を訴えた。¦著《三国通览图说》，呼吁海防。
+갑자야화를 쓴 히라도의 영주로 호는 세이잔이다.¦The lord of Hirado, known as Seizan, who wrote the Kasshi Yawa.¦『甲子夜話』を書いた平戸藩主で、号は静山。¦著《甲子夜话》的平户藩主，号静山。
+서양 학문에 빠져 번의 빚을 크게 늘린 사쓰마의 영주다.¦The Satsuma lord whose love of Western learning ran up huge debts.¦蘭学を好み、藩の借財を膨らませた薩摩藩主。¦热衷兰学、使藩债大增的萨摩藩主。
+쉰이 넘어 온 일본을 걸으며 지도를 만들었다.¦Past fifty, he walked all Japan to map it.¦五十を過ぎて全国を歩き、地図を作った。¦年过五旬走遍日本绘制地图。
+1811년 대마도에서 통신사와 글을 주고받은 막부의 학자다.¦The shogunate scholar who met the Joseon embassy of 1811.¦1811年に対馬で通信使と応対した幕府の儒者。¦1811年在对马接待通信使的幕府儒者。
+1811년 대마도에서 조선의 사신들과 시문을 나누었다.¦Exchanged verses with Joseon envoys on Tsushima in 1811.¦1811年に対馬で朝鮮の使節と詩文を交わした。¦1811年在对马与朝鲜使臣唱和诗文。
+사다노부의 뒤를 이어 막부를 이끈 로주다.¦The councillor who led the shogunate after Sadanobu.¦定信の後に幕政を率いた老中。¦继定信之后主持幕政的老中。
+덴포 개혁을 밀어붙이다 두 해 만에 쫓겨났다.¦Pushed the Tenpo Reforms and fell after two years.¦天保の改革を断行し、二年余りで失脚した。¦强推天保改革，两年余而下台。
+굶주린 백성을 위해 오사카에서 일어난 양명학자다.¦A scholar who rose in Osaka for the starving poor.¦飢える民のため大坂で挙兵した陽明学者。¦为饥民在大坂起事的阳明学者。
+사쓰마의 산더미 같은 빚을 정리한 가로다.¦The steward who cleared Satsuma's mountain of debt.¦薩摩藩の莫大な借財を整理した家老。¦整理萨摩藩巨额债务的家老。
+조슈 번의 재정을 바로 세운 개혁가다.¦The reformer who restored Choshu's finances.¦長州藩の財政を立て直した改革者。¦重整长州藩财政的改革者。
+외국을 물리치자고 외친 미토의 영주다.¦The lord of Mito who called for expelling foreigners.¦攘夷を唱えた水戸藩主。¦主张攘夷的水户藩主。
+쇄국을 걱정하는 글을 썼다가 갇힌 화가이자 무사다.¦A painter-samurai imprisoned for criticising seclusion.¦鎖国を憂える文を書いて罰せられた画家で武士。¦因忧虑锁国著文获罪的画家武士。
+기울어진 마을을 수없이 살려 낸 농정가다.¦A farmer-sage who revived hundreds of failing villages.¦荒れた村を数多く立て直した農政家。¦重振众多衰败村庄的农政家。
+반사로와 대포를 만든 사가의 영주다.¦The Saga lord who built furnaces and cannon.¦反射炉と大砲を造った佐賀藩主。¦建造反射炉与大炮的佐贺藩主。
+페리를 맞아 미일화친조약을 맺은 로주다.¦The councillor who met Perry and signed the treaty of 1854.¦ペリーを迎え日米和親条約を結んだ老中。¦应对佩里、缔结日美亲善条约的老中。
+에도 앞바다에 포대를 쌓은 대관이다.¦The magistrate who built the batteries off Edo.¦江戸湾に台場を築いた代官。¦在江户湾修筑炮台的代官。
+나가사키에서 서양 포술을 익혀 가르쳤다.¦Learned and taught Western gunnery at Nagasaki.¦長崎で西洋砲術を学び教えた。¦在长崎研习并传授西洋炮术。
+서양 기술과 동양 도덕을 함께 외치다 교토에서 암살되었다.¦Preached Western skill with Eastern ethics and was assassinated in Kyoto.¦東洋道徳と西洋芸術を説き、京都で暗殺された。¦倡东洋道德、西洋艺术，在京都遇刺。
+미국과의 통상 조약을 놓고 천황의 허락을 얻지 못한 로주다.¦The councillor who failed to win imperial consent for the American treaty.¦通商条約の勅許を得られなかった老中。¦未能取得通商条约敕许的老中。
+증기선을 만들게 한 우와지마의 영주다.¦The Uwajima lord who had a steamship built.¦蒸気船を造らせた宇和島藩主。¦命人建造蒸汽船的宇和岛藩主。
+막부와 조정을 이으려 애쓴 에치젠의 영주로 호는 슌가쿠다.¦The Echizen lord, known as Shungaku, who tried to join court and shogunate.¦公武合体に努めた越前藩主で、号は春嶽。¦致力公武合体的越前藩主，号春岳。
+젊은 무사들에게 일을 맡겨 조슈를 막부에 맞서게 했다.¦Trusted young samurai and let Choshu defy the shogunate.¦若い藩士に任せ、長州を倒幕へ向かわせた藩主。¦信用年轻藩士、使长州走向倒幕的藩主。
+신센구미를 이끈 검객이다.¦The swordsman who led the Shinsengumi.¦新選組を率いた剣客。¦统率新选组的剑客。
+신센구미의 부장으로 하코다테에서 끝까지 싸우다 죽었다.¦Vice-commander of the Shinsengumi, killed fighting on at Hakodate.¦新選組の副長で、箱館まで戦い抜いて死んだ。¦新选组副长，转战至箱馆战死。
+서양식 군대로 막부군을 깬 의사 출신의 전략가다.¦A physician turned strategist who beat the shogunate with a modern army.¦洋式軍で幕府軍を破った医師出身の兵学者。¦以洋式军队击败幕府军的医师出身兵学家。
+서달의 맏아들로 연왕의 군사에 끝까지 맞섰다.¦Xu Da's eldest son, who resisted the Prince of Yan to the end.¦徐達の長男で、燕王の軍に最後まで抗した。¦徐达长子，始终抵抗燕王军。
+큰 군사를 이끌고도 연왕에게 거듭 졌다.¦Lost great armies again and again to the Prince of Yan.¦大軍を率いながら燕王に敗れ続けた。¦统率大军却屡败于燕王。
+지키는 싸움에 능한 명의 개국공신이다.¦A founding general of Ming, best at defence.¦守りの戦に長けた明の開国功臣。¦善于防守的明开国功臣。
+영락제의 즉위 조서를 쓰지 않겠다고 버티다 죽었다.¦Died refusing to write the Yongle Emperor's accession edict.¦永楽帝の即位の詔を書くことを拒み、処刑された。¦拒为永乐帝草即位诏而被杀。
+연왕에게 거병을 권한 승려 참모다.¦The monk-adviser who urged the Prince of Yan to rebel.¦燕王に挙兵を勧めた僧の参謀。¦劝燕王起兵的僧人谋士。
+연왕의 으뜸 장수로 동창 싸움에서 죽었다.¦The Prince of Yan's best general, killed at Dongchang.¦燕王の筆頭の将で、東昌の戦いで死んだ。¦燕王首将，战死于东昌。
+연왕과 함께 일어난 용맹한 장수로 안남으로 가다 병들어 죽었다.¦A bold general of the Yongle Emperor who died on the way to Annam.¦燕王に従って挙兵した勇将。安南へ向かう途中で病死した。¦随燕王起兵的勇将，征安南途中病逝。
+안남을 평정한 명장으로 토목보에서 죽었다.¦Conqueror of Annam, killed at Tumu.¦安南を平定した名将で、土木堡で戦死した。¦平定安南的名将，死于土木堡。
+몽골 초원에 너무 깊이 들어갔다가 군사와 함께 스러졌다.¦Pressed too deep into the steppe and perished with his army.¦モンゴルの草原に深入りし、軍と共に滅んだ。¦孤军深入漠北，全军覆没。
+큰 배를 이끌고 일곱 번 서쪽 바다를 다녀온 환관이다.¦The eunuch admiral who led seven voyages to the western seas.¦大艦隊を率いて七度西洋へ渡った宦官。¦率巨舰七下西洋的宦官。
+영락대전을 엮은 천재 학자로 감옥에서 죽었다.¦A brilliant scholar who oversaw the Yongle Encyclopedia and died in prison.¦『永楽大典』を編んだ才人で、獄死した。¦主编《永乐大典》的才子，死于狱中。
+네 황제를 섬기며 나라를 안정시킨 재상이다.¦A grand secretary who steadied the realm under four emperors.¦四代の皇帝に仕え国を安定させた宰相。¦历仕四帝、安定国家的阁臣。
+변방의 일에 밝아 황제의 원정에 늘 따라간 재상이다.¦A grand secretary versed in frontier affairs who went on every campaign.¦辺境の事に明るく、親征に常に従った宰相。¦熟谙边务、屡从亲征的阁臣。
+흑룡강 하류까지 배로 내려가 영녕사 비를 세운 여진 출신 환관이다.¦A Jurchen-born eunuch who sailed down the Amur and set up the Yongning Temple stele.¦黒竜江の河口まで下り永寧寺碑を建てた女真出身の宦官。¦出身女真的宦官，航行至黑龙江下游，立永宁寺碑。
+조선에 여러 번 와서 공녀와 물건을 거둬 간 환관 사신이다.¦A eunuch envoy who came to Joseon many times to exact women and goods.¦朝鮮に幾度も来て貢女と物を取り立てた宦官の使者。¦屡次出使朝鲜、索取贡女与财物的宦官。
+1419년 요동 망해과에서 왜구를 무찔렀다.¦Crushed the wokou at Wanghaiguo in Liaodong in 1419.¦1419年に遼東の望海堝で倭寇を破った。¦1419年在辽东望海埚大破倭寇。
+서른 해 넘게 요동을 지켰다.¦Guarded Liaodong for more than thirty years.¦三十年余り遼東を守った。¦镇守辽东三十余年。
+스무 해 요동을 맡아 변경을 안정시켰다.¦Held Liaodong for twenty years and kept the border quiet.¦二十年にわたり遼東を守り辺境を安定させた。¦镇辽东二十年，边境安定。
+요동의 담과 보루를 쌓고 군기를 세운 대신이다.¦The minister who built Liaodong's walls and restored discipline.¦遼東の辺墻と堡塁を築き、軍紀を立て直した大臣。¦修筑辽东边墙堡垒、整肃军纪的大臣。
+토목의 변 뒤 북경을 지켜 낸 충신이다.¦The loyal minister who saved Beijing after Tumu.¦土木の変の後、北京を守り抜いた忠臣。¦土木之变后保卫北京的忠臣。
+북경을 지킨 장수였으나 권세를 부리다 옥에서 죽었다.¦Defended Beijing, then grew overbearing and died in prison.¦北京を守った将だが、専横の末に獄死した。¦守卫北京之将，后因专横死于狱中。
+황제를 부추겨 토목보의 참패를 부른 환관이다.¦The eunuch who goaded the emperor into the disaster at Tumu.¦皇帝をそそのかし土木堡の大敗を招いた宦官。¦怂恿皇帝亲征、酿成土木堡惨败的宦官。
+1450년 조선에 와서 신숙주, 성삼문과 시를 나누었다.¦Came to Joseon in 1450 and traded verses with Sin Sukju and Seong Sammun.¦1450年に朝鮮へ来て申叔舟、成三問と詩を交わした。¦1450年出使朝鲜，与申叔舟、成三问唱和。
+천순과 성화 초의 정치를 이끈 재상이다.¦The chief grand secretary of the 1460s.¦天順から成化初年の政を導いた宰相。¦主持天顺至成化初年政务的首辅。
+1467년 명군을 이끌고 건주 여진을 쳤다.¦Led the Ming army against the Jianzhou Jurchen in 1467.¦1467年に明軍を率いて建州女真を討った。¦1467年率明军征讨建州女真。
+압록강 쪽으로 봉황성 등 보루를 늘려 쌓은 요동의 장수다.¦The Liaodong general who built forts towards the Yalu.¦鴨緑江の方へ堡塁を築き連ねた遼東の将。¦向鸭绿江方向增筑堡垒的辽东将领。
+문관으로 군사를 이끌어 몽골을 거듭 친 장수다.¦A civil official who led raids deep into Mongol lands.¦文官ながら軍を率い、モンゴルを度々討った。¦以文臣统兵、屡击蒙古。
+요동을 세 번 돌보며 여진을 달랜 병부상서다.¦The war minister who thrice served in Liaodong and calmed the Jurchen.¦三度遼東に赴き、女真を宥めた兵部尚書。¦三赴辽东、安抚女真的兵部尚书。
+1488년 조선에 다녀가 조선부를 지었다.¦Visited Joseon in 1488 and wrote the Rhapsody on Joseon.¦1488年に朝鮮を訪れ『朝鮮賦』を著した。¦1488年出使朝鲜，作《朝鲜赋》。
+홍치제가 믿은 청렴한 병부상서다.¦The upright war minister trusted by the Hongzhi Emperor.¦弘治帝が信頼した清廉な兵部尚書。¦弘治帝信任的清廉兵部尚书。
+환관 유근을 물리치라 청하다 물러난 재상이다.¦The grand secretary who left office after opposing the eunuch Liu Jin.¦宦官劉瑾の排除を求めて退いた宰相。¦请除宦官刘瑾未果而去位的首辅。
+문단을 이끈 재상이다.¦A grand secretary and leader of letters.¦文壇を率いた宰相。¦领袖文坛的阁臣。
+정덕제 때 권세를 휘두르다 처형된 환관이다.¦The eunuch who ruled for the Zhengde Emperor and was executed.¦正徳帝の時に専権を振るい処刑された宦官。¦正德年间专权、后被处死的宦官。
+반란을 눌러 이름을 떨친 양명학의 시조다.¦Founder of the Yangming school and victor over a prince's revolt.¦反乱を鎮めた陽明学の祖。¦平定叛乱的阳明学创始人。
+정덕제가 죽은 뒤 나라를 추스르고 가정제를 맞이한 재상이다.¦Held the state together in 1521 and brought in the Jiajing Emperor.¦正徳帝の死後に国をまとめ、嘉靖帝を迎えた宰相。¦正德帝死后稳定朝局、迎立嘉靖帝的首辅。
+정덕제를 변방으로 이끌고 다닌 무장이다.¦The officer who drew the Zhengde Emperor to the frontier.¦正徳帝を辺境へ連れ回した武将。¦引正德帝巡游边塞的武将。
+엄숭의 모함으로 처형된 재상이다.¦The grand secretary executed through Yan Song's plotting.¦厳嵩の讒言で処刑された宰相。¦遭严嵩陷害被处死的首辅。
+스무 해 동안 조정을 쥐고 뇌물을 받은 재상이다.¦The grand secretary who held the court for twenty years and grew rich on bribes.¦二十年朝廷を握り賄賂を貪った宰相。¦把持朝政二十年、贪贿成风的首辅。
+알탄 칸이 북경에 닥쳤을 때 싸우지 못한 대장군이다.¦The commander who failed to fight when Altan Khan reached Beijing.¦アルタン・ハンが北京に迫った時、戦えなかった大将軍。¦俺答兵临北京时不敢出战的大将军。
+왜구의 소굴 쌍서를 무너뜨렸으나 탄핵받아 목숨을 끊었다.¦Destroyed the smugglers' port of Shuangyu but was impeached and took his life.¦倭寇の拠点双嶼を潰したが、弾劾されて自殺した。¦捣毁倭寇巢穴双屿，遭弹劾而自尽。
+왜구의 우두머리 왕직을 꾀어 잡은 총독이다.¦The governor who lured and seized the pirate lord Wang Zhi.¦倭寇の頭目王直を誘い捕らえた総督。¦诱捕倭寇首领汪直的总督。
+척계광과 나란히 왜구를 무찌른 명장이다.¦The great general who beat the wokou beside Qi Jiguang.¦戚継光と並び倭寇を破った名将。¦与戚继光齐名的抗倭名将。
+기효신서를 쓴 명장으로 등주 사람이다.¦The great general from Dengzhou who wrote the Jixiao Xinshu.¦『紀効新書』を著した名将で、登州の人。¦著《纪效新书》的名将，登州人。
+엄숭을 몰아낸 재상이다.¦The grand secretary who brought down Yan Song.¦厳嵩を失脚させた宰相。¦扳倒严嵩的首辅。
+알탄 칸과의 화의를 이룬 재상이다.¦The grand secretary who made peace with Altan Khan.¦アルタン・ハンとの和議を成した宰相。¦促成与俺答议和的首辅。
+왜구를 막고 북쪽 장성에 망루를 세운 병부상서다.¦The war minister who fought the wokou and built towers on the Great Wall.¦倭寇を防ぎ、長城に敵台を築いた兵部尚書。¦抗倭并在长城增筑敌台的兵部尚书。
+몽골과 싸우다 죽은 요동 총병이다.¦The Liaodong commander killed fighting the Mongols.¦モンゴルと戦って死んだ遼東総兵。¦与蒙古作战阵亡的辽东总兵。
+일조편법으로 나라 살림을 바로잡은 재상이다.¦The grand secretary who mended the finances with the single-whip tax.¦一条鞭法で国の財政を立て直した宰相。¦推行一条鞭法、整顿财政的首辅。
+서른 해 요동을 쥐고 여진과 몽골을 누른 총병으로 이여송의 아버지다.¦Li Rusong's father, the commander who held Liaodong for thirty years.¦三十年遼東を抑えた総兵で、李如松の父。¦镇守辽东三十年的总兵，李如松之父。
+형을 따라 조선에 왔고 사르후에서 싸우지 않고 물러났다.¦Came to Joseon with his brother and withdrew at Sarhu without a fight.¦兄に従い朝鮮に来た。サルフでは戦わずに退いた。¦随兄入朝，萨尔浒之战不战而退。
+울산성 싸움에서 앞장선 이여송의 아우다.¦Li Rusong's brother, in the van at the siege of Ulsan.¦蔚山城の戦いで先陣を切った李如松の弟。¦蔚山之战的先锋，李如松之弟。
+1592년 평양을 서둘러 치다 크게 졌다.¦Rushed at Pyongyang in 1592 and was routed.¦1592年に平壌を急いで攻めて大敗した。¦1592年贸然攻平壤，大败。
+1597년 남원성을 잃고 처형되었다.¦Lost Namwon in 1597 and was executed.¦1597年に南原城を失い処刑された。¦1597年失南原城，被处死。
+1592년 조선에 온 명군을 맡은 경략이다.¦The commissioner in charge of the Ming army sent to Joseon in 1592.¦1592年に朝鮮へ来た明軍を統べた経略。¦1592年统辖援朝明军的经略。
+일본과의 강화를 꾸미며 양쪽을 속이다 처형되었다.¦Deceived both sides in the peace talks with Japan and was executed.¦日本との講和で双方を欺き、処刑された。¦与日本议和时欺瞒双方，后被处死。
+조선을 돕자고 앞장선 병부상서로 강화가 깨지자 옥에서 죽었다.¦The war minister who backed aid to Joseon and died in prison when peace failed.¦朝鮮救援を推した兵部尚書で、講和が破れて獄死した。¦力主援朝的兵部尚书，议和失败后死于狱中。
+울산성을 쳤고 사르후 패전의 책임으로 처형되었다.¦Besieged Ulsan and was later executed for the defeat at Sarhu.¦蔚山城を攻め、後にサルフ敗戦の責で処刑された。¦曾攻蔚山，后因萨尔浒之败被处死。
+정유재란 때 명군을 이끈 제독이다.¦The Ming general-in-chief in the war of 1597.¦慶長の役で明軍を率いた提督。¦丁酉再乱时统率明军的提督。
+정유재란 때 조선에 온 명군을 총괄한 산동 사람이다.¦The Shandong man who directed the Ming forces in Joseon from 1597.¦慶長の役で朝鮮の明軍を総督した山東の人。¦丁酉再乱时总督援朝明军的山东人。
+큰 칼을 쓴 맹장으로 순천왜성을 쳤고 1619년 후금과 싸우다 죽었다.¦A mighty swordsman who attacked Suncheon and died fighting the Later Jin in 1619.¦大刀で知られた猛将。順天倭城を攻め、1619年に後金と戦って死んだ。¦人称刘大刀的猛将，曾攻顺天倭城，1619年与后金作战阵亡。
+사천왜성에서 시마즈군에게 크게 졌다.¦Badly beaten by the Shimazu at Sacheon.¦泗川倭城で島津軍に大敗した。¦在泗川倭城大败于岛津军。
+일흔의 몸으로 노량에서 이순신을 도우려다 죽었다.¦At seventy he died at Noryang going to Yi Sunsin's aid.¦七十近くで露梁に臨み、李舜臣を助けようとして死んだ。¦年近七十，在露梁为救李舜臣而战死。
+평양성에서 총에 맞고도 싸운 남쪽 군사의 장수다.¦A southern captain who fought on at Pyongyang though shot.¦平壌城で銃弾を受けても戦った南兵の将。¦攻平壤时中弹仍奋战的南兵将领。
+굳게 지켜 요동을 살리려 했으나 억울하게 처형되었다.¦Held Liaodong by firm defence but was unjustly executed.¦守りを固めて遼東を支えたが、冤罪で処刑された。¦主张坚守以保辽东，却含冤被处死。
+사르후에서 앞서 나가다 전멸한 용장이다.¦The bold general who rushed ahead at Sarhu and was destroyed.¦サルフで突出し全滅した勇将。¦萨尔浒之战冒进而全军覆没的勇将。
+사르후에서 진 뒤 개원을 지키다 죽었다.¦Beaten at Sarhu, he died defending Kaiyuan.¦サルフで敗れた後、開原を守って死んだ。¦萨尔浒败后，守开原战死。
+1621년 요양이 떨어지자 스스로 목숨을 끊었다.¦Took his own life when Liaoyang fell in 1621.¦1621年に遼陽が落ちると自ら命を絶った。¦1621年辽阳陷落时自尽。
+1622년 광녕을 버리고 달아났다.¦Abandoned Guangning and fled in 1622.¦1622年に広寧を捨てて逃げた。¦1622年弃广宁而逃。
+천계제 때 나라를 쥐고 흔든 환관이다.¦The eunuch who tyrannised the court of the Tianqi Emperor.¦天啓帝の時に国を牛耳った宦官。¦天启年间把持朝政的宦官。
+영원에서 금주까지 방어선을 세운 대신이다.¦The minister who built the defence line from Ningyuan to Jinzhou.¦寧遠から錦州までの防衛線を築いた大臣。¦构筑宁远至锦州防线的大臣。
+가도에 진을 치고 후금의 뒤를 노렸으나 원숭환에게 죽었다.¦Held Ka Island behind the Later Jin until Yuan Chonghuan killed him.¦椵島に拠って後金の背後を狙ったが、袁崇煥に斬られた。¦据椵岛牵制后金，后为袁崇焕所斩。
+기하원본을 옮기고 서양 대포를 들이자고 한 학자다.¦The scholar who translated Euclid and urged the use of Western cannon.¦『幾何原本』を訳し、西洋砲の導入を説いた学者。¦译《几何原本》、主张引进西洋火炮的学者。
+대릉하와 금주를 오래 지키다 청에 항복했다.¦Long held Dalinghe and Jinzhou before surrendering to Qing.¦大凌河と錦州を長く守った末、清に降った。¦久守大凌河、锦州，后降清。
+영원을 지키고 북경 성 밖에서 싸우다 죽은 몽골 출신 장수다.¦A Mongol-born general who held Ningyuan and died before the walls of Beijing.¦寧遠を守り、北京城外で戦死したモンゴル出身の将。¦守宁远、战死于北京城外的蒙古族将领。
+금주를 지켰고 준화를 구하러 가다 죽었다.¦Held Jinzhou and died hurrying to save Zunhua.¦錦州を守り、遵化の救援に向かって死んだ。¦守锦州，驰援遵化时阵亡。
+송산에서 사로잡혀 청의 중원 경영을 도왔다.¦Captured at Songshan, he helped Qing rule China.¦松山で捕らえられ、清の中原経営を助けた。¦松山被俘，后助清经略中原。
+문관이면서 칼을 잘 쓴 장수로 거록에서 죽었다.¦A scholar good with the sword, killed at Julu.¦文官ながら武芸に優れ、鉅鹿で戦死した。¦文臣而精武艺，战死于巨鹿。
+이자성과 싸우다 동관에서 죽었다.¦Died at Tong Pass fighting Li Zicheng.¦李自成と戦い潼関で死んだ。¦与李自成作战，死于潼关。
+등주에서 난을 일으키고 대포를 가지고 후금에 넘어갔다.¦Mutinied at Dengzhou and took its cannon over to the Later Jin.¦登州で反乱を起こし、大砲を携えて後金に降った。¦在登州兵变，携火炮投后金。
+공유덕과 함께 후금에 넘어가 왕이 되었다.¦Went over to the Later Jin with Kong Youde and was made a prince.¦孔有徳と共に後金に降り、王に封じられた。¦与孔有德同投后金，受封为王。
+가도 앞바다의 섬에서 후금으로 넘어가 광동을 다스렸다.¦Crossed from the coastal islands to the Later Jin and later ruled Guangdong.¦沿海の島から後金に降り、後に広東を治めた。¦自海岛投后金，后镇守广东。
+1637년 가도가 떨어질 때 죽은 명의 마지막 동강 총병이다.¦The last Ming commander on Ka Island, killed when it fell in 1637.¦1637年に椵島が落ちた時に死んだ明最後の東江総兵。¦1637年椵岛陷落时战死的明末代东江总兵。
+등주에서 서양식 포병을 기르다 공유덕의 난으로 처형되었다.¦Trained Western-style gunners at Dengzhou and was executed after Kong Youde's mutiny.¦登州で西洋式砲兵を育てたが、孔有徳の乱の責で処刑された。¦在登州训练西式炮兵，因孔有德之乱被处死。
+양주를 지키다 죽은 남명의 충신이다.¦The loyal minister who died defending Yangzhou.¦揚州を守って死んだ南明の忠臣。¦坚守扬州而死的南明忠臣。
+영락제에게 건주위를 받은 여진 추장으로 이만주의 할아버지다.¦The Jurchen chief given the Jianzhou guard by Ming, grandfather of Yi Manju.¦永楽帝から建州衛を授かった女真の首長で、李満住の祖父。¦受永乐帝封建州卫的女真首领，李满住之祖父。
+명에서 이현충이라는 이름을 받은 건주위의 우두머리다.¦The Jianzhou chief whom Ming named Li Xianzhong.¦明から李顕忠の名を賜った建州衛の首長。¦获明赐名李显忠的建州卫首领。
+명에서 달아나 1433년 동맹가첩목아를 죽게 한 여진 추장이다.¦The Jurchen chief who broke from Ming and brought about Möngke Temür's death in 1433.¦明から離反し、1433年に童猛哥帖木児を死なせた女真の首長。¦叛明出走，1433年致猛哥帖木儿于死的女真首领。
+동맹가첩목아의 아우로 회령을 떠나 이만주에게 갔다.¦Möngke Temür's brother, who left Hoeryeong to join Yi Manju.¦童猛哥帖木児の弟で、会寧を離れ李満住のもとへ移った。¦猛哥帖木儿之弟，离开会宁投李满住。
+건주좌위를 이끌다 1467년 명에 잡혀 죽은 누르하치의 조상이다.¦Nurhaci's forebear, chief of the Jianzhou Left Guard, killed by Ming in 1467.¦建州左衛を率い、1467年に明に殺されたヌルハチの祖先。¦统领建州左卫，1467年为明所杀，努尔哈赤先祖。
+이만주의 아들로 1467년 조선군과 싸우다 아버지와 함께 죽었다.¦Yi Manju's son, killed with him by the Joseon army in 1467.¦李満住の子で、1467年に朝鮮軍と戦い父と共に死んだ。¦李满住之子，1467年与父同死于朝鲜军。
+두만강 가 올량합의 우두머리로 세조가 처형해 변경이 시끄러워졌다.¦A chief on the Tumen whose execution by Sejo inflamed the border.¦豆満江のほとりのオランケの首長で、世祖に処刑され辺境が乱れた。¦图们江畔兀良哈首领，被世祖处死，引发边境动荡。
+회령에 남아 조선의 벼슬을 받은 알타리의 우두머리다.¦An Odoli chief who stayed at Hoeryeong and held a Joseon office.¦会寧に残り朝鮮の官職を受けたオドリの首長。¦留居会宁、受朝鲜官职的斡朵里首领。
+성종 때 평안도를 거듭 넘본 건주 여진의 우두머리다.¦A Jianzhou chief who raided Pyeongan in Seongjong's reign.¦成宗の時に平安道を度々襲った建州女真の首長。¦成宗时屡犯平安道的建州女真首领。
+이만주의 손자로 건주위를 다시 일으켰다.¦Yi Manju's grandson, who rebuilt the Jianzhou guard.¦李満住の孫で、建州衛を立て直した。¦李满住之孙，重振建州卫。
+동산의 아들로 건주좌위를 이었다.¦Dongsan's son and heir to the Jianzhou Left Guard.¦董山の子で、建州左衛を継いだ。¦董山之子，继领建州左卫。
+1583년 큰 무리를 모아 함경도 6진을 쳤다.¦Raised a great host against the Six Garrisons in 1583.¦1583年に大勢を集めて咸鏡道の六鎮を襲った。¦1583年聚众大举进犯咸镜道六镇。
+니탕개와 함께 종성을 에워싼 번호의 우두머리다.¦A border chief who besieged Jongseong with Nitanggae.¦ニタンゲと共に鍾城を囲んだ藩胡の首長。¦与尼汤介共围钟城的藩胡首领。
+이순신의 꾀에 걸려 1583년 건원보에서 잡혀 죽었다.¦Lured by Yi Sunsin and killed at Geonwonbo in 1583.¦李舜臣の計にかかり、1583年に乾原堡で討たれた。¦1583年中李舜臣之计，在乾原堡被擒杀。
+요동을 거듭 노략질하다 이성량에게 무너진 건주우위의 우두머리다.¦The Jianzhou Right Guard chief who raided Liaodong until Li Chengliang broke him.¦遼東を度々荒らし、李成梁に滅ぼされた建州右衛の首長。¦屡掠辽东、为李成梁所破的建州右卫首领。
+명과 손잡고 해서 여진을 묶은 하다의 만한이다.¦Wan Khan of the Hada, who united the Haixi Jurchen with Ming backing.¦明と結び海西女真をまとめたハダのワン・ハン。¦与明结好、统合海西女真的哈达万汗。
+왕고의 아들로 1583년 고륵채에서 이성량에게 죽었다.¦Wang Gao's son, killed by Li Chengliang at Gure in 1583.¦王杲の子で、1583年にグレ城で李成梁に討たれた。¦王杲之子，1583年在古勒寨为李成梁所杀。
+고륵채에서 명군에게 잘못 죽은 누르하치의 할아버지다.¦Nurhaci's grandfather, killed by mistake by Ming troops at Gure.¦グレ城で明軍に誤って殺されたヌルハチの祖父。¦在古勒寨被明军误杀的努尔哈赤祖父。
+아버지와 함께 고륵채에서 죽은 누르하치의 아버지다.¦Nurhaci's father, who died with Giocangga at Gure.¦父と共にグレ城で死んだヌルハチの父。¦与其父同死于古勒寨的努尔哈赤之父。
+누르하치가 할아버지와 아버지의 원수로 쫓아 죽인 추장이다.¦The chief whom Nurhaci hunted down to avenge his father and grandfather.¦ヌルハチが祖父と父の仇として討った首長。¦努尔哈赤为父祖复仇而追杀的首领。
+아홉 부족을 모아 누르하치를 치다 구러산에서 진 예허의 패륵이다.¦The Yehe prince who gathered nine tribes against Nurhaci and lost at Mount Gure.¦九部を集めてヌルハチを攻め、グレ山で敗れたイェヘのベイレ。¦联合九部攻努尔哈赤，败于古勒山的叶赫贝勒。
+누르하치에게 끝까지 맞서다 죽은 예허의 마지막 패륵이다.¦Last prince of Yehe, who defied Nurhaci to the death.¦ヌルハチに最後まで抗して死んだイェヘ最後のベイレ。¦抵抗努尔哈赤至死的叶赫末代贝勒。
+두만강 가까지 세력을 뻗어 조선을 괴롭힌 울라의 패륵이다.¦The Ula prince whose power reached the Tumen and troubled Joseon.¦豆満江まで勢力を伸ばし朝鮮を悩ませたウラのベイレ。¦势力伸及图们江、侵扰朝鲜的乌拉贝勒。
+형 누르하치와 나란히 군사를 이끌다 갈라서 갇혀 죽었다.¦Led armies beside his brother Nurhaci, then broke with him and died confined.¦兄ヌルハチと並んで軍を率いたが、離反して幽閉のうちに死んだ。¦与兄努尔哈赤并掌兵权，后反目被囚而死。
+싸움에 뛰어났으나 형제들을 억눌러 아버지 손에 죽은 맏아들이다.¦Nurhaci's eldest, brave in war but put to death for oppressing his brothers.¦戦に秀でたが兄弟を虐げ、父に処刑されたヌルハチの長男。¦善战却欺压诸弟，为父所杀的努尔哈赤长子。
+누르하치를 처음부터 따른 다섯 대신의 으뜸 맹장이다.¦The foremost fighter of Nurhaci's five ministers.¦ヌルハチに初めから従った五大臣随一の猛将。¦自始追随努尔哈赤，五大臣中首屈一指的猛将。
+활을 잘 쏘고 곧은 말을 한 다섯 대신의 하나다.¦A great archer and blunt adviser among the five ministers.¦弓に優れ直言を憚らなかった五大臣の一人。¦善射直言的五大臣之一。
+동고 부족을 이끌고 누르하치에게 온 다섯 대신의 하나다.¦One of the five ministers, who brought the Donggo tribe to Nurhaci.¦ドンゴ部を率いてヌルハチに帰した五大臣の一人。¦率董鄂部归附努尔哈赤的五大臣之一。
+누르하치의 양자로 동해 여진을 누빈 장수다.¦Nurhaci's adopted son, who campaigned among the eastern Jurchen.¦ヌルハチの養子で、東海女真を転戦した将。¦努尔哈赤养子，转战东海女真的将领。
+홍타이지와 순치제를 세우는 데 힘을 보탠 대패륵이다.¦The senior prince who backed the thrones of Hong Taiji and Shunzhi.¦ホンタイジと順治帝の擁立を支えた大ベイレ。¦支持皇太极与顺治帝即位的大贝勒。
+정묘호란 때 조선에 들어온 후금군의 대장이다.¦Commander of the Later Jin army that entered Joseon in 1627.¦丁卯胡乱で朝鮮に攻め入った後金軍の大将。¦丁卯胡乱时侵入朝鲜的后金军统帅。
+성미가 거칠어 홍타이지 앞에서 칼을 잡았다가 밀려난 패륵이다.¦The hot-tempered prince disgraced for gripping his sword before Hong Taiji.¦気性が荒く、ホンタイジの前で刀に手をかけて失脚したベイレ。¦性情暴烈，在皇太极面前按刀而失势的贝勒。
+도르곤과 함께 어린 순치제를 도운 섭정왕이다.¦Co-regent with Dorgon for the young Shunzhi Emperor.¦ドルゴンと共に幼い順治帝を補佐した摂政王。¦与多尔衮共辅幼年顺治帝的摄政王。
+병자호란 때 남한산성을 에워쌌고 뒤에 강남을 쳤다.¦Besieged Namhansanseong in 1636 and later conquered the south.¦丙子胡乱で南漢山城を囲み、後に江南を攻めた。¦丙子胡乱时围南汉山城，后下江南。
+이자성을 쫓아 무너뜨린 도르곤의 형이다.¦Dorgon's elder brother, who hunted down Li Zicheng's army.¦李自成を追い詰めたドルゴンの兄。¦追击李自成的多尔衮之兄。
+장헌충을 무찔렀으나 도르곤에게 밀려 옥에서 죽은 홍타이지의 맏아들이다.¦Hong Taiji's eldest, who beat Zhang Xianzhong but died in Dorgon's prison.¦張献忠を討ったが、ドルゴンに陥れられ獄死したホンタイジの長男。¦击破张献忠，却遭多尔衮排挤死于狱中的皇太极长子。
+다이샨의 아들로 정묘년과 병자년에 모두 조선에 왔다.¦Daishan's son, who came to Joseon in both 1627 and 1636.¦ダイシャンの子で、丁卯と丙子の両度とも朝鮮に来た。¦代善之子，丁卯、丙子两度入朝鲜。
+용골대와 함께 조선을 드나든 장수로 병자호란의 선봉이었다.¦Vanguard of the 1636 invasion, who often came to Joseon with Ingguldai.¦龍骨大と共に朝鮮を往来した将で、丙子胡乱の先鋒だった。¦与英俄尔岱往来朝鲜之将，丙子胡乱先锋。
+1618년 무순을 들어 누르하치에게 항복한 명의 장수다.¦The Ming officer who surrendered Fushun to Nurhaci in 1618.¦1618年に撫順を明け渡してヌルハチに降った明の将。¦1618年以抚顺降努尔哈赤的明将。
+누르하치부터 강희제까지 섬긴 청의 으뜸 참모다.¦Qing's leading adviser from Nurhaci to Kangxi.¦ヌルハチから康熙帝まで仕えた清随一の参謀。¦历仕努尔哈赤至康熙的清廷首席谋臣。
+청의 역관이 되어 조선을 괴롭힌 평안도 출신이다.¦A Pyeongan man who became a Qing interpreter and bullied Joseon.¦清の通訳となって朝鮮を苦しめた平安道出身の者。¦出身平安道，充清译官而欺压朝鲜。
+요양 출신으로 청의 제도를 짠 문신이다.¦A Liaoyang man who helped shape Qing institutions.¦遼陽の出で、清の制度を整えた文臣。¦出身辽阳、参与制定清制度的文臣。
+어린 강희제를 누르고 권세를 부리다 잡혀 갇혔다.¦Lorded it over the young Kangxi until he was seized and jailed.¦幼い康熙帝を抑えて専横し、捕らえられて獄に入った。¦欺康熙年幼而专权，后被擒禁。
+네 보정대신의 우두머리다.¦First of the four regents of Kangxi's minority.¦四人の輔政大臣の筆頭。¦四辅政大臣之首。
+오보이와 다투다 처형된 보정대신이다.¦The regent executed after clashing with Oboi.¦オボイと争い処刑された輔政大臣。¦与鳌拜相争而被处死的辅政大臣。
+영고탑에서 조선군과 함께 러시아를 막은 장수다.¦The Ningguta general who fought the Russians alongside Joseon troops.¦寧古塔で朝鮮軍と共にロシアを防いだ将。¦镇守宁古塔，与朝鲜军共御俄军之将。
+아버지를 이어 흑룡강의 러시아 세력을 막은 영고탑 장군이다.¦His father's successor at Ningguta, who checked the Russians on the Amur.¦父を継ぎ、黒竜江のロシア勢力を防いだ寧古塔将軍。¦继父职抵御黑龙江俄国势力的宁古塔将军。
+러시아와 네르친스크조약을 맺은 대신으로 황태자 일에 얽혀 죽었다.¦Signed the Treaty of Nerchinsk and died over the crown prince's cause.¦ロシアとネルチンスク条約を結んだ大臣で、皇太子の件で獄死した。¦与俄签订尼布楚条约的大臣，因太子事死于狱中。
+삼번을 없애자고 하며 송고투와 권세를 다툰 대신이다.¦The minister who urged ending the Three Feudatories and rivalled Songgotu.¦三藩廃止を唱え、ソンゴトゥと権勢を争った大臣。¦主张撤三藩、与索额图争权的大臣。
+삼번의 난 때 서북을 가라앉힌 장수다.¦The general who pacified the northwest in the Three Feudatories war.¦三藩の乱で西北を鎮めた将。¦三藩之乱时平定西北之将。
+1683년 대만을 친 수군 제독이다.¦The admiral who took Taiwan in 1683.¦1683年に台湾を攻め取った水師提督。¦1683年攻取台湾的水师提督。
+삼번의 난에서 사천과 운남을 되찾은 장수다.¦The general who recovered Sichuan and Yunnan in the Three Feudatories war.¦三藩の乱で四川と雲南を取り戻した将。¦三藩之乱中收复四川、云南之将。
+알바진에서 러시아를 몰아낸 첫 흑룡강 장군이다.¦First general of Heilongjiang, who drove the Russians from Albazin.¦アルバジンからロシアを追った初代黒竜江将軍。¦在雅克萨驱逐俄军的首任黑龙江将军。
+1712년 백두산에 올라 정계비를 세운 울라 총관이다.¦The Ula commandant who set up the boundary stele on Mount Baekdu in 1712.¦1712年に白頭山に登り定界碑を立てた烏喇総管。¦1712年登白头山立定界碑的乌喇总管。
+강희제가 아낀 주자학자 재상이다.¦Kangxi's favoured Neo-Confucian minister.¦康熙帝が重んじた朱子学者の宰相。¦康熙帝器重的理学大臣。
+명사를 엮은 우두머리로 세 황제를 섬겼다.¦Chief compiler of the History of Ming, who served three emperors.¦『明史』編纂の総裁で、三代の皇帝に仕えた。¦《明史》总裁官，历仕三帝。
+청해를 평정했으나 거만하다 하여 죽음을 받은 대장군이다.¦The general who conquered Kokonor and was ordered to die for arrogance.¦青海を平定したが、傲慢を咎められ死を賜った大将軍。¦平定青海，后因骄横被赐死的大将军。
+청해와 금천에서 공을 세운 한인 장수다.¦A Han general distinguished in Kokonor and Jinchuan.¦青海と金川で功を立てた漢人の将。¦在青海与金川立功的汉人将领。
+옹정제의 즉위를 도왔다가 갇혀 죽었다.¦Helped the Yongzheng Emperor to the throne and died confined.¦雍正帝の即位を助けたが、幽閉されて死んだ。¦助雍正帝即位，后被圈禁而死。
+옹정제가 가장 믿은 아우로 나라 살림을 맡았다.¦The Yongzheng Emperor's most trusted brother, who ran the finances.¦雍正帝が最も信頼した弟で、財政を担った。¦雍正帝最信任之弟，掌管财政。
+서남쪽 부족들을 고을로 바꾼 대신이다.¦The minister who turned the southwestern tribes into regular districts.¦西南の部族を州県に改めた大臣。¦在西南推行改土归流的大臣。
+금천을 가라앉히고 준가르 원정을 도운 건륭제의 처남이다.¦The Qianlong Emperor's brother-in-law, victor in Jinchuan.¦金川を鎮め、ジュンガル遠征を支えた乾隆帝の義弟。¦平定金川、支持征准噶尔的乾隆妻弟。
+준가르와 회부를 평정한 장군이다.¦The general who conquered the Dzungars and the Tarim.¦ジュンガルと回部を平定した将軍。¦平定准噶尔与回部的将军。
+이리와 금천에서 공을 세운 건륭제의 으뜸 장수다.¦The Qianlong Emperor's foremost general, in Ili and Jinchuan.¦イリと金川で功を立てた乾隆帝随一の将。¦在伊犁与金川立功的乾隆朝首席将领。
+대만과 네팔까지 싸우러 간 장군이다.¦The general who fought as far as Taiwan and Nepal.¦台湾やネパールまで転戦した将軍。¦远征台湾与廓尔喀的将军。
+흑룡강의 솔론족 출신으로 건륭 때 가장 날랜 장수다.¦A Solon from the Amur, the boldest fighter of the Qianlong wars.¦黒竜江のソロン族の出で、乾隆期随一の勇将。¦出身黑龙江索伦部的乾隆朝第一勇将。
+나라 살림에 맞먹는 재물을 모으다 처형된 총신이다.¦The favourite who amassed a treasury's worth of bribes and was made to die.¦国庫に並ぶ財を蓄え、死を賜った寵臣。¦聚敛财富堪比国库，终被赐死的宠臣。
+글씨와 청렴함으로 이름난 산동 출신 재상이다.¦A Shandong minister famed for calligraphy and honesty.¦書と清廉さで名高い山東出身の宰相。¦以书法与清廉闻名的山东籍宰相。
+사고전서를 엮은 우두머리로 조선 사신들과도 사귀었다.¦Chief editor of the Four Treasuries, friendly with Joseon envoys.¦『四庫全書』の総纂官で、朝鮮の使臣とも交わった。¦《四库全书》总纂官，与朝鲜使臣亦有交往。
+백련교의 난을 누르는 데 앞선 총독이다.¦A governor who led the war on the White Lotus.¦白蓮教の乱の鎮圧を担った総督。¦主持镇压白莲教起事的总督。
+백련교의 난을 끝낸 길림 출신 장수다.¦The general from Jilin who ended the White Lotus war.¦白蓮教の乱を終わらせた吉林出身の将。¦终结白莲教起事的吉林籍将领。
+수백 번 싸우고도 다치지 않았다는 장수다.¦A general said to have come through hundreds of fights unhurt.¦数百度の戦で傷を負わなかったという将。¦身经数百战而未受伤的将领。
+변방을 두루 맡고 영국 사신을 안내한 몽골 출신 대신이다.¦A Mongol minister who served on every frontier and escorted the British envoy.¦辺境を歴任し、英国使節を案内したモンゴル出身の大臣。¦历任边疆、伴送英使的蒙古族大臣。
+젊은 김정희를 제자로 맞은 금석학자다.¦The epigrapher who received the young Kim Jeonghui as a pupil.¦若き金正喜を弟子に迎えた金石学者。¦收青年金正喜为弟子的金石学家。
+고증학을 이끌며 김정희와 사제의 인연을 맺은 대신이다.¦The minister-scholar who became Kim Jeonghui's teacher.¦考証学を率い、金正喜と師弟の縁を結んだ大臣。¦领袖考据学、与金正喜结师生之缘的大臣。
+신강에서 자한기르를 사로잡은 장군이다.¦The general who captured Jahangir in Xinjiang.¦新疆でジャハーンギールを捕らえた将軍。¦在新疆擒获张格尔的将军。
+호문에서 아편을 없앤 흠차대신이다.¦The commissioner who destroyed the opium at Humen.¦虎門でアヘンを処分した欽差大臣。¦在虎门销毁鸦片的钦差大臣。
+영국과 화의를 꾀하다 벌을 받은 대신이다.¦The minister punished for seeking terms with the British.¦英国との和議を図って罰せられた大臣。¦因与英国议和而获罪的大臣。
+난징조약을 맺은 황족 대신이다.¦The imperial clansman who signed the Treaty of Nanjing.¦南京条約を結んだ皇族の大臣。¦签订南京条约的宗室大臣。
+호문의 포대를 지키다 죽은 수군 제독이다.¦The admiral who died defending the forts of Humen.¦虎門の砲台を守って死んだ水師提督。¦坚守虎门炮台阵亡的水师提督。
+해국도지를 지어 조선에도 바깥세상을 알렸다.¦Wrote the Haiguo Tuzhi, which opened Joseon's eyes to the world.¦『海国図志』を著し、朝鮮にも世界を伝えた。¦著《海国图志》，亦使朝鲜得知外界。
+대고 포대에서 영국군을 물리친 몽골 왕공이다.¦The Mongol prince who repulsed the British at Taku.¦大沽砲台で英軍を退けたモンゴルの王公。¦在大沽炮台击退英军的蒙古王公。
+상군을 길러 태평천국을 누른 대신이다.¦Raised the Hunan Army and crushed the Taiping.¦湘軍を育て太平天国を鎮めた大臣。¦创建湘军、平定太平天国的大臣。
+신강을 되찾은 대신이다.¦The minister who recovered Xinjiang.¦新疆を取り戻した大臣。¦收复新疆的大臣。
+서태후와 공친왕에게 밀려 처형된 대신이다.¦The minister executed after the coup of Cixi and Prince Gong.¦西太后と恭親王の政変で処刑された大臣。¦辛酉政变中被处死的大臣。
+외국과의 일을 맡아 양무를 이끈 공친왕이다.¦Prince Gong, who handled foreign affairs and led self-strengthening.¦外交を担い洋務を率いた恭親王。¦主持外务与洋务的恭亲王。
+혁흔을 도와 총리아문을 이끈 심양 출신 대신이다.¦The Shenyang-born minister who ran the Zongli Yamen with Prince Gong.¦奕訢を助け総理衙門を率いた瀋陽出身の大臣。¦协助奕䜣主持总理衙门的沈阳籍大臣。
+아룩타이가 세운 칸으로 영락제에게 지고 오이라트에게 죽었다.¦The khan raised by Arughtai, beaten by Yongle and killed by the Oirats.¦アルクタイが立てたカアンで、永楽帝に敗れオイラトに殺された。¦阿鲁台所立之汗，败于永乐帝，为瓦剌所杀。
+영락제의 거듭된 원정을 버틴 동몽골의 실력자다.¦The eastern Mongol strongman who outlasted Yongle's campaigns.¦永楽帝の度重なる親征に耐えた東モンゴルの実力者。¦屡经永乐帝亲征而不倒的东蒙古权臣。
+명에서 왕호를 받은 오이라트의 우두머리다.¦The Oirat chief who received a princely title from Ming.¦明から王号を受けたオイラトの首長。¦受明封王的瓦剌首领。
+몽골을 하나로 모은 에센의 아버지다.¦Esen's father, who brought the Mongols together.¦モンゴルをまとめたエセンの父。¦统合蒙古的也先之父。
+토목보에서 명의 황제를 사로잡은 오이라트의 태사다.¦The Oirat leader who captured the Ming emperor at Tumu.¦土木堡で明の皇帝を捕らえたオイラトの太師。¦在土木堡俘获明帝的瓦剌太师。
+1442년 조선에 사신을 보낸 칸으로 에센과 다투다 죽었다.¦The khan who sent envoys to Joseon in 1442 and died after a feud with Esen.¦1442年に朝鮮へ使者を送ったカアンで、エセンと争って死んだ。¦1442年遣使朝鲜之汗，与也先相争而死。
+에센이 죽은 뒤 동몽골을 쥐고 명을 거듭 쳤다.¦Held the eastern Mongols after Esen and raided Ming.¦エセンの死後、東モンゴルを握り明を度々攻めた。¦也先死后掌控东蒙古，屡犯明境。
+만두하이의 첫 남편인 칸이다.¦The khan who was Mandukhai's first husband.¦マンドゥハイの最初の夫であるカアン。¦满都海的第一任丈夫，蒙古大汗。
+어린 다얀 칸을 세우고 몸소 싸워 몽골을 다시 묶은 카툰이다.¦The queen who raised up the boy Dayan Khan and led armies to reunite the Mongols.¦幼いダヤン・ハーンを立て、自ら戦ってモンゴルを再び束ねた皇后。¦扶立年幼的达延汗、亲征统一蒙古的哈屯。
+권세를 쥐었다가 다얀 칸에게 쫓긴 태사다.¦The grand preceptor whom Dayan Khan drove out.¦権勢を握ったがダヤン・ハーンに追われた太師。¦曾擅权、后被达延汗驱逐的太师。
+다얀 칸의 셋째 아들로 알탄 칸의 아버지다.¦Dayan Khan's third son and father of Altan Khan.¦ダヤン・ハーンの三男で、アルタン・ハンの父。¦达延汗第三子，俺答汗之父。
+다얀 칸의 손자로 칸이 되어 차하르를 이끌었다.¦Dayan Khan's grandson, khan and leader of the Chahar.¦ダヤン・ハーンの孫で、カアンとしてチャハルを率いた。¦达延汗之孙，继汗位统领察哈尔。
+차하르를 이끌고 요동 가까이로 옮겨 온 칸이다.¦The khan who moved the Chahar east towards Liaodong.¦チャハルを率いて遼東の近くへ移ったカアン。¦率察哈尔东迁至辽东附近之汗。
+여진까지 거느리며 요동을 자주 친 칸이다.¦The khan who drew in the Jurchen and often struck Liaodong.¦女真をも従え、遼東を度々攻めたカアン。¦役属女真、屡攻辽东之汗。
+알탄 칸의 맏아들로 뒤를 이었다.¦Altan Khan's eldest son and heir.¦アルタン・ハンの長男で、後を継いだ。¦俺答汗长子，继其位。
+세 대의 칸 곁에서 명과의 평화를 지킨 카툰이다.¦The lady who kept the peace with Ming through three khans.¦三代のハンの傍らで明との和平を守った夫人。¦历三代顺义王、维持对明和平的夫人。
+요동을 거듭 노략질하다 이성량에게 죽은 할하의 우두머리다.¦The Khalkha chief who raided Liaodong until Li Chengliang killed him.¦遼東を度々荒らし、李成梁に討たれたハルハの首長。¦屡掠辽东、为李成梁所杀的喀尔喀首领。
+릭단 칸의 할아버지인 칸이다.¦The khan who was Ligdan's grandfather.¦リグダン・ハーンの祖父であるカアン。¦林丹汗之祖父，蒙古大汗。
+누르하치와 손잡은 호르친의 우두머리다.¦The Khorchin leader who allied with Nurhaci.¦ヌルハチと盟を結んだホルチンの首長。¦与努尔哈赤结盟的科尔沁首领。
+릭단 칸의 아들로 1635년 옥새를 들고 후금에 항복했다.¦Ligdan's son, who surrendered to the Later Jin with the imperial seal in 1635.¦リグダン・ハーンの子で、1635年に玉璽を携え後金に降った。¦林丹汗之子，1635年携玉玺降后金。
+할하를 이끌며 청의 뜻을 살핀 칸이다.¦The Khalkha khan who dealt warily with Qing.¦ハルハを率い、清の出方を窺ったハン。¦统领喀尔喀、与清周旋之汗。
+갈단에게 쫓겨 1691년 청에 몸을 맡긴 할하의 칸이다.¦The Khalkha khan driven by Galdan into Qing protection in 1691.¦ガルダンに追われ、1691年に清に帰属したハルハのハン。¦为噶尔丹所逐，1691年归附清朝的喀尔喀汗。
+할하의 첫 활불이자 뛰어난 불상 조각가다.¦First living Buddha of the Khalkha and a great sculptor.¦ハルハ初代の活仏で、優れた仏像彫刻家。¦喀尔喀首任活佛，杰出的佛像雕塑家。
+할하를 덮쳤다가 강희제에게 무너진 준가르의 칸이다.¦The Dzungar khan who overran the Khalkha and fell to Kangxi.¦ハルハを襲い、康熙帝に敗れたジュンガルのハン。¦袭破喀尔喀、败于康熙帝的准噶尔汗。
+1732년 에르데니주에서 준가르를 무찌른 할하의 친왕이다.¦The Khalkha prince who beat the Dzungars at Erdene Zuu in 1732.¦1732年にエルデニ・ゾーでジュンガルを破ったハルハの親王。¦1732年在额尔德尼召大破准噶尔的喀尔喀亲王。
+1518년 몰래 잡으려는 계책을 놓고 조선 조정이 갈라진 여진의 우두머리다.¦The Jurchen chief whose planned ambush split the Joseon court in 1518.¦1518年、不意打ちで捕らえるべきか朝鮮の朝廷が割れた女真の首長。¦1518年朝鲜朝廷为是否设伏擒捕而争论的女真首领。
+중종 때 회령 가까이 살며 변경을 오간 여진의 우두머리다.¦A Jurchen chief near Hoeryeong in Jungjong's reign.¦中宗の時に会寧の近くに住み辺境を往来した女真の首長。¦中宗时居于会宁附近、往来边境的女真首领。
+1756년 청에 맞서 일어났다가 잡혀 죽은 할하의 왕공이다.¦The Khalkha prince who rose against Qing in 1756 and was executed.¦1756年に清に背いて立ち、捕らえられて処刑されたハルハの王公。¦1756年起兵抗清、被擒处死的喀尔喀王公。
+쿠룬에서 러시아와의 국경 일을 맡은 할하의 왕공이다.¦The Khalkha prince who handled the Russian border from Urga.¦クーロンでロシアとの国境の事を担ったハルハの王公。¦在库伦主管对俄边务的喀尔喀王公。
+마흔 해 가까이 쿠룬의 일을 맡은 할하의 왕공이다.¦The Khalkha prince who governed at Urga for almost forty years.¦四十年近くクーロンの政務を担ったハルハの王公。¦主持库伦事务近四十年的喀尔喀王公。

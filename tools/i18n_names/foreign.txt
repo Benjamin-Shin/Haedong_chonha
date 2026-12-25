@@ -948,3 +948,309 @@
 고사¦Gosa¦高舍
 만두불¦Mandubul¦曼豆弗
 장향¦Jang Hyang¦張向
+아시카가 미쓰카네¦Ashikaga Mitsukane¦足利滿兼
+아시카가 모치우지¦Ashikaga Mochiuji¦足利持氏
+우에스기 노리자네¦Uesugi Norizane¦上杉憲實
+하타케야마 미쓰이에¦Hatakeyama Mitsuie¦畠山滿家
+만사이¦Mansai¦滿濟
+아카마쓰 미쓰스케¦Akamatsu Mitsusuke¦赤松滿祐
+오우치 모치요¦Ouchi Mochiyo¦大內持世
+오우치 노리히로¦Ouchi Norihiro¦大內敎弘
+오우치 마사히로¦Ouchi Masahiro¦大內政弘
+쇼니 미쓰사다¦Shoni Mitsusada¦少貳滿貞
+쇼니 노리요리¦Shoni Noriyori¦少貳敎賴
+쇼니 마사스케¦Shoni Masasuke¦少貳政資
+오토모 지카시게¦Otomo Chikashige¦大友親繁
+시마즈 다다쿠니¦Shimazu Tadakuni¦島津忠國
+기쿠치 시게토모¦Kikuchi Shigetomo¦菊池重朝
+소 시게모토¦So Shigemoto¦宗成職
+소 사다쿠니¦So Sadakuni¦宗貞國
+소 요시모리¦So Yoshimori¦宗義盛
+소 모리히로¦So Morihiro¦宗盛弘
+소 하루야스¦So Haruyasu¦宗晴康
+호소카와 마사모토¦Hosokawa Masamoto¦細川政元
+호소카와 다카쿠니¦Hosokawa Takakuni¦細川高國
+하타케야마 요시나리¦Hatakeyama Yoshinari¦畠山義就
+아사쿠라 다카카게¦Asakura Takakage¦朝倉孝景
+렌뇨¦Rennyo¦蓮如
+도가시 마사치카¦Togashi Masachika¦富樫政親¦富樫政親¦富樫政亲
+이마가와 우지치카¦Imagawa Ujichika¦今川氏親
+나가오 다메카게¦Nagao Tamekage¦長尾爲景
+다케다 노부토라¦Takeda Nobutora¦武田信虎
+호조 우지쓰나¦Hojo Ujitsuna¦北條氏綱
+미요시 나가요시¦Miyoshi Nagayoshi¦三好長慶
+마쓰나가 히사히데¦Matsunaga Hisahide¦松永久秀
+스에 하루카타¦Sue Harukata¦陶晴賢
+다테 다네무네¦Date Tanemune¦伊達稙宗
+류조지 이에카네¦Ryuzoji Iekane¦龍造寺家兼
+셋슈¦Sesshu¦雪舟
+호시나 마사유키¦Hoshina Masayuki¦保科正之
+마쓰다이라 노부쓰나¦Matsudaira Nobutsuna¦松平信綱
+사카이 다다카쓰¦Sakai Tadakatsu¦酒井忠勝
+이이 나오타카¦Ii Naotaka¦井伊直孝
+야규 무네노리¦Yagyu Munenori¦柳生宗矩
+아마쿠사 시로¦Amakusa Shiro¦天草四郞
+이케다 미쓰마사¦Ikeda Mitsumasa¦池田光政
+호소카와 다다토시¦Hosokawa Tadatoshi¦細川忠利
+나베시마 가쓰시게¦Nabeshima Katsushige¦鍋島勝茂
+소 요시나리¦So Yoshinari¦宗義成
+소 요시자네¦So Yoshizane¦宗義眞
+야나가와 시게오키¦Yanagawa Shigeoki¦柳川調興
+유이 쇼세쓰¦Yui Shosetsu¦由井正雪
+야마가 소코¦Yamaga Soko¦山鹿素行
+사카이 다다키요¦Sakai Tadakiyo¦酒井忠淸
+홋타 마사토시¦Hotta Masatoshi¦堀田正俊
+야나기사와 요시야스¦Yanagisawa Yoshiyasu¦柳澤吉保
+도쿠가와 미쓰쿠니¦Tokugawa Mitsukuni¦德川光圀
+마에다 쓰나노리¦Maeda Tsunanori¦前田綱紀
+오이시 요시오¦Oishi Yoshio¦大石良雄
+오규 소라이¦Ogyu Sorai¦荻生徂徠
+마나베 아키후사¦Manabe Akifusa¦間部詮房
+오오카 다다스케¦Ooka Tadasuke¦大岡忠相
+소 요시미치¦So Yoshimichi¦宗義方
+도쿠가와 무네하루¦Tokugawa Muneharu¦德川宗春
+도쿠가와 이에쓰나¦Tokugawa Ietsuna¦德川家綱
+도쿠가와 이에노부¦Tokugawa Ienobu¦德川家宣
+도쿠가와 이에쓰구¦Tokugawa Ietsugu¦德川家繼
+도쿠가와 이에시게¦Tokugawa Ieshige¦德川家重
+도쿠가와 이에하루¦Tokugawa Ieharu¦德川家治
+도쿠가와 이에나리¦Tokugawa Ienari¦德川家齊
+도쿠가와 이에요시¦Tokugawa Ieyoshi¦德川家慶
+도쿠가와 이에사다¦Tokugawa Iesada¦德川家定
+도쿠가와 이에모치¦Tokugawa Iemochi¦德川家茂
+다누마 오키쓰구¦Tanuma Okitsugu¦田沼意次
+마쓰다이라 다케치카¦Matsudaira Takechika¦松平武元
+마쓰다이라 사다노부¦Matsudaira Sadanobu¦松平定信
+우에스기 하루노리¦Uesugi Harunori¦上杉治憲
+호소카와 시게카타¦Hosokawa Shigekata¦細川重賢
+소 요시카쓰¦So Yoshikatsu¦宗義功
+히라가 겐나이¦Hiraga Gennai¦平賀源內
+모토오리 노리나가¦Motoori Norinaga¦本居宣長
+스기타 겐파쿠¦Sugita Genpaku¦杉田玄白
+하야시 시헤이¦Hayashi Shihei¦林子平
+마쓰라 기요시¦Matsura Kiyoshi¦松浦淸
+시마즈 시게히데¦Shimazu Shigehide¦島津重豪
+이노 다다타카¦Ino Tadataka¦伊能忠敬
+하야시 줏사이¦Hayashi Jussai¦林述齋
+고가 세이리¦Koga Seiri¦古賀精里
+마쓰다이라 노부아키라¦Matsudaira Nobuakira¦松平信明
+미즈노 다다쿠니¦Mizuno Tadakuni¦水野忠邦
+오시오 헤이하치로¦Oshio Heihachiro¦大鹽平八郞
+즈쇼 히로사토¦Zusho Hirosato¦調所廣鄕
+무라타 세이후¦Murata Seifu¦村田淸風
+도쿠가와 나리아키¦Tokugawa Nariaki¦德川齊昭
+와타나베 가잔¦Watanabe Kazan¦渡邊崋山
+니노미야 손토쿠¦Ninomiya Sontoku¦二宮尊德
+나베시마 나오마사¦Nabeshima Naomasa¦鍋島直正
+아베 마사히로¦Abe Masahiro¦阿部正弘
+에가와 히데타쓰¦Egawa Hidetatsu¦江川英龍
+다카시마 슈한¦Takashima Shuhan¦高島秋帆
+사쿠마 쇼잔¦Sakuma Shozan¦佐久間象山
+홋타 마사요시¦Hotta Masayoshi¦堀田正睦
+다테 무네나리¦Date Munenari¦伊達宗城
+마쓰다이라 요시나가¦Matsudaira Yoshinaga¦松平慶永
+모리 다카치카¦Mori Takachika¦毛利敬親
+곤도 이사미¦Kondo Isami¦近藤勇
+히지카타 도시조¦Hijikata Toshizo¦土方歲三
+오무라 마스지로¦Omura Masujiro¦大村益次郞
+서휘조¦Xu Huizu¦徐輝祖
+이경륭¦Li Jinglong¦李景隆
+경병문¦Geng Bingwen¦耿炳文
+방효유¦Fang Xiaoru¦方孝孺
+요광효¦Yao Guangxiao¦姚廣孝
+장옥(명)¦Zhang Yu¦張玉
+주능¦Zhu Neng¦朱能
+장보¦Zhang Fu¦張輔
+구복¦Qiu Fu¦丘福
+정화(명)¦Zheng He¦鄭和
+해진¦Xie Jin¦解縉
+양사기¦Yang Shiqi¦楊士奇
+양영¦Yang Rong¦楊榮
+이시하¦Yishiha¦亦失哈
+황엄¦Huang Yan¦黃儼
+유강¦Liu Jiang¦劉江
+무개¦Wu Kai¦巫凱
+조의(명)¦Cao Yi¦曹義
+왕고(명)¦Wang Ao¦王翱
+우겸¦Yu Qian¦于謙
+석형¦Shi Heng¦石亨
+왕진¦Wang Zhen¦王振
+예겸(명)¦Ni Qian¦倪謙
+이현(명)¦Li Xian¦李賢
+조보(명)¦Zhao Fu¦趙輔
+한빈(명)¦Han Bin¦韓斌
+왕월¦Wang Yue¦王越
+마문승¦Ma Wensheng¦馬文升
+동월¦Dong Yue¦董越
+유대하¦Liu Daxia¦劉大夏
+유건(명)¦Liu Jian¦劉健
+이동양¦Li Dongyang¦李東陽
+유근(명)¦Liu Jin¦劉瑾
+왕수인¦Wang Shouren¦王守仁
+양정화¦Yang Tinghe¦楊廷和
+강빈(명)¦Jiang Bin¦江彬
+하언¦Xia Yan¦夏言
+엄숭¦Yan Song¦嚴嵩
+구란¦Qiu Luan¦仇鸞
+주환¦Zhu Wan¦朱紈
+호종헌¦Hu Zongxian¦胡宗憲
+유대유¦Yu Dayou¦兪大猷
+척계광¦Qi Jiguang¦戚繼光
+서계¦Xu Jie¦徐階
+고공¦Gao Gong¦高拱
+담륜¦Tan Lun¦譚綸
+양조¦Yang Zhao¦楊照
+장거정¦Zhang Juzheng¦張居正
+이성량¦Li Chengliang¦李成梁
+이여백¦Li Rubai¦李如柏
+이여매¦Li Rumei¦李如梅
+조승훈¦Zu Chengxun¦祖承訓
+양원¦Yang Yuan¦楊元
+송응창¦Song Yingchang¦宋應昌
+심유경¦Shen Weijing¦沈惟敬
+석성¦Shi Xing¦石星
+양호¦Yang Hao¦楊鎬
+마귀¦Ma Gui¦麻貴
+형개¦Xing Jie¦邢玠
+유정(명)¦Liu Ting¦劉綎
+동일원¦Dong Yiyuan¦董一元
+등자룡¦Deng Zilong¦鄧子龍
+오유충¦Wu Weizhong¦吳惟忠
+웅정필¦Xiong Tingbi¦熊廷弼
+두송¦Du Song¦杜松
+마림¦Ma Lin¦馬林
+원응태¦Yuan Yingtai¦袁應泰
+왕화정¦Wang Huazhen¦王化貞
+위충현¦Wei Zhongxian¦魏忠賢
+손승종¦Sun Chengzong¦孫承宗
+모문룡¦Mao Wenlong¦毛文龍
+서광계¦Xu Guangqi¦徐光啓
+조대수(명)¦Zu Dashou¦祖大壽
+만계¦Man Gui¦滿桂
+조솔교¦Zhao Shuaijiao¦趙率敎
+홍승주¦Hong Chengchou¦洪承疇
+노상승¦Lu Xiangsheng¦盧象昇
+손전정¦Sun Chuanting¦孫傳庭
+공유덕¦Kong Youde¦孔有德
+경중명¦Geng Zhongming¦耿仲明
+상가희¦Shang Kexi¦尙可喜
+심세괴¦Shen Shikui¦沈世魁
+손원화¦Sun Yuanhua¦孫元化
+사가법¦Shi Kefa¦史可法
+어허출¦Eohechul¦於虛出
+석가노¦Seokgano¦釋家奴
+양목답올¦Yang Mokdabol¦楊木答兀
+범찰¦Beomchal¦凡察
+동산¦Dongsan¦董山
+이고납합¦Yi Gonaphap¦李古納哈
+낭발아한¦Nang Baralhan¦浪孛兒罕
+동소로가무¦Dong Soro Gamu¦童所老加茂
+조삼파¦Jo Sampa¦趙三波
+이달한¦Yi Dalhan¦李達罕
+토로¦Toro¦脫羅
+니탕개¦Nitanggae¦尼湯介
+율보리¦Yulbori¦栗甫里
+우을기내¦Ueulginae¦于乙其乃
+왕고(여진)¦Wang Gao¦王杲
+왕태¦Wang Tai¦王台
+아타이¦Atai¦阿台¦アタイ¦阿台
+기오창가¦Giocangga¦覺昌安¦ギオチャンガ¦觉昌安
+타쿠시¦Taksi¦塔克世¦タクシ¦塔克世
+니칸 와일란¦Nikan Wailan¦尼堪外蘭¦ニカン・ワイラン¦尼堪外兰
+나림불루¦Narimbulu¦納林布祿¦ナリムブル¦纳林布禄
+긴타이시¦Gintaisi¦金台石¦ギンタイシ¦金台石
+부잔타이¦Bujantai¦布占泰¦ブジャンタイ¦布占泰
+슈르가치¦Shurhaci¦舒爾哈齊¦シュルガチ¦舒尔哈齐
+추잉¦Cuyeng¦褚英¦チュイェン¦褚英
+에이두¦Eidu¦額亦都¦エイドゥ¦额亦都
+피옹돈¦Fiongdon¦費英東¦フィオンドン¦费英东
+호호리¦Hohori¦何和禮¦ホホリ¦何和礼
+후르한¦Hurhan¦扈爾漢¦フルハン¦扈尔汉
+다이샨¦Daishan¦代善¦ダイシャン¦代善
+아민¦Amin¦阿敏¦アミン¦阿敏
+망굴타이¦Manggultai¦莽古爾泰¦マングルタイ¦莽古尔泰
+지르갈랑¦Jirgalang¦濟爾哈朗¦ジルガラン¦济尔哈朗
+도도(청)¦Dodo¦多鐸¦ドド¦多铎
+아지거¦Ajige¦阿濟格¦アジゲ¦阿济格
+호오거¦Hooge¦豪格¦ホーゲ¦豪格
+요토¦Yoto¦岳託¦ヨト¦岳托
+마부대¦Mabudae¦馬福塔
+이영방¦Li Yongfang¦李永芳
+범문정¦Fan Wencheng¦范文程
+정명수(청)¦Jeong Myeongsu¦鄭命壽
+영완아¦Ning Wanwo¦寧完我
+오보이¦Oboi¦鰲拜¦オボイ¦鳌拜
+소닌¦Sonin¦索尼¦ソニン¦索尼
+수크사하¦Suksaha¦蘇克薩哈¦スクサハ¦苏克萨哈
+샤르후다¦Sarhuda¦沙爾虎達¦シャルフダ¦沙尔虎达
+바하이¦Bahai¦巴海¦バハイ¦巴海
+송고투¦Songgotu¦索額圖¦ソンゴトゥ¦索额图
+명주¦Mingju¦明珠
+도해¦Tuhai¦圖海
+시랑¦Shi Lang¦施琅
+조양동¦Zhao Liangdong¦趙良棟
+사브수¦Sabsu¦薩布素¦サブス¦萨布素
+목극등¦Mukedeng¦穆克登
+이광지¦Li Guangdi¦李光地
+장정옥¦Zhang Tingyu¦張廷玉
+연갱요¦Nian Gengyao¦年羹堯
+악종기¦Yue Zhongqi¦岳鍾琪
+롱코도¦Longkodo¦隆科多¦ロンコド¦隆科多
+윤상(청)¦Yinxiang¦允祥
+오르타이¦Ortai¦鄂爾泰¦オルタイ¦鄂尔泰
+부항¦Fuheng¦傅恆
+조혜(청)¦Zhaohui¦兆惠
+아계¦Agui¦阿桂
+복강안¦Fuk'anggan¦福康安
+하이란차¦Hailancha¦海蘭察¦ハイランチャ¦海兰察
+화신¦Heshen¦和珅
+유용(청)¦Liu Yong¦劉墉
+기윤¦Ji Yun¦紀昀
+러바오¦Lebao¦勒保¦レボー¦勒保
+어러덩바오¦Eldemboo¦額勒登保¦エルデンボー¦额勒登保
+양우춘¦Yang Yuchun¦楊遇春
+송균(청)¦Songyun¦松筠
+옹방강¦Weng Fanggang¦翁方綱
+완원¦Ruan Yuan¦阮元
+장령¦Changling¦長齡
+임칙서¦Lin Zexu¦林則徐
+기선¦Qishan¦琦善
+기영¦Qiying¦耆英
+관천배¦Guan Tianpei¦關天培
+위원¦Wei Yuan¦魏源
+승격림심¦Sengge Rinchen¦僧格林沁¦センゲリンチン¦僧格林沁
+증국번¦Zeng Guofan¦曾國藩
+좌종당¦Zuo Zongtang¦左宗棠
+숙순¦Sushun¦肅順
+혁흔¦Yixin¦奕訢
+문상¦Wenxiang¦文祥
+분야시리¦Bunyashiri¦本雅失里¦ブニヤシリ¦本雅失里
+아룩타이¦Arughtai¦阿魯台¦アルクタイ¦阿鲁台
+마흐무드¦Mahmud¦馬哈木¦マフムード¦马哈木
+오이라트 토곤¦Toghon¦脫歡¦トゴン¦脱欢
+에센¦Esen¦也先¦エセン¦也先
+톡토부카¦Toghto Bukha¦脫脫不花¦トクトア・ブハ¦脱脱不花
+볼라이¦Bolai¦孛來¦ボライ¦孛来
+만둘룬¦Manduul¦滿都魯¦マンドゥールン¦满都鲁
+만두하이¦Mandukhai¦滿都海¦マンドゥハイ¦满都海
+이스마일¦Ismail¦亦思馬因¦イスマイル¦亦思马因
+바르스볼로드¦Bars Bolud¦巴爾斯博羅特¦バルス・ボラト¦巴尔斯博罗特
+보디 알락¦Bodi Alagh¦博迪阿剌克¦ボディ・アラク¦博迪阿剌克
+다라이순¦Daraisun¦打來孫¦ダライスン¦打来孙
+투멘 자사크투¦Tümen Jasagtu¦圖們¦トゥメン・ジャサクト¦图们
+센게 두렝¦Sengge Düüreng¦辛愛¦センゲ・ドゥーレン¦辛爱
+삼낭자¦Lady Sanniangzi¦三娘子
+소바하이¦Subahai¦速把亥¦スバハイ¦速把亥
+부얀 세첸¦Buyan Sechen¦布延¦ブヤン・セチェン¦布延
+오바¦Ooba¦奧巴¦オーバ¦奥巴
+에제이¦Ejei¦額哲¦エジェイ¦额哲
+투시예투 칸 곰보¦Tüsheet Khan Gombo¦袞布¦トゥシェート・ハン・ゴンボ¦衮布
+차쿤도르지¦Chakhundorj¦察琿多爾濟¦チャグンドルジ¦察珲多尔济
+자나바자르¦Zanabazar¦哲布尊丹巴¦ザナバザル¦哲布尊丹巴
+갈단¦Galdan¦噶爾丹¦ガルダン¦噶尔丹
+체링¦Tsereng¦策凌¦ツェリン¦策凌
+속고내¦Sokgonae¦速古乃
+망합¦Manghap¦莽哈
+칭귄자브¦Chingünjav¦靑滾雜卜¦チングンジャブ¦青滚杂卜
+상자이도르지¦Sanzaidorj¦桑齋多爾濟¦サンザイドルジ¦桑斋多尔济
+윤덴도르지¦Yundendorj¦蘊端多爾濟¦ユンデンドルジ¦蕴端多尔济

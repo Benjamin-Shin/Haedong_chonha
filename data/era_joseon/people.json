@@ -3466,7 +3466,7 @@
    "name": "이여송",
    "gender": "m",
    "clan": null,
-   "father": null,
+   "father": "gc_jm49",
    "faction": "ming",
    "home": "yodong",
    "stats": {
@@ -3607,7 +3607,7 @@
    "name": "이만주",
    "gender": "m",
    "clan": null,
-   "father": null,
+   "father": "gc_jq2",
    "faction": "jurchen",
    "home": "gungnae",
    "stats": {
@@ -3693,7 +3693,7 @@
    "name": "누르하치",
    "gender": "m",
    "clan": "aisin_gioro",
-   "father": null,
+   "father": "gc_jq19",
    "faction": "jurchen",
    "home": "hetuala",
    "stats": {
@@ -6692,7 +6692,7 @@
     "pol": 80,
     "cha": 60
    },
-   "appear": 1853,
+   "appear": 1862,
    "death": 1913,
    "ruler": false,
    "royal": true,
@@ -7040,6 +7040,8990 @@
    ],
    "bio": "1895년 일본 공사로 와서 명성황후를 시해한 을미사변을 꾸몄다.",
    "approx_years": false
+  },
+  {
+   "id": "jl_gr53",
+   "name": "등경광",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 62,
+    "war": 72,
+    "int": 52,
+    "pol": 36,
+    "cha": 54
+   },
+   "appear": 1360,
+   "death": 1395,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "고려사"
+   ],
+   "bio": "고려사에 나오는 왜구의 우두머리로, 1375년 순천에 왔다가 저를 죽이려는 꾀를 알고 바다로 달아났다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_gr183",
+   "name": "오토모 지카요",
+   "gender": "m",
+   "clan": "otomo",
+   "father": null,
+   "faction": "wa",
+   "home": "toyo",
+   "stats": {
+    "lead": 66,
+    "war": 60,
+    "int": 68,
+    "pol": 66,
+    "cha": 56
+   },
+   "appear": 1368,
+   "death": 1418,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "시마즈가 문서"
+   ],
+   "bio": "이마가와 료슌을 도와 규슈의 남조와 싸웠다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_gr184",
+   "name": "기쿠치 다케토모",
+   "gender": "m",
+   "clan": "kikuchi",
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 54,
+    "pol": 48,
+    "cha": 58
+   },
+   "appear": 1376,
+   "death": 1407,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "기쿠치 무조장"
+   ],
+   "bio": "다케미쓰의 손자로 끝까지 규슈의 남조를 떠받쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_gr185",
+   "name": "소 스미시게",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 60,
+    "war": 60,
+    "int": 56,
+    "pol": 58,
+    "cha": 52
+   },
+   "appear": 1370,
+   "death": 1400,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "종씨가보"
+   ],
+   "bio": "소씨의 곁가지에서 나와 고려 말에 쓰시마를 맡았다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_gr188",
+   "name": "아카마쓰 요시노리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 64,
+    "war": 60,
+    "int": 60,
+    "pol": 64,
+    "cha": 56
+   },
+   "appear": 1378,
+   "death": 1427,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명덕기"
+   ],
+   "bio": "하리마와 비젠의 수호로 메이토쿠의 난에서 막부 편에 섰다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_gr191",
+   "name": "시바 요시마사",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 68,
+    "war": 58,
+    "int": 78,
+    "pol": 80,
+    "cha": 68
+   },
+   "appear": 1362,
+   "death": 1410,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명덕기"
+   ],
+   "bio": "여러 번 간레이를 지내며 요시미쓰의 정사를 도왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_gr194",
+   "name": "이마가와 야스노리",
+   "gender": "m",
+   "clan": "imagawa",
+   "father": null,
+   "faction": "wa",
+   "home": "suruga",
+   "stats": {
+    "lead": 64,
+    "war": 62,
+    "int": 58,
+    "pol": 60,
+    "cha": 54
+   },
+   "appear": 1365,
+   "death": 1409,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명덕기"
+   ],
+   "bio": "승려였다가 집안을 이었고 숙부 료슌의 땅까지 넘겨받았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_gr196",
+   "name": "아시카가 우지미쓰",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": null,
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 66,
+    "war": 64,
+    "int": 60,
+    "pol": 62,
+    "cha": 54
+   },
+   "appear": 1375,
+   "death": 1398,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "가마쿠라 대초지"
+   ],
+   "bio": "둘째 가마쿠라 구보로 간토의 반란을 눌렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_gr202",
+   "name": "고엔유 천황",
+   "gender": "m",
+   "clan": "yamato_royal",
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 36,
+    "war": 30,
+    "int": 58,
+    "pol": 50,
+    "cha": 50
+   },
+   "appear": 1375,
+   "death": 1393,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명덕기"
+   ],
+   "bio": "북조의 천황으로 요시미쓰의 권세에 눌려 지냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_m06",
+   "name": "탕화",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 74,
+    "war": 72,
+    "int": 60,
+    "pol": 60,
+    "cha": 66
+   },
+   "appear": 1353,
+   "death": 1395,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "바닷가에 성을 쌓아 왜구를 막았다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_m07",
+   "name": "풍승",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 84,
+    "war": 78,
+    "int": 68,
+    "pol": 50,
+    "cha": 52
+   },
+   "appear": 1355,
+   "death": 1395,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1395,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "1387년 나하추의 항복을 받아 만주를 거두었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_m08",
+   "name": "남옥",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 86,
+    "war": 84,
+    "int": 64,
+    "pol": 40,
+    "cha": 44
+   },
+   "appear": 1365,
+   "death": 1393,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1393,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "1388년 부이르 호수에서 북원을 무너뜨렸으나 역모로 몰려 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_m09",
+   "name": "부우덕",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 86,
+    "war": 86,
+    "int": 66,
+    "pol": 50,
+    "cha": 60
+   },
+   "appear": 1361,
+   "death": 1394,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1394,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "사천과 운남을 거둔 용맹한 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo2",
+   "name": "아시카가 미쓰카네",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": null,
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 60,
+    "war": 54,
+    "int": 60,
+    "pol": 60,
+    "cha": 56
+   },
+   "appear": 1395,
+   "death": 1409,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "가마쿠라 대초지"
+   ],
+   "bio": "가마쿠라에서 동국을 다스린 구보다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo3",
+   "name": "아시카가 모치우지",
+   "gender": "m",
+   "clan": "ashikaga",
+   "father": "jl_jo2",
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 66,
+    "war": 62,
+    "int": 54,
+    "pol": 50,
+    "cha": 46
+   },
+   "appear": 1410,
+   "death": 1439,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1439,
+   "portrait": null,
+   "sources": [
+    "가마쿠라 대초지"
+   ],
+   "bio": "쇼군 요시노리에게 맞서다 패해 자결한 가마쿠라 구보다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo4",
+   "name": "우에스기 노리자네",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 62,
+    "war": 52,
+    "int": 82,
+    "pol": 78,
+    "cha": 70
+   },
+   "appear": 1425,
+   "death": 1466,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "가마쿠라 대초지"
+   ],
+   "bio": "아시카가 학교를 다시 일으킨 간토의 간레이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo5",
+   "name": "하타케야마 미쓰이에",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 66,
+    "war": 58,
+    "int": 72,
+    "pol": 76,
+    "cha": 64
+   },
+   "appear": 1392,
+   "death": 1433,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "만사이 준고 일기"
+   ],
+   "bio": "제비를 뽑아 쇼군을 정하는 데 앞장선 간레이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo6",
+   "name": "만사이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 20,
+    "war": 14,
+    "int": 86,
+    "pol": 84,
+    "cha": 70
+   },
+   "appear": 1395,
+   "death": 1435,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "만사이 준고 일기"
+   ],
+   "bio": "쇼군의 정치 상담을 맡고 자세한 일기를 남긴 승려다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo7",
+   "name": "아카마쓰 미쓰스케",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 64,
+    "war": 60,
+    "int": 60,
+    "pol": 48,
+    "cha": 34
+   },
+   "appear": 1400,
+   "death": 1441,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1441,
+   "portrait": null,
+   "sources": [
+    "간몬 일기"
+   ],
+   "bio": "1441년 쇼군 요시노리를 집에 불러 죽인 하리마의 수호다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo8",
+   "name": "오우치 모치요",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 74,
+    "war": 68,
+    "int": 66,
+    "pol": 66,
+    "cha": 64
+   },
+   "appear": 1414,
+   "death": 1441,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1441,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "규슈의 쇼니씨를 누르고 조선과 사귀었으며 1441년 쇼군과 함께 습격받아 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo9",
+   "name": "오우치 노리히로",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 72,
+    "war": 66,
+    "int": 68,
+    "pol": 70,
+    "cha": 66
+   },
+   "appear": 1438,
+   "death": 1465,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "조선에 거듭 사신을 보내 무역과 대장경을 청했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo10",
+   "name": "오우치 마사히로",
+   "gender": "m",
+   "clan": "ouchi",
+   "father": "jl_jo9",
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 80,
+    "war": 70,
+    "int": 76,
+    "pol": 76,
+    "cha": 72
+   },
+   "appear": 1465,
+   "death": 1495,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "오닌의 난에서 서군의 큰 힘이 되었고 야마구치의 문화를 꽃피웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo11",
+   "name": "쇼니 미쓰사다",
+   "gender": "m",
+   "clan": "shoni",
+   "father": null,
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 66,
+    "war": 68,
+    "int": 54,
+    "pol": 50,
+    "cha": 54
+   },
+   "appear": 1412,
+   "death": 1433,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1433,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "하카타를 두고 오우치씨와 다투다 싸움에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo12",
+   "name": "쇼니 노리요리",
+   "gender": "m",
+   "clan": "shoni",
+   "father": "jl_jo11",
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 60,
+    "war": 62,
+    "int": 52,
+    "pol": 48,
+    "cha": 52
+   },
+   "appear": 1441,
+   "death": 1469,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1469,
+   "portrait": null,
+   "sources": [
+    "해동제국기"
+   ],
+   "bio": "대마도에 몸을 맡기며 잃은 땅을 되찾으려다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo13",
+   "name": "쇼니 마사스케",
+   "gender": "m",
+   "clan": "shoni",
+   "father": "jl_jo12",
+   "faction": "wa",
+   "home": "tsukushi",
+   "stats": {
+    "lead": 70,
+    "war": 68,
+    "int": 62,
+    "pol": 56,
+    "cha": 58
+   },
+   "appear": 1469,
+   "death": 1497,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1497,
+   "portrait": null,
+   "sources": [
+    "해동제국기"
+   ],
+   "bio": "다자이후를 되찾았으나 오우치씨에게 다시 밀려 자결했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo14",
+   "name": "오토모 지카시게",
+   "gender": "m",
+   "clan": "otomo",
+   "father": null,
+   "faction": "wa",
+   "home": "toyo",
+   "stats": {
+    "lead": 66,
+    "war": 58,
+    "int": 64,
+    "pol": 72,
+    "cha": 66
+   },
+   "appear": 1444,
+   "death": 1493,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "흩어진 오토모 집안을 묶고 조선과 명에 배를 보냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo15",
+   "name": "시마즈 다다쿠니",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 66,
+    "war": 64,
+    "int": 54,
+    "pol": 58,
+    "cha": 52
+   },
+   "appear": 1425,
+   "death": 1470,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "해동제국기",
+    "시마즈가 문서"
+   ],
+   "bio": "사쓰마, 오스미, 휴가를 다스렸으나 아우와 다툼이 잦았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo16",
+   "name": "기쿠치 시게토모",
+   "gender": "m",
+   "clan": "kikuchi",
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 58,
+    "war": 54,
+    "int": 72,
+    "pol": 66,
+    "cha": 66
+   },
+   "appear": 1466,
+   "death": 1493,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "해동제국기"
+   ],
+   "bio": "히고에 공자 사당을 세우고 학문을 북돋았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo17",
+   "name": "소 시게모토",
+   "gender": "m",
+   "clan": "so",
+   "father": "jw02",
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 54,
+    "war": 50,
+    "int": 62,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1440,
+   "death": 1467,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "조선에서 벼슬을 받은 대마도주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo18",
+   "name": "소 사다쿠니",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 64,
+    "war": 60,
+    "int": 68,
+    "pol": 70,
+    "cha": 64
+   },
+   "appear": 1450,
+   "death": 1495,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "해동제국기"
+   ],
+   "bio": "해동제국기에 나오는 대마도주로 삼포의 왜인 문제를 놓고 조선과 줄다리기했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo19",
+   "name": "소 요시모리",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 62,
+    "war": 60,
+    "int": 60,
+    "pol": 58,
+    "cha": 52
+   },
+   "appear": 1500,
+   "death": 1521,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "1510년 삼포왜란을 일으켰다가 임신약조로 무역이 반으로 줄었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo20",
+   "name": "소 모리히로",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 62,
+    "war": 70,
+    "int": 44,
+    "pol": 40,
+    "cha": 46
+   },
+   "appear": 1490,
+   "death": 1510,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1510,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "삼포왜란 때 군사를 이끌고 왔다가 싸움에서 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "jl_jo21",
+   "name": "소 하루야스",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 62,
+    "war": 54,
+    "int": 70,
+    "pol": 72,
+    "cha": 62
+   },
+   "appear": 1520,
+   "death": 1563,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "갈라진 소씨 일족의 성을 하나로 묶고 조선과의 무역을 되살렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo22",
+   "name": "호소카와 마사모토",
+   "gender": "m",
+   "clan": null,
+   "father": "jl_js10",
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 72,
+    "war": 50,
+    "int": 84,
+    "pol": 74,
+    "cha": 36
+   },
+   "appear": 1484,
+   "death": 1507,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1507,
+   "portrait": null,
+   "sources": [
+    "오닌 약기"
+   ],
+   "bio": "쇼군을 갈아치워 막부의 실권을 쥐었으나 가신에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo23",
+   "name": "호소카와 다카쿠니",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 68,
+    "war": 58,
+    "int": 68,
+    "pol": 66,
+    "cha": 52
+   },
+   "appear": 1504,
+   "death": 1531,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1531,
+   "portrait": null,
+   "sources": [
+    "오닌 약기"
+   ],
+   "bio": "오우치 요시오키와 손잡고 교토를 다스렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo24",
+   "name": "하타케야마 요시나리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 78,
+    "war": 84,
+    "int": 56,
+    "pol": 42,
+    "cha": 50
+   },
+   "appear": 1455,
+   "death": 1491,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "오닌 약기"
+   ],
+   "bio": "집안 다툼으로 오닌의 난에 불을 붙인 사나운 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo25",
+   "name": "아사쿠라 다카카게",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 80,
+    "war": 74,
+    "int": 82,
+    "pol": 78,
+    "cha": 66
+   },
+   "appear": 1448,
+   "death": 1481,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "오닌 약기"
+   ],
+   "bio": "에치젠을 차지하고 능력으로 사람을 쓰라는 가훈을 남겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo26",
+   "name": "렌뇨",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 50,
+    "war": 20,
+    "int": 80,
+    "pol": 78,
+    "cha": 92
+   },
+   "appear": 1440,
+   "death": 1499,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "대일본사료"
+   ],
+   "bio": "쉬운 편지로 가르침을 퍼뜨려 혼간지를 크게 키운 승려다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo27",
+   "name": "도가시 마사치카",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 58,
+    "war": 58,
+    "int": 46,
+    "pol": 44,
+    "cha": 38
+   },
+   "appear": 1473,
+   "death": 1488,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1488,
+   "portrait": null,
+   "sources": [
+    "대일본사료"
+   ],
+   "bio": "가가의 잇코 신도 봉기에 성이 떨어져 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo28",
+   "name": "이마가와 우지치카",
+   "gender": "m",
+   "clan": "imagawa",
+   "father": null,
+   "faction": "wa",
+   "home": "suruga",
+   "stats": {
+    "lead": 74,
+    "war": 62,
+    "int": 74,
+    "pol": 80,
+    "cha": 66
+   },
+   "appear": 1487,
+   "death": 1526,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "대일본사료"
+   ],
+   "bio": "도토미를 차지하고 이마가와 집안의 법을 만들었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo29",
+   "name": "나가오 다메카게",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "echigo",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 68,
+    "pol": 60,
+    "cha": 46
+   },
+   "appear": 1506,
+   "death": 1543,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "대일본사료"
+   ],
+   "bio": "주군을 쓰러뜨리고 에치고를 쥔 우에스기 겐신의 아버지다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo30",
+   "name": "다케다 노부토라",
+   "gender": "m",
+   "clan": "takeda",
+   "father": null,
+   "faction": "wa",
+   "home": "shinano",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 58,
+    "pol": 52,
+    "cha": 30
+   },
+   "appear": 1507,
+   "death": 1574,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "갑양군감"
+   ],
+   "bio": "가이를 하나로 묶었으나 아들 신겐에게 쫓겨났다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo31",
+   "name": "호조 우지쓰나",
+   "gender": "m",
+   "clan": "gohojo",
+   "father": "jl_js13",
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 82,
+    "war": 72,
+    "int": 76,
+    "pol": 84,
+    "cha": 76
+   },
+   "appear": 1507,
+   "death": 1541,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "호조 오대기"
+   ],
+   "bio": "소운의 뒤를 이어 간토로 땅을 넓히고 성을 호조로 바꾸었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo32",
+   "name": "미요시 나가요시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 82,
+    "war": 70,
+    "int": 80,
+    "pol": 78,
+    "cha": 70
+   },
+   "appear": 1539,
+   "death": 1564,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "신장공기"
+   ],
+   "bio": "쇼군을 밀어내고 교토 일대를 다스렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo33",
+   "name": "마쓰나가 히사히데",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "yamato",
+   "stats": {
+    "lead": 74,
+    "war": 64,
+    "int": 90,
+    "pol": 76,
+    "cha": 26
+   },
+   "appear": 1540,
+   "death": 1577,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1577,
+   "portrait": null,
+   "sources": [
+    "신장공기"
+   ],
+   "bio": "꾀로 이름난 야마토의 영주로 노부나가에게 맞서다 자결했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo34",
+   "name": "스에 하루카타",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 60,
+    "pol": 52,
+    "cha": 42
+   },
+   "appear": 1539,
+   "death": 1555,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1555,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "주군 오우치 요시타카를 쓰러뜨렸으나 이쓰쿠시마에서 모리 모토나리에게 졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo35",
+   "name": "다테 다네무네",
+   "gender": "m",
+   "clan": "date",
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 70,
+    "war": 60,
+    "int": 72,
+    "pol": 80,
+    "cha": 58
+   },
+   "appear": 1510,
+   "death": 1565,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "다테 치가기록"
+   ],
+   "bio": "혼인으로 동북에 세력을 넓혔으나 아들과 싸워 물러났다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo36",
+   "name": "류조지 이에카네",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 74,
+    "war": 70,
+    "int": 78,
+    "pol": 72,
+    "cha": 72
+   },
+   "appear": 1475,
+   "death": 1546,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "히젠 군기"
+   ],
+   "bio": "아흔이 넘어 다시 일어나 집안을 살려 낸 히젠의 무장이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo37",
+   "name": "셋슈",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 16,
+    "war": 14,
+    "int": 78,
+    "pol": 50,
+    "cha": 74
+   },
+   "appear": 1445,
+   "death": 1506,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "대일본사료"
+   ],
+   "bio": "명에 건너가 배우고 돌아와 수묵화를 크게 이룬 화승이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo41",
+   "name": "호시나 마사유키",
+   "gender": "m",
+   "clan": null,
+   "father": "jl_js69",
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 64,
+    "war": 52,
+    "int": 84,
+    "pol": 92,
+    "cha": 82
+   },
+   "appear": 1631,
+   "death": 1673,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "이에미쓰의 배다른 아우로 어린 쇼군을 도운 아이즈의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo42",
+   "name": "마쓰다이라 노부쓰나",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 72,
+    "war": 48,
+    "int": 90,
+    "pol": 88,
+    "cha": 60
+   },
+   "appear": 1616,
+   "death": 1662,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "꾀주머니라 불린 로주로 시마바라의 난을 눌렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo43",
+   "name": "사카이 다다카쓰",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 60,
+    "war": 50,
+    "int": 76,
+    "pol": 86,
+    "cha": 70
+   },
+   "appear": 1608,
+   "death": 1662,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "이에미쓰가 가장 믿은 다이로다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo44",
+   "name": "이이 나오타카",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "owari",
+   "stats": {
+    "lead": 78,
+    "war": 80,
+    "int": 62,
+    "pol": 72,
+    "cha": 72
+   },
+   "appear": 1608,
+   "death": 1659,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "오사카 싸움에서 이름을 떨친 히코네의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo45",
+   "name": "야규 무네노리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 58,
+    "war": 92,
+    "int": 80,
+    "pol": 76,
+    "cha": 62
+   },
+   "appear": 1594,
+   "death": 1646,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "쇼군에게 검을 가르치고 다이묘들을 살핀 검객이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo46",
+   "name": "아마쿠사 시로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 54,
+    "war": 40,
+    "int": 56,
+    "pol": 40,
+    "cha": 92
+   },
+   "appear": 1637,
+   "death": 1638,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1638,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "열여섯 살쯤에 시마바라의 난을 이끌다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo47",
+   "name": "이케다 미쓰마사",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 56,
+    "war": 46,
+    "int": 82,
+    "pol": 90,
+    "cha": 78
+   },
+   "appear": 1629,
+   "death": 1682,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "백성도 배우는 학교를 연 오카야마의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo48",
+   "name": "호소카와 다다토시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 68,
+    "war": 60,
+    "int": 74,
+    "pol": 84,
+    "cha": 74
+   },
+   "appear": 1604,
+   "death": 1641,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "구마모토의 첫 호소카와 영주로 무사시를 손님으로 맞았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo49",
+   "name": "나베시마 가쓰시게",
+   "gender": "m",
+   "clan": "nabeshima",
+   "father": "jl_js45",
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 68,
+    "war": 64,
+    "int": 62,
+    "pol": 80,
+    "cha": 58
+   },
+   "appear": 1597,
+   "death": 1657,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "도쿠가와 실기"
+   ],
+   "bio": "아버지와 정유재란에 왔고 사가 번의 틀을 세웠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo50",
+   "name": "소 요시나리",
+   "gender": "m",
+   "clan": "so",
+   "father": "jl_js48",
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 52,
+    "war": 44,
+    "int": 68,
+    "pol": 72,
+    "cha": 56
+   },
+   "appear": 1615,
+   "death": 1657,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "통항일람"
+   ],
+   "bio": "국서를 고쳐 쓴 일이 드러났으나 쇼군의 용서를 받고 통신사를 이어 갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo51",
+   "name": "소 요시자네",
+   "gender": "m",
+   "clan": "so",
+   "father": "jl_jo50",
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 50,
+    "war": 44,
+    "int": 76,
+    "pol": 86,
+    "cha": 66
+   },
+   "appear": 1657,
+   "death": 1702,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "통항일람"
+   ],
+   "bio": "초량왜관을 열어 대마도의 전성기를 이루었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo52",
+   "name": "야나가와 시게오키",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 36,
+    "war": 34,
+    "int": 78,
+    "pol": 62,
+    "cha": 34
+   },
+   "appear": 1613,
+   "death": 1684,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "통항일람"
+   ],
+   "bio": "주군이 국서를 고쳤다고 고발했다가 도리어 귀양 갔다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo53",
+   "name": "유이 쇼세쓰",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "suruga",
+   "stats": {
+    "lead": 58,
+    "war": 54,
+    "int": 78,
+    "pol": 40,
+    "cha": 70
+   },
+   "appear": 1628,
+   "death": 1651,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1651,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "떠돌이 무사를 모아 막부를 뒤엎으려다 들켜 자결했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo54",
+   "name": "야마가 소코",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 50,
+    "war": 50,
+    "int": 90,
+    "pol": 58,
+    "cha": 64
+   },
+   "appear": 1642,
+   "death": 1685,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "무사의 도리를 가르친 군사학자다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo55",
+   "name": "사카이 다다키요",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 44,
+    "war": 38,
+    "int": 72,
+    "pol": 80,
+    "cha": 40
+   },
+   "appear": 1651,
+   "death": 1681,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "이에쓰나 때 권세를 떨쳐 하마 쇼군이라 불렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo56",
+   "name": "홋타 마사토시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 46,
+    "war": 42,
+    "int": 74,
+    "pol": 84,
+    "cha": 48
+   },
+   "appear": 1654,
+   "death": 1684,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1684,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "쓰나요시 초기의 개혁을 이끌다 에도성에서 찔려 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo57",
+   "name": "야나기사와 요시야스",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 34,
+    "war": 34,
+    "int": 78,
+    "pol": 82,
+    "cha": 52
+   },
+   "appear": 1680,
+   "death": 1714,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "쓰나요시의 총애로 작은 벼슬에서 큰 영주까지 올랐다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo58",
+   "name": "도쿠가와 미쓰쿠니",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 54,
+    "war": 48,
+    "int": 88,
+    "pol": 82,
+    "cha": 86
+   },
+   "appear": 1648,
+   "death": 1701,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "대일본사를 엮기 시작한 미토의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo59",
+   "name": "마에다 쓰나노리",
+   "gender": "m",
+   "clan": "maeda",
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 46,
+    "war": 38,
+    "int": 86,
+    "pol": 92,
+    "cha": 78
+   },
+   "appear": 1661,
+   "death": 1724,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "책을 모으고 농정을 고친 가가의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo60",
+   "name": "오이시 요시오",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kibi",
+   "stats": {
+    "lead": 72,
+    "war": 62,
+    "int": 76,
+    "pol": 70,
+    "cha": 86
+   },
+   "appear": 1679,
+   "death": 1703,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1703,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "주군의 원수를 갚은 아코 마흔일곱 무사의 우두머리다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo61",
+   "name": "오규 소라이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 24,
+    "war": 20,
+    "int": 92,
+    "pol": 74,
+    "cha": 52
+   },
+   "appear": 1690,
+   "death": 1728,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "옛 글을 바로 읽자고 한 유학자로 쇼군에게 정책을 올렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo62",
+   "name": "마나베 아키후사",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 30,
+    "war": 28,
+    "int": 72,
+    "pol": 80,
+    "cha": 62
+   },
+   "appear": 1684,
+   "death": 1720,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "배우에서 로주 격까지 올라 하쿠세키와 정치를 이끌었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo63",
+   "name": "오오카 다다스케",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 40,
+    "war": 36,
+    "int": 84,
+    "pol": 90,
+    "cha": 82
+   },
+   "appear": 1700,
+   "death": 1752,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "공정한 재판으로 이름난 에도의 부교다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo64",
+   "name": "소 요시미치",
+   "gender": "m",
+   "clan": "so",
+   "father": "jl_jo51",
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 40,
+    "war": 36,
+    "int": 60,
+    "pol": 66,
+    "cha": 58
+   },
+   "appear": 1702,
+   "death": 1730,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "통항일람"
+   ],
+   "bio": "1711년과 1719년의 통신사를 에도까지 이끌었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo65",
+   "name": "도쿠가와 무네하루",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "owari",
+   "stats": {
+    "lead": 42,
+    "war": 40,
+    "int": 66,
+    "pol": 62,
+    "cha": 82
+   },
+   "appear": 1716,
+   "death": 1764,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "검약에 맞서 나고야를 흥청거리게 한 오와리의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo66",
+   "name": "도쿠가와 이에쓰나",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_js70",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 34,
+    "war": 24,
+    "int": 60,
+    "pol": 62,
+    "cha": 66
+   },
+   "appear": 1651,
+   "death": 1680,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "열한 살에 오른 넷째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo67",
+   "name": "도쿠가와 이에노부",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 74,
+    "pol": 78,
+    "cha": 72
+   },
+   "appear": 1709,
+   "death": 1712,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "하쿠세키를 써서 정치를 바로잡으려 한 여섯째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo68",
+   "name": "도쿠가와 이에쓰구",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_jo67",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 10,
+    "war": 6,
+    "int": 30,
+    "pol": 20,
+    "cha": 50
+   },
+   "appear": 1712,
+   "death": 1716,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "네 살쯤에 올라 여덟 살에 죽은 일곱째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo69",
+   "name": "도쿠가와 이에시게",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jw09",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 24,
+    "war": 20,
+    "int": 52,
+    "pol": 50,
+    "cha": 40
+   },
+   "appear": 1745,
+   "death": 1761,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "말이 어눌했으나 사람을 가려 쓸 줄 안 아홉째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo70",
+   "name": "도쿠가와 이에하루",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_jo69",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 32,
+    "war": 34,
+    "int": 66,
+    "pol": 52,
+    "cha": 62
+   },
+   "appear": 1760,
+   "death": 1786,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "정치를 다누마에게 맡긴 열째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo71",
+   "name": "도쿠가와 이에나리",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 34,
+    "war": 30,
+    "int": 58,
+    "pol": 50,
+    "cha": 56
+   },
+   "appear": 1786,
+   "death": 1841,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "쉰 해 동안 쇼군 자리에 있던 열한째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo72",
+   "name": "도쿠가와 이에요시",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_jo71",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 32,
+    "war": 26,
+    "int": 56,
+    "pol": 56,
+    "cha": 52
+   },
+   "appear": 1837,
+   "death": 1853,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "페리의 배가 온 해에 죽은 열두째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo73",
+   "name": "도쿠가와 이에사다",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": "jl_jo72",
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 20,
+    "war": 14,
+    "int": 40,
+    "pol": 36,
+    "cha": 44
+   },
+   "appear": 1853,
+   "death": 1858,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "몸이 약해 후계 다툼을 부른 열세째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo74",
+   "name": "도쿠가와 이에모치",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 42,
+    "war": 34,
+    "int": 62,
+    "pol": 60,
+    "cha": 78
+   },
+   "appear": 1858,
+   "death": 1866,
+   "ruler": false,
+   "royal": true,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "조슈를 치다 오사카에서 스물하나에 죽은 열네째 쇼군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo75",
+   "name": "다누마 오키쓰구",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 42,
+    "war": 34,
+    "int": 84,
+    "pol": 84,
+    "cha": 42
+   },
+   "appear": 1740,
+   "death": 1788,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "장사와 광산에서 세금을 거두려 한 로주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo76",
+   "name": "마쓰다이라 다케치카",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 42,
+    "war": 36,
+    "int": 68,
+    "pol": 80,
+    "cha": 68
+   },
+   "appear": 1735,
+   "death": 1779,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "세 쇼군을 섬긴 로주의 우두머리다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo77",
+   "name": "마쓰다이라 사다노부",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 50,
+    "war": 46,
+    "int": 84,
+    "pol": 90,
+    "cha": 60
+   },
+   "appear": 1783,
+   "death": 1829,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기",
+    "통항일람"
+   ],
+   "bio": "간세이 개혁을 이끌고 통신사를 대마도에서 맞자고 했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo78",
+   "name": "우에스기 하루노리",
+   "gender": "m",
+   "clan": "uesugi",
+   "father": null,
+   "faction": "wa",
+   "home": "akita",
+   "stats": {
+    "lead": 44,
+    "war": 40,
+    "int": 82,
+    "pol": 94,
+    "cha": 90
+   },
+   "appear": 1767,
+   "death": 1822,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "우에스기 가보"
+   ],
+   "bio": "빚더미의 요네자와를 살려 낸 영주로 호는 요잔이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo79",
+   "name": "호소카와 시게카타",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "hi",
+   "stats": {
+    "lead": 44,
+    "war": 38,
+    "int": 80,
+    "pol": 92,
+    "cha": 80
+   },
+   "appear": 1747,
+   "death": 1785,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "학교를 열고 형벌을 고친 구마모토의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo80",
+   "name": "소 요시카쓰",
+   "gender": "m",
+   "clan": "so",
+   "father": null,
+   "faction": "wa",
+   "home": "tsushima",
+   "stats": {
+    "lead": 36,
+    "war": 32,
+    "int": 56,
+    "pol": 58,
+    "cha": 54
+   },
+   "appear": 1785,
+   "death": 1813,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "통항일람"
+   ],
+   "bio": "1811년 대마도에서 마지막 통신사를 맞았다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo81",
+   "name": "히라가 겐나이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 20,
+    "war": 24,
+    "int": 90,
+    "pol": 48,
+    "cha": 70
+   },
+   "appear": 1752,
+   "death": 1780,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "마찰로 전기를 일으키는 기계를 고쳐 낸 재주꾼이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo82",
+   "name": "모토오리 노리나가",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "owari",
+   "stats": {
+    "lead": 14,
+    "war": 14,
+    "int": 92,
+    "pol": 50,
+    "cha": 64
+   },
+   "appear": 1757,
+   "death": 1801,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "고사기를 풀이해 국학을 크게 이룬 의사다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo83",
+   "name": "스기타 겐파쿠",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 14,
+    "war": 14,
+    "int": 88,
+    "pol": 58,
+    "cha": 72
+   },
+   "appear": 1757,
+   "death": 1817,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "네덜란드 해부학 책을 옮긴 해체신서를 냈다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo84",
+   "name": "하야시 시헤이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "emishi",
+   "stats": {
+    "lead": 46,
+    "war": 34,
+    "int": 84,
+    "pol": 46,
+    "cha": 56
+   },
+   "appear": 1765,
+   "death": 1793,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "조선, 류큐, 에조를 그린 삼국통람도설로 바다 방비를 외쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo85",
+   "name": "마쓰라 기요시",
+   "gender": "m",
+   "clan": "matsura",
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 44,
+    "war": 60,
+    "int": 76,
+    "pol": 74,
+    "cha": 68
+   },
+   "appear": 1780,
+   "death": 1841,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "갑자야화를 쓴 히라도의 영주로 호는 세이잔이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo86",
+   "name": "시마즈 시게히데",
+   "gender": "m",
+   "clan": "shimazu",
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 46,
+    "war": 40,
+    "int": 80,
+    "pol": 66,
+    "cha": 68
+   },
+   "appear": 1765,
+   "death": 1833,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "시마즈가 문서"
+   ],
+   "bio": "서양 학문에 빠져 번의 빚을 크게 늘린 사쓰마의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo87",
+   "name": "이노 다다타카",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 30,
+    "war": 28,
+    "int": 88,
+    "pol": 66,
+    "cha": 74
+   },
+   "appear": 1765,
+   "death": 1818,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "쉰이 넘어 온 일본을 걸으며 지도를 만들었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo88",
+   "name": "하야시 줏사이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 24,
+    "war": 20,
+    "int": 86,
+    "pol": 82,
+    "cha": 66
+   },
+   "appear": 1793,
+   "death": 1841,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "통항일람",
+    "도쿠가와 실기"
+   ],
+   "bio": "1811년 대마도에서 통신사와 글을 주고받은 막부의 학자다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo89",
+   "name": "고가 세이리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 18,
+    "war": 16,
+    "int": 84,
+    "pol": 70,
+    "cha": 66
+   },
+   "appear": 1775,
+   "death": 1817,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "통항일람"
+   ],
+   "bio": "1811년 대마도에서 조선의 사신들과 시문을 나누었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo90",
+   "name": "마쓰다이라 노부아키라",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 48,
+    "war": 40,
+    "int": 74,
+    "pol": 82,
+    "cha": 60
+   },
+   "appear": 1788,
+   "death": 1817,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "사다노부의 뒤를 이어 막부를 이끈 로주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo91",
+   "name": "미즈노 다다쿠니",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 46,
+    "war": 38,
+    "int": 74,
+    "pol": 74,
+    "cha": 34
+   },
+   "appear": 1815,
+   "death": 1851,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "덴포 개혁을 밀어붙이다 두 해 만에 쫓겨났다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo92",
+   "name": "오시오 헤이하치로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "naniwa",
+   "stats": {
+    "lead": 56,
+    "war": 56,
+    "int": 82,
+    "pol": 60,
+    "cha": 76
+   },
+   "appear": 1815,
+   "death": 1837,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1837,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "굶주린 백성을 위해 오사카에서 일어난 양명학자다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo93",
+   "name": "즈쇼 히로사토",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "satsuma",
+   "stats": {
+    "lead": 38,
+    "war": 28,
+    "int": 82,
+    "pol": 94,
+    "cha": 40
+   },
+   "appear": 1798,
+   "death": 1849,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "시마즈가 문서"
+   ],
+   "bio": "사쓰마의 산더미 같은 빚을 정리한 가로다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo94",
+   "name": "무라타 세이후",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 44,
+    "war": 34,
+    "int": 80,
+    "pol": 90,
+    "cha": 66
+   },
+   "appear": 1803,
+   "death": 1855,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "조슈 번의 재정을 바로 세운 개혁가다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo95",
+   "name": "도쿠가와 나리아키",
+   "gender": "m",
+   "clan": "tokugawa",
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 58,
+    "war": 48,
+    "int": 78,
+    "pol": 76,
+    "cha": 56
+   },
+   "appear": 1829,
+   "death": 1860,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "외국을 물리치자고 외친 미토의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo96",
+   "name": "와타나베 가잔",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "suruga",
+   "stats": {
+    "lead": 34,
+    "war": 28,
+    "int": 84,
+    "pol": 66,
+    "cha": 74
+   },
+   "appear": 1812,
+   "death": 1841,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1841,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "쇄국을 걱정하는 글을 썼다가 갇힌 화가이자 무사다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo97",
+   "name": "니노미야 손토쿠",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "sagami",
+   "stats": {
+    "lead": 30,
+    "war": 34,
+    "int": 78,
+    "pol": 92,
+    "cha": 84
+   },
+   "appear": 1807,
+   "death": 1856,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "기울어진 마을을 수없이 살려 낸 농정가다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo98",
+   "name": "나베시마 나오마사",
+   "gender": "m",
+   "clan": "nabeshima",
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 66,
+    "war": 38,
+    "int": 86,
+    "pol": 92,
+    "cha": 72
+   },
+   "appear": 1830,
+   "death": 1871,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "반사로와 대포를 만든 사가의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo99",
+   "name": "아베 마사히로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 50,
+    "war": 30,
+    "int": 80,
+    "pol": 84,
+    "cha": 76
+   },
+   "appear": 1837,
+   "death": 1857,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "페리를 맞아 미일화친조약을 맺은 로주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo100",
+   "name": "에가와 히데타쓰",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "suruga",
+   "stats": {
+    "lead": 64,
+    "war": 44,
+    "int": 84,
+    "pol": 80,
+    "cha": 72
+   },
+   "appear": 1820,
+   "death": 1855,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "에도 앞바다에 포대를 쌓은 대관이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo101",
+   "name": "다카시마 슈한",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "matsura",
+   "stats": {
+    "lead": 60,
+    "war": 46,
+    "int": 80,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 1818,
+   "death": 1866,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "나가사키에서 서양 포술을 익혀 가르쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo102",
+   "name": "사쿠마 쇼잔",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "shinano",
+   "stats": {
+    "lead": 54,
+    "war": 38,
+    "int": 90,
+    "pol": 62,
+    "cha": 40
+   },
+   "appear": 1833,
+   "death": 1864,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1864,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "서양 기술과 동양 도덕을 함께 외치다 교토에서 암살되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo103",
+   "name": "홋타 마사요시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 42,
+    "war": 28,
+    "int": 74,
+    "pol": 78,
+    "cha": 60
+   },
+   "appear": 1829,
+   "death": 1864,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "미국과의 통상 조약을 놓고 천황의 허락을 얻지 못한 로주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo104",
+   "name": "다테 무네나리",
+   "gender": "m",
+   "clan": "date",
+   "father": null,
+   "faction": "wa",
+   "home": "iyo",
+   "stats": {
+    "lead": 56,
+    "war": 34,
+    "int": 80,
+    "pol": 82,
+    "cha": 72
+   },
+   "appear": 1844,
+   "death": 1892,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "증기선을 만들게 한 우와지마의 영주다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo105",
+   "name": "마쓰다이라 요시나가",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "kaga",
+   "stats": {
+    "lead": 50,
+    "war": 30,
+    "int": 78,
+    "pol": 82,
+    "cha": 72
+   },
+   "appear": 1838,
+   "death": 1890,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "막부와 조정을 이으려 애쓴 에치젠의 영주로 호는 슌가쿠다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo106",
+   "name": "모리 다카치카",
+   "gender": "m",
+   "clan": "mori",
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 52,
+    "war": 32,
+    "int": 60,
+    "pol": 72,
+    "cha": 80
+   },
+   "appear": 1837,
+   "death": 1871,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "젊은 무사들에게 일을 맡겨 조슈를 막부에 맞서게 했다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo107",
+   "name": "곤도 이사미",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 74,
+    "war": 88,
+    "int": 52,
+    "pol": 46,
+    "cha": 74
+   },
+   "appear": 1854,
+   "death": 1868,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1868,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "신센구미를 이끈 검객이다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo108",
+   "name": "히지카타 도시조",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "musashi",
+   "stats": {
+    "lead": 84,
+    "war": 86,
+    "int": 72,
+    "pol": 56,
+    "cha": 62
+   },
+   "appear": 1855,
+   "death": 1869,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1869,
+   "portrait": null,
+   "sources": [
+    "도쿠가와 실기"
+   ],
+   "bio": "신센구미의 부장으로 하코다테에서 끝까지 싸우다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "jl_jo109",
+   "name": "오무라 마스지로",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "wa",
+   "home": "nagato",
+   "stats": {
+    "lead": 86,
+    "war": 38,
+    "int": 90,
+    "pol": 72,
+    "cha": 42
+   },
+   "appear": 1847,
+   "death": 1869,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1869,
+   "portrait": null,
+   "sources": [
+    "모리가 문서"
+   ],
+   "bio": "서양식 군대로 막부군을 깬 의사 출신의 전략가다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm1",
+   "name": "서휘조",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 74,
+    "war": 70,
+    "int": 62,
+    "pol": 60,
+    "cha": 72
+   },
+   "appear": 1388,
+   "death": 1407,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "서달의 맏아들로 연왕의 군사에 끝까지 맞섰다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm2",
+   "name": "이경륭",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 38,
+    "war": 40,
+    "int": 44,
+    "pol": 48,
+    "cha": 50
+   },
+   "appear": 1386,
+   "death": 1424,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "큰 군사를 이끌고도 연왕에게 거듭 졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm3",
+   "name": "경병문",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 74,
+    "war": 66,
+    "int": 60,
+    "pol": 54,
+    "cha": 62
+   },
+   "appear": 1360,
+   "death": 1403,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "지키는 싸움에 능한 명의 개국공신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm4",
+   "name": "방효유",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 16,
+    "war": 12,
+    "int": 88,
+    "pol": 66,
+    "cha": 80
+   },
+   "appear": 1382,
+   "death": 1402,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1402,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "영락제의 즉위 조서를 쓰지 않겠다고 버티다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm5",
+   "name": "요광효",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 54,
+    "war": 20,
+    "int": 94,
+    "pol": 84,
+    "cha": 56
+   },
+   "appear": 1382,
+   "death": 1418,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "연왕에게 거병을 권한 승려 참모다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm6",
+   "name": "장옥(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 82,
+    "war": 84,
+    "int": 74,
+    "pol": 54,
+    "cha": 66
+   },
+   "appear": 1385,
+   "death": 1401,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1401,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "연왕의 으뜸 장수로 동창 싸움에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm7",
+   "name": "주능",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 80,
+    "war": 86,
+    "int": 60,
+    "pol": 52,
+    "cha": 70
+   },
+   "appear": 1390,
+   "death": 1406,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "연왕과 함께 일어난 용맹한 장수로 안남으로 가다 병들어 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm8",
+   "name": "장보",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jm6",
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 80,
+    "int": 72,
+    "pol": 66,
+    "cha": 72
+   },
+   "appear": 1395,
+   "death": 1449,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1449,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "안남을 평정한 명장으로 토목보에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm9",
+   "name": "구복",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 62,
+    "war": 84,
+    "int": 40,
+    "pol": 36,
+    "cha": 54
+   },
+   "appear": 1385,
+   "death": 1409,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1409,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "몽골 초원에 너무 깊이 들어갔다가 군사와 함께 스러졌다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm10",
+   "name": "정화(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 70,
+    "int": 84,
+    "pol": 82,
+    "cha": 82
+   },
+   "appear": 1390,
+   "death": 1433,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "큰 배를 이끌고 일곱 번 서쪽 바다를 다녀온 환관이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm11",
+   "name": "해진",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 14,
+    "war": 12,
+    "int": 92,
+    "pol": 66,
+    "cha": 58
+   },
+   "appear": 1388,
+   "death": 1415,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1415,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "영락대전을 엮은 천재 학자로 감옥에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm12",
+   "name": "양사기",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 20,
+    "war": 14,
+    "int": 86,
+    "pol": 92,
+    "cha": 80
+   },
+   "appear": 1398,
+   "death": 1444,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "네 황제를 섬기며 나라를 안정시킨 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm13",
+   "name": "양영",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 44,
+    "war": 24,
+    "int": 88,
+    "pol": 86,
+    "cha": 66
+   },
+   "appear": 1400,
+   "death": 1440,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "변방의 일에 밝아 황제의 원정에 늘 따라간 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm14",
+   "name": "이시하",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "buyeo",
+   "stats": {
+    "lead": 64,
+    "war": 48,
+    "int": 74,
+    "pol": 74,
+    "cha": 70
+   },
+   "appear": 1405,
+   "death": 1450,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "흑룡강 하류까지 배로 내려가 영녕사 비를 세운 여진 출신 환관이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm15",
+   "name": "황엄",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 24,
+    "war": 24,
+    "int": 66,
+    "pol": 46,
+    "cha": 24
+   },
+   "appear": 1395,
+   "death": 1425,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "조선에 여러 번 와서 공녀와 물건을 거둬 간 환관 사신이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm16",
+   "name": "유강",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "bisa",
+   "stats": {
+    "lead": 80,
+    "war": 82,
+    "int": 68,
+    "pol": 54,
+    "cha": 62
+   },
+   "appear": 1385,
+   "death": 1420,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "1419년 요동 망해과에서 왜구를 무찔렀다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm17",
+   "name": "무개",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 74,
+    "war": 66,
+    "int": 66,
+    "pol": 70,
+    "cha": 66
+   },
+   "appear": 1405,
+   "death": 1438,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "서른 해 넘게 요동을 지켰다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm18",
+   "name": "조의(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yeongju",
+   "stats": {
+    "lead": 72,
+    "war": 70,
+    "int": 58,
+    "pol": 56,
+    "cha": 58
+   },
+   "appear": 1420,
+   "death": 1460,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "스무 해 요동을 맡아 변경을 안정시켰다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm19",
+   "name": "왕고(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 70,
+    "war": 46,
+    "int": 82,
+    "pol": 88,
+    "cha": 74
+   },
+   "appear": 1415,
+   "death": 1467,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "요동의 담과 보루를 쌓고 군기를 세운 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm20",
+   "name": "우겸",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 88,
+    "war": 40,
+    "int": 90,
+    "pol": 92,
+    "cha": 88
+   },
+   "appear": 1421,
+   "death": 1457,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1457,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "토목의 변 뒤 북경을 지켜 낸 충신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm21",
+   "name": "석형",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 78,
+    "war": 86,
+    "int": 54,
+    "pol": 38,
+    "cha": 34
+   },
+   "appear": 1430,
+   "death": 1460,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1460,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "북경을 지킨 장수였으나 권세를 부리다 옥에서 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm22",
+   "name": "왕진",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 18,
+    "war": 14,
+    "int": 58,
+    "pol": 40,
+    "cha": 12
+   },
+   "appear": 1425,
+   "death": 1449,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1449,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "황제를 부추겨 토목보의 참패를 부른 환관이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm23",
+   "name": "예겸(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 16,
+    "war": 14,
+    "int": 84,
+    "pol": 66,
+    "cha": 70
+   },
+   "appear": 1439,
+   "death": 1479,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "1450년 조선에 와서 신숙주, 성삼문과 시를 나누었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm24",
+   "name": "이현(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 24,
+    "war": 16,
+    "int": 84,
+    "pol": 90,
+    "cha": 72
+   },
+   "appear": 1433,
+   "death": 1467,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "천순과 성화 초의 정치를 이끈 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm25",
+   "name": "조보(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 68,
+    "war": 64,
+    "int": 58,
+    "pol": 50,
+    "cha": 46
+   },
+   "appear": 1445,
+   "death": 1486,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "1467년 명군을 이끌고 건주 여진을 쳤다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm26",
+   "name": "한빈(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "ogol",
+   "stats": {
+    "lead": 72,
+    "war": 70,
+    "int": 62,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1450,
+   "death": 1500,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "압록강 쪽으로 봉황성 등 보루를 늘려 쌓은 요동의 장수다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm27",
+   "name": "왕월",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 84,
+    "war": 66,
+    "int": 80,
+    "pol": 62,
+    "cha": 56
+   },
+   "appear": 1451,
+   "death": 1499,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "문관으로 군사를 이끌어 몽골을 거듭 친 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm28",
+   "name": "마문승",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sinseong",
+   "stats": {
+    "lead": 74,
+    "war": 50,
+    "int": 82,
+    "pol": 88,
+    "cha": 74
+   },
+   "appear": 1451,
+   "death": 1510,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "요동을 세 번 돌보며 여진을 달랜 병부상서다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm29",
+   "name": "동월",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 14,
+    "war": 12,
+    "int": 82,
+    "pol": 66,
+    "cha": 70
+   },
+   "appear": 1469,
+   "death": 1502,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "1488년 조선에 다녀가 조선부를 지었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm30",
+   "name": "유대하",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 52,
+    "war": 26,
+    "int": 82,
+    "pol": 90,
+    "cha": 80
+   },
+   "appear": 1464,
+   "death": 1516,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "홍치제가 믿은 청렴한 병부상서다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm31",
+   "name": "유건(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 20,
+    "war": 14,
+    "int": 80,
+    "pol": 86,
+    "cha": 72
+   },
+   "appear": 1460,
+   "death": 1526,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "환관 유근을 물리치라 청하다 물러난 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm32",
+   "name": "이동양",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 16,
+    "war": 12,
+    "int": 88,
+    "pol": 80,
+    "cha": 72
+   },
+   "appear": 1465,
+   "death": 1516,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "문단을 이끈 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm33",
+   "name": "유근(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 24,
+    "war": 18,
+    "int": 70,
+    "pol": 50,
+    "cha": 10
+   },
+   "appear": 1480,
+   "death": 1510,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1510,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "정덕제 때 권세를 휘두르다 처형된 환관이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm34",
+   "name": "왕수인",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 92,
+    "war": 60,
+    "int": 96,
+    "pol": 84,
+    "cha": 88
+   },
+   "appear": 1499,
+   "death": 1529,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "반란을 눌러 이름을 떨친 양명학의 시조다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm35",
+   "name": "양정화",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 26,
+    "war": 16,
+    "int": 84,
+    "pol": 90,
+    "cha": 72
+   },
+   "appear": 1478,
+   "death": 1529,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "정덕제가 죽은 뒤 나라를 추스르고 가정제를 맞이한 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm36",
+   "name": "강빈(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 62,
+    "war": 82,
+    "int": 42,
+    "pol": 26,
+    "cha": 28
+   },
+   "appear": 1505,
+   "death": 1521,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1521,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "정덕제를 변방으로 이끌고 다닌 무장이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm37",
+   "name": "하언",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 24,
+    "war": 14,
+    "int": 80,
+    "pol": 82,
+    "cha": 48
+   },
+   "appear": 1517,
+   "death": 1548,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1548,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "엄숭의 모함으로 처형된 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm38",
+   "name": "엄숭",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 18,
+    "war": 12,
+    "int": 80,
+    "pol": 66,
+    "cha": 20
+   },
+   "appear": 1505,
+   "death": 1567,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "스무 해 동안 조정을 쥐고 뇌물을 받은 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm39",
+   "name": "구란",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 40,
+    "war": 48,
+    "int": 44,
+    "pol": 30,
+    "cha": 22
+   },
+   "appear": 1525,
+   "death": 1552,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "알탄 칸이 북경에 닥쳤을 때 싸우지 못한 대장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm40",
+   "name": "주환",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 74,
+    "war": 44,
+    "int": 72,
+    "pol": 76,
+    "cha": 54
+   },
+   "appear": 1521,
+   "death": 1550,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1550,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "왜구의 소굴 쌍서를 무너뜨렸으나 탄핵받아 목숨을 끊었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm41",
+   "name": "호종헌",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 80,
+    "war": 44,
+    "int": 88,
+    "pol": 78,
+    "cha": 46
+   },
+   "appear": 1538,
+   "death": 1565,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1565,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "왜구의 우두머리 왕직을 꾀어 잡은 총독이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm42",
+   "name": "유대유",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 88,
+    "war": 86,
+    "int": 78,
+    "pol": 56,
+    "cha": 72
+   },
+   "appear": 1535,
+   "death": 1579,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "척계광과 나란히 왜구를 무찌른 명장이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm43",
+   "name": "척계광",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 96,
+    "war": 84,
+    "int": 88,
+    "pol": 76,
+    "cha": 82
+   },
+   "appear": 1544,
+   "death": 1588,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "기효신서를 쓴 명장으로 등주 사람이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm44",
+   "name": "서계",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 18,
+    "war": 12,
+    "int": 88,
+    "pol": 86,
+    "cha": 70
+   },
+   "appear": 1523,
+   "death": 1583,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "엄숭을 몰아낸 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm45",
+   "name": "고공",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 34,
+    "war": 18,
+    "int": 84,
+    "pol": 88,
+    "cha": 46
+   },
+   "appear": 1541,
+   "death": 1578,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "알탄 칸과의 화의를 이룬 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm46",
+   "name": "담륜",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 84,
+    "war": 64,
+    "int": 80,
+    "pol": 78,
+    "cha": 70
+   },
+   "appear": 1544,
+   "death": 1577,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "왜구를 막고 북쪽 장성에 망루를 세운 병부상서다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm47",
+   "name": "양조",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yeongju",
+   "stats": {
+    "lead": 74,
+    "war": 82,
+    "int": 50,
+    "pol": 44,
+    "cha": 62
+   },
+   "appear": 1540,
+   "death": 1563,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1563,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "몽골과 싸우다 죽은 요동 총병이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm48",
+   "name": "장거정",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 48,
+    "war": 14,
+    "int": 94,
+    "pol": 98,
+    "cha": 60
+   },
+   "appear": 1547,
+   "death": 1582,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "일조편법으로 나라 살림을 바로잡은 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm49",
+   "name": "이성량",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yeongju",
+   "stats": {
+    "lead": 90,
+    "war": 84,
+    "int": 78,
+    "pol": 62,
+    "cha": 60
+   },
+   "appear": 1566,
+   "death": 1615,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "서른 해 요동을 쥐고 여진과 몽골을 누른 총병으로 이여송의 아버지다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm50",
+   "name": "이여백",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jm49",
+   "faction": "ming",
+   "home": "sinseong",
+   "stats": {
+    "lead": 58,
+    "war": 60,
+    "int": 46,
+    "pol": 40,
+    "cha": 46
+   },
+   "appear": 1575,
+   "death": 1620,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "형을 따라 조선에 왔고 사르후에서 싸우지 않고 물러났다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm51",
+   "name": "이여매",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jm49",
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 70,
+    "war": 80,
+    "int": 52,
+    "pol": 40,
+    "cha": 52
+   },
+   "appear": 1580,
+   "death": 1612,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "울산성 싸움에서 앞장선 이여송의 아우다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm52",
+   "name": "조승훈",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 60,
+    "war": 72,
+    "int": 40,
+    "pol": 38,
+    "cha": 48
+   },
+   "appear": 1570,
+   "death": 1600,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "1592년 평양을 서둘러 치다 크게 졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm53",
+   "name": "양원",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 54,
+    "war": 60,
+    "int": 42,
+    "pol": 36,
+    "cha": 40
+   },
+   "appear": 1575,
+   "death": 1598,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1598,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "1597년 남원성을 잃고 처형되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm54",
+   "name": "송응창",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 66,
+    "war": 30,
+    "int": 74,
+    "pol": 76,
+    "cha": 54
+   },
+   "appear": 1565,
+   "death": 1606,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "1592년 조선에 온 명군을 맡은 경략이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm55",
+   "name": "심유경",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 16,
+    "war": 14,
+    "int": 80,
+    "pol": 40,
+    "cha": 48
+   },
+   "appear": 1570,
+   "death": 1599,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1599,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "일본과의 강화를 꾸미며 양쪽을 속이다 처형되었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm56",
+   "name": "석성",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 40,
+    "war": 20,
+    "int": 68,
+    "pol": 72,
+    "cha": 62
+   },
+   "appear": 1559,
+   "death": 1599,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1599,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "조선을 돕자고 앞장선 병부상서로 강화가 깨지자 옥에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm57",
+   "name": "양호",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 60,
+    "war": 36,
+    "int": 62,
+    "pol": 62,
+    "cha": 58
+   },
+   "appear": 1580,
+   "death": 1629,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1629,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "울산성을 쳤고 사르후 패전의 책임으로 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm58",
+   "name": "마귀",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 80,
+    "war": 82,
+    "int": 60,
+    "pol": 48,
+    "cha": 60
+   },
+   "appear": 1565,
+   "death": 1618,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "정유재란 때 명군을 이끈 제독이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm59",
+   "name": "형개",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 72,
+    "war": 34,
+    "int": 80,
+    "pol": 80,
+    "cha": 62
+   },
+   "appear": 1571,
+   "death": 1612,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "정유재란 때 조선에 온 명군을 총괄한 산동 사람이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm60",
+   "name": "유정(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sinseong",
+   "stats": {
+    "lead": 80,
+    "war": 94,
+    "int": 50,
+    "pol": 40,
+    "cha": 56
+   },
+   "appear": 1578,
+   "death": 1619,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1619,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "큰 칼을 쓴 맹장으로 순천왜성을 쳤고 1619년 후금과 싸우다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm61",
+   "name": "동일원",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yeongju",
+   "stats": {
+    "lead": 66,
+    "war": 72,
+    "int": 46,
+    "pol": 40,
+    "cha": 50
+   },
+   "appear": 1565,
+   "death": 1605,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "사천왜성에서 시마즈군에게 크게 졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm62",
+   "name": "등자룡",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 78,
+    "war": 84,
+    "int": 60,
+    "pol": 46,
+    "cha": 70
+   },
+   "appear": 1558,
+   "death": 1598,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1598,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "일흔의 몸으로 노량에서 이순신을 도우려다 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm63",
+   "name": "오유충",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 72,
+    "war": 78,
+    "int": 54,
+    "pol": 46,
+    "cha": 60
+   },
+   "appear": 1560,
+   "death": 1605,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "평양성에서 총에 맞고도 싸운 남쪽 군사의 장수다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm64",
+   "name": "웅정필",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 86,
+    "war": 64,
+    "int": 82,
+    "pol": 76,
+    "cha": 40
+   },
+   "appear": 1598,
+   "death": 1625,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1625,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "굳게 지켜 요동을 살리려 했으나 억울하게 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm65",
+   "name": "두송",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sinseong",
+   "stats": {
+    "lead": 62,
+    "war": 90,
+    "int": 34,
+    "pol": 28,
+    "cha": 46
+   },
+   "appear": 1590,
+   "death": 1619,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1619,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "사르후에서 앞서 나가다 전멸한 용장이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm66",
+   "name": "마림",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "buyeo",
+   "stats": {
+    "lead": 54,
+    "war": 58,
+    "int": 58,
+    "pol": 44,
+    "cha": 46
+   },
+   "appear": 1590,
+   "death": 1619,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1619,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "사르후에서 진 뒤 개원을 지키다 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm67",
+   "name": "원응태",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yodong",
+   "stats": {
+    "lead": 48,
+    "war": 26,
+    "int": 62,
+    "pol": 78,
+    "cha": 66
+   },
+   "appear": 1595,
+   "death": 1621,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1621,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "1621년 요양이 떨어지자 스스로 목숨을 끊었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm68",
+   "name": "왕화정",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yeongju",
+   "stats": {
+    "lead": 34,
+    "war": 26,
+    "int": 46,
+    "pol": 46,
+    "cha": 44
+   },
+   "appear": 1613,
+   "death": 1632,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1632,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "1622년 광녕을 버리고 달아났다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm69",
+   "name": "위충현",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 24,
+    "war": 24,
+    "int": 74,
+    "pol": 46,
+    "cha": 8
+   },
+   "appear": 1600,
+   "death": 1627,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1627,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "천계제 때 나라를 쥐고 흔든 환관이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm70",
+   "name": "손승종",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 86,
+    "war": 40,
+    "int": 86,
+    "pol": 84,
+    "cha": 82
+   },
+   "appear": 1604,
+   "death": 1638,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1638,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "영원에서 금주까지 방어선을 세운 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm71",
+   "name": "모문룡",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "ogol",
+   "stats": {
+    "lead": 62,
+    "war": 66,
+    "int": 66,
+    "pol": 38,
+    "cha": 40
+   },
+   "appear": 1605,
+   "death": 1629,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1629,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "가도에 진을 치고 후금의 뒤를 노렸으나 원숭환에게 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm72",
+   "name": "서광계",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 44,
+    "war": 18,
+    "int": 96,
+    "pol": 86,
+    "cha": 72
+   },
+   "appear": 1597,
+   "death": 1633,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "기하원본을 옮기고 서양 대포를 들이자고 한 학자다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm73",
+   "name": "조대수(명)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "yeongju",
+   "stats": {
+    "lead": 82,
+    "war": 78,
+    "int": 66,
+    "pol": 52,
+    "cha": 64
+   },
+   "appear": 1605,
+   "death": 1656,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "청사고"
+   ],
+   "bio": "대릉하와 금주를 오래 지키다 청에 항복했다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm74",
+   "name": "만계",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 76,
+    "war": 90,
+    "int": 44,
+    "pol": 36,
+    "cha": 58
+   },
+   "appear": 1605,
+   "death": 1629,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1629,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "영원을 지키고 북경 성 밖에서 싸우다 죽은 몽골 출신 장수다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm75",
+   "name": "조솔교",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 76,
+    "war": 78,
+    "int": 60,
+    "pol": 54,
+    "cha": 64
+   },
+   "appear": 1600,
+   "death": 1629,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1629,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "금주를 지켰고 준화를 구하러 가다 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm76",
+   "name": "홍승주",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "sanhai",
+   "stats": {
+    "lead": 84,
+    "war": 40,
+    "int": 88,
+    "pol": 86,
+    "cha": 58
+   },
+   "appear": 1616,
+   "death": 1665,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "청사고"
+   ],
+   "bio": "송산에서 사로잡혀 청의 중원 경영을 도왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm77",
+   "name": "노상승",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 84,
+    "war": 86,
+    "int": 70,
+    "pol": 72,
+    "cha": 80
+   },
+   "appear": 1622,
+   "death": 1639,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1639,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "문관이면서 칼을 잘 쓴 장수로 거록에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm78",
+   "name": "손전정",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "youju",
+   "stats": {
+    "lead": 84,
+    "war": 66,
+    "int": 74,
+    "pol": 74,
+    "cha": 60
+   },
+   "appear": 1619,
+   "death": 1643,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1643,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "이자성과 싸우다 동관에서 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm79",
+   "name": "공유덕",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 74,
+    "war": 78,
+    "int": 54,
+    "pol": 48,
+    "cha": 50
+   },
+   "appear": 1618,
+   "death": 1652,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1652,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "청사고"
+   ],
+   "bio": "등주에서 난을 일으키고 대포를 가지고 후금에 넘어갔다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm80",
+   "name": "경중명",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 66,
+    "war": 68,
+    "int": 50,
+    "pol": 46,
+    "cha": 44
+   },
+   "appear": 1625,
+   "death": 1649,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1649,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "공유덕과 함께 후금에 넘어가 왕이 되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm81",
+   "name": "상가희",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 74,
+    "war": 72,
+    "int": 62,
+    "pol": 66,
+    "cha": 60
+   },
+   "appear": 1624,
+   "death": 1676,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "가도 앞바다의 섬에서 후금으로 넘어가 광동을 다스렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm82",
+   "name": "심세괴",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "ogol",
+   "stats": {
+    "lead": 50,
+    "war": 52,
+    "int": 48,
+    "pol": 46,
+    "cha": 40
+   },
+   "appear": 1620,
+   "death": 1637,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1637,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "1637년 가도가 떨어질 때 죽은 명의 마지막 동강 총병이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jm83",
+   "name": "손원화",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "deungju",
+   "stats": {
+    "lead": 54,
+    "war": 24,
+    "int": 86,
+    "pol": 74,
+    "cha": 62
+   },
+   "appear": 1612,
+   "death": 1632,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1632,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "등주에서 서양식 포병을 기르다 공유덕의 난으로 처형되었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jm84",
+   "name": "사가법",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "ming",
+   "home": "milju",
+   "stats": {
+    "lead": 74,
+    "war": 50,
+    "int": 78,
+    "pol": 82,
+    "cha": 90
+   },
+   "appear": 1628,
+   "death": 1645,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1645,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "양주를 지키다 죽은 남명의 충신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq1",
+   "name": "어허출",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 66,
+    "war": 66,
+    "int": 58,
+    "pol": 54,
+    "cha": 64
+   },
+   "appear": 1380,
+   "death": 1411,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "영락제에게 건주위를 받은 여진 추장으로 이만주의 할아버지다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq2",
+   "name": "석가노",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jq1",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 62,
+    "war": 66,
+    "int": 50,
+    "pol": 48,
+    "cha": 56
+   },
+   "appear": 1395,
+   "death": 1422,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "명에서 이현충이라는 이름을 받은 건주위의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq3",
+   "name": "양목답올",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "buyeo",
+   "stats": {
+    "lead": 64,
+    "war": 74,
+    "int": 48,
+    "pol": 32,
+    "cha": 40
+   },
+   "appear": 1405,
+   "death": 1440,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "명에서 달아나 1433년 동맹가첩목아를 죽게 한 여진 추장이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq4",
+   "name": "범찰",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 60,
+    "war": 60,
+    "int": 60,
+    "pol": 54,
+    "cha": 50
+   },
+   "appear": 1410,
+   "death": 1451,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "동맹가첩목아의 아우로 회령을 떠나 이만주에게 갔다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq5",
+   "name": "동산",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju03",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 66,
+    "war": 68,
+    "int": 64,
+    "pol": 50,
+    "cha": 58
+   },
+   "appear": 1437,
+   "death": 1467,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1467,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "건주좌위를 이끌다 1467년 명에 잡혀 죽은 누르하치의 조상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq6",
+   "name": "이고납합",
+   "gender": "m",
+   "clan": null,
+   "father": "ju02",
+   "faction": "jurchen",
+   "home": "gungnae",
+   "stats": {
+    "lead": 62,
+    "war": 70,
+    "int": 50,
+    "pol": 42,
+    "cha": 50
+   },
+   "appear": 1440,
+   "death": 1467,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1467,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "이만주의 아들로 1467년 조선군과 싸우다 아버지와 함께 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq7",
+   "name": "낭발아한",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 64,
+    "war": 70,
+    "int": 56,
+    "pol": 44,
+    "cha": 56
+   },
+   "appear": 1425,
+   "death": 1459,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1459,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "두만강 가 올량합의 우두머리로 세조가 처형해 변경이 시끄러워졌다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq8",
+   "name": "동소로가무",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 54,
+    "war": 58,
+    "int": 50,
+    "pol": 52,
+    "cha": 56
+   },
+   "appear": 1430,
+   "death": 1465,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "회령에 남아 조선의 벼슬을 받은 알타리의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq9",
+   "name": "조삼파",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 62,
+    "war": 68,
+    "int": 50,
+    "pol": 40,
+    "cha": 48
+   },
+   "appear": 1455,
+   "death": 1490,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "성종 때 평안도를 거듭 넘본 건주 여진의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq10",
+   "name": "이달한",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 62,
+    "war": 62,
+    "int": 56,
+    "pol": 54,
+    "cha": 58
+   },
+   "appear": 1465,
+   "death": 1505,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "이만주의 손자로 건주위를 다시 일으켰다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq11",
+   "name": "토로",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "gc_jq5",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 60,
+    "war": 62,
+    "int": 54,
+    "pol": 52,
+    "cha": 56
+   },
+   "appear": 1467,
+   "death": 1506,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "명사"
+   ],
+   "bio": "동산의 아들로 건주좌위를 이었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq12",
+   "name": "니탕개",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 68,
+    "war": 74,
+    "int": 54,
+    "pol": 42,
+    "cha": 60
+   },
+   "appear": 1560,
+   "death": 1590,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "1583년 큰 무리를 모아 함경도 6진을 쳤다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq13",
+   "name": "율보리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 62,
+    "war": 72,
+    "int": 48,
+    "pol": 36,
+    "cha": 48
+   },
+   "appear": 1560,
+   "death": 1590,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "니탕개와 함께 종성을 에워싼 번호의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq14",
+   "name": "우을기내",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "chaek",
+   "stats": {
+    "lead": 60,
+    "war": 72,
+    "int": 44,
+    "pol": 34,
+    "cha": 48
+   },
+   "appear": 1560,
+   "death": 1583,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1583,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "이순신의 꾀에 걸려 1583년 건원보에서 잡혀 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq15",
+   "name": "왕고(여진)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 74,
+    "war": 76,
+    "int": 66,
+    "pol": 44,
+    "cha": 54
+   },
+   "appear": 1550,
+   "death": 1575,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1575,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "요동을 거듭 노략질하다 이성량에게 무너진 건주우위의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq16",
+   "name": "왕태",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "dongmo",
+   "stats": {
+    "lead": 78,
+    "war": 72,
+    "int": 72,
+    "pol": 66,
+    "cha": 70
+   },
+   "appear": 1548,
+   "death": 1582,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "청사고"
+   ],
+   "bio": "명과 손잡고 해서 여진을 묶은 하다의 만한이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq17",
+   "name": "아타이",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jq15",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 62,
+    "war": 70,
+    "int": 48,
+    "pol": 38,
+    "cha": 46
+   },
+   "appear": 1570,
+   "death": 1583,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1583,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "청사고"
+   ],
+   "bio": "왕고의 아들로 1583년 고륵채에서 이성량에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq18",
+   "name": "기오창가",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 60,
+    "war": 58,
+    "int": 64,
+    "pol": 60,
+    "cha": 60
+   },
+   "appear": 1545,
+   "death": 1583,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1583,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "고륵채에서 명군에게 잘못 죽은 누르하치의 할아버지다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq19",
+   "name": "타쿠시",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "gc_jq18",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 60,
+    "war": 62,
+    "int": 56,
+    "pol": 52,
+    "cha": 56
+   },
+   "appear": 1560,
+   "death": 1583,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1583,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "아버지와 함께 고륵채에서 죽은 누르하치의 아버지다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq20",
+   "name": "니칸 와일란",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 44,
+    "war": 46,
+    "int": 62,
+    "pol": 44,
+    "cha": 20
+   },
+   "appear": 1570,
+   "death": 1586,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1586,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "누르하치가 할아버지와 아버지의 원수로 쫓아 죽인 추장이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq21",
+   "name": "나림불루",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "buyeo",
+   "stats": {
+    "lead": 72,
+    "war": 76,
+    "int": 54,
+    "pol": 44,
+    "cha": 48
+   },
+   "appear": 1584,
+   "death": 1609,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "아홉 부족을 모아 누르하치를 치다 구러산에서 진 예허의 패륵이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq22",
+   "name": "긴타이시",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "buyeo",
+   "stats": {
+    "lead": 66,
+    "war": 72,
+    "int": 50,
+    "pol": 48,
+    "cha": 56
+   },
+   "appear": 1590,
+   "death": 1619,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1619,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "누르하치에게 끝까지 맞서다 죽은 예허의 마지막 패륵이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq23",
+   "name": "부잔타이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sokmal",
+   "stats": {
+    "lead": 70,
+    "war": 76,
+    "int": 58,
+    "pol": 48,
+    "cha": 46
+   },
+   "appear": 1590,
+   "death": 1618,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "청사고"
+   ],
+   "bio": "두만강 가까지 세력을 뻗어 조선을 괴롭힌 울라의 패륵이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq24",
+   "name": "슈르가치",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "gc_jq19",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 64,
+    "pol": 56,
+    "cha": 62
+   },
+   "appear": 1583,
+   "death": 1611,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "청사고"
+   ],
+   "bio": "형 누르하치와 나란히 군사를 이끌다 갈라서 갇혀 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq25",
+   "name": "추잉",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju05",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 80,
+    "war": 86,
+    "int": 52,
+    "pol": 40,
+    "cha": 32
+   },
+   "appear": 1598,
+   "death": 1615,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1615,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "싸움에 뛰어났으나 형제들을 억눌러 아버지 손에 죽은 맏아들이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq26",
+   "name": "에이두",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 84,
+    "war": 92,
+    "int": 56,
+    "pol": 50,
+    "cha": 68
+   },
+   "appear": 1580,
+   "death": 1621,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "누르하치를 처음부터 따른 다섯 대신의 으뜸 맹장이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq27",
+   "name": "피옹돈",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 86,
+    "war": 90,
+    "int": 66,
+    "pol": 64,
+    "cha": 74
+   },
+   "appear": 1588,
+   "death": 1620,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "활을 잘 쏘고 곧은 말을 한 다섯 대신의 하나다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq28",
+   "name": "호호리",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 64,
+    "pol": 66,
+    "cha": 72
+   },
+   "appear": 1588,
+   "death": 1624,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "동고 부족을 이끌고 누르하치에게 온 다섯 대신의 하나다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq29",
+   "name": "후르한",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 80,
+    "war": 84,
+    "int": 56,
+    "pol": 50,
+    "cha": 62
+   },
+   "appear": 1590,
+   "death": 1623,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "누르하치의 양자로 동해 여진을 누빈 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq30",
+   "name": "다이샨",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju05",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 86,
+    "war": 86,
+    "int": 66,
+    "pol": 68,
+    "cha": 70
+   },
+   "appear": 1600,
+   "death": 1648,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "홍타이지와 순치제를 세우는 데 힘을 보탠 대패륵이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq31",
+   "name": "아민",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "gc_jq24",
+   "faction": "jurchen",
+   "home": "gungnae",
+   "stats": {
+    "lead": 80,
+    "war": 84,
+    "int": 54,
+    "pol": 42,
+    "cha": 34
+   },
+   "appear": 1605,
+   "death": 1640,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고",
+    "조선왕조실록"
+   ],
+   "bio": "정묘호란 때 조선에 들어온 후금군의 대장이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq32",
+   "name": "망굴타이",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju05",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 76,
+    "war": 86,
+    "int": 42,
+    "pol": 36,
+    "cha": 30
+   },
+   "appear": 1606,
+   "death": 1633,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "성미가 거칠어 홍타이지 앞에서 칼을 잡았다가 밀려난 패륵이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq33",
+   "name": "지르갈랑",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "gc_jq24",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 84,
+    "war": 76,
+    "int": 72,
+    "pol": 72,
+    "cha": 72
+   },
+   "appear": 1617,
+   "death": 1655,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "도르곤과 함께 어린 순치제를 도운 섭정왕이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq34",
+   "name": "도도(청)",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju05",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 86,
+    "war": 86,
+    "int": 62,
+    "pol": 54,
+    "cha": 54
+   },
+   "appear": 1630,
+   "death": 1649,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고",
+    "조선왕조실록"
+   ],
+   "bio": "병자호란 때 남한산성을 에워쌌고 뒤에 강남을 쳤다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq35",
+   "name": "아지거",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju05",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 80,
+    "war": 88,
+    "int": 44,
+    "pol": 36,
+    "cha": 34
+   },
+   "appear": 1622,
+   "death": 1651,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1651,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "이자성을 쫓아 무너뜨린 도르곤의 형이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq36",
+   "name": "호오거",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju06",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 82,
+    "war": 84,
+    "int": 50,
+    "pol": 48,
+    "cha": 52
+   },
+   "appear": 1627,
+   "death": 1648,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1648,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "장헌충을 무찔렀으나 도르곤에게 밀려 옥에서 죽은 홍타이지의 맏아들이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq37",
+   "name": "요토",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "gc_jq30",
+   "faction": "jurchen",
+   "home": "hetuala",
+   "stats": {
+    "lead": 80,
+    "war": 80,
+    "int": 64,
+    "pol": 60,
+    "cha": 64
+   },
+   "appear": 1619,
+   "death": 1639,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고",
+    "조선왕조실록"
+   ],
+   "bio": "다이샨의 아들로 정묘년과 병자년에 모두 조선에 왔다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq38",
+   "name": "마부대",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "gungnae",
+   "stats": {
+    "lead": 74,
+    "war": 78,
+    "int": 66,
+    "pol": 52,
+    "cha": 44
+   },
+   "appear": 1620,
+   "death": 1640,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "청사고"
+   ],
+   "bio": "용골대와 함께 조선을 드나든 장수로 병자호란의 선봉이었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq39",
+   "name": "이영방",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 60,
+    "war": 60,
+    "int": 64,
+    "pol": 58,
+    "cha": 38
+   },
+   "appear": 1600,
+   "death": 1634,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "1618년 무순을 들어 누르하치에게 항복한 명의 장수다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq40",
+   "name": "범문정",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 46,
+    "war": 24,
+    "int": 92,
+    "pol": 92,
+    "cha": 72
+   },
+   "appear": 1618,
+   "death": 1666,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "누르하치부터 강희제까지 섬긴 청의 으뜸 참모다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq41",
+   "name": "정명수(청)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "gungnae",
+   "stats": {
+    "lead": 20,
+    "war": 24,
+    "int": 66,
+    "pol": 34,
+    "cha": 8
+   },
+   "appear": 1625,
+   "death": 1653,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1653,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "청의 역관이 되어 조선을 괴롭힌 평안도 출신이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq42",
+   "name": "영완아",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "yodong",
+   "stats": {
+    "lead": 24,
+    "war": 20,
+    "int": 82,
+    "pol": 80,
+    "cha": 46
+   },
+   "appear": 1621,
+   "death": 1665,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "요양 출신으로 청의 제도를 짠 문신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq43",
+   "name": "오보이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 84,
+    "war": 92,
+    "int": 50,
+    "pol": 48,
+    "cha": 24
+   },
+   "appear": 1632,
+   "death": 1669,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "어린 강희제를 누르고 권세를 부리다 잡혀 갇혔다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq44",
+   "name": "소닌",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 54,
+    "war": 60,
+    "int": 80,
+    "pol": 82,
+    "cha": 70
+   },
+   "appear": 1625,
+   "death": 1667,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "네 보정대신의 우두머리다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq45",
+   "name": "수크사하",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 60,
+    "war": 66,
+    "int": 60,
+    "pol": 60,
+    "cha": 46
+   },
+   "appear": 1640,
+   "death": 1667,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1667,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "오보이와 다투다 처형된 보정대신이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq46",
+   "name": "샤르후다",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sanggyeong",
+   "stats": {
+    "lead": 78,
+    "war": 80,
+    "int": 58,
+    "pol": 58,
+    "cha": 60
+   },
+   "appear": 1630,
+   "death": 1659,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고",
+    "조선왕조실록"
+   ],
+   "bio": "영고탑에서 조선군과 함께 러시아를 막은 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq47",
+   "name": "바하이",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jq46",
+   "faction": "jurchen",
+   "home": "sanggyeong",
+   "stats": {
+    "lead": 76,
+    "war": 70,
+    "int": 70,
+    "pol": 74,
+    "cha": 72
+   },
+   "appear": 1652,
+   "death": 1696,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "아버지를 이어 흑룡강의 러시아 세력을 막은 영고탑 장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq48",
+   "name": "송고투",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jq44",
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 48,
+    "war": 40,
+    "int": 82,
+    "pol": 78,
+    "cha": 40
+   },
+   "appear": 1660,
+   "death": 1703,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1703,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "러시아와 네르친스크조약을 맺은 대신으로 황태자 일에 얽혀 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq49",
+   "name": "명주",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 34,
+    "war": 28,
+    "int": 84,
+    "pol": 82,
+    "cha": 52
+   },
+   "appear": 1655,
+   "death": 1708,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "삼번을 없애자고 하며 송고투와 권세를 다툰 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq50",
+   "name": "도해",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 82,
+    "war": 60,
+    "int": 78,
+    "pol": 70,
+    "cha": 66
+   },
+   "appear": 1645,
+   "death": 1682,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "삼번의 난 때 서북을 가라앉힌 장수다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq51",
+   "name": "시랑",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "deungju",
+   "stats": {
+    "lead": 88,
+    "war": 78,
+    "int": 78,
+    "pol": 60,
+    "cha": 56
+   },
+   "appear": 1645,
+   "death": 1696,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "1683년 대만을 친 수군 제독이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq52",
+   "name": "조양동",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 82,
+    "war": 80,
+    "int": 62,
+    "pol": 54,
+    "cha": 56
+   },
+   "appear": 1645,
+   "death": 1697,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "삼번의 난에서 사천과 운남을 되찾은 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq53",
+   "name": "사브수",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sanggyeong",
+   "stats": {
+    "lead": 80,
+    "war": 74,
+    "int": 66,
+    "pol": 72,
+    "cha": 72
+   },
+   "appear": 1655,
+   "death": 1701,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "알바진에서 러시아를 몰아낸 첫 흑룡강 장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq54",
+   "name": "목극등",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sokmal",
+   "stats": {
+    "lead": 56,
+    "war": 56,
+    "int": 66,
+    "pol": 66,
+    "cha": 56
+   },
+   "appear": 1690,
+   "death": 1735,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록",
+    "청사고"
+   ],
+   "bio": "1712년 백두산에 올라 정계비를 세운 울라 총관이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq55",
+   "name": "이광지",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 20,
+    "war": 14,
+    "int": 86,
+    "pol": 82,
+    "cha": 58
+   },
+   "appear": 1670,
+   "death": 1718,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "강희제가 아낀 주자학자 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq56",
+   "name": "장정옥",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 20,
+    "war": 14,
+    "int": 86,
+    "pol": 92,
+    "cha": 66
+   },
+   "appear": 1700,
+   "death": 1755,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "명사를 엮은 우두머리로 세 황제를 섬겼다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq57",
+   "name": "연갱요",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 88,
+    "war": 74,
+    "int": 74,
+    "pol": 62,
+    "cha": 26
+   },
+   "appear": 1700,
+   "death": 1726,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1726,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "청해를 평정했으나 거만하다 하여 죽음을 받은 대장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq58",
+   "name": "악종기",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 82,
+    "int": 70,
+    "pol": 62,
+    "cha": 72
+   },
+   "appear": 1710,
+   "death": 1754,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "청해와 금천에서 공을 세운 한인 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq59",
+   "name": "롱코도",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 58,
+    "war": 54,
+    "int": 68,
+    "pol": 62,
+    "cha": 36
+   },
+   "appear": 1690,
+   "death": 1728,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "옹정제의 즉위를 도왔다가 갇혀 죽었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq60",
+   "name": "윤상(청)",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju10",
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 56,
+    "war": 56,
+    "int": 78,
+    "pol": 88,
+    "cha": 80
+   },
+   "appear": 1705,
+   "death": 1730,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "옹정제가 가장 믿은 아우로 나라 살림을 맡았다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq62",
+   "name": "오르타이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 60,
+    "war": 44,
+    "int": 82,
+    "pol": 88,
+    "cha": 62
+   },
+   "appear": 1699,
+   "death": 1745,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "서남쪽 부족들을 고을로 바꾼 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq63",
+   "name": "부항",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 74,
+    "war": 62,
+    "int": 74,
+    "pol": 80,
+    "cha": 76
+   },
+   "appear": 1740,
+   "death": 1770,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "금천을 가라앉히고 준가르 원정을 도운 건륭제의 처남이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq64",
+   "name": "조혜(청)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 86,
+    "war": 80,
+    "int": 66,
+    "pol": 60,
+    "cha": 66
+   },
+   "appear": 1735,
+   "death": 1764,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "준가르와 회부를 평정한 장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq65",
+   "name": "아계",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 90,
+    "war": 70,
+    "int": 82,
+    "pol": 84,
+    "cha": 78
+   },
+   "appear": 1738,
+   "death": 1797,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "이리와 금천에서 공을 세운 건륭제의 으뜸 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq66",
+   "name": "복강안",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jq63",
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 84,
+    "war": 76,
+    "int": 66,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 1772,
+   "death": 1796,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "대만과 네팔까지 싸우러 간 장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq67",
+   "name": "하이란차",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "heuksu",
+   "stats": {
+    "lead": 80,
+    "war": 94,
+    "int": 48,
+    "pol": 40,
+    "cha": 62
+   },
+   "appear": 1755,
+   "death": 1793,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "흑룡강의 솔론족 출신으로 건륭 때 가장 날랜 장수다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq68",
+   "name": "화신",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 28,
+    "war": 24,
+    "int": 82,
+    "pol": 66,
+    "cha": 24
+   },
+   "appear": 1772,
+   "death": 1799,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1799,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "나라 살림에 맞먹는 재물을 모으다 처형된 총신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq69",
+   "name": "유용(청)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "milju",
+   "stats": {
+    "lead": 22,
+    "war": 14,
+    "int": 82,
+    "pol": 84,
+    "cha": 78
+   },
+   "appear": 1751,
+   "death": 1805,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "글씨와 청렴함으로 이름난 산동 출신 재상이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq70",
+   "name": "기윤",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 14,
+    "war": 12,
+    "int": 94,
+    "pol": 72,
+    "cha": 74
+   },
+   "appear": 1754,
+   "death": 1805,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "사고전서를 엮은 우두머리로 조선 사신들과도 사귀었다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq71",
+   "name": "러바오",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 72,
+    "war": 58,
+    "int": 62,
+    "pol": 66,
+    "cha": 58
+   },
+   "appear": 1765,
+   "death": 1819,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "백련교의 난을 누르는 데 앞선 총독이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq72",
+   "name": "어러덩바오",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sokmal",
+   "stats": {
+    "lead": 84,
+    "war": 82,
+    "int": 58,
+    "pol": 50,
+    "cha": 66
+   },
+   "appear": 1768,
+   "death": 1805,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "백련교의 난을 끝낸 길림 출신 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq73",
+   "name": "양우춘",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 82,
+    "war": 86,
+    "int": 58,
+    "pol": 56,
+    "cha": 72
+   },
+   "appear": 1780,
+   "death": 1837,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "수백 번 싸우고도 다치지 않았다는 장수다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq74",
+   "name": "송균(청)",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 54,
+    "war": 36,
+    "int": 78,
+    "pol": 84,
+    "cha": 78
+   },
+   "appear": 1775,
+   "death": 1835,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "변방을 두루 맡고 영국 사신을 안내한 몽골 출신 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq75",
+   "name": "옹방강",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 10,
+    "war": 10,
+    "int": 90,
+    "pol": 58,
+    "cha": 70
+   },
+   "appear": 1752,
+   "death": 1818,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "젊은 김정희를 제자로 맞은 금석학자다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq76",
+   "name": "완원",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 46,
+    "war": 24,
+    "int": 92,
+    "pol": 86,
+    "cha": 78
+   },
+   "appear": 1789,
+   "death": 1849,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "고증학을 이끌며 김정희와 사제의 인연을 맺은 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq77",
+   "name": "장령",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 78,
+    "war": 62,
+    "int": 68,
+    "pol": 68,
+    "cha": 62
+   },
+   "appear": 1778,
+   "death": 1838,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "신강에서 자한기르를 사로잡은 장군이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq78",
+   "name": "임칙서",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 72,
+    "war": 34,
+    "int": 88,
+    "pol": 92,
+    "cha": 88
+   },
+   "appear": 1811,
+   "death": 1850,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "호문에서 아편을 없앤 흠차대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq79",
+   "name": "기선",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 40,
+    "war": 24,
+    "int": 68,
+    "pol": 68,
+    "cha": 40
+   },
+   "appear": 1808,
+   "death": 1854,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "영국과 화의를 꾀하다 벌을 받은 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq80",
+   "name": "기영",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 38,
+    "war": 24,
+    "int": 70,
+    "pol": 66,
+    "cha": 44
+   },
+   "appear": 1806,
+   "death": 1858,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1858,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "난징조약을 맺은 황족 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq81",
+   "name": "관천배",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "deungju",
+   "stats": {
+    "lead": 74,
+    "war": 78,
+    "int": 56,
+    "pol": 52,
+    "cha": 76
+   },
+   "appear": 1803,
+   "death": 1841,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1841,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "호문의 포대를 지키다 죽은 수군 제독이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq82",
+   "name": "위원",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 40,
+    "war": 20,
+    "int": 90,
+    "pol": 66,
+    "cha": 58
+   },
+   "appear": 1814,
+   "death": 1857,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "해국도지를 지어 조선에도 바깥세상을 알렸다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq83",
+   "name": "승격림심",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 78,
+    "war": 86,
+    "int": 50,
+    "pol": 46,
+    "cha": 66
+   },
+   "appear": 1830,
+   "death": 1865,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1865,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "대고 포대에서 영국군을 물리친 몽골 왕공이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq84",
+   "name": "증국번",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 84,
+    "war": 30,
+    "int": 92,
+    "pol": 94,
+    "cha": 80
+   },
+   "appear": 1838,
+   "death": 1872,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "상군을 길러 태평천국을 누른 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq85",
+   "name": "좌종당",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 90,
+    "war": 40,
+    "int": 86,
+    "pol": 88,
+    "cha": 66
+   },
+   "appear": 1852,
+   "death": 1885,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "신강을 되찾은 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq86",
+   "name": "숙순",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": null,
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 40,
+    "war": 30,
+    "int": 80,
+    "pol": 82,
+    "cha": 30
+   },
+   "appear": 1836,
+   "death": 1861,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1861,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "서태후와 공친왕에게 밀려 처형된 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq87",
+   "name": "혁흔",
+   "gender": "m",
+   "clan": "aisin_gioro",
+   "father": "ju14",
+   "faction": "jurchen",
+   "home": "youju",
+   "stats": {
+    "lead": 46,
+    "war": 34,
+    "int": 80,
+    "pol": 84,
+    "cha": 62
+   },
+   "appear": 1851,
+   "death": 1898,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "외국과의 일을 맡아 양무를 이끈 공친왕이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq88",
+   "name": "문상",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "sinseong",
+   "stats": {
+    "lead": 50,
+    "war": 28,
+    "int": 80,
+    "pol": 86,
+    "cha": 72
+   },
+   "appear": 1845,
+   "death": 1876,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "혁흔을 도와 총리아문을 이끈 심양 출신 대신이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jg1",
+   "name": "분야시리",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 56,
+    "war": 58,
+    "int": 48,
+    "pol": 46,
+    "cha": 56
+   },
+   "appear": 1400,
+   "death": 1412,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1412,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "아룩타이가 세운 칸으로 영락제에게 지고 오이라트에게 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg2",
+   "name": "아룩타이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 78,
+    "war": 78,
+    "int": 72,
+    "pol": 54,
+    "cha": 58
+   },
+   "appear": 1395,
+   "death": 1434,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1434,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "영락제의 거듭된 원정을 버틴 동몽골의 실력자다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg3",
+   "name": "마흐무드",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 74,
+    "war": 74,
+    "int": 66,
+    "pol": 52,
+    "cha": 60
+   },
+   "appear": 1395,
+   "death": 1416,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "명에서 왕호를 받은 오이라트의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg4",
+   "name": "오이라트 토곤",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jg3",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 82,
+    "war": 78,
+    "int": 76,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 1416,
+   "death": 1439,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "몽골을 하나로 모은 에센의 아버지다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg5",
+   "name": "에센",
+   "gender": "m",
+   "clan": null,
+   "father": "gc_jg4",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 92,
+    "war": 86,
+    "int": 76,
+    "pol": 56,
+    "cha": 58
+   },
+   "appear": 1430,
+   "death": 1454,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1454,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "토목보에서 명의 황제를 사로잡은 오이라트의 태사다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg6",
+   "name": "톡토부카",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 62,
+    "war": 60,
+    "int": 56,
+    "pol": 54,
+    "cha": 58
+   },
+   "appear": 1433,
+   "death": 1452,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1452,
+   "portrait": null,
+   "sources": [
+    "명사",
+    "조선왕조실록"
+   ],
+   "bio": "1442년 조선에 사신을 보낸 칸으로 에센과 다투다 죽었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg7",
+   "name": "볼라이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 70,
+    "war": 74,
+    "int": 58,
+    "pol": 44,
+    "cha": 44
+   },
+   "appear": 1445,
+   "death": 1465,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1465,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "에센이 죽은 뒤 동몽골을 쥐고 명을 거듭 쳤다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg8",
+   "name": "만둘룬",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 58,
+    "war": 58,
+    "int": 50,
+    "pol": 50,
+    "cha": 56
+   },
+   "appear": 1455,
+   "death": 1479,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "만두하이의 첫 남편인 칸이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg9",
+   "name": "만두하이",
+   "gender": "f",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 86,
+    "war": 74,
+    "int": 80,
+    "pol": 76,
+    "cha": 90
+   },
+   "appear": 1465,
+   "death": 1510,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "어린 다얀 칸을 세우고 몸소 싸워 몽골을 다시 묶은 카툰이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg10",
+   "name": "이스마일",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 68,
+    "war": 72,
+    "int": 58,
+    "pol": 42,
+    "cha": 36
+   },
+   "appear": 1465,
+   "death": 1486,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1486,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "권세를 쥐었다가 다얀 칸에게 쫓긴 태사다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg11",
+   "name": "바르스볼로드",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mo02",
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 70,
+    "war": 70,
+    "int": 58,
+    "pol": 54,
+    "cha": 58
+   },
+   "appear": 1505,
+   "death": 1531,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "다얀 칸의 셋째 아들로 알탄 칸의 아버지다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg12",
+   "name": "보디 알락",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 64,
+    "war": 62,
+    "int": 56,
+    "pol": 56,
+    "cha": 60
+   },
+   "appear": 1520,
+   "death": 1547,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "다얀 칸의 손자로 칸이 되어 차하르를 이끌었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg13",
+   "name": "다라이순",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "gc_jg12",
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 64,
+    "war": 64,
+    "int": 54,
+    "pol": 54,
+    "cha": 56
+   },
+   "appear": 1540,
+   "death": 1557,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "차하르를 이끌고 요동 가까이로 옮겨 온 칸이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg14",
+   "name": "투멘 자사크투",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "gc_jg13",
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 76,
+    "war": 72,
+    "int": 66,
+    "pol": 66,
+    "cha": 66
+   },
+   "appear": 1557,
+   "death": 1592,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "여진까지 거느리며 요동을 자주 친 칸이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg15",
+   "name": "센게 두렝",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mo03",
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 70,
+    "war": 78,
+    "int": 48,
+    "pol": 42,
+    "cha": 46
+   },
+   "appear": 1545,
+   "death": 1586,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "알탄 칸의 맏아들로 뒤를 이었다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg16",
+   "name": "삼낭자",
+   "gender": "f",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 64,
+    "war": 58,
+    "int": 80,
+    "pol": 82,
+    "cha": 82
+   },
+   "appear": 1568,
+   "death": 1612,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "세 대의 칸 곁에서 명과의 평화를 지킨 카툰이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg17",
+   "name": "소바하이",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 74,
+    "war": 82,
+    "int": 52,
+    "pol": 38,
+    "cha": 46
+   },
+   "appear": 1555,
+   "death": 1582,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1582,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "요동을 거듭 노략질하다 이성량에게 죽은 할하의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg18",
+   "name": "부얀 세첸",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "gc_jg14",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 62,
+    "war": 58,
+    "int": 64,
+    "pol": 62,
+    "cha": 64
+   },
+   "appear": 1580,
+   "death": 1603,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "명사"
+   ],
+   "bio": "릭단 칸의 할아버지인 칸이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg19",
+   "name": "오바",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 66,
+    "war": 66,
+    "int": 60,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 1605,
+   "death": 1632,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "누르하치와 손잡은 호르친의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg20",
+   "name": "에제이",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "mo04",
+   "faction": "mongol",
+   "home": "songmak",
+   "stats": {
+    "lead": 44,
+    "war": 44,
+    "int": 46,
+    "pol": 46,
+    "cha": 54
+   },
+   "appear": 1632,
+   "death": 1641,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "릭단 칸의 아들로 1635년 옥새를 들고 후금에 항복했다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg21",
+   "name": "투시예투 칸 곰보",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 66,
+    "war": 64,
+    "int": 60,
+    "pol": 60,
+    "cha": 62
+   },
+   "appear": 1620,
+   "death": 1655,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "할하를 이끌며 청의 뜻을 살핀 칸이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg22",
+   "name": "차쿤도르지",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "gc_jg21",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 62,
+    "war": 62,
+    "int": 56,
+    "pol": 56,
+    "cha": 58
+   },
+   "appear": 1655,
+   "death": 1699,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "갈단에게 쫓겨 1691년 청에 몸을 맡긴 할하의 칸이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg23",
+   "name": "자나바자르",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": "gc_jg21",
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 30,
+    "war": 16,
+    "int": 86,
+    "pol": 74,
+    "cha": 90
+   },
+   "appear": 1650,
+   "death": 1723,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "할하의 첫 활불이자 뛰어난 불상 조각가다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jg24",
+   "name": "갈단",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 88,
+    "war": 82,
+    "int": 78,
+    "pol": 62,
+    "cha": 62
+   },
+   "appear": 1671,
+   "death": 1697,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "할하를 덮쳤다가 강희제에게 무너진 준가르의 칸이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jg25",
+   "name": "체링",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 84,
+    "war": 82,
+    "int": 66,
+    "pol": 64,
+    "cha": 72
+   },
+   "appear": 1692,
+   "death": 1750,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "1732년 에르데니주에서 준가르를 무찌른 할하의 친왕이다.",
+   "approx_years": false
+  },
+  {
+   "id": "gc_jq89",
+   "name": "속고내",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 62,
+    "war": 70,
+    "int": 58,
+    "pol": 40,
+    "cha": 48
+   },
+   "appear": 1505,
+   "death": 1535,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "1518년 몰래 잡으려는 계책을 놓고 조선 조정이 갈라진 여진의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jq90",
+   "name": "망합",
+   "gender": "m",
+   "clan": null,
+   "father": null,
+   "faction": "jurchen",
+   "home": "hoeryeong",
+   "stats": {
+    "lead": 58,
+    "war": 64,
+    "int": 48,
+    "pol": 40,
+    "cha": 46
+   },
+   "appear": 1500,
+   "death": 1530,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "조선왕조실록"
+   ],
+   "bio": "중종 때 회령 가까이 살며 변경을 오간 여진의 우두머리다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg26",
+   "name": "칭귄자브",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 66,
+    "war": 66,
+    "int": 54,
+    "pol": 46,
+    "cha": 62
+   },
+   "appear": 1738,
+   "death": 1757,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": 1757,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "1756년 청에 맞서 일어났다가 잡혀 죽은 할하의 왕공이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg27",
+   "name": "상자이도르지",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 50,
+    "war": 48,
+    "int": 60,
+    "pol": 60,
+    "cha": 54
+   },
+   "appear": 1750,
+   "death": 1778,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "쿠룬에서 러시아와의 국경 일을 맡은 할하의 왕공이다.",
+   "approx_years": true
+  },
+  {
+   "id": "gc_jg28",
+   "name": "윤덴도르지",
+   "gender": "m",
+   "clan": "borjigin",
+   "father": null,
+   "faction": "mongol",
+   "home": "mongol",
+   "stats": {
+    "lead": 50,
+    "war": 46,
+    "int": 64,
+    "pol": 70,
+    "cha": 60
+   },
+   "appear": 1780,
+   "death": 1827,
+   "ruler": false,
+   "royal": false,
+   "unnamed": false,
+   "historical_violent_death": null,
+   "portrait": null,
+   "sources": [
+    "청사고"
+   ],
+   "bio": "마흔 해 가까이 쿠룬의 일을 맡은 할하의 왕공이다.",
+   "approx_years": true
   }
  ]
 }
