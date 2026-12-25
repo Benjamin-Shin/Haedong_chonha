@@ -297,6 +297,7 @@
   },
   {
    "id": "ogol",
+   "field": "fort",
    "look": "korea",
    "name": "오골성",
    "owner": "china",
@@ -325,6 +326,7 @@
   },
   {
    "id": "ansi",
+   "field": "fort",
    "look": "korea",
    "name": "안시성",
    "owner": "china",
@@ -339,6 +341,7 @@
   },
   {
    "id": "bisa",
+   "field": "fort",
    "look": "korea",
    "name": "비사성",
    "owner": "china",
@@ -353,6 +356,7 @@
   },
   {
    "id": "sinseong",
+   "field": "fort",
    "look": "korea",
    "name": "신성",
    "owner": "china",
@@ -409,6 +413,7 @@
   },
   {
    "id": "dongmo",
+   "field": "fort",
    "look": "korea",
    "name": "동모산",
    "owner": "balhae",

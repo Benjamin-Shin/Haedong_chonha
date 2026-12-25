@@ -12,6 +12,7 @@
  "cities": [
   {
    "id": "hanseong",
+   "field": "town",
    "look": "korea_modern",
    "name": "한성",
    "owner": "joseon",
@@ -82,6 +83,7 @@
   },
   {
    "id": "geumgwan",
+   "field": "town",
    "look": "korea_port",
    "name": "부산",
    "owner": "joseon",
@@ -432,6 +434,7 @@
   },
   {
    "id": "incheon",
+   "field": "town",
    "look": "korea_port",
    "name": "제물포",
    "owner": "joseon",
@@ -768,6 +771,7 @@
   },
   {
    "id": "harbin",
+   "field": "town",
    "look": "manchuria_modern",
    "name": "하얼빈",
    "owner": "jurchen",
@@ -810,6 +814,7 @@
   },
   {
    "id": "sinseong",
+   "field": "town",
    "look": "manchuria_modern",
    "name": "봉천",
    "owner": "jurchen",
@@ -838,6 +843,7 @@
   },
   {
    "id": "bisa",
+   "field": "fort",
    "look": "manchuria_modern",
    "name": "뤼순",
    "owner": "jurchen",
@@ -866,6 +872,7 @@
   },
   {
    "id": "vladivostok",
+   "field": "town",
    "look": "russia",
    "name": "블라디보스토크",
    "owner": "russia",
@@ -908,6 +915,7 @@
   },
   {
    "id": "youju",
+   "field": "town",
    "look": "china_modern",
    "name": "베이징",
    "owner": "jurchen",
@@ -922,6 +930,7 @@
   },
   {
    "id": "tianjin",
+   "field": "town",
    "look": "china_modern",
    "name": "톈진",
    "owner": "jurchen",
@@ -950,6 +959,7 @@
   },
   {
    "id": "milju",
+   "field": "town",
    "look": "china_modern",
    "name": "칭다오",
    "owner": "jurchen",
@@ -978,6 +988,7 @@
   },
   {
    "id": "shanghai",
+   "field": "town",
    "look": "china_modern",
    "name": "상하이",
    "owner": "jurchen",
@@ -1034,6 +1045,7 @@
   },
   {
    "id": "tsukushi",
+   "field": "town",
    "look": "japan_modern",
    "name": "후쿠오카",
    "owner": "wa",
@@ -1048,6 +1060,7 @@
   },
   {
    "id": "nagasaki",
+   "field": "town",
    "look": "japan_modern",
    "name": "나가사키",
    "owner": "wa",
@@ -1076,6 +1089,7 @@
   },
   {
    "id": "kibi",
+   "field": "town",
    "look": "japan_modern",
    "name": "히로시마",
    "owner": "wa",
@@ -1090,6 +1104,7 @@
   },
   {
    "id": "yamato",
+   "field": "town",
    "look": "japan_modern",
    "name": "오사카",
    "owner": "wa",
@@ -1104,6 +1119,7 @@
   },
   {
    "id": "tokyo",
+   "field": "town",
    "look": "japan_modern",
    "name": "도쿄",
    "owner": "wa",

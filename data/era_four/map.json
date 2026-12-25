@@ -37,6 +37,7 @@
   },
   {
    "id": "ogol",
+   "field": "fort",
    "look": "korea",
    "name": "오골성",
    "owner": "goguryeo",
@@ -63,6 +64,7 @@
   },
   {
    "id": "ansi",
+   "field": "fort",
    "look": "korea",
    "name": "안시성",
    "owner": "goguryeo",
@@ -76,6 +78,7 @@
   },
   {
    "id": "bisa",
+   "field": "fort",
    "look": "korea",
    "name": "비사성",
    "owner": "goguryeo",
@@ -89,6 +92,7 @@
   },
   {
    "id": "sinseong",
+   "field": "fort",
    "look": "korea",
    "name": "신성",
    "owner": "goguryeo",
@@ -167,6 +171,7 @@
   },
   {
    "id": "baegam",
+   "field": "fort",
    "look": "korea",
    "name": "백암성",
    "owner": "goguryeo",
@@ -205,6 +210,7 @@
   },
   {
    "id": "geonan",
+   "field": "fort",
    "look": "korea",
    "name": "건안성",
    "owner": "goguryeo",
@@ -224,6 +230,7 @@
   },
   {
    "id": "nangnang",
+   "field": "fort",
    "look": "korea",
    "name": "낭랑산성",
    "owner": "goguryeo",
@@ -242,6 +249,7 @@
   },
   {
    "id": "bakjak",
+   "field": "fort",
    "look": "korea",
    "name": "박작성",
    "owner": "goguryeo",
@@ -299,6 +307,7 @@
   },
   {
    "id": "natong",
+   "field": "fort",
    "look": "korea",
    "name": "나통산성",
    "owner": "goguryeo",
@@ -317,6 +326,7 @@
   },
   {
    "id": "yongdam",
+   "field": "fort",
    "look": "korea",
    "name": "용담산성",
    "owner": "goguryeo",
@@ -563,6 +573,7 @@
   },
   {
    "id": "gwansan",
+   "field": "fort",
    "look": "korea",
    "name": "관산성",
    "owner": "silla",

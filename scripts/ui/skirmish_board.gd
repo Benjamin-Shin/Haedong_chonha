@@ -154,6 +154,13 @@ func play(events: Array, caption: Callable, sound: Callable) -> void:
 					await _pause(0.12)
 				_wound(e["v"], e["n"], Color("ffe2b0") if e["k"] == "hit" else Color("ffb38a"))
 				await _pause(0.5)
+			"crush":
+				_add("rocks", center(Vector2(e["v"]["pos"])), 0.7, "", INK, center(Vector2(e["u"]["pos"])))
+				sound.call("collapse")
+				await _pause(0.5)
+				_shake = 0.8
+				_wound(e["v"], e["n"], Color("ffd9a0"))
+				await _pause(0.6)
 			"burn", "drown":
 				_add("fire" if e["k"] == "burn" else "water", center(Vector2(e["v"]["pos"])), 0.9)
 				sound.call("fire" if e["k"] == "burn" else "flood")
@@ -221,14 +228,22 @@ func _draw_ground() -> void:
 			var t := sk.terrain_at(p)
 			var r := Rect2(origin + Vector2(p) * cell, Vector2(cell, cell))
 			var base := grass
-			if t == "court" or t == "keep":
-				base = Color("b8a27c")
-			elif t in ["wall", "gate", "rubble"]:
-				base = Color("8d8069")
+			var stone := _wall_look()
+			match t:
+				"court", "keep": base = Color("b8a27c")
+				"wall", "gate", "rubble": base = stone["ground"]
+				"sea": base = Color("3a6a86")
+				"sand": base = Color("d9c795")
+				"ice": base = Color("cfe3ea")
+				"slope": base = grass.lerp(Color("8a7350"), 0.35)
+				"paddy": base = Color("dfe2dc") if winter else (Color("c9a63f") if autumn else Color("6f9a6a"))
+				"street", "house": base = Color("a59a88")
 			g.draw_rect(r, base.lightened(rng.randf_range(-0.05, 0.05)))
 			for i in 5:
 				var q := r.position + Vector2(rng.randf(), rng.randf()) * cell
-				if base == grass:
+				if t in ["sea", "ice", "paddy", "street", "house"]:
+					continue
+				if base == grass or t == "slope":
 					g.draw_line(q, q + Vector2(rng.randf_range(-3, 3), -6), grass.darkened(0.2), 1.5)
 				else:
 					g.draw_circle(q, 1.5, base.darkened(0.15))
@@ -263,17 +278,95 @@ func _draw_ground() -> void:
 						g.draw_circle(q - Vector2(0, cell * 0.22), cell * 0.16, leaf.darkened(0.25))
 						g.draw_circle(q - Vector2(cell * 0.03, cell * 0.25), cell * 0.12, leaf)
 				"hill":
-					_mound(g, o, 0.95, grass.darkened(0.3), grass.darkened(0.12).lerp(Color("9c8a58"), 0.4))
+					if not _pic(g, "scenery/hill_" + ["a", "b"][rng.randi() % 2], o, 1.3):
+						_mound(g, o, 0.95, grass.darkened(0.3), grass.darkened(0.12).lerp(Color("9c8a58"), 0.4))
 				"mountain":
-					_peak(g, o, rng, winter)
+					if not _pic(g, "scenery/" + ("snow_" + ["a", "b"][rng.randi() % 2] if winter else "peak_" + ["a", "b", "c"][rng.randi() % 3]), o, 1.7):
+						_peak(g, o, rng, winter)
 				"wall", "rubble", "gate":
 					_wall(g, p, o)
 				"keep":
-					_hall(g, o)
+					if not _pic(g, "map/castle_" + sk.look(), o, 1.75):
+						_hall(g, o)
+				"village":
+					_pic(g, "map/village", o, 1.05)
+				"paddy":
+					_paddy(g, o, winter)
+				"slope":
+					for i in 3:
+						var y0 := o.y + cell * (0.2 + i * 0.3)
+						g.draw_polyline(PackedVector2Array([Vector2(o.x + cell * 0.1, y0 + 5), Vector2(o.x + cell * 0.45, y0), Vector2(o.x + cell * 0.9, y0 + 7)]), Color(0.2, 0.14, 0.08, 0.28), 2.0, true)
+				"sea", "sand":
+					_shore(g, p, o)
+				"ice":
+					g.draw_polyline(PackedVector2Array([o + Vector2(0.15, 0.2) * cell, o + Vector2(0.45, 0.5) * cell, o + Vector2(0.35, 0.85) * cell]), Color(1, 1, 1, 0.8), 2.0, true)
+					g.draw_line(o + Vector2(0.45, 0.5) * cell, o + Vector2(0.85, 0.4) * cell, Color("9dbecb"), 1.5, true)
+				"house":
+					_house(g, o, rng)
 	for x in Skirmish.W + 1:
 		g.draw_line(origin + Vector2(x * cell, 0), origin + Vector2(x * cell, cell * Skirmish.H), Color(0, 0, 0, 0.13), 1.0)
 	for y in Skirmish.H + 1:
 		g.draw_line(origin + Vector2(0, y * cell), origin + Vector2(cell * Skirmish.W, y * cell), Color(0, 0, 0, 0.13), 1.0)
+
+
+## 지도에 쓰는 그림을 칸의 아랫변에 맞춰 세운다. w = 칸에 견준 폭. 그림이 없으면 false
+func _pic(g: Control, path: String, o: Vector2, w: float) -> bool:
+	var t := Art.tex(path)
+	if t == null:
+		return false
+	var sz := Vector2(w, w * t.get_height() / t.get_width()) * cell
+	g.draw_texture_rect(t, Rect2(o + Vector2(cell * 0.5 - sz.x / 2.0, cell * 1.02 - sz.y), sz), false)
+	return true
+
+
+func _paddy(g: Control, o: Vector2, winter: bool) -> void:
+	var bank := Color("a8a08c") if winter else Color("7a6138")
+	g.draw_rect(Rect2(o + Vector2(2, 2), Vector2(cell - 4, cell - 4)), bank, false, 4.0)
+	g.draw_line(o + Vector2(0, 0.5) * cell, o + Vector2(1, 0.5) * cell, bank, 3.0)
+	for row in 4:
+		for c in 5:
+			var q := o + Vector2(0.16 + c * 0.17, 0.22 + row * 0.2 + (0.05 if row > 1 else 0.0)) * cell
+			g.draw_line(q, q - Vector2(0, cell * (0.04 if winter else 0.09)), bank.lerp(Color("e8d27a"), 0.3), 2.0)
+
+
+func _shore(g: Control, p: Vector2i, o: Vector2) -> void:
+	if sk.terrain_at(p) == "sand":
+		var foam := PackedVector2Array()
+		for i in 7:
+			foam.append(o + Vector2(0.06 + 0.06 * sin(i * 1.7 + p.y), i / 6.0) * cell)
+		g.draw_polyline(foam, Color(1, 1, 1, 0.75), 4.0, true)
+		return
+	for i in 3:
+		var q := o + Vector2(0.25 + 0.4 * (i % 2), 0.2 + i * 0.3) * cell
+		g.draw_arc(q, cell * 0.12, PI * 0.1, PI * 0.9, 8, Color("a9cfdc", 0.5), 2.0, true)
+
+
+## 근대 도시의 집: 벽돌집과 기와집
+func _house(g: Control, o: Vector2, rng: RandomNumberGenerator) -> void:
+	var brick := rng.randf() < 0.5
+	var wall := Color("9a4f3a") if brick else Color("d8ccb2")
+	g.draw_rect(Rect2(o + Vector2(0.1, 0.38) * cell, Vector2(0.8, 0.54) * cell), wall)
+	g.draw_rect(Rect2(o + Vector2(0.1, 0.38) * cell, Vector2(0.8, 0.54) * cell), INK, false, 1.5)
+	for i in 3:
+		g.draw_rect(Rect2(o + Vector2(0.18 + i * 0.25, 0.52) * cell, Vector2(0.13, 0.2) * cell), Color("3a3f45"))
+	var roof := PackedVector2Array([Vector2(0.02, 0.4), Vector2(0.2, 0.12), Vector2(0.8, 0.12), Vector2(0.98, 0.4)])
+	for i in roof.size():
+		roof[i] = o + roof[i] * cell
+	g.draw_colored_polygon(roof, Color("4b5358") if brick else Color("3c4a50"))
+	roof.append(roof[0])
+	g.draw_polyline(roof, INK, 1.5, true)
+
+
+## 성벽의 빛깔: 한국은 돌, 중국은 흙과 벽돌, 일본은 돌 위의 흰 벽, 북방은 나무 울타리
+func _wall_look() -> Dictionary:
+	var l := sk.look()
+	if l.begins_with("china") or l.begins_with("manchuria"):
+		return {"ground": Color("8a7350"), "face": Color("b0946a"), "line": Color("7d6542"), "top": Color("c9ae82")}
+	if l.begins_with("japan"):
+		return {"ground": Color("6d6a64"), "face": Color("e6e1d4"), "line": Color("a9a294"), "top": Color("4a545c")}
+	if l in ["steppe", "jurchen"]:
+		return {"ground": Color("7d6a48"), "face": Color("7a5632"), "line": Color("4c331b"), "top": Color("946b40")}
+	return {"ground": Color("8d8069"), "face": Color("a3967d"), "line": Color("6f6450"), "top": Color("c2b596")}
 
 
 ## 언덕: 볕 드는 쪽과 그늘진 쪽이 있는 낮은 둔덕 둘
@@ -310,12 +403,13 @@ func _wall(g: Control, p: Vector2i, o: Vector2) -> void:
 			g.draw_rect(Rect2(q - Vector2(5, 4), Vector2(12, 9)), Color("6e624e") if t == "rubble" else Color("6b4526"))
 			g.draw_rect(Rect2(q - Vector2(5, 4), Vector2(12, 9)), INK, false, 1.0)
 		return
-	g.draw_rect(Rect2(o + Vector2(0.08, 0) * cell, Vector2(0.84, 1.0) * cell), Color("a3967d"))
+	var look := _wall_look()
+	g.draw_rect(Rect2(o + Vector2(0.08, 0) * cell, Vector2(0.84, 1.0) * cell), look["face"])
 	for row in 4:
 		for c in 2:
-			g.draw_rect(Rect2(o + Vector2(0.08 + c * 0.42 , row * 0.25) * cell, Vector2(0.42, 0.25) * cell), Color("6f6450"), false, 1.0)
+			g.draw_rect(Rect2(o + Vector2(0.08 + c * 0.42 , row * 0.25) * cell, Vector2(0.42, 0.25) * cell), look["line"], false, 1.0)
 		# 왼쪽(바깥)의 성가퀴
-		g.draw_rect(Rect2(o + Vector2(0.0, row * 0.25 + 0.03) * cell, Vector2(0.16, 0.16) * cell), Color("c2b596"))
+		g.draw_rect(Rect2(o + Vector2(0.0, row * 0.25 + 0.03) * cell, Vector2(0.16, 0.16) * cell), look["top"])
 		g.draw_rect(Rect2(o + Vector2(0.0, row * 0.25 + 0.03) * cell, Vector2(0.16, 0.16) * cell), INK, false, 1.0)
 	if t == "gate":
 		g.draw_rect(Rect2(o + Vector2(0.04, 0.1) * cell, Vector2(0.92, 0.8) * cell), Color("7a2b1c"))
@@ -374,7 +468,28 @@ func _draw_front() -> void:
 			_unit(u)
 	for f in _fx:
 		_effect(f)
+	_sky()
 	_front.draw_set_transform(Vector2.ZERO)
+
+
+## 비, 눈, 안개
+func _sky() -> void:
+	var area := Vector2(Skirmish.W, Skirmish.H) * cell
+	match sk.weather:
+		"rain":
+			_front.draw_rect(Rect2(origin, area), Color(0.12, 0.17, 0.26, 0.22))
+			for i in 110:
+				var q := Vector2(fposmod(i * 197.3 - _t * 140.0, area.x), fposmod(i * 83.7 + _t * (620.0 + i % 7 * 30.0), area.y))
+				_front.draw_line(origin + q, origin + q + Vector2(-4, 16), Color(0.8, 0.88, 1.0, 0.38), 1.3)
+		"snow":
+			for i in 120:
+				var q := Vector2(fposmod(i * 197.3 + sin(_t + i) * 18.0, area.x), fposmod(i * 83.7 + _t * (45.0 + i % 5 * 9.0), area.y))
+				_front.draw_circle(origin + q, 1.6 + i % 3 * 0.7, Color(1, 1, 1, 0.8))
+		"fog":
+			_front.draw_rect(Rect2(origin, area), Color(0.86, 0.88, 0.86, 0.2))
+			for i in 7:
+				var q := Vector2(fposmod(i * 311.0 + _t * (9.0 + i), area.x + 500.0) - 250.0, area.y * (i + 0.5) / 7.0)
+				_front.draw_colored_polygon(_oval(origin + q, Vector2(260, 46)), Color(0.93, 0.94, 0.92, 0.16))
 
 
 func _bar(at: Vector2, w: float, k: float, col: Color) -> void:
@@ -392,6 +507,8 @@ func _unit(u: Dictionary) -> void:
 		_front.draw_arc(c + Vector2(0, cell * 0.28), cell * 0.42, 0, TAU, 32, Color(1, 0.9, 0.5, 0.6 + 0.4 * sin(_t * 6.0)), 3.0, true)
 	elif sk.mine(u) and sk.side == sk.me and not u["acted"] and not sk.done:
 		_front.draw_arc(c + Vector2(0, cell * 0.28), cell * 0.38, 0, TAU, 32, Color(1, 1, 1, 0.45), 1.5, true)
+	if u["pos"] == Vector2i(s["pos"].round()) and sk.terrain_at(u["pos"]) == "sea":
+		_boat(c, a, s["face"])
 	# 병력이 줄수록 병사 수가 준다: 대장 하나와 뒤따르는 병사들
 	var k: float = s["tr"] / maxf(1.0, u["max"])
 	var men := clampi(ceili(k * 4.0), 1, 4)
@@ -421,6 +538,16 @@ func _unit(u: Dictionary) -> void:
 		var tw := _font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		_front.draw_string_outline(_font, c + Vector2(-tw / 2, cell * 0.37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0, 0, 0, 0.85))
 		_front.draw_string(_font, c + Vector2(-tw / 2, cell * 0.37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("fff6e0"))
+
+
+## 뭍에 닿기 전의 군사가 탄 배
+func _boat(c: Vector2, a: float, face: float) -> void:
+	var hull := PackedVector2Array([Vector2(-0.5, 0.08), Vector2(0.5, 0.08), Vector2(0.38 if face < 0 else 0.34, 0.36), Vector2(-0.34 if face < 0 else -0.38, 0.36)])
+	for i in hull.size():
+		hull[i] = c + hull[i] * cell
+	_front.draw_colored_polygon(hull, Color(0.42, 0.27, 0.15, a))
+	hull.append(hull[0])
+	_front.draw_polyline(hull, Color(INK, a), 2.0, true)
 
 
 ## 병사 하나. r = 키의 반쯤, head = 앞에 선 대장
@@ -518,6 +645,12 @@ func _effect(f: Dictionary) -> void:
 			for i in 10:
 				var an: float = i * TAU / 10.0
 				_front.draw_circle(at + Vector2(cos(an) * k * 0.7, sin(an) * k * 0.4 - sin(k * PI) * 0.5) * cell, 4.0, Color(0.8, 0.93, 1.0, 1.0 - k))
+		"rocks":
+			for i in 6:
+				var from: Vector2 = f["to"]
+				var q := from.lerp(at, minf(1.0, k * (1.0 + i * 0.06))) + Vector2(sin(i * 2.1) * 0.25, cos(i * 1.7) * 0.2 - absf(sin(k * PI * 3.0)) * 0.18) * cell
+				_front.draw_circle(q, cell * (0.08 + i % 3 * 0.02), Color("6e624e"))
+				_front.draw_arc(q, cell * (0.08 + i % 3 * 0.02), 0, TAU, 10, INK, 1.2, true)
 		"dust":
 			for i in 8:
 				var an: float = i * TAU / 8.0 + f["s"]

@@ -658,5 +658,12 @@
 "판도판서 서진이 시조. 고려 말 정당문학 서균형의 가문": ["Its founder is the minister Seo Jin. The family of Seo Gyunhyeong, a high official of late Goryeo", "版図判書・徐晋が始祖。高麗末の政堂文学・徐鈞衡の家", "始祖为版图判书徐晋。高丽末年政堂文学徐钧衡的家族"],
 "판도판서 서진이 시조. 달성 땅을 내놓고 백성의 환곡 이자를 줄인 서침, 대구의 학자 서사원, 의병장 서재겸의 가문": ["Its founder is the minister Seo Jin. The family of Seo Chim, who gave up his Dalseong land in return for lower grain-loan interest for the people, the Daegu scholar Seo Sawon, and the righteous army leader Seo Jaegyeom", "版図判書・徐晋が始祖。達城の地を差し出して民の還穀の利子を減らした徐沈、大邱の学者・徐思遠、義兵将・徐再謙の家", "始祖为版图判书徐晋。献出达城之地以减轻百姓还谷利息的徐沈、大邱学者徐思远、义兵将徐再谦的家族"],
 "대한제국 황실. 고종과 흥선대원군, 의친왕 이강, 의병장 이강년, 헤이그 특사 이준·이위종의 가문": ["Imperial house of the Korean Empire. The family of Gojong and the Prince Regent Heungseon, Prince Ui (Yi Gang), the righteous army leader Yi Gangnyeon, and the Hague envoys Yi Jun and Yi Wijong", "大韓帝国の皇室。高宗と興宣大院君、義親王・李堈、義兵将・李康秊、ハーグ特使の李儁・李瑋鍾の家", "大韩帝国皇室。高宗与兴宣大院君、义亲王李堈、义兵将李康秊、海牙特使李儁与李玮钟的家族"],
-"명성황후의 친정. 을사늑약에 자결로 맞선 민영환과 의병장 민종식·민긍호, 척족의 중심 민영휘의 가문": ["The birth family of Empress Myeongseong. The family of Min Yeonghwan, who took his own life in protest at the Eulsa Treaty, the righteous army leaders Min Jongsik and Min Geungho, and Min Yeonghwi, centre of the in-law faction", "明成皇后の実家。乙巳勒約に自決で抗った閔泳煥、義兵将の閔宗植・閔肯鎬、戚族の中心・閔泳徽の家", "明成皇后的娘家。以自尽抗议乙巳勒约的闵泳焕、义兵将闵宗植与闵肯镐、戚族核心闵泳徽的家族"]
+"명성황후의 친정. 을사늑약에 자결로 맞선 민영환과 의병장 민종식·민긍호, 척족의 중심 민영휘의 가문": ["The birth family of Empress Myeongseong. The family of Min Yeonghwan, who took his own life in protest at the Eulsa Treaty, the righteous army leaders Min Jongsik and Min Geungho, and Min Yeonghwi, centre of the in-law faction", "明成皇后の実家。乙巳勒約に自決で抗った閔泳煥、義兵将の閔宗植・閔肯鎬、戚族の中心・閔泳徽の家", "明成皇后的娘家。以自尽抗议乙巳勒约的闵泳焕、义兵将闵宗植与闵肯镐、戚族核心闵泳徽的家族"],
+"맑음": ["Clear", "晴れ", "晴"],
+"화계를 쓸 수 없고 활이 약해진다": ["Fire attacks are impossible and bows are weaker", "火計が使えず、弓が弱まる", "无法使用火计，弓箭变弱"],
+"안개": ["Fog", "霧", "雾"],
+"멀리 쏘지 못한다": ["Bows cannot reach far", "遠くへ射られない", "无法远射"],
+"눈": ["Snow", "雪", "雪"],
+"걸음이 한 칸 준다": ["Units move one square less", "歩みが一マス減る", "行动减少一格"],
+"비바람": ["Storm", "風雨", "风雨"]
 }

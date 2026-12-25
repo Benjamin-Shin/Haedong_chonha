@@ -81,7 +81,7 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 			n = mini(full, int(raid["troops"]))
 		var g: String = game.best_gen(c["id"], f)
 		var dg: String = game.best_gen(o["id"], o["f"])
-		var ter: Dictionary = GameData.terrain(c["id"], o["id"])
+		var ter: Dictionary = game.battlefield(c["id"], o["id"])
 		var tac: String = _pick_tactic(game, g, dg, ter)
 		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"], "tactic": tac},
 			{"g": dg, "tr": o["tr"] + game.aid_total(game.aid_for(o, f)), "train": o["train"], "def": o["def"], "terrain": ter}, 16)

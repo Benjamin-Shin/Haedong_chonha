@@ -483,7 +483,7 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	var own: int = tgt["tr"]
 	var aid: Array = aid_for(tgt, af)
 	var D = {"g": best_gen(tgt["id"], df), "tr": own + aid_total(aid), "own": own, "train": tgt["train"], "def": tgt["def"],
-		"terrain": GameData.terrain(src["id"], tgt["id"])}
+		"terrain": battlefield(src["id"], tgt["id"])}
 	if lord_of(df) != "":
 		set_rel(af, lord_of(df), get_rel(af, lord_of(df)) - 15)
 	var res: Dictionary = await _fight(A, D, src, tgt)
@@ -530,8 +530,38 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	changed.emit()
 	return res
 
+## 이 길로 쳐들어갈 때의 전장: 길의 지형(강, 고개)에 바닷길, 언 강, 성의 갈래를 더한다.
+## {river, pass, sea(바다를 건너는가), frozen(얼어붙은 강 이름), site: "" | "fort"(산성) | "town"(시가), look(성의 생김새)}
+func battlefield(from: String, to: String) -> Dictionary:
+	var t: Dictionary = {"river": "", "pass": ""}
+	t.merge(GameData.terrain(from, to), true)
+	t["sea"] = GameData.sea.has(from + "|" + to)
+	t["site"] = GameData.city_def(to).get("field", "")
+	t["look"] = GameData.city_def(to).get("look", "korea")
+	t["frozen"] = ""
+	if season() == 3 and t["river"] in GameData.battle["ice_rivers"]:
+		t["frozen"] = t["river"]
+		t["river"] = ""
+	return t
+
+
+func weather_def(id: String) -> Dictionary:
+	return GameData.battle["weather"].get(id, {})
+
+
+## 싸움이 열리는 철에 맞는 날씨 (data/battle.json)
+func roll_weather() -> String:
+	var x := randf() * 100.0
+	for id in GameData.battle["weather"]:
+		x -= float(GameData.battle["weather"][id].get("seasons", [0, 0, 0, 0])[season()])
+		if x < 0.0:
+			return id
+	return "clear"
+
+
 ## 싸움 한 판. 플레이어가 낀 싸움이면 화면(battle_ui)에 직접 지휘할지 묻고, 자동으로 맡기거나 컴퓨터끼리면 바로 판정한다.
 func _fight(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> Dictionary:
+	D["weather"] = roll_weather()
 	var part := battle_part(A, src, tgt)
 	if part.is_empty() or not battle_ui.is_valid():
 		return Battle.fight(self, A, D)
@@ -2856,7 +2886,8 @@ func _run_phases() -> void:
 		var src: Dictionary = neighbors(tgt["id"]).filter(func(o): return o["f"] == a)[0]
 		var gen: String = ph["gen"] if ph["gen"] != "" and people[ph["gen"]]["st"] == "act" else ""
 		var A = {"g": gen, "tr": ph["army"], "train": ph["train"]}
-		var D = {"g": best_gen(tgt["id"], d), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"]}
+		var D = {"g": best_gen(tgt["id"], d), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"],
+			"terrain": battlefield(src["id"], tgt["id"])}
 		var res: Dictionary = await _fight(A, D, src, tgt)
 		res["src"] = src["id"]; res["tgt"] = tgt["id"]; res["af"] = a; res["df"] = d
 		res["A"] = A; res["D"] = D; res["captives"] = []

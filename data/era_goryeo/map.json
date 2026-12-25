@@ -521,6 +521,7 @@
   },
   {
    "id": "dongmo",
+   "field": "fort",
    "look": "korea",
    "name": "동단",
    "owner": "khitan",

@@ -246,7 +246,7 @@ func _best_spot(u: Dictionary, stops: Array, at: Vector2i) -> Vector2i:
 	var best: Vector2i = u["pos"]
 	var bs := 1e9
 	for p in stops:
-		if Skirmish.dist(p, at) > Skirmish.TYPES[u["type"]]["range"]:
+		if Skirmish.dist(p, at) > sk.range_of(u, p):
 			continue
 		var v = sk.unit_at(at)
 		var s := Skirmish.dist(p, u["pos"]) * 0.01
@@ -475,7 +475,9 @@ func _label(text: String, px: int, col: Color, big: bool = false) -> Label:
 
 
 func _refresh_top() -> void:
-	turn_l.text = "%d / %d차례 · %s" % [mini(sk.turn, Skirmish.TURNS), Skirmish.TURNS, Battle.terrain_text(sk.D.get("terrain", {}))]
+	turn_l.text = "%d / %d차례 · %s" % [mini(sk.turn, Skirmish.TURNS), Skirmish.TURNS, Battle.terrain_text(sk.field)]
+	if sk.weather != "clear":
+		turn_l.text += "\n%s: %s" % [sk.weather_def()["name"], sk.weather_def()["desc"]]
 	var goal := "%d차례를 버티거나 적의 대장 부대를 무너뜨리면 이긴다." % Skirmish.TURNS
 	if sk.me == "a":
 		goal = "%d차례 안에 본성을 밟거나 적을 모두 무너뜨리면 이긴다." % Skirmish.TURNS
@@ -513,6 +515,10 @@ func _show_cell(p: Vector2i) -> void:
 func _terrain_line(p: Vector2i) -> String:
 	var t: Dictionary = Skirmish.TERRAIN[sk.terrain_at(p)]
 	var s := "%s · 방어 %+d%%" % [t["name"], roundi((t["def"] - 1.0) * 100)]
+	if t["foot"] >= Skirmish.BLOCK:
+		s = "%s · 지나갈 수 없다" % t["name"]
+	elif sk.terrain_at(p) in Skirmish.HIGH:
+		s += " · 활이 한 칸 더 나간다"
 	if sk.gate_closed(p):
 		s += " · 성문 %d / %d" % [roundi(sk.gates[p]), roundi(sk.gate_max)]
 	return s
