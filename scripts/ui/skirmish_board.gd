@@ -8,7 +8,6 @@ signal cell_hovered(p: Vector2i)
 signal cancelled
 
 const INK := Color("20160e")
-const SHEET := {"foot": "보", "horse": "기", "bow": "궁", "sage": "책"}
 
 var sk: Skirmish
 var cell := 64.0
@@ -144,16 +143,17 @@ func play(events: Array, caption: Callable, sound: Callable) -> void:
 		match e["k"]:
 			"hit", "counter":
 				_lunge(e["u"], e["v"]["pos"])
-				if e["u"]["type"] == "bow":
-					for i in 5:
-						_add("arrow", center(Vector2(e["u"]["pos"])), 0.3 + i * 0.03, "", INK, center(Vector2(e["v"]["pos"])))
-					sound.call("arrows")
-					await _pause(0.3)
+				var far: bool = Skirmish.dist(e["u"]["pos"], e["v"]["pos"]) > 1 or e["u"]["type"] == "bow"
+				if far and e["u"]["spec"].has("shot"):
+					await _shoot(e["u"]["spec"]["shot"], center(Vector2(e["u"]["pos"])), center(Vector2(e["v"]["pos"])), sound)
 				else:
 					sound.call("clash")
 					await _pause(0.12)
 				_wound(e["v"], e["n"], Color("ffe2b0") if e["k"] == "hit" else Color("ffb38a"))
 				await _pause(0.5)
+			"splash":
+				_wound(e["v"], e["n"], Color("ffd9a0"))
+				await _pause(0.15)
 			"crush":
 				_add("rocks", center(Vector2(e["v"]["pos"])), 0.7, "", INK, center(Vector2(e["u"]["pos"])))
 				sound.call("collapse")
@@ -180,6 +180,8 @@ func play(events: Array, caption: Callable, sound: Callable) -> void:
 				await _pause(0.4)
 			"gate":
 				_lunge(e["u"], e["at"])
+				if e["u"]["spec"].has("shot") and Skirmish.dist(e["u"]["pos"], e["at"]) > 1:
+					await _shoot(e["u"]["spec"]["shot"], center(Vector2(e["u"]["pos"])), center(Vector2(e["at"])), sound)
 				sound.call("wall" if not e["open"] else "collapse")
 				_shake = 1.0 if e["open"] else 0.4
 				_add("text", center(Vector2(e["at"])), 0.9, "-%d" % roundi(e["n"]), Color("ffffff"))
@@ -194,6 +196,34 @@ func play(events: Array, caption: Callable, sound: Callable) -> void:
 			"say":
 				caption.call(e["t"])
 				await _pause(0.7)
+
+
+## 멀리 쏜다: 활(arrow), 총(gun), 대포(ball), 투석(stone), 화차(rocket)
+func _shoot(kind: String, from: Vector2, to: Vector2, sound: Callable) -> void:
+	match kind:
+		"arrow":
+			for i in 5:
+				_add("arrow", from, 0.3 + i * 0.03, "", INK, to)
+			sound.call("arrows")
+			await _pause(0.3)
+		"gun":
+			for i in 3:
+				_add("shot", from, 0.45 + i * 0.12, "", INK, to)
+			sound.call("musket")
+			await _pause(0.25)
+		"rocket":
+			for i in 9:
+				_add("rocket", from, 0.45 + i * 0.05, "", INK, to)
+			sound.call("rockets")
+			await _pause(0.55)
+		"ball", "stone":
+			_add(kind, from, 0.45, "", INK, to)
+			if kind == "ball":
+				_add("smoke", from + (to - from).normalized() * cell * 0.4, 1.0)
+			sound.call("cannon" if kind == "ball" else "arrows")
+			await _pause(0.45)
+			_add("dust", to, 0.6)
+			_shake = 0.6
 
 
 func _lunge(u: Dictionary, at: Vector2i) -> void:
@@ -271,6 +301,8 @@ func _draw_ground() -> void:
 			var o := origin + Vector2(p) * cell
 			match sk.terrain_at(p):
 				"forest":
+					if _pic(g, "troops/forest_" + ("winter" if winter else ("autumn" if autumn else "green")), o, 1.12):
+						continue
 					for i in 5:
 						var q := o + Vector2([0.25, 0.7, 0.48, 0.2, 0.78][i], [0.4, 0.38, 0.62, 0.88, 0.9][i]) * cell
 						var leaf: Color = Color("9fb0a4") if winter else ([Color("b5622c"), Color("c48a32")][i % 2] if autumn else Color("3f6b3a"))
@@ -302,7 +334,8 @@ func _draw_ground() -> void:
 					g.draw_polyline(PackedVector2Array([o + Vector2(0.15, 0.2) * cell, o + Vector2(0.45, 0.5) * cell, o + Vector2(0.35, 0.85) * cell]), Color(1, 1, 1, 0.8), 2.0, true)
 					g.draw_line(o + Vector2(0.45, 0.5) * cell, o + Vector2(0.85, 0.4) * cell, Color("9dbecb"), 1.5, true)
 				"house":
-					_house(g, o, rng)
+					if not _pic(g, "troops/house_" + ["brick", "tile"][rng.randi() % 2], o, 1.05):
+						_house(g, o, rng)
 	for x in Skirmish.W + 1:
 		g.draw_line(origin + Vector2(x * cell, 0), origin + Vector2(x * cell, cell * Skirmish.H), Color(0, 0, 0, 0.13), 1.0)
 	for y in Skirmish.H + 1:
@@ -507,16 +540,21 @@ func _unit(u: Dictionary) -> void:
 		_front.draw_arc(c + Vector2(0, cell * 0.28), cell * 0.42, 0, TAU, 32, Color(1, 0.9, 0.5, 0.6 + 0.4 * sin(_t * 6.0)), 3.0, true)
 	elif sk.mine(u) and sk.side == sk.me and not u["acted"] and not sk.done:
 		_front.draw_arc(c + Vector2(0, cell * 0.28), cell * 0.38, 0, TAU, 32, Color(1, 1, 1, 0.45), 1.5, true)
-	if u["pos"] == Vector2i(s["pos"].round()) and sk.terrain_at(u["pos"]) == "sea":
-		_boat(c, a, s["face"])
 	# 병력이 줄수록 병사 수가 준다: 대장 하나와 뒤따르는 병사들
 	var k: float = s["tr"] / maxf(1.0, u["max"])
 	var men := clampi(ceili(k * 4.0), 1, 4)
 	var spots := [Vector2(0.0, 0.1), Vector2(-0.27, -0.04), Vector2(0.27, -0.04), Vector2(0.0, -0.18)]
+	var art := Art.tex("troops/" + str(u["spec"]["id"]))
+	if art != null:
+		_squad(art, c, s, col, a, tired, u["id"])
+		men = 0
 	for i in range(men - 1, -1, -1):
 		var hop := absf(sin(_t * 5.0 + i * 1.3 + u["id"])) * (0.0 if tired else 0.025)
 		var q: Vector2 = c + (spots[i] - Vector2(0, hop)) * cell
 		_man(q, cell * (0.31 if i == 0 else 0.23), u, i == 0, s["face"], col, a, tired, s["hurt"])
+	# 배에 탔으면 뱃전이 발을 가린다
+	if u["pos"] == Vector2i(s["pos"].round()) and sk.terrain_at(u["pos"]) == "sea":
+		_boat(c, a, s["face"])
 	# 깃발
 	var pole := c + Vector2(-s["face"] * cell * 0.36, cell * 0.22)
 	var top := pole - Vector2(0, cell * (0.78 if u["lead"] else 0.6))
@@ -524,7 +562,7 @@ func _unit(u: Dictionary) -> void:
 	var wave := sin(_t * 5.0 + u["id"]) * 2.0
 	var fw := cell * (0.32 if u["lead"] else 0.25)
 	_front.draw_colored_polygon(PackedVector2Array([top, top + Vector2(fw, wave), top + Vector2(fw, cell * 0.22 + wave), top + Vector2(0, cell * 0.22)]), Color(col.darkened(0.35) if tired else col, a))
-	_front.draw_string(_font, top + Vector2(fw * 0.5 - cell * 0.085, cell * 0.17 + wave * 0.5), I18n.t(SHEET[u["type"]]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(cell * 0.17), Color(1, 1, 1, a))
+	_front.draw_string(_font, top + Vector2(fw * 0.5 - cell * 0.085, cell * 0.17 + wave * 0.5), I18n.t(u["spec"]["mark"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(cell * 0.17), Color(1, 1, 1, a))
 	if u["lead"]:
 		_front.draw_rect(Rect2(top, Vector2(fw, cell * 0.22)), Color("ffd977", a), false, 1.5)
 	if u["stun"]:
@@ -540,8 +578,30 @@ func _unit(u: Dictionary) -> void:
 		_front.draw_string(_font, c + Vector2(-tw / 2, cell * 0.37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("fff6e0"))
 
 
+## 부대 그림 한 장. 오른쪽을 보고 그려져 있어 왼쪽을 볼 때는 뒤집는다. 발밑의 받침이 나라 색이다.
+func _squad(art: Texture2D, c: Vector2, s: Dictionary, col: Color, a: float, tired: bool, id: int) -> void:
+	_front.draw_colored_polygon(_oval(c + Vector2(0, cell * 0.27), Vector2(0.44, 0.15) * cell), Color(col.darkened(0.35), 0.75 * a))
+	_front.draw_colored_polygon(_oval(c + Vector2(0, cell * 0.26), Vector2(0.39, 0.12) * cell), Color(col, 0.75 * a))
+	var hop := 0.0 if tired else absf(sin(_t * 3.0 + id)) * 0.025
+	var k := cell * 1.04 / maxf(art.get_width(), art.get_height())
+	var sz := art.get_size() * k
+	var tint := Color(0.62, 0.6, 0.58) if tired else Color.WHITE.lerp(Color(1.0, 0.45, 0.35), s["hurt"])
+	_front.draw_set_transform(c + Vector2(0, (0.33 - hop) * cell), 0.0, Vector2(s["face"], 1.0))
+	_front.draw_texture_rect(art, Rect2(Vector2(-sz.x / 2.0, -sz.y), sz), false, Color(tint, a))
+	_front.draw_set_transform(Vector2.ZERO)
+
+
 ## 뭍에 닿기 전의 군사가 탄 배
 func _boat(c: Vector2, a: float, face: float) -> void:
+	var ship := Art.tex("troops/boat_" + ("new" if Game.year() >= 1890 else ("mid" if Game.year() >= 1400 else "old")))
+	if ship != null:
+		# 돛은 군사를 가리므로 아래쪽 선체만 그린다
+		var part := Rect2(0, ship.get_height() * 0.6, ship.get_width(), ship.get_height() * 0.4)
+		var sz := Vector2(1.15, 1.15 * part.size.y / part.size.x) * cell
+		_front.draw_set_transform(c + Vector2(0, cell * 0.44), 0.0, Vector2(face, 1.0))
+		_front.draw_texture_rect_region(ship, Rect2(Vector2(-sz.x / 2.0, -sz.y), sz), part, Color(1, 1, 1, a))
+		_front.draw_set_transform(Vector2.ZERO)
+		return
 	var hull := PackedVector2Array([Vector2(-0.5, 0.08), Vector2(0.5, 0.08), Vector2(0.38 if face < 0 else 0.34, 0.36), Vector2(-0.34 if face < 0 else -0.38, 0.36)])
 	for i in hull.size():
 		hull[i] = c + hull[i] * cell
@@ -645,6 +705,28 @@ func _effect(f: Dictionary) -> void:
 			for i in 10:
 				var an: float = i * TAU / 10.0
 				_front.draw_circle(at + Vector2(cos(an) * k * 0.7, sin(an) * k * 0.4 - sin(k * PI) * 0.5) * cell, 4.0, Color(0.8, 0.93, 1.0, 1.0 - k))
+		"shot":
+			var dv: Vector2 = (f["to"] - at).normalized()
+			var off := Vector2(-dv.y, dv.x) * sin(f["s"] * 9.0) * cell * 0.16
+			var p: Vector2 = (at + off).lerp(f["to"] + off, minf(1.0, k * 1.8))
+			if k < 0.55:
+				_front.draw_line(p, p - dv * cell * 0.3, Color(1.0, 0.92, 0.6, 0.9), 2.5, true)
+			if k < 0.25:
+				_front.draw_circle(at + off + dv * cell * 0.42, cell * 0.1, Color(1.0, 0.85, 0.35))
+			_front.draw_circle(at + off + dv * cell * (0.45 + k * 0.2) - Vector2(0, k * cell * 0.2), cell * (0.08 + k * 0.14), Color(0.9, 0.9, 0.88, 0.75 * (1.0 - k)))
+		"rocket":
+			var p: Vector2 = at.lerp(f["to"], k) - Vector2(0, sin(k * PI) * cell * 0.7) + Vector2(sin(f["s"] * 7.0), cos(f["s"] * 5.0)) * cell * 0.45 * k
+			var dv: Vector2 = (f["to"] - at).normalized() * cell * 0.2
+			_front.draw_line(p, p + dv, INK, 2.5, true)
+			_front.draw_circle(p, 4.0, Color(1.0, 0.7, 0.25))
+			_front.draw_circle(p - dv * 0.8, cell * 0.07, Color(0.9, 0.9, 0.88, 0.5 * (1.0 - k)))
+		"ball", "stone":
+			var p: Vector2 = at.lerp(f["to"], k) - Vector2(0, sin(k * PI) * cell * (0.5 if f["k"] == "ball" else 1.3))
+			_front.draw_circle(p, cell * (0.07 if f["k"] == "ball" else 0.11), INK)
+			_front.draw_circle(p - Vector2(1.5, 1.5), cell * (0.05 if f["k"] == "ball" else 0.09), Color("55565c") if f["k"] == "ball" else Color("8f8470"))
+		"smoke":
+			for i in 7:
+				_front.draw_circle(at + Vector2(cos(i * 2.4) * (0.1 + k * 0.4), sin(i * 1.9) * 0.2 - k * 0.45) * cell, cell * (0.12 + k * 0.16), Color(0.92, 0.91, 0.88, 0.6 * (1.0 - k)))
 		"rocks":
 			for i in 6:
 				var from: Vector2 = f["to"]

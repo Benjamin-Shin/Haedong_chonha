@@ -1992,6 +1992,294 @@
       "date": "2026-12-24",
       "license": "자체 제작",
       "note": "앞날 창의 별: 화성"
+    },
+    {
+      "file": "troops/spear.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 창병"
+    },
+    {
+      "file": "troops/china_foot.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 갑옷 보병"
+    },
+    {
+      "file": "troops/sinbo.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 신보군"
+    },
+    {
+      "file": "troops/salsu.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 살수"
+    },
+    {
+      "file": "troops/wa_spear.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 장창 보병"
+    },
+    {
+      "file": "troops/rifle.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 소총병"
+    },
+    {
+      "file": "troops/qing_rifle.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 신군 소총병"
+    },
+    {
+      "file": "troops/japan_rifle.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 일본 소총병"
+    },
+    {
+      "file": "troops/russia_rifle.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 러시아 소총병"
+    },
+    {
+      "file": "troops/horse.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 경기병"
+    },
+    {
+      "file": "troops/cataphract.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 철갑 기병"
+    },
+    {
+      "file": "troops/china_horse.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 갑옷 기병"
+    },
+    {
+      "file": "troops/steppe_horse.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 기마 궁수"
+    },
+    {
+      "file": "troops/singi.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 신기군"
+    },
+    {
+      "file": "troops/joseon_horse.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 기병"
+    },
+    {
+      "file": "troops/modern_horse.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 기병대"
+    },
+    {
+      "file": "troops/bow.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 궁병"
+    },
+    {
+      "file": "troops/crossbow.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 쇠뇌병"
+    },
+    {
+      "file": "troops/sasu.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 사수"
+    },
+    {
+      "file": "troops/posu.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 포수"
+    },
+    {
+      "file": "troops/wa_gun.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 조총병"
+    },
+    {
+      "file": "troops/gatling.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 회선포대"
+    },
+    {
+      "file": "troops/catapult.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 투석기"
+    },
+    {
+      "file": "troops/cannon.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 화포"
+    },
+    {
+      "file": "troops/hwacha.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 화차"
+    },
+    {
+      "file": "troops/fieldgun.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 야포"
+    },
+    {
+      "file": "troops/sage.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 책사"
+    },
+    {
+      "file": "troops/staff.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 참모"
+    },
+    {
+      "file": "troops/boat_old.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 옛 배"
+    },
+    {
+      "file": "troops/boat_mid.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 판옥선"
+    },
+    {
+      "file": "troops/boat_new.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 근대의 상륙선"
+    },
+    {
+      "file": "troops/forest_green.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 숲 (여름)"
+    },
+    {
+      "file": "troops/forest_autumn.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 숲 (가을)"
+    },
+    {
+      "file": "troops/forest_winter.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 숲 (겨울)"
+    },
+    {
+      "file": "troops/house_brick.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 벽돌집"
+    },
+    {
+      "file": "troops/house_tile.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-25",
+      "license": "자체 제작",
+      "note": "전장: 기와집"
     }
   ],
   "assets": [

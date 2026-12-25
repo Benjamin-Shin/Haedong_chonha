@@ -83,8 +83,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		var dg: String = game.best_gen(o["id"], o["f"])
 		var ter: Dictionary = game.battlefield(c["id"], o["id"])
 		var tac: String = _pick_tactic(game, g, dg, ter)
-		var p = Battle.odds(game, {"g": g, "tr": n, "train": c["train"], "tactic": tac},
-			{"g": dg, "tr": o["tr"] + game.aid_total(game.aid_for(o, f)), "train": o["train"], "def": o["def"], "terrain": ter}, 16)
+		var p = Battle.odds(game, {"g": g, "f": f, "tr": n, "train": c["train"], "tactic": tac},
+			{"g": dg, "f": o["f"], "tr": o["tr"] + game.aid_total(game.aid_for(o, f)), "train": o["train"], "def": o["def"], "terrain": ter}, 16)
 		var bonus: float = game.dammul_bonus(f, o["id"])
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
 			best = {"city": o, "gen": g, "n": n, "p": p + bonus, "tactic": tac}

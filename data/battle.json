@@ -3,7 +3,7 @@
  "ice_rivers": ["압록강", "두만강", "대동강", "한강", "요하", "서요하", "송화강", "흑룡강", "시라무렌"],
  "weather": {
   "clear": {"name": "맑음", "desc": ""},
-  "rain": {"name": "비바람", "seasons": [15, 35, 10, 0], "desc": "화계를 쓸 수 없고 활이 약해진다", "no_fire": true, "bow": 0.8},
+  "rain": {"name": "비바람", "seasons": [15, 35, 10, 0], "desc": "화계를 쓸 수 없고 활과 화약이 약해진다", "no_fire": true, "bow": 0.8, "powder": 0.5},
   "fog": {"name": "안개", "seasons": [15, 5, 20, 5], "desc": "멀리 쏘지 못한다", "sight": -1},
   "snow": {"name": "눈", "seasons": [0, 0, 0, 40], "desc": "걸음이 한 칸 준다", "move": -1}
  }

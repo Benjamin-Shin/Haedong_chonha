@@ -39,12 +39,6 @@ const TERRAIN := {
 	"house": {"name": "건물", "foot": 3, "horse": 4, "def": 1.7},
 	"street": {"name": "거리", "foot": 1, "horse": 1, "def": 0.8},
 }
-const TYPES := {
-	"foot": {"name": "보병", "move": 4, "range": 1, "atk": 1.0, "def": 1.15, "gate": 1.3, "beats": "horse"},
-	"horse": {"name": "기병", "move": 6, "range": 1, "atk": 1.15, "def": 1.0, "gate": 0.7, "beats": "bow"},
-	"bow": {"name": "궁병", "move": 4, "range": 2, "atk": 0.9, "def": 0.85, "gate": 0.4, "beats": "foot"},
-	"sage": {"name": "책사", "move": 4, "range": 1, "atk": 0.6, "def": 0.85, "gate": 0.4, "beats": ""},
-}
 ## 책략: 지력으로 쓴다. ally = 우리 부대에 쓴다
 const ARTS := {
 	"fire": {"name": "화계", "cost": 4, "int": 50, "range": 3, "desc": "불을 질러 적을 태운다. 숲에 있는 적에게 더 크다. 물 위의 적에게는 쓸 수 없다."},
@@ -68,6 +62,7 @@ const LANDING := 0.75        # 배에서 막 내린 군사가 치는 힘
 const LANDING_TURNS := 2
 const FORT_FOOD := 10        # 산성은 이 차례부터 군량이 떨어져
 const FORT_HUNGER := 0.04    # 차례마다 이만큼 흩어진다
+const PAIR := 1.15           # 별무반의 보병과 기병이 나란히 설 때
 const ROUT_KEEP := 0.3       # 공격군이 처음의 이 아래로 줄면 물러난다
 
 var game
@@ -264,7 +259,11 @@ func _build_units(sd: String, troops: float, info: Dictionary, city: Dictionary,
 	var weight := 0.0
 	for i in n:
 		weight += _share(i)
+	var kinds := Troops.roster(game, f)
 	var spare := ["foot", "bow", "foot", "horse", "bow", "foot"]
+	if n >= 4 and kinds.has("siege"):
+		spare[n - 1] = "siege"
+	var used := {}
 	for i in n:
 		var gid: String = gids[i] if i < gids.size() else ""
 		var s: Array = Battle.stats_of(game, gid) if gid != "" else [50, 50, 40, 40, 40]
@@ -273,15 +272,42 @@ func _build_units(sd: String, troops: float, info: Dictionary, city: Dictionary,
 			type = _type_for(s, i)
 			if type == "sage" and units.filter(func(u): return u["side"] == sd and u["type"] == "sage").size() >= 2:
 				type = "foot" if i % 2 == 0 else "bow"
+		# 화포와 투석기는 맨 뒤의 장수가 맡는다
+		if spare[i] == "siege" and type != "sage":
+			type = "siege"
+		var kind: String = kinds[type][used.get(type, 0) % kinds[type].size()]
+		used[type] = used.get(type, 0) + 1
 		var tr := troops * _share(i) / weight
-		units.append({"id": units.size(), "side": sd, "gid": gid, "name": game.people[gid]["name"] if gid != "" else TYPES[type]["name"] + "대", "type": type,
+		units.append({"id": units.size(), "side": sd, "gid": gid, "name": game.people[gid]["name"] if gid != "" else "", "type": type, "spec": {},
 			"s": s, "tr": tr, "max": tr, "cap": tr, "train": float(info["train"]), "f": f, "pos": Vector2i.ZERO, "moved": false, "acted": false, "lead": i == 0,
-			"mp": int(s[2] / 8) + (6 if type == "sage" else 0), "stun": false, "dueled": false, "routs": 0})
+			"mp": int(s[2] / 8) + (6 if type == "sage" else 0), "stun": false, "dueled": false, "routs": 0, "home": Vector2i.ZERO, "fired": -9})
 		units[-1]["mp_max"] = units[-1]["mp"]
+		set_kind(units[-1], kind)
 	var spots := start_spots(sd, tactic)
 	var mine: Array = units.filter(func(u): return u["side"] == sd)
 	for i in mine.size():
 		mine[i]["pos"] = spots[i]
+		mine[i]["home"] = spots[i]
+
+
+## 부대의 병종을 정한다. 이름 없는 부대는 이름도 따라 바뀐다.
+func set_kind(u: Dictionary, kind: String) -> void:
+	u["spec"] = Troops.spec(game, kind)
+	u["type"] = u["spec"]["role"]
+	if u["gid"] == "":
+		u["name"] = u["spec"]["name"]
+
+
+## 배치할 때 고를 수 있는 병종. 책사는 지력 60부터, 포는 한쪽에 둘까지
+func kinds_for(u: Dictionary) -> Array:
+	var out: Array = []
+	var guns: int = units.filter(func(o): return o["side"] == u["side"] and o != u and o["type"] == "siege").size()
+	var r := Troops.roster(game, u["f"])
+	for role_id in Troops.ROLES:
+		if role_id == "sage" and u["s"][2] < 60 or role_id == "siege" and guns >= 2:
+			continue
+		out.append_array(r.get(role_id, []))
+	return out
 
 
 static func _share(i: int) -> float:
@@ -380,14 +406,28 @@ func step_cost(u: Dictionary, p: Vector2i) -> int:
 		return BLOCK
 	if u["side"] == "d" and t == "sea":
 		return BLOCK
-	return TERRAIN[t]["horse" if u["type"] == "horse" else "foot"]
+	var c: int = TERRAIN[t]["horse" if u["type"] == "horse" else "foot"]
+	return c + (int(u["spec"].get("rough", 0)) if c > 1 and c < BLOCK else 0)
+
+
+## 멀리 쏠 수 있는가: 조총과 회선포는 움직인 차례에, 화차는 쏜 다음 차례에 못 쏜다
+func can_shoot(u: Dictionary, p: Vector2i) -> bool:
+	return not (u["spec"].get("steady", false) and p != u["home"] or u["spec"].get("reload", false) and turn - u["fired"] <= 1)
+
+
+## p에서 at을 칠 수 있는가 (포는 붙은 적을 치지 못한다)
+func can_hit(u: Dictionary, p: Vector2i, at: Vector2i) -> bool:
+	var d := dist(p, at)
+	return d >= int(u["spec"].get("min", 1)) and d <= range_of(u, p)
 
 
 ## 이 자리에서 치는 거리. 활은 언덕과 성벽 위에서 한 칸 더 나가고 안개 속에서는 한 칸 준다.
 func range_of(u: Dictionary, p: Vector2i) -> int:
-	var r: int = TYPES[u["type"]]["range"]
+	var r: int = u["spec"]["range"]
 	if r < 2:
 		return r
+	if not can_shoot(u, p):
+		return 1
 	return maxi(1, r + (1 if terrain_at(p) in HIGH else 0) + int(weather_def().get("sight", 0)))
 
 
@@ -399,7 +439,7 @@ func reach(u: Dictionary) -> Dictionary:
 	var cost := {u["pos"]: 0}
 	var from := {u["pos"]: u["pos"]}
 	var open: Array = [u["pos"]]
-	var limit: int = TYPES[u["type"]]["move"] + int(weather_def().get("move", 0))
+	var limit: int = u["spec"]["move"] + int(weather_def().get("move", 0))
 	while not open.is_empty():
 		var bi := 0
 		for i in open.size():
@@ -440,18 +480,23 @@ func move(u: Dictionary, p: Vector2i) -> void:
 # ───────────── 치기 ─────────────
 ## p에 섰을 때 칠 수 있는 적 부대들
 func targets(u: Dictionary, p: Vector2i) -> Array:
-	return alive().filter(func(o): return o["side"] != u["side"] and dist(p, o["pos"]) <= range_of(u, p))
+	return alive().filter(func(o): return o["side"] != u["side"] and can_hit(u, p, o["pos"]))
 
 
 ## p에 섰을 때 칠 수 있는 닫힌 성문들 (공격 측만)
 func gate_targets(u: Dictionary, p: Vector2i) -> Array:
 	if u["side"] != "a":
 		return []
-	return gates.keys().filter(func(g): return gate_closed(g) and unit_at(g) == null and dist(p, g) <= range_of(u, p))
+	return gates.keys().filter(func(g): return gate_closed(g) and unit_at(g) == null and can_hit(u, p, g))
 
 
 func _force(u: Dictionary, p: Vector2i) -> float:
-	return Battle.power(u["tr"], u["s"], u["train"]) * _shelter(u, p)
+	return Battle.power(u["tr"], u["s"], u["train"]) * _shelter(u, p) * _edge(u)
+
+
+## 무기의 세대가 앞선 만큼. 치는 힘에 곱하고 받는 피해에서 나눈다
+func _edge(u: Dictionary) -> float:
+	return _st["edge"][0 if u["side"] == "a" else 1]
 
 
 ## 성안이나 성벽 위의 수비 부대는 성벽이 튼튼할수록 세게 치고 덜 다친다
@@ -461,19 +506,33 @@ func _shelter(u: Dictionary, p: Vector2i) -> float:
 
 ## 어긋남(±10%)을 뺀 피해
 func damage(u: Dictionary, v: Dictionary, from: Vector2i, at: Vector2i) -> float:
-	var tu: Dictionary = TYPES[u["type"]]
-	var tv: Dictionary = TYPES[v["type"]]
+	var tu: Dictionary = u["spec"]
+	var tv: Dictionary = v["spec"]
 	var k := 1.0
-	if tu["beats"] == v["type"]:
-		k = 1.3
-	elif tv["beats"] == u["type"]:
+	if v["type"] in tu["beats"]:
+		k = float(tu.get("strong", 1.3))
+	elif u["type"] in tv["beats"]:
 		k = 0.8
-	if u["type"] == "bow":
-		k *= float(weather_def().get("bow", 1.0)) * (0.75 if dist(from, at) == 1 else 1.0)
+	if tu.get("powder", false):
+		k *= float(weather_def().get("powder", 1.0))
+	elif tu.get("shot", "") == "arrow":
+		k *= float(weather_def().get("bow", 1.0))
+	if u["type"] == "bow" and dist(from, at) == 1:
+		k *= 0.75
+	if tu.get("pair", false) and _paired(u, from):
+		k *= PAIR
 	if u["side"] == "a" and landing():
 		k *= LANDING
-	var guard: float = tv["def"] * TERRAIN[terrain_at(at)]["def"] * (0.75 + v["s"][0] / 240.0) * _shelter(v, at)
+	var cover: float = TERRAIN[terrain_at(at)]["def"] * _shelter(v, at)
+	if tu.get("pierce", false) and cover > 1.0:      # 화포는 엄폐의 이점을 반으로 줄인다
+		cover = 1.0 + (cover - 1.0) * 0.5
+	var guard: float = tv["def"] * cover * (0.75 + v["s"][0] / 240.0) * _edge(v)
 	return minf(v["tr"], _force(u, from) * HIT * tu["atk"] * k / guard)
+
+
+## 다른 역할의 짝(신보군과 신기군)이 곁에 있는가
+func _paired(u: Dictionary, p: Vector2i) -> bool:
+	return alive(u["side"]).any(func(o): return o["id"] != u["id"] and o["spec"].get("pair", false) and o["type"] != u["type"] and dist(p, o["pos"]) == 1)
 
 
 ## 바다를 건너온 군사가 아직 뭍에서 자리를 잡지 못했는가
@@ -482,7 +541,7 @@ func landing() -> bool:
 
 
 func counters(u: Dictionary, v: Dictionary, from: Vector2i) -> bool:
-	return not v["stun"] and dist(from, v["pos"]) <= range_of(v, v["pos"])
+	return not v["stun"] and v["type"] != "siege" and can_hit(v, v["pos"], from)
 
 
 ## 공격 예측: {deal, take}
@@ -499,7 +558,11 @@ func forecast(u: Dictionary, v: Dictionary, from: Vector2i) -> Dictionary:
 func strike(u: Dictionary, v: Dictionary) -> Array:
 	var ev: Array = []
 	u["acted"] = true
+	u["fired"] = turn
+	var near: Array = alive(v["side"]).filter(func(o): return o != v and dist(o["pos"], v["pos"]) == 1) if u["spec"].has("splash") else []
 	_hurt(u, v, damage(u, v, u["pos"], v["pos"]) * randf_range(0.9, 1.1), "hit", ev)
+	for o in near:
+		_hurt(u, o, damage(u, o, u["pos"], o["pos"]) * u["spec"]["splash"], "splash", ev)
 	if v["tr"] > 0.0 and counters(u, v, u["pos"]):
 		_hurt(v, u, damage(v, u, v["pos"], u["pos"]) * COUNTER * randf_range(0.9, 1.1), "counter", ev)
 	_check(ev)
@@ -507,11 +570,12 @@ func strike(u: Dictionary, v: Dictionary) -> Array:
 
 
 func gate_damage(u: Dictionary) -> float:
-	return _force(u, u["pos"]) * HIT * TYPES[u["type"]]["gate"]
+	return _force(u, u["pos"]) * HIT * u["spec"]["gate"]
 
 
 func strike_gate(u: Dictionary, g: Vector2i) -> Array:
 	u["acted"] = true
+	u["fired"] = turn
 	var n := gate_damage(u) * randf_range(0.9, 1.1)
 	gates[g] = maxf(0.0, gates[g] - n)
 	var ev: Array = [{"k": "gate", "u": u, "at": g, "n": n, "open": gates[g] <= 0.0}]
@@ -688,6 +752,7 @@ func end_side() -> Array:
 			u["stun"] = false
 			u["moved"] = false
 			u["acted"] = false
+		u["home"] = u["pos"]
 	if side == "a":
 		side = "d"
 	else:
@@ -759,7 +824,8 @@ func _arrive(ev: Array) -> void:
 	relief_total += relief["tr"]
 	var u := {"id": units.size(), "side": "d", "gid": "", "name": game.cities[relief["from"]]["name"] + " 구원군", "type": "foot", "s": [55, 55, 40, 40, 40],
 		"tr": tr, "max": tr, "cap": tr, "train": float(D["train"]), "f": tgt["f"], "pos": spot, "moved": false, "acted": false, "lead": false,
-		"mp": 0, "mp_max": 0, "stun": false, "dueled": false, "routs": 0}
+		"mp": 0, "mp_max": 0, "stun": false, "dueled": false, "routs": 0, "home": spot, "fired": -9}
+	u["spec"] = Troops.spec(game, Troops.roster(game, tgt["f"])["foot"][0])
 	units.append(u)
 	relief = {}
 	ev.append({"k": "arrive", "v": u})
@@ -854,6 +920,8 @@ func plan(u: Dictionary) -> Dictionary:
 			# 가장 본성에 가까운 적에게 다가선다
 			base -= _nearest(p, "a", u) * u["max"] * 0.012 + way.get(p, 60) * u["max"] * 0.003
 		base += (TERRAIN[terrain_at(p)]["def"] - 1.0) * u["max"] * 0.06
+		if u["type"] == "siege" and _nearest(p, "d" if atk else "a", u) < 2.0:      # 포는 붙으면 무너진다
+			base -= u["max"] * 0.15
 		if base > bs:
 			bs = base
 			best = {"u": u, "to": p, "act": "wait"}

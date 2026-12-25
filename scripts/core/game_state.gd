@@ -479,10 +479,10 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		add_log("%s이(가) %s과(와)의 동맹을 깨뜨렸다!" % [fname(af), fname(df)], "bad")
 		add_chron("%s, %s과(와)의 동맹을 깨다." % [fname(af), fname(df)], "fork")
 	set_rel(af, df, get_rel(af, df) - 20)
-	var A = {"g": gid, "tr": n, "train": src["train"], "tactic": tactic}
+	var A = {"g": gid, "f": af, "tr": n, "train": src["train"], "tactic": tactic}
 	var own: int = tgt["tr"]
 	var aid: Array = aid_for(tgt, af)
-	var D = {"g": best_gen(tgt["id"], df), "tr": own + aid_total(aid), "own": own, "train": tgt["train"], "def": tgt["def"],
+	var D = {"g": best_gen(tgt["id"], df), "f": df, "tr": own + aid_total(aid), "own": own, "train": tgt["train"], "def": tgt["def"],
 		"terrain": battlefield(src["id"], tgt["id"])}
 	if lord_of(df) != "":
 		set_rel(af, lord_of(df), get_rel(af, lord_of(df)) - 15)
@@ -543,6 +543,10 @@ func battlefield(from: String, to: String) -> Dictionary:
 		t["frozen"] = t["river"]
 		t["river"] = ""
 	return t
+
+
+func troops_data() -> Dictionary:
+	return GameData.troops
 
 
 func weather_def(id: String) -> Dictionary:
@@ -2885,8 +2889,8 @@ func _run_phases() -> void:
 		var tgt: Dictionary = targets[0]
 		var src: Dictionary = neighbors(tgt["id"]).filter(func(o): return o["f"] == a)[0]
 		var gen: String = ph["gen"] if ph["gen"] != "" and people[ph["gen"]]["st"] == "act" else ""
-		var A = {"g": gen, "tr": ph["army"], "train": ph["train"]}
-		var D = {"g": best_gen(tgt["id"], d), "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"],
+		var A = {"g": gen, "f": a, "tr": ph["army"], "train": ph["train"]}
+		var D = {"g": best_gen(tgt["id"], d), "f": d, "tr": tgt["tr"], "train": tgt["train"], "def": tgt["def"],
 			"terrain": battlefield(src["id"], tgt["id"])}
 		var res: Dictionary = await _fight(A, D, src, tgt)
 		res["src"] = src["id"]; res["tgt"] = tgt["id"]; res["af"] = a; res["df"] = d

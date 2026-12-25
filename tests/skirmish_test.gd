@@ -45,6 +45,7 @@ func _initialize() -> void:
 	print("전장 %d개 확인, 갈래 %s" % [maps, ", ".join(kinds.keys())])
 	for k in ["river", "pass", "sea", "frozen", "site:fort", "site:town"]:
 		_check(kinds.has(k), "%s 전장이 나오지 않는다" % k)
+	_troops()
 	Game.new_game("goguryeo")
 	_weather()
 
@@ -121,6 +122,48 @@ func _field(id: String, to: String, tac: String) -> void:
 	_check(s.gates.size() == {"fort": 1, "town": 0}.get(s.site(), 2), "%s: 성문 수가 다르다" % at)
 
 
+## 시대와 나라에 맞는 부대, 무기의 세대, 부대마다의 약점
+func _troops() -> void:
+	for id in GD.troops["units"]:
+		_check(FileAccess.file_exists("res://assets/art/troops/%s.webp" % id), "%s 그림이 없다" % id)
+	for r in GD.troops["roster"]:
+		_check(r["unit"] == "" or GD.troops["units"].has(r["unit"]), "없는 부대 %s" % r["unit"])
+	for x in [["four_kingdoms", "silla", 551, "goguryeo", "horse", "cataphract"], ["four_kingdoms", "silla", 551, "silla", "bow", "crossbow"], ["four_kingdoms", "silla", 551, "silla", "siege", ""],
+			["four_kingdoms", "silla", 650, "silla", "siege", "catapult"], ["goryeo", "goryeo", 1100, "goryeo", "foot", "spear"], ["goryeo", "goryeo", 1104, "goryeo", "foot", "sinbo"],
+			["goryeo", "goryeo", 1380, "goryeo", "siege", "cannon"], ["joseon", "joseon", 1592, "joseon", "bow", "sasu"], ["joseon", "joseon", 1592, "wa", "bow", "wa_gun"],
+			["joseon", "joseon", 1593, "joseon", "bow", "posu"], ["modern", "joseon", 1900, "joseon", "foot", "rifle"], ["modern", "joseon", 1900, "russia", "foot", "russia_rifle"]]:
+		Game.new_game(x[1], x[0])
+		Game.start_year = x[2]
+		_check(Troops.roster(Game, x[3]).get(x[4], [""])[0] == x[5], "%d년 %s의 %s: %s" % [x[2], x[3], x[4], Troops.roster(Game, x[3]).get(x[4])])
+	Game.new_game("joseon", "joseon")
+	Game.start_year = 1592
+	_check(Troops.edge(Game, "wa", "joseon") == [1.25, 1.0] and Troops.edge(Game, "joseon", "wa") == [1.0, 1.25], "1592년의 무기 차이가 다르다")
+	Game.start_year = 1600
+	_check(Troops.edge(Game, "wa", "joseon") == [1.0, 1.0], "1600년에도 무기가 뒤진다")
+	var s = _make(Game.cities["hanseong"], Game.cities["gwangju"], 15000, "front", "a", "command")
+	var u: Dictionary = s.leader("a")
+	var v: Dictionary = s.leader("d")
+	u["pos"] = Vector2i(5, 5)
+	u["home"] = u["pos"]
+	s.set_kind(u, "posu")
+	_check(s.can_hit(u, Vector2i(5, 5), Vector2i(7, 5)) and not s.can_hit(u, Vector2i(5, 6), Vector2i(7, 6)), "조총이 움직이고도 쏜다")
+	s.set_kind(u, "cannon")
+	_check(s.can_hit(u, u["pos"], Vector2i(8, 5)) and not s.can_hit(u, u["pos"], Vector2i(6, 5)), "화포의 거리가 틀리다")
+	v["pos"] = Vector2i(6, 5)
+	s.set_kind(v, "cannon")
+	_check(not s.counters(u, v, u["pos"]), "화포가 반격한다")
+	s.set_kind(u, "hwacha")
+	v["pos"] = Vector2i(8, 5)
+	var w: Dictionary = s.units.filter(func(o): return o["side"] == "d" and o != v)[0]
+	w["pos"] = Vector2i(8, 6)
+	var n: float = w["tr"]
+	s.strike(u, v)
+	_check(w["tr"] < n and not s.can_shoot(u, u["pos"]), "화차가 곁의 적을 못 치거나 쉬지 않고 쏜다")
+	for id in s.kinds_for(u):
+		s.set_kind(u, id)
+		_check(u["spec"]["id"] == id, "병종을 바꿀 수 없다")
+
+
 ## 날씨와 높은 곳, 상륙
 func _weather() -> void:
 	var c: Dictionary = Game.cities["yodong"]
@@ -130,7 +173,7 @@ func _weather() -> void:
 	var d: Dictionary = s.leader("d")
 	a["pos"] = Vector2i(10, 6)
 	d["pos"] = Vector2i(12, 6)
-	d["type"] = "bow"
+	s.set_kind(d, "bow")
 	d["gid"] = Game.gens_of("goguryeo")[0]["id"]
 	d["mp"] = 99
 	d["s"] = [60, 60, 90, 50, 50]
