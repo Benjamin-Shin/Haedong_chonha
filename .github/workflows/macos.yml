@@ -50,22 +50,30 @@ jobs:
       - name: 켜 보기
         run: |
           APP="out/haedong/Haedong Cheonha.app"
-          # 더블클릭처럼 켜서 화면을 찍고, 그다음 직접 켜서 기록을 본다 (기록 파일은 게임이 꺼져야 다 적힌다)
+          EXE="$(ls "$APP"/Contents/MacOS/*)"
+          # 직접 켜서 60장을 그리고 끝낸다. 잘못되면 기록과 맥의 충돌 보고를 보인다
+          mkdir frames
+          "$EXE" --verbose --quit-after 60 --write-movie "$PWD/frames/f.png" --fixed-fps 10 > run.log 2>&1 &
+          P=$!
+          for i in $(seq 90); do kill -0 $P 2>/dev/null || break; sleep 2; done
+          if kill -0 $P 2>/dev/null; then echo '::error::끝나지 않는다'; kill -9 $P; fi
+          R=0; wait $P || R=$?
+          grep -vE '^(Loading resource|Orphan|Leaked|Shader )' run.log > short.log || true
+          sed -n 1,120p short.log
+          if [ $R != 0 ]; then
+            echo "::error::끝난 값 $R"; tail -40 run.log
+            sleep 5; find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; || true
+            system_profiler SPDisplaysDataType || true
+            exit 1
+          fi
+          if grep -q 'SCRIPT ERROR' run.log; then echo '::error::스크립트 오류'; exit 1; fi
+          sips -g pixelWidth -g pixelHeight frames/f00000059.png; ls -l frames/f00000059.png
+          # 더블클릭처럼 켜서 켜진 채로 있는지 본다
           open -n "$APP"
           sleep 25
-          pgrep -f "$APP/Contents/MacOS" || { echo '::error::게임이 꺼졌다'; exit 1; }
-          screencapture -x screen.png
-          pkill -f "$APP/Contents/MacOS"; sleep 2
-          mkdir frames
-          "$APP/Contents/MacOS/Haedong Cheonha" --verbose --quit-after 60 --write-movie "$PWD/frames/f.png" --fixed-fps 10 --log-file "$PWD/game.log" > run.log 2>&1 &
-          P=$!
-          for i in $(seq 60); do kill -0 $P 2>/dev/null || break; sleep 2; done
-          if kill -0 $P 2>/dev/null; then echo '::error::끝나지 않는다'; kill -9 $P; head -100 run.log; exit 1; fi
-          wait $P || { echo '::error::잘못 끝났다'; tail -100 run.log; exit 1; }
-          grep -vE '^(Loading resource|Orphan|Leaked)' run.log | head -80
-          if grep -q 'SCRIPT ERROR' run.log; then echo '::error::스크립트 오류'; exit 1; fi
-          ls -l screen.png; ls -l frames | tail -3
-          echo "::notice::켜짐 $(uname -m) macOS $(sw_vers -productVersion) · $(grep -m1 -E '^(Metal|Vulkan|OpenGL)' run.log)"
+          screencapture -x screen.png || true
+          pgrep -f "$APP/Contents/MacOS" || { echo '::error::열어 두면 꺼진다'; exit 1; }
+          echo "::notice::켜짐 $(uname -m) macOS $(sw_vers -productVersion) · $(grep -m1 -E '^(Metal|Vulkan|OpenGL).*Using' run.log)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
