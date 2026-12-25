@@ -2166,7 +2166,7 @@
 "해마다 봄에 조공을 바치고 보호를 받습니다.": ["Pay tribute every spring and receive protection.", "毎年春に朝貢し、保護を受けます。", "每年春天朝贡，并受到保护。"],
 "병력이 세 배를 크게 넘고 상대의 성이 적을 때만 노려볼 만합니다.": ["Only worth trying when we have well over three times the troops and they hold few cities.", "兵力が三倍を大きく超え、相手の城が少ないときだけ狙う価値があります。", "只有兵力远超三倍且对方城池不多时，才值得一试。"],
 "국경 너머의 소문 · %s": ["Rumors from beyond the border · {0}", "国境の向こうの噂 · {0}", "境外的传闻 · {0}"],
-"%s\n지금 관계 %d · 병력 %s (우리 %s)": ["{0}\nRelations {1} · {2} troops (ours {3})", "{0}\n今の関係{1} · 兵力{2}（我が国{3}）", "{0}\n目前关系{1} · 兵力{2}（我国{3}）"],
+"%s\n지금 관계 %d · 병력 %s (우리 %s)": ["{0}\nRelations {1} · troops {2} (ours {3})", "{0}\n今の関係{1} · 兵力{2}（我が国{3}）", "{0}\n目前关系{1} · 兵力{2}（我国{3}）"],
 "%s에서 온 사신 · %s": ["Envoy from {0} · {1}", "{0}から来た使者 · {1}", "来自{0}的使者 · {1}"],
 "왕이 보내 줄 가망은 %d%%입니다. 뜻을 이루면 공적과 영향력을 얻고, 사이가 나쁜 나라에서 틀어지면 붙잡힐 수도 있습니다.": ["The chance that the king will send you is {0}%. Success brings merit and influence. If it goes wrong in a state on bad terms with us, you may be detained.", "王が送り出してくれる見込みは{0}%です。成し遂げれば功績と影響力を得ます。仲の悪い国でこじれれば、捕らえられることもあります。", "国王准许的把握为{0}%。成功可得功绩与影响力。若在交恶之国谈崩，也可能遭到扣留。"],
 "사행의 결과": ["Outcome of the mission", "使行の結果", "出使的结果"],
