@@ -91,7 +91,7 @@ func _reset() -> void:
 	stories.clear(); outcomes.clear(); phases.clear()
 	births.clear()
 	guide = {}
-	steward_keep = Steward.KEEP; steward_news.clear()
+	steward_keep = Steward.KEEP; steward_news.clear(); travel_news.clear()
 	posting = {}; posting_why.clear()
 	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
@@ -264,7 +264,12 @@ func color_of(f: String) -> Color:
 func cities_of(f: String) -> Array:
 	return cities.values().filter(func(c): return c["f"] == f)
 
+## 이 성에서 일하는 사람들. 길을 가다 묵는 사람(travel.gd)은 빠진다
 func gens_in(cid: String, f: String = "") -> Array:
+	return staying_in(cid, f).filter(func(g): return not Travel.on(g))
+
+## 이 성에 있는 벼슬아치 모두. 길을 가다 묵는 사람도 성이 함락되면 함께 사로잡히거나 달아난다
+func staying_in(cid: String, f: String = "") -> Array:
 	return people.values().filter(func(g): return g["st"] == "act" and g["c"] == cid and (f == "" or g["f"] == f))
 
 func free_in(cid: String) -> Array:
@@ -626,7 +631,8 @@ func _plunder(src: Dictionary, tgt: Dictionary, res: Dictionary, r: Dictionary) 
 
 func _take_captives(city: Dictionary, af: String, df: String) -> Array:
 	var caught: Array = []
-	for g in gens_in(city["id"], df):
+	for g in staying_in(city["id"], df):
+		g.erase("trip")
 		var escape_to = neighbors(city["id"]).filter(func(c): return c["f"] == df)
 		var is_ruler: bool = facs[df]["ruler"] == g["id"]
 		if not escape_to.is_empty() and randf() * 100 < 45 + g["s"][2] / 3.0 + (20 if is_ruler else 0):
@@ -790,6 +796,7 @@ var posting_why: Array = []                  # 그 뒤로 자리가 바뀐 까�
 var steward_keep := Steward.KEEP             # 성을 맡은 성주들이 건드리지 않고 나라 창고에 남겨 둘 금 (steward.gd)
 var guide: Dictionary = {}                    # 길잡이가 어디까지 왔는지 (scripts/ui/era_guide.gd)
 var steward_news: Array = []                 # 왕이 머물게 되어 플레이어에게 돌아온 성: 아직 창으로 알리지 않은 글
+var travel_news: Array = []                  # 길이 끊겨 멈춘 관리: 아직 창으로 알리지 않은 글 (travel.gd)
 var births: Array = []                       # 이번 계절에 가문에 태어났고 아직 창으로 알리지 않은 아이 {id, parent, notes}
 var crowns: Dictionary = {}                  # 마지막으로 알린 나라마다의 군주 (crown.gd)
 var crown_why: Dictionary = {}               # 그 뒤로 죽은 사람과 까닭
@@ -904,6 +911,7 @@ func hero_actions() -> Array:
 	var g: Dictionary = pv(people[hero])
 	var r := role(g)
 	var ok: bool = hero_ap > 0 and not over
+	var here: bool = ok and not Travel.on(g)   # 길을 가는 동안에는 벼슬아치의 일을 하지 못한다
 	var c: Dictionary = cities.get(g["c"], {})
 	var military: bool = Offices.track(g) == "mil"
 	var tk: int = 1 if military else 2
@@ -919,13 +927,13 @@ func hero_actions() -> Array:
 			if r == "왕":
 				out.append(["feast", "연회 · 금 200", "신하들의 충성을 높인다", ok and facs[g["f"]]["gold"] >= 200])
 			else:
-				out.append(["duty", "출전·순찰" if military else "정무 보좌", "공을 세운다 (공적, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +)", ok])
-				out.append(["remonstrate", "간언", "왕에게 바른말을 올린다 (충성·명성, 미움을 살 수도 있다)", ok and g["off"] >= 2])
+				out.append(["duty", "출전·순찰" if military else "정무 보좌", "공을 세운다 (공적, 위험이 조금 있다)" if military else "공을 세운다 (공적, 머무는 성 민심 +)", here])
+				out.append(["remonstrate", "간언", "왕에게 바른말을 올린다 (충성·명성, 미움을 살 수도 있다)", here and g["off"] >= 2])
 				if g["infl"] >= 100:
 					out.append(["faction", "세력 모으기 · 금 150", "영향력이 이미 100이라 더 오를 수 없습니다", false])
 				else:
-					out.append(["faction", "세력 모으기 · 금 150", "조정에 내 사람을 심는다 (영향력 +)", ok and g["gold"] >= 150 and g["off"] >= 2])
-				out.append(["usurp", "왕위를 노린다", "영향력과 병력으로 왕위를 빼앗는다. 실패하면 목숨을 잃는다", ok and (g["off"] >= 3 or g.get("hon", 0) >= 3) and g["infl"] >= 70])
+					out.append(["faction", "세력 모으기 · 금 150", "조정에 내 사람을 심는다 (영향력 +)", here and g["gold"] >= 150 and g["off"] >= 2])
+				out.append(["usurp", "왕위를 노린다", "영향력과 병력으로 왕위를 빼앗는다. 실패하면 목숨을 잃는다", here and (g["off"] >= 3 or g.get("hon", 0) >= 3) and g["infl"] >= 70])
 				if Court.can_ask_city(self, g):
 					out.append(["ask_city", "외직을 청한다", "도읍의 자리를 내놓고 성주로 나간다. 대신·재상이면 명예 관등을 받는다", ok])
 				out.append(["leave", "벼슬을 버린다", "재야로 물러난다", ok])
@@ -1021,6 +1029,7 @@ func hero_act(id: String) -> String:
 			msg = _usurp(g)
 		"leave":
 			g["st"] = "free"
+			g.erase("trip")
 			msg = "벼슬을 버리고 재야로 물러났다."
 		"serve":
 			if randf() * 100 < recruit_chance(c["f"], g) + g["fame"] / 5:
@@ -1660,6 +1669,7 @@ func end_turn() -> void:
 	t += 1
 	hero_ap = HERO_AP
 	meet_ap = Bonds.MEET_AP
+	Travel.season(self)   # 봄의 죽음과 왕의 부름보다 먼저, 길 가는 관리들이 걸음을 옮긴다
 	_economy()
 	_pay_salaries()
 	_drift_relations()
@@ -2737,6 +2747,9 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 			for k in ["met_t", "gift_t", "probed_t", "grudge_t", "left_t"]:
 				g2.erase(k)   # 새 시대는 계절을 0부터 다시 센다
 			g2["f"] = pf2
+			if g2.has("trip"):
+				g2["c"] = g2["trip"]["to"]   # 길을 가던 사람은 그 사이 닿은 것으로 친다
+				g2.erase("trip")
 			if not cities.has(g2["home"]):
 				g2["home"] = capital(pf2)
 			if not cities.has(g2["c"]):
@@ -3233,7 +3246,7 @@ func load_game() -> bool:
 	start_t = int(data.get("start_t", 0)); hero_ap = int(data.get("hero_ap", HERO_AP)); meet_ap = int(data.get("meet_ap", Bonds.MEET_AP)); best_prestige = int(data.get("best_prestige", 0))
 	recall = data.get("recall", {}); recall_t = int(data.get("recall_t", 0))
 	plot = data.get("plot", {}); plot_t = int(data.get("plot_t", 0)); scheme_t = int(data.get("scheme_t", -1))
-	steward_keep = int(data.get("steward_keep", Steward.KEEP)); steward_news.clear()
+	steward_keep = int(data.get("steward_keep", Steward.KEEP)); steward_news.clear(); travel_news.clear()
 	for c in data.get("custom_clans", []):
 		if c.get("custom", false) or not GameData.clans.has(c["id"]):
 			GameData.clans[c["id"]] = c
