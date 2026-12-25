@@ -412,6 +412,40 @@ def s_arrows():
     return room(mix(*p), .7, .2)
 
 
+def _shot(g=1.0):
+    """총 한 방: 짧고 센 터짐과 뒤따르는 울림"""
+    d = .5
+    t = T(d)
+    crack = noise(d, 500, 9000) * np.exp(-t / .018)
+    body = noise(d, 90, 900) * np.exp(-t / .07)
+    return mix((0, crack, 1.0), (0, body, .9), (0, thud(95, .15, .5), .6)) * g
+
+
+@sound
+def s_musket():
+    p = [(0, _shot())] + [(rng.uniform(.03, .4), _shot(rng.uniform(.45, .8))) for _ in range(6)]
+    return room(drive(mix(*p), 1.3), .8, .25, 5000)
+
+
+@sound
+def s_cannon():
+    d = 1.8
+    t = T(d)
+    blast = noise(d, 40, 1400) * np.exp(-t / .16)
+    roll = noise(d, 30, 220) * np.interp(t, [0, .05, .5, d], [0, 1, .45, 0])
+    return room(drive(mix((0, thud(46, .8, .9), 1.3), (0, blast, 1.0), (0, noise(d, 800, 6000) * np.exp(-t / .03), .5), (0, roll, .7)), 1.6), 1.3, .28, 3500)
+
+
+@sound
+def s_rockets():
+    p = []
+    for i in range(12):
+        w = sweep_noise(.55, lambda u: 900 + 2600 * u, .5) * np.interp(T(.55)[:int(.55 * SR)], [0, .04, .3, .55], [0, 1, .5, 0])
+        p.append((i * .055 + rng.uniform(0, .03), w, rng.uniform(.5, .9)))
+        p.append((i * .055, _shot(.25)))
+    return room(mix(*p), .7, .2)
+
+
 @sound
 def s_fire():
     d = 2.6

@@ -49,6 +49,7 @@ var surnames: Array = []         # 나라별 성씨·본관 (data/world/surnames
 var adj: Dictionary = {}        # city id -> Array[String]
 var sea: Dictionary = {}        # "a|b" -> true (바닷길)
 var city_pos: Dictionary = {}   # city id -> Vector2 (지도 좌표)
+var troops: Dictionary = {}         # 싸움에 나오는 부대 (data/troops.json)
 var battle: Dictionary = {}         # 전장과 날씨 (data/battle.json)
 var edge_terrain: Dictionary = {}   # "a|b" -> {river: 강 이름 또는 "", pass: 산맥 이름 또는 "", at: 지도 좌표(건너는 곳)}
 
@@ -111,6 +112,7 @@ func load_era(id: String = DEFAULT_ERA) -> void:
 	_apply_mods()
 	portraits = _read("res://data/portraits.json")
 	battle = _read("res://data/battle.json")
+	troops = _read("res://data/troops.json")
 	adj.clear()
 	sea.clear()
 	city_pos.clear()

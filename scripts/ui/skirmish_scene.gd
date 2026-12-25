@@ -72,10 +72,15 @@ func _deploy() -> void:
 		_say("%s의 부대를 맡았습니다. 나머지 부대는 성을 지키는 장수가 이끕니다." % Game.people[Game.hero]["name"])
 	else:
 		board.zone_cells = sk.deploy_zone()
-		_say("노란 칸 안에서 부대를 눌러 자리를 바꿀 수 있습니다. 준비되면 싸움을 시작하십시오.")
+		_say("노란 칸 안에서 부대를 눌러 자리와 병종을 바꿀 수 있습니다. 준비되면 싸움을 시작하십시오.")
 	_foot_state(false)
-	_menu([["싸움 시작", "start", null, ""], ["모두 맡긴다", "auto", null, "우리 부대도 컴퓨터가 움직인다"]])
 	while true:
+		var items: Array = []
+		if board.chosen != null and sk.role != "officer":
+			for id in sk.kinds_for(board.chosen):
+				var spec := Troops.spec(Game, id)
+				items.append([("✓ " if id == board.chosen["spec"]["id"] else "") + I18n.t(spec["name"]), "kind", id, spec["desc"]])
+		_menu([["싸움 시작", "start", null, ""], ["모두 맡긴다", "auto", null, "우리 부대도 컴퓨터가 움직인다"]] if items.is_empty() else items)
 		var x: Array = await _said
 		if x[0] == "start":
 			break
@@ -86,6 +91,10 @@ func _deploy() -> void:
 			if board.chosen == null:
 				await _esc(x)
 			board.chosen = null
+		if x[0] == "kind":
+			sk.set_kind(board.chosen, x[1])
+			_show_unit(board.chosen)
+			Sfx.play("city")
 		if x[0] == "cell":
 			var p: Vector2i = x[1]
 			var v = sk.unit_at(p)
@@ -105,6 +114,8 @@ func _deploy() -> void:
 				board.place(u)
 				board.chosen = null
 				Sfx.play("city")
+	for u in sk.units:
+		u["home"] = u["pos"]
 	board.zone_cells = []
 	board.chosen = null
 	_menu([])
@@ -246,7 +257,7 @@ func _best_spot(u: Dictionary, stops: Array, at: Vector2i) -> Vector2i:
 	var best: Vector2i = u["pos"]
 	var bs := 1e9
 	for p in stops:
-		if Skirmish.dist(p, at) > sk.range_of(u, p):
+		if not sk.can_hit(u, p, at):
 			continue
 		var v = sk.unit_at(at)
 		var s := Skirmish.dist(p, u["pos"]) * 0.01
@@ -500,10 +511,11 @@ func _show_unit(u: Dictionary) -> void:
 	pic.visible = u["gid"] != ""
 	if u["gid"] != "":
 		pic.set_portrait(Game.portrait(u["gid"]), Game.color_of(u["f"]))
-	var t := "[b]%s[/b]\n%s %s%s\n병력 %d / %d\n통솔 %d · 무력 %d · 지력 %d" % [u["name"], Game.fname(u["f"]), Skirmish.TYPES[u["type"]]["name"],
+	var t := "[b]%s[/b]\n%s %s%s\n병력 %d / %d\n통솔 %d · 무력 %d · 지력 %d" % [u["name"], Game.fname(u["f"]), u["spec"]["name"],
 		" · 대장" if u["lead"] else "", roundi(u["tr"]), roundi(u["max"]), u["s"][0], u["s"][1], u["s"][2]]
 	if u["gid"] != "":
 		t += "\n책략치 %d / %d" % [u["mp"], u["mp_max"]]
+	t += "\n[color=#d8c79f]%s[/color]" % u["spec"]["desc"]
 	card_text.text = t + "\n[color=#b9aa92]%s[/color]" % _terrain_line(u["pos"])
 
 
