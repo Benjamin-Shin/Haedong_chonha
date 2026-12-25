@@ -228,7 +228,7 @@ func _corp() -> void:
 	Feats.check_corp(c)
 	c.t += 2
 	Feats.check_corp(c)
-	_check(c.feats.has("corp_clear_1997") and Feats.got()["corp_clear_1997"]["lv"] == -1, "빚 없는 회사. 난이도는 적지 않는다")
+	_check(c.feats.has("corp_clear_1997") and Feats.got()["corp_clear_1997"]["lv"] == 1, "빚 없는 회사. 현대의 난이도도 적는다")
 	_check("feats" in Corp.SAVED, "기업 저장에 담긴다")
 	c.t = (2029 - c.start_year) * 4 + 3
 	c.over = ""

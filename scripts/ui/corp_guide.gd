@@ -76,6 +76,10 @@ func tip_ready(id: String) -> bool:
 			return c.year() >= 1962
 		"ipo":
 			return c.year() >= 1968 and not f["listed"]
+		"export":
+			return bs.any(func(i): return float(c.ind(i)["dom"]) < 0.7 and CorpScreen.load_of(c, i) >= 0.0 and CorpScreen.load_of(c, i) < CorpScreen.LOAD_HIGH) and f.get("office", {}).is_empty() and c.year() >= 1960
+		"storm":
+			return f.get("hit", false) and f.get("guard", {}).is_empty()
 		"retire":
 			return c.age(c.person(f["chair"])) >= 60
 		"f_crisis":
@@ -92,7 +96,7 @@ func tip_ready(id: String) -> bool:
 func marks(id: String) -> Array:
 	var keys: Array = {"business": ["business"], "build": ["build"], "end": ["end"], "wait": ["end", "profit", "debt"], "judge": ["business"], "family": ["family"],
 		"free": ["help"], "debt": ["money", "debt"], "labor": ["money"], "dirt": ["gov"], "heir": ["family"], "marry": ["family"], "license": ["gov"], "bid": ["rivals"],
-		"open": ["future"], "tech": ["future"], "f_crisis": ["future"], "f_moon": ["future"], "f_window": ["future"], "f_adopt": ["family"], "ipo": ["money"], "retire": ["family"]}.get(id, [])
+		"open": ["future"], "tech": ["future"], "f_crisis": ["future"], "f_moon": ["future"], "f_window": ["future"], "f_adopt": ["family"], "ipo": ["money"], "export": ["export"], "retire": ["family"]}.get(id, [])
 	var out: Array = []
 	for k in keys:
 		var w := alive(screen.spots, k)
@@ -108,7 +112,7 @@ func marks(id: String) -> Array:
 func values() -> Dictionary:
 	var f := c.firm()
 	var out := {"home": c.city_def(f["home"])["name"], "ind": c.iname(c.businesses(f)[0]) if not c.businesses(f).is_empty() else "", "fail": Corp.FAIL_AT, "ap": Corp.AP, "war": Corp.WAR_TURNS,
-		"sprawl": Corp.SPRAWL_FROM, "sprawl_pct": "%.1f" % (Corp.SPRAWL * 100), "unit": roundi(Corp.UNIT * 100), "turns": (c.end_year - c.start_year + 1) * 4, "industries": _industries()}
+		"sprawl": Corp.SPRAWL_FROM, "sprawl_pct": "%.1f" % (Corp.SPRAWL * 100), "repair": roundi(Corp.REPAIR * 100), "unit": roundi(Corp.UNIT * 100), "turns": (c.end_year - c.start_year + 1) * 4, "industries": _industries()}
 	if c.stage == "future":
 		out.merge({"union": Future.union_def(c)["name"], "people": Future.CITY_PEOPLE, "relief": roundi(Future.relief(c)), "share": Future.SHARE_INFL, "crew": Future.CREW})
 	return out

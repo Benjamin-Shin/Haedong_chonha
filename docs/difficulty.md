@@ -1,6 +1,6 @@
 # 난이도
 
-싸움, 살림, 재해, 외교 네 칸을 저마다 이야기·보통·어려움으로 맞춘다. 값은 `data/world/difficulty.json`, 규칙은 `scripts/core/difficulty.gd`에 있다. 현대와 미래에는 아직 들지 않는다.
+싸움, 살림, 재해, 외교 네 칸을 저마다 이야기·보통·어려움으로 맞춘다. 값은 `data/world/difficulty.json`, 규칙은 `scripts/core/difficulty.gd`에 있다. 현대와 미래는 시장과 위기 두 칸을 쓴다.
 
 - 보통은 모든 값이 1이나 0이다. 난이도가 생기기 전의 세기 그대로다.
 - 시작할 때 한 단계를 고르거나 네 칸을 따로 맞춘다(`main.gd _pick_difficulty`). ESC 메뉴의 옵션에서 놀다가 바꾼다.
@@ -18,5 +18,15 @@
 | 재해 | `rate` 우리나라에 드는 횟수 | 50% | 100% | 140% | `Woes._roll` |
 | | `harm` 피해 | 70% | 100% | 120% | `Woes._hurt` |
 | 외교 | `chance` 제안을 받아들일 가망 | +15%p | 0 | -10%p | `Game.diplomacy`, `vassal_chance` |
+
+## 현대와 미래
+
+상태는 `Corp.diff`와 `Corp.diff_low`이고, 칸은 `corp_knobs`다. 창업 창에서 한 단계를 고르고 옵션에서 두 칸을 따로 바꾼다. 난이도가 없던 옛 저장은 보통이다.
+
+| 칸 | 값 | 이야기 | 보통 | 어려움 | 쓰는 곳 |
+|---|---|---|---|---|---|
+| 시장 | `want` 우리 물건을 찾는 손님 | 120% | 100% | 95% | `Corp._market` |
+| 위기 | `harm` 나쁜 사건의 깊이, 태풍 피해, 미래의 위기가 자라는 빠르기 | 70% | 100% | 120% | `Corp._deep`, `storm`, `Future.growth` |
+| | `rate` 태풍과 큰물의 횟수 | 50% | 100% | 140% | `Corp._weather`, `Future._crises` |
 
 새 값을 더할 때는 `knobs`에 키를 더하고 `Difficulty.v(game, 칸, 키)`로 읽는다.

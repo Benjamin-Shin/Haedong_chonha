@@ -86,7 +86,7 @@ static func who(game) -> String:
 ## 이 판에서 가장 낮았던 난이도의 번호 (네 칸 가운데 가장 낮은 것)
 static func level(game) -> int:
 	var lv := 2
-	for k in Difficulty.knobs():
+	for k in Difficulty.knobs(game):
 		lv = mini(lv, int(game.diff_low.get(k["id"], 1)))
 	return lv
 
@@ -172,7 +172,7 @@ static func check_corp(c: Corp) -> void:
 		if c.feats.has(d["id"]) or d["era"] != c.stage or not met_corp(c, d["when"]):
 			continue
 		c.feats[d["id"]] = mini(c.year(), c.end_year)
-		if _earn(d["id"], mini(c.year(), c.end_year), "%s %s" % [c.firm()["name"], c.person(c.firm()["chair"]).get("name", "")], -1):
+		if _earn(d["id"], mini(c.year(), c.end_year), "%s %s" % [c.firm()["name"], c.person(c.firm()["chair"]).get("name", "")], level(c)):
 			fresh = true
 			c._log("업적 「%s」" % d["name"], "good")
 	if fresh:

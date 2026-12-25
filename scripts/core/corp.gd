@@ -19,6 +19,9 @@ const WAR_TURNS := 4
 const SPRAWL := 0.006            # 업종이 SPRAWL_FROM을 넘으면 하나마다 모든 사업의 이익률이 이만큼 깎인다
 const SPRAWL_FROM := 5
 const AI_EDGE := 0.015           # 컴퓨터 기업의 이익률 덤 (플레이어보다 서투른 몫)
+const REACH := [0.8, 0.95, 1.1, 1.25]   # 해외 지사 단계마다 그 나라 손님에게 보이는 정도
+const GUARD := 0.5               # 둑을 쌓은 도시가 재해에 다치는 몫
+const REPAIR := 0.7              # 부서진 설비를 고치는 값 (새로 짓는 값의 몇 배)
 const MIN_RIVALS := 5            # 경쟁 기업이 이보다 적으면 새 기업이 일어선다
 const NEWCOMERS := ["가온누리", "두레박", "먼동", "솔바람", "미리내", "너울가지", "한마루터", "샛별돌", "별마루", "온새미", "한울벗", "늘봄터", "아라찬", "도담길", "하늬누리", "여울목", "새녘", "마루벼리"]
 const ADULT := 20
@@ -41,6 +44,7 @@ var inds: Array = []             # 업종 정의 (corp.json)
 var scale_pts: Array = []
 var rate_pts: Array = []
 var estates: Array = []
+var exports: Array = []          # 수출 시장 정의 (corp.json)
 var event_defs: Array = []
 var _cities: Dictionary = {}     # 도시 id -> 정의 (map.json)
 var _open: Array = []            # 기업이 들어갈 수 있는 도시 id
@@ -56,7 +60,7 @@ var me := ""                     # 플레이어 기업 id
 var firms: Dictionary = {}
 var people: Dictionary = {}
 var ap := AP
-var mods: Array = []             # 경기·이익률·금리에 붙은 한시 효과 {k, ind, v, until}
+var mods: Array = []             # 경기·이익률·금리에 붙은 한시 효과 {k, ind, v, until}. 수출(export)은 to에 시장 id가 더 붙는다
 var wars: Array = []             # 출혈 경쟁 {a, b, ind, until}
 var sale: Array = []             # 나온 매물 {from, ind, plants, until}
 var fired: Dictionary = {}
@@ -72,10 +76,12 @@ var next_id := 0
 var feats: Dictionary = {}       # 이 회사가 이룬 업적 {id: 해} (feats.gd)
 var market: Dictionary = {}      # 업종 -> {size, share: {기업: 몫}}
 var city_share: Dictionary = {}  # 도시 -> {기업: 매출}, "_all" = 도시 내수 전체
+var diff: Dictionary = {}        # 난이도 {칸: 단계} (difficulty.gd). 비어 있으면 보통
+var diff_low: Dictionary = {}    # 이 판에서 가장 낮았던 단계 {칸: 번호}
 var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail", "feats"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail", "feats", "diff", "diff_low"]
 
 
 func _init() -> void:
@@ -85,10 +91,12 @@ func _init() -> void:
 	scale_pts = d["scale"]
 	rate_pts = d["rate"]
 	estates = d["estates"]
+	exports = d["exports"]
 	event_defs = _read("corp_events.json")["events"]
 	variant = GameData.variant
 	if variant != "":
 		estates = GameData.variant_data["corp"]["estates"]
+		GameData._merge_by_id(exports, GameData.variant_data["corp"].get("exports", []))
 		event_defs = GameData.variant_data["events"].duplicate()
 	event_defs = event_defs + Future.events(variant)
 	for c in GameData.map["cities"]:
@@ -156,6 +164,42 @@ func mod(kind: String, id: String = "") -> float:
 
 func demand(id: String) -> float:
 	return at(ind(id)["demand"], now()) * mod("demand", id) * Future.demand(self, id)
+
+## 수출 시장마다 한 계절에 사 가는 양 {시장: 양}. 업종마다 잘 팔리는 나라가 다르고(likes), 사건이 시장을 따로 흔든다.
+func outside(id: String) -> Dictionary:
+	var all: float = demand(id) * (1.0 - float(ind(id)["dom"]))
+	var out := {}
+	var sum := 0.0
+	for m in exports:
+		out[m["id"]] = at(m["weight"], now()) * float(m["likes"].get(id, 1.0))
+		sum += out[m["id"]]
+	for k in out:
+		out[k] *= all / sum * export_mod(k, id)
+	return out
+
+## 사건이 이 수출 시장을 몇 배로 만들었는가
+func export_mod(to: String, id: String) -> float:
+	var v := 1.0
+	for m in mods:
+		if m["k"] == "export" and m["to"] in ["all", to] and m["ind"] in ["all", id]:
+			v *= m["v"]
+	return v
+
+## 국내와 수출을 합친 한 계절 시장
+func size_of(id: String) -> float:
+	var v: float = demand(id) * float(ind(id)["dom"])
+	for q in outside(id).values():
+		v += q
+	return v
+
+func export_def(to: String) -> Dictionary:
+	for m in exports:
+		if m["id"] == to:
+			return m
+	return {}
+
+func office(f: Dictionary, to: String) -> int:
+	return f.get("office", {}).get(to, 0)
 
 ## 설비 한 단위의 크기(한 계절 매출 능력)와 값
 func unit(id: String) -> float:
@@ -308,6 +352,8 @@ func _grow_rival(f: Dictionary, fresh: Array) -> void:
 	_merge(f)
 	for c in open_cities():
 		f["branch"][c] = maxi(1, f["branch"].get(c, 0))
+	for m in exports:
+		_open_office(f, m["id"])
 	f["debt"] = book(f) * 0.3
 	f["rep"] = rng.randf_range(35, 55)
 	f["infl"] = rng.randf_range(15, 35)
@@ -554,7 +600,7 @@ func margin(f: Dictionary, id: String) -> float:
 				m -= 0.03
 	return m
 
-## 한 계절의 시장: 업종마다 내수는 도시별로, 수출은 한 덩어리로 나눈다. 설비보다 많이 팔 수는 없고 남은 손님은 한 번 더 나눈다.
+## 한 계절의 시장: 업종마다 내수는 도시별로, 수출은 네 시장별로 나눈다. 설비보다 많이 팔 수는 없고 남은 손님은 한 번 더 나눈다.
 func _market() -> void:
 	market.clear()
 	city_share.clear()
@@ -568,10 +614,14 @@ func _market() -> void:
 	var fs := alive_firms()
 	for f in fs:
 		f["sales"] = {}
+		f["out"] = {}   # 시장마다 판 수출
 	for d in open_inds():
 		var id: String = d["id"]
-		var size := demand(id)
-		var dom: float = d["dom"]
+		var home: float = demand(id) * float(d["dom"])
+		var out := outside(id)
+		var size := home
+		for k in out:
+			size += out[k]
 		var rest := lerpf(2.4, 1.0, clampf((now() - 1953) / 40.0, 0, 1))   # 중소기업과 외국 제품
 		var players: Array = []
 		for f in fs:
@@ -584,9 +634,9 @@ func _market() -> void:
 			for p in f["plants"]:
 				if p["ind"] == id and p["at"] <= t:
 					own[p["city"]] = true
-			players.append({"f": f, "cap": cp, "a": pull(f, id), "own": own, "want": 0.0, "city": {}})
+			players.append({"f": f, "cap": cp, "a": pull(f, id), "own": own, "want": 0.0, "city": {}, "out": {}})
 		for c in cs:
-			var q: float = size * dom * wt[c] / tw
+			var q: float = home * wt[c] / tw
 			city_share[c]["_all"] += q
 			var sum := rest
 			for p in players:
@@ -596,11 +646,17 @@ func _market() -> void:
 				var g: float = q * p["_x"] / sum
 				p["city"][c] = g
 				p["want"] += g
-		var xsum := rest
+		for k in out:
+			var xsum := rest
+			for p in players:
+				xsum += p["a"] * REACH[office(p["f"], k)]
+			for p in players:
+				var g: float = out[k] * p["a"] * REACH[office(p["f"], k)] / xsum
+				p["out"][k] = g
+				p["want"] += g
 		for p in players:
-			xsum += p["a"] * 0.8
-		for p in players:
-			p["want"] += size * (1.0 - dom) * p["a"] * 0.8 / xsum
+			if p["f"]["id"] == me:
+				p["want"] *= Difficulty.v(self, "market", "want")
 		# 설비가 모자란 기업이 놓친 손님의 6할은 여유 있는 기업이 가져간다
 		var spill := 0.0
 		var room := 0.0
@@ -617,6 +673,9 @@ func _market() -> void:
 			for c in p["city"]:
 				if p["want"] > 0:
 					city_share[c][p["f"]["id"]] = city_share[c].get(p["f"]["id"], 0.0) + p["city"][c] * sold / p["want"]
+			for k in p["out"]:
+				if p["want"] > 0:
+					p["f"]["out"][k] = p["f"]["out"].get(k, 0.0) + p["out"][k] * sold / p["want"]
 		market[id] = {"size": size, "share": share}
 
 ## 도시에서 가장 많이 파는 기업 [id, 몫]. 몫이 너무 작으면 ["", 0].
@@ -642,6 +701,8 @@ func _books(f: Dictionary) -> void:
 	for c in f["branch"]:
 		br += f["branch"][c] * weight(c)
 	gain -= br * scale() * 0.004
+	for k in f.get("office", {}):
+		gain -= f["office"][k] * scale() * 0.01
 	gain -= people.values().filter(func(p): return p["pro"] and p["alive"] and p["firm"] == f["id"]).size() * scale() * 0.03
 	gain += Future.moon_income(self, f["id"])
 	gain -= f["debt"] * rate() / 4.0 + f["policy"] * minf(0.08, rate()) / 4.0
@@ -768,6 +829,66 @@ func _drop_heads(f: Dictionary) -> void:
 	for id in f["head"].keys():
 		if not id in b:
 			f["head"].erase(id)
+
+## 해외 지사를 한 단계 키우는 값
+func office_cost(f: Dictionary, to: String) -> float:
+	return scale() * (0.1 + at(export_def(to)["weight"], now()) * 0.6) * (office(f, to) + 1)
+
+func act_office(to: String) -> Dictionary:
+	var f := firm()
+	var d := export_def(to)
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if year() < int(d["from"]):
+		return _r(false, "%s에는 %d년부터 지사를 낼 수 있다." % [d["name"], int(d["from"])])
+	if office(f, to) >= REACH.size() - 1:
+		return _r(false, "이 시장의 지사는 더 키울 수 없다.")
+	var cost := office_cost(f, to)
+	if cost > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_pay(f, cost)
+	_open_office(f, to)
+	return _r(true, "%s 지사를 %d단계로 키웠다 (%s)." % [d["name"], office(f, to), money(cost)])
+
+func _open_office(f: Dictionary, to: String) -> void:
+	if not f.has("office"):
+		f["office"] = {}
+	f["office"][to] = mini(REACH.size() - 1, office(f, to) + 1)
+
+## 이 도시에 있는 이 기업 공장의 값
+func _worth(f: Dictionary, city: String) -> float:
+	var v := 0.0
+	for p in f["plants"]:
+		if p["city"] == city:
+			v += p["cap"] * float(ind(p["ind"])["k"])
+	return v
+
+func guarded(f: Dictionary, city: String) -> bool:
+	return f.get("guard", {}).has(city)
+
+func guard_cost(f: Dictionary, city: String) -> float:
+	return maxf(scale() * 0.15, _worth(f, city) * 0.08)
+
+func _build_guard(f: Dictionary, city: String) -> void:
+	_pay(f, guard_cost(f, city))
+	if not f.has("guard"):
+		f["guard"] = {}
+	f["guard"][city] = true
+
+## 공장을 지키는 둑과 배수로. 그 도시의 태풍과 큰물 피해가 절반이 된다.
+func act_guard(city: String) -> Dictionary:
+	var f := firm()
+	if ap <= 0:
+		return _r(false, "이번 계절의 결재를 다 썼다.")
+	if guarded(f, city):
+		return _r(false, "이미 둑을 쌓았다.")
+	var cost := guard_cost(f, city)
+	if cost > means(f):
+		return _r(false, "돈이 모자란다.")
+	_spend_ap()
+	_build_guard(f, city)
+	return _r(true, "%s의 공장 둘레에 둑을 쌓았다 (%s)." % [city_def(city)["name"], money(cost)])
 
 func branch_cost(city: String) -> float:
 	return scale() * (0.25 + weight(city) * 0.06)
@@ -1292,6 +1413,7 @@ func end_turn() -> void:
 	if t == (2001 - start_year) * 4 and start_year < 2000:
 		_millennium()
 	_run_events()
+	_weather()
 	_offers()
 	_strikes()
 	_market()   # 지도와 창에 이번 계절의 전망을 보여 준다
@@ -1565,6 +1687,15 @@ func resolve(i: int) -> String:
 			return ""
 		"split":
 			return _split(p, i)
+		"storm":
+			if i == 0:
+				_pay(f, p["cost"])
+				_mend(f, p["lost"])
+			elif i == 1:
+				_pay(f, p["aid"])
+				f["rep"] = minf(100, f["rep"] + 9)
+				f["labor"] = minf(100, f["labor"] + 6)
+			return ""
 		"union":
 			return Future.finish_union(self, i)
 		"scandal":
@@ -1659,13 +1790,87 @@ func _run_events() -> void:
 		if e.has("choices"):
 			prompts.append({"kind": "event", "bg": background_of(e["id"]), "title": e["title"], "text": "\n".join(e["lines"]), "options": e["choices"].map(func(c): return "%s · %s" % [c["label"], c["hint"]]), "choices": e["choices"]})
 
+# ───────────── 태풍과 큰물 ─────────────
+## 해마다 가을에는 태풍이, 여름에는 큰물이 들 수 있다 (미래의 큰물은 기후 위기가 정한다, future.gd _crises). 사건으로 온 해에는 더 오지 않는다.
+func _weather() -> void:
+	if stage == "future" or not season() in [1, 2]:
+		return
+	if event_defs.any(func(e): return int(e["year"]) == year() and e.get("effects", []).any(func(x): return x.has("storm"))):
+		return
+	var sea := season() == 2
+	if rng.randf() >= (0.1 if sea else 0.05) * Difficulty.v(self, "crisis", "rate"):
+		return
+	var spots: Array = open_cities().filter(func(x): return (not sea or city_def(x)["port"]) and alive_firms().any(func(f): return _worth(f, x) > 0))
+	if spots.is_empty():
+		return
+	var hit: Array = [_pick(spots)]
+	if sea:
+		hit += GameData.adj[hit[0]].filter(func(x): return x in open_cities()).slice(0, 2)
+	var name := "태풍" if sea else "큰물"
+	var names := "·".join(hit.map(func(x): return city_def(x)["name"]))
+	if not storm(hit, rng.randf_range(0.1, 0.22) if sea else rng.randf_range(0.07, 0.16), name):
+		return
+	_chron("%s, %s을(를) 덮치다." % [name, names], "")
+	stories.append({"id": "corp_storm", "title": name, "date": date_str(), "lines": [
+		"밤새 바람이 지붕을 뜯고 바닷물이 부두를 넘었습니다. %s의 공장이 물에 잠겼습니다." % names if sea else "사흘 내린 비에 강이 둑을 넘었습니다. %s의 공장 바닥까지 흙탕물이 찼습니다." % names,
+		"이 이야기에서만 일어난, 지어낸 재해입니다."]})
+
+## cities의 공장이 v만큼 부서진다. 우리 공장이 다쳤으면 어떻게 할지 묻고 true. 경쟁 기업은 돈이 있으면 고친다.
+func storm(cities: Array, v: float, name: String) -> bool:
+	var mine := false
+	for f in alive_firms():
+		var lost: Array = []
+		var worth := 0.0
+		for p in f["plants"]:
+			if not p["city"] in cities:
+				continue
+			var part: float = minf(0.6, v * (GUARD if guarded(f, p["city"]) else 1.0) * (Difficulty.v(self, "crisis", "harm") if f["id"] == me else 1.0))
+			lost.append([p["city"], p["ind"], p["cap"] * part])
+			worth += p["cap"] * part * float(ind(p["ind"])["k"])
+			p["cap"] *= 1.0 - part
+		if lost.is_empty():
+			continue
+		var cost := worth * REPAIR
+		if f["id"] != me:
+			if f["cash"] > cost:
+				_pay(f, cost)
+				_mend(f, lost)
+			continue
+		mine = true
+		f["hit"] = true   # 길잡이의 귀띔
+		var where: Array = []
+		for x in lost:
+			if not city_def(x[0])["name"] in where:
+				where.append(city_def(x[0])["name"])
+		_log("%s에 우리 공장이 부서졌다: %s" % [name, "·".join(where)], "bad")
+		var aid := worth * 0.25 + scale() * 0.1
+		prompts.append({"kind": "storm", "title": "%s이(가) 지나간 뒤" % name, "text": "%s의 공장이 부서져 설비 %s어치를 잃었습니다. 무엇부터 할까요?" % ["·".join(where), money(worth)],
+			"options": ["공장부터 고친다 · %s, 다음 계절에 다시 돈다" % money(cost), "집을 잃은 이웃부터 돕는다 · %s, 평판과 노사가 오르고 공장은 부서진 채로 남는다" % money(aid), "그대로 둔다 · 돈을 아낀다"],
+			"lost": lost, "cost": cost, "aid": aid})
+	return mine
+
+## 부서진 설비를 다음 계절까지 되살린다.
+func _mend(f: Dictionary, lost: Array) -> void:
+	for x in lost:
+		f["plants"].append({"city": x[0], "ind": x[1], "cap": x[2], "at": t + 1})
+	_merge(f)
+
+## 난이도가 나쁜 효과의 깊이를 바꾼다. 좋은 효과는 그대로 둔다.
+func _deep(kind: String, v: float) -> float:
+	var h := Difficulty.v(self, "crisis", "harm")
+	if kind in ["demand", "limit", "export"]:
+		return maxf(0.1, 1.0 - (1.0 - v) * h) if v < 1.0 else v
+	return v * h if (v > 0) == (kind in ["rate", "oil"]) else v
+
 ## 효과 묶음. 알릴 말이 있으면 돌려준다.
 func _apply(effects: Array) -> String:
 	var f := firm()
 	var out: Array = []
 	for e in effects:
 		if e.has("mod"):
-			mods.append({"k": e["mod"], "ind": e.get("ind", "all"), "v": e["v"], "until": t + int(e["turns"])})
+			mods.append({"k": e["mod"], "ind": e.get("ind", "all"), "v": _deep(e["mod"], e["v"]), "until": t + int(e["turns"])})
+			if e.has("to"):
+				mods[-1]["to"] = e["to"]
 			continue
 		for k in e:
 			var v = e[k]
@@ -1746,6 +1951,10 @@ func _apply(effects: Array) -> String:
 						out.append("평소에 쌓은 믿음 덕분에 큰 다툼 없이 넘어갔다.")
 				"crisis", "fame", "mars", "flood", "mood":
 					Future.effect(self, k, v)
+				"storm":
+					storm(v["at"], v["v"], v["name"])
+				"office":
+					_open_office(f, v)
 				"dump_sale":
 					for x in rivals():
 						var b := businesses(x)
@@ -1818,6 +2027,15 @@ func _ai(f: Dictionary) -> void:
 		if not a.is_empty() and branch_cost(a[0]) < room * 0.2:
 			_pay(f, branch_cost(a[0]))
 			f["branch"][a[0]] = 1
+	if rng.randf() < 0.06 and businesses(f).any(func(x): return float(ind(x)["dom"]) < 0.7):
+		var to: Dictionary = _pick(exports)
+		if year() >= int(to["from"]) and office(f, to["id"]) < 2 and office_cost(f, to["id"]) < room * 0.15:
+			_pay(f, office_cost(f, to["id"]))
+			_open_office(f, to["id"])
+	if rng.randf() < 0.03:
+		var bare: Array = f["plants"].map(func(p): return p["city"]).filter(func(x): return city_def(x)["port"] and not guarded(f, x))
+		if not bare.is_empty() and guard_cost(f, bare[0]) < room * 0.1:
+			_build_guard(f, bare[0])
 	# 투자: 잘 팔리는 사업을 늘리거나 좋아하는 새 업종에 들어간다
 	var best := ""
 	var best_v := 0.0
