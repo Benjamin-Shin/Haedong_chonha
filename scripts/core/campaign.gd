@@ -114,8 +114,8 @@ static func plan(game, src: Dictionary, tgt: Dictionary, n: int, gen: String) ->
 	var dg: String = game.best_gen(tgt["id"], tgt["f"])
 	var ter: Dictionary = game.battlefield(src["id"], tgt["id"])
 	var tac: String = AI._pick_tactic(game, gen, dg, ter)
-	var odds: float = Battle.odds(game, {"g": gen, "tr": n, "train": src["train"], "tactic": tac},
-		{"g": dg, "tr": tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"])), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, SIMS)
+	var odds: float = Battle.odds(game, {"g": gen, "f": src["f"], "tr": n, "train": src["train"], "tactic": tac},
+		{"g": dg, "f": tgt["f"], "tr": tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"])), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, SIMS)
 	var p := {"src": src["id"], "tgt": tgt["id"], "n": n, "gen": gen, "tactic": tac, "odds": odds}
 	p.merge(weigh(game, src, tgt, n, odds))
 	return p

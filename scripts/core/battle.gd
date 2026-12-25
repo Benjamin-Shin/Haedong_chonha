@@ -1,7 +1,7 @@
 class_name Battle
 extends RefCounted
 ## 공성전 자동 판정. 프로토타입(HTML)과 같은 공식이다.
-## side = { "g": 장수 id 또는 "", "tr": 병력, "train": 훈련, "def": 성벽(수비만) }
+## side = { "g": 장수 id 또는 "", "tr": 병력, "train": 훈련, "def": 성벽(수비만), "f": 나라(무기의 세대를 견준다) }
 
 const BASE_STATS := [40, 40, 40, 40, 40]
 const WALL_DIV := 1000.0   # 성벽 999면 수비력 2배
@@ -157,6 +157,9 @@ static func open(game, a: Dictionary, d: Dictionary) -> Dictionary:
 					at *= 0.9
 					tt = "유인책 실패. 거짓 퇴각을 간파한 수비군이 역습했다."
 		rounds.append({"at": at, "dt": dt, "def": def, "key": true, "text": "[%s] %s" % [tn, tt]})
+	var edge := Troops.edge(game, a.get("f", ""), d.get("f", ""))
+	if edge != [1.0, 1.0]:
+		rounds.append({"at": at, "dt": dt, "def": def, "key": true, "text": "무기: %s." % Troops.edge_text(game, a["f"], d["f"])})
 	var tmul := 1.0
 	if river:
 		tmul *= RIVER_DEF
@@ -172,7 +175,7 @@ static func open(game, a: Dictionary, d: Dictionary) -> Dictionary:
 		rounds.append({"at": at, "dt": dt, "def": def, "key": true, "text": "지형: 수비군이 %s의 이점을 안고 싸운다." % " · ".join(
 			([str(ter["river"]) + " 강변"] if river else []) + ([str(ter["pass"]) + " 고갯길"] if pass_ else []) + (["물가"] if sea else []) + ([fort_name(ter) + " 비탈"] if fort else []))})
 	return {"a": a, "d": d, "sa": stats_of(game, a["g"]), "sd": stats_of(game, d["g"]), "at": at, "dt": dt, "def": def,
-		"walls": walls, "tmul": tmul, "rounds": rounds, "duel": null, "tactic": tac, "tactic_ok": tac_ok,
+		"walls": walls, "tmul": tmul, "edge": edge, "rounds": rounds, "duel": null, "tactic": tac, "tactic_ok": tac_ok,
 		"r": 0, "deal": 1.0, "take": 1.0, "win": false, "rout": false}
 
 
@@ -216,8 +219,8 @@ static func step(st: Dictionary) -> bool:
 	st["r"] += 1
 	var pa = power(at, sa, a["train"])
 	var pd = power(dt, sd, d["train"], st["def"] if st["walls"] else 0.0) * st["tmul"]
-	var da = pd * 0.06 * randf_range(0.8, 1.2) * st["deal"]
-	var dd = pa * 0.06 * randf_range(0.8, 1.2) * st["take"]
+	var da = pd * 0.06 * randf_range(0.8, 1.2) * st["deal"] * st["edge"][1] / st["edge"][0]
+	var dd = pa * 0.06 * randf_range(0.8, 1.2) * st["take"] * st["edge"][0] / st["edge"][1]
 	var text = ""
 	if sa[2] > sd[2] + 10 and d.get("weather", "") != "rain" and randf() < 0.2:
 		dd += dt * 0.08

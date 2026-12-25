@@ -2303,6 +2303,9 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		box.add_child(_text("원군: " + ", ".join(aid.map(func(a): return "%s %d명" % [Game.fname(a["f"]), a["n"]]))))
 	var ter: Dictionary = Game.battlefield(src_id, tgt_id)
 	box.add_child(_text("지형: " + Battle.terrain_text(ter)))
+	var arms := Troops.edge_text(Game, src["f"], tgt["f"])
+	if arms != "":
+		box.add_child(_text("무기: " + arms))
 	var ob = OptionButton.new()
 	for g in gs:
 		ob.add_item("%s (통%d 무%d 지%d)" % [g["name"], g["s"][0], g["s"][1], g["s"][2]])
@@ -2323,8 +2326,8 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		var tac: String = tac_of.call()
 		var t: Dictionary = Battle.TACTICS[tac]
 		tdesc.text = t["desc"] + ("" if tac == "front" else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
-		var p = Battle.odds(Game, {"g": gid_of.call(), "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
-			{"g": dg, "tr": tgt["tr"] + Game.aid_total(aid), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
+		var p = Battle.odds(Game, {"g": gid_of.call(), "f": src["f"], "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
+			{"g": dg, "f": tgt["f"], "tr": tgt["tr"] + Game.aid_total(aid), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
 		odds_l.text = "자동으로 처리할 때의 승산 %d%%" % roundi(p * 100)
 	var fill_tacs = func(_i = 0):
 		var keep: String = tac_of.call()
@@ -2456,6 +2459,9 @@ func _on_battle(ctx: Dictionary) -> Variant:
 	if D.get("weather", "clear") != "clear":
 		var sky: Dictionary = Game.weather_def(D["weather"])
 		text += "\n%s: %s" % [sky["name"], sky["desc"]]
+	var arms := Troops.edge_text(Game, ctx["src"]["f"], ctx["tgt"]["f"])
+	if arms != "":
+		text += "\n무기: " + arms
 	if ctx["role"] == "officer":
 		text += "\n\n%s은(는) 성을 지키는 한 부대를 맡습니다." % Game.people[Game.hero]["name"]
 	var opts = ["직접 싸운다", "자동으로 처리"]
