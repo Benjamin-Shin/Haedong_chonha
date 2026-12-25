@@ -48,6 +48,23 @@ static func tex(rel: String) -> Texture2D:
 	return t
 
 
+## 자리를 아는 그림을 연다. 게임에 든 것은 그대로, 꾸러미의 것은 파일에서 읽는다. 읽지 못하면 얼굴 없는 실루엣.
+static func picture(path: String) -> Texture2D:
+	if path.begins_with("res://"):
+		return load(path)
+	if not _cache.has(path):
+		var img := Image.load_from_file(path) if FileAccess.file_exists(path) else null
+		_cache[path] = ImageTexture.create_from_image(img) if img != null and not img.is_empty() else load("res://assets/portraits/default_m.webp")
+	return _cache[path]
+
+
+## 꾸러미를 다시 읽으면 바뀐 그림도 다시 연다
+static func forget_files() -> void:
+	for k in _cache.keys():
+		if not k.begins_with("res://") and k.is_absolute_path():
+			_cache.erase(k)
+
+
 static func icon(name: String) -> Texture2D:
 	var key = "icon:" + name
 	if _cache.has(key):
@@ -115,6 +132,11 @@ static func emblem(faction: String) -> Texture2D:
 
 
 static func event(script_id: String) -> Texture2D:
+	var own := Mods.pic("events/" + script_id)     # 켠 꾸러미의 그림이 먼저다
+	if own != "":
+		var t := picture(own)
+		if t != null:
+			return t
 	return tex("events/%s" % script_id)
 
 

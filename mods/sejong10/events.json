@@ -1,0 +1,98 @@
+{
+ "events": [
+  {
+   "_doc": "replaces: 이 사건이 일어나면 계유정난, 세조 즉위, 사육신은 일어나지 않는다",
+   "id": "sejong10_live",
+   "year": 1449,
+   "season": 2,
+   "needs": {
+    "ruler_is": {
+     "joseon": "js04"
+    }
+   },
+   "effects": [
+    {
+     "type": "live_on",
+     "person": "js04",
+     "to": 1460
+    },
+    {
+     "type": "live_on",
+     "person": "js05",
+     "to": 1475
+    },
+    {
+     "type": "fact",
+     "name": "sejong10_recovered"
+    }
+   ],
+   "replaces": [
+    "sy_1453",
+    "sejo_1455",
+    "ssm_1456"
+   ],
+   "chron": "세종이 병을 이기고 자리에서 일어나다.",
+   "script": "sejong10_live"
+  },
+  {
+   "id": "sejong10_school",
+   "year": 1455,
+   "season": 0,
+   "needs": {
+    "ruler_is": {
+     "joseon": "js04"
+    }
+   },
+   "requires_facts": [
+    "sejong10_recovered"
+   ],
+   "effects": [
+    {
+     "type": "loyalty",
+     "faction": "joseon",
+     "add": 8
+    },
+    {
+     "type": "gain",
+     "person": "sejong10_seo",
+     "fame": 30,
+     "merit": 20
+    }
+   ],
+   "chron": "세종이 고을마다 훈민정음을 가르치는 배움터를 열게 하다.",
+   "script": "sejong10_school"
+  }
+ ],
+ "scripts": [
+  {
+   "id": "sejong10_live",
+   "title": "1449년, 임금이 일어나다",
+   "lines": [
+    {
+     "text": "여러 해 눈병과 소갈로 고생하던 임금이 가을바람이 불자 자리에서 일어났다."
+    },
+    {
+     "who": "sejong10_seo",
+     "text": "전하, 오늘은 맥이 고르십니다. 책은 하루에 한 권만 보소서."
+    },
+    {
+     "who": "js04",
+     "text": "한 권이라. 두꺼운 것으로 골라야겠구나."
+    }
+   ]
+  },
+  {
+   "id": "sejong10_school",
+   "title": "1455년, 고을의 배움터",
+   "lines": [
+    {
+     "text": "임금은 남은 힘을 백성의 글에 쏟았다. 고을마다 배움터가 서고, 농부의 아이들이 제 이름을 썼다."
+    },
+    {
+     "who": "js04",
+     "text": "글을 아는 백성이 늘면 억울한 옥사도 줄 것이다."
+    }
+   ]
+  }
+ ]
+}

@@ -9,6 +9,7 @@
 - 새 자료 파일(JSON)은 `data/` 아래에 두면 저절로 들어간다. 코드에서 폴더를 뒤질 때 그림과 소리는 원본 이름이 없으므로 `Art.pool()`처럼 `.import`를 세거나 `ResourceLoader.list_directory()`를 쓴다.
 - 서명이 없어서 처음 켤 때 "Windows의 PC 보호" 창이 뜬다.
 
+본보기 꾸러미가 든 `mods` 폴더도 실행 파일 옆에 놓인다 (`docs/mods.md`).
 저장과 설정은 `user://`(`%APPDATA%\Godot\app_userdata\해동천하`)라 편집기로 돌린 게임과 함께 쓴다.
 배경 음악은 실행 파일 옆 `music` 폴더에서 읽는다 (`Bgm.beside()`).
 
