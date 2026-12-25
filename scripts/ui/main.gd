@@ -1749,10 +1749,10 @@ func _on_affair(card: Dictionary) -> void:
 		await _message(name_l, Affairs.body(Game, card) + "\n\n이번 계절에는 일할 틈이 없습니다.")
 		return
 	var opts: Array = Affairs.def(card["id"])["opts"]
-	var ok: Array = range(opts.size()).filter(func(i): return Affairs.can(Game, opts[i]))
+	var ok: Array = range(opts.size()).filter(func(i): return Affairs.can(Game, opts[i], card))
 	var text := Affairs.body(Game, card)
 	if ok.size() < opts.size():
-		text += "\n\n금이 모자라 고를 수 없는 답이 있습니다."
+		text += "\n\n금이 모자라거나 형편이 바뀌어 고를 수 없는 답이 있습니다."
 	var i: int = await _choose(name_l, text, ok.map(func(k): return Affairs.option_text(Game, card, opts[k])) + ["나중에 정한다"])
 	if i < 0 or i >= ok.size():
 		return
