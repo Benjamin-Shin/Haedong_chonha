@@ -238,7 +238,7 @@ func open_help(topic: String = "") -> void:
 	var group := ButtonGroup.new()
 	for x in topics:
 		var b := _button(x["title"], func(): _show_topic(text, x))
-		b.custom_minimum_size = Vector2(160, 36)
+		b.custom_minimum_size = Vector2(160, 32)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.toggle_mode = true
 		b.button_group = group

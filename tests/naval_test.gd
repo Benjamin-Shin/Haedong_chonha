@@ -44,6 +44,7 @@ func _data() -> void:
 			["silla", "four_kingdoms", 551, "china", "big", "tower"], ["joseon", "modern", 1904, "russia", "big", "battleship"]]:
 		Game.new_game(x[0], x[1])
 		Game.start_year = x[2]
+		load("res://scripts/core/tech.gd").settle(Game)   # 그해까지 역사대로 얻은 기술
 		_check(Naval.fleet(Game, x[3])[x[4]][0] == x[5], "%d년 %s의 배 %s" % [x[2], x[3], Naval.fleet(Game, x[3])])
 
 
