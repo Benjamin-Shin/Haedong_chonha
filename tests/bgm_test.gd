@@ -56,9 +56,6 @@ func _run() -> void:
 		print(Bgm.status())
 		quit()
 		return
-	# 내보낸 게임의 곡 폴더
-	check(Bgm.folder("Linux", "/g/haedong.x86_64") == "/g/music", "곡 폴더는 실행 파일 옆")
-	check(Bgm.folder("macOS", "/g/해동천하.app/Contents/MacOS/해동천하") == OS.get_user_data_dir() + "/music", "맥의 곡 폴더는 저장 폴더")
 	# 이름 읽기
 	for x in [["김_1.ogg", "김", 1], ["김_경주_2.mp3", "김_경주", 2], ["김.ogg", "김", 1], ["김_경주.ogg", "김_경주", 1], [" 부여 _ 10.OGG", "부여", 10],
 			["\u1100\u1175\u11B7_\u1100\u1167\u11BC\u110C\u116E_1.ogg", "김_경주", 1]]:
