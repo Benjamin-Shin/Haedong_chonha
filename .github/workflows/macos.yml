@@ -14,15 +14,18 @@ jobs:
   build:
     runs-on: macos-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: 고도와 내보내기 틀
         run: |
           B=https://github.com/godotengine/godot/releases/download/4.8-stable
           mkdir -p "$RUNNER_TEMP/godot" && cd "$RUNNER_TEMP/godot"
-          curl -sSLf -O "$B/Godot_v4.8-stable_macos.universal.zip" -O "$B/Godot_v4.8-stable_export_templates.tpz" -O "$B/SHA512-SUMS.txt"
-          grep -E ' (Godot_v4.8-stable_macos.universal.zip|Godot_v4.8-stable_export_templates.tpz)$' SHA512-SUMS.txt | shasum -a 512 -c
-          unzip -q Godot_v4.8-stable_macos.universal.zip
+          curl -sSLf -O "$B/Godot_v4.8-stable_macos.arm64.zip" -O "$B/Godot_v4.8-stable_export_templates.tpz" -O "$B/SHA512-SUMS.txt"
+          grep -E ' (Godot_v4.8-stable_macos.arm64.zip|Godot_v4.8-stable_export_templates.tpz)$' SHA512-SUMS.txt | shasum -a 512 -c
+          unzip -q Godot_v4.8-stable_macos.arm64.zip
           T="$HOME/Library/Application Support/Godot/export_templates/4.8.stable"
           mkdir -p "$T"
           unzip -qoj Godot_v4.8-stable_export_templates.tpz templates/macos.zip templates/version.txt -d "$T"
