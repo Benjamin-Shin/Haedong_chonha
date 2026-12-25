@@ -57,7 +57,7 @@ static func _muster(game, src: Dictionary, tgt: Dictionary) -> Dictionary:
 		return {"n": n, "levy": {}} if n >= MIN_TROOPS else none
 	# 넉넉히 이길 만큼만 모은다. 온 나라의 군사가 한 성에 몰려 다른 국경이 비지 않게.
 	var need := maxi(MIN_TROOPS, int((tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"]))) * (1.0 + tgt["def"] / Battle.WALL_DIV) \
-		* Battle.terrain_mult(GameData.terrain(src["id"], tgt["id"])) * ENOUGH))
+		* Battle.terrain_mult(game.battlefield(src["id"], tgt["id"])) * ENOUGH))
 	n = mini(n, need)
 	var levy := {}
 	var near: Array = [src["id"]]
@@ -112,7 +112,7 @@ static func routes(game) -> Array:
 
 static func plan(game, src: Dictionary, tgt: Dictionary, n: int, gen: String) -> Dictionary:
 	var dg: String = game.best_gen(tgt["id"], tgt["f"])
-	var ter: Dictionary = GameData.terrain(src["id"], tgt["id"])
+	var ter: Dictionary = game.battlefield(src["id"], tgt["id"])
 	var tac: String = AI._pick_tactic(game, gen, dg, ter)
 	var odds: float = Battle.odds(game, {"g": gen, "tr": n, "train": src["train"], "tactic": tac},
 		{"g": dg, "tr": tgt["tr"] + game.aid_total(game.aid_for(tgt, src["f"])), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, SIMS)
@@ -185,7 +185,7 @@ static func march(game, p: Dictionary, lead: bool) -> Dictionary:
 	var src: Dictionary = game.cities[p["src"]]
 	var tgt: Dictionary = game.cities[p["tgt"]]
 	if gen != p["gen"]:
-		tac = AI._pick_tactic(game, gen, game.best_gen(tgt["id"], tgt["f"]), GameData.terrain(src["id"], tgt["id"]))
+		tac = AI._pick_tactic(game, gen, game.best_gen(tgt["id"], tgt["f"]), game.battlefield(src["id"], tgt["id"]))
 	for id in p["levy"]:
 		game.cities[id]["tr"] -= p["levy"][id]
 		src["tr"] += p["levy"][id]

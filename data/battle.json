@@ -1,0 +1,10 @@
+{
+ "_note": "직접 지휘하는 싸움의 전장과 날씨. 설명은 docs/skirmish.md. weather의 seasons는 봄·여름·가을·겨울에 그 날씨가 올 확률(%)이고 나머지는 맑음이다. ice_rivers는 겨울에 얼어 걸어서 건널 수 있는 강.",
+ "ice_rivers": ["압록강", "두만강", "대동강", "한강", "요하", "서요하", "송화강", "흑룡강", "시라무렌"],
+ "weather": {
+  "clear": {"name": "맑음", "desc": ""},
+  "rain": {"name": "비바람", "seasons": [15, 35, 10, 0], "desc": "화계를 쓸 수 없고 활이 약해진다", "no_fire": true, "bow": 0.8},
+  "fog": {"name": "안개", "seasons": [15, 5, 20, 5], "desc": "멀리 쏘지 못한다", "sight": -1},
+  "snow": {"name": "눈", "seasons": [0, 0, 0, 40], "desc": "걸음이 한 칸 준다", "move": -1}
+ }
+}

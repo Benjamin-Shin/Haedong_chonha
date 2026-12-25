@@ -11,6 +11,7 @@ const H := 12
 const TURNS := 15            # 이만큼 버티면 수비 측이 이긴다
 const WALL_X := 12
 const GATES := [3, 8]
+const FORT_GATES := [6]       # 산성은 성문이 하나다
 const KEEP := Vector2i(16, 6)
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 const MAX_UNITS := 6
@@ -29,6 +30,14 @@ const TERRAIN := {
 	"gate": {"name": "성문", "foot": 1, "horse": 1, "def": 1.2},
 	"rubble": {"name": "무너진 성벽", "foot": 2, "horse": 3, "def": 1.0},
 	"keep": {"name": "본성", "foot": 1, "horse": 1, "def": 1.35},
+	"paddy": {"name": "논밭", "foot": 2, "horse": 3, "def": 0.9},
+	"village": {"name": "마을", "foot": 1, "horse": 2, "def": 1.15},
+	"slope": {"name": "비탈", "foot": 2, "horse": 3, "def": 0.9},
+	"sea": {"name": "바다", "foot": 2, "horse": 2, "def": 0.8},
+	"sand": {"name": "모래톱", "foot": 1, "horse": 2, "def": 0.9},
+	"ice": {"name": "언 강", "foot": 1, "horse": 2, "def": 0.85},
+	"house": {"name": "건물", "foot": 3, "horse": 4, "def": 1.7},
+	"street": {"name": "거리", "foot": 1, "horse": 1, "def": 0.8},
 }
 const TYPES := {
 	"foot": {"name": "보병", "move": 4, "range": 1, "atk": 1.0, "def": 1.15, "gate": 1.3, "beats": "horse"},
@@ -41,6 +50,7 @@ const ARTS := {
 	"fire": {"name": "화계", "cost": 4, "int": 50, "range": 3, "desc": "불을 질러 적을 태운다. 숲에 있는 적에게 더 크다. 물 위의 적에게는 쓸 수 없다."},
 	"water": {"name": "수계", "cost": 5, "int": 60, "range": 3, "desc": "강물을 터뜨린다. 강이나 강 옆에 있는 적에게만 쓸 수 있고 화계보다 세다."},
 	"confuse": {"name": "교란", "cost": 6, "int": 65, "range": 3, "desc": "거짓 소문으로 적을 흔든다. 먹히면 다음 차례에 움직이지 못하고 반격도 못 한다."},
+	"rocks": {"name": "돌 굴리기", "cost": 3, "int": 0, "range": 2, "desc": "높은 곳에서 돌과 통나무를 굴린다. 고갯길이나 산성에서, 언덕이나 성벽 위에 선 부대만 아래의 적에게 쓸 수 있다."},
 	"rally": {"name": "격려", "cost": 4, "int": 40, "range": 3, "ally": true, "desc": "흩어진 군사를 다시 모은다. 잃은 병력의 40%까지만 돌아온다."},
 }
 const HIT := 0.18            # 한 번 칠 때 병력에 견준 피해
@@ -52,6 +62,12 @@ const DUEL_WAR := 65
 const RELIEF_SHARE := 0.25   # 이웃 성 병력 가운데 구원군으로 오는 몫
 const RELIEF_TURNS := 3
 const RETREAT_SAVE := 0.85   # 성을 버릴 때 데리고 나오는 병력
+const HIGH := ["hill", "wall"]      # 활이 한 칸 더 나가고 돌을 굴릴 수 있는 곳
+const LOW := ["plain", "paddy", "slope", "river", "ford", "ice", "sand", "gate"]
+const LANDING := 0.75        # 배에서 막 내린 군사가 치는 힘
+const LANDING_TURNS := 2
+const FORT_FOOD := 10        # 산성은 이 차례부터 군량이 떨어져
+const FORT_HUNGER := 0.04    # 차례마다 이만큼 흩어진다
 const ROUT_KEEP := 0.3       # 공격군이 처음의 이 아래로 줄면 물러난다
 
 var game
@@ -64,6 +80,8 @@ var role := "command"        # command | governor | officer (officer는 주인�
 var grid: Array = []         # grid[y][x] = 지형 이름
 var gates: Dictionary = {}   # Vector2i → 남은 단단함
 var gate_max := 1.0
+var field: Dictionary = {}   # 전장: Game.battlefield()가 돌려준 것
+var weather := "clear"       # data/battle.json의 weather
 var units: Array = []
 var turn := 1
 var side := "a"              # 지금 움직이는 쪽
@@ -92,8 +110,12 @@ func _init(g, a: Dictionary, d: Dictionary, s: Dictionary, t: Dictionary, my_sid
 	tgt = t
 	me = my_side
 	role = r
+	field = D.get("terrain", {})
+	weather = str(D.get("weather", "clear"))
 	_st = Battle.open(g, A, D)
 	opening = _st["rounds"].map(func(x): return x["text"])
+	if weather != "clear":
+		opening.append("날씨: %s. %s." % [weather_def()["name"], weather_def()["desc"]])
 	log_lines = opening.duplicate()
 	_build_map()
 	_build_units("a", _st["at"], A, src, A.get("tactic", "front"))
@@ -104,8 +126,9 @@ func _init(g, a: Dictionary, d: Dictionary, s: Dictionary, t: Dictionary, my_sid
 # ───────────── 전장 ─────────────
 func _build_map() -> void:
 	_rng.seed = hash(src["id"] + ">" + tgt["id"])
-	var ter: Dictionary = D.get("terrain", {})
-	var river: bool = str(ter.get("river", "")) != ""
+	var ter: Dictionary = field
+	var ice: bool = str(ter.get("frozen", "")) != ""
+	var river: bool = str(ter.get("river", "")) != "" or ice
 	var pass_: bool = str(ter.get("pass", "")) != ""
 	for y in H:
 		var row: Array = []
@@ -120,12 +143,16 @@ func _build_map() -> void:
 			if inside(c) and c.x > 2 and c.x < WALL_X - 1:
 				grid[c.y][c.x] = kind
 			c += DIRS[_rng.randi_range(0, 3)]
+	var soft := ["plain", "forest", "hill"]      # 다른 것을 덮어 그려도 되는 땅
+	_scatter(ter, ice or pass_)
 	if pass_:
 		var px := 4
 		var gaps := [_rng.randi_range(1, 4), _rng.randi_range(7, 10)]
 		for y in H:
 			for x in [px, px + 1]:
 				grid[y][x] = "plain" if y in gaps else ("mountain" if _rng.randf() < 0.85 or x == px else "hill")
+		for y in gaps:      # 길목을 굽어보는 언덕
+			grid[y - 1 if y > 5 else y + 1][px + 2] = "hill"
 	if river:
 		var rx := 8 if pass_ else 6
 		var fords := [_rng.randi_range(1, 4), _rng.randi_range(7, 10)]
@@ -134,20 +161,76 @@ func _build_map() -> void:
 			if y > 0 and not (y in fords) and _rng.randf() < 0.3 and not (y - 1 in fords):
 				var nb := clampi(bend + _rng.randi_range(-1, 1), 0, 1)
 				if nb != bend:
-					grid[y][rx + bend] = "river"      # 꺾이는 곳도 이어지게
+					grid[y][rx + bend] = "ice" if ice else "river"      # 꺾이는 곳도 이어지게
 				bend = nb
-			grid[y][rx + bend] = "ford" if y in fords else "river"
+			grid[y][rx + bend] = "ice" if ice else ("ford" if y in fords else "river")
+	if ter.get("sea", false):
+		for y in H:
+			for x in 3:
+				grid[y][x] = "sea" if x < 2 else "sand"
+	if site() == "town":
+		_build_town()
+		return
+	if site() == "fort":
+		for y in H:
+			for x in range(WALL_X - 3, WALL_X):
+				if y in [0, 1, H - 2, H - 1] and x > WALL_X - 3:
+					grid[y][x] = "mountain"
+				elif grid[y][x] in soft + ["paddy", "village"]:
+					grid[y][x] = "slope"
 	# 성: 성벽이 약하면 무너진 곳이 있다
-	for y in GATES:
+	for y in gate_rows():
 		grid[y][WALL_X] = "gate"
-		grid[y][WALL_X - 1] = "plain"
+		grid[y][WALL_X - 1] = "slope" if site() == "fort" else "plain"
 	var holes := 2 if _st["def"] < 150 else (1 if _st["def"] < 320 else 0)
 	for i in holes:
 		grid[[5, 10][i]][WALL_X] = "rubble"
 	grid[KEEP.y][KEEP.x] = "keep"
 	gate_max = maxf(1.0, _st["def"] * GATE_HP)
-	for y in GATES:
+	for y in gate_rows():
 		gates[Vector2i(WALL_X, y)] = gate_max if _st["walls"] else 0.0      # 유인에 넘어가면 성문이 열린 채로 시작한다
+
+
+## 들판의 논과 마을. 농사짓는 땅에만 있다.
+func _scatter(ter: Dictionary, cramped: bool) -> void:
+	if ter.get("sea", false) or not look().get_slice("_", 0) in ["korea", "joseon", "china", "japan"]:
+		return
+	for i in 1 if cramped else 3:
+		var c := Vector2i(_rng.randi_range(3, WALL_X - 4), _rng.randi_range(0, H - 2))
+		for dy in 2:
+			for dx in 2:
+				if grid[c.y + dy][c.x + dx] == "plain":
+					grid[c.y + dy][c.x + dx] = "paddy"
+	for i in 1 if cramped else 2:
+		var c := Vector2i(_rng.randi_range(4, WALL_X - 3), _rng.randi_range(0, H - 1))
+		if grid[c.y][c.x] == "plain":
+			grid[c.y][c.x] = "village"
+
+
+## 시가: 성벽 대신 건물 사이로 골목이 난다. 큰길 둘(성문 자리)이 본성까지 이어진다.
+func _build_town() -> void:
+	for y in H:
+		for x in range(WALL_X, W):
+			var road: bool = y in GATES or y == KEEP.y or x == WALL_X + 2 or x == W - 1
+			grid[y][x] = "street" if road or (x > WALL_X + 2 and _rng.randf() < 0.2) else "house"
+	grid[KEEP.y][KEEP.x] = "keep"
+
+
+func site() -> String:
+	return str(field.get("site", ""))
+
+
+## 성의 생김새 (map.json 도시의 look)
+func look() -> String:
+	return str(field.get("look", "korea"))
+
+
+func gate_rows() -> Array:
+	return [] if site() == "town" else (FORT_GATES if site() == "fort" else GATES)
+
+
+func weather_def() -> Dictionary:
+	return game.weather_def(weather)
 
 
 func inside(p: Vector2i) -> bool:
@@ -218,6 +301,8 @@ func start_spots(sd: String, tactic: String = "") -> Array:
 	var out: Array = []
 	if sd == "d":
 		out = [KEEP, Vector2i(13, 3), Vector2i(13, 8), Vector2i(12, 5), Vector2i(12, 6), Vector2i(14, 6)]
+		if site() == "town":      # 큰길을 낀 건물에 들어가 기다린다
+			out = [KEEP, Vector2i(12, 4), Vector2i(12, 7), Vector2i(15, 5), Vector2i(15, 7), Vector2i(12, 5)]
 	else:
 		var x := 0
 		if _st["tactic_ok"] and tactic in ["night_cross", "ambush"]:
@@ -233,7 +318,7 @@ func _near_free(p: Vector2i, taken: Array) -> Vector2i:
 		for y in H:
 			for x in range(maxi(0, p.x - r), mini(WALL_X, p.x + r + 1)):
 				var q := Vector2i(x, y)
-				if dist(p, q) == r and not q in taken and terrain_at(q) in ["plain", "forest", "hill"]:
+				if dist(p, q) == r and not q in taken and terrain_at(q) in ["plain", "forest", "hill", "paddy", "village", "sea", "sand"]:
 					return q
 	return p
 
@@ -244,8 +329,8 @@ func deploy_zone() -> Array:
 	for y in H:
 		for x in W:
 			var p := Vector2i(x, y)
-			var ok: bool = (x >= WALL_X - 2 and x <= WALL_X + 3) or p == KEEP if me == "d" else x <= 2
-			if ok and not terrain_at(p) in ["mountain", "river"]:
+			var ok: bool = (x >= WALL_X - 2 and x <= WALL_X + 3) or p == KEEP or (field.get("sea", false) and x in [3, 4]) if me == "d" else x <= 2
+			if ok and not terrain_at(p) in ["mountain", "river", "ice"]:
 				out.append(p)
 	return out
 
@@ -293,7 +378,17 @@ func step_cost(u: Dictionary, p: Vector2i) -> int:
 	var t := terrain_at(p)
 	if u["side"] == "a" and (t == "wall" or gate_closed(p)):
 		return BLOCK
+	if u["side"] == "d" and t == "sea":
+		return BLOCK
 	return TERRAIN[t]["horse" if u["type"] == "horse" else "foot"]
+
+
+## 이 자리에서 치는 거리. 활은 언덕과 성벽 위에서 한 칸 더 나가고 안개 속에서는 한 칸 준다.
+func range_of(u: Dictionary, p: Vector2i) -> int:
+	var r: int = TYPES[u["type"]]["range"]
+	if r < 2:
+		return r
+	return maxi(1, r + (1 if terrain_at(p) in HIGH else 0) + int(weather_def().get("sight", 0)))
 
 
 ## 지나갈 수 있는 칸 → 바로 앞 칸 (길 되짚기용). 우리 부대가 선 칸도 들어가므로 멈출 칸은 stops()로 고른다.
@@ -304,7 +399,7 @@ func reach(u: Dictionary) -> Dictionary:
 	var cost := {u["pos"]: 0}
 	var from := {u["pos"]: u["pos"]}
 	var open: Array = [u["pos"]]
-	var limit: int = TYPES[u["type"]]["move"]
+	var limit: int = TYPES[u["type"]]["move"] + int(weather_def().get("move", 0))
 	while not open.is_empty():
 		var bi := 0
 		for i in open.size():
@@ -345,14 +440,14 @@ func move(u: Dictionary, p: Vector2i) -> void:
 # ───────────── 치기 ─────────────
 ## p에 섰을 때 칠 수 있는 적 부대들
 func targets(u: Dictionary, p: Vector2i) -> Array:
-	return alive().filter(func(o): return o["side"] != u["side"] and dist(p, o["pos"]) <= TYPES[u["type"]]["range"])
+	return alive().filter(func(o): return o["side"] != u["side"] and dist(p, o["pos"]) <= range_of(u, p))
 
 
 ## p에 섰을 때 칠 수 있는 닫힌 성문들 (공격 측만)
 func gate_targets(u: Dictionary, p: Vector2i) -> Array:
 	if u["side"] != "a":
 		return []
-	return gates.keys().filter(func(g): return gate_closed(g) and unit_at(g) == null and dist(p, g) <= TYPES[u["type"]]["range"])
+	return gates.keys().filter(func(g): return gate_closed(g) and unit_at(g) == null and dist(p, g) <= range_of(u, p))
 
 
 func _force(u: Dictionary, p: Vector2i) -> float:
@@ -373,14 +468,21 @@ func damage(u: Dictionary, v: Dictionary, from: Vector2i, at: Vector2i) -> float
 		k = 1.3
 	elif tv["beats"] == u["type"]:
 		k = 0.8
-	if u["type"] == "bow" and dist(from, at) == 1:
-		k *= 0.75
+	if u["type"] == "bow":
+		k *= float(weather_def().get("bow", 1.0)) * (0.75 if dist(from, at) == 1 else 1.0)
+	if u["side"] == "a" and landing():
+		k *= LANDING
 	var guard: float = tv["def"] * TERRAIN[terrain_at(at)]["def"] * (0.75 + v["s"][0] / 240.0) * _shelter(v, at)
 	return minf(v["tr"], _force(u, from) * HIT * tu["atk"] * k / guard)
 
 
+## 바다를 건너온 군사가 아직 뭍에서 자리를 잡지 못했는가
+func landing() -> bool:
+	return field.get("sea", false) and turn <= LANDING_TURNS
+
+
 func counters(u: Dictionary, v: Dictionary, from: Vector2i) -> bool:
-	return not v["stun"] and dist(from, v["pos"]) <= TYPES[v["type"]]["range"]
+	return not v["stun"] and dist(from, v["pos"]) <= range_of(v, v["pos"])
 
 
 ## 공격 예측: {deal, take}
@@ -439,7 +541,8 @@ func _say(text: String, ev: Array) -> void:
 
 # ───────────── 책략 ─────────────
 func arts_of(u: Dictionary) -> Array:
-	return ARTS.keys().filter(func(a): return u["gid"] != "" and u["s"][2] >= ARTS[a]["int"] and u["mp"] >= ARTS[a]["cost"])
+	return ARTS.keys().filter(func(a): return u["gid"] != "" and u["s"][2] >= ARTS[a]["int"] and u["mp"] >= ARTS[a]["cost"] \
+		and not (a == "fire" and weather_def().get("no_fire", false)))
 
 
 func art_targets(u: Dictionary, a: String, p: Vector2i) -> Array:
@@ -451,8 +554,13 @@ func art_targets(u: Dictionary, a: String, p: Vector2i) -> Array:
 			"fire": return not terrain_at(o["pos"]) in ["river", "ford"]
 			"water": return _by_river(o["pos"])
 			"confuse": return not o["stun"]
+			"rocks": return _rolls(p if o != u else u["pos"], o["pos"])
 			"rally": return o["tr"] < o["cap"] - o["max"] * 0.03
 		return true)
+
+
+func _rolls(from: Vector2i, at: Vector2i) -> bool:
+	return (site() == "fort" or str(field.get("pass", "")) != "") and terrain_at(from) in HIGH and terrain_at(at) in LOW
 
 
 func _by_river(p: Vector2i) -> bool:
@@ -465,6 +573,7 @@ func _by_river(p: Vector2i) -> bool:
 func art_chance(u: Dictionary, a: String, v: Dictionary) -> float:
 	match a:
 		"rally": return 1.0
+		"rocks": return 0.8
 		"confuse": return clampf(0.5 + (u["s"][2] - v["s"][2]) / 100.0, 0.1, 0.9)
 	return clampf(0.7 + (u["s"][2] - v["s"][2]) / 100.0, 0.2, 0.95)
 
@@ -473,8 +582,9 @@ func art_chance(u: Dictionary, a: String, v: Dictionary) -> float:
 func art_amount(u: Dictionary, a: String, v: Dictionary) -> float:
 	var base: float = u["tr"] * (0.1 + u["s"][2] / 500.0)
 	match a:
-		"fire": return minf(v["tr"], base * (1.5 if terrain_at(v["pos"]) == "forest" else 1.0))
+		"fire": return minf(v["tr"], base * (1.5 if terrain_at(v["pos"]) in ["forest", "sea", "house"] else 1.0))
 		"water": return minf(v["tr"], base * 1.5)
+		"rocks": return minf(v["tr"], u["tr"] * 0.2)
 		"rally": return maxf(0.0, v["cap"] - v["tr"]) * (0.4 + u["s"][0] / 250.0)
 	return 0.0
 
@@ -488,8 +598,8 @@ func cast(u: Dictionary, a: String, v: Dictionary) -> Array:
 		_say("%s의 %s 실패. %s이(가) 알아챘다." % [u["name"], ARTS[a]["name"], v["name"]], ev)
 		return ev
 	match a:
-		"fire", "water":
-			_hurt(u, v, art_amount(u, a, v) * randf_range(0.9, 1.1), "burn" if a == "fire" else "drown", ev)
+		"fire", "water", "rocks":
+			_hurt(u, v, art_amount(u, a, v) * randf_range(0.9, 1.1), {"fire": "burn", "water": "drown", "rocks": "crush"}[a], ev)
 		"confuse":
 			v["stun"] = true
 			_say("%s이(가) 혼란에 빠졌다." % v["name"], ev)
@@ -586,6 +696,12 @@ func end_side() -> Array:
 		if turn > TURNS:
 			_end(false, "%d차례를 버텨 공격군이 물러났다" % TURNS, ev)
 			return ev
+		if site() == "fort" and turn >= FORT_FOOD:
+			for v in alive("d"):
+				v["tr"] *= 1.0 - FORT_HUNGER
+				v["cap"] = minf(v["cap"], v["tr"] + (v["cap"] - v["tr"]) * 0.5)
+			if turn == FORT_FOOD:
+				_say("%s의 군량이 떨어져 간다. 이제부터 차례마다 군사가 흩어진다." % Battle.fort_name(field), ev)
 	# 본성의 부대는 숨을 돌린다
 	var k = unit_at(KEEP)
 	if k != null and k["side"] == side and k["side"] == "d" and k["cap"] - k["tr"] >= 1.0:
@@ -689,7 +805,7 @@ func _field_to(goal: Vector2i, sd: String) -> Dictionary:
 		var p: Vector2i = open.pop_at(bi)
 		var t := terrain_at(p)
 		var c: int = TERRAIN[t]["foot"]
-		if sd == "a" and t == "wall":
+		if sd == "a" and t == "wall" or sd == "d" and t == "sea":
 			continue
 		if sd == "a" and gate_closed(p):
 			c = 5
@@ -711,7 +827,7 @@ func plan(u: Dictionary) -> Dictionary:
 		return stay
 	var atk: bool = u["side"] == "a"
 	var from := reach(u)
-	var field := _field_to(KEEP, u["side"])
+	var way := _field_to(KEEP, u["side"])
 	var hold: bool = not atk and u["pos"] == KEEP
 	# 수비 측은 병력이 넉넉할 때만 성 밖으로 나선다
 	var bold: bool = not atk and troops("d") > troops("a") * 1.2
@@ -723,7 +839,7 @@ func plan(u: Dictionary) -> Dictionary:
 			continue
 		var base := 0.0
 		if atk:
-			base -= field.get(p, 60) * u["max"] * 0.02
+			base -= way.get(p, 60) * u["max"] * 0.02
 			if u["lead"]:
 				# 대장이 무너지면 지므로 뒤에 선다
 				for o in alive("d"):
@@ -736,7 +852,7 @@ func plan(u: Dictionary) -> Dictionary:
 			if p.x < WALL_X and not bold:
 				base -= u["max"] * 0.4
 			# 가장 본성에 가까운 적에게 다가선다
-			base -= _nearest(p, "a", u) * u["max"] * 0.012 + field.get(p, 60) * u["max"] * 0.003
+			base -= _nearest(p, "a", u) * u["max"] * 0.012 + way.get(p, 60) * u["max"] * 0.003
 		base += (TERRAIN[terrain_at(p)]["def"] - 1.0) * u["max"] * 0.06
 		if base > bs:
 			bs = base
@@ -821,7 +937,7 @@ func finish_auto() -> void:
 
 ## Battle.fight와 같은 모양의 결과
 func result() -> Dictionary:
-	var keep_def := 0.0
+	var keep_def := 1.0 if gates.is_empty() else 0.0
 	for g in gates:
 		keep_def += gates[g] / gate_max / gates.size()
 	var out := {"rounds": log_lines.map(func(t): return {"at": 0.0, "dt": 0.0, "def": 0.0, "key": true, "text": t}), "win": win, "at": troops("a"),
