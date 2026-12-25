@@ -393,7 +393,12 @@ func _show_title(force_bg: String = "") -> void:
 	hanja.add_theme_font_override("font", serif)
 	hanja.add_theme_font_size_override("font_size", 20)
 	hanja.add_theme_color_override("font_color", Color("a33a26") if ink_title else Color(GOLD, 0.9))
-	v.add_child(hanja)
+	# 영어 이름은 "Haedong Chonha: Realm East of the Sea"다. 뒤쪽을 제목 아래에 두고, 줄이 늘지 않게 한자 줄은 뺀다
+	var en: bool = I18n.lang == "en"
+	if en:
+		hanja.free()
+	else:
+		v.add_child(hanja)
 	# 언어 단추는 메뉴를 밀어 내리지 않게 오른쪽 위 구석에 따로 놓는다
 	var langs := Lang.row(true)
 	langs.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -413,6 +418,19 @@ func _show_title(force_bg: String = "") -> void:
 	t.add_theme_constant_override("shadow_offset_y", 6)
 	t.add_theme_constant_override("shadow_outline_size", 18)
 	v.add_child(t)
+	if en:
+		t.add_theme_font_size_override("font_size", 74 if narrow else 92)
+		var sub = Label.new()
+		sub.text = "Realm East of the Sea"
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sub.add_theme_font_override("font", serif)
+		sub.add_theme_font_size_override("font_size", 24)
+		sub.add_theme_color_override("font_color", Color("2a1d12") if ink_title else Color("f6e7c4"))
+		sub.add_theme_color_override("font_shadow_color", Color(0.95, 0.88, 0.72, 0.6) if ink_title else Color(0, 0, 0, 0.8))
+		sub.add_theme_constant_override("shadow_offset_x", 0)
+		sub.add_theme_constant_override("shadow_offset_y", 1)
+		sub.add_theme_constant_override("shadow_outline_size", 10)
+		v.add_child(sub)
 	var rule = ColorRect.new()
 	rule.color = Color("8a6a3a", 0.8) if ink_title else Color(GOLD, 0.6)
 	rule.custom_minimum_size = Vector2(0, 1)
@@ -560,6 +578,15 @@ func _show_title(force_bg: String = "") -> void:
 		await ModWindow.open(self)
 		_show_title(force_bg if force_bg != "" else bg_path))
 	title_screen.add_child(mb2)
+	var fb = Button.new()
+	fb.text = "업적"
+	fb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	fb.offset_left = -560
+	fb.offset_right = -440
+	fb.offset_top = -62
+	fb.offset_bottom = -20
+	fb.pressed.connect(func(): FeatsWindow.open(self))
+	title_screen.add_child(fb)
 	var qb = Button.new()
 	qb.text = "게임 종료"
 	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -672,6 +699,7 @@ func _pick_options(life: bool = false) -> bool:
 	var pack_checks: Array = []
 	if not packs.is_empty():
 		box.add_child(_section("창작마당에서 켠 이야기"))
+		box.add_child(_text("[color=#b9aa92]이야기를 하나라도 켜고 시작한 판에서는 업적을 얻지 못합니다.[/color]"))
 	for p in packs:
 		var cb = CheckBox.new()
 		cb.text = "%s · 만든 사람 %s" % [p.info["name"], p.info["author"]]
@@ -2709,6 +2737,8 @@ func _on_end_turn() -> void:
 
 ## 턴이나 전투 뒤에 생긴 일(분기점 선택, 통일, 멸망)을 차례로 보여 준다.
 func _after_events() -> void:
+	Feats.check(Game)      # 턴 사이에 치른 전투로 통일했을 수도 있다
+	FeatsWindow.tell(self)
 	await _show_stories()
 	while not Game.pending_choices.is_empty():
 		var fk: Dictionary = Game.pending_choices[0]
@@ -2731,6 +2761,7 @@ func _after_events() -> void:
 		var i = await _choose(head, body, opts, GameData.background_of(fk["id"]))
 		Game.resolve_fork(fk, maxi(i, 0))
 		await Game.run_sea()
+		FeatsWindow.tell(self)
 		await _show_stories()
 	await _show_woes()
 	await _show_envoy()

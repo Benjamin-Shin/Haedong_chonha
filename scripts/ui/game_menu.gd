@@ -1,9 +1,9 @@
 class_name GameMenu
 extends RefCounted
-## ESC 메뉴: 저장, 옵션, 초기 화면으로, 바탕화면으로. 옛 시대(main.gd), 현대(corp_screen.gd), 싸움(skirmish_scene.gd)이 함께 쓴다.
+## ESC 메뉴: 저장, 옵션, 업적, 초기 화면으로, 바탕화면으로. 옛 시대(main.gd), 현대(corp_screen.gd), 싸움(skirmish_scene.gd)이 함께 쓴다.
 ## 창은 host(main.gd)의 것을 빌린다. 떠 있는 창이나 하던 일의 취소가 먼저이고, 메뉴는 아무것도 없을 때만 연다.
 
-const TIP := "저장, 옵션, 초기 화면, 바탕화면 (ESC)"
+const TIP := "저장, 옵션, 업적, 초기 화면, 바탕화면 (ESC)"
 
 ## 게임을 끈다. 시험에서 바꿔 끼운다
 static var quit: Callable = func(): Engine.get_main_loop().quit()
@@ -23,6 +23,8 @@ static func open(host: Node, save: Callable, rows: Callable) -> bool:
 		match await _menu(host, save, saved):
 			"options":
 				await host._show_options(rows.call())
+			"feats":
+				await FeatsWindow.open(host)
 			"title":
 				if saved[0] or await _leave_ok(host, "초기 화면으로", save):
 					return true
@@ -45,7 +47,7 @@ static func _menu(host: Node, save: Callable, saved: Array) -> String:
 	note.add_theme_font_size_override("font_size", 14)
 	note.add_theme_color_override("font_color", UITheme.MUTE)
 	note.text = "싸우는 중에는 저장할 수 없습니다" if fight else ("저장했습니다" if saved[0] else "계절을 넘길 때마다 저절로 저장됩니다")
-	for x in [["save", "저장"], ["options", "옵션"], ["title", "초기 화면으로"], ["quit", "바탕화면으로"]]:
+	for x in [["save", "저장"], ["options", "옵션"], ["feats", "업적"], ["title", "초기 화면으로"], ["quit", "바탕화면으로"]]:
 		var id: String = x[0]
 		var b := Button.new()
 		b.name = id

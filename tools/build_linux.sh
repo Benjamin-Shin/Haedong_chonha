@@ -1,5 +1,5 @@
 #!/bin/sh
-# 리눅스용 게임을 내보내고 묶는다. 쓰는 법과 준비물은 docs/linux_macos.md.
+# 리눅스용 게임을 내보내고 묶는다. 쓰는 법과 준비물은 docs/linux.md.
 #   sh tools/build_linux.sh [고도 실행 파일]
 set -eu
 cd "$(dirname "$0")/.."
