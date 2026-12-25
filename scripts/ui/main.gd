@@ -3029,6 +3029,7 @@ func _after_events() -> void:
 		FeatsWindow.tell(self)
 		await _show_stories()
 	await _show_woes()
+	await _show_mends()
 	await _show_whim()
 	await _show_envoy()
 	await _show_prowl()
@@ -3124,22 +3125,45 @@ func _era_end_dialog() -> void:
 ## 큰 재해에 어떻게 답할지 묻는다. 닫으면 내버려 두는 것이 아니라 다시 묻는다.
 func _show_woes() -> void:
 	for w in Game.woes.filter(func(x): return x.get("ask", false)):
-		if Game.over:
-			return
-		var P: Dictionary = Game.purse(Game.cities[w["cities"][0]])
-		var opts: Array = Woes.options(Game, w)
-		var open: Array = opts.filter(func(o): return o["ok"])
-		var names := "·".join(w["cities"].map(func(id): return Game.cities[id]["name"]))
-		var text := "%s에 %s이(가) 들었습니다. 어떻게 하시겠습니까?\n창고: 금 %d · 군량 %d" % [names, Woes.title(w), P["gold"], P["food"]]
-		for o in opts:
-			if not o["ok"]:
-				text += "\n[color=#b9aa92]창고가 모자라 고를 수 없음: %s[/color]" % o["text"]
-		var i := -1
-		while i < 0:
-			i = await _choose("재해 대응 · %s" % Game.date_str(), text, open.map(func(o): return o["text"]))
-		Woes.answer(Game, w, open[i]["id"])
-		Game.add_log("%s 대응: %s." % [Woes.title(w), Woes.said(open[i]["id"])], "info")
+		while w.get("ask", false):      # 왕에게 청했다가 거절당하면 다시 고른다
+			if Game.over:
+				return
+			var names := "·".join(w["cities"].map(func(id): return Game.cities[id]["name"]))
+			var id: String = await _choose_aid("재해 대응 · %s" % Game.date_str(), "%s에 %s이(가) 들었습니다. 어떻게 하시겠습니까?" % [names, Woes.title(w)], w["cities"][0], Woes.options(Game, w))
+			Woes.answer(Game, w, id)
+			if w.has("reply"):
+				await _message("왕의 대답", w["reply"])
+				w.erase("reply")
+			Game.add_log("%s 대응: %s." % [Woes.title(w), Woes.said(id)], "info")
 	_refresh()
+
+
+## 전쟁으로 무너진 성의 복구: 나라를 맡았으면 여러 성을, 성주면 맡은 성을 정한다
+func _show_mends() -> void:
+	for a in Relief.asks(Game).duplicate():
+		while a in Relief.asks(Game):
+			if Game.over:
+				return
+			var names := "·".join(a["cities"].map(func(id): return Game.cities[id]["name"]))
+			var id: String = await _choose_aid("전쟁 뒤의 복구 · %s" % Game.date_str(), "싸움으로 %s의 성벽이 무너지고 백성이 지쳤습니다. 어떻게 하시겠습니까?" % names, a["cities"][0], Relief.options(Game, a))
+			var msg: String = Relief.answer(Game, a, id)
+			if id == "beg":
+				await _message("왕의 대답", msg)
+	_refresh()
+
+
+## 창고를 보여 주고 고르게 한다. 모자라 고를 수 없는 것은 글로만 적는다. 닫으면 다시 묻는다.
+func _choose_aid(title: String, text: String, cid: String, opts: Array) -> String:
+	var P: Dictionary = Game.purse(Game.cities[cid])
+	var open: Array = opts.filter(func(o): return o["ok"])
+	text += "\n창고: 금 %d · 군량 %d" % [P["gold"], P["food"]]
+	for o in opts:
+		if not o["ok"]:
+			text += "\n[color=#b9aa92]창고가 모자라 고를 수 없음: %s[/color]" % o["text"]
+	var i := -1
+	while i < 0:
+		i = await _choose(title, text, open.map(func(o): return o["text"]))
+	return open[i]["id"]
 
 
 ## 왕의 고집: 나라를 맡은 플레이어가 왕을 말릴지 정한다. 닫으면 다시 묻는다.
