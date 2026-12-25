@@ -33,6 +33,8 @@ var tech_btn: Button
 var auto_btn: Button
 var top_btns: Array = []         # [아이콘이 있는 단추, 이름]. 자리가 아주 모자라면 글을 떼고 아이콘만 남긴다
 var side_scroll: ScrollContainer
+var trial_strip: TrialWindow.Strip   # 도전 모드의 진행 줄
+var vow_picks: Array = []            # 난이도 창에서 고른 스스로 거는 제약 (trials.gd)
 var guide: EraGuide              # 길잡이와 도움말. 놀이에 들어갈 때 만든다
 var spots: Dictionary = {}       # 길잡이가 가리킬 단추 {이름: Control}
 var selected = ""
@@ -285,6 +287,9 @@ func _build_ui() -> void:
 	crown_cb.add_theme_font_size_override("font_size", 13)
 	log_col.add_child(crown_cb)
 	log_col.add_child(log_box)
+
+	trial_strip = TrialWindow.Strip.new(self, Game, PANEL_W)
+	hud.add_child(trial_strip)
 
 	title_screen = Control.new()
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -595,6 +600,16 @@ func _show_title(force_bg: String = "") -> void:
 	fb.offset_bottom = -20
 	fb.pressed.connect(func(): FeatsWindow.open(self))
 	title_screen.add_child(fb)
+	var cb2 = Button.new()
+	cb2.text = "도전"
+	cb2.tooltip_text = "시작과 목표와 기한이 정해진 짧은 판"
+	cb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	cb2.offset_left = -690
+	cb2.offset_right = -570
+	cb2.offset_top = -62
+	cb2.offset_bottom = -20
+	cb2.pressed.connect(func(): TrialWindow.open(self))
+	title_screen.add_child(cb2)
 	var qb = Button.new()
 	qb.text = "게임 종료"
 	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -755,12 +770,13 @@ func _start(fid: String) -> void:
 		if fx == "":
 			_drop_options()
 			return
-	var dif := await _pick_difficulty()
+	var dif := await _pick_difficulty(sel_mode == "clan")
 	if dif.is_empty():
 		_drop_options()
 		return
 	Game.new_game(fid, sel_era)
 	Game.fixity = fx
+	_take_vows()
 	Difficulty.begin(Game, dif)
 	if sel_mode == "clan":
 		var hero_id: String = pick[1]
@@ -791,11 +807,19 @@ func _pick_fixity() -> String:
 
 
 ## 난이도 고르기: 세 단계 가운데 하나, 또는 다섯 칸을 따로. {칸: 단계}를 돌려주고, 닫으면 {}.
-func _pick_difficulty() -> Dictionary:
+## 스스로 거는 제약도 여기서 고른다 (vow_picks). clan이면 가문과 주인공이 있는 시작이다.
+func _pick_difficulty(clan := false) -> Dictionary:
+	vow_picks = []
 	var ls: Array = Difficulty.levels()
 	var opts: Array = ls.map(func(l): return "%s · %s" % [l["name"], l["desc"]])
 	opts.append("직접 맞추기 · 싸움, 살림, 재해, 외교, 조정을 따로 고릅니다.")
-	var i := await _pick_list("난이도", "얼마나 어렵게 할까요? 놀다가 ESC 메뉴의 옵션에서 언제든 바꿀 수 있습니다. 어느 단계든 컴퓨터 나라가 공짜로 금이나 병사를 얻지는 않습니다.", opts)
+	opts.append("")
+	var i := ls.size() + 1
+	while i == ls.size() + 1:
+		opts[-1] = "제약 걸기 · 지키면 결산 창에 표가 남습니다." if vow_picks.is_empty() else "제약 걸기 · 지금 %d가지를 걸었습니다." % vow_picks.size()
+		i = await _pick_list("난이도", "얼마나 어렵게 할까요? 놀다가 ESC 메뉴의 옵션에서 언제든 바꿀 수 있습니다. 어느 단계든 컴퓨터 나라가 공짜로 금이나 병사를 얻지는 않습니다.", opts)
+		if i == ls.size() + 1:
+			await _pick_vows(clan)
 	if i < 0:
 		return {}
 	var picks := {}
@@ -809,6 +833,30 @@ func _pick_difficulty() -> Dictionary:
 		if not await _wait(_dialog("난이도 직접 맞추기", box, "확인", "취소")):
 			return {}
 	return picks
+
+
+## 스스로 거는 제약 고르기. 어겨도 벌은 없고 표만 사라진다.
+func _pick_vows(clan: bool) -> void:
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	box.add_child(_wide_hint("건 제약을 끝까지 지키면 결산 창에 표가 남습니다. 어겨도 벌은 없고, 판은 그대로 이어집니다."))
+	var checks: Array = []
+	for w in Trials.vows_for(clan):
+		var cb = CheckBox.new()
+		cb.text = w["name"]
+		cb.button_pressed = w["id"] in vow_picks
+		cb.set_meta("id", w["id"])
+		checks.append(cb)
+		box.add_child(cb)
+		box.add_child(_wide_hint(w["desc"]))
+	if await _wait(_dialog("제약 걸기", box, "확인", "취소")):
+		vow_picks = checks.filter(func(c): return c.button_pressed).map(func(c): return c.get_meta("id"))
+
+
+func _take_vows() -> void:
+	for id in vow_picks:
+		Game.vows[id] = true
+	vow_picks = []
 
 
 ## 난이도 한 칸: 이름과 고르개. told면 아래에 무엇이 달라지는지 적는다
@@ -843,7 +891,7 @@ func _start_life(sc: Dictionary) -> void:
 	if fx == "":
 		_drop_options()
 		return
-	var dif := await _pick_difficulty()
+	var dif := await _pick_difficulty(true)
 	if dif.is_empty():
 		_drop_options()
 		return
@@ -854,6 +902,7 @@ func _start_life(sc: Dictionary) -> void:
 			break
 	Game.new_game(ally_f, sel_era)
 	Game.fixity = fx
+	_take_vows()
 	Difficulty.begin(Game, dif)
 	var wait = _dialog("역사가 흐르는 중", _text("%d년부터 %d년까지의 역사를 흘려보내고 있습니다..." % [Game.year(), int(sc["year"])]))
 	wait.get_ok_button().visible = false
@@ -1012,6 +1061,7 @@ func _refresh() -> void:
 		var c = {"good": "e8b64a", "bad": "f0a48f", "info": "9fd0ff"}.get(l["k"], "b9aa92")
 		lines.append("[color=#%s]%s[/color]" % [c, l["t"]])
 	log_box.text = "\n".join(lines)
+	trial_strip.update()
 	if guide != null and hud.visible:
 		guide.update()
 
@@ -3011,17 +3061,22 @@ func _on_help() -> void:
 
 
 func _option_rows() -> Array:
+	var rows: Array = [guide.option_row(), _crown_check("왕 교체는 로그로만 보기")]
+	if not Game.vows.is_empty():
+		rows.append(_wide_hint("스스로 건 제약: %s" % Trials.vow_line(Game)))
+	if Trials.live(Game):
+		return rows + [_wide_hint("도전을 하는 동안에는 난이도를 바꿀 수 없습니다.")]
 	# 옵션 창이 화면보다 길어지지 않게 난이도 다섯 칸은 두 줄씩 놓고 설명은 풍선말로 보인다
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)
 	for k in Difficulty.knobs():
 		grid.add_child(_difficulty_row(k, Difficulty.level(Game, k["id"]), func(l): Difficulty.put(Game, k["id"], l), false))
-	return [guide.option_row(), _crown_check("왕 교체는 로그로만 보기"), _section("난이도"), grid]
+	return rows + [_section("난이도"), grid]
 
 
 func _save() -> bool:
-	var ok = Game.save_game()
+	var ok = Game.save_game(true)
 	Sfx.play("stamp" if ok else "deny")
 	Game.add_log("게임을 저장했다." if ok else "저장하지 못했다.", "good")
 	_refresh()
@@ -3097,7 +3152,16 @@ func _after_events() -> void:
 		await _recall_dialog()
 	if not Game.plot.is_empty() and not Game.over:
 		await _plot_dialog()
-	if Game.era_end != "" and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
+	Trials.check(Game)
+	var after := await TrialWindow.result(self, Game)
+	if after != "":
+		sel_era = Game.era_id
+		_drop_options()
+		_show_title()
+		if after != "title":
+			await TrialWindow.start(self, after)
+		return
+	if Game.era_end != "" and not Trials.live(Game) and not Game.fired.has("_era_prompt_" + Game.era_end) and not Game.over:
 		Game.fired["_era_prompt_" + Game.era_end] = true
 		await _era_end_dialog()
 		if gone_modern():

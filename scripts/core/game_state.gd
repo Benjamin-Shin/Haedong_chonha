@@ -56,6 +56,8 @@ var over_reason = ""              # "fall"(나라 멸망) | "line"(가문·혈�
 var facts: Dictionary = {}        # 세계에 남은 사실: 이름 -> 일어난 해 (생애 사건·분기점의 결과)
 var houses: Dictionary = {}       # 가문 사이의 은혜와 원한, 맞수, 가풍 (houses.gd)
 var feats: Dictionary = {}        # 이 판에서 이룬 업적 {id: 해} (feats.gd)
+var trial: Dictionary = {}        # 도전 모드로 시작한 판 (trials.gd). 보통 판이면 비어 있다
+var vows: Dictionary = {}         # 스스로 건 제약 {id: 지키고 있는가} (trials.gd)
 var fixity = "silrok"             # 역사 고정도: silrok(실록) | yeonui(연의) | cheonha(천하)
 var battle_ui := Callable()       # 플레이어가 낀 싸움을 직접 지휘하는 화면. 끝난 Skirmish나 null(자동 처리)을 돌려준다. 비어 있으면 자동 판정
 var diff: Dictionary = {}         # 난이도 {칸: 단계} (difficulty.gd). 비어 있으면 모두 보통
@@ -99,6 +101,8 @@ func _reset() -> void:
 	facts.clear()
 	feats = {}
 	houses = {}
+	trial = {}
+	vows = {}
 	fixity = "silrok"
 	skipping = false
 	dip_used = false
@@ -580,6 +584,9 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	elif res["win"]:
 		var was_cap: bool = facs[df]["cap"] == tgt["id"]
 		tgt["tr"] = roundi(res["at"]); tgt["def"] = roundi(res["def"]); tgt["f"] = af
+		Trials.taken(self, tgt["id"], df)
+		if af == player and commands_nation():
+			Trials.break_vow(self, "one_city")
 		for cv in people.values():
 			if cv["st"] == "civ" and cv["c"] == tgt["id"]:
 				cv["f"] = af
@@ -791,6 +798,8 @@ func run_sea() -> void:
 			_sea_outcome(q, q["opt"], true)
 			continue
 		_battle_merit(sk)
+		if hero in (A if me == "a" else D)["gens"] and sk.win != (me == "a"):
+			Trials.mark(self, "sea_lost")
 		var end: Dictionary = q["opt"]
 		var same: bool = sk.win == (b["for"] == "a")
 		if not same:
@@ -1475,6 +1484,8 @@ func _wed(g: Dictionary, house: String = "") -> void:
 	sur = pool.pick_random() if not pool.is_empty() else "박"
 	if house != "":
 		sur = Houses.surname(self, house)
+		if g["clan"] == lead:
+			Trials.break_vow(self, "no_wed")
 	var female: bool = g.get("gender", "m") == "m"
 	g["spouse"] = sur + GIVEN_A.pick_random() + (GIVEN_F.pick_random() if female else GIVEN_B.pick_random())
 	g["wed_y"] = year()
@@ -1646,6 +1657,8 @@ func line_head() -> String:
 			return line_head()
 		if h != "":
 			var old: String = people[hero]["name"] if people.has(hero) else ""
+			if not Trials.descends(self, h, hero):
+				Trials.break_vow(self, "blood")
 			Heirs.pass_on(self, hero, h)
 			Bonds.inherit(self, hero, h)
 			Party.inherit(self, hero, h)
@@ -2025,6 +2038,7 @@ func end_turn() -> void:
 	Steward.sync(self)
 	note_circle()
 	Feats.check(self)
+	Trials.check(self)
 	changed.emit()
 
 ## 이 사람이 이번 계절에 받을 녹봉 (벼슬이 있을 때만)
@@ -3303,6 +3317,7 @@ func _run_phases() -> void:
 			kill_gen(id, "일기토에서 전사했다")
 		if res["win"]:
 			var was_cap: bool = facs[d]["cap"] == tgt["id"]
+			Trials.taken(self, tgt["id"], d)
 			tgt["f"] = a; tgt["tr"] = roundi(res["at"] * 0.3); tgt["def"] = roundi(res["def"])
 			tgt["train"] = ph["train"]; tgt["loy"] = maxi(25, tgt["loy"] - 20); tgt["used"] = 9
 			ph["army"] = roundi(res["at"] * 0.7)
@@ -3648,23 +3663,28 @@ func _meet_battle(res: Dictionary) -> void:
 # ───────────── 저장 ─────────────
 const SAVE_PATH := "user://save_slot1.json"
 
-func save_game() -> bool:
+## 도전은 저장 칸이 따로 있어 하던 보통 판을 덮지 않는다
+func save_path() -> String:
+	return SAVE_PATH if trial.is_empty() else Trials.SAVE
+
+## left: 메뉴에서 저장했는가. 그 저장을 한 번 이어 하는 것은 되돌린 것으로 치지 않는다
+func save_game(left := false) -> bool:
 	var data = {"v": 2, "era": era_id, "era_name": GameData.era["name"], "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": _kept_clans(),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "houses": houses, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "goals": goals, "affairs": affairs, "peril": peril}
-	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "goals": goals, "affairs": affairs, "peril": peril, "trial": trial, "vows": vows, "left": left}
+	var f = FileAccess.open(save_path(), FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(data))
 	return true
 
-func load_game() -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
+func load_game(from: String = SAVE_PATH) -> bool:
+	if not FileAccess.file_exists(from):
 		return false
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var data = JSON.parse_string(FileAccess.get_file_as_string(from))
 	if data == null or not int(data.get("v", 0)) in [1, 2]:
 		return false
 	GameData.roster = int(data.get("roster", 1))
@@ -3708,6 +3728,7 @@ func load_game() -> bool:
 	affairs = Affairs.load_state(data.get("affairs", {}))
 	peril = Peril.load_state(data.get("peril", {}))
 	goals = Goals.load_state(data.get("goals", {}))
+	trial = data.get("trial", {}); vows = data.get("vows", {})
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):
@@ -3724,6 +3745,10 @@ func load_game() -> bool:
 	pending_choices.clear(); reports.clear(); dip_used = data.get("dip_used", false)
 	Posting.seen(self)
 	Crown.seen(self)
+	if vows.get("no_load", false):
+		if not data.get("left", false):
+			Trials.break_vow(self, "no_load")
+		save_game()      # 메뉴에서 남긴 저장도 한 번만 이어 할 수 있다
 	changed.emit()
 	return true
 
