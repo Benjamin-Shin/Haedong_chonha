@@ -1,6 +1,6 @@
 # 윈도우 실행 파일
 
-아무것도 설치하지 않고 더블클릭으로 켜는 게임을 만든다. 설정은 `export_presets.cfg`의 `Windows`.
+아무것도 설치하지 않고 더블클릭으로 켜는 게임을 만든다. 설정은 `export_presets.cfg`의 `Windows`. 리눅스와 맥은 `docs/linux_macos.md`.
 
 - 준비: 고도와 같은 판(지금은 4.8)의 내보내기 틀(export templates). 편집기에서는 [편집기 > 내보내기 템플릿 관리]에서 받는다.
 - 편집기: [프로젝트 > 내보내기 > Windows > 프로젝트 내보내기]

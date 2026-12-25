@@ -282,6 +282,12 @@ func settings_panel(list_h: float = 350.0) -> Control:
 		Bgm.next()
 		st.text = Bgm.status())
 	music.add_child(nx)
+	if Bgm.beside() != "":
+		var op = Button.new()
+		op.text = "곡 폴더 열기"
+		op.tooltip_text = "넣은 곡은 게임을 다시 켜면 나옵니다."
+		op.pressed.connect(Bgm.open_folder)
+		music.add_child(op)
 	var tick = Timer.new()     # 창을 열어 둔 사이 곡이 바뀌면 이름도 바꾼다
 	tick.wait_time = 0.5
 	tick.autostart = true
