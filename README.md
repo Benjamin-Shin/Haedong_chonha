@@ -121,6 +121,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/ui/skirmish_scene.gd` | 직접 지휘하는 싸움의 화면 (`skirmish_board.gd` 격자 전장 그림과 연출) |
 | `scripts/ui/sfx.gd` | 효과음 (자동 로드 `Sfx`), 소리 설정 창. 설명은 `docs/sound.md` |
 | `scripts/ui/bgm.gd` | 배경 음악 (자동 로드 `Bgm`). 곡 넣는 법은 `docs/music.md` |
+| `homepage/` | 홍보 웹페이지. 게임과 따로 돈다 (`homepage/README.md`) |
 | `tests/` | 스모크 테스트, 밸런스 측정, 화면 캡처 스크립트 |
 
 규칙은 화면과 분리되어 있어서 새 시대를 더할 때는 `data/<시대>/` 폴더를 만들고 엔진 코드는 최소한으로 고칩니다.
