@@ -281,6 +281,6 @@ func values() -> Dictionary:
 		"woe": "" if omen.is_empty() else Woes.label(omen["w"]), "woe_city": "" if omen.is_empty() else cname.call(omen["c"]),
 		"people_more": "" if kind() == "lord" else "\n도읍처럼 장수가 셋 넘게 모인 성에서 [b]관리 이동[/b]으로 나누어 보내도 좋습니다.",
 		"hero_ap": Game.HERO_AP, "meet_ap": Bonds.MEET_AP, "learn": Bonds.LEARN_BOND, "recommend": Bonds.RECOMMEND_BOND, "join": Party.JOIN_BOND,
-		"up1": Game.MERIT_UP[1], "up2": Game.MERIT_UP[2], "up3": Game.MERIT_UP[3], "probe": Court.PROBE_COST, "seek": Talent.SEEK_COST, "petition": Petition.COST,
+		"up1": Game.MERIT_UP[1], "up2": Game.MERIT_UP[2], "up3": Game.MERIT_UP[3], "probe": Court.PROBE_COST, "seek": Talent.SEEK_COST, "spy": Spy.COST, "spy_last": Spy.LAST, "spy_held": Spy.HELD, "petition": Petition.COST,
 		"war_yes": Campaign.WAIT_YES, "war_no": Campaign.WAIT_NO, "turns": Skirmish.TURNS, "sea_turns": Naval.SEA_TURNS, "flow_turns": Naval.FLOW_TURNS,
 		"plans": ", ".join(Steward.PLANS.values().map(func(p): return p["name"]))}

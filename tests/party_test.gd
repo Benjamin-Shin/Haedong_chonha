@@ -20,6 +20,7 @@ func _run() -> void:
 
 	# 컴퓨터 계파: 시대마다 시작할 때와 10년 뒤
 	for e in [["silla", "four_kingdoms"], ["goryeo", "goryeo"], ["joseon", "joseon"]]:
+		seed(11)   # 앞 시대에서 난수를 몇 번 썼는지에 흔들리지 않게
 		Game.new_game(e[0], "" if e[1] == "four_kingdoms" else e[1])
 		var ps: Array = P.parties(Game, e[0])
 		print(e[0], " 시작: ", ps.map(func(p): return "%s %d명 %d%%" % [Game.people[p["lead"]]["name"], p["men"].size(), roundi(p["share"] * 100)]))

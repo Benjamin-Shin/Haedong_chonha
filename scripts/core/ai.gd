@@ -89,6 +89,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		var bonus: float = game.dammul_bonus(f, o["id"])
 		if o["f"] == game.player:
 			bonus += Difficulty.v(game, "fight", "bold")
+			if Prowl.eyes(game, f, o["id"]):
+				bonus += Prowl.EDGE
 		if o["f"] == Pacts.called(game, f):
 			bonus += 0.12   # 동맹의 부름을 받아 함께 치러 나선다
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
