@@ -1347,9 +1347,7 @@ func _on_stewards() -> void:
 	var ks: Array = Steward.PLANS.keys()
 	var root = VBoxContainer.new()
 	root.add_theme_constant_override("separation", 10)
-	var top := _hint("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 부대 이동, 관리 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다.")
-	top.custom_minimum_size = Vector2(860, 0)
-	root.add_child(top)
+	root.custom_minimum_size = Vector2(860, 0)
 	var bulk = HBoxContainer.new()
 	bulk.add_theme_constant_override("separation", 8)
 	root.add_child(bulk)
@@ -1391,6 +1389,7 @@ func _on_stewards() -> void:
 	keep.select(maxi(0, Steward.KEEPS.find(Game.steward_keep)))
 	keep.item_selected.connect(func(i): Game.steward_keep = Steward.KEEPS[i])
 	bulk.add_child(keep)
+	bulk.add_child(InfoDot.new("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 부대 이동, 관리 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다."))
 	fill.call()
 	await _wait(_dialog("성주에게 성 맡기기", root, "닫기"))
 	_refresh()
@@ -1574,12 +1573,16 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	var g: Dictionary = Game.pv(Game.people[id])
 	var b: int = Bonds.bond(Game, id, my)
 	right.add_child(_gen_card(g))
-	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"], g.get("bio", "")]))
+	var line := _hint("%s · 관직 %s · %d세 · 충성 %d" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"]])
+	line.custom_minimum_size = Vector2(470, 0)
+	right.add_child(line if str(g.get("bio", "")) == "" else _noted(line, g["bio"]))
 	var pl := Party.leader_of(Game, id)
 	if pl != "" and Party.members(Game, pl).size() >= 2:
 		right.add_child(_wide_hint("%s%s" % [Party.title(Game, pl), "의 우두머리" if pl == id else "에 든 사람"] + (" ◆ 우리 계파" if pl == Party.leader_of(Game, my) else "")))
 	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
-	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
+	var left_l := _hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]])
+	left_l.custom_minimum_size = Vector2(470, 0)
+	right.add_child(_noted(left_l, "대화·명령·부탁은 한 사람에게 계절마다 한 번입니다."))
 	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String, icon_name: String):
 		var bt = Button.new()
 		bt.text = text
@@ -1628,7 +1631,7 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 				act.call(g3, Bonds.ORDERS[o][0], Bonds.order_ok(Game, id, o), func(): return Bonds.order(Game, id, o), "%s을(를) 올린다. 이 사람의 %s %d" % [Bonds.ORDERS[o][2], Bonds.STATS[Bonds.ORDERS[o][1]], g["s"][Bonds.ORDERS[o][1]]], o)
 		var why := ""
 		if Bonds.met_now(Game, id):
-			why = "이번 계절에 이미 만났습니다. 대화·명령·부탁은 한 사람에게 계절마다 한 번입니다."
+			why = "이번 계절에 이미 만났습니다."
 		elif Game.meet_ap <= 0:
 			why = "이번 계절에 만날 수 있는 횟수를 다 썼습니다."
 		if why != "":
@@ -1648,6 +1651,63 @@ func _wide_hint(text: String) -> Label:
 
 
 ## 가문 모드의 주인공 패널: 신분, 능력, 개인 자원, 이번 계절의 행동.
+## 찾아오는 일: 다음 벼슬까지 남은 것과 저울, 이번 계절의 일 (affairs.gd)
+func _affair_rows() -> void:
+	var goal := Affairs.goal(Game)
+	if goal != "":
+		var up: String = Game.OFFICES[int(Game.affairs["off"]) + 1]
+		var gl := _hint("%s(으)로 오르려면\n%s" % [up, goal])
+		gl.add_theme_color_override("font_color", GOLD)
+		side_box.add_child(_noted(gl, "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"))
+	if not Affairs.eligible(Game):
+		return
+	var sl := _hint(Affairs.scale_text(Game))
+	side_box.add_child(_noted(sl, "왕의 뜻으로 많이 기울면 승진이 한 해 빨라지지만 탄핵을 받기 쉽다. 공론으로 많이 기울면 명성을 절반 더 얻지만 왕의 노여움을 산다"))
+	var cards: Array = Game.affairs["cards"]
+	if cards.is_empty():
+		side_box.add_child(_hint("이번 계절에는 찾아온 일이 없습니다."))
+		return
+	side_box.add_child(_section("찾아온 일"))
+	for i in cards.size():
+		var card: Dictionary = cards[i]
+		var b = Button.new()
+		b.text = "%s\n%s" % ["[큰일] %s" % Affairs.title(card) if Affairs.is_big(card) else Affairs.title(card), Affairs.from(Game, card) + (" · 마침" if card.get("done", false) else "")]
+		b.text = Josa.fix(b.text)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(0, 48)
+		b.add_theme_font_size_override("font_size", 14)
+		b.tooltip_text = "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다"
+		b.disabled = busy
+		b.pressed.connect(func(): await _on_affair(card))
+		if not card.get("done", false):
+			spots["affair:%d" % i] = b
+		side_box.add_child(b)
+
+
+func _on_affair(card: Dictionary) -> void:
+	if busy:
+		return
+	var name_l := Affairs.title(card)
+	if card.get("done", false):
+		await _message(name_l, card["result"])
+		return
+	if Game.hero_ap <= 0:
+		await _message(name_l, Affairs.body(Game, card) + "\n\n이번 계절에는 일할 틈이 없습니다.")
+		return
+	var opts: Array = Affairs.def(card["id"])["opts"]
+	var ok: Array = range(opts.size()).filter(func(i): return Affairs.can(Game, opts[i]))
+	var text := Affairs.body(Game, card)
+	if ok.size() < opts.size():
+		text += "\n\n금이 모자라 고를 수 없는 답이 있습니다."
+	var i: int = await _choose(name_l, text, ok.map(func(k): return Affairs.option_text(Game, card, opts[k])) + ["나중에 정한다"])
+	if i < 0 or i >= ok.size():
+		return
+	var res := Affairs.answer(Game, card, ok[i])
+	_refresh()
+	if res != "":
+		await _message(name_l, res)
+
+
 func _hero_panel() -> void:
 	if not Game.people.has(Game.hero):
 		return
@@ -1667,7 +1727,9 @@ func _hero_panel() -> void:
 	side_box.add_child(_noted(_hint("%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d" % [track, Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"]]),
 		"녹봉: %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [
 			("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
-		+ "\n\n" + "공적이 차면 봄에 벼슬이 오릅니다. 명성은 출사와 가문 위세에 보탬이 됩니다. 영향력은 조정에서의 힘이고, 충성이 낮으면 의심을 삽니다."))
+		+ "\n\n" + "벼슬은 조건이 차면 봄에 오릅니다. 명성은 출사와 가문 위세에 보탬이 됩니다. 영향력은 조정에서의 힘이고, 충성이 낮으면 의심을 삽니다."))
+	if Affairs.on(Game):
+		_affair_rows()
 	if Travel.on(g) and not Game.commands_nation():
 		_travel_rows("길을 가는 중", [g], side_box)
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
@@ -1787,7 +1849,7 @@ func _on_party() -> void:
 		how = "%s에 들어 있습니다. 해마다 우두머리가 뒤를 봐줍니다. 자기 계파를 세우려면 먼저 나와야 합니다." % Party.title(Game, mine)
 	elif not Party.can_lead(Game):
 		how = "중급 관리나 성주가 되면 자기 계파를 이룰 수 있습니다. 그 전에는 친밀도 %d부터 다른 우두머리의 계파에 들 수 있습니다." % Party.ASK_BOND
-	box.add_child(_wide_hint(how))
+	box.add_child(_section("조정의 계파 %d곳" % ps.size(), how))
 	var scroll = ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(620, mini(440, maxi(60, ps.size() * (170 if Scheme.eligible(Game) else 128))))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

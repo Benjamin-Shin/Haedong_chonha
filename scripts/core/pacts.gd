@@ -665,6 +665,7 @@ static func go(game, m: Dictionary) -> String:
 		g["infl"] = mini(100, g["infl"] + (1 if m["id"] == "gift" else 4))
 		msg += "\n공적 +%d, 영향력 +%d" % [merit, 1 if m["id"] == "gift" else 4]
 		if m["id"] != "gift":
+			Affairs.deed(game, game.hero)
 			game.add_chron("%s, %s에 사신으로 가서 %s을(를) 이루다." % [g["name"], name, KINDS[m["id"]]["name"]])
 	elif game.get_rel(game.player, m["f"]) < 0 and randf() < 0.25:
 		g["held_t"] = game.t + HELD
