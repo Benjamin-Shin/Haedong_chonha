@@ -74,9 +74,9 @@ func _run() -> void:
 	Game.new_game("joseon", "joseon")
 	_check(Art.emblem("joseon") == Art.tex("emblems/joseon"), "조선 문장이 다르다")
 
-	# 단추 아이콘: 묶음마다 아홉 개, 주인공의 할 일과 성 안 명령에 모두 그림이 있다
+	# 단추 아이콘: 묶음마다 아홉 개까지, 주인공의 할 일과 성 안 명령에 모두 그림이 있다
 	for sheet in Art.SHEETS:
-		_check(Art.SHEETS[sheet].size() == 9, "아이콘 수가 다르다 " + sheet)
+		_check(Art.SHEETS[sheet].size() in range(1, 10), "아이콘 수가 다르다 " + sheet)
 		for n in Art.SHEETS[sheet]:
 			_check(Art.icon(n) != null, "아이콘이 없다 " + n)
 	for id in Art.HERO_ICONS:

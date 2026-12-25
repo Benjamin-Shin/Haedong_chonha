@@ -70,6 +70,8 @@ godot --headless --path . --script res://tests/travel_test.gd
 godot --headless --path . --script res://tests/feats_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
 godot --headless --path . --script res://tests/game_menu_test.gd
+# 위쪽 줄과 옆 패널: 시대, 네 언어, 긴 이름과 큰 수에서 아이콘과 턴 종료가 남는지 (언어를 붙이면 하나만)
+godot --headless --path . --script res://tests/top_bar_test.gd -- ko
 # 옛 시대 길잡이: 처지마다 시키는 대로 따라가기, 귀띔, 도움말, 저장
 godot --headless --path . --script res://tests/era_guide_test.gd
 # 미래: 새로 시작, 현대에서 이어 가기, 규칙

@@ -31,7 +31,7 @@ var dip_btn: Button
 var trade_btn: Button
 var tech_btn: Button
 var auto_btn: Button
-var top_btns: Array = []         # [단추, 아이콘]. 자리가 모자라면 아이콘을 뗀다
+var top_btns: Array = []         # [아이콘이 있는 단추, 이름]. 자리가 아주 모자라면 글을 떼고 아이콘만 남긴다
 var side_scroll: ScrollContainer
 var guide: EraGuide              # 길잡이와 도움말. 놀이에 들어갈 때 만든다
 var spots: Dictionary = {}       # 길잡이가 가리킬 단추 {이름: Control}
@@ -169,6 +169,9 @@ func _build_ui() -> void:
 	tb.shadow_size = 12
 	top.add_theme_stylebox_override("panel", tb)
 	hud.add_child(top)
+	hud.resized.connect(func():
+		if hud.visible and not Game.facs.is_empty():
+			_fit_top())
 	var bar = HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 10)
 	top.add_child(bar)
@@ -196,7 +199,7 @@ func _build_ui() -> void:
 		btn.pressed.connect(b[1])
 		bar.add_child(btn)
 		if btn.icon != null and b[0] != "턴 종료":
-			top_btns.append([btn, btn.icon])
+			top_btns.append([btn, b[0]])
 		if b[0] == "턴 종료":
 			end_btn = btn
 			spots["end"] = btn
@@ -222,6 +225,7 @@ func _build_ui() -> void:
 			spots["tech"] = btn
 		if b[0] == "자동 내정":
 			auto_btn = btn
+		btn.set_meta("wide", btn.custom_minimum_size.x)
 
 	# 오른쪽 패널
 	var side = PanelContainer.new()
@@ -974,12 +978,6 @@ func _refresh() -> void:
 	for ch in top_res.get_children():
 		top_res.remove_child(ch)   # 남아 있으면 _fit_top이 옛 칸까지 센다
 		ch.queue_free()
-	if Game.mode == "clan" and Game.people.has(Game.hero):
-		var hg: Dictionary = Game.pv(Game.people[Game.hero])
-		top_res.add_child(_chip("gold", "재산", str(hg["gold"]), Color("f3d98a")))
-		top_res.add_child(_chip("", "명성", str(hg["fame"]), Color("e9dcc0")))
-		top_res.add_child(_chip("", "가문 위세", str(Game.prestige(Game.lead)), GOLD))
-		top_res.add_child(_chip("", "이어 온 해", str(Game.survived_years()), Color("e9dcc0")))
 	if Game.commands_nation():
 		top_res.add_child(_chip("gold", "금", str(F["gold"]), Color("f3d98a")))
 		top_res.add_child(_chip("food", "군량", str(F["food"]), Color("e9dcc0")))
@@ -987,10 +985,13 @@ func _refresh() -> void:
 		top_res.add_child(_chip("def", "성", str(Game.cities_of(Game.player).size())))
 	spots.erase("phase")
 	for ph in Game.phases:
-		top_res.add_child(_chip("attack", "⚔", "%s · 원정군 %s · %d계절" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]], Color("ff9c84")))
+		var full: String = "%s · 원정군 %s · %d계절" % [ph["name"], map_view._fmt(ph["army"]), ph["waves"]]
+		var chip := _chip("attack", "⚔", full, Color("ff9c84"))
+		chip.tooltip_text = full
+		chip.set_meta("texts", [full, "%s · %d계절" % [map_view._fmt(ph["army"]), ph["waves"]]])   # 자리가 모자라면 짧은 글
+		top_res.add_child(chip)
 		if ph["target"] == Game.player:
 			spots["phase"] = top_res.get_child(-1)
-	_fit_top()
 	dip_btn.disabled = Game.dip_used or busy or not Game.commands_nation()
 	trade_btn.disabled = busy or not (Game.commands_nation() or not Game.fief().is_empty())
 	trade_btn.tooltip_text = "교역 약속을 맺은 나라와 길을 열고, 받아 올 것을 고른다" if not trade_btn.disabled else "나라를 다스리거나 성주일 때 정할 수 있다"
@@ -1000,7 +1001,7 @@ func _refresh() -> void:
 	auto_btn.disabled = busy or not Game.can_auto_develop()
 	auto_btn.tooltip_text = "이번 계절에 명령이 남은 성의 내정을 컴퓨터에게 맡긴다. 성주에게 맡긴 성은 성주가 하므로 뺀다" if not auto_btn.disabled else "이번 계절에 직접 명령할 성이 남아 있지 않다"
 	end_btn.disabled = busy
-	end_btn.text = "진행 중…" if busy else "턴 종료"
+	_fit_top()
 	map_view.selected = selected
 	map_view.targets = _targets()
 	map_view.queue_redraw()
@@ -1015,35 +1016,63 @@ func _refresh() -> void:
 		guide.update()
 
 
-## 왕은 재산과 나라 창고가 함께 나와 위쪽 줄이 화면보다 길어진다. 넘치면 단추의 아이콘을 떼고 칸을 좁혀 턴 종료가 밀려나지 않게 한다.
+## 위쪽 줄이 화면보다 길면 한 단계씩 좁혀 턴 종료가 밀려나지 않게 한다. 아이콘은 어느 단계에서도 떼지 않는다.
+## 0 보통, 1 간격과 글씨를 줄이고 날짜 아래에 주인공을 적는다, 2 더 줄인다, 3 원정군을 짧게 적는다, 4 아이콘이 있는 단추는 글을 떼고 풍선말로 알린다, 5 나라 이름과 수치 사이도 좁힌다
 func _fit_top() -> void:
 	var bar: HBoxContainer = top_res.get_parent()
-	var foreign := I18n.lang != "ko"   # 다른 말은 글이 더 길어 한 단계 더 좁힌다
-	for level in ([0, 1, 2] if foreign else [0, 1]):
-		var tight: bool = level > 0
-		if foreign:
-			for b in bar.get_children():
-				if b is Button:
-					b.add_theme_constant_override("h_separation", 4)
-					b.add_theme_font_size_override("font_size", [16, 14, 13][level] if b != end_btn else [18, 16, 14][level])
-					b.custom_minimum_size.x = 0
+	var date: String = top_info.text.replace("\n" + Game.mode_label(), " · " + Game.mode_label())
+	for level in 6:
+		var small: int = mini(level, 2)
+		bar.add_theme_constant_override("separation", [10, 5, 3][small])
+		top_info.text = date if level == 0 or Game.mode == "nation" else date.replace(" · " + Game.mode_label(), "\n" + Game.mode_label())
+		top_info.add_theme_font_size_override("font_size", 15 if level == 0 else (13 if level < 5 else 11))
+		top_name.add_theme_font_size_override("font_size", 24 if level < 5 else 17)
+		top_res.add_theme_constant_override("separation", 6 if level < 5 else 2)
+		for b in bar.get_children():
+			if b is Button and b != end_btn:
+				b.add_theme_font_size_override("font_size", [16, 14, 13][small])
+				b.add_theme_constant_override("h_separation", 4)
+				b.add_theme_constant_override("icon_max_width", [26, 24, 22][small])
+				b.custom_minimum_size.x = b.get_meta("wide") if level == 0 else 0.0
 		for x in top_btns:
-			x[0].icon = null if tight else x[1]
-			x[0].custom_minimum_size.x = 0 if tight else 92
-			if tight:
-				x[0].add_theme_font_size_override("font_size", 13 if level == 2 else 14)
-			else:
-				x[0].remove_theme_font_size_override("font_size")
-		bar.add_theme_constant_override("separation", [10, 5, 3][level])
-		if level == 1 and Game.mode != "nation":
-			# 날짜와 시대 아래에 가문과 주인공을 적어 두 줄로 줄인다
-			top_info.text = top_info.text.replace(" · " + Game.mode_label(), "\n" + Game.mode_label())
-		top_info.add_theme_font_size_override("font_size", 13 if tight else 15)
-		if bar.get_combined_minimum_size().x + 16.0 <= hud.size.x:
+			var bare: bool = level >= 4
+			x[0].text = "" if bare else x[1]
+			var tip: String = x[0].tooltip_text.trim_prefix(x[1]).trim_prefix("\n")
+			x[0].tooltip_text = (x[1] + ("\n" + tip if tip != "" else "")) if bare else tip
+		for chip in top_res.get_children():
+			if chip.has_meta("texts"):
+				chip.get_child(0).get_child(-1).text = chip.get_meta("texts")[1 if level >= 3 else 0]
+		# 진행 중에도 줄이 흔들리지 않게 두 글 가운데 넓은 쪽으로 잰다
+		end_btn.add_theme_font_size_override("font_size", [18, 16, 15][small])
+		end_btn.custom_minimum_size.x = 0
+		var wide := 120.0 if level == 0 else 0.0
+		for t in ["진행 중…", "턴 종료"]:
+			end_btn.text = t
+			wide = maxf(wide, end_btn.get_combined_minimum_size().x)
+		end_btn.custom_minimum_size.x = wide
+		if _wide(bar) + 16.0 <= hud.size.x:
 			break
-	# 두 줄로 줄인 글의 폭은 한 박자 늦게 잡힌다. 그 뒤에 다시 늘어놓아야 턴 종료가 밀려나지 않는다
+	end_btn.text = "진행 중…" if busy else "턴 종료"
+	# 고도는 새 폭으로 한 박자 늦게 늘어놓는다
 	await get_tree().process_frame
 	(bar.get_parent() as Container).queue_sort()
+
+
+## 지금 글과 글씨로 필요한 폭. 글씨 크기를 막 바꾼 Label은 고도가 한 박자 뒤에야 폭을 다시 재어, 그 값을 믿으면 같은 줄이 누를 때마다 다른 단계로 바뀐다.
+static func _wide(c: Control) -> float:
+	if c is Label and c.autowrap_mode == TextServer.AUTOWRAP_OFF:
+		var font: Font = c.get_theme_font("font")
+		var w := 0.0
+		for line in I18n.t(c.text).split("\n"):
+			w = maxf(w, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, c.get_theme_font_size("font_size")).x)
+		return maxf(ceilf(w) + 1.0, c.custom_minimum_size.x)
+	if c is HBoxContainer or c is PanelContainer:
+		var kids: Array = c.get_children().filter(func(x): return x is Control and x.visible and not x.is_queued_for_deletion())
+		var sum := 0.0
+		for x in kids:
+			sum += _wide(x)
+		return sum + (c.get_theme_constant("separation") * maxi(0, kids.size() - 1) if c is HBoxContainer else c.get_theme_stylebox("panel").get_minimum_size().x)
+	return c.get_combined_minimum_size().x
 
 
 ## 다른 말은 단추의 글이 옆 패널보다 길 수 있다. 줄을 바꿔 패널이 화면 밖으로 넓어지지 않게 한다.
@@ -1077,7 +1106,6 @@ func _refresh_side() -> void:
 			_hero_panel()
 		else:
 			_side_header(Game.player, Game.fname(Game.player), "군주 " + Game.ruler_name(Game.player))
-			side_box.add_child(_hint("지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
 			side_box.add_child(_party_button())
 			side_box.add_child(_talent_button(Game.player))
 		if Game.commands_nation():
@@ -1089,7 +1117,7 @@ func _refresh_side() -> void:
 				side_box.add_child(_hint("%s: %s" % [Woes.label(w), Woes.places(Game, w["cities"])]))
 		var ctl: Array = Game.controlled_cities()
 		if not ctl.is_empty():
-			side_box.add_child(_section("명령할 수 있는 성"))
+			side_box.add_child(_section("명령할 수 있는 성", "지도에서 성을 누르면 명령을 내릴 수 있습니다. 성마다 계절당 명령 횟수는 머무는 장수 수(최대 3)입니다."))
 			if Game.commands_nation():
 				side_box.add_child(_steward_button())
 		for c in ctl:
@@ -1112,7 +1140,17 @@ func _refresh_side() -> void:
 		sub += "  ·  관계 %d%s" % [Game.get_rel(Game.player, c["f"]), Game.bond_label(c["f"])]
 	if GameData.is_village(c["id"]):
 		sub += "  ·  군락"
-	_side_header(c["f"], c["name"], sub)
+	var about := PackedStringArray(["인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))])
+	if GameData.site_text(selected) != "":
+		about.append(GameData.site_text(selected))
+	_side_header(c["f"], c["name"], sub, "\n".join(about))
+	var inc: Dictionary = Game.city_income(c)
+	var living: String = "이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절" % ["군락" if GameData.is_village(c["id"]) else "성", inc["tax"], inc["market"], inc["harvest"], inc["eat"]]
+	if c.has("store"):
+		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
+		side_box.add_child(_store_row("성 창고", c["store"], living + "\n\n" + "이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.TRIBUTE[Game.tribute_key()][1]]))
+	elif mine:
+		side_box.add_child(_store_row("나라 창고", Game.facs[c["f"]], living + "\n\n" + "금과 군량은 나라 창고 하나에 모입니다. 명령에 드는 금도 여기서 나갑니다."))
 	var back = Button.new()
 	back.text = "◀ 주인공 화면으로" if Game.mode == "clan" else "◀ 나라 화면으로"
 	back.tooltip_text = "지도의 빈 곳을 눌러도 됩니다"
@@ -1141,11 +1179,10 @@ func _refresh_side() -> void:
 	grid.add_child(_stat("train", "훈련", str(c["train"]), c["train"] / 100.0, Color("8fb4d8")))
 	if mine:
 		grid.add_child(_stat("", "명령", "%d / %d" % [maxi(0, Game.max_act(c) - c["used"]), Game.max_act(c)], -1, GOLD))
-	# 금과 군량은 나라 창고 하나에 모인다. 이 성이 보태고 먹는 몫과 나라 창고를 함께 보인다
-	var inc: Dictionary = Game.city_income(c)
-	var CF: Dictionary = Game.facs[c["f"]]
-	side_box.add_child(_hint("이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % ["군락" if GameData.is_village(c["id"]) else "성",
-		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
+	if not mine:
+		# 나라 창고는 왕이거나 나라로 할 때만 보인다
+		var CF: Dictionary = Game.facs[c["f"]]
+		side_box.add_child(_noted(_hint("%s 나라 창고: 금 %d · 군량 %d" % [Game.fname(c["f"]), CF["gold"], CF["food"]]) if Game.commands_nation() else _hint("성의 살림"), living))
 	if not Spy.open(Game, c["id"]):
 		var more: int = Spy.left(Game, c["id"])
 		side_box.add_child(_hint("알아낸 사정입니다. %d계절이 지나면 다시 가려집니다." % more))
@@ -1155,12 +1192,8 @@ func _refresh_side() -> void:
 	if not woe.is_empty():
 		side_box.add_child(_hint(_woe_text(woe)))
 	if mine or c.has("works"):
-		side_box.add_child(_hint("재해 대비: 둑과 저수지 %d · 구휼 창고 %d · 의원 %d" % [Woes.level(c, "dike"), Woes.level(c, "granary"), Woes.level(c, "clinic")]))
+		side_box.add_child(_works_row(c))
 	if c.has("store"):
-		# 주인공이 성주인 성: 성 창고와 왕에게 바치는 몫
-		var tk: String = Game.tribute_key()
-		side_box.add_child(_section("성 창고 · 금 %d · 군량 %d" % [c["store"]["gold"], c["store"]["food"]]))
-		side_box.add_child(_hint("이 성의 세금과 추수는 성 창고에 쌓이고, 병사 군량과 성주 몫(계절마다 금 %d)도 여기서 나갑니다. 봄 세금과 가을 추수(병사가 한 해 먹을 군량을 남긴 나머지) 가운데 왕에게 바치는 몫: %s" % [Game.GOVERNOR_PAY, Game.TRIBUTE[tk][1]]))
 		var tb = Button.new()
 		tb.text = "상납 몫 바꾸기"
 		Art.set_icon(tb, "tribute")
@@ -1173,10 +1206,6 @@ func _refresh_side() -> void:
 				Game.set_tribute(keys[i])
 			_refresh())
 		side_box.add_child(tb)
-	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[selected].map(func(id): return Game.cities[id]["name"]))))
-	var site: String = GameData.site_text(selected)
-	if site != "":
-		side_box.add_child(_hint(site))
 	var gs = Game.gens_in(selected, c["f"])
 	var fr = Game.free_in(selected)
 	var cid: String = selected
@@ -1191,7 +1220,7 @@ func _refresh_side() -> void:
 		_add_cards(fr, cid)
 	if not mine:
 		if c["f"] == Game.player:
-			side_box.add_child(_hint("이 성에는 명령을 내릴 수 없습니다. 주인공이 왕이거나 이 성의 성주일 때만 징병 같은 명령을 내립니다."))
+			side_box.add_child(_noted(_hint("이 성에는 명령을 내릴 수 없습니다."), "주인공이 왕이거나 이 성의 성주일 때만 징병 같은 명령을 내립니다."))
 		return
 	var can: bool = c["used"] < Game.max_act(c) and not busy
 	var F: Dictionary = Game.purse(c)
@@ -1206,8 +1235,6 @@ func _refresh_side() -> void:
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
 	_cmd("재해 대비\n금 %d부터" % int(Woes.data()["works_cost"][0]), can and Woes.next_work(c) != "", func(): _on_works(c), "craft", "둑과 저수지, 구휼 창고, 의원을 짓는다. 명령 하나를 쓴다")
 	var block: Array = Game.recruit_block(c)
-	if not block.is_empty():
-		side_box.add_child(_hint("징병할 수 없음: " + block[1]))
 	_cmd("징병\n" + ("천 명 금 %d" % Game.recruit_price(c) if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
 	var tired: Array = Game.train_block(c)
 	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
@@ -1223,20 +1250,30 @@ func _refresh_side() -> void:
 		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
 
 
+## 재해 대비 시설: 그림과 단계
+func _works_row(c: Dictionary) -> Control:
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	var tips := PackedStringArray()
+	for w in Woes.data()["works"]:
+		var part := _chip(w["id"], w["name"], "%d/%d" % [Woes.level(c, w["id"]), Woes.MAX_WORK])
+		part.tooltip_text = "%s\n%s" % [w["name"], w["desc"]]
+		h.add_child(part)
+		tips.append("%s: %s" % [w["name"], w["desc"]])
+	h.add_child(InfoDot.new("재해 대비\n" + "\n".join(tips)))
+	return h
+
+
 ## 사정을 모르는 남의 성: 이름과 자리, 소문난 재해만 보이고 나머지는 물음표다 (spy.gd)
 func _unknown_city(c: Dictionary, grid: GridContainer) -> void:
 	for s in [["troops", "병력"], ["pop", "인구"], ["agri", "농업"], ["comm", "상업"], ["def", "울타리" if GameData.is_village(c["id"]) else "성벽"], ["loy", "민심"], ["train", "훈련"], ["people", "장수"]]:
 		grid.add_child(_stat(s[0], s[1], "?", -1, MUTE))
 	side_box.add_child(_hint("이 성의 사정을 모릅니다. 사람을 보내 알아내면 %d계절 동안 보입니다." % Spy.LAST))
 	_add_spy(c)
-	side_box.add_child(_hint("성의 경계: %s. 지력이 높은 사람이 있는 성일수록 경계가 삼엄해 첩보가 어렵습니다." % I18n.t(Spy.GUARD[Spy.guard(Game, c["id"])]["name"])))
+	side_box.add_child(_noted(_hint("성의 경계: %s" % I18n.t(Spy.GUARD[Spy.guard(Game, c["id"])]["name"])), "지력이 높은 사람이 있는 성일수록 경계가 삼엄해 첩보가 어렵습니다."))
 	var woe: Dictionary = Woes.at_city(Game, c["id"])
 	if not woe.is_empty() and woe["st"] != "omen":
 		side_box.add_child(_hint(_woe_text(woe)))
-	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[c["id"]].map(func(id): return Game.cities[id]["name"]))))
-	var site: String = GameData.site_text(c["id"])
-	if site != "":
-		side_box.add_child(_hint(site))
 
 
 ## 첩보 단추. 지금 보낼 수 없으면 까닭을 아래에 적는다
@@ -1317,7 +1354,8 @@ func _steward_section(c: Dictionary) -> void:
 	var given: bool = Steward.on(Game, c)
 	var who: String = Steward.who(Game, c)
 	if given:
-		side_box.add_child(_hint("%s에게 맡긴 성입니다. 방침: %s\n지난 계절에 한 일: %s\n남은 명령은 계절이 끝날 때 알아서 씁니다. 그 전에 직접 명령할 수도 있습니다." % [who, Steward.PLANS[c["steward"]["plan"]]["name"], _steward_did(c)]))
+		side_box.add_child(_noted(_hint("%s에게 맡긴 성입니다. 방침: %s\n지난 계절에 한 일: %s" % [who, Steward.PLANS[c["steward"]["plan"]]["name"], _steward_did(c)]),
+			"남은 명령은 계절이 끝날 때 알아서 씁니다. 그 전에 직접 명령할 수도 있습니다."))
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	side_box.add_child(row)
@@ -1362,9 +1400,7 @@ func _on_stewards() -> void:
 	var ks: Array = Steward.PLANS.keys()
 	var root = VBoxContainer.new()
 	root.add_theme_constant_override("separation", 10)
-	var top := _hint("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 부대 이동, 관리 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다.")
-	top.custom_minimum_size = Vector2(860, 0)
-	root.add_child(top)
+	root.custom_minimum_size = Vector2(860, 0)
 	var bulk = HBoxContainer.new()
 	bulk.add_theme_constant_override("separation", 8)
 	root.add_child(bulk)
@@ -1406,6 +1442,7 @@ func _on_stewards() -> void:
 	keep.select(maxi(0, Steward.KEEPS.find(Game.steward_keep)))
 	keep.item_selected.connect(func(i): Game.steward_keep = Steward.KEEPS[i])
 	bulk.add_child(keep)
+	bulk.add_child(InfoDot.new("맡긴 성은 계절이 끝날 때 성주가 남은 명령으로 내정, 훈련, 징병을 합니다. 출진, 부대 이동, 관리 이동, 등용은 직접 명령해야 합니다. 장수가 없는 성은 고을 관리들이 맡으며, 능력은 모두 40입니다. 성주가 죽거나 떠나면 그 성의 다른 장수나 고을 관리들이 이어 맡습니다."))
 	fill.call()
 	await _wait(_dialog("성주에게 성 맡기기", root, "닫기"))
 	_refresh()
@@ -1589,12 +1626,16 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 	var g: Dictionary = Game.pv(Game.people[id])
 	var b: int = Bonds.bond(Game, id, my)
 	right.add_child(_gen_card(g))
-	right.add_child(_wide_hint("%s · 관직 %s · %d세 · 충성 %d\n%s" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"], g.get("bio", "")]))
+	var line := _hint("%s · 관직 %s · %d세 · 충성 %d" % [Game.role(g), Offices.label(Game, g), Game.age(g), g["loy"]])
+	line.custom_minimum_size = Vector2(470, 0)
+	right.add_child(line if str(g.get("bio", "")) == "" else _noted(line, g["bio"]))
 	var pl := Party.leader_of(Game, id)
 	if pl != "" and Party.members(Game, pl).size() >= 2:
 		right.add_child(_wide_hint("%s%s" % [Party.title(Game, pl), "의 우두머리" if pl == id else "에 든 사람"] + (" ◆ 우리 계파" if pl == Party.leader_of(Game, my) else "")))
 	right.add_child(_stat("", "나와의 친밀도 · " + Bonds.label(b), "%d / 100" % b, absi(b) / 100.0, Color("e58a6e") if b < 0 else GOLD))
-	right.add_child(_wide_hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]]))
+	var left_l := _hint("남은 만남 %d/%d · %s 금 %d" % [Game.meet_ap, Bonds.MEET_AP, "나라 창고" if Game.commands_nation() else "내 재산", Bonds.purse(Game)["gold"]])
+	left_l.custom_minimum_size = Vector2(470, 0)
+	right.add_child(_noted(left_l, "대화·명령·부탁은 한 사람에게 계절마다 한 번입니다."))
 	var act = func(grid: GridContainer, text: String, ok: bool, cb: Callable, tip: String, icon_name: String):
 		var bt = Button.new()
 		bt.text = text
@@ -1643,7 +1684,7 @@ func _people_detail(right: VBoxContainer, st: Dictionary, again: Callable) -> vo
 				act.call(g3, Bonds.ORDERS[o][0], Bonds.order_ok(Game, id, o), func(): return Bonds.order(Game, id, o), "%s을(를) 올린다. 이 사람의 %s %d" % [Bonds.ORDERS[o][2], Bonds.STATS[Bonds.ORDERS[o][1]], g["s"][Bonds.ORDERS[o][1]]], o)
 		var why := ""
 		if Bonds.met_now(Game, id):
-			why = "이번 계절에 이미 만났습니다. 대화·명령·부탁은 한 사람에게 계절마다 한 번입니다."
+			why = "이번 계절에 이미 만났습니다."
 		elif Game.meet_ap <= 0:
 			why = "이번 계절에 만날 수 있는 횟수를 다 썼습니다."
 		if why != "":
@@ -1703,15 +1744,11 @@ func _affair_rows() -> void:
 		var up: String = Game.OFFICES[int(Game.affairs["off"]) + 1]
 		var gl := _hint("%s(으)로 오르려면\n%s" % [up, goal])
 		gl.add_theme_color_override("font_color", GOLD)
-		gl.tooltip_text = "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"
-		gl.mouse_filter = Control.MOUSE_FILTER_STOP
-		side_box.add_child(gl)
+		side_box.add_child(_noted(gl, "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"))
 	if not Affairs.eligible(Game):
 		return
 	var sl := _hint(Affairs.scale_text(Game))
-	sl.tooltip_text = "왕의 뜻으로 많이 기울면 승진이 한 해 빨라지지만 탄핵을 받기 쉽다. 공론으로 많이 기울면 명성을 절반 더 얻지만 왕의 노여움을 산다"
-	sl.mouse_filter = Control.MOUSE_FILTER_STOP
-	side_box.add_child(sl)
+	side_box.add_child(_noted(sl, "왕의 뜻으로 많이 기울면 승진이 한 해 빨라지지만 탄핵을 받기 쉽다. 공론으로 많이 기울면 명성을 절반 더 얻지만 왕의 노여움을 산다"))
 	var cards: Array = Game.affairs["cards"]
 	if cards.is_empty():
 		side_box.add_child(_hint("이번 계절에는 찾아온 일이 없습니다."))
@@ -1765,9 +1802,18 @@ func _hero_panel() -> void:
 	_side_header(Game.player, g["name"], "%s · %s · %s · %d세" % [Game.role(g), GameData.clans.get(Game.lead, {}).get("name", ""), where, Game.age(g)])
 	side_box.add_child(_gen_card(g))
 	var pay: int = Game.salary(g)
-	var info_l = "%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Offices.track_name(g) + (" · " + Offices.bone(Game, g) if Offices.bone(Game, g) != "" else ""), Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"],
-		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
-	side_box.add_child(_hint(info_l))
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 6)
+	side_box.add_child(grid)
+	for x in [["gold", "재산", g["gold"], Color("f3d98a")], ["fame", "명성", g["fame"], Color("e9dcc0")], ["prestige", "가문 위세", Game.prestige(Game.lead), GOLD], ["years", "이어 온 해", Game.survived_years(), Color("e9dcc0")]]:
+		grid.add_child(_stat(x[0], x[1], str(x[2]), -1, x[3]))
+	var track: String = Offices.track_name(g) + (" · " + Offices.bone(Game, g) if Offices.bone(Game, g) != "" else "")
+	side_box.add_child(_noted(_hint("%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d" % [track, Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"]]),
+		"녹봉: %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [
+			("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
+		+ "\n\n" + "벼슬은 조건이 차면 봄에 오릅니다. 명성은 출사와 가문 위세에 보탬이 됩니다. 영향력은 조정에서의 힘이고, 충성이 낮으면 의심을 삽니다."))
 	if Affairs.on(Game):
 		_affair_rows()
 	if Travel.on(g) and not Game.commands_nation():
@@ -1890,7 +1936,7 @@ func _on_party() -> void:
 		how = "%s에 들어 있습니다. 해마다 우두머리가 뒤를 봐줍니다. 자기 계파를 세우려면 먼저 나와야 합니다." % Party.title(Game, mine)
 	elif not Party.can_lead(Game):
 		how = "중급 관리나 성주가 되면 자기 계파를 이룰 수 있습니다. 그 전에는 친밀도 %d부터 다른 우두머리의 계파에 들 수 있습니다." % Party.ASK_BOND
-	box.add_child(_wide_hint(how))
+	box.add_child(_section("조정의 계파 %d곳" % ps.size(), how))
 	var scroll = ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(620, mini(440, maxi(60, ps.size() * (170 if Scheme.eligible(Game) else 128))))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -2111,7 +2157,7 @@ func _on_policy() -> void:
 
 
 ## 패널 머리: 문장, 큰 이름, 작은 설명.
-func _side_header(f: String, title: String, sub: String) -> void:
+func _side_header(f: String, title: String, sub: String, tip: String = "") -> void:
 	var h = HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	h.add_child(Emblem.new(f, 56))
@@ -2123,11 +2169,16 @@ func _side_header(f: String, title: String, sub: String) -> void:
 	t.add_theme_font_override("font", serif)
 	t.add_theme_font_size_override("font_size", 28)
 	t.add_theme_color_override("font_color", Color("f6e7c4"))
-	v.add_child(t)
+	if tip == "":
+		v.add_child(t)
+	else:
+		v.add_child(_noted(t, tip, false))
 	var s2 = Label.new()
 	s2.text = sub
 	s2.add_theme_color_override("font_color", Game.color_of(f).lightened(0.35))
 	s2.add_theme_font_size_override("font_size", 14)
+	s2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 긴 말이 패널을 넓히지 않게
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(s2)
 	side_box.add_child(h)
 	var rule = ColorRect.new()
@@ -2136,13 +2187,55 @@ func _side_header(f: String, title: String, sub: String) -> void:
 	side_box.add_child(rule)
 
 
-func _section(text: String) -> Control:
+func _section(text: String, tip: String = "") -> Control:
 	var l = Label.new()
 	l.text = Josa.fix(text)
 	l.add_theme_font_override("font", serif)
 	l.add_theme_font_size_override("font_size", 17)
 	l.add_theme_color_override("font_color", GOLD)
-	return l
+	return l if tip == "" else _noted(l, tip, false)
+
+
+## 글 옆에 (i)를 달고 긴 설명은 풍선말에 넣는다. fill이면 글이 남는 폭을 채우고 (i)는 오른쪽 끝에 선다.
+func _noted(what: Control, tip: String, fill: bool = true) -> Control:
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	if fill:
+		what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(what)
+	h.add_child(InfoDot.new(tip))
+	return h
+
+
+## 성 이름 바로 아래의 창고: 금과 군량을 크게
+func _store_row(title: String, from: Dictionary, tip: String) -> Control:
+	var p = PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UITheme.box(Color("0f0b08"), GOLD.darkened(0.45), 1, 4, 8))
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	p.add_child(h)
+	var name_l = _hint(title)
+	name_l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	h.add_child(name_l)
+	for x in [["gold", "금", Color("f3d98a")], ["food", "군량", Color("e9dcc0")]]:
+		var part = HBoxContainer.new()
+		part.tooltip_text = x[1]
+		part.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		part.alignment = BoxContainer.ALIGNMENT_CENTER
+		h.add_child(part)
+		var tr = TextureRect.new()
+		tr.texture = Art.icon(x[0])
+		tr.custom_minimum_size = Vector2(30, 30)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		part.add_child(tr)
+		var l = Label.new()
+		l.text = str(from[x[0]])
+		l.add_theme_font_size_override("font_size", 20 if maxi(from["gold"], from["food"]) < 1000000 else 15)
+		l.add_theme_color_override("font_color", x[2])
+		part.add_child(l)
+	h.add_child(InfoDot.new(tip))
+	return p
 
 
 func _hint(text: String) -> Label:
