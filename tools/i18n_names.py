@@ -37,7 +37,7 @@ JP = {a[0]: a[1] for a in (
     "遙遥 鄕郷 郞郎 硏研 姸妍 裵裴 兪兪 峯峯 晩晩 戶戸 曺曺 槪概 瘦痩 冰氷 飜翻 巖巌 嶋島 內内 吳呉 虛虚 尋尋 壬壬 瑤瑤 靖靖 吿告 悅悦 兌兌 緖緒 都都 脫脱 淚涙 戾戻 强強").split()}
 # 성의 로마자: 널리 굳은 것만 따로 두고 나머지는 국어의 로마자 표기법
 SUR_EN = {"김": "Kim", "이": "Yi", "박": "Park", "노": "No", "임": "Im", "유": "Yu", "우": "U", "오": "O"}
-FULL_EN = {"이승만": "Syngman Rhee", "서재필": "Philip Jaisohn (Seo Jaepil)", "벨테브레이": "Weltevree",
+FULL_EN = {"강씨부인": "Lady Gang", "이승만": "Syngman Rhee", "서재필": "Philip Jaisohn (Seo Jaepil)", "벨테브레이": "Weltevree",
            "박연(벨테브레이)": "Jan Weltevree (Park Yeon)", "위만": "Wiman", "단군왕검": "Dangun Wanggeom",
            "명성황후": "Empress Myeongseong", "사도세자": "Crown Prince Sado", "소현세자": "Crown Prince Sohyeon",
            "강빈": "Crown Princess Gang", "안평대군": "Grand Prince Anpyeong", "부여경": "Buyeo Gyeong", "사택지적": "Sataek Jijeok",

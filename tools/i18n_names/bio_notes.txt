@@ -1,0 +1,346 @@
+# 백과의 성씨 설명, 참고 글(※), 다른 이름, 성씨의 신분 (한국어¦영어¦일본어¦중국어). 신분은 앞에 "신분 "을 붙인다
+신분 왕성¦Royal surname¦王姓¦王姓
+신분 왕성(초기)¦Royal surname (early)¦王姓（初期）¦王姓（早期）
+신분 왕비족¦Family of queens¦王妃族¦王妃族
+신분 귀족¦Nobility¦貴族¦贵族
+신분 사성¦Granted surname¦賜姓¦赐姓
+신분 유민¦Exiles of a fallen kingdom¦遺民¦遗民
+신분 대성팔족¦Eight Great Families¦大姓八族¦大姓八族
+신분 귀족(유민)¦Nobility (exiles)¦貴族（遺民）¦贵族（遗民）
+신분 도래계¦Settlers in Japan¦渡来系¦渡来系
+신분 6부 사성¦Surname granted to the Six Divisions¦六部賜姓¦六部赐姓
+신분 진골 갈래¦Branch of the true bone¦真骨の分家¦真骨支系
+신분 해상 세력¦Maritime power¦海上勢力¦海上势力
+신분 왕실¦Royal house¦王室¦王室
+신분 우성(右姓)¦Great family of Balhae¦右姓¦右姓
+신분 호족¦Local lords¦豪族¦豪族
+신분 개국공신¦Founding merit subjects¦開国功臣¦开国功臣
+신분 호족→왕실¦Local lords, later royal house¦豪族→王室¦豪族→王室
+신분 문사¦Scholars¦文士¦文士
+신분 시조 성¦Founding surname¦始祖の姓¦始祖之姓
+신분 문벌귀족¦Great aristocratic family¦門閥貴族¦门阀贵族
+신분 권문세족¦Powerful families of late Goryeo¦権門勢族¦权门势族
+신분 무신정권¦Military regime¦武臣政権¦武臣政权
+신분 무신¦Military officials¦武臣¦武臣
+신분 무신→왕실¦Military officials, later royal house¦武臣→王室¦武臣→王室
+신분 권문세족·사대부¦Powerful family and scholar-officials¦権門勢族・士大夫¦权门势族、士大夫
+신분 사대부¦Scholar-officials¦士大夫¦士大夫
+신분 문신·사대부¦Civil officials and scholar-officials¦文臣・士大夫¦文臣、士大夫
+신분 문벌¦Great family¦門閥¦门阀
+신분 무관¦Military officers¦武官¦武官
+신분 문신¦Civil officials¦文臣¦文臣
+신분 탐라 성주¦Star Lords of Tamna¦耽羅星主¦耽罗星主
+신분 훈구·외척¦Meritorious elite and royal in-laws¦勲旧・外戚¦勋旧、外戚
+신분 외척¦Royal in-laws¦外戚¦外戚
+신분 노론·세도¦Noron faction, in-law rule¦老論・勢道¦老论、势道
+신분 문신·무신¦Civil and military officials¦文臣・武臣¦文臣、武臣
+신분 세도¦In-law rule¦勢道¦势道
+신분 서인·노론¦Westerners and Noron faction¦西人・老論¦西人、老论
+신분 사림·남인¦Sarim scholars and Southerners¦士林・南人¦士林、南人
+신분 노론·외척¦Noron faction and royal in-laws¦老論・外戚¦老论、外戚
+신분 남인¦Southerners¦南人¦南人
+신분 서인¦Westerners¦西人¦西人
+신분 사림¦Sarim scholars¦士林¦士林
+신분 공신·무신¦Merit subjects and military officials¦功臣・武臣¦功臣、武臣
+신분 훈구¦Meritorious elite¦勲旧¦勋旧
+신분 남인·실학¦Southerners and Silhak scholars¦南人・実学¦南人、实学
+신분 사림·의병¦Sarim scholars and righteous army¦士林・義兵¦士林、义兵
+신분 문신·사림¦Civil officials and Sarim scholars¦文臣・士林¦文臣、士林
+신분 무신·문신¦Military and civil officials¦武臣・文臣¦武臣、文臣
+신분 문신·의관¦Civil officials and physicians¦文臣・医官¦文臣、医官
+신분 동학¦Donghak¦東学¦东学
+신분 개화파¦Reformers¦開化派¦开化派
+신분 동학 농민군¦Donghak peasant army¦東学農民軍¦东学农民军
+신분 황실¦Imperial house¦皇室¦皇室
+신분 독립운동 가문¦Family of independence activists¦独立運動の家門¦独立运动家族
+신분 개화·정치 가문¦Reformers and politicians¦開化・政治の家門¦开化、政治家族
+신분 척족¦Royal in-laws¦戚族¦戚族
+신분 독립운동¦Independence movement¦独立運動¦独立运动
+신분 친일¦Pro-Japanese collaborators¦親日¦亲日
+신분 의병·정치¦Righteous army and politics¦義兵・政治¦义兵、政治
+신분 개화·친일¦Reformers and pro-Japanese collaborators¦開化・親日¦开化、亲日
+신분 현대 정치¦Modern politics¦現代政治¦现代政治
+신분 기업 가문¦Business family¦企業の家門¦企业家族
+신분 북한 지도자¦North Korean leaders¦北朝鮮の指導者¦朝鲜领导人
+고구려 왕실의 성. 주몽이 나라 이름을 따 고씨를 성으로 삼았다고 한다. 왕실 밖 귀족에도 고씨가 많다¦The surname of the royal house of Goguryeo. Jumong is said to have taken the surname Go from the country's name. Many nobles outside the royal house were also named Go¦高句麗王室の姓。朱蒙が国号にちなんで高氏を姓としたという。王室の外の貴族にも高氏が多い¦高句丽王室之姓。相传朱蒙取国号为姓，称高氏。王室以外的贵族中高氏也很多
+유리왕~모본왕 무렵 왕실 이름에 보이는 성. 부여 왕실 해부루와 이어진다고 본다¦A surname seen in the names of the royal house from about King Yuri to King Mobon. It is linked to Hae Buru of the Buyeo royal house¦瑠璃王から慕本王のころの王室の名に見える姓。扶余王室の解夫婁につながるとみられる¦琉璃王至慕本王前后见于王室名字中的姓。一般认为与扶余王室的解夫娄有关
+비류국 송양의 딸이 유리왕의 왕비가 되었다¦The daughter of Songyang of Biryu became King Yuri's queen¦沸流国の松譲の娘が瑠璃王の王妃になった¦沸流国松让之女成为琉璃王的王妃
+연나부 출신 왕비 가문. 중천왕 왕후 연씨¦A family of queens from the Yeonna-bu. Queen Yeon, wife of King Jungcheon¦椽那部出身の王妃の家門。中川王の王后椽氏¦出自椽那部的王妃家族。中川王的王后椽氏
+고국천왕·산상왕의 왕후 우씨, 서천왕의 왕후(서부 대사자 우수의 딸)¦Queen U, wife of King Gogukcheon and King Sansang, and the queen of King Seocheon (daughter of U Su, Daesaja of the Western Division)¦故国川王と山上王の王后于氏、西川王の王后（西部大使者于漱の娘）¦故国川王与山上王的王后于氏，西川王的王后（西部大使者于漱之女）
+연나부의 명림씨. 신대왕 때 국상 명림답부를 냈다¦The Myeongrim family of the Yeonna-bu. It produced Myeongrim Dapbu, chief minister under King Sindae¦椽那部の明臨氏。新大王の時の国相、明臨答夫を出した¦椽那部的明临氏。新大王时出了国相明临答夫
+고국천왕 때 국상 을파소, 대무신왕 때 을두지¦Eul Paso, chief minister under King Gogukcheon, and Eul Duji under King Daemusin¦故国川王の時の国相乙巴素、大武神王の時の乙豆智¦故国川王时的国相乙巴素，大武神王时的乙豆智
+살수대첩의 을지문덕. 성이 을지인지 을인지 학설이 갈린다¦Eulji Mundeok of the Battle of Salsu. Scholars disagree on whether the surname is Eulji or Eul¦薩水大捷の乙支文徳。姓が乙支か乙かは学説が分かれる¦萨水大捷的乙支文德。其姓是乙支还是乙，学说不一
+연개소문 가문. 당 기록에서는 당 고조의 이름을 피해 천(泉)씨로 적는다. 일본서기는 이리(伊梨)¦The family of Yeon Gaesomun. Tang records write the surname as Cheon (泉) to avoid the name of Emperor Gaozu of Tang. The Nihon Shoki has Iri (伊梨)¦淵蓋蘇文の家門。唐の記録では唐の高祖の名を避けて泉氏と記す。日本書紀は伊梨¦渊盖苏文家族。唐代记录避唐高祖名讳，写作泉氏。日本书纪作伊梨
+동명성왕이 모둔곡에서 만난 재사에게 내린 성¦The surname King Dongmyeongseong gave to Jaesa, whom he met in the Modun valley¦東明聖王が毛屯谷で出会った再思に与えた姓¦东明圣王赐予在毛屯谷遇到的再思之姓
+동명성왕이 무골에게 내린 성¦The surname King Dongmyeongseong gave to Mugol¦東明聖王が武骨に与えた姓¦东明圣王赐予武骨之姓
+동명성왕이 묵거에게 내린 성¦The surname King Dongmyeongseong gave to Mukgeo¦東明聖王が黙居に与えた姓¦东明圣王赐予默居之姓
+대무신왕이 부여 원정 길에 솥을 지고 온 사람에게 내린 성¦The surname King Daemusin gave to a man who came carrying a cauldron on the march against Buyeo¦大武神王が扶余遠征の途中、釜を背負って来た人に与えた姓¦大武神王远征扶余途中，赐予背鼎而来之人的姓
+대무신왕 때 귀순한 부여 왕의 사촌에게 내린 성. 연나부에 두었다¦The surname given to a cousin of the king of Buyeo who submitted under King Daemusin. He was settled in the Yeonna-bu¦大武神王の時に帰順した扶余王の従弟に与えた姓。椽那部に置いた¦大武神王时赐予归顺的扶余王堂弟之姓。安置于椽那部
+645년 백암성주 손대음¦Son Daeeum, lord of Baegam Fortress in 645¦645年の白巌城主、孫代音¦645年的白岩城主孙代音
+당에 들어간 고구려 유민의 성. 이타인·이정기 등¦A surname of Goguryeo people who went to Tang, such as Yi Tain and Yi Jeonggi¦唐に入った高句麗遺民の姓。李他仁・李正己など¦入唐高句丽遗民之姓。如李他仁、李正己等
+백제 왕실의 성. 중국 기록에는 줄여서 여(餘)씨로 적는다¦The surname of the royal house of Baekje. Chinese records shorten it to Yeo (餘)¦百済王室の姓。中国の記録では縮めて餘氏と記す¦百济王室之姓。中国记录简写作馀氏
+백제 대성팔족의 으뜸. 사택(沙宅·砂宅)씨로도 적는다¦First of the Eight Great Families of Baekje. Also written Sataek (沙宅, 砂宅)¦百済の大姓八族の筆頭。沙宅・砂宅氏とも記す¦百济大姓八族之首。也写作沙宅氏、砂宅氏
+대성팔족의 하나¦One of the Eight Great Families¦大姓八族の一つ¦大姓八族之一
+대성팔족의 하나. 목협(木刕)씨와 같다고 보기도 한다¦One of the Eight Great Families. Some hold it to be the same as the Mokhyeop (木刕) family¦大姓八族の一つ。木刕氏と同じとする見方もある¦大姓八族之一。也有人认为与木刕氏相同
+초기 왕비족이자 대성팔족. 온조와 함께 남하한 부여계로 본다¦An early family of queens and one of the Eight Great Families. Thought to be of Buyeo origin, having come south with Onjo¦初期の王妃族で、大姓八族の一つ。温祚とともに南下した扶余系とみられる¦早期的王妃族，也是大姓八族之一。一般认为是随温祚南下的扶余系
+근초고왕 이후 왕비를 낸 가문. 병관좌평을 여럿 냈다¦A family that produced queens after King Geunchogo. It gave Baekje several Ministers of Military Affairs¦近肖古王以後、王妃を出した家門。兵官佐平を何人も出した¦近肖古王以后出王妃的家族。出过多位兵官佐平
+대성팔족의 하나. 목협(木刕)씨로도 적는다. 일본서기에 목라근자·목만치가 보인다¦One of the Eight Great Families. Also written Mokhyeop (木刕). The Nihon Shoki mentions Mok Rageunja and Mok Manchi¦大姓八族の一つ。木刕氏とも記す。日本書紀に木羅斤資・木満致が見える¦大姓八族之一。也写作木刕氏。日本书纪中见有木罗斤资、木满致
+대성팔족의 하나. 동성왕을 죽인 위사좌평 백가¦One of the Eight Great Families. Baek Ga, commander of the palace guards, killed King Dongseong¦大姓八族の一つ。東城王を殺した衛士佐平の苩加¦大姓八族之一。杀害东城王的卫士佐平苩加
+흑치 땅을 봉토로 받아 성으로 삼았다는 가문¦A family said to have received the land of Heukchi as its fief and taken that name¦黒歯の地を封土として受け、姓としたという家門¦相传受封黑齿之地，遂以为姓的家族
+부흥군을 이끈 귀실복신. 무왕의 조카라 한다¦Gwisil Boksin, who led the restoration army. Said to be a nephew of King Mu¦復興軍を率いた鬼室福信。武王の甥という¦率领复兴军的鬼室福信。相传是武王之侄
+웅진 사람. 예식진·예군 형제가 당에 들어가 높은 벼슬을 했다¦People of Ungjin. The brothers Ye Sikjin and Ye Gun went to Tang and rose to high office¦熊津の人。禰寔進・禰軍の兄弟が唐に入って高い官職に就いた¦熊津人。祢寔进、祢军兄弟入唐，官居高位
+백제 유민 난원경의 집안¦The family of Nan Wongyeong, a Baekje man who lived in Tang after the fall of the kingdom¦百済遺民の難元慶の家¦百济遗民难元庆之家
+개로왕 때 사람 고이만년. 고구려로 달아나 한성 함락에 앞장섰다¦Goi Mannyeon, of King Gaero's time. He fled to Goguryeo and led the way in taking Hanseong¦蓋鹵王の時の人、古尒万年。高句麗に逃れ、漢城陥落の先頭に立った¦盖卤王时人古尒万年。逃往高句丽，为攻陷汉城的先锋
+개로왕 21년 문주와 목협만치와 함께 남쪽으로 간 조미걸취¦Jomi Geolchwi, who went south with Munju and Mokhyeop Manchi in the 21st year of King Gaero¦蓋鹵王21年、文周や木刕満致とともに南へ向かった祖弥桀取¦盖卤王21年与文周、木刕满致一同南下的祖弥桀取
+재증걸루. 고구려로 망명해 개로왕을 잡았다¦Jaejeung Geolru. He defected to Goguryeo and captured King Gaero¦再曾桀婁。高句麗に亡命し、蓋鹵王を捕らえた¦再曾桀娄。逃亡高句丽，擒获盖卤王
+일본에 학문을 전한 왕인, 왕진이 등¦Wang In, Wang Jini and others who brought learning to Japan¦日本に学問を伝えた王仁、王辰爾など¦将学问传到日本的王仁、王辰尔等
+백제에도 고씨 관인이 보인다¦Officials named Go are also seen in Baekje¦百済にも高氏の官人が見える¦百济也见有高氏官员
+시조 혁거세의 성. 박처럼 생긴 알에서 나와 박씨라 했다¦The surname of the founder, Hyeokgeose. He came out of an egg shaped like a gourd (bak), so he was named Bak¦始祖赫居世の姓。瓢（パク）のような卵から生まれたので朴氏とした¦始祖赫居世之姓。因生于形似瓠瓜（朴）的卵，故称朴氏
+탈해 이사금의 성. 까치(鵲) 덕분에 궤를 열었다 하여 까치 작 자에서 새 조를 떼어 석씨라 했다¦The surname of Talhae Isageum. The chest was opened thanks to a magpie (鵲), so the bird (鳥) was dropped from that character to make Seok (昔)¦脱解尼師今の姓。鵲のおかげで櫃を開けたので、鵲の字から鳥を取って昔氏とした¦脱解尼师今之姓。因喜鹊（鵲）而开柜，故去鵲字的鸟旁，称昔氏
+김알지의 후손. 미추이사금 이후, 내물마립간부터 왕위를 이었다¦Descendants of Kim Alji. They held the throne from Michu Isageum on, and without a break from Naemul Maripgan¦金閼智の子孫。味鄒尼師今以後、奈勿麻立干から王位を継いだ¦金阏智的后裔。味邹尼师今之后，自奈勿麻立干起世袭王位
+급량부(알천 양산촌)에 내렸다는 성. 촌장 알평¦The surname said to have been given to Geumnyang-bu (Yangsan village by the Alcheon). Village chief Alpyeong¦及梁部（閼川楊山村）に与えたという姓。村長は謁平¦相传赐予及梁部（阏川杨山村）之姓。村长谒平
+사량부(돌산 고허촌)에 내렸다는 성. 6두품 문사 최치원·최승우·최언위¦The surname said to have been given to Saryang-bu (Goheo village at Dolsan). The head-rank-six scholars Choe Chiwon, Choe Seungu and Choe Eonwi¦沙梁部（突山高墟村）に与えたという姓。六頭品の文士、崔致遠・崔承祐・崔彦撝¦相传赐予沙梁部（突山高墟村）之姓。六头品文士崔致远、崔承祐、崔彦撝
+모량부(무산 대수촌)에 내렸다는 성. 촌장 구례마¦The surname said to have been given to Moryang-bu (Daesu village at Musan). Village chief Guryema¦牟梁部（茂山大樹村）に与えたという姓。村長は俱礼馬¦相传赐予牟梁部（茂山大树村）之姓。村长俱礼马
+본피부(취산 진지촌)에 내렸다는 성. 촌장 지백호. 장보고와 함께한 정년¦The surname said to have been given to Bonpi-bu (Jinji village at Chwisan). Village chief Jibaekho. Jeong Nyeon, companion of Jang Bogo¦本彼部（觜山珍支村）に与えたという姓。村長は智伯虎。張保皐とともにいた鄭年¦相传赐予本彼部（觜山珍支村）之姓。村长智伯虎。与张保皐共事的郑年
+한기부(금산 가리촌)에 내렸다는 성. 촌장 지타¦The surname said to have been given to Hangi-bu (Gari village at Geumsan). Village chief Jita¦漢祇部（金山加利村）に与えたという姓。村長は祇沱¦相传赐予汉祇部（金山加利村）之姓。村长祇沱
+습비부(명활산 고야촌)에 내렸다는 성. 6두품 설씨. 설총·설계두¦The surname said to have been given to Seupbi-bu (Goya village at Myeonghwalsan). The Seol family of head-rank six. Seol Chong and Seol Gyedu¦習比部（明活山高耶村）に与えたという姓。六頭品の薛氏。薛聡・薛罽頭¦相传赐予习比部（明活山高耶村）之姓。六头品薛氏。薛聪、薛罽头
+명주군왕 김주원의 후손. 왕위에서 밀려나 명주(강릉)에 자리 잡았다¦Descendants of Kim Juwon, Prince of Myeongju. Kept from the throne, he settled in Myeongju (Gangneung)¦溟州郡王金周元の子孫。王位を逃し、溟州（江陵）に根を下ろした¦溟州郡王金周元的后裔。失去王位后定居溟州（江陵）
+청해진의 장보고(궁복·궁파). 성은 당에 건너가서 썼다고 본다¦Jang Bogo of Cheonghaejin (Gungbok, Gungpa). He is thought to have taken the surname after going to Tang¦清海鎮の張保皐（弓福・弓巴）。姓は唐に渡ってから用いたとみられる¦清海镇的张保皐（弓福、弓巴）。一般认为其姓是入唐后才使用的
+중원경 사량 사람 강수(본명 자두). 본래 임나가량 사람¦Gangsu (born Jadu), of Saryang in the Middle Secondary Capital. His family came from Imna Garyang¦中原京沙梁の人、強首（本名は字頭）。もとは任那加良の人¦中原京沙梁人强首（本名字头）。原为任那加良人
+금관가야 왕실. 수로왕이 금빛 알에서 나와 김씨라 했다. 신라에 투항한 뒤 진골이 되어 김유신을 냈다¦The royal house of Geumgwan Gaya. King Suro came out of a golden egg, so he was named Kim. After surrendering to Silla the family became true-bone nobles and produced Kim Yusin¦金官伽倻の王室。首露王が金色の卵から生まれたので金氏とした。新羅に降った後は真骨となり、金庾信を出した¦金官伽倻王室。首露王生于金卵，故称金氏。归降新罗后成为真骨，出了金庾信
+수로왕비 허황옥. 아유타국 공주라 전한다. 후손 일부가 허씨를 이었다는 족보 전승¦Heo Hwangok, queen of King Suro. She is said to have been a princess of Ayuta. By genealogical tradition some of her descendants carried on the surname Heo¦首露王妃の許黄玉。阿踰陀国の王女と伝わる。子孫の一部が許氏を継いだという族譜の伝承¦首露王妃许黄玉。相传为阿踰陀国公主。族谱传说称部分后裔承袭许氏
+대가야 왕실. 시조 이진아시왕. 왕실 성은 전하지 않는다. 남제서는 가라국왕 하지(荷知)를 적었다¦The royal house of Daegaya. Its founder was King Ijinasi. The royal surname has not come down to us. The Book of Southern Qi records Haji (荷知), king of Gara¦大伽倻の王室。始祖は伊珍阿豉王。王室の姓は伝わらない。南斉書は加羅国王荷知を記す¦大伽倻王室。始祖伊珍阿豉王。王室之姓未传。南齐书记有加罗国王荷知
+발해 왕실. 대조영의 아버지 걸걸중상(대중상)¦The royal house of Balhae. Geolgeol Jungsang (Dae Jungsang) was the father of Dae Joyeong¦渤海の王室。大祚栄の父、乞乞仲象（大仲象）¦渤海王室。大祚荣之父乞乞仲象（大仲象）
+발해 6대 우성의 하나. 고구려 왕성을 이었다고 보는 고씨. 사신을 많이 냈다¦One of the six great families of Balhae. The Go are thought to have continued the royal surname of Goguryeo. They supplied many envoys¦渤海六大右姓の一つ。高句麗の王姓を継いだとみられる高氏。使臣を多く出した¦渤海六大右姓之一。一般认为承袭高句丽王姓的高氏。出使者众多
+발해 6대 우성의 하나¦One of the six great families of Balhae¦渤海六大右姓の一つ¦渤海六大右姓之一
+발해 6대 우성의 하나. 양승경·양태사 사신¦One of the six great families of Balhae. The envoys Yang Seunggyeong and Yang Taesa¦渤海六大右姓の一つ。使臣の楊承慶・楊泰師¦渤海六大右姓之一。使臣杨承庆、杨泰师
+발해 6대 우성의 하나. 당 빈공과에 급제한 오소도·오광찬 부자¦One of the six great families of Balhae. O Sodo and his son O Gwangchan, who passed Tang's examination for foreigners¦渤海六大右姓の一つ。唐の賓貢科に及第した烏炤度・烏光賛の父子¦渤海六大右姓之一。考中唐朝宾贡科的乌炤度、乌光赞父子
+일본에 사신으로 가 시를 남긴 배정·배구 부자¦Bae Jeong and his son Bae Gu, who went to Japan as envoys and left poems¦日本に使臣として赴き、詩を残した裴頲・裴璆の父子¦出使日本并留下诗作的裴颋、裴璆父子
+일본에 사신으로 간 왕신복·왕효렴¦Wang Sinbok and Wang Hyoryeom, who went to Japan as envoys¦日本に使臣として赴いた王新福・王孝廉¦出使日本的王新福、王孝廉
+사신 사도몽¦The envoy Sa Domong¦使臣の史都蒙¦使臣史都蒙
+사신 여정림¦The envoy Yeo Jeongrim¦使臣の呂定琳¦使臣吕定琳
+견훤의 성. 본래 이(李)씨인데 견을 성으로 삼았다고 한다¦The surname of Gyeon Hwon. He was born a Yi (李) and is said to have taken Gyeon as his surname¦甄萱の姓。もとは李氏だったが、甄を姓としたという¦甄萱之姓。相传本姓李，后以甄为姓
+견훤의 사위 승주(순천) 장군 박영규¦Park Yeonggyu, general of Seungju (Suncheon) and son-in-law of Gyeon Hwon¦甄萱の娘婿で昇州（順天）の将軍、朴英規¦甄萱的女婿、升州（顺天）将军朴英规
+궁예의 성. 신라 왕자였다는 전승이 있다¦The surname of Gung Ye. Tradition makes him a prince of Silla¦弓裔の姓。新羅の王子だったという伝承がある¦弓裔之姓。相传是新罗王子
+홍유. 태봉의 기장으로 왕건을 왕으로 세웠다¦Hong Yu. As a cavalry general of Taebong he put Wang Geon on the throne¦洪儒。泰封の騎将として王建を王に立てた¦洪儒。身为泰封骑将，拥立王建为王
+배현경. 태봉의 기장, 고려 개국 일등공신¦Bae Hyeongyeong. A cavalry general of Taebong and first-class merit subject in the founding of Goryeo¦裴玄慶。泰封の騎将、高麗開国一等功臣¦裴玄庆。泰封骑将，高丽开国一等功臣
+신숭겸. 공산 전투에서 왕건을 대신해 죽었다. 평산 신씨의 시조¦Sin Sunggyeom. He died in Wang Geon's place at the Battle of Gongsan. Founder of the Pyeongsan Sin family¦申崇謙。公山の戦いで王建の身代わりとなって死んだ。平山申氏の始祖¦申崇谦。公山之战中代王建而死。平山申氏始祖
+복지겸. 면천 복씨¦Bok Jigyeom. The Myeoncheon Bok family¦卜智謙。沔川卜氏¦卜智谦。沔川卜氏
+송악 호족 왕륭과 왕건. 고려 왕실¦Wang Ryung, a local lord of Songak, and Wang Geon. The royal house of Goryeo¦松嶽の豪族、王隆と王建。高麗王室¦松岳豪族王隆与王建。高丽王室
+유금필. 평주 사람. 후백제와의 싸움에서 큰 공을 세웠다¦Yu Geumpil of Pyeongju. He won great merit in the wars with Later Baekje¦庾黔弼。平州の人。後百済との戦いで大きな功を立てた¦庾黔弼。平州人。在与后百济的战争中立下大功
+정주 호족 유천궁. 딸이 왕건의 첫 왕비 신혜왕후¦Yu Cheongung, a local lord of Jeongju. His daughter was Queen Sinhye, Wang Geon's first queen¦貞州の豪族、柳天弓。娘が王建の最初の王妃、神恵王后¦贞州豪族柳天弓。其女是王建的首位王妃神惠王后
+충주 호족 유긍달. 딸이 왕건의 왕비 신명순성왕태후(광종·정종의 어머니)¦Yu Geungdal, a local lord of Chungju. His daughter was Wang Geon's queen Sinmyeongsunseong (mother of Gwangjong and Jeongjong)¦忠州の豪族、劉兢達。娘が王建の王妃、神明順成王太后（光宗・定宗の母）¦忠州豪族刘兢达。其女是王建的王妃神明顺成王太后（光宗、定宗之母）
+박술희(혜성 사람), 박수경(평주 호족)¦Park Sulhui (of Hyeseong) and Park Sugyeong (a local lord of Pyeongju)¦朴述熙（槥城の人）、朴守卿（平州の豪族）¦朴述熙（槥城人）、朴守卿（平州豪族）
+최응. 궁예와 왕건을 섬긴 문신¦Choe Eung. A civil official who served Gung Ye and then Wang Geon¦崔凝。弓裔と王建に仕えた文臣¦崔凝。先后侍奉弓裔与王建的文臣
+명주(강릉) 호족 김순식(왕순식). 김주원의 후손이라 한다¦Kim Sunsik (Wang Sunsik), a local lord of Myeongju (Gangneung). Said to be a descendant of Kim Juwon¦溟州（江陵）の豪族、金順式（王順式）。金周元の子孫という¦溟州（江陵）豪族金顺式（王顺式）。相传是金周元的后裔
+상주 호족 아자개. 견훤의 아버지¦Ajagae, a local lord of Sangju. Father of Gyeon Hwon¦尚州の豪族、阿慈介。甄萱の父¦尚州豪族阿慈介。甄萱之父
+탐라 삼성 설화의 고을나. 고씨가 성주(星主)를 이었다¦Go Eulna of the three founding families in Tamna legend. The Go line held the title of Star Lord (seongju)¦耽羅三姓神話の高乙那。高氏が星主を継いだ¦耽罗三姓神话中的高乙那。高氏世袭星主
+탐라 삼성 설화의 양을나. 뒤에 梁으로 고쳤다¦Yang Eulna of the three founding families in Tamna legend. The character was later changed to 梁¦耽羅三姓神話の良乙那。後に梁と改めた¦耽罗三姓神话中的良乙那。后改作梁
+탐라 삼성 설화의 부을나¦Bu Eulna of the three founding families in Tamna legend¦耽羅三姓神話の夫乙那¦耽罗三姓神话中的夫乙那
+고려 왕실. 송악 호족 왕륭·왕건의 가문¦The royal house of Goryeo. The family of Wang Ryung and Wang Geon, local lords of Songak¦高麗王室。松嶽の豪族、王隆・王建の家門¦高丽王室。松岳豪族王隆、王建的家族
+문종부터 인종까지 왕비를 잇달아 낸 외척 가문. 이자겸의 난. 재상지종¦A royal in-law family that produced queen after queen from Munjong to Injong. Yi Jagyeom's rebellion. One of the ministerial families listed as fit to marry royalty¦文宗から仁宗まで王妃を次々に出した外戚の家門。李資謙の乱。宰相之宗¦自文宗至仁宗接连出王妃的外戚家族。李资谦之乱。宰相之宗
+해동공자 최충의 가문. 재상지종¦The family of Choe Chung, the "Confucius East of the Sea". One of the ministerial families listed as fit to marry royalty¦海東孔子と呼ばれた崔冲の家門。宰相之宗¦海东孔子崔冲的家族。宰相之宗
+신라 왕실의 후손. 김부식 형제. 재상지종의 '신라 왕손 김혼 일가'¦Descendants of the Silla royal house. Kim Busik and his brothers. The "family of Kim Hon, royal descendant of Silla" in the list of ministerial families¦新羅王室の子孫。金富軾の兄弟。宰相之宗の「新羅王孫金琿一家」¦新罗王室后裔。金富轼兄弟。宰相之宗中的“新罗王孙金珲一家”
+여진 정벌의 윤관 가문. 재상지종¦The family of Yun Gwan, who campaigned against the Jurchen. One of the ministerial families listed as fit to marry royalty¦女真征伐の尹瓘の家門。宰相之宗¦征讨女真的尹瓘家族。宰相之宗
+현종의 장인 김은부의 가문. 세 딸이 현종의 왕비가 되었다. 재상지종¦The family of Kim Eunbu, father-in-law of Hyeonjong. Three of his daughters became Hyeonjong's queens. One of the ministerial families listed as fit to marry royalty¦顕宗の舅、金殷傅の家門。三人の娘が顕宗の王妃になった。宰相之宗¦显宗岳父金殷傅的家族。三个女儿成为显宗王妃。宰相之宗
+거란과 담판한 서희의 가문¦The family of Seo Hui, who negotiated with the Khitan¦契丹と談判した徐熙の家門¦与契丹谈判的徐熙家族
+인종의 왕비 공예태후 임씨의 가문. 재상지종¦The family of Queen Dowager Gongye of the Im clan, queen of Injong. One of the ministerial families listed as fit to marry royalty¦仁宗の王妃、恭睿太后任氏の家門。宰相之宗¦仁宗王妃恭睿太后任氏的家族。宰相之宗
+재상지종. 여말 최영의 가문¦One of the ministerial families listed as fit to marry royalty. The family of Choe Yeong at the end of Goryeo¦宰相之宗。高麗末の崔瑩の家門¦宰相之宗。丽末崔莹的家族
+거란 유종을 막은 김취려의 가문. 재상지종¦The family of Kim Chwiryeo, who stopped the Khitan remnants. One of the ministerial families listed as fit to marry royalty¦契丹の遺種を防いだ金就礪の家門。宰相之宗¦抵御契丹遗种的金就砺家族。宰相之宗
+재상지종¦One of the ministerial families listed as fit to marry royalty¦宰相之宗¦宰相之宗
+몽골어 통역으로 출세한 조인규의 가문. 재상지종¦The family of Jo Ingyu, who rose as a Mongol interpreter. One of the ministerial families listed as fit to marry royalty¦モンゴル語の通訳で出世した趙仁規の家門。宰相之宗¦以蒙古语通译发迹的赵仁规家族。宰相之宗
+최충헌부터 최의까지 4대 60년 집권¦Held power for four generations and 60 years, from Choe Chungheon to Choe Ui¦崔忠献から崔竩まで4代60年にわたり執権した¦自崔忠献至崔竩，四代执政60年
+무신정변을 일으킨 정중부¦Jeong Jungbu, who led the military coup¦武臣政変を起こした鄭仲夫¦发动武臣政变的郑仲夫
+정중부를 제거한 경대승¦Gyeong Daeseung, who removed Jeong Jungbu¦鄭仲夫を除いた慶大升¦除掉郑仲夫的庆大升
+천민 출신으로 집권한 이의민¦Yi Uimin, who was born lowborn and seized power¦賤民の出で執権した李義旼¦出身贱民而执政的李义旼
+이의방의 집안. 이성계의 고조 이안사가 삼척·의주로 옮겨 갔다. 조선 왕실¦The house of Yi Uibang. Yi Ansa, great-great-grandfather of Yi Seonggye, moved to Samcheok and then Uiju. The royal house of Joseon¦李義方の家。李成桂の高祖、李安社が三陟・宜州へ移っていった。朝鮮王室¦李义方之家。李成桂的高祖李安社迁往三陟、宜州。朝鲜王室
+삼별초 진압과 일본 원정의 김방경¦Kim Banggyeong, who put down the Sambyeolcho and joined the expeditions to Japan¦三別抄の鎮圧と日本遠征の金方慶¦镇压三别抄并远征日本的金方庆
+권부, 권근¦Gwon Bu and Gwon Geun¦権溥、権近¦权溥、权近
+이제현의 가문¦The family of Yi Jehyeon¦李斉賢の家門¦李齐贤的家族
+이곡·이색 부자¦Yi Gok and his son Yi Saek¦李穀・李穡の父子¦李穀、李穑父子
+이조년, 이인임¦Yi Jonyeon and Yi Inim¦李兆年、李仁任¦李兆年、李仁任
+정몽주¦Jeong Mongju¦鄭夢周¦郑梦周
+정도전¦Jeong Dojeon¦鄭道伝¦郑道传
+성리학을 들여온 안향¦An Hyang, who brought in Neo-Confucianism¦性理学を取り入れた安珦¦引进性理学的安珦
+문극겸, 목화를 들여온 문익점¦Mun Geukgyeom, and Mun Ikjeom, who brought in cotton¦文克謙、木綿を持ち帰った文益漸¦文克谦，以及引进棉花的文益渐
+신숭겸의 후손¦Descendants of Sin Sunggyeom¦申崇謙の子孫¦申崇谦的后裔
+화약을 만든 최무선¦Choe Museon, who made gunpowder¦火薬を作った崔茂宣¦制造火药的崔茂宣
+원 순제의 황후가 된 기황후와 그 오빠 기철¦Empress Gi, wife of the Yuan emperor Huizong, and her brother Gi Cheol¦元の順帝の皇后となった奇皇后と、その兄の奇轍¦成为元顺帝皇后的奇皇后及其兄奇辙
+김주원의 후손. 김인존 등¦Descendants of Kim Juwon, such as Kim Injon¦金周元の子孫。金仁存など¦金周元的后裔。如金仁存等
+시무 28조의 최승로. 신라 6두품 출신¦Choe Seungro of the Twenty-Eight Policy Proposals. Of Silla's head-rank six¦時務28条の崔承老。新羅の六頭品の出¦上时务二十八条的崔承老。出身新罗六头品
+귀주대첩의 강감찬¦Gang Gamchan of the Battle of Gwiju¦亀州大捷の姜邯賛¦龟州大捷的姜邯赞
+탐라의 고씨 성주. 고려에 복속¦The Go family, Star Lords of Tamna. They submitted to Goryeo¦耽羅の高氏の星主。高麗に服属した¦耽罗高氏星主。臣属高丽
+조선 왕실. 태조 이성계의 가문¦The royal house of Joseon. The family of King Taejo, Yi Seonggye¦朝鮮王室。太祖李成桂の家門¦朝鲜王室。太祖李成桂的家族
+계유정난의 한명회, 왕비를 여럿 낸 외척¦Han Myeonghoe of the 1453 coup. A royal in-law family that produced several queens¦癸酉靖難の韓明澮。王妃を何人も出した外戚¦癸酉靖难的韩明浍。出过多位王妃的外戚
+정희왕후·문정왕후의 가문. 대윤·소윤¦The family of Queen Jeonghui and Queen Munjeong. The Greater and Lesser Yun factions¦貞熹王后・文定王后の家門。大尹・小尹¦贞熹王后、文定王后的家族。大尹、小尹
+김상헌의 후손(신안동 김씨). 순조 이후 세도정치¦Descendants of Kim Sangheon (the "new" Andong Kim). They ruled as in-laws from Sunjo's reign on¦金尚憲の子孫（新安東金氏）。純祖以後の勢道政治¦金尚宪的后裔（新安东金氏）。纯祖以后的势道政治
+권근, 행주대첩의 권율¦Gwon Geun, and Gwon Yul of the Battle of Haengju¦権近、幸州大捷の権慄¦权近，以及幸州大捷的权栗
+원경왕후·인현왕후·명성황후의 가문¦The family of Queens Wongyeong, Inhyeon and Myeongseong¦元敬王后・仁顕王后・明成皇后の家門¦元敬王后、仁显王后、明成皇后的家族
+헌종 때 세도. 신정왕후의 가문¦Powerful in-laws in Heonjong's reign. The family of Queen Sinjeong¦憲宗の時の勢道。神貞王后の家門¦宪宗时的势道家族。神贞王后的家族
+박세당, 박지원, 박규수, 박영효¦Park Sedang, Park Jiwon, Park Gyusu and Park Yeonghyo¦朴世堂、朴趾源、朴珪寿、朴泳孝¦朴世堂、朴趾源、朴珪寿、朴泳孝
+예학의 김장생·김집, 구운몽의 김만중¦Kim Jangsaeng and Kim Jip, scholars of ritual, and Kim Manjung, author of The Cloud Dream of the Nine¦礼学の金長生・金集、『九雲夢』の金万重¦礼学家金长生、金集，《九云梦》作者金万重
+송시열·송준길¦Song Siyeol and Song Jungil¦宋時烈・宋浚吉¦宋时烈、宋浚吉
+이이와 이순신¦Yi I and Yi Sunsin¦李珥と李舜臣¦李珥与李舜臣
+퇴계 이황¦Yi Hwang (Toegye)¦退渓李滉¦退溪李滉
+영조의 계비 정순왕후, 추사 김정희, 김홍집¦Queen Jeongsun, Yeongjo's second queen, Kim Jeonghui (Chusa) and Kim Hongjip¦英祖の継妃の貞純王后、秋史金正喜、金弘集¦英祖继妃贞纯王后、秋史金正喜、金弘集
+이항복¦Yi Hangbok¦李恒福¦李恒福
+징비록의 류성룡¦Ryu Seongryong, author of the Jingbirok¦『懲毖録』の柳成龍¦《惩毖录》作者柳成龙
+혜경궁 홍씨와 홍봉한, 홍국영¦Lady Hyegyeong of the Hong clan, Hong Bonghan and Hong Gukyeong¦恵慶宮洪氏と洪鳳漢、洪国栄¦惠庆宫洪氏、洪凤汉与洪国荣
+홍언필·홍섬 부자, 개화파 홍영식¦Hong Eonpil and his son Hong Seom, and the reformer Hong Yeongsik¦洪彦弼・洪暹の父子、開化派の洪英植¦洪彦弼、洪暹父子，开化派洪英植
+윤두수·윤근수 형제¦The brothers Yun Dusu and Yun Geunsu¦尹斗寿・尹根寿の兄弟¦尹斗寿、尹根寿兄弟
+정광필, 정태화¦Jeong Gwangpil and Jeong Taehwa¦鄭光弼、鄭太和¦郑光弼、郑太和
+강희안·강희맹 형제¦The brothers Gang Huian and Gang Huimaeng¦姜希顔・姜希孟の兄弟¦姜希颜、姜希孟兄弟
+남명 조식¦Jo Sik (Nammyeong)¦南冥曺植¦南冥曹植
+기묘사화의 조광조¦Jo Gwangjo of the 1519 purge¦己卯士禍の趙光祖¦己卯士祸的赵光祖
+하륜¦Ha Ryun¦河崙¦河仑
+남은, 남이¦Nam Eun and Nam I¦南誾、南怡¦南訚、南怡
+신숙주¦Sin Sukju¦申叔舟¦申叔舟
+관동별곡의 정철¦Jeong Cheol, author of the Gwandong Byeolgok¦『関東別曲』の鄭澈¦《关东别曲》作者郑澈
+윤선도, 윤두서¦Yun Seondo and Yun Duseo¦尹善道、尹斗緒¦尹善道、尹斗绪
+정약용 형제¦Jeong Yakyong and his brothers¦丁若鏞の兄弟¦丁若镛兄弟
+성호 이익¦Yi Ik (Seongho)¦星湖李瀷¦星湖李瀷
+희빈 장씨와 그 집안¦Lady Jang, Consort Hui, and her family¦禧嬪張氏とその一族¦禧嫔张氏及其家族
+황희¦Hwang Hui¦黄喜¦黄喜
+소헌왕후의 아버지 심온, 동서 분당의 심의겸¦Sim On, father of Queen Soheon, and Sim Uigyeom of the split between Easterners and Westerners¦昭憲王后の父の沈温、東西分党の沈義謙¦昭宪王后之父沈温，东西分党的沈义谦
+서거정, 서유구, 서재필¦Seo Geojeong, Seo Yugu and Seo Jaepil¦徐居正、徐有榘、徐載弼¦徐居正、徐有矩、徐载弼
+서침, 서사원, 서재겸¦Seo Chim, Seo Sawon and Seo Jaegyeom¦徐沈、徐思遠、徐再謙¦徐沈、徐思远、徐再谦
+김종직¦Kim Jongjik¦金宗直¦金宗直
+정인지, 정여창¦Jeong Inji and Jeong Yeochang¦鄭麟趾、鄭汝昌¦郑麟趾、郑汝昌
+김종서¦Kim Jongseo¦金宗瑞¦金宗瑞
+신효창, 신립, 신흠¦Sin Hyochang, Sin Rip and Sin Heum¦申孝昌、申砬、申欽¦申孝昌、申砬、申钦
+김성일¦Kim Seongil¦金誠一¦金诚一
+허준, 허균, 허난설헌, 허목¦Heo Jun, Heo Gyun, Heo Nanseolheon and Heo Mok¦許浚、許筠、許蘭雪軒、許穆¦许浚、许筠、许兰雪轩、许穆
+동학을 세운 최제우, 최시형¦Choe Jeu, founder of Donghak, and Choe Sihyeong¦東学を開いた崔済愚、崔時亨¦创立东学的崔济愚，以及崔时亨
+암행어사 박문수¦Park Munsu, the secret royal inspector¦暗行御史の朴文秀¦暗行御史朴文秀
+서유견문의 유길준¦Yu Giljun, author of the Seoyu Gyeonmun¦『西遊見聞』の兪吉濬¦《西游见闻》作者俞吉濬
+전봉준¦Jeon Bongjun¦全琫準¦全琫准
+대한제국 황실. 해방 뒤 이승만도 전주 이씨(양녕대군 후손)¦The imperial house of the Korean Empire. After liberation, Syngman Rhee was also a Jeonju Yi (descended from Grand Prince Yangnyeong)¦大韓帝国の皇室。解放後の李承晩も全州李氏（譲寧大君の子孫）¦大韩帝国皇室。光复后的李承晚也是全州李氏（让宁大君后裔）
+이회영·이시영 등 6형제가 재산을 팔아 만주로 가 신흥무관학교를 세웠다¦Yi Hoeyeong, Yi Siyeong and their brothers, six in all, sold their property, moved to Manchuria and founded the Sinheung Military Academy¦李会栄・李始栄ら6兄弟が財産を売って満州へ渡り、新興武官学校を建てた¦李会荣、李始荣等六兄弟变卖家产迁往满洲，创办新兴武官学校
+안동 임청각의 이상룡. 임시정부 국무령¦Yi Sangryong of Imcheonggak in Andong. Head of state of the Provisional Government¦安東臨清閣の李相龍。臨時政府の国務領¦安东临清阁的李相龙。临时政府国务领
+윤치호, 윤보선¦Yun Chiho and Yun Boseon¦尹致昊、尹潽善¦尹致昊、尹潽善
+민영환, 민영익, 민영휘¦Min Yeonghwan, Min Yeongik and Min Yeonghwi¦閔泳煥、閔泳翊、閔泳徽¦闵泳焕、闵泳翊、闵泳徽
+김구, 김좌진¦Kim Gu and Kim Jwajin¦金九、金佐鎮¦金九、金佐镇
+안중근, 안창호¦An Junggeun and An Changho¦安重根、安昌浩¦安重根、安昌浩
+을사오적 이완용¦Yi Wanyong, one of the Five Eulsa Traitors¦乙巳五賊の李完用¦乙巳五贼之一李完用
+신채호, 신규식¦Sin Chaeho and Sin Gyusik¦申采浩、申圭植¦申采浩、申圭植
+봉오동 전투의 홍범도¦Hong Beomdo of the Battle of Bongodong¦鳳梧洞の戦いの洪範図¦凤梧洞战斗的洪范图
+의병장 신돌석, 국회의장 신익희¦Sin Dolseok, leader of a righteous army, and Sin Ikhui, speaker of the National Assembly¦義兵長の申乭石、国会議長の申翼熙¦义兵将领申乭石，国会议长申翼熙
+한용운¦Han Yongun¦韓龍雲¦韩龙云
+박은식¦Park Eunsik¦朴殷植¦朴殷植
+윤봉길¦Yun Bonggil¦尹奉吉¦尹奉吉
+김원봉¦Kim Wonbong¦金元鳳¦金元凤
+유관순¦Yu Gwansun¦柳寛順¦柳宽顺
+박영효¦Park Yeonghyo¦朴泳孝¦朴泳孝
+박정희¦Park Chung-hee¦朴正熙¦朴正熙
+김영삼¦Kim Young-sam¦金泳三¦金泳三
+삼성 창업자 이병철의 가문¦The family of Lee Byung-chul, founder of Samsung¦サムスンの創業者、李秉喆の家門¦三星创始人李秉喆的家族
+LG 창업자 구인회의 가문¦The family of Gu Inhoe, founder of LG¦LGの創業者、具仁会の家門¦LG创始人具仁会的家族
+SK 최종건·최종현 형제의 가문¦The family of the brothers Choe Jonggeon and Choe Jonghyeon of SK¦SKの崔鍾建・崔鍾賢兄弟の家門¦SK崔钟建、崔钟贤兄弟的家族
+노무현¦Roh Moo-hyun¦盧武鉉¦卢武铉
+노태우¦Roh Tae-woo¦盧泰愚¦卢泰愚
+전두환¦Chun Doo-hwan¦全斗煥¦全斗焕
+최규하¦Choe Gyuha¦崔圭夏¦崔圭夏
+장면¦Chang Myon¦張勉¦张勉
+김일성 일가. 북한 세습 권력¦Kim Ilseong's family. North Korea's hereditary rulers¦金日成一家。北朝鮮の世襲権力¦金日成一家。朝鲜的世袭权力
+초기 왕의 성 해씨는 부여계 전승으로 보는 견해가 많다¦Many hold that the Hae surname of the early kings comes from Buyeo tradition¦初期の王の姓解氏は扶余系の伝承とみる見解が多い¦多数观点认为早期国王的解姓出自扶余系传说
+淵(연개소문)과는 다른 성¦A different surname from 淵 (Yeon Gaesomun)¦淵（淵蓋蘇文）とは別の姓¦与渊（渊盖苏文）是不同的姓
+을지를 복성으로 보는 설과 을씨+지문덕으로 보는 설이 있다¦Some read Eulji as a two-character surname, others as the surname Eul with the name Jimundeok¦乙支を複姓とみる説と、乙氏＋支文徳とみる説がある¦有乙支为复姓之说，也有乙氏加支文德之说
+건국 설화 속 사성¦A surname granted in the founding legend¦建国説話の中の賜姓¦建国传说中的赐姓
+설화 속 사성¦A surname granted in a legend¦説話の中の賜姓¦传说中的赐姓
+당에서 받은 성일 가능성이 있다¦The surname may have been granted by Tang¦唐で与えられた姓の可能性がある¦可能是唐朝所赐之姓
+사씨·사택씨를 같은 성으로 보는 견해가 많다¦Many hold Sa and Sataek to be the same surname¦沙氏と沙宅氏を同じ姓とみる見解が多い¦多数观点认为沙氏与沙宅氏为同一姓
+협씨와 목협씨의 관계는 학설이 갈린다¦Scholars disagree on how the Hyeop and Mokhyeop families are related¦刕氏と木刕氏の関係は学説が分かれる¦刕氏与木刕氏的关系，学说不一
+복신은 왕족이라는 기록이 있어 부여씨의 갈래로 보기도 한다¦One record calls Boksin a member of the royal house, so some see this as a branch of the Buyeo family¦福信は王族だという記録があり、扶余氏の分かれとみることもある¦有记录称福信为王族，故也有人视之为扶余氏分支
+일본 기록에만 전한다¦Known only from Japanese records¦日本の記録にだけ伝わる¦仅见于日本记录
+박사 고흥이 서기를 지었다¦The erudite Go Heung wrote the Seogi¦博士高興が『書記』を著した¦博士高兴撰写《书记》
+유리이사금 때 사성 기록은 후대 정리로 보는 견해가 많다. 실제 한자 성 사용은 7세기 이후¦Many see the record of surnames granted under Yuri Isageum as a later arrangement. Chinese-style surnames were in real use only from the 7th century¦儒理尼師今の時の賜姓記録は後代の整理とみる見解が多い。実際に漢字の姓を使ったのは7世紀以後¦多数观点认为儒理尼师今时赐姓的记录是后世整理。实际使用汉字姓在7世纪以后
+사성 시기는 학설이 갈린다¦Scholars disagree on when the surname was granted¦賜姓の時期は学説が分かれる¦赐姓时间学说不一
+본래 성이 없던 평민 출신으로 본다¦Thought to have been a commoner who was born without a surname¦もとは姓のない平民の出とみられる¦一般认为原是没有姓的平民
+강수는 이름(머리가 강하다)에서 온 것이라 성으로 보기 어렵다는 견해도 있다¦Some hold that Gangsu ("strong head") was only a name and can hardly be called a surname¦強首は名（頭が強い）から来たもので、姓とはみなしにくいという見解もある¦也有观点认为强首出自名字（头强），难以视为姓
+성씨 분화는 족보 전승. 가락국기 외 사료로 확인되지 않는다¦The branching of the surname is genealogical tradition. No source other than the Garakgukgi confirms it¦姓の分化は族譜の伝承。駕洛国記以外の史料では確認されない¦姓氏分化出自族谱传说。除驾洛国记外无史料可证
+성이 전하지 않아 새 가문 성씨로는 고르지 않는다¦The surname is unknown, so it is not offered for a new family¦姓が伝わらないため、新しい家門の姓には選ばない¦其姓未传，故不作为新家族的姓氏供选
+장문휴는 732년 등주를 친 장수¦Jang Munhyu was the commander who struck Dengzhou in 732¦張文休は732年に登州を攻めた将軍¦张文休是732年攻打登州的将领
+아버지 아자개는 상주 가은현 사람¦His father Ajagae came from Gaeun-hyeon in Sangju¦父の阿慈介は尚州加恩県の人¦其父阿慈介是尚州加恩县人
+삼국사기는 헌안왕 또는 경문왕의 아들이라 한다¦The Samguk Sagi calls him a son of King Heonan or King Gyeongmun¦三国史記は憲安王または景文王の子という¦三国史记称其为宪安王或景文王之子
+본관은 후대 족보 전승¦The clan seat is later genealogical tradition¦本貫は後代の族譜の伝承¦本贯出自后世族谱传说
+신숭겸의 출신은 기록이 갈린다. 고려사 열전은 광해주(춘천) 사람, 신증동국여지승람은 곡성 출신으로 태조가 평산에서 성을 내렸다고 한다¦Records differ on where Sin Sunggyeom came from. His biography in the Goryeosa says Gwanghaeju (Chuncheon), while the Sinjeung Dongguk Yeoji Seungnam says he was from Gokseong and King Taejo gave him the surname at Pyeongsan¦申崇謙の出身は記録が分かれる。高麗史の列伝は光海州（春川）の人、新増東国輿地勝覧は谷城の出身で太祖が平山で姓を与えたという¦申崇谦的出身记录不一。高丽史列传称光海州（春川）人，新增东国舆地胜览则称出身谷城，太祖在平山赐姓
+평주 사람¦A man of Pyeongju¦平州の人¦平州人
+고려사는 왕순식으로 적는다(귀부 뒤 사성). 김주원 후손이라는 것은 강릉 김씨 족보 전승¦The Goryeosa writes Wang Sunsik (a surname granted after he submitted). Descent from Kim Juwon is a tradition in the Gangneung Kim genealogy¦高麗史は王順式と記す（帰順後の賜姓）。金周元の子孫というのは江陵金氏の族譜の伝承¦高丽史作王顺式（归附后赐姓）。金周元后裔之说出自江陵金氏族谱传说
+아자개를 성+이름으로 나누기 어렵다¦Ajagae is hard to divide into surname and given name¦阿慈介を姓と名に分けるのは難しい¦阿慈介难以分出姓与名
+설화¦Legend¦説話¦传说
+원에 붙은 홍복원 가문(당성 홍씨)과 같은 갈래인지는 학설이 갈린다¦Scholars disagree on whether this is the same line as Hong Bokwon's family (the Dangseong Hong), who sided with the Yuan¦元に付いた洪福源の家門（唐城洪氏）と同じ系統かは学説が分かれる¦与投靠元朝的洪福源家族（唐城洪氏）是否同源，学说不一
+본관은 후대 족보 기준¦Clan seat as given in later genealogies¦本貫は後代の族譜による¦本贯据后世族谱
+본관은 출신지 기준¦Clan seat taken from the place of origin¦本貫は出身地による¦本贯据出身地
+고려사에는 열전이 없고 조선왕조실록에 행적이 전한다¦He has no biography in the Goryeosa; his life is recorded in the Veritable Records of Joseon¦高麗史には列伝がなく、朝鮮王朝実録に事績が伝わる¦高丽史中无其列传，事迹见于朝鲜王朝实录
+김인존의 본관은 족보 기준¦Kim Injon's clan seat is taken from genealogies¦金仁存の本貫は族譜による¦金仁存的本贯据族谱
+시조는 군기소윤 서한. 달성 서씨(시조 판도판서 서진)와 뿌리가 같다고 보지만 계보로 확인되지 않는다. 1702년에는 족보를 함께 냈고, 대구 서씨를 달성 서씨라고 부르기도 해 백과사전에도 본관이 섞여 적혀 있다¦The founder was Seo Han, a junior official of the armory. The family is thought to share its roots with the Dalseong Seo (founder Seo Jin, Minister of Census), but no lineage confirms it. The two published a joint genealogy in 1702, and the Daegu Seo are sometimes called the Dalseong Seo, so encyclopedias mix the two clan seats¦始祖は軍器少尹の徐閈。達城徐氏（始祖は版図判書の徐晋）と根が同じとみられるが、系譜では確認されない。1702年には族譜をともに出し、大丘徐氏を達城徐氏と呼ぶこともあるため、百科事典でも本貫が混ざって書かれている¦始祖为军器少尹徐闬。一般认为与达城徐氏（始祖版图判书徐晋）同源，但谱系上无法证实。1702年曾合修族谱，大丘徐氏有时也称达城徐氏，故百科全书中本贯也有混写
+시조는 판도판서 서진. 서거정·서성의 대구 서씨(시조 군기소윤 서한)와는 족보가 다르다¦The founder was Seo Jin, Minister of Census. The genealogy differs from that of the Daegu Seo of Seo Geojeong and Seo Seong (founder Seo Han, a junior official of the armory)¦始祖は版図判書の徐晋。徐居正・徐渻の大丘徐氏（始祖は軍器少尹の徐閈）とは族譜が異なる¦始祖为版图判书徐晋。与徐居正、徐渻的大丘徐氏（始祖军器少尹徐闬）族谱不同
+본관은 통설¦Clan seat by the common account¦本貫は通説による¦本贯据通说
+한국에서 가장 큰 본관¦The largest clan seat in Korea¦韓国で最も大きい本貫¦韩国人数最多的本贯
+본관은 북한 공식 서술 기준¦Clan seat as given in North Korea's official account¦本貫は北朝鮮の公式の記述による¦本贯据朝鲜官方叙述
+이름은 조선 후기 문헌에만 전한다. 삼국사기는 '안시성주'라고만 적는다¦The name appears only in late Joseon writings. The Samguk Sagi says only "lord of Ansi Fortress"¦名は朝鮮後期の文献にだけ伝わる。三国史記は「安市城主」とだけ記す¦名字仅见于朝鲜后期文献。三国史记只写“安市城主”
+이름은 '평강왕의 딸'에서 붙은 후대 호칭¦The name is a later title taken from "daughter of King Pyeonggang"¦名は「平岡王の娘」から付いた後代の呼び名¦名字是后世由“平冈王之女”而来的称呼
+연정토의 아들이라는 기록도 있다¦One record makes him a son of Yeon Jeongto¦淵浄土の子という記録もある¦也有记录称其为渊净土之子
+사타(沙吒)를 사택과 같은 성으로 보는 견해에 따름¦Follows the view that Sata (沙吒) is the same surname as Sataek¦沙吒を沙宅と同じ姓とみる見解による¦依沙吒与沙宅为同一姓的观点
+삼국사기·당서의 '대장 예식'과 같은 사람으로 본다¦Taken to be the same person as "General Ye Sik" in the Samguk Sagi and the Tang histories¦三国史記・唐書の「大将禰植」と同じ人とみる¦视为与三国史记、唐书中的“大将祢植”同一人
+조선 후기 기록에만 전한다¦Known only from late Joseon records¦朝鮮後期の記録にだけ伝わる¦仅见于朝鲜后期记录
+재위 연대는 가락국기를 따름¦Reign dates follow the Garakgukgi¦在位年代は駕洛国記による¦在位年代据驾洛国记
+신증동국여지승람에서는 이뇌왕¦King Inoe in the Sinjeung Dongguk Yeoji Seungnam¦新増東国輿地勝覧では異脳王¦新增东国舆地胜览作异脑王
+도설지와 같은 사람으로 보는 설이 있다¦Some take him to be the same person as Doseolji¦道設智と同じ人とみる説がある¦有说法认为与道设智是同一人
+삼국유사 기이 제1의 원문은 대조하지 못했다¦The original text of the Samguk Yusa, "Wonders" part 1, has not been checked¦三国遺事 紀異第一の原文は照合できていない¦未能核对三国遗事纪异第一的原文
+조미곤(租未坤)으로 적은 판본도 있다¦Some editions write Jomigon (租未坤)¦租未坤と記す版本もある¦也有版本写作租未坤
+삼국유사 설화. 사리봉영기의 왕후는 사택씨¦A legend in the Samguk Yusa. The queen in the reliquary inscription is of the Sataek family¦三国遺事の説話。舎利奉迎記の王后は沙宅氏¦三国遗事中的传说。舍利奉迎记所载王后为沙宅氏
+적성비의 도설지와 같은 사람인지는 학설이 갈린다¦Scholars disagree on whether he is the Doseolji of the Jeokseong Stele¦赤城碑の道設智と同じ人かは学説が分かれる¦是否与赤城碑的道设智为同一人，学说不一
+본래 이씨라 한다¦Said to have been born a Yi¦もとは李氏という¦据说本姓李
+고려사는 광해주(춘천) 사람, 신증동국여지승람은 곡성 출신이라 한다. 시호는 장절(壯節)¦The Goryeosa says he was from Gwanghaeju (Chuncheon), the Sinjeung Dongguk Yeoji Seungnam from Gokseong. Posthumous name Jangjeol (壯節)¦高麗史は光海州（春川）の人、新増東国輿地勝覧は谷城の出身という。諡号は壮節¦高丽史称光海州（春川）人，新增东国舆地胜览称出身谷城。谥号壮节
+대위해는 신당서에 없고 당회요 등에 보인다¦Dae Wihae is not in the New Book of Tang but appears in the Tang Huiyao and elsewhere¦大瑋瑎は新唐書になく、唐会要などに見える¦大玮瑎不见于新唐书，见于唐会要等
+고려사는 '子甫'라고만 적었고, 신보장은 족보에 전하는 이름이다¦The Goryeosa writes only "his son Bo" (子甫). Sin Bojang is the name given in genealogies¦高麗史は「子甫」とだけ記し、申甫蔵は族譜に伝わる名である¦高丽史只写“子甫”，申甫藏是族谱所传之名
+열전 설총 끝에 '글만 전하고 행적은 잃었다'는 문사로 이름만 보인다¦Only the name appears, at the end of Seol Chong's biography, among writers whose "works remain but whose deeds are lost"¦列伝薛聡の末尾に「文だけが伝わり事績は失われた」文士として名だけが見える¦仅在薛聪列传末尾作为“文传而事迹佚”的文士见其名
+이름만 전하는 문사¦A writer known only by name¦名だけが伝わる文士¦仅传其名的文士
+고려사 열전 목차에는 없다. 본문의 어디에 나오는지는 아직 확인하지 못했다¦Not in the table of contents of the Goryeosa biographies. Where the name appears in the text has not been confirmed yet¦高麗史列伝の目次にはない。本文のどこに出るかはまだ確認できていない¦不见于高丽史列传目录。在正文何处出现尚未确认
+본래 김씨였다가 권씨를 받았다는 안동 권씨 족보 전승¦By the Andong Gwon genealogy he was born a Kim and was granted the surname Gwon¦もとは金氏で権氏を賜ったという安東権氏の族譜の伝承¦安东权氏族谱传说称其本姓金，后赐姓权
+大昌台로 적은 곳도 있다¦Written 大昌台 in some places¦大昌台と記すところもある¦也有写作大昌台之处
+이름은 전하지 않는다. '김일'이라는 이름은 후대 전승¦His name is not recorded. The name "Kim Il" is a later tradition¦名は伝わらない。「金鎰」という名は後代の伝承¦名字未传。“金镒”之名是后世传说
+고려사는 오다련군(吳多憐君)¦O Daryeon-gun (吳多憐君) in the Goryeosa¦高麗史は呉多憐君¦高丽史作吴多怜君
+고려사는 신우·신창으로 세가 아닌 열전 반역에 실었다¦The Goryeosa calls them Sin U and Sin Chang and places them among the biographies of traitors, not the royal annals¦高麗史は辛禑・辛昌として、世家ではなく列伝の叛逆に載せた¦高丽史称辛禑、辛昌，不入世家而列入叛逆列传
+고려가 망한 뒤 평산 황의산에 숨어 살았다는 이야기는 족보에 전한다¦Genealogies tell that he hid on Mount Hwangui in Pyeongsan after Goryeo fell¦高麗が滅んだ後、平山のファンイ山に隠れ住んだという話は族譜に伝わる¦高丽灭亡后隐居平山Hwangui山的故事见于族谱
+고종은 1897년 대한제국 황제가 되었다¦Gojong became emperor of the Korean Empire in 1897¦高宗は1897年に大韓帝国の皇帝になった¦高宗于1897年成为大韩帝国皇帝
+본관 아산은 후대 족보¦The clan seat Asan comes from later genealogies¦本貫の牙山は後代の族譜による¦本贯牙山据后世族谱
+족보에만 전한다. 같은 자료의 가계도에는 서침의 손자로 적힌 곳도 있다¦Known only from genealogies. A family tree in the same source makes him a grandson of Seo Chim¦族譜にだけ伝わる。同じ資料の家系図には徐沈の孫と記すところもある¦仅见于族谱。同一资料的家系图中也有记为徐沈之孙之处
+다른 이름 평성(平成)¦Also known as Pyeongseong (平成)¦別名 平成¦别名 平成
+다른 이름 명농(明襛)¦Also known as Myeongnong (明襛)¦別名 明襛¦别名 明襛
+다른 이름 풍장(豊璋)¦Also known as Pungjang (豊璋)¦別名 豊璋¦别名 豊璋
+다른 이름 삼맥종(彡麥宗)¦Also known as Sammaekjong (彡麥宗)¦別名 彡麦宗¦别名 彡麦宗
+다른 이름 대중상¦Also known as Dae Jungsang¦別名 大仲象¦别名 大仲象
+다른 이름 사륜(舍輪)¦Also known as Saryun (舍輪)¦別名 舎輪¦别名 舍轮
+다른 이름 백정(白淨)¦Also known as Baekjeong (白淨)¦別名 白浄¦别名 白净
+다른 이름 승만(勝曼)¦Also known as Seungman (勝曼)¦別名 勝曼¦别名 胜曼
+다른 이름 흠춘(欽春)¦Also known as Heumchun (欽春)¦別名 欽春¦别名 钦春
+다른 이름 자두(字頭)¦Also known as Jadu (字頭)¦別名 字頭¦别名 字头
+다른 이름 구해(仇亥)¦Also known as Guhae (仇亥)¦別名 仇亥¦别名 仇亥
+다른 이름 도화랑(桃花娘)¦Also known as Dohwarang (桃花娘)¦別名 桃花娘¦别名 桃花娘
+다른 이름 궁복(弓福)¦Also known as Gungbok (弓福)¦別名 弓福¦别名 弓福
+다른 이름 만(曼)¦Also known as Man (曼)¦別名 曼¦别名 曼
+다른 이름 왕순식(王順式)¦Also known as Wang Sunsik (王順式)¦別名 王順式¦别名 王顺式
+다른 이름 백옥삼(白玉衫)¦Also known as Baegoksam (白玉衫)¦別名 白玉衫¦别名 白玉衫
+다른 이름 능산(能山)¦Also known as Neungsan (能山)¦別名 能山¦别名 能山
+다른 이름 복사귀(卜砂瑰)¦Also known as Boksagwi (卜砂瑰)¦別名 卜砂瑰¦别名 卜砂瑰
+다른 이름 신보장(申甫藏)¦Also known as Sin Bojang (申甫藏)¦別名 申甫蔵¦别名 申甫藏
+다른 이름 치(治)¦Also known as Chi (治)¦別名 治¦别名 治
+다른 이름 순(詢)¦Also known as Sun (詢)¦別名 詢¦别名 询
+다른 이름 흠(欽)¦Also known as Heum (欽)¦別名 欽¦别名 钦
+다른 이름 형(亨)¦Also known as Hyeong (亨)¦別名 亨¦别名 亨
+다른 이름 휘(徽)¦Also known as Hwi (徽)¦別名 徽¦别名 徽
+다른 이름 헌애왕태후¦Also known as Queen Dowager Heonae¦別名 献哀王太后¦别名 献哀王太后
+다른 이름 대각국사¦Also known as National Preceptor Daegak¦別名 大覚国師¦别名 大觉国师
+다른 이름 편조(遍照)¦Also known as Pyeonjo (遍照)¦別名 遍照¦别名 遍照
+다른 이름 장헌세자¦Also known as Crown Prince Jangheon¦別名 荘献世子¦别名 庄献世子
+다른 이름 이재황(李載晃)¦Also known as Yi Jaehwang (李載晃)¦別名 李載晃¦别名 李载晃
+다른 이름 신태호(申泰浩, 본명)¦Birth name: Sin Taeho (申泰浩)¦本名 申泰浩¦本名 申泰浩
+다른 이름 서산대사¦Also known as Great Master Seosan¦別名 西山大師¦别名 西山大师
+다른 이름 사명대사¦Also known as Great Master Samyeong¦別名 四溟大師¦别名 四溟大师
+희빈 장씨 禧嬪 張氏¦Royal Consort Hui, Jang 禧嬪 張氏¦禧嬪張氏¦禧嫔张氏
+고대양¦Go Daeyang¦高大陽¦高大阳
+김황¦Kim Hwang¦金晃¦金晃
+신혜왕후 유씨¦Queen Sinhye (Yu)¦神恵王后柳氏¦神惠王后柳氏
+장화왕후 오씨¦Queen Janghwa (O)¦荘和王后呉氏¦庄和王后吴氏

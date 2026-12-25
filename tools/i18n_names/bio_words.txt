@@ -1,0 +1,760 @@
+# 시대
+고려 전기¦early Goryeo¦高麗前期¦高丽前期
+고려 후기¦late Goryeo¦高麗後期¦高丽后期
+조선 전기¦early Joseon¦朝鮮前期¦朝鲜前期
+조선 후기¦late Joseon¦朝鮮後期¦朝鲜后期
+이후기¦late Joseon¦朝鮮後期¦朝鲜后期
+개항기¦the port-opening era¦開港期¦开港期
+대한제국기¦the Korean Empire¦大韓帝国期¦大韩帝国时期
+일제강점기¦the Japanese occupation¦日本統治期¦日本强占时期
+남북국¦the North and South States¦南北国時代¦南北国时代
+현대¦the modern period¦現代¦现代
+# 신분
+문신¦Civil official¦文臣¦文臣
+무신¦Military official¦武臣¦武臣
+학자¦Scholar¦学者¦学者
+공신¦Merit subject¦功臣¦功臣
+의병장¦Righteous army leader¦義兵将¦义兵将
+관리¦Official¦官吏¦官吏
+독립운동가¦Independence activist¦独立運動家¦独立运动家
+화가¦Painter¦画家¦画家
+친일반민족행위자¦Pro-Japanese collaborator¦親日反民族行為者¦亲日反民族行为者
+의병¦Righteous army volunteer¦義兵¦义兵
+관료¦Government official¦官僚¦官僚
+문인¦Man of letters¦文人¦文人
+종실¦Member of the royal clan¦宗室¦宗室
+의관¦Court physician¦医官¦医官
+서예가¦Calligrapher¦書芸家¦书法家
+주모자¦Ringleader¦首謀者¦主谋
+역관¦Interpreter¦訳官¦译官
+환관¦Eunuch¦宦官¦宦官
+서화가¦Calligrapher and painter¦書画家¦书画家
+시인¦Poet¦詩人¦诗人
+화원¦Court painter¦画員¦画员
+천주교인¦Catholic¦カトリック教徒¦天主教徒
+천주교도¦Catholic¦カトリック教徒¦天主教徒
+효자¦Man known for filial devotion¦孝子¦孝子
+모반인¦Rebel¦謀反人¦谋反者
+문인화가¦Literati painter¦文人画家¦文人画家
+명창¦Master pansori singer¦名唱¦名唱
+의사¦Patriot¦義士¦义士
+열사¦Patriotic martyr¦烈士¦烈士
+지사¦Patriot¦志士¦志士
+의학자¦Medical scholar¦医学者¦医学家
+의원¦Physician¦医員¦医生
+선비화가¦Scholar-painter¦士人画家¦士人画家
+유생¦Confucian student¦儒生¦儒生
+유학자¦Confucian scholar¦儒学者¦儒学家
+장수¦Commander¦武将¦将领
+순교자¦Martyr¦殉教者¦殉教者
+애국계몽운동가¦Patriotic enlightenment activist¦愛国啓蒙運動家¦爱国启蒙运动家
+음악인¦Musician¦音楽家¦音乐家
+왕족¦Member of the royal family¦王族¦王族
+무관¦Military officer¦武官¦武官
+신부¦Priest¦神父¦神父
+순국지사¦Patriot who died for the country¦殉国の志士¦殉国志士
+군인¦Soldier¦軍人¦军人
+천문학자¦Astronomer¦天文学者¦天文学家
+유민¦Refugee of a fallen state¦遺民¦遗民
+왕비¦Queen consort¦王妃¦王妃
+의인¦Man of righteousness¦義人¦义人
+문장가¦Prose writer¦文章家¦文章家
+천도교인¦Cheondogyo believer¦天道教徒¦天道教徒
+목사¦Pastor¦牧師¦牧师
+항일운동가¦Anti-Japanese activist¦抗日運動家¦抗日运动家
+교육자¦Educator¦教育者¦教育家
+대종교인¦Daejonggyo believer¦大倧教徒¦大倧教徒
+간신¦Treacherous courtier¦奸臣¦奸臣
+외교가¦Diplomat¦外交家¦外交家
+왕자¦Prince¦王子¦王子
+정치인¦Politician¦政治家¦政治家
+인물¦Figure¦人物¦人物
+지도자¦Leader¦指導者¦领导者
+농학자¦Agricultural scholar¦農学者¦农学家
+가객¦Singer¦歌客¦歌客
+여항시인¦Commoner poet¦閭巷詩人¦闾巷诗人
+종교인¦Religious figure¦宗教家¦宗教人士
+반역자¦Traitor¦反逆者¦叛逆者
+농민운동가¦Peasant movement leader¦農民運動家¦农民运动家
+개신교인¦Protestant¦プロテスタント¦新教徒
+기업인¦Businessman¦企業家¦企业家
+육영사업가¦Educational philanthropist¦育英事業家¦育英事业家
+장군¦General¦将軍¦将军
+폐신¦Royal favourite¦嬖臣¦嬖臣
+도사¦Taoist adept¦道士¦道士
+저자¦Author¦著者¦作者
+지방관¦Local magistrate¦地方官¦地方官
+아들¦Son¦息子¦儿子
+순절인¦Loyal martyr¦殉節者¦殉节者
+순절자¦Loyal martyr¦殉節者¦殉节者
+궁녀¦Court lady¦宮女¦宫女
+과학기술자¦Scientist and engineer¦科学技術者¦科技专家
+거문고명인¦Geomungo master¦コムンゴの名人¦玄琴名家
+호족¦Local strongman¦豪族¦豪族
+승려¦Monk¦僧侶¦僧人
+사제¦Priest¦司祭¦司祭
+대접주¦Donghak great leader¦大接主¦大接主
+애국지사¦Patriot¦愛国志士¦爱国志士
+피리명인¦Piri master¦ピリの名人¦觱篥名家
+교주¦Religious leader¦教主¦教主
+실업가¦Industrialist¦実業家¦实业家
+반란자¦Rebel¦反乱者¦叛乱者
+부원배¦Pro-Yuan collaborator¦附元輩¦附元派
+과학자¦Scientist¦科学者¦科学家
+왜어통사¦Japanese interpreter¦倭語通事¦倭语通事
+여진향화인¦Naturalized Jurchen¦女真出身の帰化人¦归化女真人
+풍수지리학자¦Geomancer¦風水地理学者¦风水地理学家
+생육신¦One of the Six Loyal Subjects who lived¦生六臣¦生六臣
+중국성운학자¦Scholar of Chinese phonology¦中国声韻学者¦中国声韵学家
+업무¦Military apprentice¦業武¦业武
+후궁¦Royal concubine¦後宮¦后宫
+유의¦Confucian physician¦儒医¦儒医
+편찬자¦Compiler¦編纂者¦编纂者
+서에가¦Calligrapher¦書芸家¦书法家
+첩¦Concubine¦妾¦妾
+금속기술자¦Metalworker¦金属技術者¦金属工匠
+기생¦Gisaeng¦妓生¦妓生
+기녀¦Gisaeng¦妓女¦妓女
+종친¦Member of the royal clan¦宗親¦宗亲
+음악가¦Musician¦音楽家¦音乐家
+묵죽화가¦Ink-bamboo painter¦墨竹画家¦墨竹画家
+문학가¦Writer¦文学者¦文学家
+도예가¦Potter¦陶芸家¦陶艺家
+점술가¦Fortune-teller¦占術家¦占卜家
+차남¦Second son¦次男¦次子
+서리¦Clerk¦書吏¦书吏
+시평가¦Poetry critic¦詩評家¦诗评家
+청백리¦Upright official¦清白吏¦清白吏
+평론가¦Critic¦評論家¦评论家
+지리학자¦Geographer¦地理学者¦地理学家
+감식가¦Connoisseur¦鑑識家¦鉴赏家
+수학자¦Mathematician¦数学者¦数学家
+실학자¦Practical Learning scholar¦実学者¦实学家
+수장가¦Collector¦収蔵家¦收藏家
+문사¦Man of letters¦文士¦文士
+역리¦Post station clerk¦駅吏¦驿吏
+예학자¦Scholar of rites¦礼学者¦礼学家
+운학자¦Phonologist¦韻学者¦韵学家
+음운학자¦Phonologist¦音韻学者¦音韵学家
+고동감식가¦Connoisseur of antiquities¦古董鑑識家¦古董鉴赏家
+은신군¦Prince Eunsin¦恩信君¦恩信君
+의약인¦Medical practitioner¦医薬人¦医药人士
+무역상¦Trader¦貿易商¦贸易商
+판소리연구가¦Pansori scholar¦パンソリ研究家¦盘索里研究家
+척신¦Royal in-law official¦戚臣¦戚臣
+대금명인¦Daegeum master¦テグムの名人¦大笒名家
+개화론자¦Advocate of reform¦開化論者¦开化论者
+후원자¦Patron¦後援者¦赞助者
+개화사상가¦Enlightenment thinker¦開化思想家¦开化思想家
+불교인¦Buddhist¦仏教徒¦佛教徒
+거사¦Lay Buddhist¦居士¦居士
+금석학자¦Epigrapher¦金石学者¦金石学家
+위정척사운동가¦Defender of orthodoxy¦衛正斥邪運動家¦卫正斥邪运动家
+악사¦Court musician¦楽師¦乐师
+을사오적¦One of the Five Eulsa Traitors¦乙巳五賊¦乙巳五贼
+개화승¦Reformist monk¦開化僧¦开化僧
+전도인¦Evangelist¦伝道師¦传道人
+내시¦Eunuch¦内侍¦内侍
+선유사¦Royal proclamation envoy¦宣諭使¦宣谕使
+개화당원¦Member of the reform party¦開化党員¦开化党人
+외교관¦Diplomat¦外交官¦外交官
+역사학자¦Historian¦歴史学者¦历史学家
+농업기술자¦Agricultural engineer¦農業技術者¦农业技术员
+정객¦Politician¦政客¦政客
+운동가¦Activist¦運動家¦运动家
+종교창시자¦Founder of a religion¦宗教の創始者¦宗教创始人
+민족운동가¦Nationalist activist¦民族運動家¦民族运动家
+신극운동가¦New drama activist¦新劇運動家¦新剧运动家
+언론인¦Journalist¦言論人¦报人
+출판인¦Publisher¦出版人¦出版人
+사진가¦Photographer¦写真家¦摄影家
+목사독립운동가¦Pastor and independence activist¦牧師・独立運動家¦牧师、独立运动家
+작가¦Writer¦作家¦作家
+건축가¦Architect¦建築家¦建筑师
+선교사¦Missionary¦宣教師¦传教士
+법조인¦Jurist¦法曹人¦法律界人士
+사신¦Envoy¦使臣¦使臣
+도교인¦Taoist¦道教徒¦道教徒
+재상¦Chief minister¦宰相¦宰相
+역신¦Traitorous subject¦逆臣¦逆臣
+군졸¦Common soldier¦軍卒¦军卒
+고려인¦Goryeo man¦高麗人¦高丽人
+집권자¦Man in power¦執権者¦掌权者
+명신¦Eminent minister¦名臣¦名臣
+귀화인¦Naturalized subject¦帰化人¦归化人
+순창군¦Lord Sunchang¦順昌君¦顺昌君
+개혁가¦Reformer¦改革家¦改革家
+독농가¦Model farmer¦篤農家¦笃农家
+원나라인¦Man of Yuan¦元の人¦元朝人
+대신¦Minister¦大臣¦大臣
+# 관련 사건
+1270년 왕정복고¦the royal restoration of 1270¦1270年の王政復古¦1270年王政复古
+1372년 제주 반란¦the Jeju revolt of 1372¦1372年の済州の反乱¦1372年济州叛乱
+1455년 금강산도 제작¦the 1455 painting of Mount Geumgang¦1455年の金剛山図制作¦1455年绘制金刚山图
+1472년 어용도사¦the royal portraits of 1472¦1472年の御容図写¦1472年御容图写
+1612년 김직재의 무옥¦the false treason case of Kim Jikjae, 1612¦1612年の金直哉の誣獄¦1612年金直哉诬狱
+1655년 통신사행¦the embassy to Japan of 1655¦1655年の通信使行¦1655年通信使行
+1712년 연행정사¦the embassy to Beijing of 1712¦1712年の燕行正使¦1712年燕行正使
+1748년 숙종 어진 도사¦the 1748 portrait of King Sukjong¦1748年の粛宗御真図写¦1748年肃宗御真图写
+1837년 태조 어진모사¦the 1837 copy of King Taejo's portrait¦1837年の太祖御真模写¦1837年太祖御真摹写
+1907년 정미의병¦the Righteous Army of 1907¦1907年の丁未義兵¦1907年丁未义兵
+1차 왕자의 난¦the First Strife of Princes¦第一次王子の乱¦第一次王子之乱
+2차 왕자의 난¦the Second Strife of Princes¦第二次王子の乱¦第二次王子之乱
+3·1운동¦the March First Movement¦三・一運動¦三一运动
+3복의 옥¦the Three Bok Treason Case¦三福の獄¦三福之狱
+3원수 살해사건¦the killing of the three marshals¦三元帥殺害事件¦三元帅被杀事件
+6·10만세운동¦the June Tenth Movement¦六・十万歳運動¦六十万岁运动
+가례원류시말¦the Garye Wollyu dispute¦家礼源流始末¦家礼源流始末
+가을치·홀고탁의 난¦the revolt of Ga Eulchi and Hol Gotak¦加乙赤・忽古託の乱¦加乙赤、忽古托之乱
+간도용정만세사건¦the independence rally at Longjing in Jiandao¦間島龍井万歳事件¦间岛龙井万岁事件
+갈기동전투¦the Battle of Galgi-dong¦葛基洞の戦い¦葛基洞战斗
+갑술옥사¦the Gapsul Treason Case¦甲戌獄事¦甲戌狱事
+갑술환국¦the Gapsul change of government (1694)¦甲戌換局¦甲戌换局
+갑신정변¦the Gapsin Coup¦甲申政変¦甲申政变
+갑오개혁¦the Gabo Reforms¦甲午改革¦甲午改革
+갑오경장¦the Gabo Reforms¦甲午更張¦甲午更张
+갑오농민운동¦the Peasant Movement of 1894¦甲午農民運動¦甲午农民运动
+갑인예송¦the Rites Dispute of 1674¦甲寅礼訟¦甲寅礼讼
+갑자사화¦the Literati Purge of 1504¦甲子士禍¦甲子士祸
+강빈옥사¦the case of Crown Princess Gang¦姜嬪獄事¦姜嫔狱事
+강빈의 옥¦the case of Crown Princess Gang¦姜嬪の獄¦姜嫔之狱
+강상인의 옥사¦the case of Gang Sangin¦姜尚仁の獄事¦姜尚仁狱事
+강옥¦the case of Crown Princess Gang¦姜獄¦姜狱
+강윤명의 난¦the revolt of Gang Yunmyeong¦康允明の乱¦康允明之乱
+강윤충 탄핵 사건¦the impeachment of Gang Yunchung¦康允忠弾劾事件¦康允忠弹劾事件
+강조의 정변¦the coup of Gang Jo¦康兆の政変¦康兆政变
+강화도조약¦the Treaty of Ganghwa¦江華島条約¦江华岛条约
+개경수복¦the recapture of Gaegyeong¦開京収復¦收复开京
+개경환도¦the return of the capital to Gaegyeong¦開京還都¦还都开京
+개령민란¦the Gaeryeong Uprising¦開寧民乱¦开宁民乱
+거란 유종의 고려 침입¦the invasion by Khitan remnants¦契丹遺種の高麗侵入¦契丹遗种入侵高丽
+거란 침입¦the Khitan invasion¦契丹の侵入¦契丹入侵
+거란유종의 침입¦the invasion by Khitan remnants¦契丹遺種の侵入¦契丹遗种入侵
+거란의 압록강 동안 점거¦the Khitan occupation of the east bank of the Amnok¦契丹の鴨緑江東岸占拠¦契丹占据鸭绿江东岸
+거란의 제2차 침입¦the second Khitan invasion¦契丹の第二次侵入¦契丹第二次入侵
+거란의 침입¦the Khitan invasion¦契丹の侵入¦契丹入侵
+건주위 정벌¦the Jianzhou campaign¦建州衛征伐¦征伐建州卫
+건주위정벌¦the Jianzhou campaign¦建州衛征伐¦征伐建州卫
+견훤 항복¦the surrender of Gyeon Hwon¦甄萱の降伏¦甄萱投降
+경대승의 난¦the coup of Gyeong Daeseung¦慶大升の乱¦庆大升之乱
+경복궁 재건¦the rebuilding of Gyeongbokgung¦景福宮再建¦重建景福宫
+경복흥참소사건¦the slander of Gyeong Bokheung¦慶復興讒訴事件¦庆复兴谗诉事件
+경신대기근¦the Gyeongsin Famine¦庚辛大飢饉¦庚辛大饥荒
+경신대출척¦the Gyeongsin change of government (1680)¦庚申大黜陟¦庚申大黜陟
+경신옥사¦the Treason Case of 1680¦庚申獄事¦庚申狱事
+경신환국¦the Gyeongsin change of government (1680)¦庚申換局¦庚申换局
+경오왜변¦the Japanese riot of 1510¦庚午倭変¦庚午倭变
+경인옥사¦the Gyeongin Treason Case¦庚寅獄事¦庚寅狱事
+경인호통¦the Gyeongin Circular of 1890¦庚寅互通¦庚寅互通
+경주인 융대 뇌물사건¦the bribery case of Yungdae of Gyeongju¦慶州人融大の賄賂事件¦庆州人融大贿赂事件
+경중명의 난¦the revolt of Geng Zhongming¦耿仲明の乱¦耿仲明之乱
+계유정난¦the Coup of 1453¦癸酉靖難¦癸酉靖难
+계유정란¦the Coup of 1453¦癸酉靖難¦癸酉靖难
+계유정변¦the Coup of 1453¦癸酉政変¦癸酉政变
+계축옥사¦the Treason Case of 1613¦癸丑獄事¦癸丑狱事
+고구려부흥운동¦the movement to revive Goguryeo¦高句麗復興運動¦高句丽复兴运动
+고구마 보급¦the spread of the sweet potato¦サツマイモの普及¦推广甘薯
+고구마재배¦the growing of sweet potatoes¦サツマイモ栽培¦种植甘薯
+고려로 투항¦the surrender to Goryeo¦高麗への投降¦投归高丽
+고려무신정권 붕괴¦the fall of the Goryeo military regime¦高麗武臣政権の崩壊¦高丽武臣政权崩溃
+고영창의 난¦the revolt of Go Yeongchang¦高永昌の乱¦高永昌之乱
+고종 강제 퇴위¦the forced abdication of Gojong¦高宗の強制退位¦高宗被迫退位
+고창전투¦the Battle of Gochang¦古昌の戦い¦古昌之战
+공민왕 시해사건¦the murder of King Gongmin¦恭愍王弑害事件¦恭愍王遇弑事件
+공민왕 폐위 시도¦the attempt to depose King Gongmin¦恭愍王廃位の企て¦废黜恭愍王未遂
+공민왕시역사건¦the murder of King Gongmin¦恭愍王弑逆事件¦恭愍王弑逆事件
+공민왕시해사건¦the murder of King Gongmin¦恭愍王弑害事件¦恭愍王遇弑事件
+공민왕의 친원파 숙청¦King Gongmin's purge of the pro-Yuan party¦恭愍王の親元派粛清¦恭愍王肃清亲元派
+공사노비의 난¦the slave revolt¦公私奴婢の乱¦公私奴婢之乱
+관음포전투¦the Battle of Gwaneumpo¦観音浦の戦い¦观音浦之战
+광무개혁¦the Gwangmu Reform¦光武改革¦光武改革
+광주학생운동¦the Gwangju Student Movement¦光州学生運動¦光州学生运动
+광해군 즉위¦the accession of Gwanghae-gun¦光海君の即位¦光海君即位
+교조신원운동¦the movement to clear the Donghak founder's name¦教祖伸冤運動¦教祖申冤运动
+구경록사건¦the Gu Gyeongnok case¦具慶禄事件¦具庆禄事件
+구주대첩¦the Great Victory at Gwiju¦亀州大捷¦龟州大捷
+국권수호운동¦the movement to defend national sovereignty¦国権守護運動¦国权守护运动
+국채보상운동¦the National Debt Repayment Movement¦国債報償運動¦国债报偿运动
+군대해산¦the disbanding of the army¦軍隊解散¦解散军队
+권소의 투서사건¦the anonymous letter of Gwon So¦権韶の投書事件¦权韶投书事件
+귀법사 승려의 난¦the revolt of the Gwibeopsa monks¦帰法寺僧の乱¦归法寺僧人之乱
+금령전투¦the Battle of Geumnyeong¦金嶺の戦い¦金岭之战
+금산전투¦the Battle of Geumsan¦錦山の戦い¦锦山之战
+금성대군의 난¦the revolt of Grand Prince Geumseong¦錦城大君の乱¦锦城大君之乱
+기로회¦the Society of Elders¦耆老会¦耆老会
+기묘사화¦the Literati Purge of 1519¦己卯士禍¦己卯士祸
+기사사화¦the Purge of 1689¦己巳士禍¦己巳士祸
+기사환국¦the Gisa change of government (1689)¦己巳換局¦己巳换局
+기철의 난¦the revolt of Gi Cheol¦奇轍の乱¦奇辙之乱
+기철일파 제거¦the removal of Gi Cheol's party¦奇轍一派の除去¦铲除奇辙一党
+기축옥사¦the Treason Case of 1589¦己丑獄事¦己丑狱事
+기해박해¦the Catholic Persecution of 1839¦己亥迫害¦己亥教难
+기황후 족제 삼만 치죄¦the punishment of Gi Samman, Empress Gi's kinsman¦奇皇后の族弟三万の治罪¦惩治奇皇后族弟三万
+김기문옥사¦the case of Kim Gimun¦金起文獄事¦金起文狱事
+김보당의 거병¦the rising of Kim Bodang¦金甫当の挙兵¦金甫当起兵
+김보당의 난¦the revolt of Kim Bodang¦金甫当の乱¦金甫当之乱
+김보당의난¦the revolt of Kim Bodang¦金甫当の乱¦金甫当之乱
+김사미와 효심의 난¦the revolt of Kim Sami and Hyosim¦金沙弥と孝心の乱¦金沙弥与孝心之乱
+김사미의 난¦the revolt of Kim Sami¦金沙弥の乱¦金沙弥之乱
+김삼선·김삼개의 난¦the revolt of Kim Samseon and Kim Samgae¦金三善・金三介の乱¦金三善、金三介之乱
+김성의 난¦the revolt of Kim Seong¦金成の乱¦金成之乱
+김실의 탈옥¦the jailbreak of Kim Sil¦金実の脱獄¦金实越狱
+김옥균 암살¦the assassination of Kim Okgyun¦金玉均暗殺¦暗杀金玉均
+김용의 난¦the revolt of Kim Yong¦金鏞の乱¦金镛之乱
+김윤승의 난¦the revolt of Kim Yunseung¦金允升の乱¦金允升之乱
+김자점 모역사건¦the treason of Kim Jajeom¦金自点謀逆事件¦金自点谋逆事件
+김저의 옥사¦the case of Kim Jeo¦金佇の獄事¦金伫狱事
+김제남 역모사건¦the treason case of Kim Jenam¦金悌男逆謀事件¦金悌男谋逆事件
+김종수사건¦the Kim Jongsu case¦金鍾秀事件¦金钟秀事件
+김주 잡족인의 난¦the revolt of the lowborn of Gimju¦金州雑族人の乱¦金州杂族人之乱
+김직재 무옥 사건¦the false treason case of Kim Jikjae¦金直哉誣獄事件¦金直哉诬狱事件
+김직재 무옥사건¦the false treason case of Kim Jikjae¦金直哉誣獄事件¦金直哉诬狱事件
+김직재의 무옥¦the false treason case of Kim Jikjae¦金直哉の誣獄¦金直哉诬狱
+김직재의 옥사¦the case of Kim Jikjae¦金直哉の獄事¦金直哉狱事
+김치양의 난¦the revolt of Kim Chiyang¦金致陽の乱¦金致阳之乱
+김홍욱의 옥사 사건¦the case of Kim Honguk¦金弘郁の獄死事件¦金弘郁狱死事件
+김훈·최질의 난¦the coup of Kim Hun and Choe Jil¦金訓・崔質の乱¦金训、崔质之乱
+나성 축조¦the building of the outer city wall¦羅城築造¦修筑罗城
+나주 왜구격퇴¦the repulse of Japanese raiders at Naju¦羅州の倭寇撃退¦罗州击退倭寇
+나주괘서 사건¦the Naju Poster Incident¦羅州掛書事件¦罗州挂书事件
+나주괘서사건¦the Naju Poster Incident¦羅州掛書事件¦罗州挂书事件
+나주벽서사간¦the Naju Poster Incident¦羅州壁書事件¦罗州壁书事件
+남대문역 투탄 의거¦the bombing at Namdaemun Station¦南大門駅投弾義挙¦南大门站投弹义举
+남원 왜구격퇴¦the repulse of Japanese raiders at Namwon¦南原の倭寇撃退¦南原击退倭寇
+남원전투¦the Battle of Namwon¦南原の戦い¦南原之战
+남이의 옥사¦the case of Nam I¦南怡の獄事¦南怡狱事
+노군의 난¦the slave soldiers' revolt¦奴軍の乱¦奴军之乱
+노량해전¦the Battle of Noryang¦露梁海戦¦露梁海战
+노인정회담¦the Noinjeong talks¦老人亭会談¦老人亭会谈
+능창대군 모역사건¦the treason case of Grand Prince Neungchang¦綾昌大君謀逆事件¦绫昌大君谋逆事件
+니탕개의 난¦the revolt of Nitanggae¦尼湯介の乱¦尼汤介之乱
+단발령¦the topknot decree¦断髪令¦断发令
+단종복위¦the plot to restore King Danjong¦端宗復位¦端宗复位
+단종복위사건¦the plot to restore King Danjong¦端宗復位事件¦端宗复位事件
+단종복위운동¦the movement to restore King Danjong¦端宗復位運動¦端宗复位运动
+달량진 전투¦the Battle of Dallyangjin¦達梁鎮の戦い¦达梁镇之战
+당포해전¦the Battle of Dangpo¦唐浦海戦¦唐浦海战
+대동단사건¦the Daedongdan case¦大同団事件¦大同团事件
+대마도 정벌¦the Tsushima expedition¦対馬島征伐¦征伐对马岛
+대마도정벌¦the Tsushima expedition¦対馬島征伐¦征伐对马岛
+대원 외교¦diplomacy with Yuan¦対元外交¦对元外交
+대장경 각판 후원¦the funding of the Tripitaka woodblocks¦大蔵経刻版の後援¦资助雕刻大藏经
+대한제국 군대 해산¦the disbanding of the Korean Empire's army¦大韓帝国軍隊解散¦大韩帝国军队解散
+덕흥군 옹립 시도¦the attempt to enthrone Prince Deokheung¦徳興君擁立の企て¦拥立德兴君未遂
+덕흥군 옹립사건¦the attempt to enthrone Prince Deokheung¦徳興君擁立事件¦拥立德兴君事件
+덕흥군의난¦the revolt of Prince Deokheung¦徳興君の乱¦德兴君之乱
+독다사건¦the Poisoned Tea Case¦毒茶事件¦毒茶事件
+독립협회¦the Independence Club¦独立協会¦独立协会
+독립협회 해산¦the dissolution of the Independence Club¦独立協会解散¦独立协会解散
+돈녕부 함락¦the fall of the Donnyeongbu¦敦寧府陥落¦敦宁府陷落
+동경 민란¦the Donggyeong uprising¦東京民乱¦东京民乱
+동경민란¦the Donggyeong uprising¦東京民乱¦东京民乱
+동래성전투¦the Battle of Dongnae¦東萊城の戦い¦东莱城之战
+동여진 고지문의 습격¦the raid of Gojimun of the Eastern Jurchen¦東女真の高之問の襲撃¦东女真高之问袭击
+동인면사무소 습격¦the attack on the Dongin township office¦東仁面事務所襲撃¦袭击东仁面事务所
+동진군 침략¦the invasion by the Dongzhen army¦東真軍の侵略¦东真军侵略
+동진군 침입¦the invasion by the Dongzhen army¦東真軍の侵入¦东真军入侵
+동학농민운동¦the Donghak Peasant Movement¦東学農民運動¦东学农民运动
+동학농민전쟁¦the Donghak Peasant War¦東学農民戦争¦东学农民战争
+동학운동¦the Donghak Movement¦東学運動¦东学运动
+동학혁명¦the Donghak Revolution¦東学革命¦东学革命
+두문동 72인¦the seventy-two of Dumun-dong¦杜門洞七十二人¦杜门洞七十二人
+러일전쟁¦the Russo-Japanese War¦日露戦争¦日俄战争
+류효립의 모반사건¦the treason of Yu Hyorip¦柳孝立の謀反事件¦柳孝立谋反事件
+만보산사건¦the Wanpaoshan Incident¦万宝山事件¦万宝山事件
+망이·망소이의 항쟁¦the rising of Mangi and Mangsoi¦亡伊・亡所伊の抗争¦亡伊、亡所伊抗争
+멸왜기도운동¦the prayer movement for Japan's defeat¦滅倭祈祷運動¦灭倭祈祷运动
+명랑해전¦the Battle of Myeongnyang¦鳴梁海戦¦鸣梁海战
+명사살해사건¦the killing of the Ming envoy¦明使殺害事件¦杀害明使事件
+명성왕후 시해 사건¦the murder of Empress Myeongseong¦明成皇后弑害事件¦明成皇后遇弑事件
+명성황후시해사건¦the murder of Empress Myeongseong¦明成皇后弑害事件¦明成皇后遇弑事件
+명주민란¦the Myeongju uprising¦溟州民乱¦溟州民乱
+목종 폐위¦the deposition of King Mokjong¦穆宗廃位¦穆宗被废
+목호의 난¦the revolt of the Mongol herders¦牧胡の乱¦牧胡之乱
+몽고 살리타이 침입¦the invasion of the Mongol Sartai¦モンゴルの撒礼塔の侵入¦蒙古撒礼塔入侵
+몽고 제1차 침략¦the first Mongol invasion¦モンゴルの第一次侵略¦蒙古第一次侵略
+몽고군 3차침입¦the third Mongol invasion¦モンゴル軍の第三次侵入¦蒙古军第三次入侵
+몽고군의 침입¦the Mongol invasion¦モンゴル軍の侵入¦蒙古军入侵
+몽고의 3차침입¦the third Mongol invasion¦モンゴルの第三次侵入¦蒙古第三次入侵
+몽골 침입¦the Mongol invasion¦モンゴルの侵入¦蒙古入侵
+몽골의 제3차 침입¦the third Mongol invasion¦モンゴルの第三次侵入¦蒙古第三次入侵
+몽골침입¦the Mongol invasion¦モンゴルの侵入¦蒙古入侵
+묘청의 난¦the revolt of Myocheong¦妙清の乱¦妙清之乱
+무신난¦the Military Revolt of 1170¦武臣の乱¦武臣之乱
+무신란¦the Musin Revolt of 1728¦戊申の乱¦戊申之乱
+무신의 난¦the Military Revolt of 1170¦武臣の乱¦武臣之乱
+무신정권¦the military regime¦武臣政権¦武臣政权
+무신정변¦the Military Coup of 1170¦武臣政変¦武臣政变
+무신집정자 임유무 제거¦the removal of the military ruler Im Yumu¦武臣執政者・林惟茂の除去¦铲除武臣执政林惟茂
+무오사화¦the Literati Purge of 1498¦戊午士禍¦戊午士祸
+무오정변¦the Coup of 1258¦戊午政変¦戊午政变
+무진피화¦the purge of the Mujin year¦戊辰の被禍¦戊辰被祸
+문체반정¦the Literary Style Rectification¦文体反正¦文体反正
+미상¦unknown¦未詳¦未详
+미선사건¦the rice ship case¦米船事件¦米船事件
+민무질사건¦the Min Mujil case¦閔無疾事件¦闵无疾事件
+민비시해¦the murder of Empress Myeongseong¦閔妃弑害¦闵妃遇弑
+민비시해사건¦the murder of Empress Myeongseong¦閔妃弑害事件¦闵妃遇弑事件
+박한종사건¦the Park Hanjong case¦朴漢宗事件¦朴汉宗事件
+반야의 옥사¦the case of Banya¦般若の獄事¦般若狱事
+발해 멸망¦the fall of Balhae¦渤海滅亡¦渤海灭亡
+방간의 난¦the revolt of Prince Banggan¦芳幹の乱¦芳干之乱
+방보의 난¦the revolt of Bang Bo¦方甫の乱¦方甫之乱
+배달학교 설립¦the founding of Baedal School¦倍達学校設立¦创立倍达学校
+백담사전투¦the Battle of Baekdamsa¦百潭寺の戦い¦百潭寺战斗
+병오년의 상변¦the denunciation of the Byeongo year¦丙午年の上変¦丙午年上变
+병오박해¦the Catholic Persecution of 1846¦丙午迫害¦丙午教难
+병인박해¦the Catholic Persecution of 1866¦丙寅迫害¦丙寅教难
+병인양요¦the French campaign against Korea in 1866¦丙寅洋擾¦丙寅洋扰
+병조좌랑¦service as assistant section chief of war¦兵曹佐郎¦兵曹佐郎
+병치 전투¦the Battle of Byeongchi¦並峙の戦い¦并峙之战
+보은집회¦the Boeun Assembly¦報恩集会¦报恩集会
+복성군 옥사¦the case of Prince Bokseong¦福城君獄事¦福城君狱事
+복주 남천¦the royal flight south to Bokju¦福州南遷¦南迁福州
+봉오동전투¦the Battle of Fengwudong¦鳳梧洞戦闘¦凤梧洞战斗
+부인사 동화사 승도의 난¦the revolt of the monks of Buinsa and Donghwasa¦符仁寺・桐華寺僧徒の乱¦符仁寺、桐华寺僧徒之乱
+북소 천도¦the plan to move the capital to Bukso¦北蘇遷都¦迁都北苏
+사도세자사건¦the death of Crown Prince Sado¦思悼世子事件¦思悼世子事件
+사옹원 직원 구타사간¦the beating of a royal kitchen officer¦司饔院職員殴打事件¦殴打司饔院职员事件
+사육신사건¦the case of the Six Martyred Ministers¦死六臣事件¦死六臣事件
+삼갑운동¦the Samgap Movement¦三甲運動¦三甲运动
+삼랑성 가궐 수축¦the building of a temporary palace at Samnangseong¦三郎城仮闕の修築¦修筑三郎城假阙
+삼례집회¦the Samnye Assembly¦参礼集会¦参礼集会
+삼별초 진압¦the suppression of the Sambyeolcho¦三別抄鎮圧¦镇压三别抄
+삼별초 토벌¦the suppression of the Sambyeolcho¦三別抄討伐¦讨伐三别抄
+삼별초 항쟁¦the Sambyeolcho Resistance¦三別抄抗争¦三别抄抗争
+삼별초의 난¦the Sambyeolcho Rebellion¦三別抄の乱¦三别抄之乱
+삼별초의 항쟁¦the Sambyeolcho Resistance¦三別抄の抗争¦三别抄抗争
+삼별초의난¦the Sambyeolcho Rebellion¦三別抄の乱¦三别抄之乱
+삼포왜란¦the Japanese riot in the Three Ports¦三浦倭乱¦三浦倭乱
+삼포왜변¦the Japanese riot in the Three Ports¦三浦倭変¦三浦倭变
+상주성 전투¦the Battle of Sangju¦尚州城の戦い¦尚州城之战
+서원철폐령¦the order closing the private academies¦書院撤廃令¦书院撤废令
+석기의 불궤도모사건¦the plot around Seokgi¦釈器の不軌図謀事件¦释器图谋不轨事件
+세자빈김씨 폐출사건¦the expulsion of Crown Princess Kim¦世子嬪金氏廃黜事件¦世子嫔金氏废黜事件
+세조어진 도사¦the portrait of King Sejo¦世祖御真図写¦世祖御真图写
+송설학원 설립¦the founding of the Songseol School¦松雪学園設立¦创立松雪学园
+송익휘사건¦the Song Ikhwi case¦宋翼輝事件¦宋翼辉事件
+신돈 살해 시도¦the attempt to kill Sin Don¦辛旽殺害の企て¦谋杀辛旽未遂
+신돈 제거 모의¦the plot to remove Sin Don¦辛旽除去の謀議¦谋划铲除辛旽
+신돈의 반란¦the revolt of Sin Don¦辛旽の反乱¦辛旽叛乱
+신면의 역모사건¦the treason case of Sin Myeon¦申冕の逆謀事件¦申冕谋逆事件
+신미양요¦the American expedition of 1871¦辛未洋擾¦辛未洋扰
+신사무옥¦the False Treason Case of 1521¦辛巳誣獄¦辛巳诬狱
+신사의 옥¦the Case of the Sinsa Year¦辛巳の獄¦辛巳之狱
+신사참배 거부항쟁¦the refusal to worship at Shinto shrines¦神社参拝拒否抗争¦拒绝参拜神社抗争
+신사척사운동¦the anti-Western movement of 1881¦辛巳斥邪運動¦辛巳斥邪运动
+신생의 무옥사건¦the false case of Sinsaeng¦申生の誣獄事件¦申生诬狱事件
+신씨 복위 운동¦the movement to restore Queen Sin¦慎氏復位運動¦慎氏复位运动
+신유박해¦the Catholic Persecution of 1801¦辛酉迫害¦辛酉教难
+신유사옥¦the Catholic Persecution of 1801¦辛酉邪獄¦辛酉邪狱
+신임사화¦the Sinim Purge of 1721–1722¦辛壬士禍¦辛壬士祸
+신임옥사¦the Sinim Purge of 1721–1722¦辛壬獄事¦辛壬狱事
+신축옥사¦the Treason Case of 1721¦辛丑獄事¦辛丑狱事
+신치운 역모사건¦the treason case of Sin Chiun¦申致雲逆謀事件¦申致云谋逆事件
+신해박해¦the Catholic Persecution of 1791¦辛亥迫害¦辛亥教难
+신해진산사건¦the Jinsan Incident of 1791¦辛亥珍山事件¦辛亥珍山事件
+심기권의 역모¦the treason of Sim Giwon¦沈器遠の逆謀¦沈器远谋逆
+심기원 모반사건¦the treason of Sim Giwon¦沈器遠謀反事件¦沈器远谋反事件
+심양왕 고의 모반¦the plot of Go, King of Shenyang¦瀋陽王暠の謀反¦沈阳王暠谋反
+심온 옥사¦the case of Sim On¦沈温獄事¦沈温狱事
+심왕옹립사건¦the attempt to enthrone the King of Shen¦瀋王擁立事件¦拥立沈王事件
+심왕의 충숙왕 무고 사건¦the King of Shen's false charges against King Chungsuk¦瀋王の忠粛王誣告事件¦沈王诬告忠肃王事件
+심정연 흉서사건¦the seditious letter of Sim Jeongyeon¦沈鼎衍凶書事件¦沈鼎衍凶书事件
+쌍개포전투¦the Battle of Ssanggaepo¦双介浦の戦い¦双介浦之战
+쌍령전투¦the Battle of Ssangnyeong¦双嶺の戦い¦双岭之战
+아관파천¦the king's flight to the Russian legation¦俄館播遷¦俄馆播迁
+안열의 난¦the revolt of An Yeol¦安悦の乱¦安悦之乱
+안주전투¦the Battle of Anju¦安州の戦い¦安州之战
+안치전투¦the Battle of Anchi¦鞍峙の戦い¦鞍峙之战
+애로호 사건¦the Arrow Incident¦アロー号事件¦亚罗号事件
+야인정벌¦the Jurchen campaign¦野人征伐¦征伐野人
+양백연의 옥사¦the case of Yang Baegyeon¦楊伯淵の獄事¦杨伯渊狱事
+양재역 벽서사건¦the Yangjae Station Poster Incident¦良才駅壁書事件¦良才驿壁书事件
+양재역벽서사건¦the Yangjae Station Poster Incident¦良才駅壁書事件¦良才驿壁书事件
+양제해의 모반¦the plot of Yang Jehae¦梁済海の謀反¦梁济海谋反
+양화도전투¦the Battle of Yanghwado¦楊花渡の戦い¦杨花渡之战
+어진도사¦the painting of the royal portrait¦御真図写¦御真图写
+여몽연합군 일본 정벌¦the Goryeo-Mongol expedition against Japan¦麗蒙連合軍の日本征伐¦丽蒙联军征伐日本
+여몽연합군 일본정벌¦the Goryeo-Mongol expedition against Japan¦麗蒙連合軍の日本征伐¦丽蒙联军征伐日本
+여몽연합군 제2차 일본정벌¦the second Goryeo-Mongol expedition against Japan¦麗蒙連合軍の第二次日本征伐¦丽蒙联军第二次征伐日本
+여원 연합군 일본정벌¦the Goryeo-Yuan expedition against Japan¦麗元連合軍の日本征伐¦丽元联军征伐日本
+여원연합군 2차 일본정벌¦the second Goryeo-Yuan expedition against Japan¦麗元連合軍の第二次日本征伐¦丽元联军第二次征伐日本
+여진의 침입¦the Jurchen invasion¦女真の侵入¦女真入侵
+여진정벌¦the Jurchen campaign¦女真征伐¦征伐女真
+여진족 정벌¦the Jurchen campaign¦女真族征伐¦征伐女真族
+여진족 침입¦the Jurchen invasion¦女真族の侵入¦女真族入侵
+영림창출장소¦the forestry office attack¦営林廠出張所¦营林厂办事处
+영조어진도사¦the portrait of King Yeongjo¦英祖御真図写¦英祖御真图写
+영창대군의 옥사 사건¦the case of Grand Prince Yeongchang¦永昌大君の獄事事件¦永昌大君狱事
+예종의 서경 새 궁궐 건설¦King Yejong's new palace in the Western Capital¦睿宗の西京新宮建設¦睿宗营建西京新宫
+오승적 사건¦the O Seungjeok case¦呉承績事件¦吴承绩事件
+옥포해전¦the Battle of Okpo¦玉浦海戦¦玉浦海战
+왕규의 난¦the revolt of Wang Gyu¦王規の乱¦王规之乱
+왕승의 난¦the revolt of Wang Seung¦王昇の乱¦王升之乱
+왕자의 난¦the Strife of Princes¦王子の乱¦王子之乱
+왜구 침입¦Japanese pirate raids¦倭寇の侵入¦倭寇入侵
+왜구의 침입¦Japanese pirate raids¦倭寇の侵入¦倭寇入侵
+요동정벌¦the Liaodong expedition¦遼東征伐¦征伐辽东
+용소동전투¦the Battle of Yongso-dong¦龍沼洞の戦い¦龙沼洞战斗
+우왕 복위 모의¦the plot to restore King U¦禑王復位の謀議¦密谋禑王复位
+우왕 복위 사건¦the plot to restore King U¦禑王復位事件¦禑王复位事件
+우왕복위 모의¦the plot to restore King U¦禑王復位の謀議¦密谋禑王复位
+우왕옹립¦the enthronement of King U¦禑王擁立¦拥立禑王
+우왕의 유모 장씨사건¦the case of Lady Jang, King U's nurse¦禑王の乳母張氏事件¦禑王乳母张氏事件
+우왕폐위¦the deposition of King U¦禑王廃位¦禑王被废
+운요호 사건¦the Un'yō Incident¦雲揚号事件¦云扬号事件
+운요호사건¦the Un'yō Incident¦雲揚号事件¦云扬号事件
+운주성전투¦the Battle of Unju¦運州城の戦い¦运州城之战
+울진민란¦the Uljin uprising¦蔚珍民乱¦蔚珍民乱
+웅치전투¦the Battle of Ungchi¦熊峙の戦い¦熊峙之战
+원나라 멸망¦the fall of Yuan¦元の滅亡¦元朝灭亡
+원율 이연년 형제의 저항¦the rising of the Yi Yeonnyeon brothers of Wonyul¦原栗の李延年兄弟の抵抗¦原栗李延年兄弟的抵抗
+원종 폐립 사건¦the deposition of King Wonjong¦元宗廃立事件¦元宗废立事件
+원종폐위사건¦the deposition of King Wonjong¦元宗廃位事件¦元宗被废事件
+위시사건¦the false edict case¦偽詩事件¦伪诗事件
+위화도 회군¦the Wihwado Retreat¦威化島回軍¦威化岛回军
+위화도회군¦the Wihwado Retreat¦威化島回軍¦威化岛回军
+유악남용사건¦the royal tent misuse case¦油幄濫用事件¦油幄滥用事件
+유탁의 난¦the revolt of Yu Tak¦柳濯の乱¦柳濯之乱
+유탁의 모반사건¦the treason case of Yu Tak¦柳濯の謀反事件¦柳濯谋反事件
+유효립 모반¦the treason of Yu Hyorip¦柳孝立の謀反¦柳孝立谋反
+유효립의 모반¦the treason of Yu Hyorip¦柳孝立の謀反¦柳孝立谋反
+윤관의 여진정벌¦Yun Gwan's Jurchen campaign¦尹瓘の女真征伐¦尹瓘征伐女真
+윤목의 옥사¦the case of Yun Mok¦尹穆の獄事¦尹穆狱事
+윤이 이초의 옥¦the case of Yun I and Yi Cho¦尹彝・李初の獄¦尹彝、李初之狱
+윤이·이초 사건¦the case of Yun I and Yi Cho¦尹彝・李初事件¦尹彝、李初事件
+윤이·이초의 옥사¦the case of Yun I and Yi Cho¦尹彝・李初の獄事¦尹彝、李初狱事
+윤지의 나주괘서사건¦Yun Ji's Naju Poster Incident¦尹志の羅州掛書事件¦尹志罗州挂书事件
+을묘박해.¦the Catholic Persecution of 1795¦乙卯迫害¦乙卯教难
+을묘박해¦the Catholic Persecution of 1795¦乙卯迫害¦乙卯教难
+을묘실포사건¦the Failed Arrest of 1795¦乙卯失捕事件¦乙卯失捕事件
+을묘왜변¦the Japanese raid of 1555¦乙卯倭変¦乙卯倭变
+을미개혁¦the Eulmi Reforms of 1895¦乙未改革¦乙未改革
+을미사변¦the murder of Empress Myeongseong in 1895¦乙未事変¦乙未事变
+을미의병¦the Righteous Army of 1895¦乙未義兵¦乙未义兵
+을사사화¦the Literati Purge of 1545¦乙巳士禍¦乙巳士祸
+을사조약¦the Eulsa Treaty of 1905¦乙巳条約¦乙巳条约
+을사추조적발사건¦the Catholic raid of 1785¦乙巳秋曹摘発事件¦乙巳秋曹摘发事件
+을해옥사¦the Treason Case of 1755¦乙亥獄事¦乙亥狱事
+의병전쟁¦the Righteous Army War¦義兵戦争¦义兵战争
+의종복위사건¦the plot to restore King Uijong¦毅宗復位事件¦毅宗复位事件
+의주교회 창설¦the founding of the Uiju Church¦義州教会創設¦创立义州教会
+이과의 난¦the plot of Yi Gwa¦李顆の乱¦李颗之乱
+이괄의 난¦the revolt of Yi Gwal¦李适の乱¦李适之乱
+이극인 사건¦the Yi Geugin case¦李克仁事件¦李克仁事件
+이동언 옥사¦the case of Yi Dongeon¦李東彦獄事¦李东彦狱事
+이몽학의 난¦the revolt of Yi Monghak¦李夢鶴の乱¦李梦鹤之乱
+이몽학의 반란¦the revolt of Yi Monghak¦李夢鶴の反乱¦李梦鹤叛乱
+이비의 난¦the revolt of Yi Bi¦利備の乱¦利备之乱
+이산서원 건립¦the building of Isan Academy¦伊山書院建立¦建立伊山书院
+이성계 살해모의¦the plot to kill Yi Seonggye¦李成桂殺害の謀議¦谋杀李成桂
+이성계세력 제거시도¦the attempt to remove Yi Seonggye's party¦李成桂勢力除去の企て¦铲除李成桂势力未遂
+이성계의 위화도 회군¦Yi Seonggye's Wihwado Retreat¦李成桂の威化島回軍¦李成桂威化岛回军
+이시애의 난¦the revolt of Yi Siae¦李施愛の乱¦李施爱之乱
+이영창사건¦the Yi Yeongchang case¦李栄昌事件¦李荣昌事件
+이위경폐모론¦Yi Wigyeong's call to depose the queen dowager¦李偉卿の廃母論¦李伟卿废母论
+이유림옥사¦the case of Yi Yurim¦李有霖獄事¦李有霖狱事
+이유백의 대역부도죄 사건¦the high treason case of Yi Yubaek¦李惟白の大逆不道罪事件¦李惟白大逆不道案
+이의방 제거¦the removal of Yi Uibang¦李義方の除去¦铲除李义方
+이인거의 반란¦the revolt of Yi Ingeo¦李仁居の反乱¦李仁居叛乱
+이인좌의 난¦the revolt of Yi Injwa¦李麟佐の乱¦李麟佐之乱
+이인좌의 닌¦the revolt of Yi Injwa¦李麟佐の乱¦李麟佐之乱
+이자겸의 난¦the revolt of Yi Jagyeom¦李資謙の乱¦李资谦之乱
+이자의의 난¦the revolt of Yi Jaui¦李資義の乱¦李资义之乱
+이장대의 난¦the revolt of Yi Jangdae¦李将大の乱¦李将大之乱
+이장의 장가사건¦the Yi Jang family case¦李璋の張家事件¦李璋张家事件
+이재선 모역사건¦the treason case of Yi Jaeseon¦李載先謀逆事件¦李载先谋逆事件
+이재선모역사건¦the treason case of Yi Jaeseon¦李載先謀逆事件¦李载先谋逆事件
+이준용역모사건¦the treason case of Yi Junyong¦李埈鎔逆謀事件¦李埈镕谋逆事件
+이징옥의 난¦the revolt of Yi Jingok¦李澄玉の乱¦李澄玉之乱
+이초의 옥¦the case of Yi Cho¦李初の獄¦李初之狱
+이초의 옥사¦the case of Yi Cho¦李初の獄事¦李初狱事
+이탕개의 난¦the revolt of Nitanggae¦尼湯介の乱¦尼汤介之乱
+이통의 난¦the revolt of Yi Tong¦李通の乱¦李通之乱
+이홍윤의 옥사¦the case of Yi Hongyun¦李洪胤の獄事¦李洪胤狱事
+인목대비 폐출¦the deposition of Queen Dowager Inmok¦仁穆大妃廃黜¦仁穆大妃被废
+인목대비 폐출 사건¦the deposition of Queen Dowager Inmok¦仁穆大妃廃黜事件¦仁穆大妃废黜事件
+인조반정¦the Restoration of King Injo in 1623¦仁祖反正¦仁祖反正
+일본 나가사키)¦Nagasaki, Japan¦日本・長崎¦日本长崎
+일본원정¦the expedition against Japan¦日本遠征¦远征日本
+일본정벌¦the expedition against Japan¦日本征伐¦征伐日本
+일진회¦the Iljinhoe¦一進会¦一进会
+일진회 합방건의서¦the Iljinhoe petition for annexation¦一進会の合邦建議書¦一进会合邦建议书
+임견미의 반역사건¦the treason case of Im Gyeonmi¦林堅味の反逆事件¦林坚味叛逆事件
+임군례의 대역사건¦the high treason case of Im Gunnye¦任君礼の大逆事件¦任君礼大逆案
+임꺽정의 난¦the revolt of Im Kkeokjeong¦林巨正の乱¦林巨正之乱
+임연의 난¦the revolt of Im Yeon¦林衍の乱¦林衍之乱
+임연의 정변¦the coup of Im Yeon¦林衍の政変¦林衍政变
+임오군란¦the Imo Mutiny¦壬午軍乱¦壬午军乱
+임오군변¦the Imo Mutiny¦壬午軍変¦壬午军变
+임오화변¦the death of Crown Prince Sado in 1762¦壬午禍変¦壬午祸变
+임유무 제거¦the removal of Im Yumu¦林惟茂の除去¦铲除林惟茂
+임인무옥¦the False Treason Case of 1722¦壬寅誣獄¦壬寅诬狱
+임인옥¦the Treason Case of 1722¦壬寅獄¦壬寅狱
+임인옥사¦the Treason Case of 1722¦壬寅獄事¦壬寅狱事
+임진년의 과폐¦the examination abuses of the Imjin year¦壬辰年の科弊¦壬辰年科弊
+임진왜란 소천 전투¦the Battle of Socheon in the Imjin War¦壬辰倭乱・小川の戦い¦壬辰倭乱小川之战
+입성책동¦the scheme to make Goryeo a Yuan province¦立省策動¦立省策动
+작서사건¦the Burnt Rat Case¦灼鼠事件¦灼鼠事件
+작서의 변¦the Burnt Rat Case¦灼鼠の変¦灼鼠之变
+장헌세자의 평양 원유사건¦Crown Prince Sado's secret trip to Pyeongyang¦荘献世子の平壌遠遊事件¦庄献世子远游平壤事件
+전성에서 초제를 행함¦the Taoist rite at Jeonseong¦氈城で醮祭を行う¦在毡城行醮祭
+전주 죽동의 반란¦the revolt of Jukdong in Jeonju¦全州の竹同の反乱¦全州竹同叛乱
+정광과 이한의 부정사건¦the corruption case of Jeong Gwang and Yi Han¦鄭洸と李漢の不正事件¦郑洸、李汉舞弊案
+정덕유 모반 사건¦the plot of Jeong Deogyu¦鄭徳裕謀反事件¦郑德裕谋反事件
+정도전난¦the strife over Jeong Dojeon¦鄭道伝の乱¦郑道传之乱
+정도전의 난¦the strife over Jeong Dojeon¦鄭道伝の乱¦郑道传之乱
+정몽주 피살¦the killing of Jeong Mongju¦鄭夢周の殺害¦郑梦周遇害
+정몽주살해¦the killing of Jeong Mongju¦鄭夢周殺害¦杀害郑梦周
+정미반회사건¦the Banchon Gathering Incident of 1787¦丁未泮会事件¦丁未泮会事件
+정미사화¦the Purge of 1547¦丁未士禍¦丁未士祸
+정미의병¦the Righteous Army of 1907¦丁未義兵¦丁未义兵
+정미조약¦the Treaty of 1907¦丁未条約¦丁未条约
+정미환국¦the change of government of 1727¦丁未換局¦丁未换局
+정세운살해사건¦the killing of Jeong Seun¦鄭世雲殺害事件¦杀害郑世云事件
+정여립옥사¦the case of Jeong Yeorip¦鄭汝立獄事¦郑汝立狱事
+정여립의 난¦the revolt of Jeong Yeorip¦鄭汝立の乱¦郑汝立之乱
+정여립의 옥사¦the case of Jeong Yeorip¦鄭汝立の獄事¦郑汝立狱事
+정원로의 옥사¦the case of Jeong Wonno¦鄭元老の獄事¦郑元老狱事
+정조 시해 모의사건¦the plot to kill King Jeongjo¦正祖弑害謀議事件¦谋弑正祖事件
+정조시해미수사건¦the attempt to kill King Jeongjo¦正祖弑害未遂事件¦谋弑正祖未遂事件
+정중부의 난¦the revolt of Jeong Jungbu¦鄭仲夫の乱¦郑仲夫之乱
+정함 탄핵¦the impeachment of Jeong Ham¦鄭諴弾劾¦弹劾郑諴
+정함의 고신¦the appointment papers of Jeong Ham¦鄭諴の告身¦郑諴告身
+정화궁주 무고사건¦the false charge against Princess Jeonghwa¦貞和宮主誣告事件¦诬告贞和宫主事件
+정화원비 압량사건¦Consort Jeonghwa's enslavement case¦静和院妃圧良事件¦静和院妃压良事件
+정후겸 등의 모역사건¦the treason case of Jeong Hugyeom and others¦鄭厚謙らの謀逆事件¦郑厚谦等谋逆事件
+정후겸의 옥사¦the case of Jeong Hugyeom¦鄭厚謙の獄事¦郑厚谦狱事
+정희량의 난¦the revolt of Jeong Huiryang¦鄭希亮の乱¦郑希亮之乱
+제1차 여몽전쟁¦the First Goryeo-Mongol War¦第一次麗蒙戦争¦第一次丽蒙战争
+제1차 예송논쟁¦the First Rites Dispute¦第一次礼訟論争¦第一次礼讼
+제1차 왕자의 난¦the First Strife of Princes¦第一次王子の乱¦第一次王子之乱
+제1차 일본원정¦the first expedition against Japan¦第一次日本遠征¦第一次远征日本
+제1차 홍주의거¦the First Hongju Rising¦第一次洪州義挙¦第一次洪州义举
+제1차예송¦the First Rites Dispute¦第一次礼訟¦第一次礼讼
+제1차왕자의 난¦the First Strife of Princes¦第一次王子の乱¦第一次王子之乱
+제2차 복상문제¦the second mourning-rites dispute¦第二次服喪問題¦第二次服丧问题
+제2차 왕자의 난¦the Second Strife of Princes¦第二次王子の乱¦第二次王子之乱
+제2차 일본원정¦the second expedition against Japan¦第二次日本遠征¦第二次远征日本
+제2차복상문제¦the second mourning-rites dispute¦第二次服喪問題¦第二次服丧问题
+제2차예송¦the Second Rites Dispute¦第二次礼訟¦第二次礼讼
+제2차왕자의 난¦the Second Strife of Princes¦第二次王子の乱¦第二次王子之乱
+제너럴셔먼호 사건¦the General Sherman Incident¦ジェネラル・シャーマン号事件¦舍门将军号事件
+제너럴셔먼호사건¦the General Sherman Incident¦ジェネラル・シャーマン号事件¦舍门将军号事件
+제물포조약¦the Treaty of Jemulpo¦済物浦条約¦济物浦条约
+제주 반란¦the Jeju revolt¦済州の反乱¦济州叛乱
+제주도 민란¦the Jeju uprising¦済州島民乱¦济州岛民乱
+조미수호통상조약¦the Korea–United States Treaty of 1882¦朝米修好通商条約¦朝美修好通商条约
+조비무고사건¦the false charge concerning Consort Jo¦趙妃誣告事件¦赵妃诬告事件
+조사의의 난¦the revolt of Jo Saui¦趙思義の乱¦赵思义之乱
+조선 개국¦the founding of Joseon¦朝鮮開国¦朝鲜开国
+조선 건국¦the founding of Joseon¦朝鮮建国¦朝鲜建国
+조선개국¦the founding of Joseon¦朝鮮開国¦朝鲜开国
+조선건국¦the founding of Joseon¦朝鮮建国¦朝鲜建国
+조선사편수회¦the Society for the Compilation of Korean History¦朝鮮史編修会¦朝鲜史编修会
+조오의 모해사건¦Jo O's plot to incriminate¦趙璈の謀害事件¦赵璈谋害事件
+조위총의 난¦the revolt of Jo Wichong¦趙位寵の乱¦赵位宠之乱
+조위총의 남¦the revolt of Jo Wichong¦趙位寵の乱¦赵位宠之乱
+조일신의 난¦the revolt of Jo Ilsin¦趙日新の乱¦赵日新之乱
+조재항 옥사¦the case of Jo Jaehang¦趙載恒獄事¦赵载恒狱事
+조적의 난¦the revolt of Jo Jeok¦曺頔の乱¦曹頔之乱
+조적의난¦the revolt of Jo Jeok¦曺頔の乱¦曹頔之乱
+죽동의 난¦the revolt of Jukdong¦竹同の乱¦竹同之乱
+중일전쟁¦the Sino-Japanese War of 1937¦日中戦争¦中日战争
+중종반정¦the Restoration of King Jungjong in 1506¦中宗反正¦中宗反正
+지윤¦the fall of Ji Yun¦池奫¦池奫
+진명생의 고변¦the denunciation by Jin Myeongsaeng¦陳命生の告変¦陈命生告变
+진산사건¦the Jinsan Incident¦珍山事件¦珍山事件
+진주민란¦the Jinju Uprising¦晋州民乱¦晋州民乱
+진주성 전투¦the Siege of Jinju¦晋州城の戦い¦晋州城之战
+진주성전투¦the Siege of Jinju¦晋州城の戦い¦晋州城之战
+창왕폐위¦the deposition of King Chang¦昌王廃位¦昌王被废
+척준경의 거사¦the action of Cheok Jungyeong¦拓俊京の挙事¦拓俊京举事
+천도교 혁신운동¦the Cheondogyo reform movement¦天道教革新運動¦天道教革新运动
+청산리대첩¦the Battle of Qingshanli¦青山里大捷¦青山里大捷
+청일전쟁¦the First Sino-Japanese War¦日清戦争¦甲午中日战争
+청주성 전투¦the Battle of Cheongju¦清州城の戦い¦清州城之战
+청주인 반란¦the revolt of the men of Cheongju¦清州人の反乱¦清州人叛乱
+청주전투¦the Battle of Cheongju¦清州の戦い¦清州之战
+최광수의 난¦the revolt of Choe Gwangsu¦崔光秀の乱¦崔光秀之乱
+최산·이유의 난¦the revolt of Choe San and Yi Yu¦崔山・李儒の乱¦崔山、李儒之乱
+최영경옥사사건¦the death in prison of Choe Yeonggyeong¦崔永慶獄死事件¦崔永庆狱死事件
+최옥산의 살부사건¦the patricide case of Choe Oksan¦崔玉山の殺父事件¦崔玉山弑父案
+최익남 사건¦the Choe Iknam case¦崔益男事件¦崔益男事件
+최충헌 모살사건¦the plot to kill Choe Chungheon¦崔忠献謀殺事件¦谋杀崔忠献事件
+최충헌 집권¦the rise of Choe Chungheon¦崔忠献の執権¦崔忠献掌权
+최탄의 반역¦the treason of Choe Tan¦崔坦の反逆¦崔坦叛逆
+추조적발사건¦the Catholic raid of 1785¦秋曹摘発事件¦秋曹摘发事件
+춘생문사건¦the Chunsaengmun Incident¦春生門事件¦春生门事件
+춘주성 전투¦the Siege of Chunju¦春州城の戦い¦春州城之战
+충렬왕 복위¦the restoration of King Chungnyeol¦忠烈王復位¦忠烈王复位
+충선왕 복위¦the restoration of King Chungseon¦忠宣王復位¦忠宣王复位
+충선왕 유배¦the exile of King Chungseon¦忠宣王流配¦忠宣王流放
+충선왕 폐위 사건¦the deposition of King Chungseon¦忠宣王廃位事件¦忠宣王被废事件
+충청남도 도청 이전¦the move of the South Chungcheong provincial office¦忠清南道庁移転¦忠清南道厅迁移
+충혜왕 원나라 압송¦the removal of King Chunghye to Yuan¦忠恵王の元への押送¦忠惠王被押送元朝
+친원파 제거¦the removal of the pro-Yuan party¦親元派の除去¦铲除亲元派
+칠서지옥¦the Case of the Seven Illegitimate Sons¦七庶之獄¦七庶之狱
+칠천량해전¦the Battle of Chilcheollyang¦漆川梁海戦¦漆川梁海战
+카단)의 침입¦the invasion of Qadan¦カダアンの侵入¦哈丹入侵
+통신사행 수행화원¦the painters with the embassy to Japan¦通信使行随行画員¦通信使行随行画员
+팔공산 전투¦the Battle of Palgongsan¦八公山の戦い¦八公山之战
+패좌의 난¦the revolt of Paejwa¦孛佐の乱¦孛佐之乱
+평양기독교인박해사건¦the persecution of Christians in Pyeongyang¦平壌キリスト教徒迫害事件¦平壤基督徒迫害事件
+평양원유사건¦Crown Prince Sado's secret trip to Pyeongyang¦平壌遠遊事件¦远游平壤事件
+폐모론¦the call to depose the queen dowager¦廃母論¦废母论
+폐비윤씨사건¦the case of Deposed Queen Yun¦廃妃尹氏事件¦废妃尹氏事件
+표전문제¦the dispute over the memorials to Ming¦表箋問題¦表笺问题
+필현보의 난¦the revolt of Pil Hyeonbo¦畢賢甫の乱¦毕贤甫之乱
+한성순보¦the Hanseong Sunbo newspaper¦漢城旬報¦汉城旬报
+한성조약¦the Treaty of Hanseong¦漢城条約¦汉城条约
+한순·다지의 난¦the revolt of Han Sun and Daji¦韓恂・多智の乱¦韩恂、多智之乱
+한일병합¦the Japanese annexation of Korea¦韓日併合¦韩日合并
+한일신협약¦the Japan–Korea Treaty of 1907¦韓日新協約¦韩日新协约
+한일합방¦the Japanese annexation of Korea¦韓日合邦¦韩日合邦
+한일합병¦the Japanese annexation of Korea¦韓日合併¦韩日合并
+한희유 무고사건¦the false charge against Han Huiyu¦韓希愈誣告事件¦诬告韩希愈事件
+한희유무고사건¦the false charge against Han Huiyu¦韓希愈誣告事件¦诬告韩希愈事件
+함정주재소¦the Hamjeong police post attack¦咸井駐在所¦咸井驻在所
+함평민란¦the Hampyeong uprising¦咸平民乱¦咸平民乱
+합단(哈丹¦Qadan¦カダアン¦哈丹
+합단의 침입¦the invasion of Qadan¦カダアンの侵入¦哈丹入侵
+합단적 침략¦the raids of Qadan¦カダアン賊の侵略¦哈丹贼侵略
+합단적의 침입¦the raids of Qadan¦カダアン賊の侵入¦哈丹贼入侵
+해주옥사¦the Haeju Case¦海州獄事¦海州狱事
+허균의 역모사건¦the treason case of Heo Gyun¦許筠の逆謀事件¦许筠谋逆事件
+허새의 역모사건¦the treason case of Heo Sae¦許璽の逆謀事件¦许玺谋逆事件
+허적의 역모사건¦the treason case of Heo Jeok¦許積の逆謀事件¦许积谋逆事件
+헤이그특사사건¦the Hague Secret Emissary Affair¦ハーグ特使事件¦海牙特使事件
+현종 옹립¦the enthronement of King Hyeonjong¦顕宗擁立¦拥立显宗
+형제맹약¦the pact of brotherhood¦兄弟盟約¦兄弟盟约
+홍건적 1·2차 침입¦the first and second Red Turban invasions¦紅巾賊の第一次・第二次侵入¦红巾军第一、二次入侵
+홍건적 2차 침입¦the second Red Turban invasion¦紅巾賊の第二次侵入¦红巾军第二次入侵
+홍건적 제1차 침입¦the first Red Turban invasion¦紅巾賊の第一次侵入¦红巾军第一次入侵
+홍건적 제2차 침입¦the second Red Turban invasion¦紅巾賊の第二次侵入¦红巾军第二次入侵
+홍건적 침략¦the Red Turban invasion¦紅巾賊の侵略¦红巾军侵略
+홍건적 침입¦the Red Turban invasion¦紅巾賊の侵入¦红巾军入侵
+홍건적의 난¦the Red Turban invasions¦紅巾賊の乱¦红巾军之乱
+홍건적침입¦the Red Turban invasion¦紅巾賊の侵入¦红巾军入侵
+홍경래의 난¦the revolt of Hong Gyeongnae¦洪景来の乱¦洪景来之乱
+홍복원·필현보의 난¦the revolt of Hong Bogwon and Pil Hyeonbo¦洪福源・畢賢甫の乱¦洪福源、毕贤甫之乱
+홍산대첩¦the Great Victory at Hongsan¦鴻山大捷¦鸿山大捷
+홍양해의 산송사건¦Hong Yanghae's grave-site lawsuit¦洪量海の山訟事件¦洪量海山讼案
+홍인한¦the fall of Hong Inhan¦洪麟漢¦洪麟汉
+홍주성 전투¦the Battle of Hongju¦洪州城の戦い¦洪州城之战
+홍주의병¦the Hongju Righteous Army¦洪州義兵¦洪州义兵
+홍치상의 무옥¦the false case of Hong Chisang¦洪致祥の誣獄¦洪致祥诬狱
+화주·함주 수복¦the recapture of Hwaju and Hamju¦和州・咸州の収復¦收复和州、咸州
+황사영백서사건¦the Silk Letter of Hwang Sayeong¦黄嗣永帛書事件¦黄嗣永帛书事件
+황산대첩¦the Great Victory at Hwangsan¦荒山大捷¦荒山大捷
+황제양위미수사건¦the failed attempt to force the emperor to abdicate¦皇帝譲位未遂事件¦皇帝让位未遂事件
+후금 정벌¦the campaign against Later Jin¦後金征伐¦征伐后金
+후금정벌¦the campaign against Later Jin¦後金征伐¦征伐后金
+훈민정음창제¦the creation of Hangul¦訓民正音創製¦创制训民正音
+흉서사건¦the seditious letter case¦凶書事件¦凶书事件
+흉언사건¦the seditious words case¦凶言事件¦凶言事件
+흥업구락부 사건¦the Heungeop Club case¦興業倶楽部事件¦兴业俱乐部事件
+흥왕사의 난¦the Heungwangsa revolt¦興王寺の乱¦兴王寺之乱
+흥왕사의 변¦the Heungwangsa revolt¦興王寺の変¦兴王寺之变
+흥왕사의 변란¦the Heungwangsa revolt¦興王寺の変乱¦兴王寺变乱

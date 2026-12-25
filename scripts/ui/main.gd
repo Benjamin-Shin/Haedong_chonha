@@ -2975,7 +2975,7 @@ func _on_encyclopedia(target: String = "") -> void:
 			var e: Dictionary = GameData.name_entry_for(m["era"], m["id"])
 			var bio: String = GameData.pack_def(m["era"], "people", m["id"]).get("bio", "")
 			var hay: String = "%s %s %s %s %s %s" % [m["name"], e.get("name", ""), str(e.get("hanja", "")), e.get("alias", ""), e.get("role", ""), bio]
-			if q == "" or hay.contains(q) or I18n.known(m["name"], q):
+			if q == "" or hay.contains(q) or I18n.known(m["name"], q) or I18n.lang != "ko" and I18n.t(bio).containsn(q):
 				shown.append(m)
 		shown.sort_custom(func(x, y): return I18n.t(x["name"]) < I18n.t(y["name"]))
 		for m in shown:
@@ -3030,10 +3030,10 @@ func _enc_surname(sid) -> String:
 	var s: Dictionary = GameData.surname_def(sid)
 	if s.is_empty():
 		return ""
-	var t = "\n[color=#e8b64a]성씨[/color]  %s%s%s · %s\n%s\n" % [(s["bon"] + " ") if s.get("bon") != null else "", s["surname"],
-		"(%s)" % s["hanja"] if s.get("hanja", "") != "" else "", s["rank"], s["desc"]]
+	var t = "\n[color=#e8b64a]성씨[/color]  %s%s · %s\n%s\n" % [(I18n.tagged("본관", s["bon"]) + " ") if s.get("bon") != null else "",
+		I18n.tagged("성씨", s["surname"] + ("(%s)" % s["hanja"] if s.get("hanja", "") != "" else "")), I18n.tagged("신분", s["rank"]), s["desc"]]
 	if s.has("note"):
-		t += "[color=#b9aa92]※ %s[/color]\n" % s["note"]
+		t += "[color=#b9aa92]※ %s[/color]\n" % I18n.t(s["note"])
 	return t
 
 
@@ -3088,7 +3088,7 @@ func _enc_person(m: Dictionary) -> String:
 	if p.get("historical_violent_death") != null:
 		t += "[color=#f0a48f]실제로는 %d년에 전사·횡사했다. 이 세계에서는 강제로 죽이지 않는다.[/color]\n" % int(p["historical_violent_death"])
 	if e.has("note"):
-		t += "[color=#b9aa92]※ %s[/color]\n" % e["note"]
+		t += "[color=#b9aa92]※ %s[/color]\n" % I18n.t(e["note"])
 	var g: Dictionary = Game.people.get(m["id"], {})
 	if g.get("name", "") == m["name"]:
 		var now = {"act": "활동 중", "wait": "아직 등장 전", "free": "재야", "captive": "포로", "dead": "고인"}.get(g["st"], "초야에 있음")
@@ -3100,7 +3100,7 @@ func _enc_person(m: Dictionary) -> String:
 		t += "\n[color=#e8b64a]가문[/color]  %s · %s\n" % [c["name"], c.get("desc", "")]
 	t += _enc_family(GameData.genealogy().place(m["era"], m["id"]))
 	if e.get("surname") == null and e.get("bon") != null:
-		t += "\n[color=#e8b64a]본관[/color]  %s\n" % e["bon"]
+		t += "\n[color=#e8b64a]본관[/color]  %s\n" % I18n.tagged("본관", e["bon"])
 	t += _enc_surname(e.get("surname"))
 	var src: Array = p.get("sources", []).duplicate()
 	for x in e.get("sources", []):
