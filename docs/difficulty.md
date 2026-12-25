@@ -19,7 +19,7 @@
 | | `harm` 피해 | 70% | 100% | 120% | `Woes._hurt` |
 | 외교 | `chance` 제안을 받아들일 가망 | +15%p | 0 | -10%p | `Game.diplomacy`, `vassal_chance` |
 | | `spy` 첩보의 가망. 우리 성에 오는 첩자에게는 거꾸로 든다 | +15%p | 0 | -10%p | `Spy.chance`, `Prowl.chance` |
-| 조정 | `rival` 맞수 가문과 다른 계파가 우리를 노리는 잦기 | 60% | 100% | 140% | `Houses.malice`, `Court.scheme_chance` |
+| 조정 | `rival` 맞수 가문과 다른 계파가 우리를 노리는 잦기 | 60% | 100% | 140% | `Houses.malice`, `Court.scheme_chance`, `Heirs.split_chance`, `Princes.trouble` |
 
 ## 현대와 미래
 

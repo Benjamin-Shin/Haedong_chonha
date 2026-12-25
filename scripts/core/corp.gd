@@ -62,6 +62,7 @@ var people: Dictionary = {}
 var ap := AP
 var mods: Array = []             # 경기·이익률·금리에 붙은 한시 효과 {k, ind, v, until}. 수출(export)은 to에 시장 id가 더 붙는다
 var wars: Array = []             # 출혈 경쟁 {a, b, ind, until}
+var ties: Dictionary = {}        # 우리와 다른 기업의 은혜와 원한 {기업: {v, why}} (corp_kin.gd)
 var sale: Array = []             # 나온 매물 {from, ind, plants, until}
 var fired: Dictionary = {}
 var stories: Array = []          # 화면에 보여 줄 사건 {id, title, date, lines}
@@ -81,7 +82,7 @@ var diff_low: Dictionary = {}    # 이 판에서 가장 낮았던 단계 {칸: �
 var guide: Dictionary = {}       # 길잡이가 어디까지 왔는지 (scripts/ui/guide.gd)
 
 const SAVED := ["variant", "t", "start_year", "end_year", "me", "firms", "people", "ap", "mods", "wars", "sale", "fired", "stories", "prompts",
-	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail", "feats", "diff", "diff_low"]
+	"log_lines", "chron", "over", "gen", "next_id", "market", "city_share", "guide", "stage", "fut", "trail", "feats", "diff", "diff_low", "ties"]
 
 
 func _init() -> void:
@@ -972,6 +973,7 @@ func act_war(rid: String, id: String) -> Dictionary:
 		return _r(false, "이미 %s 시장에서 싸우고 있다." % iname(id))
 	_spend_ap()
 	_start_war(f, r, id)
+	CorpKin.add(self, rid, -15, "출혈 경쟁을 걸었음")
 	return _r(true, "%s 시장에서 %s을(를) 상대로 출혈 경쟁에 들어갔다." % [iname(id), r["name"]])
 
 func _start_war(a: Dictionary, b: Dictionary, id: String) -> void:
@@ -981,6 +983,7 @@ func _start_war(a: Dictionary, b: Dictionary, id: String) -> void:
 		_log("%s이(가) %s 시장에서 맞불을 놓았다." % [b["name"], iname(id)], "bad" if a["id"] == me else "")
 	elif b["id"] == me:
 		_log("%s이(가) %s 시장에서 우리를 겨냥해 값을 내렸다." % [a["name"], iname(id)], "bad")
+		CorpKin.add(self, a["id"], -10, "출혈 경쟁을 걸어 옴")
 
 func in_laws(a: String, b: String) -> bool:
 	return firms[a]["kin"].has(b)
@@ -999,6 +1002,7 @@ func bid_chance(rid: String, id: String, lv: int) -> float:
 	p += 0.2 if in_laws(me, rid) else 0.0
 	p -= 0.15 if businesses(r).find(id) == 0 else 0.0
 	p += 0.1 if r["gain"].get(id, 0.0) < 0 else 0.0
+	p += CorpKin.tie(self, rid) / 400.0
 	return clampf(p, 0.02, 0.92)
 
 func bid_block(rid: String, id: String) -> String:
@@ -1033,6 +1037,8 @@ func act_bid(rid: String, id: String, lv: int) -> Dictionary:
 		prompts.append({"kind": "raise", "title": "인수전", "text": "%s의 %s 사업을 두고 %s이(가) 더 높은 값을 불렀습니다.\n이기려면 %s을(를) 내야 합니다. (쓸 수 있는 돈 %s)" % [r["name"], iname(id), o["name"], money(price * 1.35), money(means(firm()))],
 			"options": ["%s을(를) 부른다" % money(price * 1.35), "물러선다"], "firm": rid, "ind": id, "price": price * 1.35, "other": o["id"], "other_price": price * 1.2})
 		return _r(true, "인수전이 벌어졌다.")
+	if r["distress"] > 0:
+		CorpKin.add(self, rid, -15, "어려울 때 사업을 사 감")
 	_transfer(r, firm(), id, price)
 	return _r(true, "%s의 %s 사업을 %s에 인수했다!" % [r["name"], iname(id), money(price)])
 
@@ -1240,8 +1246,8 @@ func _hire(f: Dictionary) -> Dictionary:
 	return p
 
 func act_heir(pid: String) -> Dictionary:
-	firm()["heir"] = pid
-	return _r(true, "%s을(를) 후계자로 정했다." % person(pid)["name"])
+	var why := CorpKin.heir_block(self, pid)
+	return _r(false, why) if why != "" else _r(true, CorpKin.name_heir(self, pid))
 
 ## 입양: 아이가 귀해진 2000년부터. 가문에 스무 살이 안 된 아이가 둘보다 적을 때 회장이나 혼인한 가족의 아이로 들인다.
 func adopt_block() -> String:
@@ -1335,7 +1341,7 @@ func act_marry(pid: String, m: Dictionary) -> Dictionary:
 	_spend_ap()
 	if m["kind"] == "firm":
 		var r := firm(m["firm"])
-		var ok := clampf(0.35 + (value(f) / maxf(1.0, value(r))) * 0.3 + f["rep"] / 300.0, 0.1, 0.95)
+		var ok := clampf(0.35 + (value(f) / maxf(1.0, value(r))) * 0.3 + f["rep"] / 300.0 + CorpKin.tie(self, r["id"]) / 300.0, 0.05, 0.95)
 		if rng.randf() >= ok:
 			return _r(false, "%s 집안에서 혼담을 물렸다." % r["name"])
 		var q := person(m["who"])
@@ -1347,6 +1353,7 @@ func act_marry(pid: String, m: Dictionary) -> Dictionary:
 		r["kin"][me] = true
 		wars = wars.filter(func(w): return not (w["a"] in [me, r["id"]] and w["b"] in [me, r["id"]]))
 		p["bond"] = maxi(0, p["bond"] - 6)
+		CorpKin.add(self, r["id"], 30, "혼인")
 		_chron("%s의 %s, %s 가문의 %s과(와) 혼인하다." % [f["name"], p["name"], r["name"], q["name"]], "turn")
 		return _r(true, "%s과(와) 사돈이 되었다." % r["name"])
 	p["spouse"] = _fullname("f" if p["sex"] == "m" else "m")
@@ -1415,6 +1422,7 @@ func end_turn() -> void:
 	_run_events()
 	_weather()
 	_offers()
+	CorpKin.season(self)
 	_strikes()
 	_market()   # 지도와 창에 이번 계절의 전망을 보여 준다
 	Feats.check_corp(self)
@@ -1548,9 +1556,10 @@ func _die(p: Dictionary) -> void:
 	if not h.is_empty():
 		_after_death(h["id"])
 		return
-	var top: Array = cand.slice(0, 4)
+	var ls := CorpKin.rivals(self)
+	var top: Array = ls.map(func(x): return person(x["id"])) if not ls.is_empty() else cand.slice(0, 4)
 	prompts.append({"kind": "succeed", "title": "후계자를 정하지 못했습니다", "text": "%s 회장이 유언 없이 세상을 떠났습니다. 누가 회사를 이어야 합니까?\n정해 둔 후계자가 없어 노사와 평판이 흔들립니다." % p["name"],
-		"options": top.map(func(x): return "%s (%d세) · %s" % [x["name"], age(x), stat_line(x)]), "who": top.map(func(x): return x["id"])})
+		"options": top.map(func(x): return "%s (%d세) · %s" % [x["name"], age(x), CorpKin.line(ls[top.find(x)]) if not ls.is_empty() else stat_line(x)]), "who": top.map(func(x): return x["id"])})
 	f["labor"] = maxf(0, f["labor"] - 10)
 	f["rep"] = maxf(0, f["rep"] - 5)
 
@@ -1568,11 +1577,15 @@ func heirs(f: Dictionary) -> Array:
 	return a
 
 func _after_death(hid: String) -> void:
-	_succeed(firm(), hid, false)
 	var f := firm()
+	var ls := CorpKin.rivals(self)
+	var was_named: bool = f["heir"] == hid
+	_succeed(f, hid, false)
 	var tax := maxf(0.0, equity(f)) * 0.12
 	prompts.append({"kind": "tax", "title": "상속세", "text": "%s이(가) %d대 회장이 되었습니다. 물려받은 지분에 상속세가 나왔습니다." % [person(hid)["name"], gen],
 		"options": ["다 낸다 · %s, 평판 +12" % money(tax), "주식으로 낸다 · 가문 지분 -12%p", "재단을 세워 줄인다 · %s, 유착 +25, 평판 -4" % money(tax * 0.2)], "tax": tax})
+	if CorpKin.feud(self, ls, hid, was_named):
+		return
 	# 사업을 맡은 형제자매가 몫을 달라고 한다
 	var sib := family(me).filter(func(x): return x["id"] != hid and job(x) != "" and x["bond"] < 75 and age(x) >= 28)
 	if not sib.is_empty() and businesses(f).size() >= 2:
@@ -1634,6 +1647,7 @@ func _offers() -> void:
 	var hostile: bool = f["stake"] < 45 and rng.randf() < 0.6
 	var price := book_of(f, id) * (1.1 if hostile else rng.randf_range(1.3, 1.9))
 	if hostile:
+		CorpKin.add(self, r["id"], -25, "경영권을 노림")
 		prompts.append({"kind": "raid", "title": "경영권 공격", "text": "%s이(가) 시장에서 우리 주식을 사 모아 %s 사업을 내놓으라고 합니다. 가문 지분이 %d%%뿐이라 막으려면 돈이 듭니다." % [r["name"], iname(id), roundi(f["stake"])],
 			"options": ["주식을 되사 막는다 · %s, 지분 +6%%p" % money(value(f) * 0.07), "사업을 넘긴다 · %s을(를) 받는다" % money(price)], "ind": id, "firm": r["id"], "price": price, "cost": value(f) * 0.07})
 	else:
@@ -1687,6 +1701,10 @@ func resolve(i: int) -> String:
 			return ""
 		"split":
 			return _split(p, i)
+		"feud":
+			return CorpKin.answer(self, p, i)
+		"aid", "plea":
+			return CorpKin.help(self, p, i)
 		"storm":
 			if i == 0:
 				_pay(f, p["cost"])
@@ -1717,12 +1735,14 @@ func resolve(i: int) -> String:
 			return "덮으려던 일까지 드러났다. 벌금 %s, 평판이 크게 떨어졌다." % money(p["fine"] * 2)
 		"raise":
 			if i == 0 and p["price"] <= means(f):
+				CorpKin.add(self, p["other"], -12, "인수전에서 밀려남")
 				_transfer(firm(p["firm"]), f, p["ind"], p["price"])
 				return "%s 사업을 따냈다!" % iname(p["ind"])
 			_transfer(firm(p["firm"]), firm(p["other"]), p["ind"], p["other_price"])
 			return ("돈이 모자라 " if i == 0 else "") + "%s 사업이 %s에 넘어갔다." % [iname(p["ind"]), firm(p["other"])["name"]]
 		"offer":
 			if i == 0:
+				CorpKin.add(self, p["firm"], 12, "사업을 넘겨줌")
 				_transfer(f, firm(p["firm"]), p["ind"], p["price"])
 				return "%s 사업을 %s에 넘겼다." % [iname(p["ind"]), money(p["price"])]
 			return ""
@@ -1735,32 +1755,39 @@ func resolve(i: int) -> String:
 			return "%s 사업을 잃었다." % iname(p["ind"])
 	return ""
 
+## s와 그 자녀가 업종 하나를 들고 나가 새 기업을 세운다. 새 기업의 id를 돌려준다.
+func split_off(s: Dictionary, id: String) -> String:
+	var f := firm()
+	var nid := "split%d" % next_id
+	var nm: String = f["name"] + iname(id).get_slice("·", 0)
+	var c: Dictionary = f.duplicate(true)
+	c.merge({"id": nid, "name": nm, "color": Color(f["color"]).lightened(0.35).to_html(false), "cash": f["cash"] * 0.1, "debt": f["debt"] * 0.15, "policy": 0.0, "plants": [],
+		"branch": f["branch"].duplicate(), "rel": {id: rel(f, id)}, "head": {}, "lic": {id: true}, "sales": {}, "gain": {}, "hist": [], "distress": 0, "stake": 60.0,
+		"kin": {me: true}, "chair": s["id"], "heir": "", "dirt": 0.0, "infl": 5.0, "ai": {"risk": 0.5, "rd": 2, "likes": [id]}, "desc": "%s에서 갈라져 나온 집안." % f["name"]}, true)
+	c.erase("self")
+	f["cash"] *= 0.9
+	f["debt"] *= 0.85
+	firms[nid] = c
+	c["plants"] = f["plants"].filter(func(x): return x["ind"] == id)
+	f["plants"] = f["plants"].filter(func(x): return x["ind"] != id)
+	f["kin"][nid] = true
+	_drop_heads(f)
+	var line: Array = [s["id"]]
+	while not line.is_empty():
+		var x: String = line.pop_back()
+		people[x]["firm"] = nid
+		line.append_array(kids(x).map(func(k): return k["id"]))
+	_chron("%s, %s을(를) 들고 갈라져 %s을(를) 세우다." % [s["name"], iname(id), nm], "fork")
+	return nid
+
 func _split(p: Dictionary, i: int) -> String:
 	var f := firm()
 	var s := person(p["who"])
 	match i:
 		0:
-			var nid := "split%d" % next_id
-			var nm: String = f["name"] + iname(p["ind"]).get_slice("·", 0)
-			var c: Dictionary = f.duplicate(true)
-			c.merge({"id": nid, "name": nm, "color": Color(f["color"]).lightened(0.35).to_html(false), "cash": f["cash"] * 0.1, "debt": f["debt"] * 0.15, "policy": 0.0, "plants": [],
-				"branch": f["branch"].duplicate(), "rel": {p["ind"]: rel(f, p["ind"])}, "head": {}, "lic": {p["ind"]: true}, "sales": {}, "gain": {}, "hist": [], "distress": 0, "stake": 60.0,
-				"kin": {me: true}, "chair": s["id"], "heir": "", "dirt": 0.0, "infl": 5.0, "ai": {"risk": 0.5, "rd": 2, "likes": [p["ind"]]}, "desc": "%s에서 갈라져 나온 집안." % f["name"]}, true)
-			c.erase("self")
-			f["cash"] *= 0.9
-			f["debt"] *= 0.85
-			firms[nid] = c
-			c["plants"] = f["plants"].filter(func(x): return x["ind"] == p["ind"])
-			f["plants"] = f["plants"].filter(func(x): return x["ind"] != p["ind"])
-			f["kin"][nid] = true
-			_drop_heads(f)
-			var line: Array = [s["id"]]
-			while not line.is_empty():
-				var x: String = line.pop_back()
-				people[x]["firm"] = nid
-				line.append_array(kids(x).map(func(k): return k["id"]))
-			_chron("%s, %s을(를) 들고 갈라져 %s을(를) 세우다." % [s["name"], iname(p["ind"]), nm], "fork")
-			return "%s이(가) 새 기업 %s을(를) 세웠다." % [s["name"], nm]
+			var nid := split_off(s, p["ind"])
+			CorpKin.add(self, nid, 40, "좋게 갈라섬")
+			return "%s이(가) 새 기업 %s을(를) 세웠다." % [s["name"], firms[nid]["name"]]
 		1:
 			f["stake"] = maxf(5, f["stake"] - 10)
 			s["bond"] = 85

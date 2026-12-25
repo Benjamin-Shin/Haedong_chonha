@@ -68,4 +68,4 @@ static func _text(game, f: String, was: Dictionary, now: String, whys: Dictionar
 	if g.get("father") == old["id"]:
 		kin = "딸 " if g.get("gender", "m") == "f" else "아들 "
 	s += "%s%s이(가) 새 군주가 되었다." % [kin, g["name"]]
-	return Offices.josa(s)
+	return Offices.josa(s) + (Princes.told(game, now) if f == game.player else "")
