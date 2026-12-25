@@ -21,6 +21,7 @@ var log_box: RichTextLabel
 var end_btn: Button
 var year_btn: Button
 var guide: CorpGuide
+var strip: TrialWindow.Strip     # 도전 모드의 진행 줄
 var spots: Dictionary = {}       # 길잡이가 가리킬 단추와 칸 {이름: Control}
 
 const LOAD_HIGH := 0.9           # 가동이 이 위면 물건이 모자란다
@@ -69,11 +70,12 @@ static func inherit(h: Node) -> bool:
 	if i < 0 or i >= orgs.size():
 		return false
 	Game.save_game()
+	var kept: String = Game.save_path()
 	h.sel_era = "contemporary"
 	if await found(h, orgs[i], past):
 		return true
 	h.sel_era = Game.era_id
-	Game.load_game()
+	Game.load_game(kept)
 	return false
 
 
@@ -295,6 +297,8 @@ func _build() -> void:
 		zb.add_child(b)
 	add_child(zb)
 	add_child(Minimap.new(map))
+	strip = TrialWindow.Strip.new(host, c, PANEL_W)
+	add_child(strip)
 
 
 func _label(t: String, fs: int, col: Color, big: bool = false) -> Label:
@@ -389,6 +393,7 @@ func refresh() -> void:
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	map.selected = selected
 	map.queue_redraw()
+	strip.update()
 	guide.update()
 
 
@@ -821,6 +826,8 @@ func _save() -> bool:
 	return ok
 
 func _option_rows() -> Array:
+	if Trials.live(c):
+		return [guide.option_row(), host._wide_hint("도전을 하는 동안에는 난이도를 바꿀 수 없습니다.")]
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)
@@ -933,6 +940,8 @@ func _on_end(n: int) -> void:
 	refresh()
 	busy = false
 	await _after()
+	if is_queued_for_deletion():
+		return
 	if c.over == "":
 		c.save_game()
 
@@ -961,7 +970,15 @@ func _after() -> void:
 			await host._message(p["title"], msg)
 		refresh()
 	busy = false
+	Trials.check(c)
 	refresh()
+	var after := await TrialWindow.result(host, c)
+	if after != "":
+		var h := host
+		close()
+		if after != "title":
+			TrialWindow.start(h, after)      # 이 화면은 사라지는 중이라 기다리지 않는다
+		return
 	if c.over != "":
 		await _finish()
 
