@@ -583,6 +583,15 @@ func troops_data() -> Dictionary:
 	return GameData.troops
 
 
+func ships_data() -> Dictionary:
+	return GameData.ships
+
+
+## 바닷길이 닿는 성인가
+func is_port(id: String) -> bool:
+	return GameData.adj[id].any(func(o): return GameData.sea.has(id + "|" + o))
+
+
 func weather_def(id: String) -> Dictionary:
 	return GameData.battle["weather"].get(id, {})
 
@@ -600,6 +609,18 @@ func roll_weather() -> String:
 ## 싸움 한 판. 플레이어가 낀 싸움이면 화면(battle_ui)에 직접 지휘할지 묻고, 자동으로 맡기거나 컴퓨터끼리면 바로 판정한다.
 func _fight(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> Dictionary:
 	D["weather"] = roll_weather()
+	if D["terrain"].get("sea", false):
+		var sea: Dictionary = await _at_sea(A, D, src, tgt)
+		if sea.has("rounds"):
+			if sea.has("lost"):
+				return sea
+			var land: Dictionary = await _fight_land(A, D, src, tgt)
+			land["rounds"] = sea["rounds"] + land["rounds"]
+			return land
+	return await _fight_land(A, D, src, tgt)
+
+
+func _fight_land(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> Dictionary:
 	var part := battle_part(A, src, tgt)
 	if part.is_empty() or not battle_ui.is_valid():
 		return Battle.fight(self, A, D)
@@ -609,10 +630,160 @@ func _fight(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> D
 		if in_turn:
 			auto["report"] = true
 		return auto
+	_battle_merit(sk)
+	return sk.result()
+
+
+func _battle_merit(sk) -> void:
 	if mode != "nation" and hero != "" and people.has(hero):
 		var m: Dictionary = sk.hero_merit()
 		_gain(people[hero], m["merit"], m["fame"])
-	return sk.result()
+
+
+# ───────────── 해전 (docs/naval.md) ─────────────
+## 바다를 건너오는 군사를 배로 막을 때 벌일 싸움: {A, D, part(배를 보낸 성들)}. 배가 모자라면 빈 사전
+func sea_sides(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> Dictionary:
+	var m := Naval.muster(self, tgt)
+	if m["n"] < Naval.MIN_FLEET:
+		return {}
+	return {"A": {"g": A["g"], "f": A["f"], "tr": A["tr"], "train": A["train"], "tactic": "front"},
+		"D": {"g": m["g"], "f": D["f"], "tr": m["n"], "train": tgt["train"], "def": 0, "weather": D.get("weather", "clear"),
+			"terrain": {"naval": true, "water": Naval.water_of(self, src["id"], tgt["id"]), "look": D["terrain"].get("look", "korea")}},
+		"part": m["from"]}
+
+
+## 컴퓨터가 배를 내어 막는가: 힘이 웬만큼 맞설 때. 플레이어의 원정은 더 자주 막아선다
+func sea_sortie(s: Dictionary, against_player: bool) -> bool:
+	return Naval.force(self, s["D"]) >= Naval.force(self, s["A"]) * (0.4 if against_player else 0.85)
+
+
+## 상륙에 앞선 해전. 싸우지 않았으면 빈 사전, 공격군이 이겼으면 {rounds}, 막혔으면 _fight와 같은 모양의 결과({lost})를 돌려준다.
+## 이기면 A와 D의 병력이 줄고 상륙이 쉬워진다. 져도 성은 다치지 않는다.
+func _at_sea(A: Dictionary, D: Dictionary, src: Dictionary, tgt: Dictionary) -> Dictionary:
+	var s := sea_sides(A, D, src, tgt)
+	if s.is_empty():
+		return {}
+	var part := battle_part(A, src, tgt)
+	var asks: bool = battle_ui.is_valid() and not part.is_empty() and part["role"] != "officer"
+	var defends: bool = asks and part["side"] == "d"
+	if not defends and not sea_sortie(s, asks):
+		return {}
+	var sk = null
+	if asks:
+		sk = await battle_ui.call({"A": s["A"], "D": s["D"], "src": src, "tgt": tgt, "side": part["side"], "role": part["role"],
+			"sea": {"title": "%s 앞바다 해전" % tgt["name"], "stay": defends, "sortie": sea_sortie(s, false)}})
+		if sk is String:      # 배를 내지 않고 성에서 기다린다
+			return {}
+	var r: Dictionary = Naval.auto(self, s["A"], s["D"]) if sk == null else sk.result()
+	if sk != null:
+		_battle_merit(sk)
+		r["rounds"] = [{"at": r["at"], "dt": r["dt"], "def": 0.0, "key": true, "text": "해전: %s." % sk.reason}]
+	# 배를 보낸 성마다 잃은 몫을 나눈다. 이 성의 몫은 이어질 싸움의 병력에서 뺀다
+	var gone: float = 1.0 - r["dt"] / float(s["D"]["tr"])
+	for p in s["part"]:
+		var n := roundi(p["n"] * gone)
+		if p["c"] == tgt["id"]:
+			D["tr"] = maxi(0, D["tr"] - n)
+			D["own"] = maxi(0, D["own"] - n)
+		else:
+			cities[p["c"]]["tr"] -= n
+	var line := Josa.fix("%s 앞바다에서 %s의 수군이 %s의 수군을 깨뜨렸다." % [tgt["name"], fname(A["f"] if r["win"] else D["f"]), fname(D["f"] if r["win"] else A["f"])])
+	if A["f"] == player or D["f"] == player:
+		add_log(line, "good" if (A["f"] == player) == r["win"] else "bad")
+		add_chron(line)
+	if not r["win"]:
+		var out := {"rounds": r["rounds"], "win": false, "at": r["at"], "dt": float(D["tr"]), "def": float(D["def"]), "duel": r.get("duel"), "rout": true,
+			"tactic": A.get("tactic", "front"), "tactic_ok": false, "killed": r.get("killed", []), "retreat": "", "lost": true}
+		if sk != null:
+			out["seen"] = true
+		elif asks and in_turn:
+			out["report"] = true
+		return out
+	for id in r.get("killed", []):
+		kill_gen(id, "해전에서 전사했다")
+	if A["g"] != "" and people[A["g"]]["st"] != "act":
+		A["g"] = ""
+	D["g"] = best_gen(tgt["id"], D["f"])
+	A["tr"] = roundi(r["at"])
+	D["terrain"]["sea_won"] = true
+	return {"rounds": r["rounds"]}
+
+
+## 역사 속 해전 (ships.json의 battles). 갈림길이나 사건에 "sea"가 적혀 있고 플레이어가 그 자리에 있으면 결과를 미루고 줄을 세운다.
+var sea_queue: Array = []
+
+func _sea_calls(id: String) -> bool:
+	if id == "" or skipping or not battle_ui.is_valid():
+		return false
+	var b: Dictionary = GameData.ships["battles"][id]
+	if not _cond(b.get("needs", {}), {}):
+		return false
+	for sd in ["a", "d"]:
+		if b[sd]["f"] == player and facs[player]["alive"]:
+			return commands_nation() or hero in b[sd]["gens"]
+	return false
+
+
+## 줄 선 해전을 치르고 결과를 역사에 적는다. 턴의 끝과 갈림길을 고른 뒤에 부른다.
+func run_sea() -> void:
+	while not sea_queue.is_empty():
+		var q: Dictionary = sea_queue.pop_front()
+		var b: Dictionary = GameData.ships["battles"][q["sea"]]
+		var me := "a" if b["a"]["f"] == player else "d"
+		var side := func(sd: String) -> Dictionary:
+			var x: Dictionary = b[sd]
+			var gens: Array = x["gens"].filter(func(id): return people.has(id) and people[id]["st"] == "act")
+			var out := {"g": gens[0] if not gens.is_empty() else "", "gens": gens, "f": x["f"], "tr": int(x["tr"]), "train": int(x["train"]), "tactic": "front"}
+			if x.has("fleet"):
+				out["fleet"] = x["fleet"]
+			return out
+		var A: Dictionary = side.call("a")
+		var D: Dictionary = side.call("d")
+		D["def"] = 0
+		D["weather"] = b.get("weather", "clear")
+		D["terrain"] = {"naval": true, "water": b["water"], "name": b["name"]}
+		for k in ["flow", "storm", "moored"]:
+			if b.has(k):
+				D["terrain"][k] = b[k]
+		var sk = await battle_ui.call({"A": A, "D": D, "src": {"id": q["sea"] + "_a", "name": b["name"], "f": A["f"]}, "tgt": {"id": q["sea"] + "_d", "name": b["name"], "f": D["f"]},
+			"side": me, "role": "command" if commands_nation() else "governor", "sea": {"title": b["title"], "desc": b["desc"], "set": true}})
+		if sk == null or sk is String:
+			_sea_outcome(q, q["opt"], true)
+			continue
+		_battle_merit(sk)
+		var end: Dictionary = q["opt"]
+		var same: bool = sk.win == (b["for"] == "a")
+		if not same:
+			end = b["lost"]
+		elif b.has("spared"):
+			var sp: Dictionary = b["spared"]
+			for u in sk.units:
+				if u["gid"] == sp["person"] and u["tr"] >= u["max"] * float(sp["keep"]):
+					end = sp
+		_sea_outcome(q, end, is_same(end, q["opt"]))
+		for id in sk.killed:
+			if people[id]["st"] != "dead":
+				kill_gen(id, "해전에서 전사했다")
+		if mode != "nation" and people.has(hero) and people[hero]["st"] == "dead":
+			follow_line()
+	changed.emit()
+
+
+func _sea_outcome(q: Dictionary, end: Dictionary, historical: bool) -> void:
+	if q["event"]:
+		now_event = q["fk"]["id"]
+		apply_effects(end["effects"])
+		for n in end.get("facts", []):
+			facts[n] = year()
+		add_chron(end["chron"] + ("" if historical else " 실제 역사와 다른 길."), "turn" if historical else "fork")
+		add_log(end["chron"], "info")
+		if q["fk"].has("script"):
+			story(q["fk"]["script"])
+		now_event = ""
+	else:
+		_settle_fork(q["fk"], end, historical)
+		if q.get("pick", false):
+			chron[-1]["pick"] = true
 
 ## 이 싸움에서 플레이어가 맡는 몫. 끼지 않으면 빈 사전.
 ## side: "a"(공격) | "d"(수비), role: "command"(나라를 명령) | "governor"(성주나 싸움을 이끄는 장수) | "officer"(그 성에 있는 장수: 제 부대만)
@@ -1747,6 +1918,7 @@ func end_turn() -> void:
 	_run_forks()
 	_run_life_events()
 	_run_forced_events()
+	await run_sea()
 	Talent.season(self)
 	if mode != "nation":
 		follow_line()
@@ -2179,14 +2351,24 @@ func hero_decides(ev: Dictionary) -> bool:
 func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	pending_choices.erase(fk)
 	var opt = fk["history"] if option_index == 0 else fk["alts"][option_index - 1]
-	_apply_fork(fk, opt, option_index == 0)
-	chron[-1]["pick"] = true
+	if _apply_fork(fk, opt, option_index == 0):
+		chron[-1]["pick"] = true
+	else:
+		sea_queue[-1]["pick"] = true
 	# 주인공이 이 갈림길에서 죽었으면 바로 뒤를 잇는다 (예: 관산성의 성왕)
 	if mode != "nation" and people.has(hero) and people[hero]["st"] == "dead":
 		follow_line()
 	changed.emit()
 
-func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
+## 갈림길의 결과를 적는다. 플레이어가 직접 치를 해전이 있으면 줄에 세우고 false (run_sea가 이어서 적는다)
+func _apply_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> bool:
+	if _sea_calls(opt.get("sea", "")):
+		sea_queue.append({"sea": opt["sea"], "fk": fk, "opt": opt, "event": false})
+		return false
+	_settle_fork(fk, opt, historical)
+	return true
+
+func _settle_fork(fk: Dictionary, opt: Dictionary, historical: bool) -> void:
 	now_event = fk["id"]
 	apply_effects(opt["effects"])
 	facts[("fork:%s:" % fk["id"]) + ("history" if historical else "alt")] = year()
@@ -2401,6 +2583,9 @@ func _run_forced_events() -> void:
 				if ev["effects"].all(func(x): return _hands_over_nothing(x)):
 					continue
 				_mod_happens(ev)
+				if _sea_calls(ev.get("sea", "")):
+					sea_queue.append({"sea": ev["sea"], "fk": ev, "opt": ev, "event": true})
+					continue
 				apply_effects(ev["effects"])
 				add_chron(ev["chron"], "fiction" if ev.get("fiction", false) else "turn")
 				add_log(ev["chron"], "info")
@@ -2593,7 +2778,7 @@ func _trade_mult(c: Dictionary) -> float:
 	if r.is_empty() or year() < int(r.get("from", 0)):
 		return 1.0
 	var m = 1.0
-	if GameData.adj[c["id"]].any(func(o): return GameData.sea.has(c["id"] + "|" + o)):
+	if is_port(c["id"]):
 		m += float(r.get("bonus", 0.0))
 	m += float(r.get("hubs", {}).get(c["id"], 0.0))
 	return m

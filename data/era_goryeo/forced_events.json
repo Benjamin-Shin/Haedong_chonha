@@ -688,7 +688,7 @@
    "chron": "원이 연경을 대도라 하고 도읍으로 삼다."
   },
   {
-   "id": "japan_1274",
+   "id": "japan_1274", "sea": "hakata_1274",
    "year": 1274,
    "season": 3,
    "needs": {
@@ -729,7 +729,7 @@
    "script": "song_fall_1279"
   },
   {
-   "id": "japan_1281",
+   "id": "japan_1281", "sea": "hakata_1281",
    "year": 1281,
    "season": 2,
    "needs": {

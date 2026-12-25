@@ -38,6 +38,12 @@ const TERRAIN := {
 	"ice": {"name": "언 강", "foot": 1, "horse": 2, "def": 0.85},
 	"house": {"name": "건물", "foot": 3, "horse": 4, "def": 1.7},
 	"street": {"name": "거리", "foot": 1, "horse": 1, "def": 0.8},
+	# 해전 (naval.gd)
+	"water": {"name": "바다", "foot": 1, "horse": 1, "def": 1.0},
+	"shoal": {"name": "암초", "foot": 2, "horse": 2, "def": 0.8},
+	"current": {"name": "물살", "foot": 1, "horse": 1, "def": 1.0},
+	"isle": {"name": "섬", "foot": BLOCK, "horse": BLOCK, "def": 1.0},
+	"land": {"name": "뭍", "foot": BLOCK, "horse": BLOCK, "def": 1.0},
 }
 ## 책략: 지력으로 쓴다. ally = 우리 부대에 쓴다
 const ARTS := {
@@ -46,6 +52,7 @@ const ARTS := {
 	"confuse": {"name": "교란", "cost": 6, "int": 65, "range": 3, "desc": "거짓 소문으로 적을 흔든다. 먹히면 다음 차례에 움직이지 못하고 반격도 못 한다."},
 	"rocks": {"name": "돌 굴리기", "cost": 3, "int": 0, "range": 2, "desc": "높은 곳에서 돌과 통나무를 굴린다. 고갯길이나 산성에서, 언덕이나 성벽 위에 선 부대만 아래의 적에게 쓸 수 있다."},
 	"rally": {"name": "격려", "cost": 4, "int": 40, "range": 3, "ally": true, "desc": "흩어진 군사를 다시 모은다. 잃은 병력의 40%까지만 돌아온다."},
+	"lure": {"name": "유인", "cost": 4, "int": 60, "range": 6, "sea": true, "desc": "거짓으로 물러나 적의 배를 두 칸 끌어낸다. 끌려 나온 배는 이번 차례에 피해를 25% 더 입는다."},
 }
 const HIT := 0.18            # 한 번 칠 때 병력에 견준 피해
 const COUNTER := 0.5         # 반격은 이만큼
@@ -79,6 +86,7 @@ var field: Dictionary = {}   # 전장: Game.battlefield()가 돌려준 것
 var weather := "clear"       # data/battle.json의 weather
 var units: Array = []
 var turn := 1
+var turns := TURNS           # 이 싸움의 차례 수
 var side := "a"              # 지금 움직이는 쪽
 var done := false
 var win := false             # 공격 측이 이겼는가
@@ -107,7 +115,7 @@ func _init(g, a: Dictionary, d: Dictionary, s: Dictionary, t: Dictionary, my_sid
 	role = r
 	field = D.get("terrain", {})
 	weather = str(D.get("weather", "clear"))
-	_st = Battle.open(g, A, D)
+	_st = _open()
 	opening = _st["rounds"].map(func(x): return x["text"])
 	if weather != "clear":
 		opening.append("날씨: %s. %s." % [weather_def()["name"], weather_def()["desc"]])
@@ -116,6 +124,10 @@ func _init(g, a: Dictionary, d: Dictionary, s: Dictionary, t: Dictionary, my_sid
 	_build_units("a", _st["at"], A, src, A.get("tactic", "front"))
 	_build_units("d", _st["dt"], D, tgt, "")
 	_start = {"a": float(A["tr"]), "d": float(D["tr"])}
+
+
+func _open() -> Dictionary:
+	return Battle.open(game, A, D)
 
 
 # ───────────── 전장 ─────────────
@@ -537,7 +549,7 @@ func _paired(u: Dictionary, p: Vector2i) -> bool:
 
 ## 바다를 건너온 군사가 아직 뭍에서 자리를 잡지 못했는가
 func landing() -> bool:
-	return field.get("sea", false) and turn <= LANDING_TURNS
+	return field.get("sea", false) and not field.get("sea_won", false) and turn <= LANDING_TURNS
 
 
 func counters(u: Dictionary, v: Dictionary, from: Vector2i) -> bool:
@@ -594,7 +606,11 @@ func _hurt(u: Dictionary, v: Dictionary, n: float, kind: String, ev: Array) -> v
 	if v["tr"] <= 0.0:
 		u["routs"] += 1
 		ev.append({"k": "rout", "v": v})
-		_say("%s이(가) %s을(를) 무너뜨렸다." % [u["name"], v["name"]], ev)
+		_say(_fell() % [u["name"], v["name"]], ev)
+
+
+func _fell() -> String:
+	return "%s이(가) %s을(를) 무너뜨렸다."
 
 
 func _say(text: String, ev: Array) -> void:
@@ -605,7 +621,7 @@ func _say(text: String, ev: Array) -> void:
 
 # ───────────── 책략 ─────────────
 func arts_of(u: Dictionary) -> Array:
-	return ARTS.keys().filter(func(a): return u["gid"] != "" and u["s"][2] >= ARTS[a]["int"] and u["mp"] >= ARTS[a]["cost"] \
+	return ARTS.keys().filter(func(a): return not ARTS[a].has("sea") and u["gid"] != "" and u["s"][2] >= ARTS[a]["int"] and u["mp"] >= ARTS[a]["cost"] \
 		and not (a == "fire" and weather_def().get("no_fire", false)))
 
 
@@ -667,12 +683,29 @@ func cast(u: Dictionary, a: String, v: Dictionary) -> Array:
 		"confuse":
 			v["stun"] = true
 			_say("%s이(가) 혼란에 빠졌다." % v["name"], ev)
+		"lure":
+			for i in 2:
+				_drift(v, _toward(v["pos"], u["pos"]), ev)
+			v["lured"] = turn
+			_say("%s이(가) 꾐에 빠져 끌려 나왔다." % v["name"], ev)
 		"rally":
 			var n := art_amount(u, a, v)
 			v["tr"] += n
 			ev.append({"k": "heal", "v": v, "n": n})
 	_check(ev)
 	return ev
+
+
+func _toward(from: Vector2i, to: Vector2i) -> Vector2i:
+	var dv := to - from
+	return from + (Vector2i(signi(dv.x), 0) if absi(dv.x) >= absi(dv.y) else Vector2i(0, signi(dv.y)))
+
+
+## 제 뜻과 다르게 한 칸 밀린다. 막혀 있으면 그대로 있는다
+func _drift(u: Dictionary, to: Vector2i, ev: Array) -> void:
+	if inside(to) and unit_at(to) == null and TERRAIN[terrain_at(to)]["foot"] < BLOCK:
+		u["pos"] = to
+		ev.append({"k": "drift", "u": u, "to": to})
 
 
 # ───────────── 일기토 ─────────────
@@ -758,8 +791,11 @@ func end_side() -> Array:
 	else:
 		side = "a"
 		turn += 1
-		if turn > TURNS:
-			_end(false, "%d차례를 버텨 공격군이 물러났다" % TURNS, ev)
+		if turn > turns:
+			_end(false, _held() % turns, ev)
+			return ev
+		_tide(ev)
+		if done:
 			return ev
 		if site() == "fort" and turn >= FORT_FOOD:
 			for v in alive("d"):
@@ -768,7 +804,7 @@ func end_side() -> Array:
 			if turn == FORT_FOOD:
 				_say("%s의 군량이 떨어져 간다. 이제부터 차례마다 군사가 흩어진다." % Battle.fort_name(field), ev)
 	# 본성의 부대는 숨을 돌린다
-	var k = unit_at(KEEP)
+	var k = unit_at(KEEP) if terrain_at(KEEP) == "keep" else null
 	if k != null and k["side"] == side and k["side"] == "d" and k["cap"] - k["tr"] >= 1.0:
 		var n: float = (k["cap"] - k["tr"]) * 0.2
 		k["tr"] += n
@@ -779,6 +815,16 @@ func end_side() -> Array:
 	if side == "d" and not relief.is_empty() and turn >= relief["at"]:
 		_arrive(ev)
 	return ev
+
+
+## 차례를 다 버텼을 때의 말
+func _held() -> String:
+	return "%d차례를 버텨 공격군이 물러났다"
+
+
+## 새 차례가 시작될 때 바다가 하는 일 (naval.gd)
+func _tide(_ev: Array) -> void:
+	pass
 
 
 # ───────────── 구원군과 후퇴 ─────────────
@@ -1009,7 +1055,7 @@ func result() -> Dictionary:
 	for g in gates:
 		keep_def += gates[g] / gate_max / gates.size()
 	var out := {"rounds": log_lines.map(func(t): return {"at": 0.0, "dt": 0.0, "def": 0.0, "key": true, "text": t}), "win": win, "at": troops("a"),
-		"dt": 0.0 if win else troops("d"), "def": D["def"] * (0.75 + 0.25 * keep_def), "duel": duel, "rout": not win and turn <= TURNS,
+		"dt": 0.0 if win else troops("d"), "def": D["def"] * (0.75 + 0.25 * keep_def), "duel": duel, "rout": not win and turn <= turns,
 		"tactic": A.get("tactic", "front"), "tactic_ok": _st["tactic_ok"], "seen": true, "killed": killed, "retreat": retreated}
 	if retreated != "":
 		out["fled_share"] = fled_share
