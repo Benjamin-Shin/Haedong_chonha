@@ -1610,8 +1610,7 @@ func _wide_hint(text: String) -> Label:
 func _affair_rows() -> void:
 	var goal := Affairs.goal(Game)
 	if goal != "":
-		var up: String = Game.OFFICES[int(Game.affairs["off"]) + 1]
-		var gl := _hint("%s(으)로 오르려면\n%s" % [up, goal])
+		var gl := _hint(Josa.fix("%s(으)로 오르려면\n%s" % [Affairs.goal_name(Game), goal]))
 		gl.add_theme_color_override("font_color", GOLD)
 		gl.tooltip_text = "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"
 		gl.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1635,7 +1634,7 @@ func _affair_rows() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 48)
 		b.add_theme_font_size_override("font_size", 14)
-		b.tooltip_text = "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다"
+		b.tooltip_text = "일손이 들지 않는다. 고를 때까지 남아 있다" if Affairs.is_free(card) else "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다"
 		b.disabled = busy
 		b.pressed.connect(func(): await _on_affair(card))
 		if not card.get("done", false):
@@ -1650,7 +1649,7 @@ func _on_affair(card: Dictionary) -> void:
 	if card.get("done", false):
 		await _message(name_l, card["result"])
 		return
-	if Game.hero_ap <= 0:
+	if Game.hero_ap <= 0 and not Affairs.is_free(card):
 		await _message(name_l, Affairs.body(Game, card) + "\n\n이번 계절에는 일할 틈이 없습니다.")
 		return
 	var opts: Array = Affairs.def(card["id"])["opts"]
@@ -1735,7 +1734,7 @@ func _hero_panel() -> void:
 	tb.text = "관직표 보기"
 	Art.set_icon(tb, "offices")
 	tb.add_theme_font_size_override("font_size", 13)
-	tb.pressed.connect(func(): await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year())))
+	tb.pressed.connect(func(): await _message("관직표", Offices.table_text(Game.player, Game.fname(Game.player), Game.year()) if Ladder.system(Game.player).is_empty() else Ladder.table_text(Game, Game.player)))
 	side_box.add_child(tb)
 	side_box.add_child(_section("이번 계절에 할 일 · 남은 %d번" % Game.hero_ap))
 	for a in Game.hero_actions():
@@ -1903,7 +1902,7 @@ func _on_scheme(lead: String) -> void:
 func _petition_buttons(g: Dictionary) -> void:
 	var left: int = Petition.left(Game)
 	var b = Button.new()
-	b.text = "왕에게 건의한다 · 남은 %d/%d" % [left, Petition.limit(g)]
+	b.text = "왕에게 건의한다 · 남은 %d/%d" % [left, Petition.limit(Game, g)]
 	Art.set_icon(b, "petition")
 	b.tooltip_text = "%s에 관한 일을 왕에게 청한다. 받아들여지면 나라 창고의 금으로 이루어지고 공적을 얻는다" % "·".join(Petition.kinds(g).map(func(k): return Petition.KINDS[k][0]))
 	b.disabled = busy or left <= 0

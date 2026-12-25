@@ -51,4 +51,25 @@ func _run() -> void:
 	affairs.answer(Game, Game.affairs["cards"][1], 1)
 	main._on_affair(Game.affairs["cards"][1])
 	await _snap("result")
+	await _close(main)
+	# 벼슬 사다리: 갈림길, 오른 것을 알리는 장면, 관직표
+	load("res://scripts/core/posting.gd").seen(Game)
+	me["off"] = 2; me["merit"] = 40
+	affairs.sync(Game)
+	Game.affairs["since"] = Game.t - 5
+	Game.affairs["cards"] = []
+	load("res://scripts/core/ladder.gd").season(Game)
+	affairs._fork(Game)
+	main._refresh()
+	main._show_posting()
+	await _snap("rise")
+	for d in main.ui.get_children():
+		if d is AcceptDialog and d.visible:
+			d.confirmed.emit()
+	await _close(main)
+	main._on_affair(Game.affairs["cards"][0])
+	await _snap("fork")
+	await _close(main)
+	main._message("관직표", load("res://scripts/core/ladder.gd").table_text(Game, "joseon"))
+	await _snap("table")
 	quit()

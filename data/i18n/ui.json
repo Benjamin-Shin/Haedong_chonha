@@ -2437,5 +2437,15 @@
 "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다": ["Taking it uses one of this season's actions. Left alone, it passes when the season turns", "引き受けると今季の行動を一回使う。放っておくと季節の変わり目に過ぎ去る", "接下会用掉本季一次行动。不理会则换季时过去"],
 "이번 계절에는 일할 틈이 없습니다.": ["You have no time left for work this season.", "この季節はもう仕事をする暇がありません。", "本季已无暇办事。"],
 "금이 모자라 고를 수 없는 답이 있습니다.": ["Some answers cannot be chosen for lack of gold.", "金が足りず選べない答えがあります。", "有些答复因金不足而无法选择。"],
-"나중에 정한다": ["Decide later", "後で決める", "以后再定"]
+"나중에 정한다": ["Decide later", "後で決める", "以后再定"],
+"왕과 친밀도 %d/%d": ["Friendship with the king {0}/{1}", "王との親密度 {0}/{1}", "与国王亲密度 {0}/{1}"],
+"벼슬 %+d칸": ["Rank {0} step", "官位 {0}段", "官阶 {0}级"],
+"지난 일의 책임을 지고 한 칸 내려갔다.": ["Held responsible for a past matter and lowered one rank.", "過去の事の責めを負い、一段下がった。", "因往事担责，降了一级。"],
+"공적 %d": ["Merit {0}", "功績 {0}", "功绩 {0}"],
+"%s을 걸은 지 또 한 해. %s": ["Another year on the {0}. {1}", "{0}を歩んでまた一年。{1}", "走在{0}又一年。{1}"],
+"%s에 올랐다.": ["Rose to {0}.", "{0}に上がった。", "升至{0}。"],
+"이제 %s.": ["Now: {0}.", "これからは：{0}。", "今后：{0}。"],
+"문관 %s · 무관 %s": ["Civil {0} · Military {1}", "文官 {0} · 武官 {1}", "文官 {0} · 武官 {1}"],
+"정3품 당상에 오르려면 왕과의 친밀도가 %d은 되어야 합니다. 저울이 공론 쪽으로 많이 기울었으면 왕도 막지 못합니다.": ["To reach the upper senior 3rd rank you need friendship {0} with the king. If the scale leans far toward public opinion, even the king cannot stop it.", "正三品堂上に上るには王との親密度が{0}必要です。天秤が公論へ大きく傾いていれば、王も止められません。", "升至正三品堂上需与国王亲密度达到{0}。若天平大幅偏向公论，国王也无法阻拦。"],
+"일손이 들지 않는다. 고를 때까지 남아 있다": ["Costs no action. It stays until you choose", "手間はかからない。選ぶまで残る", "不耗行动次数。会保留到你选择为止"]
 }

@@ -101,7 +101,7 @@ static func promote(game, g: Dictionary) -> void:
 		if g["off"] >= 3:
 			g["c"] = game.capital(g["f"])
 		var post := Offices.post(game, g)
-		var why := "공이 쌓여 %s에 올랐다." % Offices.court_post(g["f"], Offices.track(g), g["off"], game.year())
+		var why := "공이 쌓여 %s에 올랐다.%s" % [Offices.own_post(game, g), Ladder.gain_text(game, g)]
 		if g["c"] != from:
 			why += " 도읍에서 일하는 자리라 %s을(를) 떠나 도읍 %s(으)로 갔다." % [game.cities[from]["name"], game.cities[g["c"]]["name"]]
 		Posting.note(game, g["id"], why)
