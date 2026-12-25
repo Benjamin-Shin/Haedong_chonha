@@ -22,6 +22,8 @@ func _texts(n: Node, out: Array) -> Array:
 			continue
 		if ch is Button or ch is Label:
 			out.append(ch.text)
+		if ch is Control and ch.tooltip_text != "":
+			out.append(ch.tooltip_text)   # (i)에 담긴 설명
 		_texts(ch, out)
 	return out
 
