@@ -234,7 +234,7 @@ static func branch(game, id: String) -> String:
 ## 이 사람과 그 자손을 새 집안으로 떼어 낸다. 새 집안의 id를 돌려준다.
 static func _part(game, id: String, tie: int, why: String) -> String:
 	var g: Dictionary = game.pv(game.people[id])
-	var clans: Dictionary = GameData.clans
+	var clans: Dictionary = Engine.get_main_loop().root.get_node("GameData").clans
 	var h := "br_" + id
 	var old: Dictionary = clans.get(game.lead, {})
 	var def := old.duplicate(true)

@@ -1,6 +1,6 @@
 # 우리 가문의 후계
 
-자녀를 가르치고, 뒤를 이을 사람을 정하고, 밀려난 형제를 다룬다. 규칙은 `scripts/core/heirs.gd`(`Heirs`), 화면은 `scripts/ui/heir_window.gd`(`HeirWindow`), 상태는 `Game.houses["line"]`이다. 가문 모드에서만 돌고, 현대와 미래, 왕실의 왕자들에는 아직 들지 않는다.
+자녀를 가르치고, 뒤를 이을 사람을 정하고, 밀려난 형제를 다룬다. 규칙은 `scripts/core/heirs.gd`(`Heirs`), 화면은 `scripts/ui/heir_window.gd`(`HeirWindow`), 상태는 `Game.houses["line"]`이다. 가문 모드에서만 돌고, 왕실의 왕자들은 `docs/princes.md`, 현대와 미래의 기업은 `docs/corp.md`에 있다.
 
 ## 누가 잇나
 

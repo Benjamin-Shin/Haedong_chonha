@@ -130,7 +130,7 @@ static func _detail(host: Node, right: VBoxContainer, id: String, ls: Array, act
 	var r: Array = ls.filter(func(x): return x["id"] == id)
 	if not r.is_empty():
 		for i in 4:
-			var bar: Control = host._stat("", Heirs.SCORES[i], str(r[0][KEYS[i]]), r[0][KEYS[i]] / 100.0, UITheme.GOLD)
+			var bar: Control = host._stat("", I18n.tagged("점수", Heirs.SCORES[i]), str(r[0][KEYS[i]]), r[0][KEYS[i]] / 100.0, UITheme.GOLD)
 			bar.tooltip_text = TIPS[i]
 			right.add_child(bar)
 	elif Heirs.is_out(Game, id):

@@ -133,6 +133,8 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/difficulty.gd` | 난이도 다섯 칸 |
 | `scripts/core/houses.gd` | 세도 순위, 맞수 가문, 은혜와 원한, 혼담, 가풍 (docs/houses.md) |
 | `scripts/core/heirs.gd` | 후계 점수, 자녀 교육과 성격, 분가와 양자 (docs/heirs.md) |
+| `scripts/core/princes.gd` | 왕자들의 왕위 다툼과 편들기 (docs/princes.md) |
+| `scripts/core/corp_kin.gd` | 기업 후계자의 지분 다툼, 기업 사이의 은혜와 원한 (docs/corp.md) |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
 | `scripts/ui/guide.gd`, `era_guide.gd`, `corp_guide.gd` | 길잡이와 도움말의 틀, 옛 시대, 현대·미래 (`docs/guide.md`) |
