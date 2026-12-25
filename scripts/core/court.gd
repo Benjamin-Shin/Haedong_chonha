@@ -80,6 +80,8 @@ static func promote(game, g: Dictionary) -> void:
 	var off: int = g["off"]
 	if off >= 4 or g["merit"] < game.MERIT_UP[off]:
 		return
+	if not Affairs.may_rise(game, g):
+		return
 	if off == 2:
 		if Offices.capped(game, g) and not _break_bone(game, g):
 			return
@@ -147,7 +149,7 @@ static func season(game) -> void:
 	game.cities[g["c"]]["lord"] = g["id"]
 	if g["off"] >= 3:
 		start(game, "merit", g["off"])
-	elif g["off"] == 2 and not Offices.capped(game, g) and g.get("hon", 0) < Offices.HON_MAX and g["merit"] >= honor_need(g):
+	elif g["off"] == 2 and not Offices.capped(game, g) and g.get("hon", 0) < Offices.HON_MAX and g["merit"] >= honor_need(g) and Affairs.may_rise(game, g):
 		start(game, "merit", 4 if g.get("hon", 0) >= 3 else 3)
 	elif game.t - game.recall_t >= QUIET and randf() < scheme_chance(game, g):
 		start(game, "scheme", 3)
