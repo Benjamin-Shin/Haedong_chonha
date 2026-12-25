@@ -65,12 +65,12 @@ static func eligible(game) -> bool:
 
 # ───────────── 상태 ─────────────
 static func fresh() -> Dictionary:
-	return {"hero": "", "cards": [], "seen": {}, "picks": {}, "later": [], "scale": 0, "big": 0, "off": 0, "since": 0, "duty_t": -1}
+	return {"hero": "", "cards": [], "seen": {}, "picks": {}, "later": [], "scale": 0, "big": 0, "off": 0, "since": 0, "duty_t": -1, "rung": 0, "path": ""}
 
 ## 불러온 값의 수를 정수로 되돌린다 (JSON은 모두 실수로 읽는다)
 static func load_state(d: Dictionary) -> Dictionary:
 	var out := fresh().merged(d, true)
-	for k in ["scale", "big", "off", "since", "duty_t"]:
+	for k in ["scale", "big", "off", "since", "duty_t", "rung"]:
 		out[k] = int(out[k])
 	for k in ["seen", "picks"]:
 		for id in out[k]:
@@ -96,15 +96,18 @@ static func sync(game) -> void:
 		game.affairs = a
 	elif a["off"] != int(g["off"]):
 		a["off"] = int(g["off"])
+		a["rung"] = 0
 		a["since"] = game.t
 
 
 # ───────────── 승진 ─────────────
-## 지금 벼슬에서 더 머물러야 하는 계절 수
+## 지금 벼슬(큰 단계)에 모두 머물러야 하는 계절 수
+static func stay(game) -> int:
+	return (YEARS[clampi(int(game.affairs["off"]), 0, 3)] - (1 if int(game.affairs["scale"]) <= -LEAN else 0)) * 4
+
+## 그 가운데 남은 계절 수
 static func wait_left(game) -> int:
-	var a: Dictionary = game.affairs
-	var years: int = YEARS[clampi(int(a["off"]), 0, 3)] - (1 if int(a["scale"]) <= -LEAN else 0)
-	return maxi(0, int(a["since"]) + years * 4 - game.t)
+	return maxi(0, int(game.affairs["since"]) + stay(game) - game.t)
 
 static func big_left(game) -> int:
 	return maxi(0, BIG_NEED.get(int(game.affairs["off"]), 0) - int(game.affairs["big"]))
@@ -114,7 +117,8 @@ static func may_rise(game, g: Dictionary) -> bool:
 	if not on(game) or g["id"] != game.hero:
 		return true
 	sync(game)
-	return wait_left(game) == 0 and big_left(game) == 0
+	var fav := Ladder.favor(game, g)
+	return wait_left(game) == 0 and big_left(game) == 0 and Ladder.next(game).is_empty() and (fav.is_empty() or fav[0] >= fav[1])
 
 ## 다음 벼슬까지 남은 것. 화면에 늘 보여 주는 목표다. 더 오를 데가 없으면 ""
 static func goal(game) -> String:
@@ -123,13 +127,30 @@ static func goal(game) -> String:
 	var off := int(g["off"])
 	if g["st"] != "act" or off >= 4 or game.hero_is_ruler():
 		return ""
+	var nx := Ladder.next(game)
+	if not nx.is_empty():
+		return " · ".join(["공적 %d/%d" % [g["merit"], nx[1]]] + _years(nx[2]))
 	var out: Array = ["공적 %d/%d" % [g["merit"], Court.next_merit(game, g)]]
+	var fav := Ladder.favor(game, g)
+	if not fav.is_empty():
+		out.append("왕과 친밀도 %d/%d" % fav)
 	if BIG_NEED.has(off):
 		out.append("큰일 %d/%d" % [mini(int(game.affairs["big"]), BIG_NEED[off]), BIG_NEED[off]])
-	var w := wait_left(game)
-	if w > 0:
-		out.append("%d년 더 머물기" % ceili(w / 4.0) if w > 3 else "%d계절 더 머물기" % w)
-	return " · ".join(out)
+	return " · ".join(out + _years(wait_left(game)))
+
+static func _years(w: int) -> Array:
+	if w <= 0:
+		return []
+	return ["%d년 더 머물기" % ceili(w / 4.0) if w > 3 else "%d계절 더 머물기" % w]
+
+## 목표가 가리키는 다음 자리의 이름
+static func goal_name(game) -> String:
+	var g: Dictionary = game.people[game.hero]
+	var nx := Ladder.next(game)
+	if not nx.is_empty():
+		return nx[0]
+	var i := Ladder.first(g["f"], int(game.affairs["off"]) + 1)
+	return Ladder.system(g["f"])["rungs"][i]["name"] if i >= 0 else game.OFFICES[int(game.affairs["off"]) + 1]
 
 ## 정무 보좌와 출전·순찰이 주는 [공적, 머무는 성의 민심]. 민심은 어느 시대에서나, 공적은 일 묶음이 있는 시대에서만 되풀이하면 준다.
 static func duty(game) -> Array:
@@ -154,16 +175,27 @@ static func season(game) -> void:
 	sync(game)
 	var a: Dictionary = game.affairs
 	for card in a["cards"]:
-		if not card.get("done", false) and eligible(game):
+		if not card.get("done", false) and eligible(game) and not def(card["id"]).has("path"):
 			var fx: Dictionary = MISS.get(def(card["id"]).get("from", ""), MISS["any"])
 			_apply(game, card, fx)
 			game.add_log("「%s」의 일은 그대로 지나갔다. %s" % [def(card["id"])["title"], fx_text(game, card, fx)], "info")
 	a["cards"] = []
 	if game.season() == 0:
 		a["scale"] = int(a["scale"]) * 95 / 100
+	Ladder.season(game)
 	if eligible(game):
+		_fork(game)
 		_returns(game)
 		draw(game)
+
+## 갈림길에 섰는데 아직 고르지 않았으면 그 일을 놓는다. 일손이 들지 않고, 고를 때까지 계절마다 남는다
+static func _fork(game) -> void:
+	var a: Dictionary = game.affairs
+	if a["path"] != "" or not Ladder.reached(game, Ladder.FORK_AT):
+		return
+	for d in pack()["cards"]:
+		if d.has("path") and d["trk"] == Offices.track(game.people[game.hero]):
+			a["cards"].append({"id": d["id"], "who": "", "other": "", "city": _city(game, "cap")})
 
 ## 때가 된 뒤끝을 하나 겪는다. 놓인 카드에 글과 함께 남는다
 static func _returns(game) -> void:
@@ -224,8 +256,14 @@ static func _ready(game) -> Array:
 	for role in HOUSES:
 		cast[role] = callers.get(role, "")
 	var mate := Houses.mate(game)
+	var rung := Ladder.at(game, g)
 	var out: Array = []
 	for d in pack()["cards"]:
+		if d.has("path"):
+			continue
+		var steps: Array = d.get("rung", [-1, 99])
+		if rung < steps[0] or rung > steps[1] or d.has("on") and d["on"] != a["path"]:
+			continue
 		var years: Array = d.get("years", [0, 9999])
 		var off: Array = d.get("off", [0, 4])
 		var lean: Array = d.get("scale", [-100, 100])
@@ -292,6 +330,10 @@ static func title(card: Dictionary) -> String:
 static func is_big(card: Dictionary) -> bool:
 	return not card.get("after", false) and def(card["id"]).has("big")
 
+## 갈림길처럼 일손이 들지 않는 일인가
+static func is_free(card: Dictionary) -> bool:
+	return not card.get("after", false) and def(card["id"]).has("path")
+
 ## 누가 가져온 일인가
 static func from(game, card: Dictionary) -> String:
 	if card.get("after", false):
@@ -342,6 +384,7 @@ static func _part(game, card: Dictionary, k: String, v: int) -> String:
 		"pop": return "%s 민심 %+d" % [game.cities[card["city"]]["name"], v]
 		"store": return "나라 창고 금 %+d" % v
 		"off": return "벼슬 %+d단계" % v
+		"rung": return "벼슬 %+d칸" % v
 		"big": return "큰일 %+d" % v
 		"house": return "%s과(와) 집안 사이 %+d" % [Houses.name_of(game, card["house"]), v]
 		"wed": return "%s의 혼인" % _name(game, card["mate"]) + " · " + "%s과(와) 집안 사이 %+d" % [Houses.name_of(game, card["house"]), Houses.wed_gain(game, card["house"])]
@@ -401,13 +444,16 @@ static func scale_text(game) -> String:
 # ───────────── 답 ─────────────
 ## 일을 맡아 답을 고른다. 결과 글을 돌려주고, 할 수 없으면 "".
 static func answer(game, card: Dictionary, i: int) -> String:
-	if card.get("done", false) or not card in game.affairs["cards"] or game.hero_ap <= 0 or not eligible(game):
+	if card.get("done", false) or not card in game.affairs["cards"] or (game.hero_ap <= 0 and not is_free(card)) or not eligible(game):
 		return ""
 	var d := def(card["id"])
 	if i < 0 or i >= d["opts"].size() or not can(game, d["opts"][i], card):
 		return ""
 	var o: Dictionary = d["opts"][i]
-	game.hero_ap -= 1
+	if o.has("path"):
+		game.affairs["path"] = o["path"]
+	else:
+		game.hero_ap -= 1
 	game.affairs["picks"][d["id"]] = i
 	var fx: Dictionary = o["fx"].duplicate()
 	var text: String = o.get("r", "")
@@ -432,6 +478,10 @@ static func answer(game, card: Dictionary, i: int) -> String:
 			game.meet(id, "「%s」의 일" % d["title"])
 	game.changed.emit()
 	return card["result"]
+
+## 카드 없이 값만 바꾼다 (걷는 길이 해마다 주는 것)
+static func apply_plain(game, fx: Dictionary) -> String:
+	return _apply(game, {"who": "", "other": "", "city": game.people[game.hero]["c"]}, fx)
 
 ## 값을 바꾸고, 바뀐 것을 한 줄로 돌려준다
 static func _apply(game, card: Dictionary, fx: Dictionary) -> String:
@@ -463,5 +513,10 @@ static func _apply(game, card: Dictionary, fx: Dictionary) -> String:
 			"off":
 				g["off"] = maxi(1, g["off"] + v)
 				g["merit"] /= 2
+			"rung":
+				if not Ladder.on(game):
+					g["off"] = maxi(1, g["off"] + v)
+				elif Ladder.demote(game):
+					Posting.note(game, game.hero, "지난 일의 책임을 지고 한 칸 내려갔다.")
 	sync(game)
 	return told

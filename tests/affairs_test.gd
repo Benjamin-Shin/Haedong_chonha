@@ -6,7 +6,7 @@ var G
 var D
 var A    # Affairs. autoload를 쓰는 스크립트라 실행한 뒤에 부른다
 var Co   # Court
-const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "scale", "off", "big", "house", "wed", "rise"]
+const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "scale", "off", "rung", "big", "house", "wed", "rise"]
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -70,9 +70,9 @@ func _data() -> void:
 			for fx in fxs:
 				for k in fx:
 					_check(k in FX, "모르는 효과 %s: %s" % [k, d["id"]])
-			# 잃는 것 없이 얻기만 하는 답은 없다
+			# 잃는 것 없이 얻기만 하는 답은 없다 (갈림길은 해마다 잃는 것이 있다)
 			var loss: bool = o.has("later") or fxs.any(func(fx): return fx.keys().any(func(k): return k != "scale" and fx[k] < 0))
-			_check(loss or o["fx"].size() <= 4 and d["opts"].size() == 3 and (o["fx"].get("merit", 0) + o["fx"].get("fame", 0)) <= 9, "값이 없는 답: %s %s" % [d["id"], o["t"]])
+			_check(loss or d.has("path") or o["fx"].size() <= 4 and d["opts"].size() == 3 and (o["fx"].get("merit", 0) + o["fx"].get("fame", 0)) <= 9, "값이 없는 답: %s %s" % [d["id"], o["t"]])
 			if o.has("later"):
 				_check(after.has(o["later"]["id"]) and o.has("hint"), "뒤끝: " + d["id"])
 				used[o["later"]["id"]] = true
@@ -89,7 +89,7 @@ func _answers() -> void:
 				var c := _card(d["id"])
 				var said: String = A.body(G, c) + A.from(G, c) + A.option_text(G, c, d["opts"][i])
 				var res: String = A.answer(G, c, i)
-				_check(res != "" and G.hero_ap == G.HERO_AP - 1, "답할 수 없음: %s %d" % [d["id"], i])
+				_check(res != "" and G.hero_ap == G.HERO_AP - (0 if d.has("path") else 1), "답할 수 없음: %s %d" % [d["id"], i])
 				_check(not "{" in said + res and not "(이)" in said + res and not "이(가)" in said + res and not "(과)" in said + res and not "(와)" in said + res, "빈칸: %s" % said)
 				var g: Dictionary = G.people[G.hero]
 				_check(g["off"] >= 1 and g["merit"] >= 0 and g["gold"] >= 0 and g["infl"] in range(0, 101), "값: " + d["id"])
@@ -99,6 +99,8 @@ func _rules() -> void:
 	var g := _setup(2)
 	g["merit"] = 500
 	var need: int = A.YEARS[2] * 4
+	G.affairs["rung"] = 3   # 이 단계의 끝 칸. 칸을 오르는 규칙은 ladder_test가 본다
+	Bonds.add(G, G.facs["joseon"]["ruler"], G.hero, 200)
 	_check(A.wait_left(G) == need and not A.may_rise(G, g), "머문 햇수가 없는데 오름")
 	G.t += need
 	_check(A.wait_left(G) == 0 and not A.may_rise(G, g), "큰일 없이 대신이 됨")
