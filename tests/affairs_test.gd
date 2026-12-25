@@ -1,0 +1,202 @@
+extends SceneTree
+## 찾아오는 일: 자료의 칸, 오는 수, 답의 효과와 일손, 뒤끝, 저울, 승진 조건, 저장, 다른 시대는 그대로인지.
+## 실행: godot --headless --path . --script res://tests/affairs_test.gd
+var bad := 0
+var G
+var D
+var A    # Affairs. autoload를 쓰는 스크립트라 실행한 뒤에 부른다
+var Co   # Court
+const FX := ["merit", "fame", "gold", "infl", "king", "who", "other", "patron", "pop", "store", "scale", "off", "big"]
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		bad += 1
+		print("  실패: ", what)
+
+func _setup(off := 1, era := "joseon", fac := "joseon") -> Dictionary:
+	G.new_game(fac, era)
+	var y := int(D.era["start_year"])
+	var p: Dictionary = D.people.filter(func(x): return x["faction"] == fac and x["clan"] != null and int(x["appear"]) <= y and int(x["death"]) > y + 12 and not x["ruler"] and not x["royal"])[0]
+	G.start_clan(p["clan"], p["id"])
+	var g: Dictionary = G.people[G.hero]
+	g["off"] = off
+	g["d"] = 999
+	g["gold"] = 5000
+	g["c"] = G.capital(fac)
+	G.affairs = A.fresh()
+	A.sync(G)
+	return g
+
+func _card(id: String) -> Dictionary:
+	var k := {"id": id, "who": "", "other": "", "city": G.people[G.hero]["c"]}
+	for role in ["senior", "junior", "peer"]:
+		var who: String = A._person(G, role)
+		if who != "":
+			k["who"] = who
+			k["other"] = who
+	G.affairs["cards"] = [k]
+	return k
+
+func _data() -> void:
+	var ids := {}
+	var after: Dictionary = A.pack()["after"]
+	var used := {}
+	for d in A.pack()["cards"]:
+		_check(not ids.has(d["id"]), "같은 id: " + d["id"])
+		ids[d["id"]] = true
+		_check(d["from"] in ["king", "people", "patron", "rival", "senior", "junior", "peer"] and d["opts"].size() in [2, 3], "일의 틀: " + d["id"])
+		_check(not d["title"].is_empty() and not "—" in str(d), "글: " + d["id"])
+		if "{who}" in str(d):
+			_check(d["from"] in ["patron", "rival", "senior", "junior", "peer"], "{who}가 없는 일: " + d["id"])
+		if "{other}" in str(d):
+			_check(d.has("other"), "{other}가 없는 일: " + d["id"])
+		for o in d["opts"]:
+			var fxs: Array = [o["fx"]]
+			_check(o.has("r") != o.has("try"), "결과 글: %s %s" % [d["id"], o["t"]])
+			if o.has("try"):
+				fxs += [o["try"]["ok"]["fx"], o["try"]["no"]["fx"]]
+				_check(A.STATS.has(o["try"]["s"]), "능력치: " + d["id"])
+			for fx in fxs:
+				for k in fx:
+					_check(k in FX, "모르는 효과 %s: %s" % [k, d["id"]])
+			# 잃는 것 없이 얻기만 하는 답은 없다
+			var loss: bool = o.has("later") or fxs.any(func(fx): return fx.keys().any(func(k): return k != "scale" and fx[k] < 0))
+			_check(loss or o["fx"].size() <= 4 and d["opts"].size() == 3 and (o["fx"].get("merit", 0) + o["fx"].get("fame", 0)) <= 9, "값이 없는 답: %s %s" % [d["id"], o["t"]])
+			if o.has("later"):
+				_check(after.has(o["later"]["id"]) and o.has("hint"), "뒤끝: " + d["id"])
+				used[o["later"]["id"]] = true
+		_check(d.has("big") == d["opts"].any(func(o): return o["fx"].has("big") or o.has("try") and o["try"]["ok"]["fx"].has("big")), "큰일 표시: " + d["id"])
+	_check(used.size() == after.size(), "쓰지 않는 뒤끝")
+	_check(ids.size() >= 40, "일의 수")
+
+func _answers() -> void:
+	# 모든 일의 모든 답: 일손 하나를 쓰고, 빈칸이 남지 않고, 값이 끝을 넘지 않는다
+	for d in A.pack()["cards"]:
+		for i in d["opts"].size():
+			for off in [1, 3]:
+				_setup(off)
+				var c := _card(d["id"])
+				var said: String = A.body(G, c) + A.from(G, c) + A.option_text(G, c, d["opts"][i])
+				var res: String = A.answer(G, c, i)
+				_check(res != "" and G.hero_ap == G.HERO_AP - 1, "답할 수 없음: %s %d" % [d["id"], i])
+				_check(not "{" in said + res and not "(이)" in said + res and not "이(가)" in said + res and not "(과)" in said + res and not "(와)" in said + res, "빈칸: %s" % said)
+				var g: Dictionary = G.people[G.hero]
+				_check(g["off"] >= 1 and g["merit"] >= 0 and g["gold"] >= 0 and g["infl"] in range(0, 101), "값: " + d["id"])
+				_check(A.answer(G, c, i) == "", "두 번 답함")
+
+func _rules() -> void:
+	var g := _setup(2)
+	g["merit"] = 500
+	var need: int = A.YEARS[2] * 4
+	_check(A.wait_left(G) == need and not A.may_rise(G, g), "머문 햇수가 없는데 오름")
+	G.t += need
+	_check(A.wait_left(G) == 0 and not A.may_rise(G, g), "큰일 없이 대신이 됨")
+	Co.promote(G, g)
+	_check(g["off"] == 2, "promote가 조건을 보지 않음")
+	A.deed(G, G.hero)
+	_check(A.may_rise(G, g), "조건이 찼는데 못 오름")
+	Co.promote(G, g)
+	A.sync(G)
+	_check(g["off"] == 3 and A.wait_left(G) == A.YEARS[3] * 4 and A.big_left(G) == 2, "대신이 된 뒤의 조건")
+	G.affairs["scale"] = -50
+	_check(A.wait_left(G) == (A.YEARS[3] - 1) * 4, "왕의 뜻이 승진을 당기지 않음")
+	var other: Dictionary = G.gens_of("joseon").filter(func(o): return o["id"] != G.hero)[0]
+	_check(A.may_rise(G, other), "다른 사람의 승진을 막음")
+	# 정무 보좌는 한 계절에 처음 한 번만 제대로
+	g = _setup(1)
+	var first: Array = A.duty(G)
+	_check(first[0] >= A.DUTY[0] and first[1] == A.DUTY_LOY[0] and A.duty(G) == [A.DUTY_MORE, A.DUTY_LOY[1]], "정무 보좌의 공적과 민심")
+	# 출전·순찰도 정무 보좌와 똑같이 머무는 성의 민심을 올린다
+	for track in ["civ", "mil"]:
+		g = _setup(1)
+		g["trk"] = track
+		_check(Offices.track(g) == track, "갈래를 바꾸지 못함: " + track)
+		var c: Dictionary = G.cities[g["c"]]
+		c["loy"] = 50
+		var merit: int = g["merit"]
+		G.hero_ap = 2
+		var said: String = G.hero_act("duty")
+		_check(c["loy"] == 53 and g["merit"] > merit and said.contains("민심 +3"), "%s: 첫 일의 민심과 공적" % track)
+		G.hero_act("duty")
+		_check(c["loy"] == 54, "%s: 같은 계절에 되풀이한 민심" % track)
+		c["loy"] = 100
+		G.hero_ap = 1
+		_check(not G.hero_act("duty").contains("민심") and c["loy"] == 100, "%s: 민심이 100을 넘음" % track)
+	# 공론으로 기울면 명성이 절반 더
+	G.affairs["scale"] = 60
+	_check(A.real(G, _card("water"), {"fame": 10})["fame"] == 15, "공론의 명성")
+
+func _seasons() -> void:
+	# 오는 수, 다시 오는 사이
+	seed(5)
+	var g := _setup(2)
+	var n := [0, 0, 0]
+	var last := {}
+	for i in 400:
+		G.t = i % 300
+		if i == 300:
+			last.clear()
+			G.affairs = A.fresh()
+			A.sync(G)
+		G.affairs["cards"] = []
+		A.draw(G)
+		n[G.affairs["cards"].size()] += 1
+		for c in G.affairs["cards"]:
+			_check(G.t - last.get(c["id"], -99) >= A.COOLDOWN, "너무 빨리 다시 옴: " + c["id"])
+			last[c["id"]] = G.t
+	print("오는 수 0·1·2: ", n)
+	_check(n[0] < 180 and n[2] > 60, "오는 수의 몫")
+	# 그냥 두면 조금 잃고 지나간다
+	g = _setup(2)
+	_card("bridge")
+	var loy: int = G.cities[g["c"]]["loy"]
+	A.season(G)
+	_check(G.cities[g["c"]]["loy"] == maxi(0, loy - 2), "지나간 일의 값")
+	# 뒤끝
+	g = _setup(3)
+	G.affairs["later"] = [{"t": G.t, "id": "ledger_out", "who": "", "other": "", "city": g["c"]}]
+	A.season(G)
+	_check(g["off"] == 2 and G.affairs["later"].is_empty() and G.affairs["cards"].any(func(c): return c.get("after", false)), "뒤끝이 오지 않음")
+	_check(G.affairs["off"] == 2 and G.affairs["since"] == G.t, "강등 뒤에 햇수를 다시 세지 않음")
+	# 재야에게는 오지 않는다
+	g["st"] = "free"
+	_check(not A.eligible(G), "재야에게 일이 옴")
+	A.season(G)
+	_check(G.affairs["cards"].is_empty(), "재야에게 카드가 남음")
+
+func _keep() -> void:
+	_setup(2)
+	A.draw(G, 1)
+	G.affairs["later"] = [{"t": 9, "id": "gift_out", "who": "", "other": "", "city": G.capital("joseon")}]
+	var d: Dictionary = JSON.parse_string(JSON.stringify(G.affairs))
+	var back: Dictionary = A.load_state(d)
+	_check(JSON.stringify(back) == JSON.stringify(G.affairs) and back["since"] is int, "저장하고 불러온 값이 다름")
+	_check(A.load_state({})["cards"] == [], "옛 저장 파일")
+
+func _others() -> void:
+	_setup(1, "goryeo", "goryeo")
+	_check(not A.on(G) and A.may_rise(G, G.people[G.hero]), "고려에서 돌고 있음")
+	A.season(G)
+	_check(G.affairs["cards"].is_empty(), "고려에 일이 옴")
+	G.new_game("joseon", "joseon")
+	_check(not A.on(G), "나라로 시작했는데 돌고 있음")
+
+func _run() -> void:
+	G = root.get_node("Game")
+	D = root.get_node("GameData")
+	A = load("res://scripts/core/affairs.gd")
+	Co = load("res://scripts/core/court.gd")
+	G.met_path = ""
+	seed(3)
+	_setup()
+	_data()
+	_answers()
+	_rules()
+	_seasons()
+	_keep()
+	_others()
+	print("찾아오는 일: ", "통과" if bad == 0 else "실패 %d" % bad)
+	quit(1 if bad else 0)
