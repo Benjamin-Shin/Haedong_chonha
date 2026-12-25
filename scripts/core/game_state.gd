@@ -49,6 +49,7 @@ var lead = ""                     # 가문 모드의 가문 id, 인물 모드의
 var hero = ""                     # 인물 모드에서 지금 플레이어가 맡은 인물 (죽으면 자녀가 잇는다)
 var over_reason = ""              # "fall"(나라 멸망) | "line"(가문·혈통이 끊김)
 var facts: Dictionary = {}        # 세계에 남은 사실: 이름 -> 일어난 해 (생애 사건·분기점의 결과)
+var feats: Dictionary = {}        # 이 판에서 이룬 업적 {id: 해} (feats.gd)
 var fixity = "silrok"             # 역사 고정도: silrok(실록) | yeonui(연의) | cheonha(천하)
 var battle_ui := Callable()       # 플레이어가 낀 싸움을 직접 지휘하는 화면. 끝난 Skirmish나 null(자동 처리)을 돌려준다. 비어 있으면 자동 판정
 var diff: Dictionary = {}         # 난이도 {칸: 단계} (difficulty.gd). 비어 있으면 모두 보통
@@ -89,6 +90,7 @@ func _reset() -> void:
 	hero = ""
 	heir_n = 0
 	facts.clear()
+	feats = {}
 	fixity = "silrok"
 	skipping = false
 	dip_used = false
@@ -1957,6 +1959,7 @@ func end_turn() -> void:
 	add_log("── %s ──" % date_str(), "good")
 	Steward.sync(self)
 	note_circle()
+	Feats.check(self)
 	changed.emit()
 
 ## 이 사람이 이번 계절에 받을 녹봉 (벼슬이 있을 때만)
@@ -2372,6 +2375,7 @@ func hero_decides(ev: Dictionary) -> bool:
 func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	pending_choices.erase(fk)
 	var opt = fk["history"] if option_index == 0 else fk["alts"][option_index - 1]
+	facts["pick:%s:%s" % [fk["id"], "history" if option_index == 0 else "alt"]] = year()   # 업적이 본다
 	if _apply_fork(fk, opt, option_index == 0):
 		chron[-1]["pick"] = true
 	else:
@@ -2379,6 +2383,7 @@ func resolve_fork(fk: Dictionary, option_index: int) -> void:
 	# 주인공이 이 갈림길에서 죽었으면 바로 뒤를 잇는다 (예: 관산성의 성왕)
 	if mode != "nation" and people.has(hero) and people[hero]["st"] == "dead":
 		follow_line()
+	Feats.check(self)
 	changed.emit()
 
 ## 갈림길의 결과를 적는다. 플레이어가 직접 치를 해전이 있으면 줄에 세우고 false (run_sea가 이어서 적는다)
@@ -2907,7 +2912,7 @@ func advance_era() -> bool:
 	for n in facts:
 		if str(n).begins_with("gg_") or GameData.mods.any(func(m): return str(n).begins_with(m["id"] + "_")):
 			kept[n] = facts[n]
-	var keep = [mode, lead, hero, steward_keep, diff, diff_low]
+	var keep = [mode, lead, hero, steward_keep, diff, diff_low, feats]
 	GameData.load_era(GameData.era["next_era"])
 	for c in custom:
 		if not GameData.clans.has(c["id"]):
@@ -2925,7 +2930,7 @@ func advance_era() -> bool:
 	plot = {}
 	plot_t = 0
 	scheme_t = -1
-	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]; diff = keep[4]; diff_low = keep[5]
+	mode = keep[0]; lead = keep[1]; hero = keep[2]; steward_keep = keep[3]; diff = keep[4]; diff_low = keep[5]; feats = keep[6]
 	var fmap: Dictionary = GameData.era.get("carryover", {}).get("faction_map", {})
 	player = fmap.get(old_player, old_player)
 	_populate()
@@ -2992,6 +2997,14 @@ func _carry_over(prev: Dictionary, fmap: Dictionary) -> void:
 				resolved[id] = true
 	# 3. 새로 생긴 성: 앞 시대에 이어지는 세력이나 바깥 세력(external)의 성이면 그대로 두고,
 	#    아니면 (예: 고구려가 살아 있는데 발해의 성) 가장 가까운 이어진 성의 주인에게 간다
+	#    일본 열도의 성은 두 시대의 지도에 함께 있는 가장 가까운 열도의 성을 따른다
+	var carried: Array = resolved.keys()
+	for c in GameData.map["cities"]:
+		if not resolved.has(c["id"]):
+			var o := _island_owner(c, carried)
+			if o != "":
+				cities[c["id"]]["f"] = o
+				resolved[c["id"]] = true
 	var keep = func(o): return images.has(o) or GameData.faction_def(o).get("external", false)
 	for id in cities:
 		if not resolved.has(id) and keep.call(cities[id]["f"]):
@@ -3529,7 +3542,7 @@ func save_game() -> bool:
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": _kept_clans(),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
-		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide,
+		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "fixity": fixity, "roster": GameData.roster, "guide": guide,
 		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "tech": tech}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -3568,7 +3581,7 @@ func load_game() -> bool:
 	trail = data.get("trail", []); trail_who = data.get("trail_who", {})
 	chron = data["chron"]; over = data["over"]; unified = data["unified"]; fired = data["fired"]
 	outcomes = data.get("outcomes", {}); phases = data.get("phases", [])
-	facts = data.get("facts", {}); fixity = data.get("fixity", "silrok")
+	facts = data.get("facts", {}); feats = data.get("feats", {}); fixity = data.get("fixity", "silrok")
 	for n in facts:
 		facts[n] = int(facts[n])
 	for ph in phases:
@@ -3595,6 +3608,21 @@ func load_game() -> bool:
 	changed.emit()
 	return true
 
+## 일본 열도의 새 성은 열도 안에서 가장 가까운 옛 성(old)의 주인을 따른다. 바다 건너 부산이 더 가까워도, 플레이어가 일본을 이미 차지했어도 어긋나지 않게.
+## 열도의 성이 아니거나 견줄 옛 성이 없으면 "".
+func _island_owner(c: Dictionary, old: Array) -> String:
+	if c.get("region", "") != "japan":
+		return ""
+	var best := ""
+	var gap := INF
+	for o in GameData.map["cities"]:
+		if o.get("region", "") == "japan" and o["id"] in old:
+			var d: float = GameData.city_pos[c["id"]].distance_squared_to(GameData.city_pos[o["id"]])
+			if d < gap:
+				gap = d
+				best = cities[o["id"]]["f"]
+	return best
+
 ## 저장한 뒤에 지도에 더해진 성은 가장 가까운 저장된 성의 주인에게 준다. 이게 없으면 옛 저장이 이웃 성을 찾다 멈춘다.
 ## 바깥 세력(external)의 성은 본디 주인이, 그 주인도 저장에 없던 세력이면 뒤를 잇는 세력(heir)이 갖는다 (예: 서위의 장안은 북제나 당에게).
 func _add_new_cities() -> void:
@@ -3608,6 +3636,7 @@ func _add_new_cities() -> void:
 	for c in GameData.map["cities"]:
 		if cities.has(c["id"]):
 			continue
+		var island := _island_owner(c, saved)
 		var pos: Vector2 = GameData.city_pos[c["id"]]
 		var near: String = saved[0]
 		for id in saved:
@@ -3623,7 +3652,7 @@ func _add_new_cities() -> void:
 			own = heir
 		elif not own in born and not facs[own]["alive"]:
 			own = cities[near]["f"]
-		cities[c["id"]]["f"] = own
+		cities[c["id"]]["f"] = island if island != "" and not own in born else own
 	for f in born:
 		if not cities_of(f).is_empty():
 			facs[f]["alive"] = true

@@ -87,6 +87,21 @@
    "playable_eras": []
   },
   {
+   "id": "emishi",
+   "name": "에미시",
+   "color": "#8a7d5a",
+   "aggression": 0.1,
+   "capital": "isawa",
+   "gold": 400,
+   "food": 4000,
+   "playable": false,
+   "difficulty": "쉬움",
+   "desc": "기타카미강 가의 이사와를 터로 삼은 무리. 야마토의 지배 밖에 있다.",
+   "spawn_only": false,
+   "playable_eras": [],
+   "external": true
+  },
+  {
    "id": "khitan",
    "name": "거란",
    "color": "#93622f",

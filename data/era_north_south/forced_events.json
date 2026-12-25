@@ -744,6 +744,104 @@
    ]
   },
   {
+   "id": "taga_724",
+   "year": 724,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "wa"
+    ],
+    "holds_any": {
+     "wa": [
+      "emishi"
+     ],
+     "emishi": [
+      "emishi"
+     ]
+    }
+   },
+   "effects": [
+    {
+     "type": "transfer_city",
+     "city": "emishi",
+     "from": "emishi",
+     "to": "wa"
+    },
+    {
+     "type": "grow",
+     "faction": "wa",
+     "cities": [
+      "emishi"
+     ],
+     "def": 60
+    }
+   ],
+   "chron": "일본이 무쓰에 다가성을 쌓아 에미시와 맞서는 터로 삼다."
+  },
+  {
+   "id": "azamaro_780",
+   "year": 780,
+   "season": 0,
+   "type": "calamity",
+   "needs": {
+    "alive": [
+     "emishi"
+    ],
+    "holds": {
+     "wa": [
+      "emishi"
+     ]
+    },
+    "person_in": {
+     "jl_ns4": "wa"
+    }
+   },
+   "faction": "wa",
+   "cities": [
+    "emishi"
+   ],
+   "troops": 0.4,
+   "loyalty": -15,
+   "chron": "이지노 아자마로가 일본의 안찰사를 죽이고 다가성을 불태우다."
+  },
+  {
+   "id": "isawa_802",
+   "year": 802,
+   "season": 1,
+   "type": "effects",
+   "needs": {
+    "alive": [
+     "wa",
+     "emishi"
+    ],
+    "border": [
+     "wa",
+     "emishi"
+    ],
+    "person_in": {
+     "w114": "wa",
+     "jl_ns5": "emishi"
+    }
+   },
+   "effects": [
+    {
+     "type": "kill_people",
+     "people": [
+      "jl_ns5",
+      "jl_ns6"
+     ],
+     "why": "항복한 뒤 가와치에서 처형되었다"
+    },
+    {
+     "type": "annex",
+     "faction": "emishi",
+     "to": "wa"
+    }
+   ],
+   "chron": "사카노우에노 다무라마로가 이사와성을 쌓다. 아테루이와 모레가 항복했으나 목숨을 건지지 못하다."
+  },
+  {
    "id": "balhae_japan_824",
    "year": 824,
    "season": 1,

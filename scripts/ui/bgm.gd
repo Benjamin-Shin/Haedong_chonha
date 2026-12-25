@@ -57,6 +57,12 @@ func beside() -> String:
 	return "" if OS.has_feature("editor") else OS.get_executable_path().get_base_dir().path_join("music")
 
 
+## 곡 폴더를 파일 창으로 연다. 없으면 만든다
+func open_folder() -> void:
+	DirAccess.make_dir_recursive_absolute(beside())
+	OS.shell_open(beside())
+
+
 func scan() -> void:
 	songs.clear()
 	strange.clear()
