@@ -65,6 +65,8 @@ static func starts_free(game, g: Dictionary) -> bool:
 
 ## 나중에 세워질 나라(발해, 후백제 …)의 사람은 고향에서 때를 기다린다
 static func _waits(game, g: Dictionary) -> bool:
+	if g.get("barred", false):
+		return true   # 역적의 자손이라 벼슬길이 막혔다 (peril.gd)
 	return game.facs.has(g["f"]) and not game.facs[g["f"]]["alive"] and GameData.faction_def(g["f"]).get("spawn_only", false)
 
 ## 성마다 있는 벼슬아치 수. 사람이 수천 명이라 성마다 세지 않고 한 번에 센다.
@@ -157,7 +159,7 @@ static func _names(a: Array) -> String:
 ## 컴퓨터 나라의 등용. 사람이 모자란 성일수록 서두르고, 남의 나라를 섬기던 사람에게는 더디다.
 ## 주인공은 스스로 벼슬길을 고르고, 주인공이 성주인 성(store)의 재야는 주인공이 부른다.
 static func ai_hire(game, f: String) -> void:
-	var free: Array = game.people.values().filter(func(g): return g["st"] == "free" and g["id"] != game.hero \
+	var free: Array = game.people.values().filter(func(g): return g["st"] == "free" and g["id"] != game.hero and not g.get("barred", false) \
 		and game.cities.has(g["c"]) and game.cities[g["c"]]["f"] == f and not game.cities[g["c"]].has("store"))
 	for g in free:
 		var c: Dictionary = game.cities[g["c"]]
