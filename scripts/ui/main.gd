@@ -56,6 +56,12 @@ func _ready() -> void:
 			selected = ""
 			_refresh())
 	Game.changed.connect(_refresh)
+	Lang.changed.connect(func():
+		map_view.queue_redraw()
+		if title_screen.visible:
+			_show_title()
+		elif not gone_modern():
+			_refresh())
 	Game.battle_ui = _on_battle
 	_build_ui()
 	camera.position = GameData.project(127.2, 39.0)
@@ -317,6 +323,7 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 func _show_title(force_bg: String = "") -> void:
 	Bgm.scene("title")
 	Game.close()
+	I18n.corp = null
 	hud.visible = false
 	title_screen.visible = true
 	for ch in title_screen.get_children():
@@ -381,6 +388,14 @@ func _show_title(force_bg: String = "") -> void:
 	hanja.add_theme_font_size_override("font_size", 20)
 	hanja.add_theme_color_override("font_color", Color("a33a26") if ink_title else Color(GOLD, 0.9))
 	v.add_child(hanja)
+	# 언어 단추는 메뉴를 밀어 내리지 않게 오른쪽 위 구석에 따로 놓는다
+	var langs := Lang.row(true)
+	langs.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	langs.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	langs.offset_top = 16
+	langs.offset_right = -18
+	langs.offset_left = -18
+	title_screen.add_child(langs)
 	var t = Label.new()
 	t.text = "해동천하"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -782,6 +797,7 @@ func _pick_list(title: String, text: String, options: Array, pics: Array = []) -
 
 func _enter_game() -> void:
 	Bgm.scene("game")
+	I18n.corp = null
 	title_screen.visible = false
 	hud.visible = true
 	selected = ""
@@ -844,6 +860,7 @@ func _refresh() -> void:
 	map_view.targets = _targets()
 	map_view.queue_redraw()
 	_refresh_side()
+	_fit_side()
 	var lines = PackedStringArray()
 	for l in Game.log_lines.slice(-60):
 		var c = {"good": "e8b64a", "bad": "f0a48f", "info": "9fd0ff"}.get(l["k"], "b9aa92")
@@ -856,21 +873,45 @@ func _refresh() -> void:
 ## 왕은 재산과 나라 창고가 함께 나와 위쪽 줄이 화면보다 길어진다. 넘치면 단추의 아이콘을 떼고 칸을 좁혀 턴 종료가 밀려나지 않게 한다.
 func _fit_top() -> void:
 	var bar: HBoxContainer = top_res.get_parent()
-	for tight in [false, true]:
+	var foreign := I18n.lang != "ko"   # 다른 말은 글이 더 길어 한 단계 더 좁힌다
+	for level in ([0, 1, 2] if foreign else [0, 1]):
+		var tight: bool = level > 0
+		if foreign:
+			for b in bar.get_children():
+				if b is Button:
+					b.add_theme_constant_override("h_separation", 4)
+					b.add_theme_font_size_override("font_size", [16, 14, 13][level] if b != end_btn else [18, 16, 14][level])
+					b.custom_minimum_size.x = 0
 		for x in top_btns:
 			x[0].icon = null if tight else x[1]
 			x[0].custom_minimum_size.x = 0 if tight else 92
 			if tight:
-				x[0].add_theme_font_size_override("font_size", 14)
+				x[0].add_theme_font_size_override("font_size", 13 if level == 2 else 14)
 			else:
 				x[0].remove_theme_font_size_override("font_size")
-		bar.add_theme_constant_override("separation", 5 if tight else 10)
-		if tight and Game.mode != "nation":
+		bar.add_theme_constant_override("separation", [10, 5, 3][level])
+		if level == 1 and Game.mode != "nation":
 			# 날짜와 시대 아래에 가문과 주인공을 적어 두 줄로 줄인다
 			top_info.text = top_info.text.replace(" · " + Game.mode_label(), "\n" + Game.mode_label())
 		top_info.add_theme_font_size_override("font_size", 13 if tight else 15)
 		if bar.get_combined_minimum_size().x + 16.0 <= hud.size.x:
 			return
+
+
+## 다른 말은 단추의 글이 옆 패널보다 길 수 있다. 줄을 바꿔 패널이 화면 밖으로 넓어지지 않게 한다.
+func _fit_side() -> void:
+	if I18n.lang == "ko":
+		return
+	for box in [side_box, cmd_grid, side_low]:
+		for b in box.find_children("*", "Button", true, false):
+			if b.text != "" and not b.is_queued_for_deletion():
+				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				b.add_theme_font_size_override("font_size", mini(b.get_theme_font_size("font_size"), 13 if box == cmd_grid else 15))
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				if box == cmd_grid:      # 칸이 좁아 낱말이 잘리지 않게 그림을 줄인다
+					b.add_theme_constant_override("icon_max_width", 20)
+					b.add_theme_constant_override("h_separation", 2)
+					b.add_theme_font_size_override("font_size", 12)
 
 
 func _refresh_side() -> void:
@@ -1972,7 +2013,7 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, b
 	var fs: int = d.get_theme_font_size("font_size", "Button")
 	var row_w := 0.0
 	for o in options:
-		row_w += font.get_string_size(str(o), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0
+		row_w += font.get_string_size(I18n.t(str(o)), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0
 	var in_row: bool = row_ok and row_w <= ASK_W
 	var scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -2344,6 +2385,8 @@ func _show_options(rows: Array) -> void:
 		box.add_child(_section("게임"))
 		for r in rows:
 			box.add_child(r)
+	box.add_child(_section("언어"))
+	box.add_child(Lang.row())
 	box.add_child(_section("소리"))
 	box.add_child(Sfx.settings_panel(230.0))
 	await _wait(_dialog("옵션", box, "닫기"))
@@ -2932,9 +2975,9 @@ func _on_encyclopedia(target: String = "") -> void:
 			var e: Dictionary = GameData.name_entry_for(m["era"], m["id"])
 			var bio: String = GameData.pack_def(m["era"], "people", m["id"]).get("bio", "")
 			var hay: String = "%s %s %s %s %s %s" % [m["name"], e.get("name", ""), str(e.get("hanja", "")), e.get("alias", ""), e.get("role", ""), bio]
-			if q == "" or hay.contains(q):
+			if q == "" or hay.contains(q) or I18n.known(m["name"], q):
 				shown.append(m)
-		shown.sort_custom(func(x, y): return x["name"] < y["name"])
+		shown.sort_custom(func(x, y): return I18n.t(x["name"]) < I18n.t(y["name"]))
 		for m in shown:
 			var known: String = GameData.name_entry_for(m["era"], m["id"]).get("name", m["name"])
 			list.add_item(m["name"] if known == m["name"] else "%s (%s)" % [m["name"], known])   # 왕은 시호를 함께

@@ -252,5 +252,5 @@ func _name(at: Vector2, text: String, size: float) -> void:
 	draw_rect(r, Color(PAPER, 0.9))
 	var px: int = map.LABEL_PX
 	draw_set_transform(Vector2(r.position.x + size * 0.35, r.position.y + size * 0.95), 0.0, Vector2.ONE * (size / px))
-	draw_string(map.serif, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, INK)
+	draw_string(map.serif, Vector2.ZERO, I18n.t(text), HORIZONTAL_ALIGNMENT_LEFT, -1, px, INK)
 	draw_set_transform(Vector2.ZERO)

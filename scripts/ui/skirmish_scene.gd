@@ -595,7 +595,7 @@ func _say(t: String) -> void:
 
 
 func _log(t: String) -> void:
-	log_box.append_text(t + "\n")
+	log_box.append_text(I18n.t(t) + "\n")
 
 
 func _banner(t: String) -> void:

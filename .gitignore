@@ -7,3 +7,4 @@ export/
 # 배경 음악은 공개 저장소에 올리지 않는다 (docs/music.md)
 assets/music/*
 !assets/music/README.md
+__pycache__/

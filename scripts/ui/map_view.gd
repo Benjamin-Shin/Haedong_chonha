@@ -25,6 +25,7 @@ var serif: Font = _msdf(preload("res://assets/fonts/GowunBatang-Bold.ttf"))
 static func _msdf(f: FontFile) -> FontFile:
 	var d: FontFile = f.duplicate()
 	d.multichannel_signed_distance_field = true
+	UITheme.track(d)
 	return d
 var camera: Camera2D
 var land_polys: Array = []      # Array[PackedVector2Array]
@@ -572,7 +573,7 @@ func label_size(z: float) -> float:
 
 
 func _plate_rect(center: Vector2, text: String, size: float, f: Font) -> Rect2:
-	var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX).x * size / LABEL_PX
+	var tw = f.get_string_size(I18n.t(text), HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX).x * size / LABEL_PX
 	return Rect2(center.x - tw / 2 - size * 0.35, center.y - size * 0.95, tw + size * 0.7, size * 1.25)
 
 
@@ -585,12 +586,12 @@ func _plate(r: Rect2, text: String, size: float, col: Color, f: Font, bg: Color)
 ## 글꼴 크기는 정수만 되므로, 큰 글자를 줄여 그려서 어느 배율에서든 알맞은 크기를 낸다.
 func _text(at: Vector2, text: String, size: float, col: Color, f: Font) -> void:
 	draw_set_transform(at, 0.0, Vector2.ONE * (size / LABEL_PX))
-	draw_string(f, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX, col)
+	draw_string(f, Vector2.ZERO, I18n.t(text), HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX, col)
 	draw_set_transform(Vector2.ZERO)
 
 
 func _spaced(center: Vector2, text: String, size: int, col: Color) -> void:
-	var chars = text.split("")
+	var chars = I18n.t(text).split("")
 	var gap = size * 0.55
 	var total = 0.0
 	for ch in chars:

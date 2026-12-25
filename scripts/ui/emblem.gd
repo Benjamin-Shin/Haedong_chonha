@@ -33,7 +33,7 @@ func _draw() -> void:
 	draw_circle(c, r * 0.78, col.darkened(0.25))
 	draw_arc(c, r * 0.78, 0, TAU, 48, Color("e8c77a", 0.8), maxf(1.0, r * 0.05), true)
 	var name: String = Game.fname(faction) if not Game.facs.is_empty() else GameData.faction_def(faction)["name"]
-	var ch = name.substr(0, 1)
+	var ch = I18n.t(name).substr(0, 1)
 	var fs = int(r * 0.95)
 	var w = serif.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	draw_string(serif, c + Vector2(-w / 2, fs * 0.36), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("f6e7c4"))
