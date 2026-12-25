@@ -48,7 +48,7 @@ func fill() -> void:
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(right)
 	_show(Tech.def(pick), right)
-	var old: Array = Tech.data()["techs"].filter(func(x): return Tech._old(x) and int(Game.tech["own"].get(x["id"], 0)) != 0)
+	var old: Array = Tech.data()["techs"].filter(func(x): return Tech._old(Game, x) and int(Game.tech["own"].get(x["id"], 0)) != 0)
 	if not old.is_empty():
 		add_child(main._text(Josa.fix("앞 시대에서 이어 온 기술: %s" % ", ".join(old.map(func(x): return I18n.t(x["name"]))))))
 

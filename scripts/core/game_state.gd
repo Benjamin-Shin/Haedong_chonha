@@ -427,6 +427,16 @@ func cmd_train(c: Dictionary) -> String:
 	return "%s 훈련 +%d" % [c["name"], inc]
 
 ## 천 명을 뽑는 데 드는 금. 말과 쇠를 들여오는 교역로가 있으면 싸진다.
+## 기술. Troops와 Travel은 Tech를 바로 부르지 않는다: 자동 로드보다 먼저 읽히는 시험에서도 열리게.
+func has_tech(f: String, id: String) -> bool:
+	return Tech.has(self, f, id)
+
+func tech_k(f: String, key: String) -> float:
+	return Tech.k(self, f, key)
+
+func tech_war(f: String) -> float:
+	return Tech.war(self, f)
+
 func recruit_price(c: Dictionary) -> int:
 	return roundi(100 * (1.0 - Trade.arms(self, c["f"])) * (1.0 - Tech.k(self, c["f"], "recruit")))
 

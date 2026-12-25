@@ -26,7 +26,7 @@ static func fits(game, r: Dictionary, f: String) -> bool:
 	if r.has("era") and not game.era_id in r["era"]:
 		return false
 	if r.has("tech") and f == game.player:
-		return Tech.has(game, f, r["tech"]) and (r.get("any", false) or not r.has("f") or f in r["f"]) and not f in r.get("not", [])
+		return game.has_tech(f, r["tech"]) and (r.get("any", false) or not r.has("f") or f in r["f"]) and not f in r.get("not", [])
 	return game.year() >= int(r.get("year", 0)) and (not r.has("f") or f in r["f"])
 
 
@@ -61,7 +61,7 @@ static func edge(game, af: String, df: String) -> Array:
 	var k := 1.0 + minf(absf(gap) * float(game.troops_data()["step"]), float(game.troops_data()["most"]))
 	var out := [k, 1.0] if gap > 0 else [1.0, k]
 	# 비행기처럼 세대와 따로 힘을 보태는 기술. 둘 다 가졌으면 비긴다
-	var air := Tech.war(game, af) - Tech.war(game, df)
+	var air: float = game.tech_war(af) - game.tech_war(df)
 	if absf(air) > 0.001:
 		out[0 if air > 0 else 1] *= 1.0 + absf(air)
 	var low := minf(out[0], out[1])

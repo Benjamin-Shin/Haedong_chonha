@@ -48,8 +48,8 @@ static func of_era(era: String) -> Array:
 	return data()["techs"].filter(func(x): return x["era"] == era)
 
 
-static func _old(x: Dictionary) -> bool:
-	return ERAS.find(x["era"]) < ERAS.find(GameData.era_id)
+static func _old(game, x: Dictionary) -> bool:
+	return ERAS.find(x["era"]) < ERAS.find(game.era_id)
 
 
 # ───────────── 누가 가졌는가 ─────────────
@@ -64,7 +64,7 @@ static func has(game, f: String, id: String) -> bool:
 	if f == game.tech["f"]:
 		return game.tech["own"].has(id)
 	var x := def(id)
-	if ERAS.find(x["era"]) > ERAS.find(GameData.era_id):
+	if ERAS.find(x["era"]) > ERAS.find(game.era_id):
 		return false
 	return due(x, f) <= game.year() or (not f in x.get("no", []) and game.year() >= int(x["year"]) - 10 and expert(game, x, f) != "")
 
@@ -82,9 +82,9 @@ static func settle(game) -> void:
 	var T: Dictionary = fresh()
 	T["f"] = game.player
 	for x in data()["techs"]:
-		if _old(x) or x["era"] == GameData.era_id:
+		if _old(game, x) or x["era"] == game.era_id:
 			if due(x, game.player) <= game.year():
-				T["own"][x["id"]] = 0 if _old(x) else due(x, game.player)
+				T["own"][x["id"]] = 0 if _old(game, x) else due(x, game.player)
 	game.tech = T
 
 
@@ -100,7 +100,7 @@ static func carry(game, old: Dictionary) -> void:
 # ───────────── 효과 ─────────────
 static func _on(game, x: Dictionary, f: String, cid: String) -> bool:
 	if f != game.tech["f"]:
-		return x["era"] == GameData.era_id and has(game, f, x["id"])
+		return x["era"] == game.era_id and has(game, f, x["id"])
 	var T: Dictionary = game.tech
 	return int(T["own"].get(x["id"], 0)) != 0 and (cid == "" or not T["at"].has(x["id"]) or cid in T["at"][x["id"]])
 
@@ -137,13 +137,13 @@ static func _by_hand(game) -> bool:
 
 ## 지금 연구할 수 있는 것: 이 시대까지의 기술 가운데 없는 것. 이 시대의 것이 앞선다.
 static func open(game) -> Array:
-	return data()["techs"].filter(func(x): return x["era"] == GameData.era_id and not has(game, game.player, x["id"]) and not game.player in x.get("no", []))
+	return data()["techs"].filter(func(x): return x["era"] == game.era_id and not has(game, game.player, x["id"]) and not game.player in x.get("no", []))
 
 
 ## 이 기술을 가르쳐 줄 나라: 교역, 동맹, 혼인으로 이어졌고 우리와 싸우지 않는 나라. 없으면 ""
 static func teacher(game, id: String) -> String:
 	var me: String = game.player
-	for f in GameData.faction_ids():
+	for f in game.facs:
 		if f == me or not game.facs[f]["alive"] or not has(game, f, id):
 			continue
 		if game.phases.any(func(ph): return [ph["attacker"], ph["target"]] in [[f, me], [me, f]]):

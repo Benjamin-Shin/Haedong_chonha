@@ -53,7 +53,7 @@ static func route(game, f: String, from: String, to: String) -> Array:
 
 
 static func step(game, f: String) -> int:
-	return RAIL if Tech.k(game, f, "rail") > 0 else STEP
+	return RAIL if game.tech_k(f, "rail") > 0 else STEP
 
 
 static func seasons(steps: int, pace: int = STEP) -> int:
@@ -65,7 +65,7 @@ static func haul(game, src: Dictionary) -> Array:
 	var f: String = src["f"]
 	var dist := {src["id"]: 0}
 	var queue: Array = [src["id"]]
-	var far := HAUL if Tech.k(game, f, "rail") > 0 else 1
+	var far := HAUL if game.tech_k(f, "rail") > 0 else 1
 	while not queue.is_empty():
 		var id: String = queue.pop_front()
 		if dist[id] < far:
