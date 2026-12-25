@@ -24,6 +24,8 @@ var people: Dictionary = {}
 var rel: Dictionary = {}
 var ally: Dictionary = {}
 var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
+var intel: Dictionary = {}       # 첩보로 알아낸 남의 성 (spy.gd)
+var prowl: Dictionary = Prowl.fresh()   # 우리 성에 숨어든 첩자 (prowl.gd)
 var tech: Dictionary = Tech.fresh()     # 기술 (tech.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
 var affairs: Dictionary = Affairs.fresh()   # 찾아오는 일과 저울, 큰일, 벼슬에 머문 햇수 (affairs.gd)
@@ -110,6 +112,8 @@ func _reset() -> void:
 	dip = Pacts.fresh()
 	affairs = Affairs.fresh()
 	trade = Trade.fresh()
+	intel = {}
+	prowl = Prowl.fresh()
 	tech = Tech.fresh()
 
 
@@ -519,6 +523,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		fired["peace_broken|" + key(af, df)] = true
 		add_chron("%s, %s과(와) 오랜 평화를 깨다." % [fname(af), fname(df)], "fork")
 	var was_ally := allied(af, df)
+	if Prowl.eyes(self, af, tgt["id"]):
+		add_log("%s은(는) 첩자를 보내 %s의 사정을 미리 알고 있었다." % [fname(af), tgt["name"]], "bad")
 	Pacts.struck(self, af, df)
 	if lord_of(af) == df:
 		_end_vassal(af, "%s, %s에 반기를 들다." % [fname(af), fname(df)])
@@ -530,6 +536,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		add_log("%s이(가) %s과(와)의 동맹을 깨뜨렸다!" % [fname(af), fname(df)], "bad")
 		add_chron("%s, %s과(와)의 동맹을 깨다." % [fname(af), fname(df)], "fork")
 	Pacts.move(self, af, df, -20, "싸움")
+	if af == player:
+		Spy.reveal(self, tgt["id"], Spy.AFTER_BATTLE)   # 성 앞까지 가 보았다
 	var A = {"g": gid, "f": af, "tr": n, "train": src["train"], "tactic": tactic}
 	var own: int = tgt["tr"]
 	var aid: Array = aid_for(tgt, af)
@@ -1810,7 +1818,7 @@ func diplomacy(f: String, action: String, who: String = "") -> String:
 			Pacts.move(self, me, f, -40, "독립 선언")
 			msg = "%s에 조공을 끊고 독립을 선언했다. 관계 -40" % fname(f)
 		"surrender":
-			var ratio = total_troops(me) / maxf(1.0, total_troops(f))
+			var ratio = Spy.ratio(self, f)
 			var p = clampf((ratio - 3) * 12 + get_rel(me, f) / 3.0 + cha / 10.0 - cities_of(f).size() * 6 + Difficulty.v(self, "dip", "chance"), 0, 90)
 			if randf() * 100 < p:
 				for c in cities_of(f):
@@ -1859,7 +1867,7 @@ func vassal_chance(me: String, f: String) -> float:
 		return -1.0
 	var r: String = facs[me]["ruler"]
 	var cha: int = people[r]["s"][4] if r != "" else 50
-	var ratio: float = total_troops(me) / maxf(1.0, total_troops(f))
+	var ratio: float = Spy.ratio(self, f) if me == player else total_troops(me) / maxf(1.0, total_troops(f))
 	var near: bool = cities_of(me).any(func(c): return neighbors(c["id"]).any(func(o): return o["f"] == f))
 	return clampf((ratio - 1.5) * 18 + get_rel(me, f) / 2.0 + cha / 10.0 - cities_of(f).size() * 3 - (0 if near else 25)
 		+ (Difficulty.v(self, "dip", "chance") if me == player else 0.0), 0, 90)
@@ -1943,6 +1951,7 @@ func end_turn() -> void:
 	if hero != "" and people.has(hero) and Pacts.held(self, people[hero]):
 		hero_ap = 0
 	Pacts.season(self)
+	Prowl.season(self)
 	Trade.season(self)
 	Tech.season(self)
 	if season() == 0:
@@ -3556,7 +3565,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "feats": feats, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "tech": tech, "affairs": affairs}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel, "prowl": prowl, "tech": tech, "affairs": affairs}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3604,6 +3613,8 @@ func load_game() -> bool:
 	woes = data.get("woes", []); big_woe = data.get("big_woe", {})
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
 	trade = Trade.fresh().merged(data.get("trade", {}), true)
+	intel = data.get("intel", {})
+	prowl = Prowl.fresh().merged(data.get("prowl", {}), true)
 	tech = Tech.fresh().merged(data.get("tech", {}), true)   # 옛 저장이면 비어 있다. 아래에서 채운다
 	affairs = Affairs.load_state(data.get("affairs", {}))
 	guide = data.get("guide", {})
@@ -3692,11 +3703,16 @@ func _fix_ints() -> void:
 	for d in [diff_low, big_woe]:
 		for k in d:
 			d[k] = int(d[k])
+	prowl["t"] = int(prowl["t"])
+	for x in intel.values() + prowl["eyes"].values():
+		for k in ["until", "tried"]:
+			if x.has(k):
+				x[k] = int(x[k])
 	for F in facs.values():
 		F["gold"] = int(F["gold"]); F["food"] = int(F["food"])
 	for g in people.values():
 		g["s"] = g["s"].map(func(v): return int(v))
-		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t", "met_t", "gift_t", "probed_t", "grudge_t", "left_t", "pet_t", "pet_n", "war_t", "policy_y", "wed_y", "born_y"]:
+		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t", "met_t", "gift_t", "probed_t", "grudge_t", "left_t", "pet_t", "pet_n", "war_t", "policy_y", "wed_y", "born_y", "spy_t", "held_t"]:
 			if g.has(k):
 				g[k] = int(g[k])
 		for o in g.get("bond", {}):
