@@ -52,6 +52,25 @@ func _run() -> void:
 	main._on_affair(Game.affairs["cards"][1])
 	await _snap("result")
 	await _close(main)
+	# 맞수 가문이 가져온 일과 들어온 혼담
+	me.erase("spouse")
+	me["off"] = 2
+	me["gold"] = 900
+	Game.hero_ap = 2
+	var H = load("res://scripts/core/houses.gd")
+	var from: Dictionary = H.callers(Game)
+	Game.affairs["cards"] = []
+	for x in [["post_contest", "foe"], ["suitor", "suitor"]]:
+		var who: String = from[x[1]]
+		Game.affairs["cards"].append({"id": x[0], "who": who, "other": "", "city": me["c"], "house": H.of(Game, Game.people[who]), "mate": Game.hero})
+	main._refresh()
+	main._on_affair(Game.affairs["cards"][0])
+	await _snap("rival")
+	await _close(main)
+	affairs.answer(Game, Game.affairs["cards"][1], 0)
+	main._on_affair(Game.affairs["cards"][1])
+	await _snap("wed")
+	await _close(main)
 	# 벼슬 사다리: 갈림길, 오른 것을 알리는 장면, 관직표
 	load("res://scripts/core/posting.gd").seen(Game)
 	me["off"] = 2; me["merit"] = 40
