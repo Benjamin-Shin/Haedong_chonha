@@ -1093,6 +1093,9 @@ func _refresh_side() -> void:
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 6)
 	side_box.add_child(grid)
+	if not Spy.sees(Game, c["id"]):
+		_unknown_city(c, grid)
+		return
 	grid.add_child(_stat("troops", "병력", map_view._fmt(c["tr"]), -1, Color("f0b8a0")))
 	grid.add_child(_stat("pop", "인구", map_view._fmt(c["pop"]), -1, Color("e9dcc0")))
 	grid.add_child(_stat("agri", "농업", str(c["agri"]), c["agri"] / float(Game.dev_cap(c["id"], "agri")), Color("9cc27a")))
@@ -1107,6 +1110,11 @@ func _refresh_side() -> void:
 	var CF: Dictionary = Game.facs[c["f"]]
 	side_box.add_child(_hint("이 %s의 살림: 봄 세금 금 %d · 장터 세금 금 %d/계절 · 가을 추수 군량 %d · 병사가 먹는 군량 %d/계절\n%s 나라 창고: 금 %d · 군량 %d" % ["군락" if GameData.is_village(c["id"]) else "성",
 		inc["tax"], inc["market"], inc["harvest"], inc["eat"], Game.fname(c["f"]), CF["gold"], CF["food"]]))
+	if not Spy.open(Game, c["id"]):
+		var more: int = Spy.left(Game, c["id"])
+		side_box.add_child(_hint("알아낸 사정입니다. %d계절이 지나면 다시 가려집니다." % more))
+		if more <= 1:
+			_add_spy(c)
 	var woe: Dictionary = Woes.at_city(Game, c["id"])
 	if not woe.is_empty():
 		side_box.add_child(_hint(_woe_text(woe)))
@@ -1177,6 +1185,53 @@ func _refresh_side() -> void:
 	if Talent.eligible(Game):
 		var tw: int = Talent.wait(Game)
 		_cmd("인재 요청\n" + ("왕에게" if tw == 0 else "%d계절 뒤" % tw), tw == 0 and not busy, _on_ask_talent, "ask_talent", "왕에게 이 성에서 일할 사람을 보내 달라고 청한다. 이 성의 명령은 쓰지 않는다")
+
+
+## 사정을 모르는 남의 성: 이름과 자리, 소문난 재해만 보이고 나머지는 물음표다 (spy.gd)
+func _unknown_city(c: Dictionary, grid: GridContainer) -> void:
+	for s in [["troops", "병력"], ["pop", "인구"], ["agri", "농업"], ["comm", "상업"], ["def", "울타리" if GameData.is_village(c["id"]) else "성벽"], ["loy", "민심"], ["train", "훈련"], ["people", "장수"]]:
+		grid.add_child(_stat(s[0], s[1], "?", -1, MUTE))
+	side_box.add_child(_hint("이 성의 사정을 모릅니다. 사람을 보내 알아내면 %d계절 동안 보입니다." % Spy.LAST))
+	_add_spy(c)
+	side_box.add_child(_hint("성의 경계: %s. 지력이 높은 사람이 있는 성일수록 경계가 삼엄해 첩보가 어렵습니다." % I18n.t(Spy.GUARD[Spy.guard(Game, c["id"])]["name"])))
+	var woe: Dictionary = Woes.at_city(Game, c["id"])
+	if not woe.is_empty() and woe["st"] != "omen":
+		side_box.add_child(_hint(_woe_text(woe)))
+	side_box.add_child(_hint("인접: " + ", ".join(GameData.adj[c["id"]].map(func(id): return Game.cities[id]["name"]))))
+	var site: String = GameData.site_text(c["id"])
+	if site != "":
+		side_box.add_child(_hint(site))
+
+
+## 첩보 단추. 지금 보낼 수 없으면 까닭을 아래에 적는다
+func _add_spy(c: Dictionary) -> void:
+	var b = Button.new()
+	b.text = "첩보 · 금 %d" % Spy.COST
+	Art.set_icon(b, "seek")
+	var why := Spy.block(Game, c["id"])
+	b.tooltip_text = "사람을 몰래 보내 이 성의 병력과 살림, 사람을 알아낸다. 성의 명령은 쓰지 않는다"
+	b.disabled = busy or why != ""
+	b.pressed.connect(func(): _on_spy(c["id"]))
+	side_box.add_child(b)
+	if why != "":
+		side_box.add_child(_hint(why))
+
+
+## 첩보: 보낼 사람을 고르고 결과를 알린다
+func _on_spy(cid: String) -> void:
+	var c: Dictionary = Game.cities[cid]
+	var who: Array = Spy.agents(Game)
+	var i := await _pick_list("%s 첩보" % c["name"], "누구를 보낼까요? 지력이 높을수록 잘 해냅니다. 실패하면 붙잡혀 %d계절 동안 돌아오지 못하고 관계가 %d 떨어질 수 있습니다.\n성의 경계: %s · 우리 땅에서 %d칸" % [
+		Spy.HELD, -Spy.ANGER, I18n.t(Spy.GUARD[Spy.guard(Game, cid)]["name"]), Spy.steps(Game, cid)],
+		who.map(func(g): return "%s · 지력 %d · 가망 %d%%" % [g["name"], g["s"][2], Spy.chance(Game, g, cid)]))
+	if i < 0:
+		return
+	var res := Spy.send(Game, cid, who[i]["id"])
+	if res.is_empty():
+		return
+	Sfx.play("page")
+	await _message("알아냈다" if res["ok"] else "알아내지 못했다", res["text"])
+	_refresh()
 
 
 ## 성 화면에 적는 재해 한 줄
@@ -1594,7 +1649,7 @@ func _hero_panel() -> void:
 	if Petition.eligible(Game):
 		_petition_buttons(g)
 	if Pacts.held(Game, g):
-		side_box.add_child(_hint("사신으로 갔다가 붙잡혀 있습니다. %d계절 뒤에 돌아옵니다." % (int(g["held_t"]) - Game.t)))
+		side_box.add_child(_hint("다른 나라에 붙잡혀 있습니다. %d계절 뒤에 돌아옵니다." % (int(g["held_t"]) - Game.t)))
 	if Pacts.can_go(Game):
 		var mb = Button.new()
 		var mw: int = Pacts.go_wait(Game)
@@ -1850,10 +1905,12 @@ func _on_campaign() -> void:
 			by_tgt[r["tgt"]] = []
 		by_tgt[r["tgt"]].append(r)
 	var ids: Array = by_tgt.keys()
-	var i = await _pick_list(title, "어느 성을 치자고 하시겠습니까? 승산이 높을수록, 왕과 가깝고 공적과 관직이 높을수록 잘 받아들여집니다. 이기면 건의한 공을 얻고, 지면 책임을 집니다.",
+	var i = await _pick_list(title, "어느 성을 치자고 하시겠습니까? 승산이 높을수록, 왕과 가깝고 공적과 관직이 높을수록 잘 받아들여집니다. 사정을 모르는 성은 먼저 첩보로 알아보십시오. 이기면 건의한 공을 얻고, 지면 책임을 집니다.",
 		ids.map(func(id):
 			var c: Dictionary = Game.cities[id]
 			var best: Dictionary = by_tgt[id][0]
+			if not best["known"]:
+				return "%s · %s%s · 병력과 승산을 모름\n받아들일 가망 %d%%" % [c["name"], Game.fname(c["f"]), Game.bond_label(c["f"]), best["sum"]]
 			return "%s · %s%s · 병력 %d · 성벽 %d\n승산 %d%% · 받아들일 가망 %d%%" % [c["name"], Game.fname(c["f"]), " (동맹)" if Game.allied(Game.player, c["f"]) else Game.bond_label(c["f"]),
 				c["tr"], c["def"], roundi(best["odds"] * 100), best["sum"]]))
 	if i < 0:
@@ -1863,6 +1920,8 @@ func _on_campaign() -> void:
 	var tname: String = Game.cities[p["tgt"]]["name"]
 	if ways.size() > 1:
 		var j = await _pick_list("%s 출전 · 어디에서 떠날까" % tname, "군사가 떠날 우리 성을 고르십시오. 가까운 우리 성들도 지킬 군사를 남기고 군사를 보탭니다.", ways.map(func(r):
+			if not r["known"]:
+				return "%s에서 · 군사 %d명 · 장수 %s\n받아들일 가망 %d%%" % [Game.cities[r["src"]]["name"], r["n"], Game.people[r["gen"]]["name"] if r["gen"] != "" else "없음", r["sum"]]
 			return "%s에서 · 군사 %d명 · 장수 %s\n승산 %d%% · 받아들일 가망 %d%%" % [Game.cities[r["src"]]["name"], r["n"], Game.people[r["gen"]]["name"] if r["gen"] != "" else "없음",
 				roundi(r["odds"] * 100), r["sum"]]))
 		if j < 0:
@@ -2310,14 +2369,20 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	var gs = Game.gens_in(src_id, Game.player)
 	var box = VBoxContainer.new()
 	var dg = Game.best_gen(tgt_id, tgt["f"])
-	box.add_child(_text("수비: %s · 병력 %d · 성벽 %d · 훈련 %d%s" % [Game.fname(tgt["f"]), tgt["tr"], tgt["def"], tgt["train"], (" · 장수 " + Game.people[dg]["name"]) if dg != "" else ""]))
+	var known: bool = Spy.sees(Game, tgt_id)
+	if not known:
+		box.add_child(_text("수비: %s · 병력과 장수를 모릅니다. 먼저 그 성을 눌러 [b]첩보[/b]를 보내면 승산을 알 수 있습니다." % Game.fname(tgt["f"])))
+	else:
+		box.add_child(_text("수비: %s · 병력 %d · 성벽 %d · 훈련 %d%s" % [Game.fname(tgt["f"]), tgt["tr"], tgt["def"], tgt["train"], (" · 장수 " + Game.people[dg]["name"]) if dg != "" else ""]))
 	var aid: Array = Game.aid_for(tgt, Game.player)
-	if not aid.is_empty():
+	if known and not aid.is_empty():
 		box.add_child(_text("원군: " + ", ".join(aid.map(func(a): return "%s %d명" % [Game.fname(a["f"]), a["n"]]))))
 	var ter: Dictionary = Game.battlefield(src_id, tgt_id)
 	box.add_child(_text("지형: " + Battle.terrain_text(ter)))
 	var sea_s: Dictionary = Game.sea_sides({"g": gs[0]["id"] if not gs.is_empty() else "", "f": src["f"], "tr": src["tr"], "train": src["train"]}, {"f": tgt["f"], "terrain": ter}, src, tgt) if ter["sea"] else {}
-	if not sea_s.is_empty():
+	if not known and ter["sea"]:
+		box.add_child(_text("바다: 적의 수군이 나와 바닷길을 막을 수도 있다"))
+	elif not sea_s.is_empty():
 		box.add_child(_text("바다: 적의 수군 %d명이 나와 바닷길을 막을 수 있다" % sea_s["D"]["tr"]))
 	var arms := Troops.edge_text(Game, src["f"], tgt["f"])
 	if arms != "":
@@ -2341,7 +2406,10 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 	var upd = func(_v = 0):
 		var tac: String = tac_of.call()
 		var t: Dictionary = Battle.TACTICS[tac]
-		tdesc.text = t["desc"] + ("" if tac == "front" else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
+		tdesc.text = t["desc"] + ("" if tac == "front" or not known else " (성공 %d%%)" % roundi(Battle.tactic_chance(Game, gid_of.call(), dg, tac) * 100))
+		if not known:
+			odds_l.text = "승산을 알 수 없음"
+			return
 		var p = Battle.odds(Game, {"g": gid_of.call(), "f": src["f"], "tr": int(sl[1].value), "train": src["train"], "tactic": tac},
 			{"g": dg, "f": tgt["f"], "tr": tgt["tr"] + Game.aid_total(aid), "train": tgt["train"], "def": tgt["def"], "terrain": ter}, 60)
 		odds_l.text = "자동으로 처리할 때의 승산 %d%%" % roundi(p * 100)
@@ -3081,7 +3149,7 @@ func _on_diplomacy() -> void:
 		var f: String = others[fo.selected]
 		var was: String = acts[ao.selected]["id"] if not acts.is_empty() and ao.selected >= 0 else ""
 		var pacts: Array = Pacts.list(Game, Game.player, f)
-		about.text = Josa.fix("%d성 · 병력 %s · 신의 %d\n맺은 약속: %s\n관계의 까닭: %s" % [Game.cities_of(f).size(), map_view._fmt(Game.total_troops(f)), Pacts.trust(Game, f),
+		about.text = Josa.fix("%d성 · 병력 %s · 신의 %d\n맺은 약속: %s\n관계의 까닭: %s" % [Game.cities_of(f).size(), Spy.army_text(Game, f), Pacts.trust(Game, f),
 			", ".join(pacts) if not pacts.is_empty() else "없음",
 			Pacts.rows_text(Pacts.reasons(Game, Game.player, f).slice(0, 5)) if Game.get_rel(Game.player, f) != 0 else "아직 데면데면하다"])
 		acts.assign(Pacts.acts(Game, f, envoy.call()))
@@ -3136,6 +3204,9 @@ func _on_caravan() -> void:
 	box.add_child(_text("%s에서 떠나 한 계절에 다녀옵니다. 가진 재산은 금 %d입니다." % [Game.cities[g["c"]]["name"], g["gold"]]))
 	var too = OptionButton.new()
 	for id in to:
+		if not Spy.sees(Game, id):
+			too.add_item("%s (%s) · %s" % [Game.cities[id]["name"], Game.fname(Game.cities[id]["f"]), "바닷길" if Trade.by_sea(g["c"], id) else "뭍길"])
+			continue
 		too.add_item("%s (%s) · 상업 %d · %s" % [Game.cities[id]["name"], Game.fname(Game.cities[id]["f"]), Game.cities[id]["comm"], "바닷길" if Trade.by_sea(g["c"], id) else "뭍길"])
 	var ko = OptionButton.new()
 	var so = OptionButton.new()
@@ -3185,7 +3256,7 @@ func _show_envoy() -> void:
 	Sfx.play("envoy")
 	var q: Dictionary = Pacts.question(Game, ask)
 	var open: Array = q["opts"].filter(func(o): return o["ok"])
-	var head := "%s\n지금 관계 %d · 병력 %s (우리 %s)" % [q["text"], Game.get_rel(Game.player, ask["f"]), map_view._fmt(Game.total_troops(ask["f"])), map_view._fmt(Game.total_troops(Game.player))]
+	var head := "%s\n지금 관계 %d · 병력 %s (우리 %s)" % [q["text"], Game.get_rel(Game.player, ask["f"]), Spy.army_text(Game, ask["f"]), map_view._fmt(Game.total_troops(Game.player))]
 	var i := -1
 	while i < 0:
 		i = await _choose("%s에서 온 사신 · %s" % [Game.fname(ask["f"]), Game.date_str()], head, open.map(func(o): return o["text"]))

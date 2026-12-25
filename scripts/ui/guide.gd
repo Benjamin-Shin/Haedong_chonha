@@ -226,7 +226,12 @@ func open_help(topic: String = "") -> void:
 	h.add_theme_constant_override("separation", 16)
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 5)
-	h.add_child(list)
+	# 항목이 늘어도 창이 화면을 넘지 않게 목록만 굴린다
+	var roll := ScrollContainer.new()
+	roll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	roll.custom_minimum_size = Vector2(0, 560)
+	roll.add_child(list)
+	h.add_child(roll)
 	var text: RichTextLabel = host._text("")
 	text.fit_content = false
 	text.custom_minimum_size = Vector2(620, 500)

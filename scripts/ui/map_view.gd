@@ -377,10 +377,15 @@ func _draw() -> void:
 		var pos: Vector2 = GameData.city_pos[id]
 		var s = _city_size(id, k)
 		var ty = pos.y + s * 1.05 + fs * (1.95 if below[id] else 0.75)
-		var tr_r = _plate_rect(Vector2(pos.x, ty), _fmt(c["tr"]), fs * 0.78, font)
+		# 사정을 모르는 남의 성은 병력을 적지 않고, 고른 성에만 물음표를 단다
+		var known: bool = Spy.sees(Game, id)
+		if not known and not force:
+			continue
+		var tr_t: String = _fmt(c["tr"]) if known else "?"
+		var tr_r = _plate_rect(Vector2(pos.x, ty), tr_t, fs * 0.78, font)
 		if force or not placed.any(func(r): return r.intersects(tr_r)):
 			placed.append(tr_r)
-			_plate(tr_r, _fmt(c["tr"]), fs * 0.78, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+			_plate(tr_r, tr_t, fs * 0.78, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
 	# 재해: 성 옆에 갈래를 적는다. 조짐은 누렇게, 닥친 것은 붉게, 뒤끝은 잿빛
 	for id in order:
 		if not below.has(id):

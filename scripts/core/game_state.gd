@@ -24,6 +24,7 @@ var people: Dictionary = {}
 var rel: Dictionary = {}
 var ally: Dictionary = {}
 var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
+var intel: Dictionary = {}       # 첩보로 알아낸 남의 성 (spy.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
@@ -104,6 +105,7 @@ func _reset() -> void:
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 	dip = Pacts.fresh()
 	trade = Trade.fresh()
+	intel = {}
 
 
 ## 판을 접는다. 시작 화면에서는 시대를 바꿔 고를 때마다 GameData가 달라지므로, 끝난 판이 남아 있으면 지도가 없는 성과 세력을 찾다 멈춘다.
@@ -513,6 +515,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 		add_log("%s이(가) %s과(와)의 동맹을 깨뜨렸다!" % [fname(af), fname(df)], "bad")
 		add_chron("%s, %s과(와)의 동맹을 깨다." % [fname(af), fname(df)], "fork")
 	Pacts.move(self, af, df, -20, "싸움")
+	if af == player:
+		Spy.reveal(self, tgt["id"], Spy.AFTER_BATTLE)   # 성 앞까지 가 보았다
 	var A = {"g": gid, "f": af, "tr": n, "train": src["train"], "tactic": tactic}
 	var own: int = tgt["tr"]
 	var aid: Array = aid_for(tgt, af)
@@ -1776,7 +1780,7 @@ func diplomacy(f: String, action: String, who: String = "") -> String:
 			Pacts.move(self, me, f, -40, "독립 선언")
 			msg = "%s에 조공을 끊고 독립을 선언했다. 관계 -40" % fname(f)
 		"surrender":
-			var ratio = total_troops(me) / maxf(1.0, total_troops(f))
+			var ratio = Spy.ratio(self, f)
 			var p = clampf((ratio - 3) * 12 + get_rel(me, f) / 3.0 + cha / 10.0 - cities_of(f).size() * 6 + Difficulty.v(self, "dip", "chance"), 0, 90)
 			if randf() * 100 < p:
 				for c in cities_of(f):
@@ -1825,7 +1829,7 @@ func vassal_chance(me: String, f: String) -> float:
 		return -1.0
 	var r: String = facs[me]["ruler"]
 	var cha: int = people[r]["s"][4] if r != "" else 50
-	var ratio: float = total_troops(me) / maxf(1.0, total_troops(f))
+	var ratio: float = Spy.ratio(self, f) if me == player else total_troops(me) / maxf(1.0, total_troops(f))
 	var near: bool = cities_of(me).any(func(c): return neighbors(c["id"]).any(func(o): return o["f"] == f))
 	return clampf((ratio - 1.5) * 18 + get_rel(me, f) / 2.0 + cha / 10.0 - cities_of(f).size() * 3 - (0 if near else 25)
 		+ (Difficulty.v(self, "dip", "chance") if me == player else 0.0), 0, 90)
@@ -3508,7 +3512,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "intel": intel}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3556,6 +3560,7 @@ func load_game() -> bool:
 	woes = data.get("woes", []); big_woe = data.get("big_woe", {})
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
 	trade = Trade.fresh().merged(data.get("trade", {}), true)
+	intel = data.get("intel", {})
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):
@@ -3624,11 +3629,15 @@ func _fix_ints() -> void:
 	for d in [diff_low, big_woe]:
 		for k in d:
 			d[k] = int(d[k])
+	for x in intel.values():
+		for k in ["until", "tried"]:
+			if x.has(k):
+				x[k] = int(x[k])
 	for F in facs.values():
 		F["gold"] = int(F["gold"]); F["food"] = int(F["food"])
 	for g in people.values():
 		g["s"] = g["s"].map(func(v): return int(v))
-		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t", "met_t", "gift_t", "probed_t", "grudge_t", "left_t", "pet_t", "pet_n", "war_t", "policy_y", "wed_y", "born_y"]:
+		for k in ["a", "d", "loy", "off", "gold", "fame", "merit", "infl", "hon", "child_t", "met_t", "gift_t", "probed_t", "grudge_t", "left_t", "pet_t", "pet_n", "war_t", "policy_y", "wed_y", "born_y", "spy_t", "held_t"]:
 			if g.has(k):
 				g[k] = int(g[k])
 		for o in g.get("bond", {}):
