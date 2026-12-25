@@ -134,7 +134,7 @@ static func weigh(game, src: Dictionary, tgt: Dictionary, n: int, odds: float) -
 	sum += (odds - 0.6) * 60
 	var tie := 0.0
 	var why := "any" if far >= 6 else "far"
-	if game.bonded(f, tgt["f"]):
+	if game.no_strike(f, tgt["f"]):
 		tie = -40; why = "ally"
 	elif game.at_peace(f, tgt["f"]) or game.get_rel(f, tgt["f"]) >= 35:
 		tie = -25; why = "peace"
