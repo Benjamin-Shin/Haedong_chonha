@@ -29,6 +29,7 @@
 | `other` | 글에 나오는 또 한 사람(`{other}`). 고르는 법은 `from`과 같다 |
 | `city` | `{city}`: `here`(머무는 성, 기본) `cap`(도읍) `far`(도읍 밖) |
 | `years` `off` `trk` `scale` | 오는 해, 벼슬 단계, 갈래(`civ` `mil`), 저울의 범위 |
+| `mood` `topic` | 왕의 성격이 이 가운데 하나일 때만 온다(`docs/kings.md`). `topic`은 `palace` `feast` `hunt`로, 기록에 남은 씀씀이가 정해진 왕이면 그것만 온다 |
 | `mate` | 혼담. `{mate}`는 혼인하지 않은 우리 사람이고, 없으면 오지 않는다 |
 | `near` | 승진까지 머물 햇수가 두 해 안으로 남았을 때만 온다 |
 | `rung` `on` | 오는 칸의 범위(0 정9품 ~ 10 정1품), 그 갈림길을 걷는 사람에게만 |
@@ -37,7 +38,7 @@
 | `opts` | 답. `t` 글, `fx` 효과, `r` 결과 글. `r` 대신 `try` {`s` 능력치, `base`, `ok`, `no`}. `later` {`p`, `in`, `id`}는 뒤끝이고 `hint`로 미리 귀띔한다 |
 | `after` | 뒤끝의 글과 효과 |
 
-효과(`fx`): `merit` `fame` `gold` `infl` `king` `who` `other` `patron`(친밀도) `pop`(그 성의 민심) `store`(나라 창고) `off`(벼슬의 큰 단계) `rung`(벼슬 한 칸) `big` `scale`(저울) `house`(가져온 집안과의 사이) `wed`(`{mate}`를 그 집안과 혼인시킨다) `rise`(가져온 사람의 공적. 우리에게는 잃는 것으로 적는다). 얻고 잃는 것의 글은 이 값에서 저절로 만들어진다.
+효과(`fx`): `merit` `fame` `gold` `infl` `king` `who` `other` `patron`(친밀도) `pop`(그 성의 민심) `store`(나라 창고의 금) `army`(나라의 군량) `off`(벼슬의 큰 단계) `rung`(벼슬 한 칸) `big` `scale`(저울) `house`(가져온 집안과의 사이) `wed`(`{mate}`를 그 집안과 혼인시킨다) `rise`(가져온 사람의 공적. 우리에게는 잃는 것으로 적는다). 얻고 잃는 것의 글은 이 값에서 저절로 만들어진다.
 
 새 시대에 넣으려면 그 시대의 `affairs.json`에 `scale` {`name`, `left`, `right`}과 일을 적는다. 한 해에 네 번 오므로 같은 처지에서 올 수 있는 일이 스물다섯 가지는 되어야 빈 계절이 늘지 않는다.
 

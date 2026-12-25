@@ -275,6 +275,8 @@ static func _ready(game) -> Array:
 		var lean: Array = d.get("scale", [-100, 100])
 		if y < years[0] or y > years[1] or g["off"] < off[0] or g["off"] > off[1] or a["scale"] < lean[0] or a["scale"] > lean[1]:
 			continue
+		if d.has("mood") and not Royal.fits(game, g["f"], d["mood"], d.get("topic", "")):
+			continue
 		if d.has("trk") and d["trk"] != Offices.track(g) or a["seen"].has(d["id"]) and game.t - a["seen"][d["id"]] < COOLDOWN:
 			continue
 		if a["cards"].any(func(c): return c["id"] == d["id"]):
@@ -396,6 +398,7 @@ static func _part(game, card: Dictionary, k: String, v: int) -> String:
 		"patron": return "%s과(와) 친밀도 %+d" % [_name(game, Party.leader_of(game, game.hero)), v]
 		"pop": return "%s 민심 %+d" % [game.cities[card["city"]]["name"], v]
 		"store": return "나라 창고 금 %+d" % v
+		"army": return "나라 군량 %+d" % v
 		"off": return "벼슬 %+d단계" % v
 		"rung": return "벼슬 %+d칸" % v
 		"big": return "큰일 %+d" % v
@@ -441,12 +444,14 @@ static func option_text(game, card: Dictionary, o: Dictionary) -> String:
 		t += "\n목숨을 건 답이다. 혐의가 %d 이상이면 처형될 수 있다" % Peril.DEATH_HEAT
 	return t
 
-## 재산이나 나라 창고가 모자라거나, 혼인할 사람이 그사이 짝을 찾았으면 고를 수 없다
+## 재산이나 나라 창고, 군량이 모자라거나, 혼인할 사람이 그사이 짝을 찾았으면 고를 수 없다
 static func can(game, o: Dictionary, card := {}) -> bool:
 	var g: Dictionary = game.people[game.hero]
 	if o["fx"].has("wed") and not Houses.singles(game).any(func(x): return x["id"] == card.get("mate", "")):
 		return false
-	return g["gold"] + mini(0, o["fx"].get("gold", 0)) >= 0 and game.facs[g["f"]]["gold"] + mini(0, o["fx"].get("store", 0)) >= 0
+	var F: Dictionary = game.facs[g["f"]]
+	return g["gold"] + mini(0, o["fx"].get("gold", 0)) >= 0 and F["gold"] + mini(0, o["fx"].get("store", 0)) >= 0 \
+		and F["food"] + mini(0, o["fx"].get("army", 0)) >= 0
 
 ## 저울이 어디에 있는가
 static func scale_text(game) -> String:
@@ -530,6 +535,7 @@ static func _apply(game, card: Dictionary, fx: Dictionary) -> String:
 				var c: Dictionary = game.cities[card["city"]]
 				c["loy"] = clampi(c["loy"] + v, 0, 100)
 			"store": game.facs[g["f"]]["gold"] = maxi(0, game.facs[g["f"]]["gold"] + v)
+			"army": game.facs[g["f"]]["food"] = maxi(0, game.facs[g["f"]]["food"] + v)
 			"scale": game.affairs["scale"] = clampi(int(game.affairs["scale"]) + v, -100, 100)
 			"big": game.affairs["big"] = int(game.affairs["big"]) + v
 			"house": Houses.add(game, game.lead, card["house"], v, title(card))
