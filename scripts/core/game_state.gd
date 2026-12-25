@@ -127,10 +127,11 @@ func _populate() -> void:
 			ally[key(r["a"], r["b"])] = true
 	for v in GameData.start_vassals:
 		lords[v["vassal"]] = {"to": v["to"], "since": start_year}
-	if GameData.variant != "":
-		# 시작 판도가 성 주인을 바꾸면, 남의 성에 있게 된 인물은 자기 나라 도읍으로 간다
+	if GameData.variant != "" or GameData.mod_start != "" or not GameData.mod_people.is_empty():
+		# 시작 판도가 성 주인을 바꾸면, 남의 성에 있게 된 인물은 자기 나라 도읍으로 간다. 꾸러미가 더한 인물도 그렇다
+		var all: bool = GameData.variant != "" or GameData.mod_start != ""
 		for g in people.values():
-			if g["st"] == "act" and cities[g["c"]]["f"] != g["f"]:
+			if (all or GameData.mod_people.has(g["id"]) and facs[g["f"]]["alive"]) and g["st"] == "act" and cities[g["c"]]["f"] != g["f"]:
 				g["c"] = capital(g["f"])
 
 
@@ -146,7 +147,7 @@ func _person(p: Dictionary) -> Dictionary:
 		"a": int(p["appear"]), "d": int(p["death"]), "royal": p["royal"], "unnamed": p["unnamed"],
 		"gender": p["gender"], "clan": p["clan"], "father": p["father"], "of": p["faction"],
 		"bd": p["historical_violent_death"], "bio": p["bio"], "loy": 100 if p["royal"] else 85,
-		"st": "act" if int(p["appear"]) <= start_year else "wait"}
+		"st": "act" if int(p["appear"]) <= start_year else "wait"}.merged({"mod": GameData.mod_people[p["id"]]} if GameData.mod_people.has(p["id"]) else {})
 
 
 func _begin() -> void:
@@ -331,6 +332,8 @@ func add_chron(text: String, kind: String = "") -> void:
 	var bg: String = GameData.background_of(now_event)
 	if bg != "":
 		e["bg"] = bg   # 연표에서 역사 배경 창을 연다
+	if GameData.mod_events.has(now_event):
+		e["mod"] = GameData.mod_events[now_event]
 	if Epilogue.ours(self, text):
 		e["me"] = true
 	chron.append(e)
@@ -2134,8 +2137,8 @@ func apply_effects(effects: Array) -> void:
 		match e["type"]:
 			"move_people":
 				for id in e["people"]:
-					var g: Dictionary = people[id]
-					if g["st"] == "act":
+					var g: Dictionary = people.get(id, {})     # 인물 규모가 작으면 없는 사람도 있다
+					if g.get("st", "") == "act" and facs[e["to"]]["alive"]:
 						g["f"] = e["to"]
 						g["c"] = capital(e["to"])
 			"break_alliance":
@@ -2307,6 +2310,7 @@ func _run_forced_events() -> void:
 				if ev.has("script"):
 					story(ev["script"])
 			"story":
+				_mod_happens(ev)
 				story(ev["script"])
 			"calamity":
 				calamity(ev)
@@ -2322,6 +2326,7 @@ func _run_forced_events() -> void:
 				# 성을 넘기는 효과뿐인데 넘길 성이 없으면 일어나지 않은 일이다
 				if ev["effects"].all(func(x): return _hands_over_nothing(x)):
 					continue
+				_mod_happens(ev)
 				apply_effects(ev["effects"])
 				add_chron(ev["chron"], "fiction" if ev.get("fiction", false) else "turn")
 				add_log(ev["chron"], "info")
@@ -2330,6 +2335,13 @@ func _run_forced_events() -> void:
 			"annex":
 				_annex(ev)
 	now_event = ""
+
+## 꾸러미의 사건이 일어났다: replaces에 적은 본디 사건은 이제 일어나지 않는다. fired에는 "mod"로 적어 시험 판이 일어난 것과 지나간 것을 가른다.
+func _mod_happens(ev: Dictionary) -> void:
+	if GameData.mod_events.has(ev["id"]):
+		fired[ev["id"]] = "mod"
+		for id in ev.get("replaces", []):
+			fired[id] = true
 
 ## 재난과 수탈: 기근·역병·가렴주구가 한 나라의 성들을 깎는다.
 ## loyalty(민심 더하기), troops·pop·agri(곱하기), food·gold(나라 창고 곱하기). cities를 주면 그 성만, 아니면 모든 성.
@@ -2605,10 +2617,10 @@ func advance_era() -> bool:
 		"defs": GameData.factions.duplicate(true), "unified": unified}
 	var old_player: String = player
 	var custom: Array = _kept_clans()
-	# 가상 역사의 선택(gg_로 시작하는 사실)은 시대를 넘어 남는다. 뒤 시대의 사건과 현대의 유산(goguryeo.json legacy)이 본다
+	# 가상 역사의 선택(gg_로 시작하는 사실)과 꾸러미가 만든 사실은 시대를 넘어 남는다. 뒤 시대의 사건과 현대의 유산(goguryeo.json legacy)이 본다
 	var kept := {}
 	for n in facts:
-		if str(n).begins_with("gg_"):
+		if str(n).begins_with("gg_") or GameData.mods.any(func(m): return str(n).begins_with(m["id"] + "_")):
 			kept[n] = facts[n]
 	var keep = [mode, lead, hero, steward_keep]
 	GameData.load_era(GameData.era["next_era"])
@@ -2979,7 +2991,7 @@ func story(id: String, ctx: Dictionary = {}) -> void:
 				art.append("intro_" + GameData.era_id)   # 시대마다 다른 첫 장면
 			art.append(id)
 			# 역사 배경: 멸망(fall)은 나라마다 글이 다르다 (fall_baekje 등)
-			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines, "fiction": v.get("fiction", false),
+			stories.append({"id": id, "art": art, "title": fill_text(v.get("title", ""), ctx), "date": date_str(), "lines": lines, "fiction": v.get("fiction", false), "mod": v.get("mod", ""), "by": v.get("by", ""), "sources": v.get("sources", []) if v.has("mod") else [],
 				"bg": GameData.background_of("fall_" + str(ctx.get("f", "")) if id == "fall" else id),
 				"outcome": "none" if id.ends_with("_none") else str(ctx.get("outcome", ""))})
 		return
@@ -3071,7 +3083,8 @@ func fill_text(text: String, ctx: Dictionary) -> String:
 
 func portrait(gid: String) -> String:
 	var g: Dictionary = people[gid]
-	return GameData.portrait_path(gid, g.get("gender", "m"))
+	var own := Mods.pic("portraits/" + gid)     # 켠 꾸러미의 초상화가 먼저다
+	return own if own != "" else GameData.portrait_path(gid, g.get("gender", "m"))
 
 func _random_event() -> void:
 	var c: Dictionary = cities.values().pick_random()
@@ -3218,7 +3231,7 @@ func save_game() -> bool:
 	var data = {"v": 2, "era": era_id, "era_name": GameData.era["name"], "era_end": era_end, "start_year": start_year, "heir_n": heir_n, "mode": mode, "lead": lead, "hero": hero, "over_reason": over_reason,
 		"start_t": start_t, "hero_ap": hero_ap, "meet_ap": meet_ap, "dip_used": dip_used, "best_prestige": best_prestige, "recall": recall, "recall_t": recall_t, "plot": plot, "plot_t": plot_t, "scheme_t": scheme_t, "steward_keep": steward_keep, "custom_clans": _kept_clans(),
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
-		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
+		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -3234,6 +3247,7 @@ func load_game() -> bool:
 		return false
 	GameData.roster = int(data.get("roster", 1))
 	GameData.variant = data.get("variant", "")
+	GameData.mods = data.get("mods", [])
 	GameData.load_era(data.get("era", GameData.DEFAULT_ERA))
 	GameData.era["name"] = data.get("era_name", GameData.era["name"])
 	for def in data.get("extra_factions", []):

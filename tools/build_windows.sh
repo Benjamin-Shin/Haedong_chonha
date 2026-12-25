@@ -11,6 +11,9 @@ mkdir -p "$OUT/music"
 "$GODOT" --headless --path . --export-release Windows "$OUT/haedong.exe"
 test -s "$OUT/haedong.exe" && test -s "$OUT/haedong.pck"
 cp docs/windows_readme.txt "$OUT/읽어보세요.txt"
+cp -r mods "$OUT/mods"
+rm -f "$OUT/mods/.gdignore"
+cp docs/mods.md "$OUT/mods/만드는 법.md"
 cp assets/fonts/OFL-*.txt "$OUT/"
 (cd export/windows && rm -f haedong_windows.zip && python3 -m zipfile -c haedong_windows.zip haedong)
 ls -l export/windows/haedong_windows.zip

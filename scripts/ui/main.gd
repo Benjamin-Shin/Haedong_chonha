@@ -323,6 +323,8 @@ func _chip(icon_name: String, label: String, value: String, col: Color = UITheme
 func _show_title(force_bg: String = "") -> void:
 	Bgm.scene("title")
 	Game.close()
+	if not GameData.mods.is_empty():
+		_drop_options()
 	I18n.corp = null
 	hud.visible = false
 	title_screen.visible = true
@@ -536,12 +538,24 @@ func _show_title(force_bg: String = "") -> void:
 	var sb2 = Button.new()
 	sb2.text = "옵션"
 	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	sb2.offset_left = -310
+	sb2.offset_left = -270
 	sb2.offset_right = -160
 	sb2.offset_top = -62
 	sb2.offset_bottom = -20
 	sb2.pressed.connect(func(): _show_options([]))
 	title_screen.add_child(sb2)
+	var mb2 = Button.new()
+	mb2.text = "창작마당"
+	mb2.tooltip_text = "플레이어가 만든 인물, 사건, 그림, 곡을 켜고 끕니다."
+	mb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	mb2.offset_left = -430
+	mb2.offset_right = -280
+	mb2.offset_top = -62
+	mb2.offset_bottom = -20
+	mb2.pressed.connect(func():
+		await ModWindow.open(self)
+		_show_title(force_bg if force_bg != "" else bg_path))
+	title_screen.add_child(mb2)
 	var qb = Button.new()
 	qb.text = "게임 종료"
 	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -623,11 +637,21 @@ func _faction_card(f: Dictionary, min_size: Vector2) -> Button:
 	return b
 
 
-## 시작 설정: 이 시대에 고를 수 있는 가상 설정(era.json variants의 option)을 켜고 끈다. 없으면 묻지 않는다. 취소하면 false.
-func _pick_options() -> bool:
+## 시작 화면에 이 판의 가상 설정과 꾸러미를 남기지 않는다.
+func _drop_options() -> void:
+	GameData.mods = []
 	GameData.variant = ""
-	var opts: Array = GameData.era.get("variants", []).filter(func(v): return v.has("option"))
-	if opts.is_empty():
+	GameData.load_era(sel_era)
+
+
+## 시작 설정: 이 시대에 고를 수 있는 가상 설정(era.json variants의 option)과 이야기 꾸러미(창작마당에서 켠 것)를 켜고 끈다.
+## 없으면 묻지 않는다. 취소하면 false. 인물의 일생(life)은 역사를 흘려보내고 시작하므로 판도를 바꾸는 것은 뺀다.
+func _pick_options(life: bool = false) -> bool:
+	GameData.variant = ""
+	GameData.mods = []
+	var packs: Array = Mods.stories_for(sel_era).filter(func(p): return not (life and Mods.starts(p, sel_era)))
+	var opts: Array = GameData.era.get("variants", []).filter(func(v): return v.has("option") and not life)
+	if opts.is_empty() and packs.is_empty():
 		return true
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
@@ -641,6 +665,22 @@ func _pick_options() -> bool:
 		checks.append(cb)
 		box.add_child(cb)
 		box.add_child(_text("[color=#b9aa92]%s[/color]" % v["desc"]))
+	var pack_checks: Array = []
+	if not packs.is_empty():
+		box.add_child(_section("창작마당에서 켠 이야기"))
+	for p in packs:
+		var cb = CheckBox.new()
+		cb.text = "%s · 만든 사람 %s" % [p.info["name"], p.info["author"]]
+		cb.set_meta("pack", p)
+		box.add_child(cb)
+		pack_checks.append(cb)
+		if Mods.starts(p, sel_era):
+			box.add_child(_text("[color=#b9aa92]%s[/color]" % ("시작 판도: %s. %s" % [p.story["start"]["name"], p.story["start"]["desc"]])))
+			checks.append(cb)      # 다른 판도와 함께 켤 수 없다
+		else:
+			if p.info["desc"] != "":
+				box.add_child(_text("[color=#b9aa92]%s[/color]" % p.info["desc"]))
+			cb.button_pressed = true
 	for cb in checks:
 		# 판도는 한 번에 하나만 켤 수 있다
 		cb.toggled.connect(func(on):
@@ -651,23 +691,30 @@ func _pick_options() -> bool:
 	if not await _wait(_dialog("시작 설정", box, "시작", "취소")):
 		return false
 	for cb in checks:
-		if cb.button_pressed:
+		if cb.button_pressed and cb.has_meta("id"):
 			GameData.variant = cb.get_meta("id")
+	for cb in pack_checks:
+		if cb.button_pressed:
+			GameData.mods.append(cb.get_meta("pack").snapshot())
 	return true
 
 
 func _start(fid: String) -> void:
 	var pick: Array = []
 	var fx = "silrok"
+	# 꾸러미의 인물과 가문도 고를 수 있게 시작 설정을 먼저 묻는다
+	if not await _pick_options():
+		return
+	GameData.load_era(sel_era)
 	if sel_mode == "clan":
 		pick = await _pick_clan(fid)
 		if pick.is_empty():
+			_drop_options()
 			return
 		fx = await _pick_fixity()
 		if fx == "":
+			_drop_options()
 			return
-	if not await _pick_options():
-		return
 	Game.new_game(fid, sel_era)
 	Game.fixity = fx
 	if sel_mode == "clan":
@@ -700,8 +747,11 @@ func _pick_fixity() -> String:
 
 ## 인물의 일생: 그 인물이 등장하는 해까지 역사를 흘려보낸 뒤 주인공으로 시작한다.
 func _start_life(sc: Dictionary) -> void:
+	if not await _pick_options(true):
+		return
 	var fx = await _pick_fixity()
 	if fx == "":
+		_drop_options()
 		return
 	var ally_f = "silla"
 	for f in GameData.factions:
@@ -2046,7 +2096,7 @@ func _ask(d: AcceptDialog, text: String, options: Array, row_ok: bool = false, b
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var pic_w := 0.0
 		if i < pics.size() and pics[i] != "":
-			b.icon = load(pics[i])
+			b.icon = Art.picture(pics[i])
 			b.add_theme_constant_override("icon_max_width", 48)
 			b.add_theme_constant_override("h_separation", 12)
 			pic_w = 60.0
@@ -2400,8 +2450,7 @@ func _on_menu() -> void:
 	if await GameMenu.open(self, _save, _option_rows):
 		mode = ""
 		sel_era = Game.era_id
-		GameData.variant = ""          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
-		GameData.load_era(sel_era)
+		_drop_options()          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
 		_show_title()
 
 
@@ -2713,7 +2762,7 @@ func _story_dialog(st: Dictionary) -> void:
 	for l in st["lines"]:
 		Game.meet(l.get("who", ""), "사건 「%s」" % st["title"])
 	var d = AcceptDialog.new()
-	d.title = Josa.fix("%s%s · %s" % ["가상 역사 · " if st.get("fiction", false) else "", st["date"], st["title"]])
+	d.title = Josa.fix("%s%s · %s" % ["창작 · " if st.get("mod", "") != "" else ("가상 역사 · " if st.get("fiction", false) else ""), st["date"], st["title"]])
 	d.min_size = Vector2i(820, 320)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
@@ -2739,6 +2788,17 @@ func _story_dialog(st: Dictionary) -> void:
 	var page = Label.new()
 	page.add_theme_color_override("font_color", MUTE)
 	col.add_child(page)
+	if st.get("mod", "") != "":
+		# 게임이 말하는 역사와 섞이지 않게 누가 지은 글인지 늘 밝힌다
+		var made = Label.new()
+		made.text = "꾸러미 「%s」, 만든 사람 %s" % [st["mod"], st["by"]]
+		if not st["sources"].is_empty():
+			made.text += "\n" + I18n.t("만든 사람이 적은 출처: %s" % ", ".join(st["sources"]))
+		made.custom_minimum_size.x = 580    # 폭을 모르면 한 글자씩 접힌 높이로 창이 길어진다
+		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		made.add_theme_font_size_override("font_size", 14)
+		made.add_theme_color_override("font_color", MUTE if Art.tex("ui/paper_tile") == null else Color("6b5536"))
+		col.add_child(made)
 	row.add_child(col)
 	# 한지 종이(assets/art/ui/paper_tile.png)가 있으면 장면 본문을 종이 위에 먹색 글씨로
 	var paper_tex = Art.tex("ui/paper_tile")
@@ -2787,7 +2847,7 @@ func _story_dialog(st: Dictionary) -> void:
 		who.text = "" if narr else l["name"]
 		pic.visible = not narr
 		if not narr:
-			pic.texture = load(l["portrait"])
+			pic.texture = Art.picture(l["portrait"])
 		body.text = Josa.fix(l["text"] if l.get("plain", false) else ("[i]%s[/i]" if narr else "“%s”") % l["text"])
 		page.text = "%d / %d" % [idx[0] + 1, lines.size()]
 		d.ok_button_text = "닫기" if idx[0] == lines.size() - 1 else "다음 ▶"
@@ -2853,6 +2913,7 @@ func _on_diplomacy() -> void:
 		await _after_events()
 
 
+const ModWindow = preload("res://scripts/ui/mod_window.gd")
 const HistoryWindow = preload("res://scripts/ui/history_window.gd")
 const EndingWindow = preload("res://scripts/ui/ending_window.gd")
 const GenealogyView = preload("res://scripts/ui/genealogy_view.gd")
@@ -2923,8 +2984,10 @@ func _on_chronicle() -> void:
 		var link := ""
 		if GameData.backgrounds.has(e.get("bg", "")) and (i == Game.chron.size() - 1 or Game.chron[i + 1].get("bg", "") != e["bg"]):
 			link = "  [url=%s|%s][color=#9fc5d8]역사 배경[/color][/url]" % [e["bg"], "none" if e["k"] in ["fork", "lost"] else ""]
+		if e.has("mod"):
+			link += "  [color=#b9aa92]창작 「%s」[/color]" % e["mod"]
 		t += "[color=#b9aa92]%s[/color]  [color=#%s]%s[/color]%s\n" % [e["d"], c, e["t"], link]
-	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점, 보랏빛 줄은 이 세계에서만 있는 가상 역사입니다.[/color]\n\n" + t)
+	var r = _text("[color=#b9aa92]붉은 줄은 실제 역사와 갈라진 순간, 금빛 줄은 큰 전환점, 보랏빛 줄은 이 세계에서만 있는 가상 역사입니다. 「창작」은 플레이어가 만든 꾸러미의 사건입니다.[/color]\n\n" + t)
 	r.fit_content = false
 	r.custom_minimum_size = Vector2(620, 480)
 	var d = _dialog("연표 · 내가 쓴 역사", r)

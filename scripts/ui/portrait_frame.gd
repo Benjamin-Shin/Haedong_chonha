@@ -13,11 +13,11 @@ func _init(path: String = "", sz: Vector2 = Vector2(48, 60), col: Color = Color(
 	accent = col
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if path != "":
-		tex = load(path)
+		tex = Art.picture(path)
 
 
 func set_portrait(path: String, col: Color) -> void:
-	tex = load(path) if path != "" else null
+	tex = Art.picture(path) if path != "" else null
 	accent = col
 	queue_redraw()
 
