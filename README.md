@@ -22,6 +22,7 @@
 - 난이도(`docs/difficulty.md`): 싸움, 살림, 재해, 외교, 조정을 따로 맞추고 놀다가 바꾼다
 - 자연재해(`docs/woes.md`): 조짐, 닥침, 대응, 뒤끝. 둑과 저수지, 구휼 창고, 의원으로 대비한다
 - 외교(`docs/diplomacy.md`): 기한 있는 약속, 신의, 찾아오는 사신, 역사 속 원정과 외교
+- 왕의 성격과 나라 곳간(`docs/kings.md`): 왕마다 다른 세금과 씀씀이, 말릴 수 있는 고집, 묵으면 썩는 곡식
 - 첩보(`docs/spy.md`): 남의 성은 사정이 가려져 있고, 사람을 보내 알아내야 병력과 승산이 보인다. 그 성에 지력이 높은 사람이 있으면 어렵다
 - 무역(`docs/trade.md`): 교역 약속을 맺은 나라와 여는 교역로, 받아 올 것, 상인의 상단
 - 기술(`docs/tech.md`): 시대마다 여섯 가지를 연구하거나 가진 나라에게서 배운다. 농사, 장사, 재해, 병종이 달라지고 다음 시대로 이어진다
@@ -61,6 +62,8 @@ godot --headless --path . --script res://tests/skirmish_test.gd -- 120
 godot --headless --path . --script res://tests/talent_test.gd
 # 상납: 국경 성 30%, 안쪽 성 50%, 국경이 옮겨질 때, 화면
 godot --headless --path . --script res://tests/dues_test.gd
+# 왕의 성격과 곳간: 기록, 바칠 몫, 고집, 묵은 곡식, 저장, 화면
+godot --headless --path . --script res://tests/kings_test.gd
 # 왕에게 출전 건의하기
 godot --headless --path . --script res://tests/campaign_test.gd
 # 훈련: 성마다 한 계절에 한 번 (단추, 자동 내정, 컴퓨터 세력, 저장)

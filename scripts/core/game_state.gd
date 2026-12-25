@@ -1974,6 +1974,7 @@ func end_turn() -> void:
 	Woes.season(self)     # 재해가 추수를 깎으므로 살림보다 먼저
 	_economy()
 	_pay_salaries()
+	Royal.season(self)    # 봄 세금이 들어온 뒤에 왕이 쓰고, 추수가 들어온 뒤에 묵은 것이 축난다
 	_drift_relations()
 	dip_used = false
 	if hero != "" and people.has(hero) and Pacts.held(self, people[hero]):
@@ -2062,9 +2063,9 @@ const TRIBUTE := {"more": [0.2, "더 바친다 (%d%%)", "왕의 신임을 얻는
 func on_border(c: Dictionary) -> bool:
 	return neighbors(c["id"]).any(func(o): return o["f"] != c["f"])
 
-## 이 성이 규정대로 왕에게 바칠 몫
+## 이 성이 규정대로 왕에게 바칠 몫. 왕의 성격에 따라 더 걷기도 덜 걷기도 한다 (royal.gd)
 func tribute_rule(c: Dictionary) -> float:
-	return TRIBUTE_EDGE if on_border(c) else TRIBUTE_RULE
+	return (TRIBUTE_EDGE if on_border(c) else TRIBUTE_RULE) + Royal.def(self, c["f"])["share"]
 
 ## k를 골랐을 때 이 성이 바치는 몫
 func tribute_share(c: Dictionary, k: String) -> float:
@@ -2074,7 +2075,7 @@ func tribute_label(c: Dictionary, k: String) -> String:
 	var s: String = TRIBUTE[k][1]
 	return s % roundi(tribute_share(c, k) * 100) if "%d" in s else s
 
-## 국경이 옮겨져 규정이 바뀌면 알린다. 바뀐 규정은 다음 봄 세금이나 가을 추수부터 든다.
+## 국경이 옮겨지거나 왕이 바뀌어 규정이 달라지면 알린다. 바뀐 규정은 다음 봄 세금이나 가을 추수부터 든다.
 func _note_edge(c: Dictionary) -> void:
 	var edge := on_border(c)
 	if c["store"].get("edge", edge) != edge:
@@ -2083,7 +2084,12 @@ func _note_edge(c: Dictionary) -> void:
 			add_log("%s이(가) 남의 나라와 맞닿은 국경 성이 되었다. 왕에게 바칠 규정이 %d%%로 낮아졌다." % [c["name"], p], "good")
 		else:
 			add_log("%s이(가) 더는 국경 성이 아니다. 왕에게 바칠 규정이 %d%%로 돌아갔다." % [c["name"], p], "")
+	else:
+		var r := tribute_rule(c)
+		if not is_equal_approx(float(c["store"].get("rule", r)), r):
+			add_log("왕이 %s에서 걷는 규정을 %d%%로 바꾸었다." % [c["name"], roundi(r * 100)], "bad" if r > float(c["store"]["rule"]) else "good")
 	c["store"]["edge"] = edge
+	c["store"]["rule"] = tribute_rule(c)
 
 func fief() -> Dictionary:
 	for c in cities.values():
@@ -2110,7 +2116,7 @@ func sync_fief() -> void:
 		var food: int = mini(F["food"], roundi(c["tr"] / UPKEEP_DIV) * 4 + 1000)
 		var gold: int = mini(F["gold"], 200)
 		F["food"] -= food; F["gold"] -= gold
-		c["store"] = {"gold": gold, "food": food, "edge": on_border(c)}
+		c["store"] = {"gold": gold, "food": food, "edge": on_border(c), "rule": tribute_rule(c)}
 		add_log("%s의 성주가 되었다. 이제 이 성의 세금과 추수는 성 창고에 쌓이고, 봄·가을에 왕에게 몫을 바친다." % c["name"], "good")
 
 func tribute_key() -> String:
