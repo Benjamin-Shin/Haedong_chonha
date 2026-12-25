@@ -2321,5 +2321,19 @@
 "[color=#9fd08a]에워싸기 +%d%%[/color]": ["[color=#9fd08a]Surrounding +{0}%[/color]", "[color=#9fd08a]包囲 +{0}%[/color]", "[color=#9fd08a]包围 +{0}%[/color]"],
 "[b]%s[/b]\n%s.\n공격 함대 손실 %d명\n막는 함대 손실 %d명": ["[b]{0}[/b]\n{1}.\nAttacking fleet lost {2} men\nDefending fleet lost {3} men", "[b]{0}[/b]\n{1}。\n攻撃側の艦隊の損失{2}人\n守る艦隊の損失{3}人", "[b]{0}[/b]\n{1}。\n进攻舰队损失{2}人\n防守舰队损失{3}人"],
 "곡 폴더 열기": ["Open Music Folder", "曲のフォルダーを開く", "打开歌曲文件夹"],
-"넣은 곡은 게임을 다시 켜면 나옵니다.": ["Added songs play after you restart the game.", "入れた曲はゲームを起動し直すと流れます。", "添加的歌曲在重新启动游戏后播放。"]
+"넣은 곡은 게임을 다시 켜면 나옵니다.": ["Added songs play after you restart the game.", "入れた曲はゲームを起動し直すと流れます。", "添加的歌曲在重新启动游戏后播放。"],
+"업적 「%s」": ["Achievement: {0}", "実績「{0}」", "成就「{0}」"],
+"이 판에서 얻은 업적": ["Achievements in this game", "この回で得た実績", "本局获得的成就"],
+"모든 시대": ["All eras", "すべての時代", "所有时代"],
+"숨은 업적": ["Hidden achievement", "隠し実績", "隐藏成就"],
+"이루면 내용이 보입니다.": ["Its details appear once you earn it.", "達成すると内容が見えます。", "达成后显示内容。"],
+"얻은 업적 %d / %d": ["Achievements earned: {0} / {1}", "得た実績 {0} / {1}", "已获得成就 {0} / {1}"],
+"기록으로만 남고 놀이를 유리하게 하지 않습니다. 창작마당의 이야기를 켠 판에서는 얻지 못합니다.": ["A record only: achievements give no advantage in play. They cannot be earned in games with Workshop stories turned on.", "記録に残るだけで、ゲームが有利になることはありません。ワークショップの物語をオンにした回では得られません。", "仅作为记录保留，不会让游戏变得更有利。开启了创意工坊故事的对局无法获得。"],
+"업적": ["Achievements", "実績", "成就"],
+"%d년 · %s": ["{0} · {1}", "{0}年 · {1}", "{0}年 · {1}"],
+"%d년 · %s · 난이도 %s": ["{0} · {1} · Difficulty: {2}", "{0}年 · {1} · 難易度 {2}", "{0}年 · {1} · 难度 {2}"],
+"더 어려운 난이도로 다시 얻은 업적 「%s」": ["Earned again at a harder level: {0}", "より難しい難易度で再び得た実績「{0}」", "以更高难度再次获得的成就「{0}」"],
+"그 밖의 업적 %d개": ["{0} more {0|achievement|achievements}", "ほかの実績 {0}個", "另有{0}个成就"],
+"저장, 옵션, 업적, 초기 화면, 바탕화면 (ESC)": ["Save, options, achievements, title screen, desktop (ESC)", "保存、オプション、実績、開始画面、デスクトップ（ESC）", "保存、选项、成就、开始画面、桌面（ESC）"],
+"[color=#b9aa92]이야기를 하나라도 켜고 시작한 판에서는 업적을 얻지 못합니다.[/color]": ["[color=#b9aa92]Achievements cannot be earned in a game started with any story turned on.[/color]", "[color=#b9aa92]物語を一つでもオンにして始めた回では、実績を得られません。[/color]", "[color=#b9aa92]只要开启任何一个故事开始游戏，该局就无法获得成就。[/color]"]
 }
