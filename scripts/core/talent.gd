@@ -245,7 +245,7 @@ static func weigh(game, kind: String) -> Dictionary:
 	var others: int = game.gens_in(g["c"], g["f"]).size() - 1
 	var n: int = spare(game, kind).size()
 	var need: int = [22, 10, -8][others] if others < 3 else -30
-	if game.neighbors(g["c"]).any(func(o): return o["f"] != g["f"] and not game.bonded(o["f"], g["f"])):
+	if game.neighbors(g["c"]).any(func(o): return o["f"] != g["f"] and not game.no_strike(o["f"], g["f"])):
 		need += 6
 	var far: float = Bonds.bond(game, game.facs[g["f"]]["ruler"], g["id"]) * 0.3
 	var sum: float = 20 + need + far + mini(60, g["merit"]) * 0.3 + g["infl"] * 0.1 + int(g.get("hon", 0)) * 2 \

@@ -74,7 +74,7 @@ static func take(c: Dictionary) -> void:
 
 ## 적의 성과 맞닿은 성인가 (한편인 나라는 빼고)
 static func border(game, c: Dictionary) -> bool:
-	return game.neighbors(c["id"]).any(func(o): return o["f"] != c["f"] and not game.bonded(c["f"], o["f"]))
+	return game.neighbors(c["id"]).any(func(o): return o["f"] != c["f"] and not game.no_strike(c["f"], o["f"]))
 
 
 ## 맡길 수 있는 성을 모두 맡긴다. plan이 "split"이면 국경 성은 방어, 안쪽 성은 성장. 맡긴 수를 돌려준다.

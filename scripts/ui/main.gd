@@ -1584,6 +1584,18 @@ func _hero_panel() -> void:
 		side_box.add_child(_party_button())
 	if Petition.eligible(Game):
 		_petition_buttons(g)
+	if Pacts.held(Game, g):
+		side_box.add_child(_hint("사신으로 갔다가 붙잡혀 있습니다. %d계절 뒤에 돌아옵니다." % (int(g["held_t"]) - Game.t)))
+	if Pacts.can_go(Game):
+		var mb = Button.new()
+		var mw: int = Pacts.go_wait(Game)
+		mb.text = "사신으로 가기를 청한다" + ("" if mw == 0 else " · %d계절 뒤" % mw)
+		Art.set_icon(mb, "diplomacy")
+		mb.tooltip_text = "이웃 나라에 가서 조약을 맺겠다고 청한다. 계절의 할 일 횟수는 쓰지 않는다"
+		mb.disabled = busy or mw > 0
+		mb.pressed.connect(_on_mission)
+		spots["mission"] = mb
+		side_box.add_child(mb)
 	if Campaign.eligible(Game):
 		var wb = Button.new()
 		var ww: int = Campaign.wait(Game)
@@ -2277,7 +2289,10 @@ func _attack_dialog(src_id: String, tgt_id: String) -> void:
 		if await _choose("속국 관계", "%s%s입니다. 공격하면 속국 관계가 끊어집니다." % [Game.fname(tgt["f"]), Game.bond_label(tgt["f"])], ["그만둔다", "그래도 공격"]) != 1:
 			return
 	elif Game.allied(Game.player, tgt["f"]):
-		if await _choose("동맹국 공격", "%s은(는) 동맹국입니다. 공격하면 동맹이 깨집니다." % Game.fname(tgt["f"]), ["그만둔다", "그래도 공격"]) != 1:
+		if await _choose("동맹국 공격", "%s은(는) 동맹국입니다. 공격하면 동맹이 깨지고 신의가 30 떨어집니다." % Game.fname(tgt["f"]), ["그만둔다", "그래도 공격"]) != 1:
+			return
+	elif Pacts.has(Game, Game.player, tgt["f"], "truce"):
+		if await _choose("불가침을 맺은 나라", "%s과(와) 서로 치지 않기로 했습니다. 공격하면 약속이 깨지고 신의가 25 떨어집니다." % Game.fname(tgt["f"]), ["그만둔다", "그래도 공격"]) != 1:
 			return
 	var gs = Game.gens_in(src_id, Game.player)
 	var box = VBoxContainer.new()
@@ -2610,6 +2625,7 @@ func _after_events() -> void:
 		Game.resolve_fork(fk, maxi(i, 0))
 		await _show_stories()
 	await _show_woes()
+	await _show_envoy()
 	await _show_crowns()
 	await _show_posting()
 	await _show_births()
@@ -2988,45 +3004,111 @@ func _on_diplomacy() -> void:
 	if busy or Game.dip_used:
 		return
 	var others: Array = GameData.faction_ids().filter(func(f): return f != Game.player and Game.facs[f]["alive"])
+	if others.is_empty():
+		return
+	var men: Array = Pacts.envoys(Game, Game.player)
 	var box = VBoxContainer.new()
-	var t = ""
-	for f in others:
-		t += "%s  관계 %d%s  · %d성 · 병력 %s\n" % [Game.fname(f), Game.get_rel(Game.player, f), Game.bond_label(f), Game.cities_of(f).size(), map_view._fmt(Game.total_troops(f))]
-	box.add_child(_text(t))
+	box.add_theme_constant_override("separation", 8)
+	box.add_child(_text("우리의 신의 [b]%d[/b] · %s" % [Pacts.trust(Game, Game.player), Pacts.trust_word(Pacts.trust(Game, Game.player))]))
 	var fo = OptionButton.new()
 	for f in others:
-		fo.add_item(Game.fname(f))
+		fo.add_item("%s · 관계 %d%s" % [Game.fname(f), Game.get_rel(Game.player, f), Game.bond_label(f)])
+	box.add_child(fo)
+	var about := _text("")
+	box.add_child(about)
+	var who = OptionButton.new()
+	for g in men:
+		who.add_item("사신 %s · 매력 %d · 지력 %d" % [g["name"], g["s"][4], g["s"][2]])
+	if men.is_empty():
+		who.add_item("왕의 이름으로")
+	box.add_child(who)
 	var ao = OptionButton.new()
+	box.add_child(ao)
+	var tip := _text("")
+	tip.custom_minimum_size = Vector2(560, 74)
+	box.add_child(tip)
 	var acts: Array = []
-	# 상대와 맺은 사이에 따라 할 수 있는 일이 달라진다
+	var envoy = func() -> String: return men[who.selected]["id"] if not men.is_empty() else ""
+	var explain = func(_i = 0):
+		tip.text = "[color=#b9aa92]%s[/color]" % Josa.fix(acts[ao.selected]["tip"])
+	# 상대와 맺은 사이, 고른 사신에 따라 할 수 있는 일과 가망이 달라진다
 	var fill = func(_i = 0):
 		var f: String = others[fo.selected]
-		acts.clear()
-		acts.append(["gift", "친선 (금 200)"])
+		var was: String = acts[ao.selected]["id"] if not acts.is_empty() and ao.selected >= 0 else ""
+		var pacts: Array = Pacts.list(Game, Game.player, f)
+		about.text = Josa.fix("%d성 · 병력 %s · 신의 %d\n맺은 약속: %s\n관계의 까닭: %s" % [Game.cities_of(f).size(), map_view._fmt(Game.total_troops(f)), Pacts.trust(Game, f),
+			", ".join(pacts) if not pacts.is_empty() else "없음",
+			Pacts.rows_text(Pacts.reasons(Game, Game.player, f).slice(0, 5)) if Game.get_rel(Game.player, f) != 0 else "아직 데면데면하다"])
+		acts.assign(Pacts.acts(Game, f, envoy.call()))
 		if Game.lord_of(f) == Game.player:
-			acts.append(["release", "속국에서 놓아주기"])
+			acts.append({"id": "release", "text": "속국에서 놓아주기", "ok": true, "tip": "관계가 20 오릅니다."})
 		elif Game.lord_of(Game.player) == f:
-			acts.append(["independence", "독립 선언"])
+			acts.append({"id": "independence", "text": "독립 선언", "ok": true, "tip": "조공을 끊습니다. 관계가 40 떨어집니다."})
 		else:
-			acts.append(["break", "동맹 파기"] if Game.allied(Game.player, f) else ["ally", "동맹 제안"])
 			var p: float = Game.vassal_chance(Game.player, f)
 			if p >= 0:
-				acts.append(["vassal", "속국 요구 (성공 %d%%)" % roundi(p)])
+				acts.append({"id": "vassal", "text": "속국 요구 · 가망 %d%%" % roundi(p), "ok": true, "tip": "우리 병력이 훨씬 많고 맞닿아 있을 때 통합니다. 해마다 봄에 조공을 받습니다."})
 			if Game.lord_of(Game.player) == "" and Game.lord_of(f) == "" and Game.total_troops(f) > Game.total_troops(Game.player):
-				acts.append(["submit", "속국 되기 (조공을 바치고 보호받기)"])
-		acts.append(["surrender", "항복 권고"])
+				acts.append({"id": "submit", "text": "속국 되기", "ok": true, "tip": "해마다 봄에 조공을 바치고 보호를 받습니다."})
+		acts.append({"id": "surrender", "text": "항복 권고", "ok": true, "tip": "병력이 세 배를 크게 넘고 상대의 성이 적을 때만 노려볼 만합니다."})
 		ao.clear()
-		for a in acts:
-			ao.add_item(a[1])
+		var pick := -1
+		for i in acts.size():
+			ao.add_item(Josa.fix(acts[i]["text"]))
+			ao.set_item_disabled(i, not acts[i]["ok"])
+			if acts[i]["ok"] and (pick < 0 or acts[i]["id"] == was):
+				pick = i
+		ao.select(pick)
+		explain.call()
 	fo.item_selected.connect(fill)
+	who.item_selected.connect(fill)
+	ao.item_selected.connect(explain)
 	fill.call()
-	box.add_child(fo)
-	box.add_child(ao)
 	if await _wait(_dialog("외교 (한 계절에 한 번)", box, "실행", "닫기")):
 		Sfx.play("envoy")
-		var msg = Game.diplomacy(others[fo.selected], acts[ao.selected][0])
+		var msg = Game.diplomacy(others[fo.selected], acts[ao.selected]["id"], envoy.call())
 		await _message("외교 결과", msg)
 		await _after_events()
+
+
+## 찾아온 사신과 다가오는 원정의 소문
+func _show_envoy() -> void:
+	if Game.over:
+		return
+	if not Game.dip["rumor"].is_empty():
+		var told: String = Pacts.rumor_text(Game)
+		Game.dip["rumor"] = {}
+		await _message("국경 너머의 소문 · %s" % Game.date_str(), told)
+	var ask: Dictionary = Game.dip["ask"]
+	if ask.is_empty():
+		return
+	if not Game.commands_nation() or not Game.facs[ask["f"]]["alive"]:
+		Game.dip["ask"] = {}
+		return
+	Sfx.play("envoy")
+	var q: Dictionary = Pacts.question(Game, ask)
+	var open: Array = q["opts"].filter(func(o): return o["ok"])
+	var head := "%s\n지금 관계 %d · 병력 %s (우리 %s)" % [q["text"], Game.get_rel(Game.player, ask["f"]), map_view._fmt(Game.total_troops(ask["f"])), map_view._fmt(Game.total_troops(Game.player))]
+	var i := -1
+	while i < 0:
+		i = await _choose("%s에서 온 사신 · %s" % [Game.fname(ask["f"]), Game.date_str()], head, open.map(func(o): return o["text"]))
+	var said: String = Pacts.answer(Game, ask, open[i]["id"])
+	Game.add_log(said, "info")
+	await _message("외교 결과", said)
+	_refresh()
+
+
+## 벼슬아치가 사신으로 가겠다고 왕에게 청한다
+func _on_mission() -> void:
+	var ms: Array = Pacts.missions(Game)
+	var i = await _pick_list("사신으로 가기를 청한다", "왕이 보내 줄 가망은 %d%%입니다. 뜻을 이루면 공적과 영향력을 얻고, 사이가 나쁜 나라에서 틀어지면 붙잡힐 수도 있습니다." % Pacts.leave_chance(Game),
+		ms.map(func(m): return m["text"]))
+	if i < 0:
+		return
+	Sfx.play("envoy")
+	await _message("사행의 결과", Pacts.go(Game, ms[i]))
+	_refresh()
+
 
 
 const ModWindow = preload("res://scripts/ui/mod_window.gd")

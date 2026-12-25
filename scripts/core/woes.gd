@@ -446,7 +446,7 @@ static func answer(game, w: Dictionary, id: String) -> void:
 			if s != "":
 				game.facs[s]["food"] -= need
 				game.facs[s]["gold"] += cost
-				game.set_rel(w["f"], s, game.get_rel(w["f"], s) + 5)
+				Pacts.move(game, w["f"], s, 5, "곡식 장사")
 			loy = 10
 		"doctor":
 			P["gold"] = maxi(0, P["gold"] - _doctor_cost(game, w))

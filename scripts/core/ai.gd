@@ -67,7 +67,7 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		return {}
 	var best = {}
 	for o in foes:
-		if game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+		if game.no_strike(f, o["f"]) or (game.get_rel(f, o["f"]) >= 35 and Pacts.called(game, f) != o["f"]) or game.at_peace(f, o["f"]):
 			continue
 		if _far_village(c["id"], o["id"]):
 			continue
@@ -89,6 +89,8 @@ static func _choose_target(game, f: String, c: Dictionary, foes: Array, agg: flo
 		var bonus: float = game.dammul_bonus(f, o["id"])
 		if o["f"] == game.player:
 			bonus += Difficulty.v(game, "fight", "bold")
+		if o["f"] == Pacts.called(game, f):
+			bonus += 0.12   # 동맹의 부름을 받아 함께 치러 나선다
 		if p > need - bonus and (best.is_empty() or p + bonus > best["p"]):
 			best = {"city": o, "gen": g, "n": n, "p": p + bonus, "tactic": tac}
 	return best
@@ -110,7 +112,7 @@ static func _army_share(game, f: String) -> float:
 static func threat_to(game, c: Dictionary, foes: Array) -> int:
 	var threat = 0
 	for o in foes:
-		if not game.bonded(c["f"], o["f"]):
+		if not game.no_strike(c["f"], o["f"]):
 			# 오랜 평화로 먼저 쳐들어오지 않는 이웃은 덜 두려워한다 (평화로운 국경에서 끝없이 군비를 늘리지 않게)
 			threat += o["tr"] * (0.3 if game.at_peace(o["f"], c["f"]) else 1.0)
 	return int(threat)
@@ -174,7 +176,7 @@ static func _stage(game, f: String) -> void:
 	var best = {}
 	for c in game.cities_of(f):
 		for o in game.neighbors(c["id"]):
-			if o["f"] == f or game.bonded(f, o["f"]) or game.get_rel(f, o["f"]) >= 35 or game.at_peace(f, o["f"]):
+			if o["f"] == f or game.no_strike(f, o["f"]) or (game.get_rel(f, o["f"]) >= 35 and Pacts.called(game, f) != o["f"]) or game.at_peace(f, o["f"]):
 				continue
 			if o["f"] == game.player and game.t < Difficulty.v(game, "fight", "grace"):
 				continue
@@ -191,7 +193,7 @@ static func _stage(game, f: String) -> void:
 			continue
 		var threat = 0
 		for x in game.neighbors(o["id"]):
-			if x["f"] != f and not game.bonded(f, x["f"]):
+			if x["f"] != f and not game.no_strike(f, x["f"]):
 				threat += x["tr"]
 		var keep = maxi(5000, int(threat * 0.45))
 		if o["tr"] > keep + 2000:
