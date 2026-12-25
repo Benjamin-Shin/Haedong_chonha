@@ -21,7 +21,9 @@ func _init(main: Node) -> void:
 		state["kind"] = kind()
 		state["t0"] = Game.t
 	var who: String = state["kind"]
-	steps = steps.filter(func(x): return not x.has("for") or who in x["for"])
+	var affairs := func(x: Dictionary) -> bool: return not x.has("affairs") or x["affairs"] == Affairs.on(Game)
+	steps = steps.filter(func(x): return (not x.has("for") or who in x["for"]) and affairs.call(x))
+	topics = topics.filter(affairs)
 	var e := era_text()
 	for x in steps + topics:
 		if x["id"] == "era":
@@ -81,7 +83,7 @@ func update() -> void:
 
 
 func step_read(id: String) -> bool:
-	return not id in ["capital", "lord_city", "cmd", "end"] and not (id.begins_with("act_"))
+	return not id in ["capital", "lord_city", "cmd", "end", "affair"] and not (id.begins_with("act_"))
 
 
 func step_done(id: String) -> bool:
@@ -97,6 +99,8 @@ func step_done(id: String) -> bool:
 			return state.has("met")
 		"petition":
 			return not Petition.eligible(Game) or Petition.left(Game) == 0
+		"affair":
+			return late or not Affairs.eligible(Game) or not Game.affairs["picks"].is_empty() or Game.affairs["cards"].is_empty()
 		"end":
 			return Game.t > state["t0"]
 		"wed":
@@ -190,7 +194,7 @@ func _guest() -> String:
 ## 가리킬 것의 이름들. main.gd의 spots와 지도 위의 성("@성 id")
 func _keys(id: String) -> Array:
 	# 주인공이나 나라 화면에서 할 일인데 성을 보고 있으면 돌아가는 단추부터 가리킨다
-	if host.selected != "" and (HERO_JOBS.has(id) or id in ["give", "rich", "r_king", "meet", "party", "petition", "campaign"]):
+	if host.selected != "" and (HERO_JOBS.has(id) or id in ["give", "rich", "r_king", "meet", "affair", "party", "petition", "campaign"]):
 		return ["back"]
 	if HERO_JOBS.has(id):
 		# 여럿이면 지금 할 수 있는 첫 일
@@ -207,6 +211,7 @@ func _keys(id: String) -> Array:
 		"hire": return ["cmd:hire"] if host.selected == _guest() else ["@" + _guest()]
 		"meet", "party": return ["people"]
 		"petition": return ["petition"]
+		"affair": return ["affair:0"]
 		"campaign": return ["campaign"]
 		"end": return ["end"]
 		"trade": return ["trade"]

@@ -25,6 +25,7 @@ var rel: Dictionary = {}
 var ally: Dictionary = {}
 var trade: Dictionary = Trade.fresh()   # 교역로 (trade.gd)
 var dip: Dictionary = Pacts.fresh()   # 조약, 신의, 관계의 까닭, 찾아온 사신 (pacts.gd)
+var affairs: Dictionary = Affairs.fresh()   # 찾아오는 일과 저울, 큰일, 벼슬에 머문 햇수 (affairs.gd)
 var lords: Dictionary = {}        # 속국 id -> {to: 종주국 id, since: 맺은 해}
 var log_lines: Array = []
 var chron: Array = []
@@ -103,6 +104,7 @@ func _reset() -> void:
 	crowns.clear(); crown_why.clear()
 	facs.clear(); cities.clear(); people.clear(); rel.clear(); ally.clear(); lords.clear()
 	dip = Pacts.fresh()
+	affairs = Affairs.fresh()
 	trade = Trade.fresh()
 
 
@@ -535,6 +537,8 @@ func attack(src: Dictionary, tgt: Dictionary, gid: String, n: int, tactic: Strin
 	var g2 = gid if gid != "" and people[gid]["st"] == "act" else ""
 	if gid != "" and people.has(gid):
 		_gain(people[gid], 12 if res["win"] else 3, 6 if res["win"] else 0)
+		if res["win"]:
+			Affairs.deed(self, gid)
 	if res["win"] and res["raid"]:
 		_plunder(src, tgt, res, raid)
 	elif res["win"]:
@@ -1233,14 +1237,15 @@ func hero_act(id: String) -> String:
 				o["loy"] = mini(100, o["loy"] + 5)
 			msg = "연회를 열어 신하들을 위로했다."
 		"duty":
+			var up: int = Affairs.duty_merit(self) if Affairs.on(self) else randi_range(4, 9)
 			if military:
-				_gain(g, randi_range(4, 9), 2)
+				_gain(g, up, 2)
 				msg = "변경을 지키며 공을 세웠다. 공적 %d" % g["merit"]
 				if randf() < 0.04:
 					g["s"][1] = maxi(10, g["s"][1] - 3)
 					msg += " 그러나 크게 다쳤다."
 			else:
-				_gain(g, randi_range(4, 9), 1)
+				_gain(g, up, 1)
 				if not c.is_empty():
 					c["loy"] = mini(100, c["loy"] + 3)
 				msg = "정무를 도왔다. 공적 %d" % g["merit"]
@@ -1535,6 +1540,9 @@ func start_clan(clan: String, hero_id: String) -> void:
 	elif cities.has(people[hero]["c"]):
 		player = cities[people[hero]["c"]]["f"]
 	Party.setup(self)
+	affairs = Affairs.fresh()
+	Affairs.sync(self)
+	Affairs.draw(self, 1)
 	add_chron("%s의 이야기가 시작되다. 주인공 %s (%s)." % [GameData.clans.get(clan, {}).get("name", clan), people[hero]["name"], role(people[hero])], "turn")
 	sync_fief()
 	Epilogue.mark(self)
@@ -1924,6 +1932,7 @@ func end_turn() -> void:
 		follow_line()
 		Court.season(self)
 		Scheme.season(self)
+		Affairs.season(self)
 		best_prestige = maxi(best_prestige, prestige(lead))
 		sync_fief()
 	Epilogue.mark(self)
@@ -3516,7 +3525,7 @@ func save_game() -> bool:
 		"extra_factions": GameData.extra_factions, "t": t, "player": player, "facs": facs, "cities": cities, "people": people,
 		"rel": rel, "ally": ally, "lords": lords, "variant": GameData.variant, "mods": GameData.mods, "log": log_lines, "chron": chron, "over": over, "unified": unified, "fired": fired,
 		"trail": trail, "trail_who": trail_who, "outcomes": outcomes, "phases": phases, "facts": facts, "fixity": fixity, "roster": GameData.roster, "guide": guide,
-		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade}
+		"diff": diff, "diff_low": diff_low, "woes": woes, "big_woe": big_woe, "dip": dip, "trade": trade, "affairs": affairs}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -3564,6 +3573,7 @@ func load_game() -> bool:
 	woes = data.get("woes", []); big_woe = data.get("big_woe", {})
 	dip = Pacts.fresh().merged(data.get("dip", {}), true)
 	trade = Trade.fresh().merged(data.get("trade", {}), true)
+	affairs = Affairs.load_state(data.get("affairs", {}))
 	guide = data.get("guide", {})
 	for k in ["step", "t0"]:
 		if guide.has(k):

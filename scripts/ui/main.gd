@@ -1572,6 +1572,67 @@ func _wide_hint(text: String) -> Label:
 
 
 ## 가문 모드의 주인공 패널: 신분, 능력, 개인 자원, 이번 계절의 행동.
+## 찾아오는 일: 다음 벼슬까지 남은 것과 저울, 이번 계절의 일 (affairs.gd)
+func _affair_rows() -> void:
+	var goal := Affairs.goal(Game)
+	if goal != "":
+		var up: String = Game.OFFICES[int(Game.affairs["off"]) + 1]
+		var gl := _hint("%s(으)로 오르려면\n%s" % [up, goal])
+		gl.add_theme_color_override("font_color", GOLD)
+		gl.tooltip_text = "큰일은 「큰일」이라고 적힌 일을 해내거나, 싸움에 이기거나, 사신으로 가서 약속을 맺으면 는다"
+		gl.mouse_filter = Control.MOUSE_FILTER_STOP
+		side_box.add_child(gl)
+	if not Affairs.eligible(Game):
+		return
+	var sl := _hint(Affairs.scale_text(Game))
+	sl.tooltip_text = "왕의 뜻으로 많이 기울면 승진이 한 해 빨라지지만 탄핵을 받기 쉽다. 공론으로 많이 기울면 명성을 절반 더 얻지만 왕의 노여움을 산다"
+	sl.mouse_filter = Control.MOUSE_FILTER_STOP
+	side_box.add_child(sl)
+	var cards: Array = Game.affairs["cards"]
+	if cards.is_empty():
+		side_box.add_child(_hint("이번 계절에는 찾아온 일이 없습니다."))
+		return
+	side_box.add_child(_section("찾아온 일"))
+	for i in cards.size():
+		var card: Dictionary = cards[i]
+		var b = Button.new()
+		b.text = "%s\n%s" % ["[큰일] %s" % Affairs.title(card) if Affairs.is_big(card) else Affairs.title(card), Affairs.from(Game, card) + (" · 마침" if card.get("done", false) else "")]
+		b.text = Josa.fix(b.text)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(0, 48)
+		b.add_theme_font_size_override("font_size", 14)
+		b.tooltip_text = "맡으면 이번 계절에 할 일을 한 번 쓴다. 그냥 두면 계절이 바뀔 때 지나간다"
+		b.disabled = busy
+		b.pressed.connect(func(): await _on_affair(card))
+		if not card.get("done", false):
+			spots["affair:%d" % i] = b
+		side_box.add_child(b)
+
+
+func _on_affair(card: Dictionary) -> void:
+	if busy:
+		return
+	var name_l := Affairs.title(card)
+	if card.get("done", false):
+		await _message(name_l, card["result"])
+		return
+	if Game.hero_ap <= 0:
+		await _message(name_l, Affairs.body(Game, card) + "\n\n이번 계절에는 일할 틈이 없습니다.")
+		return
+	var opts: Array = Affairs.def(card["id"])["opts"]
+	var ok: Array = range(opts.size()).filter(func(i): return Affairs.can(Game, opts[i]))
+	var text := Affairs.body(Game, card)
+	if ok.size() < opts.size():
+		text += "\n\n금이 모자라 고를 수 없는 답이 있습니다."
+	var i: int = await _choose(name_l, text, ok.map(func(k): return Affairs.option_text(Game, card, opts[k])) + ["나중에 정한다"])
+	if i < 0 or i >= ok.size():
+		return
+	var res := Affairs.answer(Game, card, ok[i])
+	_refresh()
+	if res != "":
+		await _message(name_l, res)
+
+
 func _hero_panel() -> void:
 	if not Game.people.has(Game.hero):
 		return
@@ -1583,6 +1644,8 @@ func _hero_panel() -> void:
 	var info_l = "%s · %s\n공적 %d/%d · 영향력 %d · 충성 %d\n재산 금 %d · 녹봉 %s\n지금 %d세 (%d년생쯤), %d세 무렵까지 산다고 전한다" % [Offices.track_name(g) + (" · " + Offices.bone(Game, g) if Offices.bone(Game, g) != "" else ""), Offices.label(Game, g), g["merit"], Court.next_merit(Game, g), g["infl"], g["loy"],
 		g["gold"], ("계절마다 금 %d (나라 창고에서)" % pay) if pay > 0 else "없음", Game.age(g), g["a"] - 20, g["d"] - g["a"] + 20]
 	side_box.add_child(_hint(info_l))
+	if Affairs.on(Game):
+		_affair_rows()
 	if Travel.on(g) and not Game.commands_nation():
 		_travel_rows("길을 가는 중", [g], side_box)
 	if Bonds.me(Game) != "" and Game.cities.has(g["c"]):
