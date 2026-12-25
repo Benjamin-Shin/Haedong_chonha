@@ -34,6 +34,7 @@
 - 자동 공성전(일기토·계략), 인물 등장·사망, 분기점 3개(우륵 망명, 나제동맹, 관산성), 중원 왕조 교체(수·당)
 - 연표(실제 역사와 갈라진 순간 기록), 저장·불러오기
 - 업적(`docs/achievements.md`): 판이 끝나도 남는 기록 60개. 시작 화면과 ESC 메뉴에서 본다
+- 도전 모드(`docs/trials.md`): 시작과 목표와 기한이 정해진 짧은 판 열 가지와 메달. 보통 판에 스스로 거는 제약 네 가지
 - ESC 메뉴: 저장, 옵션(전체 화면, 소리, 게임 설정), 업적, 초기 화면으로, 바탕화면으로. 위쪽 「메뉴」 단추로도 연다 (`scripts/ui/game_menu.gd`)
 - 다국어(`docs/i18n.md`): 한국어, 영어, 일본어, 중국어 간체. 시작 화면이나 옵션 창에서 고른다. 아직 번역하지 않은 글은 한국어로 보인다
 - 창작마당(`docs/mods.md`): 플레이어가 만든 인물, 가문, 사건, 시작 판도, 그림, 곡, 번역을 꾸러미로 넣고 켠다. 본보기 셋이 `mods` 폴더에 있다
@@ -79,6 +80,7 @@ godot --headless --path . --script res://tests/woes_test.gd
 godot --headless --path . --script res://tests/travel_test.gd
 # 업적: 목록의 조건, 얻기, 난이도, 저장, 화면
 godot --headless --path . --script res://tests/feats_test.gd
+godot --headless --path . --script res://tests/trials_test.gd
 # ESC 메뉴: 저장, 옵션, 나가기 (옛 시대, 현대, 싸움)
 godot --headless --path . --script res://tests/game_menu_test.gd
 # 위쪽 줄과 옆 패널: 시대, 네 언어, 긴 이름과 큰 수에서 아이콘과 턴 종료가 남는지 (언어를 붙이면 하나만)
@@ -134,6 +136,7 @@ godot --headless --path . --script res://tests/era_balance.gd -- north_south sil
 | `scripts/core/houses.gd` | 세도 순위, 맞수 가문, 은혜와 원한, 혼담, 가풍 (docs/houses.md) |
 | `scripts/core/heirs.gd` | 후계 점수, 자녀 교육과 성격, 분가와 양자 (docs/heirs.md) |
 | `scripts/core/princes.gd` | 왕자들의 왕위 다툼과 편들기 (docs/princes.md) |
+| `scripts/core/trials.gd`, `scripts/ui/trial_window.gd` | 도전 모드의 판정과 화면, 스스로 거는 제약 (docs/trials.md) |
 | `scripts/core/corp_kin.gd` | 기업 후계자의 지분 다툼, 기업 사이의 은혜와 원한 (docs/corp.md) |
 | `scripts/core/corp.gd`, `scripts/ui/corp_screen.gd` | 현대 기업 가문의 규칙과 화면 (`docs/corp.md`) |
 | `scripts/core/future.gd`, `scripts/ui/future_window.gd` | 미래에만 있는 규칙과 [앞날] 창 (`docs/future.md`) |
