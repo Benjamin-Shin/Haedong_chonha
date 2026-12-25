@@ -978,6 +978,10 @@ func succeed(f: String, prev: String = "") -> void:
 	var gs = gens_of(f)
 	var royals = gs.filter(func(g): return g["royal"])
 	var n = null
+	var crown := Heirs.crown(self, f, prev)   # 왕인 주인공이 태자를 세워 두었으면 그 사람이 잇는다
+	if crown != "":
+		n = people[crown]
+		royals = []
 	if HOUSES.has(f):
 		# 한 왕실이 끝까지 이어진 나라는 다른 성의 왕족(예: 훗날 발해를 세울 대씨)에게 왕위가 넘어가지 않는다. 찬탈했으면 찬탈한 가문이 왕실이다
 		var house := _house_of(f, prev)
@@ -995,6 +999,8 @@ func succeed(f: String, prev: String = "") -> void:
 			pos[r["id"]] = order.find(r["id"])
 		royals.sort_custom(func(a, b): return [rank.call(a), a["a"], pos[a["id"]]] < [rank.call(b), b["a"], pos[b["id"]]])
 		n = royals[0]
+	elif n != null:
+		pass
 	elif _from_before(f) or HOUSES.has(f) and not gs.is_empty():
 		# 앞 시대에서 이어 온 나라(예: 조선 시대의 고구려)는 이 시대 명단에 왕족이 없다. 남의 역사 인물이 왕이 되지 않게 왕실의 먼 핏줄이 잇는다
 		n = _royal_kin(f, prev)
@@ -1609,20 +1615,21 @@ func line_head() -> String:
 	if mode == "person" or mode == "clan":
 		if hero != "" and people.has(hero) and people[hero]["st"] in ["act", "free", "civ", "captive"]:
 			return hero
-		var h := Peril.heir(self) if people.has(hero) and Peril.is_stain(self, hero) else _living_descendant(hero)
+		var h := Peril.heir(self) if people.has(hero) and Peril.is_stain(self, hero) else Heirs.choose(self, hero)
 		if h == "" and mode == "clan":
 			var best = -1
 			for g in people.values():
-				if g["clan"] == lead and g["st"] in ["act", "free", "civ"] and not g.get("barred", false):
+				if g["clan"] == lead and g["st"] in ["act", "free", "civ"] and not g.get("barred", false) and not Heirs.is_out(self, g["id"]):
 					pv(g)
 					var sc: int = g["off"] * 100 + g["fame"] + g["s"][4]
 					if sc > best:
 						best = sc
 						h = g["id"]
-		if h == "" and Peril.unbar(self):
+		if h == "" and (Heirs.recall(self) or Peril.unbar(self)):
 			return line_head()
 		if h != "":
 			var old: String = people[hero]["name"] if people.has(hero) else ""
+			Heirs.pass_on(self, hero, h)
 			Bonds.inherit(self, hero, h)
 			Party.inherit(self, hero, h)
 			hero = h
@@ -1630,19 +1637,6 @@ func line_head() -> String:
 			add_chron("%s의 뒤를 %s이(가) 잇다." % [old, people[h]["name"]], "turn")
 			add_log("이제 %s을(를) 맡는다. (%s)" % [people[h]["name"], role(people[h])], "good")
 		return h
-	return ""
-
-## 자손 가운데 살아 있는 사람 (세대가 가까운 순, 활동 중인 사람 먼저).
-func _living_descendant(pid: String) -> String:
-	var queue: Array = [pid]
-	while not queue.is_empty():
-		var cur: String = queue.pop_front()
-		var kids: Array = people.values().filter(func(g): return g["father"] == cur)
-		kids.sort_custom(func(a, b): return a["a"] < b["a"])
-		for k in kids:
-			if k["st"] in ["act", "free", "civ"] and not k.get("barred", false):
-				return k["id"]
-			queue.append(k["id"])
 	return ""
 
 ## 주인공을 따라 맡는 나라(지도 색, 상단 표시)를 바꾼다. 가문이 끊기면 게임이 끝난다.
@@ -1974,6 +1968,7 @@ func end_turn() -> void:
 	Woes.season(self)     # 재해가 추수를 깎으므로 살림보다 먼저
 	_economy()
 	_pay_salaries()
+	Relief.season(self)
 	Royal.season(self)    # 봄 세금이 들어온 뒤에 왕이 쓰고, 추수가 들어온 뒤에 묵은 것이 축난다
 	_drift_relations()
 	dip_used = false
@@ -2302,6 +2297,7 @@ func _yearly() -> void:
 	Bonds.yearly(self)
 	Party.yearly(self)
 	Houses.yearly(self)
+	Heirs.yearly(self)
 
 
 ## 지도 밖 본국을 둔 세력(중원 왕조, 돌궐)은 해마다 본국에서 병력과 물자가 온다.
@@ -3619,6 +3615,7 @@ func note_circle() -> void:
 func _meet_battle(res: Dictionary) -> void:
 	if res["af"] != player and res["df"] != player:
 		return
+	Relief.scar(self, cities[res["tgt"]], res["D"]["def"], res["win"])
 	var place: String = cities[res["tgt"]]["name"]
 	for side in ["A", "D"]:
 		meet(res[side]["g"], "%s 전투" % place)

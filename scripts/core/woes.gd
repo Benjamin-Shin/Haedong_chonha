@@ -340,7 +340,8 @@ static func decide(game, w: Dictionary) -> void:
 ## 고른 대응을 풀어 쓴 말
 static func said(id: String) -> String:
 	return {"open": "창고를 열어 굶주린 이를 먹인다", "half": "창고를 절반만 연다", "tax": "세금을 덜어 준다", "buy": "이웃 나라에서 곡식을 사 온다",
-		"doctor": "의원과 약재를 보낸다", "shut": "길을 막는다", "wall": "무너진 성벽을 고친다", "leave": "손을 쓰지 않는다"}[id]
+		"doctor": "의원과 약재를 보낸다", "shut": "길을 막는다", "wall": "무너진 성벽을 고친다", "leave": "손을 쓰지 않는다",
+		"few": "가장 어려운 성에만 창고를 연다", "beg": "왕에게 도움을 청한다"}[id]
 
 
 static func _purse(game, w: Dictionary) -> Dictionary:
@@ -376,6 +377,10 @@ static func seller(game, w: Dictionary) -> String:
 static func options(game, w: Dictionary) -> Array:
 	var P := _purse(game, w)
 	var out: Array = []
+	var fief: bool = game.cities[w["cities"][0]].has("store") and w["f"] == game.player and not game.commands_nation()
+	if fief and not w.get("begged", false):
+		var hope := Relief.chance(game, _doctor_cost(game, w), 0) if w["k"] == "plague" else Relief.chance(game, 0, food_need(game, w))
+		out.append({"id": "beg", "text": ("왕에게 의원과 약재를 청한다" if w["k"] == "plague" else "왕에게 곡식을 청한다") + " · 들어줄 가망 %d%% (나라 곳간에서 나간다)" % hope, "ok": true})
 	if w["k"] == "plague":
 		var d := _doctor_cost(game, w)
 		out.append({"id": "doctor", "text": "의원과 약재를 보낸다 · 금 %d (번지지 않고 민심 +5)" % d, "ok": P["gold"] >= d})
@@ -384,6 +389,9 @@ static func options(game, w: Dictionary) -> Array:
 		var need := food_need(game, w)
 		out.append({"id": "open", "text": "창고를 연다 · 군량 %d (민심 +10, 뒤끝이 없다)" % need, "ok": P["food"] >= need})
 		out.append({"id": "half", "text": "절반만 연다 · 군량 %d (민심 +4, 뒤끝이 조금 남는다)" % (need / 2), "ok": P["food"] >= need / 2})
+		if w["cities"].size() >= 3:
+			var m := food_need(game, {"cities": neediest(game, w)})
+			out.append({"id": "few", "text": "가장 어려운 성에만 연다: %s · 군량 %d (그 성은 민심 +10, 나머지는 돌보지 못한다)" % [places(game, neediest(game, w)), m], "ok": P["food"] >= m})
 		if w["k"] == "quake":
 			var g: int = WALL_PER * w["cities"].size()
 			out.append({"id": "wall", "text": "성벽부터 고친다 · 금 %d (무너진 성벽을 절반 되살린다, 뒤끝이 조금 남는다)" % g, "ok": P["gold"] >= g})
@@ -396,11 +404,31 @@ static func options(game, w: Dictionary) -> Array:
 	return out
 
 
+## 민심이 낮은 순서로 절반
+static func neediest(game, w: Dictionary) -> Array:
+	var ids: Array = w["cities"].duplicate()
+	ids.sort_custom(func(a, b): return game.cities[a]["loy"] < game.cities[b]["loy"])
+	return ids.slice(0, ceili(ids.size() / 2.0))
+
+
+## 플레이어의 나라를 다스리는 컴퓨터 왕은 성격대로 돕는다 (relief.md)
+static func _king_pick(game, w: Dictionary, ok: Dictionary) -> String:
+	var aid: float = Royal.def(game, w["f"])["aid"]
+	if w["k"] == "plague":
+		return "doctor" if ok["doctor"] and randf() < aid else "shut"
+	for id in ["open", "half", "tax"]:
+		if ok[id] and randf() < aid:
+			return id
+	return "leave"
+
+
 ## 컴퓨터가 고르는 대응: 창고가 넉넉하면 열고, 모자라면 덜 드는 길로
 static func _ai_pick(game, w: Dictionary) -> String:
 	var ok := {}
 	for o in options(game, w):
 		ok[o["id"]] = o["ok"]
+	if w["f"] == game.player and not game.commands_nation():
+		return _king_pick(game, w, ok)
 	if w["k"] == "plague":
 		return "doctor" if ok["doctor"] and randf() < 0.7 else "shut"
 	var P := _purse(game, w)
@@ -418,6 +446,24 @@ static func answer(game, w: Dictionary, id: String) -> void:
 		game.woes.erase(w)
 		return
 	var P := _purse(game, w)
+	if id == "beg":
+		var sick: bool = w["k"] == "plague"
+		var got := Relief.beg(game, _doctor_cost(game, w) if sick else 0, 0 if sick else food_need(game, w))
+		w["reply"] = got["text"]
+		if not got["ok"]:
+			w["begged"] = true
+			w["ask"] = true
+			return
+		id = "doctor" if sick else "open"
+		P = {"gold": 1 << 30, "food": 1 << 30}   # 나라 곳간에서 이미 나갔다
+	elif id == "few":
+		var rest := w.duplicate(true)
+		w["cities"] = neediest(game, w)
+		rest["id"] += "_rest"
+		rest["cities"] = rest["cities"].filter(func(x): return not x in w["cities"])
+		game.woes.append(rest)
+		answer(game, rest, "leave")
+		id = "open"
 	var need := food_need(game, w)
 	var loy := 0
 	w["soft"] = 0
