@@ -291,6 +291,7 @@ static func build_corp(c: Corp) -> Dictionary:
 		facts.append(["기업 가치", "%s · 가문의 몫 %s" % [Corp.money(r["value"]), Corp.money(r["legacy"])]])
 	if r.has("scores") and not lost:
 		facts.append(["점수", "기술 %d · 영향력 %d · 가문 명성 %d · 모두 %d점 (300점 만점)" % [r["scores"][0], r["scores"][1], r["scores"][2], r["sum"]]])
+	facts.append(["난이도 (가장 낮았던 때)", Difficulty.lowest(c)])
 	if not c.trail.is_empty() and int(c.trail[0]["y"]) <= c.start_year + 1:
 		_leaders(facts, "회사를 이끈 회장", _heads(c.trail))
 	var text := ""
