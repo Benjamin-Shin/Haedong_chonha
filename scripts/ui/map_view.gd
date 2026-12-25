@@ -279,6 +279,8 @@ func _draw() -> void:
 	for r in Game.trade["routes"]:
 		if GameData.city_pos.has(r["from"]) and GameData.city_pos.has(r["to"]):
 			_dashed_curve(GameData.city_pos[r["from"]], GameData.city_pos[r["to"]], TRADE_CUT if int(r["cut"]) > Game.t else TRADE_ROUTE, 2.2 / z + 0.4, 3.0)
+		elif r.get("far", "") != "" and GameData.city_pos.has(r["from"]):
+			_dashed_curve(GameData.city_pos[r["from"]], _far_exit(r["far"]), TRADE_CUT if int(r["cut"]) > Game.t else TRADE_ROUTE, 2.2 / z + 0.4, 3.0)
 	# 길 위의 지형: 강을 건너는 곳(물결 두 줄)과 산을 넘는 고갯길(봉우리 꺾쇠). 전투에서 수비 측이 유리하다
 	var seen := {}
 	var boats: Array = []
@@ -398,6 +400,17 @@ func _draw() -> void:
 		if force or not placed.any(func(r): return r.intersects(tr_r)):
 			placed.append(tr_r)
 			_plate(tr_r, tr_t, fs * 0.78, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.6))
+	# 먼 나라로 가는 길 끝에 나라 이름을 적는다
+	var ends_at := {}
+	var fs_far := fs * 0.85
+	for r in Trade.far_routes(Game):
+		var at := _far_exit(r["far"])
+		var name: String = Trade.partner_name(Game, r)
+		var n: int = ends_at.get(at, 0)
+		ends_at[at] = n + 1
+		var box = _plate_rect(at - Vector2(0, n * fs_far * 1.4), name, fs_far, font)
+		box.position.x = maxf(4.0, box.position.x)
+		_plate(box, name, fs_far, Color("ffe3a6"), font, Color(0.10, 0.07, 0.05, 0.75))
 	# 재해: 성 옆에 갈래를 적는다. 조짐은 누렇게, 닥친 것은 붉게, 뒤끝은 잿빛
 	for id in order:
 		if not below.has(id):
@@ -645,6 +658,15 @@ func _dotted(a: Vector2, b: Vector2, col: Color, r: float, gap: float) -> void:
 
 
 ## 바닷길: 살짝 휘어진 점선.
+## 먼 나라로 가는 길이 지도를 벗어나는 곳: 바닷길은 남쪽 끝, 뭍길은 서쪽 끝
+func _far_exit(id: String) -> Vector2:
+	var far := Trade.far_def(id)
+	var p: Dictionary = GameData.map["projection"]
+	if far["way"] == "land":
+		return Vector2(8.0, GameData.project(0, 42.0).y)
+	return Vector2(clampf(GameData.project(far["lon"], 0).x, 8.0, p["width"] - 8.0), p["height"] - 14.0)
+
+
 func _dashed_curve(a: Vector2, b: Vector2, col: Color, width: float, dash: float) -> void:
 	var mid = (a + b) / 2 + (b - a).orthogonal().normalized() * a.distance_to(b) * 0.12
 	var pts = PackedVector2Array()

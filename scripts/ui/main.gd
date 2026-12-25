@@ -3592,6 +3592,9 @@ func _on_caravan() -> void:
 	box.add_child(_text("%s에서 떠나 한 계절에 다녀옵니다. 가진 재산은 금 %d입니다." % [Game.cities[g["c"]]["name"], g["gold"]]))
 	var too = OptionButton.new()
 	for id in to:
+		if id.begins_with(Trade.FAR):
+			too.add_item("%s · 먼 나라에서 온 상인" % Trade.far_def(id.trim_prefix(Trade.FAR))["name"])
+			continue
 		if not Spy.sees(Game, id):
 			too.add_item("%s (%s) · %s" % [Game.cities[id]["name"], Game.fname(Game.cities[id]["f"]), "바닷길" if Trade.by_sea(g["c"], id) else "뭍길"])
 			continue
