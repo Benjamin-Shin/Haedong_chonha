@@ -21,6 +21,7 @@ const AIM_P := {"yeonui": 0.08, "cheonha": 0.2}   # 해마다 다른 나라가 �
 const AIM_YEARS := 6         # 땅을 노리는 햇수
 const AIM_REST := {"yeonui": 25, "cheonha": 8}   # 그 뒤 다시 노리기까지의 햇수
 const AIM_FULL := 1.2
+const AIM_LOW := 0.8         # 연의에서 플레이어의 나라가 처음의 이만큼으로 줄면 다른 나라도 더 노리지 않는다
 const AIM_MAX := {"yeonui": 2, "cheonha": 5}     # 성을 이만큼 얻으면 그만둔다
 const AIM_BOLD := 0.25       # 노리는 땅이 있는 나라가 더 호전적인 만큼
 
@@ -520,26 +521,50 @@ static func _prey(game, f: String, by_sea := true) -> Array:
 
 ## a가 b의 땅을 노리는가. 그러면 시대의 오랜 평화(era.json rules.peace)도 a를 막지 못한다.
 static func aims_at(game, a: String, b: String) -> bool:
-	if _sated(game, a):
+	if _sated(game, a) or _spent(game, b):
 		return false
 	if game.goals["aims"].has(a):
 		var x: Dictionary = game.goals["aims"][a]
 		return x["to"] == b and game.t < x["stop"] and game.cities_of(a).size() < x["had"] + int(AIM_MAX.get(game.fixity, 0))
 	if a != game.goals["f"] or game.fixity == "silrok" or game.commands_nation():
 		return false
+	return game.goals["now"].keys().any(func(s): return _wants(game, s, b))
+
+
+## 우리 나라의 컴퓨터 왕이 세운 이 목표가 b의 땅을 노리는가
+static func _wants(game, s: String, b: String) -> bool:
+	var now: Dictionary = game.goals["now"][s]
+	var d := def(now["id"])
+	var aim = d.get("aim")
+	if aim is Array:
+		return b in aim
+	return aim is String and aim == "ids" and game.cities_of(game.goals["f"]).size() < now["had"] + d["need"]["ids"].size() + int(AIM_MAX[game.fixity]) and d["need"]["ids"].any(func(id): return game.cities.has(id) and game.cities[id]["f"] == b)
+
+
+## 땅을 노리는 뜻 때문에 a가 b를 칠 수 있는가. 노리는 쪽은 뜻을 품은 동안, 그 상대는 되받아치는 만큼만이다.
+## 되받아치는 쪽도 노리는 쪽과 같은 수의 성을 얻으면 멈춘다. 그러지 않으면 북벌을 품은 수십 년 동안 청이 끝없이 밀고 내려온다.
+static func opens(game, a: String, b: String) -> bool:
+	return aims_at(game, a, b) or aims_at(game, b, a) and game.cities_of(b).size() > _had(game, b, a) - int(AIM_MAX.get(game.fixity, 0))
+
+
+## b가 a의 땅을 노리기 시작했을 때 b의 성 수
+static func _had(game, b: String, a: String) -> int:
+	if game.goals["aims"].has(b):
+		return int(game.goals["aims"][b]["had"])
+	var out := 0
 	for s in game.goals["now"]:
-		var d := def(game.goals["now"][s]["id"])
-		var aim = d.get("aim")
-		if aim is Array and b in aim:
-			return true
-		if aim is String and aim == "ids" and game.cities_of(a).size() < game.goals["now"][s]["had"] + d["need"]["ids"].size() + int(AIM_MAX[game.fixity]) and d["need"]["ids"].any(func(id): return game.cities.has(id) and game.cities[id]["f"] == b):
-			return true
-	return false
+		if _wants(game, s, a):
+			out = maxi(out, int(game.goals["now"][s]["had"]))
+	return out
 
 
 ## 연의의 컴퓨터 왕은 처음보다 성이 다섯에 하나 넘게 늘면 더 욕심내지 않는다
 static func _sated(game, f: String) -> bool:
 	return game.fixity == "yeonui" and f == game.goals["f"] and game.goals["size"] > 0 and game.cities_of(f).size() >= game.goals["size"] * AIM_FULL
+
+
+static func _spent(game, f: String) -> bool:
+	return game.fixity == "yeonui" and f == game.goals["f"] and game.goals["size"] > 0 and game.cities_of(f).size() <= game.goals["size"] * AIM_LOW
 
 
 static func bold(game, f: String) -> float:

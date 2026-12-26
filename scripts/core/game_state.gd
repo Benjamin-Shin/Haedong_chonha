@@ -208,7 +208,7 @@ func set_rel(a: String, b: String, v: float) -> void:
 ## 시대 규칙의 오랜 평화 (era.json rules.peace): 그 기간에는 컴퓨터 세력끼리, 또 컴퓨터가 먼저 상대를 치지 않는다.
 ## 어느 한쪽이 먼저 공격하면 그 평화는 깨진다.
 func at_peace(a: String, b: String) -> bool:
-	if Goals.aims_at(self, a, b) or Goals.aims_at(self, b, a):   # 땅을 노리는 동안만. 뜻을 접으면 평화가 돌아온다
+	if Goals.opens(self, a, b):   # 땅을 노리는 동안만. 뜻을 접으면 평화가 돌아온다
 		return false
 	# 다물을 내건 나라(a)는 옛 땅을 쥔 상대(b)와의 오랜 평화를 먼저 깬다. 상대가 먼저 쳐들어오지는 않는다.
 	if dammul_on(a) and b in GameData.rule("dammul").get("break_peace_with", []):
