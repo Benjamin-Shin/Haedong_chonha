@@ -175,6 +175,18 @@ func _aims() -> void:
 	G.goals["aims"]["ming"]["had"] -= 5
 	_check(G.at_peace("ming", "joseon"), "얻을 만큼 얻으면 그만둔다")
 	G.goals["aims"].clear()
+	# 되받아치는 쪽에도 한도가 있다
+	G.goals["aims"]["ming"] = {"to": "joseon", "stop": 99, "until": 199, "had": G.cities_of("ming").size()}
+	_check(not G.at_peace("joseon", "ming"), "노리는 나라에는 되받아친다")
+	G.goals["aims"]["ming"]["had"] += 5
+	_check(G.at_peace("joseon", "ming") and not G.at_peace("ming", "joseon"), "되받아 얻을 만큼 얻으면 멈춘다")
+	G.fixity = "yeonui"
+	G.goals["aims"]["ming"]["had"] -= 5
+	_check(not G.at_peace("ming", "joseon"), "연의에서도 플레이어의 나라를 노린다")
+	G.goals["size"] = ceili(G.cities_of("joseon").size() / 0.8) + 1
+	_check(G.at_peace("ming", "joseon"), "연의에서는 이미 많이 줄어든 나라를 더 노리지 않는다")
+	G.fixity = "cheonha"
+	G.goals["aims"].clear()
 	_year(1420)
 	for i in 40:
 		O._aims(G)
