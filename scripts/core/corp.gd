@@ -9,6 +9,7 @@ const DIR := "res://data/era_contemporary/"
 const SAVE_VERSION := 1
 const FUTURE_YEAR := 2030        # 이 해부터 미래
 const MODERN_END := 2029
+const FUTURE_END := 2130
 const SEASONS := ["봄", "여름", "가을", "겨울"]
 const STATS := ["경영", "추진", "안목", "협상", "인망"]
 const AP := 4                    # 계절마다 회장이 결재하는 횟수
@@ -293,7 +294,7 @@ func new_game(o: Dictionary, seed_n: int = -1) -> void:
 func enter_future() -> void:
 	var r := result()
 	stage = "future"
-	end_year = 2100
+	end_year = FUTURE_END
 	over = ""
 	ap = AP
 	Future.start(self, [20, 15, 11, 8, 6][mini(r["rank"], 5) - 1] + mini(gen * 2, 10))
@@ -302,7 +303,7 @@ func enter_future() -> void:
 	stories.append({"id": "future_intro", "title": "2030년", "date": date_str(), "lines": [
 		"여기서부터는 아무도 겪지 않은 시간입니다. 나오는 일은 모두 지어낸 것입니다.",
 		"사람은 줄고, 바다는 뜨거워지고, 기계는 사람보다 먼저 답을 내놓습니다. %d년을 이어 온 %s이(가) 재계 %d위로 이 해를 맞습니다." % [year() - start_year, firm()["name"], r["rank"]],
-		"2100년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % Future.union_def(self)["name"]]})
+		"%d년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % [FUTURE_END, Future.union_def(self)["name"]]]})
 	_run_events()
 	_market()
 
@@ -311,7 +312,7 @@ func new_future(o: Dictionary, seed_n: int = -1) -> void:
 	if seed_n >= 0:
 		rng.seed = seed_n
 	start_year = FUTURE_YEAR
-	end_year = 2100
+	end_year = FUTURE_END
 	stage = "future"
 	var fd := Future.data()
 	var org: Dictionary = fd["origins"].filter(func(x): return x["id"] == o["origin"])[0]
@@ -338,7 +339,7 @@ func new_future(o: Dictionary, seed_n: int = -1) -> void:
 	stories.append({"id": "future_intro", "title": "2030년", "date": date_str(), "lines": [
 		"여기서부터는 아무도 겪지 않은 시간입니다. 나오는 일은 모두 지어낸 것입니다.",
 		"사람은 줄고, 바다는 뜨거워지고, 기계는 사람보다 먼저 답을 내놓습니다. %s의 작은 건물에 새 간판이 걸렸습니다. '%s'. 창업주 %s의 손에 남은 돈은 %s." % [city_def(f["home"])["name"], f["name"], person(f["chair"])["name"], money(f["cash"])],
-		"2100년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % Future.union_def(self)["name"]]})
+		"%d년까지 화성에 스스로 살아가는 도시를 세우거나 %s을(를) 이루십시오. 위쪽의 '앞날'에서 시작합니다." % [FUTURE_END, Future.union_def(self)["name"]]]})
 	_run_events()
 	_market()
 	Epilogue.mark_corp(self)
@@ -1427,14 +1428,18 @@ func end_turn() -> void:
 		return
 	if t == (2001 - start_year) * 4 and start_year < 2000:
 		_millennium()
+	_open_season()
+	Feats.check_corp(self)
+	Trials.check(self)
+
+## 새 계절에 벌어지는 일
+func _open_season() -> void:
 	_run_events()
 	_weather()
 	_offers()
 	CorpKin.season(self)
 	_strikes()
 	_market()   # 지도와 창에 이번 계절의 전망을 보여 준다
-	Feats.check_corp(self)
-	Trials.check(self)
 
 func _bankrupt(f: Dictionary) -> void:
 	if f["id"] != me and not f.get("saved", false):
@@ -2196,13 +2201,32 @@ func load_game(from: String = save_path) -> bool:
 	var d = f.get_var()
 	if not d is Dictionary or d.get("v", 0) != SAVE_VERSION:
 		return false
+	var reopened := _lengthen(d)
 	for k in SAVED:
 		if d.has(k):
 			set(k, d[k])
 	if stage == "contemporary":
 		end_year = MODERN_END   # 2000년에 끝나던 예전 저장도 이어서 할 수 있다
 	Future.reopen(self)
+	if reopened:
+		# 결산하느라 열지 못한 2101년 봄을 이제 연다
+		Epilogue.mark_corp(self)
+		Future.century(self)
+		_open_season()
 	return true
+
+## 2100년에 끝나던 예전 미래의 저장을 FUTURE_END까지 늘린다. 이미 2100년 결산을 마친 판이면 다시 열고 true.
+## 이기고 마친 판과 끝난 도전은 그대로 둔다.
+static func _lengthen(d: Variant) -> bool:
+	if not d is Dictionary or d.get("stage", "") != "future" or int(d.get("end_year", FUTURE_END)) >= FUTURE_END:
+		return false
+	var ended: bool = d.get("over", "") == "end"
+	if ended and not d.get("trial", {}).is_empty():
+		return false
+	d["end_year"] = FUTURE_END
+	if ended:
+		d["over"] = ""
+	return ended
 
 ## 저장된 판의 {variant, stage, name, when, over}. over는 더 이어 할 것이 없고 결말만 볼 수 있는 판인가. 없거나 읽지 못하면 {}.
 ## 가상 역사는 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
@@ -2211,6 +2235,7 @@ static func saved_info(from: String = save_path) -> Dictionary:
 	if f == null:
 		return {}
 	var d = f.get_var()
+	_lengthen(d)
 	if not d is Dictionary or not d.has("t") or not d.has("firms"):
 		return {}
 	var st: String = d.get("stage", "contemporary")

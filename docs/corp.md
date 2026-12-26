@@ -89,7 +89,7 @@
 ```
 godot --headless --path . --script res://tests/corp_test.gd -- 8      # 자동 플레이로 1953~2029년 8판, 저장
 godot --headless --path . --script res://tests/corp_test.gd -- 8 goguryeo   # 가상 역사
-godot --headless --path . --script res://tests/corp_ui_test.gd        # 화면의 창과 단추를 눌러 2100년까지 (-- 0, 1, 2로 나누어 돌릴 수 있다)
+godot --headless --path . --script res://tests/corp_ui_test.gd        # 화면의 창과 단추를 눌러 2130년까지 (-- 0, 1, 2로 나누어 돌릴 수 있다)
 godot --headless --path . --script res://tests/corp_guide_test.gd     # 길잡이를 시키는 대로 따라가기, 귀띔, 도움말, 저장
 ```
 

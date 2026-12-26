@@ -324,9 +324,9 @@ static func build_corp(c: Corp) -> Dictionary:
 			out["title"] = "현대 결산 · " + r["title"]
 			text = "2029년이 저뭅니다. 폐허의 작은 가게에서 %d년이 흘렀습니다." % (c.end_year + 1 - c.start_year)
 		_:
-			out["art"] = ["end_future_2100"]
-			out["title"] = ("승리 · " if out["win"] else "2100년 결산 · ") + r["title"]
-			text = "2100년이 저뭅니다. "
+			out["art"] = ["end_future_2130"]
+			out["title"] = ("승리 · " if out["win"] else "2130년 결산 · ") + r["title"]
+			text = "2130년이 저뭅니다. "
 			text += "%s의 꿈을 이룬 가문으로 남았습니다." % Future.union_def(c)["name"] if "union" in won else "화성의 도시는 아직 지구의 손을 놓지 못했습니다."
 	out["text"] = Corp.josa(text)
 	return out

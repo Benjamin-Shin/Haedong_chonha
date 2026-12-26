@@ -1,6 +1,6 @@
 # 엔딩과 돌아보기
 
-통일, 시대의 끝, 멸망, 대 끊김, 기업의 부도, 현대 결산, 2100년 결산, 화성 도시, 통일·연합이 모두 같은 창(`scripts/ui/ending_window.gd`)으로 끝난다. 그림, 글, 이 판의 기록, 판도(기업은 재계 순위)의 흐름, 시대마다 지나온 길을 보여 준다. 보여 줄 것은 `scripts/core/epilogue.gd`(`Epilogue`)가 만든다.
+통일, 시대의 끝, 멸망, 대 끊김, 기업의 부도, 현대 결산, 2130년 결산, 화성 도시, 통일·연합이 모두 같은 창(`scripts/ui/ending_window.gd`)으로 끝난다. 그림, 글, 이 판의 기록, 판도(기업은 재계 순위)의 흐름, 시대마다 지나온 길을 보여 준다. 보여 줄 것은 `scripts/core/epilogue.gd`(`Epilogue`)가 만든다.
 
 ## 돌아보기의 재료
 
@@ -12,7 +12,7 @@
 
 ## 그림과 글
 
-`events/end_unify_<시대>`, `end_unify_other`(남이 통일함), `end_year_<시대>`, `end_fall`(조선과 근대는 `end_fall_<시대>`), `end_line`, `end_corp_bankrupt`, `end_corp_line`, `end_corp_2029`, `end_future_2100`, `end_union_asia`. 화성 도시와 통일은 사건 그림(`future_mars_city`, `future_union_5`)을 같이 쓴다. 어느 나라로 끝나도 맞도록 그림의 깃발에는 글자를 넣지 않는다.
+`events/end_unify_<시대>`, `end_unify_other`(남이 통일함), `end_year_<시대>`, `end_fall`(조선과 근대는 `end_fall_<시대>`), `end_line`, `end_corp_bankrupt`, `end_corp_line`, `end_corp_2029`, `end_future_2130`, `end_union_asia`. 화성 도시와 통일은 사건 그림(`future_mars_city`, `future_union_5`)을 같이 쓴다. 어느 나라로 끝나도 맞도록 그림의 깃발에는 글자를 넣지 않는다.
 
 실제 역사와 견주는 글은 `data/endings.json`에 있다.
 
@@ -24,7 +24,8 @@
 
 끝난 판도 저장 칸에 남는다. 시작 화면의 단추는 "이어하기" 대신 "결말 보기"가 되고, 누르면 결산이나 엔딩 창을 다시 보여 준다 (`Game.saved_over`, `Corp.saved_info`의 `over`, `TrialWindow.saved`의 `over`).
 
-- 기업의 판은 마지막 겨울을 넘기며 끝나므로 `t`가 이듬해 봄(2101년 봄)을 가리킨다. 화면과 연표에는 `Corp.when_str`이 마지막 해의 겨울로 적는다. 저장의 `t`는 고치지 않는다.
+- 기업의 판은 마지막 겨울을 넘기며 끝나므로 `t`가 이듬해 봄(2131년 봄)을 가리킨다. 화면과 연표에는 `Corp.when_str`이 마지막 해의 겨울로 적는다. 저장의 `t`는 고치지 않는다.
+- 2100년에 끝나던 예전 저장은 끝난 판으로 치지 않고 2101년 봄부터 이어진다 (`Corp._lengthen`, `docs/future.md`).
 - 2029년 결산은 끝난 판으로 치지 않는다. 미래의 첫 계절로 저장되어 이어진다.
 - 기업의 부도와 대 끊김은 끝난 판으로 저장하지 않는다. 저장에는 그 전 계절이 남아 다시 해 볼 수 있다.
 

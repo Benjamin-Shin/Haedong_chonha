@@ -199,7 +199,7 @@ func _run() -> void:
 		for i in r.get("likes", []):
 			_check(i in ids, "좋아하는 업종 " + i)
 	for e in c0.event_defs:
-		_check(int(e["year"]) >= 1953 and int(e["year"]) <= 2100, "사건 해 " + e["id"])
+		_check(int(e["year"]) >= 1953 and int(e["year"]) <= 2130, "사건 해 " + e["id"])
 	# 끝까지
 	for n in games:
 		var c = Corp.new()

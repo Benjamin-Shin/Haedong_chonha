@@ -1954,12 +1954,52 @@
       "note": "엔딩 삽화: 폐허에서 여기까지"
     },
     {
-      "file": "events/end_future_2100.webp",
+      "file": "events/end_future_2130.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-26",
+      "license": "자체 제작",
+      "note": "엔딩 삽화: 2130년의 새벽"
+    },
+    {
+      "file": "events/corp_f_moontown.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-26",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2104년, 달의 골목"
+    },
+    {
+      "file": "events/corp_f_border.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-26",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2108년, 아무도 밟지 않은 숲"
+    },
+    {
+      "file": "events/corp_f_storm.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-26",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2114년, 이름이 모자란 태풍"
+    },
+    {
+      "file": "events/corp_f_probe.webp",
+      "made_with": "OpenAI gpt-image-2.6 이미지 생성",
+      "by": "Benjamin",
+      "date": "2026-12-26",
+      "license": "자체 제작",
+      "note": "사건 삽화: 2124년, 다른 별로 떠난 편지"
+    },
+    {
+      "file": "events/future_2100.webp",
       "made_with": "OpenAI gpt-image-2.6 이미지 생성",
       "by": "Benjamin",
       "date": "2026-12-24",
       "license": "자체 제작",
-      "note": "엔딩 삽화: 2100년의 밤"
+      "note": "사건 삽화: 2100년의 밤"
     },
     {
       "file": "events/end_union_asia.webp",

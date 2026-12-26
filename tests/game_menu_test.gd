@@ -238,7 +238,7 @@ func _back_to_title() -> void:
 	await _frames(10)
 	_check(main.title_screen.visible, "결말을 닫으면 시작 화면으로")
 
-## 2100년에 끝난 기업의 저장(t는 2101년 봄)과 2029년 결산 뒤의 저장이 시작 화면에 어떻게 보이는지
+## 2130년에 끝난 기업의 저장(t는 2131년 봄), 2100년에 끝나던 예전 저장, 2029년 결산 뒤의 저장이 시작 화면에 어떻게 보이는지
 func _corp_ended() -> void:
 	var Corp = load("res://scripts/core/corp.gd")
 	var was: String = Corp.save_path
@@ -248,20 +248,34 @@ func _corp_ended() -> void:
 	c.new_future({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "orbit", "city": "daejeon"}, 7)
 	c.stories.clear()
 	c.prompts.clear()
-	c.t = (2101 - 2030) * 4
+	c.t = (2131 - 2030) * 4
 	c.over = "end"
 	c.save_game()
 	await _press_title("사국시대")
 	await _press_title("미래")
 	await _frames(10)
 	await _snap("title_corp_ended")
-	await _press_title("끝난 기업의 결말 보기 · 새벽상회, 2100년 겨울")
+	await _press_title("끝난 기업의 결말 보기 · 새벽상회, 2130년 겨울")
 	await _frames(10)
 	_check(_title() == "결산", "끝난 기업은 결산을 다시 보여 준다")
 	await _snap("corp_ended")
 	await _shut()
 	await _frames(10)
 	_check(main.title_screen.visible and Corp.saved_info()["over"], "결산을 닫아도 끝난 판으로 남는다")
+	# 2100년에 끝나던 예전 저장은 2101년 봄부터 이어진다
+	c.t = (2101 - 2030) * 4
+	c.end_year = 2100
+	c.save_game()
+	await _press_title("사국시대")
+	await _press_title("미래")
+	await _frames(10)
+	await _press_title("저장된 기업 이어하기 · 새벽상회, 2101년 봄")
+	await _frames(10)
+	_check("세기를 넘어" in _title(), "예전 저장은 중간 결산부터 이어진다")
+	for s in main.ui.get_children().filter(func(x): return x.has_method("_side_firm")):
+		s.close()
+	await _shut()
+	await _frames(10)
 	# 2029년 결산을 마친 판은 미래의 첫 계절로 남아 이어진다
 	Corp.use_world("", "contemporary")
 	c = Corp.new()

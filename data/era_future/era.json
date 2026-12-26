@@ -2,7 +2,7 @@
  "id": "future",
  "name": "미래",
  "start_year": 2030,
- "end_year": 2100,
+ "end_year": 2130,
  "turns_per_year": 4,
  "seasons": ["봄", "여름", "가을", "겨울"],
  "base": "era_contemporary",

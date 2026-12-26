@@ -1,5 +1,5 @@
 {
- "_note": "미래(2030~2100)의 규칙 자료. 모두 지어낸 것이다. 규칙은 scripts/core/future.gd, 설명은 docs/future.md. cost는 corp.json의 scale을 곱한 값.",
+ "_note": "미래(2030~2130)의 규칙 자료. 모두 지어낸 것이다. 규칙은 scripts/core/future.gd, 설명은 docs/future.md. cost는 corp.json의 scale을 곱한 값.",
  "crises": [
   {
    "id": "pop",
@@ -242,6 +242,71 @@
    ],
    "desc": "부품을 만드는 기계를 만드는 기계.",
    "effect": "화성의 공장 짐과 일이 절반 더 듣는다"
+  },
+  {
+   "id": "tide",
+   "name": "바다 되살리기",
+   "from": 2102,
+   "steps": 4,
+   "cost": 18,
+   "inds": [
+    "clean",
+    "bio"
+   ],
+   "req": [
+    "fusion"
+   ],
+   "desc": "식은 바다에 산호와 해초를 다시 심는다.",
+   "effect": "기후 위기가 천천히 자란다"
+  },
+  {
+   "id": "yard",
+   "name": "달의 조선소",
+   "from": 2104,
+   "steps": 4,
+   "cost": 20,
+   "inds": [
+    "ship",
+    "space"
+   ],
+   "req": [
+    "torch",
+    "mars"
+   ],
+   "desc": "달의 쇠로 배를 지어 달에서 띄운다.",
+   "effect": "한 번에 보낼 수 있는 배가 셋 늘어난다"
+  },
+  {
+   "id": "accord",
+   "name": "기계와 맺은 약속",
+   "from": 2106,
+   "steps": 3,
+   "cost": 17,
+   "inds": [
+    "ai",
+    "robot"
+   ],
+   "req": [
+    "mind"
+   ],
+   "desc": "사람과 기계가 서로에게 지킬 것을 정한다.",
+   "effect": "일자리 위기가 천천히 자라고 모든 사업의 이익률 +1%p"
+  },
+  {
+   "id": "grove",
+   "name": "붉은 별의 숲",
+   "from": 2108,
+   "steps": 4,
+   "cost": 20,
+   "inds": [
+    "bio",
+    "clean"
+   ],
+   "req": [
+    "soil"
+   ],
+   "desc": "화성의 돔 밖에서도 자라는 나무.",
+   "effect": "화성의 살림이 낡지 않고 사람이 더 빨리 는다"
   }
  ],
  "sites": [
