@@ -251,6 +251,7 @@ func _build() -> void:
 	var p := PanelContainer.new()
 	p.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	p.offset_left = -PANEL_W
+	p.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # 글이 길어 넓어져도 화면 밖으로 나가지 않게
 	host._keep_wheel(p)
 	p.offset_top = 58
 	var sb := UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.GOLD.darkened(0.5), 0, 0, 14)
@@ -263,6 +264,9 @@ func _build() -> void:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# 스크롤 막대의 자리를 늘 비워 둔다. 막대가 생길 때 패널이 넓어지면 아래 notice가 두 줄에서 한 줄로 줄고, 그러면 막대가 사라져
+	# 다시 두 줄이 되는 일이 끝없이 되풀이되어 게임이 멈춘다
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	col.add_child(sc)
 	side = VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
