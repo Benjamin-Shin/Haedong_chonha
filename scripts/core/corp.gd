@@ -123,7 +123,12 @@ func season() -> int:
 	return t % 4
 
 func date_str() -> String:
-	return "%d년 %s" % [year(), SEASONS[season()]]
+	return when_str(t, start_year, end_year)
+
+## 마지막 겨울을 넘기면 t는 이듬해 봄을 가리킨 채 결산한다. 없는 해가 보이지 않게 마지막 해의 겨울로 적는다
+static func when_str(at_t: int, from: int, last: int) -> String:
+	var n := mini(at_t, (last + 1 - from) * 4 - 1)
+	return "%d년 %s" % [from + n / 4, SEASONS[n % 4]]
 
 func now() -> float:
 	return start_year + t / 4.0
@@ -2199,7 +2204,7 @@ func load_game(from: String = save_path) -> bool:
 	Future.reopen(self)
 	return true
 
-## 저장된 판의 {variant, stage, name, when}. 없거나 읽지 못하면 {}.
+## 저장된 판의 {variant, stage, name, when, over}. over는 더 이어 할 것이 없고 결말만 볼 수 있는 판인가. 없거나 읽지 못하면 {}.
 ## 가상 역사는 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
 static func saved_info(from: String = save_path) -> Dictionary:
 	var f := FileAccess.open(from, FileAccess.READ)
@@ -2208,8 +2213,11 @@ static func saved_info(from: String = save_path) -> Dictionary:
 	var d = f.get_var()
 	if not d is Dictionary or not d.has("t") or not d.has("firms"):
 		return {}
-	return {"variant": d.get("variant", ""), "stage": d.get("stage", "contemporary"), "name": d["firms"][d["me"]]["name"],
-		"when": "%d년 %s" % [int(d["start_year"]) + int(d["t"]) / 4, SEASONS[int(d["t"]) % 4]]}
+	var st: String = d.get("stage", "contemporary")
+	var end: String = d.get("over", "")
+	return {"variant": d.get("variant", ""), "stage": st, "name": d["firms"][d["me"]]["name"],
+		"when": when_str(int(d["t"]), int(d["start_year"]), MODERN_END if st == "contemporary" else int(d["end_year"])),
+		"over": end != "" and not (end == "end" and st == "contemporary")}   # 현대 결산은 미래로 이어진다
 
 ## 이 시대의 지도와 자료를 이 가상 역사로 맞춘다. ""이면 실제 역사
 static func use_world(v: String, era: String = "contemporary") -> void:

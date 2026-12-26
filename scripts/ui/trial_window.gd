@@ -45,7 +45,7 @@ static func open(host: Node) -> void:
 	if not kept.is_empty():
 		var b := Button.new()
 		b.name = "resume"
-		b.text = "하던 도전 이어하기 · %s, %d년" % [Trials.def(kept["id"])["name"], kept["y"]]
+		b.text = ("끝난 도전의 결말 보기 · %s, %d년" if kept["over"] else "하던 도전 이어하기 · %s, %d년") % [Trials.def(kept["id"])["name"], kept["y"]]
 		Art.set_icon(b, "save")
 		b.custom_minimum_size = Vector2(0, 44)
 		b.pressed.connect(func():
@@ -84,16 +84,16 @@ static func page(d: Dictionary) -> String:
 	return t
 
 
-## 도전의 저장 칸에 든 판 {id, y, on, corp}. 없으면 {}
+## 도전의 저장 칸에 든 판 {id, y, on, corp, over}. 없으면 {}
 static func saved() -> Dictionary:
 	if FileAccess.file_exists(Trials.CORP_SAVE):
 		var g := Corp.new()
 		if g.load_game(Trials.CORP_SAVE) and not Trials.def(g.trial.get("id", "")).is_empty():
-			return {"id": g.trial["id"], "y": g.year(), "on": g.trial["on"], "corp": true}
+			return {"id": g.trial["id"], "y": mini(g.year(), g.end_year), "on": g.trial["on"], "corp": true, "over": g.over != ""}
 	if FileAccess.file_exists(Trials.SAVE):
 		var d = JSON.parse_string(FileAccess.get_file_as_string(Trials.SAVE))
 		if d is Dictionary and not Trials.def(d.get("trial", {}).get("id", "")).is_empty():
-			return {"id": d["trial"]["id"], "y": int(d["start_year"]) + int(d["t"]) / 4, "on": d["trial"]["on"], "corp": false}
+			return {"id": d["trial"]["id"], "y": int(d["start_year"]) + int(d["t"]) / 4, "on": d["trial"]["on"], "corp": false, "over": d.get("over", false)}
 	return {}
 
 
