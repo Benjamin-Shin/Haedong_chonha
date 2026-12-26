@@ -227,7 +227,7 @@ func _moon() -> void:
 			var cost := Future.moon_cost(c, id)
 			if not s.is_empty():
 				own = "우리 기지 %d단계" % s["lv"]
-			if s.is_empty() or s["lv"] < 3:
+			if s.is_empty() or s["lv"] < Future.moon_max(c):
 				right = [_btn("%s · %s" % ["세우기" if s.is_empty() else "키우기", Corp.money(cost)], func(): _act(Future.act_moon(c, id)), why if why != "" else (Future.land_block(c, id) if Future.land_block(c, id) != "" else _busy("moon_" + id, cost)))]
 		else:
 			own = "%s 기지 %d단계%s" % [c.firm(s["firm"])["name"], s["lv"], " · 함께 씀" if s.get("share", false) else ""]
@@ -355,7 +355,7 @@ func _union() -> void:
 # ───────────── 점수 ─────────────
 func _score() -> void:
 	var r := Future.result(c)
-	body.add_child(_wrap("이기지 못한 채 2100년이 끝나면 이 점수로 결산합니다. 지금 끝난다면 %d점, '%s'입니다." % [r["sum"], r["title"]]))
+	body.add_child(_wrap("이기지 못한 채 %d년이 끝나면 이 점수로 결산합니다. 지금 끝난다면 %d점, '%s'입니다." % [c.end_year, r["sum"], r["title"]]))
 	var why := ["끝낸 기술의 수, 우리 사업의 품질, 화성의 살림", "재계 순위, 영향력, 달 기지, %s의 걸음" % Future.union_def(c)["name"], "쌓은 명성 %d과(와) 평판 %d. 위기를 낮추고, 먼저 가고, 어려운 쪽을 고를 때 오른다" % [roundi(c.fut["fame"]), roundi(c.firm()["rep"])]]
 	for i in 3:
 		var card := _card("%s  %d / 100" % [["기술", "영향력", "가문 명성"][i], r["scores"][i]], [])

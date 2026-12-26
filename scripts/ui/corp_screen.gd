@@ -1005,7 +1005,7 @@ func _finish() -> void:
 	var on: bool = c.over == "end" and c.stage == "contemporary"
 	await EndingWindow.show(host, Epilogue.build_corp(c), "다음" if on else "시작 화면으로")
 	if on:
-		var i: int = await host._choose("현대 결산", "지금의 회사와 가족을 그대로 안고 미래(2030~2100)로 넘어갈 수 있습니다.",
+		var i: int = await host._choose("현대 결산", "지금의 회사와 가족을 그대로 안고 미래(2030~2130)로 넘어갈 수 있습니다.",
 			["미래로 넘어간다", "오늘은 여기까지 · 저장해 두고 나중에 미래를 잇는다"])
 		c.enter_future()
 		c.save_game()

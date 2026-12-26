@@ -96,7 +96,7 @@ func _run() -> void:
 			await _settle()
 		var bot = load("res://tests/corp_test.gd").new()
 		var ends := 0
-		while is_instance_valid(s) and not s.is_queued_for_deletion() and ends < 620:
+		while is_instance_valid(s) and not s.is_queued_for_deletion() and ends < 760:
 			ends += 1
 			if run != 1:
 				s.c.firm()["cash"] = maxf(s.c.firm()["cash"], s.c.scale() * 3)   # 아무 단추나 누르다 부도가 나면 뒤를 볼 수 없다

@@ -114,7 +114,7 @@ func values() -> Dictionary:
 	var out := {"home": c.city_def(f["home"])["name"], "ind": c.iname(c.businesses(f)[0]) if not c.businesses(f).is_empty() else "", "fail": Corp.FAIL_AT, "ap": Corp.AP, "war": Corp.WAR_TURNS,
 		"sprawl": Corp.SPRAWL_FROM, "sprawl_pct": "%.1f" % (Corp.SPRAWL * 100), "repair": roundi(Corp.REPAIR * 100), "unit": roundi(Corp.UNIT * 100), "turns": (c.end_year - c.start_year + 1) * 4, "industries": _industries()}
 	if c.stage == "future":
-		out.merge({"union": Future.union_def(c)["name"], "people": Future.CITY_PEOPLE, "relief": roundi(Future.relief(c)), "share": Future.SHARE_INFL, "crew": Future.CREW})
+		out.merge({"union": Future.union_def(c)["name"], "people": Future.CITY_PEOPLE, "relief": roundi(Future.relief(c)), "share": Future.SHARE_INFL, "crew": Future.CREW, "town": Future.TOWN_YEAR})
 	return out
 
 

@@ -1,5 +1,5 @@
 extends SceneTree
-## 미래 규칙 시험: 자료, 2030년에서 새로 시작하기, 현대에서 이어 가기, 자동 플레이로 2100년까지, 저장, 통일로 열리는 도시, 입양.
+## 미래 규칙 시험: 자료, 2030년에서 새로 시작하기, 현대에서 이어 가기, 자동 플레이로 2130년까지, 저장, 통일로 열리는 도시, 입양.
 ## 실행: godot --headless --path . --script res://tests/future_test.gd -- 4 [real|goguryeo] [all|new|old|rules] [0]     (판 수, 세상, 나누어 돌릴 부분, 첫 판의 번호)
 
 var bad := 0
@@ -68,7 +68,7 @@ func _play(c, bot, how: String) -> Array:
 	var F = load("res://scripts/core/future.gd")
 	var marks: Array = []
 	var guard := 0
-	while c.over == "" and guard < 700:
+	while c.over == "" and guard < 900:
 		guard += 1
 		while not c.prompts.is_empty():
 			c.resolve(1 if c.prompts[0]["kind"] == "union" and how == "both" else 0)
@@ -86,7 +86,7 @@ func _play(c, bot, how: String) -> Array:
 		c.end_turn()
 		for f in c.alive_firms():
 			_check(is_finite(f["cash"]) and f["cash"] >= -0.01, "%s 자금 %f" % [f["id"], f["cash"]])
-	_check(guard < 700, "끝나지 않는다")
+	_check(guard < 900, "끝나지 않는다")
 	return marks
 
 func _data(c) -> void:
@@ -105,7 +105,7 @@ func _data(c) -> void:
 	var keys := ["cash", "debt", "rep", "infl", "dirt", "labor", "tech", "tech_ind", "self_margin", "self_ind_margin", "strike_gamble", "crisis", "fame", "mars", "flood", "mood", "mod", "v", "turns", "ind"]
 	var seen := {}
 	for e in JSON.parse_string(FileAccess.get_file_as_string("res://data/era_future/corp_events.json"))["events"]:
-		_check(not seen.has(e["id"]) and int(e["year"]) >= 2030 and int(e["year"]) <= 2100, "사건 " + e["id"])
+		_check(not seen.has(e["id"]) and int(e["year"]) >= 2030 and int(e["year"]) <= 2130, "사건 " + e["id"])
 		seen[e["id"]] = true
 		for ef in e.get("effects", []) + e.get("choices", []).reduce(func(a, x): return a + x["effects"], []):
 			for k in ef:
@@ -124,7 +124,7 @@ func _run() -> void:
 	var part: String = args[2] if args.size() > 2 else "all"      # new, old, rules
 	var from := int(args[3]) if args.size() > 3 else 0
 	data.load_era("future")
-	_check(data.map["cities"].size() > 30 and data.era["end_year"] == 2100, "미래 시대 팩")
+	_check(data.map["cities"].size() > 30 and data.era["end_year"] == 2130, "미래 시대 팩")
 	Corp.save_path = "user://save_future_test.save"
 	var F = load("res://scripts/core/future.gd")
 	_data(Corp.new())
@@ -160,7 +160,7 @@ func _run() -> void:
 		data.load_era("future")
 		_check(c.save_game(), "저장")
 		var b = Corp.new()
-		_check(b.load_game() and b.fut == c.fut and b.stage == "future" and b.end_year == 2100 and b.people == c.people, "불러오기")
+		_check(b.load_game() and b.fut == c.fut and b.stage == "future" and b.end_year == Corp.FUTURE_END and b.people == c.people, "불러오기")
 		var how: String = ["mars", "union", "mars", "idle"][n % 4]
 		var marks := _play(b, bot, how)
 		var r: Dictionary = b.result()
@@ -247,6 +247,7 @@ func _rules() -> void:
 		if p["id"] != b.firm()["chair"]:
 			p["alive"] = false
 	_check(b.act_adopt()["ok"] and b.heirs(b.firm()).size() == 1 and not b.act_adopt()["ok"], "입양")
+	_longer()
 	# 2000년에 끝나던 예전 저장
 	data.variant = ""
 	data.load_era("contemporary")
@@ -256,3 +257,56 @@ func _rules() -> void:
 	a.save_game()
 	var e = Corp.new()
 	_check(e.load_game() and e.end_year == 2029, "예전 저장의 끝나는 해")
+
+## 2100년에 끝나던 예전 저장: 결산을 마친 판은 2101년 봄부터 다시 열리고, 이긴 판과 끝난 도전은 그대로다.
+func _longer() -> void:
+	var Corp = load("res://scripts/core/corp.gd")
+	var F = load("res://scripts/core/future.gd")
+	root.get_node("GameData").load_era("future")
+	var old := func(over: String, year: int, trial: Dictionary = {}):
+		var c = Corp.new()
+		c.new_future({"name": "새벽상회", "surname": "한", "given": "길수", "origin": "orbit", "city": "yeosu"}, 11)
+		c.stories.clear()
+		c.fut["done"] = ["care", "mind"]
+		c.t = (year - 2030) * 4
+		c.end_year = 2100
+		c.over = over
+		c.save_game()
+		if not trial.is_empty():      # 도전은 저장 칸이 따로라 여기서는 값만 넣어 본다
+			var d := {"stage": "future", "end_year": 2100, "over": over, "trial": trial}
+			return [Corp._lengthen(d), d]
+		return c
+	var c = old.call("end", 2101)
+	var was: Array = F.scores(c)
+	_check(Corp.saved_info()["when"] == "2101년 봄", "이어 할 때")
+	var b = Corp.new()
+	_check(b.load_game() and b.over == "" and b.end_year == 2130 and b.date_str() == "2101년 봄" and b.firms.size() == c.firms.size(), "끝난 판이 다시 열린다")
+	_check(b.stories.size() >= 1 and b.stories[0]["id"] == "future_2100" and b.ap == Corp.AP, "중간 결산을 보여 준다")
+	_check(F.scores(b) == was, "2100년의 점수가 그대로다")
+	_check(int(b.trail[-1]["y"]) == 2101, "자취가 이어진다")
+	b.save_game()
+	var again = Corp.new()
+	_check(again.load_game() and again.stories.size() == b.stories.size() and again.end_year == 2130, "두 번 열리지 않는다")
+	old.call("", 2080)
+	_check(b.load_game() and b.over == "" and b.end_year == 2130 and b.year() == 2080 and b.stories.is_empty(), "하던 판은 끝나는 해만 늘어난다")
+	old.call("mars", 2090)
+	_check(b.load_game() and b.over == "mars", "이긴 판은 그대로다")
+	var tr: Array = old.call("end", 2101, {"id": "mars", "on": false})
+	_check(not tr[0] and tr[1]["over"] == "end", "끝난 도전은 그대로다")
+	# 달의 마을과 새 기술
+	c = old.call("", 2104)
+	c.firm()["cash"] = 1.0e7
+	c.fut["done"] = ["rocket", "lander", "mars", "torch"]
+	c.fut["sites"]["tranq"] = {"firm": "me", "lv": 3}
+	c.ap = 4
+	_check(not _ok(F.act_moon(c, "tranq")), "마을은 아직이다")
+	c.t = (2105 - 2030) * 4
+	_check(_ok(F.act_moon(c, "tranq")) and c.fut["sites"]["tranq"]["lv"] == 4 and not _ok(F.act_moon(c, "tranq")), "달의 마을")
+	var n: int = F.slots(c)
+	c.fut["done"].append("yard")
+	_check(F.slots(c) == n + 3, "달의 조선소")
+	c.t = (2110 - 2030) * 4
+	c.fut["mars"].merge({"people": 1000, "water": 50.0, "food": 50.0, "power": 50.0, "factory": 50.0}, true)
+	c.fut["done"].append("grove")
+	F._mars(c)
+	_check(c.fut["mars"]["water"] == 50.0, "붉은 별의 숲")

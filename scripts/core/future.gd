@@ -1,18 +1,19 @@
 class_name Future
 extends RefCounted
-## 미래(2030~2100)에만 있는 규칙: 세 가지 위기, 기술, 달 기지, 화성 도시, 통일(가상 역사에서는 동아시아 연합), 결산 점수.
+## 미래(2030~2130)에만 있는 규칙: 세 가지 위기, 기술, 달 기지, 화성 도시, 통일(가상 역사에서는 동아시아 연합), 결산 점수.
 ## 회사와 가문은 corp.gd가 그대로 맡고, 여기 함수들은 Corp를 받아 c.fut에 담긴 상태를 고친다. 자료는 data/era_future/future.json, 설명은 docs/future.md.
 
 const DIR := "res://data/era_future/"
 const MOON_YEAR := 2050
 const MARS_YEAR := 2075
 const GROW := {"pop": 3.2, "ai": 3.0, "climate": 3.0}       # 해마다 커지는 위기 (2050년까지. 그 뒤는 절반)
-const SLOW := {"pop": ["care", "long"], "ai": ["mind"], "climate": ["capture", "fusion"]}
+const SLOW := {"pop": ["care", "long"], "ai": ["mind", "accord"], "climate": ["capture", "fusion", "tide"]}
 const SLOW_BY := 1.0             # 기술 하나가 늦추는 크기
 const PAIN := 40.0               # 위기가 이보다 높으면 해를 끼친다
 const COLLAPSE := 85.0
 const CRISIS_COST := 2.0
-const MOON_COST := [14.0, 22.0, 32.0]
+const MOON_COST := [14.0, 22.0, 32.0, 46.0]
+const TOWN_YEAR := 2105         # 이해부터 달 기지를 네 단계(마을)까지 키운다
 const MOON_SPREAD := 0.35        # 다른 자리를 하나 가질 때마다 기지 값이 비싸지는 몫
 const MOON_PAY := 0.5            # 기지 한 단계가 계절마다 버는 돈 (scale의 몇 배)
 const SHARE_INFL := 12
@@ -130,7 +131,7 @@ static func demand(c: Corp, id: String) -> float:
 static func margin(c: Corp, f: Dictionary) -> float:
 	if f["id"] != c.me or not on(c):
 		return 0.0
-	return 0.01 * (int(done(c, "mind")) + int(done(c, "fusion")))
+	return 0.01 * (int(done(c, "mind")) + int(done(c, "fusion")) + int(done(c, "accord")))
 
 ## 의학이 늘려 준 수명 (죽을 확률을 셈할 때 나이에서 뺀다)
 static func longer(c: Corp) -> float:
@@ -183,6 +184,16 @@ static func _crises(c: Corp) -> void:
 			"인구 감소 %d, 일자리 %d, 기후 %d. 평균 %d입니다." % [roundi(cr["pop"]), roundi(cr["ai"]), roundi(cr["climate"]), roundi(avg)],
 			"거리에 아이들이 돌아왔고 바다는 둑을 넘지 않았습니다. 사람들은 이 가문의 이름을 함께 기억합니다." if good else ("간신히 버텼습니다. 물결은 느려졌지만 멈추지 않았습니다." if avg < 65.0 else "세 물결이 한꺼번에 덮쳤습니다. 비어 가는 도시에서 사람들은 하늘을 올려다봅니다."),
 			"이제 위기는 전보다 천천히 자랍니다. 달이 열렸습니다."]})
+
+
+## 2100년의 중간 결산. 2101년 봄에 점수를 돌아보고 남은 30년을 연다.
+static func century(c: Corp) -> void:
+	var r := result(c)
+	c._chron("2100년의 중간 결산. %d점, '%s'." % [r["sum"], r["title"]], "turn")
+	c.stories.append({"id": "future_2100", "title": "세기를 넘어", "date": c.date_str(), "lines": [
+		"2100년이 저물었습니다. 기술 %d, 영향력 %d, 가문 명성 %d. 모두 %d점입니다." % [r["scores"][0], r["scores"][1], r["scores"][2], r["sum"]],
+		"%s의 꿈은 이미 이루었습니다. 이제 남은 것은 붉은 별입니다." % union_def(c)["name"] if "union" in c.fut["won"] else ("화성의 도시는 아직 지구의 손을 놓지 못했습니다." if c.fut["mars"]["people"] > 0 else "붉은 별에는 아직 우리 불빛이 없습니다."),
+		"이야기는 %d년까지 이어집니다. 새 기술 넷이 차례로 열리고, %d년부터는 달 기지를 마을로 키울 수 있습니다." % [c.end_year, TOWN_YEAR]]})
 
 
 # ───────────── 기술 ─────────────
@@ -255,10 +266,14 @@ static func moon_block(c: Corp) -> String:
 		return "'달 착륙선' 기술이 있어야 한다"
 	return ""
 
+## 기지를 키울 수 있는 가장 높은 단계
+static func moon_max(c: Corp) -> int:
+	return MOON_COST.size() if c.year() >= TOWN_YEAR else MOON_COST.size() - 1
+
 static func moon_cost(c: Corp, id: String, fid: String = "") -> float:
 	var who := fid if fid != "" else c.me
 	var other: int = c.fut["sites"].keys().filter(func(x): return x != id and c.fut["sites"][x]["firm"] == who).size()
-	return MOON_COST[mini(c.fut["sites"].get(id, {"lv": 0})["lv"], 2)] * (1.0 + MOON_SPREAD * other) * c.scale()
+	return MOON_COST[mini(c.fut["sites"].get(id, {"lv": 0})["lv"], MOON_COST.size() - 1)] * (1.0 + MOON_SPREAD * other) * c.scale()
 
 static func act_moon(c: Corp, id: String) -> Dictionary:
 	var why := moon_block(c)
@@ -268,8 +283,8 @@ static func act_moon(c: Corp, id: String) -> Dictionary:
 	if why == "" and not s.is_empty():
 		if s["firm"] != c.me:
 			why = "다른 기업의 자리다"
-		elif s["lv"] >= 3:
-			why = "기지가 이미 가장 크다"
+		elif s["lv"] >= moon_max(c):
+			why = "기지가 이미 가장 크다" if c.year() >= TOWN_YEAR else "다음 단계는 %d년부터 키울 수 있다" % TOWN_YEAR
 	if why != "":
 		return c._r(false, why + ".")
 	why = _spend(c, "moon_" + id, moon_cost(c, id))
@@ -358,7 +373,7 @@ static func _rival_moon(c: Corp) -> void:
 	for f in c.rivals():
 		if c.rng.randf() >= 0.22:
 			continue
-		var own: Array = sites.keys().filter(func(id): return sites[id]["firm"] == f["id"] and sites[id]["lv"] < 3)
+		var own: Array = sites.keys().filter(func(id): return sites[id]["firm"] == f["id"] and sites[id]["lv"] < moon_max(c))
 		var free: Array = data()["sites"].map(func(s): return s["id"]).filter(func(id): return not sites.has(id))
 		var id: String = ""
 		if not free.is_empty() and (own.is_empty() or c.rng.randf() < 0.3):
@@ -391,7 +406,7 @@ static func mars_block(c: Corp) -> String:
 	return ""
 
 static func slots(c: Corp) -> int:
-	return 3 + moon_levels(c, c.me) / 3 + (2 if done(c, "torch") else 0)
+	return 3 + moon_levels(c, c.me) / 3 + (2 if done(c, "torch") else 0) + (3 if done(c, "yard") else 0)
 
 static func slots_left(c: Corp) -> int:
 	var m: Dictionary = c.fut["mars"]
@@ -475,7 +490,7 @@ static func _mars(c: Corp) -> void:
 	if c.season() != 0 or m["people"] <= 0:
 		return
 	# 해마다 낡고, 모자라면 떠나고, 넉넉하면 는다
-	for s in data()["systems"]:
+	for s in ([] if done(c, "grove") else data()["systems"]):
 		m[s["id"]] = maxf(0, m[s["id"]] * (1.0 - 0.03 * (1.0 - minf(1.0, m["factory"] / 200.0))))
 	var room := int(weakest(c) * 100)
 	if m["people"] > room:
@@ -483,7 +498,7 @@ static func _mars(c: Corp) -> void:
 		add_fame(c, -1)
 		c._log("화성의 살림이 모자라 사람이 줄었다. 지금 살림으로는 %d명까지 산다." % room, "bad")
 	elif done(c, "dome"):
-		m["people"] = mini(maxi(room, m["people"]), int(m["people"] * 1.07) + 20)
+		m["people"] = mini(maxi(room, m["people"]), int(m["people"] * (1.12 if done(c, "grove") else 1.07)) + 20)
 
 
 # ───────────── 통일 또는 연합 ─────────────
@@ -535,7 +550,7 @@ static func act_union(c: Corp) -> Dictionary:
 	if union_stage(c).is_empty():
 		c.fut["won"].append("union")
 		add_fame(c, 15)
-		c.prompts.append({"kind": "union", "title": union_def(c)["win"], "text": "가문의 이름이 새 나라의 첫 장에 적혔습니다. 승리입니다.\n여기서 이야기를 마칠 수도 있고, 2100년까지 화성을 향해 더 갈 수도 있습니다.",
+		c.prompts.append({"kind": "union", "title": union_def(c)["win"], "text": "가문의 이름이 새 나라의 첫 장에 적혔습니다. 승리입니다.\n여기서 이야기를 마칠 수도 있고, %d년까지 화성을 향해 더 갈 수도 있습니다." % c.end_year,
 			"options": ["여기서 마친다 · 승리로 결산한다", "화성까지 이어 간다 · 승리는 그대로 남는다"]})
 	return c._r(true, "'%s'을(를) 이루었다!" % s["name"])
 
@@ -552,6 +567,8 @@ static func season(c: Corp) -> void:
 	if c.season() == 0:
 		_crises(c)
 		_rival_moon(c)
+		if c.year() == 2101:
+			century(c)
 		c.fut["mood"] = clampf(c.fut["mood"] + (50 - c.fut["mood"]) * 0.2 + c.rng.randf_range(-14, 14), 0, 100)
 	_mars(c)
 	if city_ready(c):
@@ -595,7 +612,9 @@ static func scores(c: Corp) -> Array:
 	var f := c.firm()
 	var m: Dictionary = c.fut["mars"]
 	var city := (minf(100, m["water"]) + minf(100, m["food"]) + minf(100, m["power"]) + minf(100, m["factory"])) / 400.0
-	var tech: float = c.fut["done"].size() * 65.0 / data()["techs"].size() + clampf((c.rel_avg(f) - 0.6) / 0.9, 0, 1) * 20.0 + city * 15.0
+	# 2100년 뒤에 열리는 기술은 열린 해부터 셈에 넣는다. 그전의 점수가 깎이지 않게 한다
+	var open: int = data()["techs"].filter(func(x): return int(x["from"]) <= maxi(2100, c.year())).size()
+	var tech: float = c.fut["done"].size() * 65.0 / open + clampf((c.rel_avg(f) - 0.6) / 0.9, 0, 1) * 20.0 + city * 15.0
 	var infl: float = [35, 28, 21, 14, 8, 4][mini(c.rank(c.me), 6) - 1] + f["infl"] * 0.25 + minf(20, moon_levels(c, c.me) * 3.0) + c.fut["union"]["stage"] * 4.0
 	var fame: float = c.fut["fame"] * 0.8 + f["rep"] * 0.2
 	return [clampi(roundi(tech), 0, 100), clampi(roundi(infl), 0, 100), clampi(roundi(fame), 0, 100)]

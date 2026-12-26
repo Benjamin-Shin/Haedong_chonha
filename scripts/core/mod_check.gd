@@ -21,7 +21,7 @@ const JUNK := ["thumbs.db", "desktop.ini", ".ds_store", ".gdignore"]
 const STATS := ["lead", "war", "int", "pol", "cha"]
 ## 칸의 뜻: [갈래, 꼭 있어야 하는가, 가장 작은 값(글은 0), 가장 큰 값(글은 글자 수)]
 const EFFECTS := {
-	"live_on": {"person": ["person", true], "to": ["int", true, 0, 2100]},
+	"live_on": {"person": ["person", true], "to": ["int", true, 0, 2130]},
 	"kill_people": {"people": ["people", true], "why": ["text", false, 0, 80]},
 	"move_people": {"people": ["people", true], "to": ["faction", true]},
 	"make_ruler": {"person": ["person", true], "faction": ["faction", true], "kill_prev": ["bool", false], "why": ["text", false, 0, 80]},
@@ -50,12 +50,12 @@ const EFFECTS := {
 const NEEDS := {"player_is": "factions", "player_not": "factions", "alive": "factions", "alive_any": "factions", "dead": "factions", "leads": "faction",
 	"border": "two_factions", "person_in": "person_faction", "person_not_in": "person_faction", "person_gone": "people", "ruler_is": "faction_person",
 	"facts": "facts", "no_facts": "facts", "holds": "faction_cities", "holds_any": "faction_cities", "owner": "city_factions", "owner_not": "city_factions", "outcome": "outcomes"}
-const EVENT := {"id": ["own", true], "era": ["era", false], "year": ["int", true, 0, 2100], "season": ["int", true, 0, 3], "needs": ["needs", true], "type": ["kind", false],
+const EVENT := {"id": ["own", true], "era": ["era", false], "year": ["int", true, 0, 2130], "season": ["int", true, 0, 3], "needs": ["needs", true], "type": ["kind", false],
 	"effects": ["effects", false], "chron": ["text", false, 1, 200], "script": ["own", false], "requires_facts": ["facts", false], "blocked_by_facts": ["facts", false],
 	"lost": ["text", false, 1, 200], "replaces": ["events", false]}
 const SCRIPT := {"id": ["own", true], "era": ["era", false], "title": ["marked", true, 1, 60], "lines": ["lines", true], "art": ["art", false], "sources": ["texts", false], "when": ["when", false]}
 const PERSON := {"id": ["word", true], "era": ["era", false], "name": ["text", true, 1, 20], "gender": ["gender", true], "clan": ["clan", false], "father": ["person", false],
-	"faction": ["faction", true], "home": ["city", true], "stats": ["stats", true], "appear": ["int", true, 1, 2100], "death": ["int", true, 1, 2200],
+	"faction": ["faction", true], "home": ["city", true], "stats": ["stats", true], "appear": ["int", true, 1, 2130], "death": ["int", true, 1, 2200],
 	"royal": ["bool", false], "bio": ["text", false, 0, 400], "sources": ["texts", false]}
 const CLAN := {"id": ["own", true], "era": ["era", false], "name": ["text", true, 1, 20], "surname": ["text", true, 1, 4], "desc": ["text", false, 0, 120], "sources": ["texts", false]}
 const FACTION := {"id": ["word", true], "name": ["text", true, 1, 12], "desc": ["text", false, 0, 120], "color": ["color", true], "capital": ["city", true],
