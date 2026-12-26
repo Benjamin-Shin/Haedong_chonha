@@ -282,7 +282,7 @@ func _build_ui() -> void:
 	var log_col = VBoxContainer.new()
 	log_col.add_theme_constant_override("separation", 4)
 	log_panel.add_child(log_col)
-	crown_log_only = _load_crown_log_only()
+	crown_log_only = _load_crown_log_only() or Taster.on()     # 짧은 맛보기에서는 먼 나라 왕의 소식으로 흐름을 끊지 않는다
 	crown_cb = _crown_check("왕 교체는 로그로만 보기")
 	crown_cb.add_theme_font_size_override("font_size", 13)
 	log_col.add_child(crown_cb)
