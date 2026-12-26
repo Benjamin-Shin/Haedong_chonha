@@ -24,6 +24,8 @@ static func list() -> Array:
 	return data()["trials"]
 
 static func def(id: String) -> Dictionary:
+	if id == Taster.ID and Taster.on():
+		return Taster.trial()
 	for d in list():
 		if d["id"] == id:
 			return d
@@ -93,6 +95,8 @@ static func start(game, id: String) -> void:
 			var hero: String = game.found_clan(s["surname"], s["cls"], s["city"])
 			game.start_clan(game.people[hero]["clan"], hero)
 	begin(game, id)
+	if id == Taster.ID:
+		Taster.setup(game)
 
 
 ## 현대나 미래의 도전을 시작한다. 시대를 읽은 뒤에 부른다 (Corp.use_world)

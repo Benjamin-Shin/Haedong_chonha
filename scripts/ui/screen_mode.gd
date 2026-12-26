@@ -34,7 +34,7 @@ static func is_full() -> bool:
 static func saved() -> bool:
 	var cf := ConfigFile.new()
 	cf.load(Sfx.SETTINGS)
-	return bool(cf.get_value("screen", "full", not OS.has_feature("editor")))
+	return bool(cf.get_value("screen", "full", not OS.has_feature("editor") and not OS.has_feature("web")))   # 브라우저는 누르기 전에 전체 화면을 허락하지 않는다
 
 
 func set_full(on: bool) -> void:

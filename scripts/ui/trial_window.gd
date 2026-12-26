@@ -214,6 +214,8 @@ static func result(host: Node, game) -> String:
 	if over:
 		await host._choose("도전 · %s" % d["name"], text, ["다음"])
 		return ""
+	if Taster.on():
+		return await TasterScreen.ask(host, d["name"], text)
 	match await host._choose("도전 · %s" % d["name"], text, ["보통 판으로 이어서 한다", "처음부터 다시 도전한다", "시작 화면으로"]):
 		1:
 			return d["id"]

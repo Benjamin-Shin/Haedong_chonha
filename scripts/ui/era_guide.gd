@@ -24,6 +24,8 @@ func _init(main: Node) -> void:
 	var affairs := func(x: Dictionary) -> bool: return not x.has("affairs") or x["affairs"] == Affairs.on(Game)
 	steps = steps.filter(func(x): return (not x.has("for") or who in x["for"]) and affairs.call(x))
 	topics = topics.filter(affairs)
+	if Taster.on():
+		steps = Taster.data()["steps"].duplicate(true)     # 한성을 치는 데 드는 것만 (docs/taster.md)
 	var e := era_text()
 	for x in steps + topics:
 		if x["id"] == "era":
@@ -83,7 +85,7 @@ func update() -> void:
 
 
 func step_read(id: String) -> bool:
-	return not id in ["capital", "lord_city", "cmd", "end", "affair"] and not (id.begins_with("act_"))
+	return not id in ["capital", "lord_city", "cmd", "end", "affair", "t_attack"] and not (id.begins_with("act_"))
 
 
 func step_done(id: String) -> bool:
@@ -95,6 +97,8 @@ func step_done(id: String) -> bool:
 			return late or host.selected == home() or state.has("cmd")
 		"cmd":
 			return late or state.has("cmd") or Game.controlled_cities().is_empty()
+		"t_attack":
+			return late or Game.cities["hanseong"]["f"] == Game.player
 		"meet":
 			return state.has("met")
 		"petition":
@@ -211,6 +215,7 @@ func _keys(id: String) -> Array:
 		"woe": return [] if _omen().is_empty() else (["cmd:craft"] if host.selected == _omen()["c"] else ["@" + _omen()["c"]])
 		"loy": return ["cmd:relief"] if host.selected == _sad() else ["@" + _sad()]
 		"hire": return ["cmd:hire"] if host.selected == _guest() else ["@" + _guest()]
+		"t_attack": return ["@hanseong"] if host.mode == "attack" else (["cmd:attack"] if host.selected == home() else ["@" + home()])
 		"meet", "party": return ["people"]
 		"petition": return ["petition"]
 		"affair": return ["affair:0"]
