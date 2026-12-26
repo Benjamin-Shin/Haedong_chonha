@@ -82,12 +82,7 @@ func _snap(name: String) -> void:
 		root.get_texture().get_image().save_png(a[0].path_join("menu_%s.png" % name))
 
 func _old_eras() -> void:
-	await _esc()
-	_check(_open() == null, "시작 화면에서는 메뉴가 없다")
-	await _snap("title_quit")
-	await _press_title("게임 종료")
-	_check(quits == 1, "시작 화면의 게임 종료")
-	quits = 0
+	await _title_menu()
 	G.new_game("silla", "north_south")
 	G.stories.clear()
 	main.sel_era = "north_south"
@@ -162,6 +157,46 @@ func _old_eras() -> void:
 	await _press("바탕화면으로")
 	await _press("저장하고 나간다")
 	_check(quits == 2 and FileAccess.file_exists(G.SAVE_PATH), "저장하고 끈다")
+
+## 시작 화면의 ESC 메뉴: 도전, 업적, 창작마당, 옵션(언어), 게임 종료
+func _title_menu() -> void:
+	var bare := _bar_texts(main.title_screen)
+	_check(not ["도전", "업적", "창작마당", "옵션", "게임 종료", "English"].any(func(t): return t in bare), "시작 화면에 흩어진 단추가 없다")
+	await _snap("title_bare")
+	await _esc()
+	_check(_title() == "메뉴", "시작 화면에서도 ESC로 연다")
+	await _snap("title_menu")
+	await _esc()
+	_check(_open() == null, "시작 화면의 메뉴를 ESC로 닫는다")
+	await _press_title("메뉴 (ESC)")
+	_check(_title() == "메뉴", "단추로도 연다")
+	for x in ["업적", "창작마당"]:
+		await _press(x)
+		_check(_title() == x, "시작 화면의 " + x)
+		await _esc()
+		_check(_title() == "메뉴" and main.title_screen.visible, x + "을 닫으면 메뉴로")
+	await _press("도전")
+	_check(_title() == "도전", "시작 화면의 도전")
+	await _esc()
+	_check(_open() == null, "도전을 닫으면 시작 화면으로")
+	await _esc()
+	await _press("옵션")
+	var Sfx = root.get_node("Sfx")
+	var was = FileAccess.get_file_as_bytes(Sfx.SETTINGS) if FileAccess.file_exists(Sfx.SETTINGS) else null
+	var bg: String = main.title_bg
+	await _press("English")
+	_check(I18n.lang == "en" and main.title_bg == bg and _title() == "옵션", "옵션에서 언어를 바꾸고, 배경 그림은 그대로다")
+	await _snap("title_options_en")
+	await _press("한국어")
+	_check(I18n.lang == "ko", "한국어로 돌아온다")
+	await _esc()
+	if was != null:
+		FileAccess.open(Sfx.SETTINGS, FileAccess.WRITE).store_buffer(was)
+	else:
+		DirAccess.remove_absolute(Sfx.SETTINGS)
+	await _press("게임 종료")
+	_check(quits == 1 and _open() == null, "시작 화면의 게임 종료")
+	quits = 0
 
 func _press_title(text: String) -> void:
 	main.title_screen.find_children("*", "Button", true, false).filter(func(b): return b.text == text and not b.is_queued_for_deletion())[0].pressed.emit()

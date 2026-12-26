@@ -1,5 +1,5 @@
 extends SceneTree
-## 시작 화면 확인: 모든 시대와 시작 방식에서 나라 소개가 카드 안에 다 들어가고, 맨 아래 단추까지 화면 안에 있는지 본다.
+## 시작 화면 확인: 모든 시대와 시작 방식에서 나라 소개가 카드 안에 다 들어가고, 맨 아래 단추까지 화면 안에 있는지, 단추끼리 겹치지 않는지 본다.
 ## 실행: godot --headless --path . --script res://tests/title_test.gd   (xvfb-run으로 띄우고 -- /tmp/shots 를 주면 PNG도 저장)
 
 var bad := 0
@@ -23,6 +23,12 @@ func _look(name: String, scrolls: bool) -> void:
 				spill.append(l.text)
 		if b.get_child_count() == 0 and b.get_minimum_size().y > r.size.y + 0.5:
 			spill.append(b.text)
+	# 단추끼리 겹치지 않는가 (구석에 따로 놓은 단추와 가운데 줄)
+	var bs: Array = main.title_screen.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree())
+	for i in bs.size():
+		for j in range(i + 1, bs.size()):
+			if bs[i].get_global_rect().intersects(bs[j].get_global_rect()):
+				spill.append("겹침: %s / %s" % [bs[i].text, bs[j].text])
 	var ok: bool = spill.is_empty() and (scrolls or bottom <= view)
 	print("%s %s: 맨 아래 %d / 화면 %d, 넘친 글 %s" % ["OK  " if ok else "FAIL", name, bottom, view, spill])
 	if not ok:
