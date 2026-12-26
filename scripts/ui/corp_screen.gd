@@ -251,6 +251,7 @@ func _build() -> void:
 	var p := PanelContainer.new()
 	p.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	p.offset_left = -PANEL_W
+	p.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # 글이 길어 넓어져도 화면 밖으로 나가지 않게
 	host._keep_wheel(p)
 	p.offset_top = 58
 	var sb := UITheme.box(Color(0.09, 0.07, 0.05, 0.96), UITheme.GOLD.darkened(0.5), 0, 0, 14)
