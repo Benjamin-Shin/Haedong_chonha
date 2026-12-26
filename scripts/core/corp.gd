@@ -124,7 +124,12 @@ func season() -> int:
 	return t % 4
 
 func date_str() -> String:
-	return "%d년 %s" % [year(), SEASONS[season()]]
+	return when_str(t, start_year, end_year)
+
+## 마지막 겨울을 넘기면 t는 이듬해 봄을 가리킨 채 결산한다. 없는 해가 보이지 않게 마지막 해의 겨울로 적는다
+static func when_str(at_t: int, from: int, last: int) -> String:
+	var n := mini(at_t, (last + 1 - from) * 4 - 1)
+	return "%d년 %s" % [from + n / 4, SEASONS[n % 4]]
 
 func now() -> float:
 	return start_year + t / 4.0
@@ -1309,7 +1314,7 @@ func act_retire() -> Dictionary:
 	var f := firm()
 	var h := person(f["heir"])
 	if h.is_empty() or not h["alive"] or age(h) < 30:
-		return _r(false, "서른이 넘은 후계자를 먼저 정해야 한다.")
+		return _r(false, "30살이 넘은 후계자를 먼저 정해야 한다.")
 	if ap <= 0:
 		return _r(false, "이번 계절의 결재를 다 썼다.")
 	_spend_ap()
@@ -1483,7 +1488,7 @@ func _yearly() -> void:
 				_chron(_birth_text(k, p)[1], "")
 				births.append({"id": k["id"], "parent": p["id"], "notes": [log_lines[-1], chron[-1]]})
 		if f["id"] == me and a == 19 and p["edu"] == "":
-			prompts.append({"kind": "edu", "title": "%s의 앞날" % p["name"], "text": "%s의 %s %s이(가) 스무 살을 앞두고 있습니다. 무엇을 배우게 할까요?" % [person(p["parent"]).get("name", ""), "딸" if p["sex"] == "f" else "아들", p["name"]],
+			prompts.append({"kind": "edu", "title": "%s의 앞날" % p["name"], "text": "%s의 %s %s이(가) 20살을 앞두고 있습니다. 무엇을 배우게 할까요?" % [person(p["parent"]).get("name", ""), "딸" if p["sex"] == "f" else "아들", p["name"]],
 				"options": ["유학을 보낸다 · 안목 +8, 협상 +4 (%s)" % money(scale() * 0.2), "공장 말단에서 시작하게 한다 · 추진 +6, 인망 +8", "국내 대학에서 경영을 배운다 · 경영 +7, 협상 +3"], "who": p["id"]})
 		elif f["id"] != me and p["spouse"] == "" and a >= 26 and a <= 42 and rng.randf() < 0.12:
 			p["spouse"] = _fullname("f" if p["sex"] == "m" else "m")
@@ -2223,7 +2228,7 @@ static func _lengthen(d: Variant) -> bool:
 		d["over"] = ""
 	return ended
 
-## 저장된 판의 {variant, stage, name, when}. 없거나 읽지 못하면 {}.
+## 저장된 판의 {variant, stage, name, when, over}. over는 더 이어 할 것이 없고 결말만 볼 수 있는 판인가. 없거나 읽지 못하면 {}.
 ## 가상 역사는 지도가 달라지므로 Corp를 만들기 전에 이것으로 시대를 다시 읽는다 (use_world).
 static func saved_info(from: String = save_path) -> Dictionary:
 	var f := FileAccess.open(from, FileAccess.READ)
@@ -2233,8 +2238,11 @@ static func saved_info(from: String = save_path) -> Dictionary:
 	_lengthen(d)
 	if not d is Dictionary or not d.has("t") or not d.has("firms"):
 		return {}
-	return {"variant": d.get("variant", ""), "stage": d.get("stage", "contemporary"), "name": d["firms"][d["me"]]["name"],
-		"when": "%d년 %s" % [int(d["start_year"]) + int(d["t"]) / 4, SEASONS[int(d["t"]) % 4]]}
+	var st: String = d.get("stage", "contemporary")
+	var end: String = d.get("over", "")
+	return {"variant": d.get("variant", ""), "stage": st, "name": d["firms"][d["me"]]["name"],
+		"when": when_str(int(d["t"]), int(d["start_year"]), MODERN_END if st == "contemporary" else int(d["end_year"])),
+		"over": end != "" and not (end == "end" and st == "contemporary")}   # 현대 결산은 미래로 이어진다
 
 ## 이 시대의 지도와 자료를 이 가상 역사로 맞춘다. ""이면 실제 역사
 static func use_world(v: String, era: String = "contemporary") -> void:

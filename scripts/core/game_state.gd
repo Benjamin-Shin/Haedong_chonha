@@ -475,8 +475,8 @@ func recruit_block(c: Dictionary) -> Array:
 	if recruit_max(c) >= 1000:
 		return []
 	if int(c["pop"] * 0.15 / 1000) < 1:
-		return ["인구 부족", "인구가 모자랍니다. 한 번에 인구의 15%까지만 뽑을 수 있어, 천 명을 뽑으려면 인구가 약 6,700명은 있어야 합니다."]
-	var why := "%s의 금이 모자랍니다 (금 %d, 천 명에 금 %d)." % ["성 창고" if c.has("store") else "나라 창고", purse(c)["gold"], recruit_price(c)]
+		return ["인구 부족", "인구가 모자랍니다. 한 번에 인구의 15%까지만 뽑을 수 있어, 1천 명을 뽑으려면 인구가 약 6,700명은 있어야 합니다."]
+	var why := "%s의 금이 모자랍니다 (금 %d, 1천 명에 금 %d)." % ["성 창고" if c.has("store") else "나라 창고", purse(c)["gold"], recruit_price(c)]
 	if mode == "clan" and people.has(hero):
 		why += " 주인공의 재산은 징병에 쓰이지 않습니다."
 	return ["금 부족", why]
@@ -3680,6 +3680,11 @@ func save_game(left := false) -> bool:
 		return false
 	f.store_string(JSON.stringify(data))
 	return true
+
+## 저장된 판이 이미 끝났는가 (멸망, 대 끊김). 이어 하면 결말만 다시 보여 준다
+func saved_over(from: String = SAVE_PATH) -> bool:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(from)) if FileAccess.file_exists(from) else null
+	return d is Dictionary and d.get("over", false)
 
 func load_game(from: String = SAVE_PATH) -> bool:
 	if not FileAccess.file_exists(from):

@@ -180,7 +180,7 @@ static func _crises(c: Corp) -> void:
 		var good := avg < 45.0
 		add_fame(c, 15 if good else (5 if avg < 65.0 else 0))
 		c._chron("2050년의 결산. 세 위기의 평균 %d." % roundi(avg), "turn")
-		c.stories.append({"id": "future_2050", "title": "스무 해의 결산", "date": c.date_str(), "lines": [
+		c.stories.append({"id": "future_2050", "title": "20년의 결산", "date": c.date_str(), "lines": [
 			"인구 감소 %d, 일자리 %d, 기후 %d. 평균 %d입니다." % [roundi(cr["pop"]), roundi(cr["ai"]), roundi(cr["climate"]), roundi(avg)],
 			"거리에 아이들이 돌아왔고 바다는 둑을 넘지 않았습니다. 사람들은 이 가문의 이름을 함께 기억합니다." if good else ("간신히 버텼습니다. 물결은 느려졌지만 멈추지 않았습니다." if avg < 65.0 else "세 물결이 한꺼번에 덮쳤습니다. 비어 가는 도시에서 사람들은 하늘을 올려다봅니다."),
 			"이제 위기는 전보다 천천히 자랍니다. 달이 열렸습니다."]})

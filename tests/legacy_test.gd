@@ -89,6 +89,7 @@ func _modern(goguryeo: bool) -> void:
 	Game.era_end = "year"
 	main._after_events()
 	await _frames()
+	await _press("다음에 정한다")   # 나라로 하는 판은 결산에 앞서 나라의 단기 목표를 묻는다
 	await _press("다음")   # 엔딩 창
 
 ## 지어낸 갈림길과 이야기는 가상 역사라고 적히고, 역사대로라는 말이나 역사 배경 단추가 없다

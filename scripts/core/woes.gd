@@ -384,7 +384,7 @@ static func options(game, w: Dictionary) -> Array:
 	if w["k"] == "plague":
 		var d := _doctor_cost(game, w)
 		out.append({"id": "doctor", "text": "의원과 약재를 보낸다 · 금 %d (번지지 않고 민심 +5)" % d, "ok": P["gold"] >= d})
-		out.append({"id": "shut", "text": "길을 막는다 · 네 계절 동안 장터 세금이 없다 (번지지 않지만 뒤끝이 조금 남는다)", "ok": true})
+		out.append({"id": "shut", "text": "길을 막는다 · 4계절 동안 장터 세금이 없다 (번지지 않지만 뒤끝이 조금 남는다)", "ok": true})
 	else:
 		var need := food_need(game, w)
 		out.append({"id": "open", "text": "창고를 연다 · 군량 %d (민심 +10, 뒤끝이 없다)" % need, "ok": P["food"] >= need})
@@ -400,7 +400,7 @@ static func options(game, w: Dictionary) -> Array:
 		if s != "":
 			var cost := roundi(need / FOOD_PRICE)
 			out.append({"id": "buy", "text": "%s에서 곡식을 사 온다 · 금 %d (민심 +10, 관계 +5, 뒤끝이 없다)" % [game.fname(s), cost], "ok": P["gold"] >= cost})
-	out.append({"id": "leave", "text": "내버려 둔다 (다섯 계절 동안 민심이 내리고 사람이 떠난다)", "ok": true})
+	out.append({"id": "leave", "text": "내버려 둔다 (5계절 동안 민심이 내리고 사람이 떠난다)", "ok": true})
 	return out
 
 
