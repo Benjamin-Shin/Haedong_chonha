@@ -593,7 +593,7 @@ func _on_business(id: String) -> void:
 	var m: Dictionary = c.market.get(id, {"size": 0.0, "share": {}})
 	var t := "%s\n전국 시장 한 계절 %s · 매출 이익률 %.1f%% · 설비 유지비는 능력의 %d%%\n%s" % [c.ind(id)["desc"], Corp.money(m["size"]), c.margin(f, id) * 100, roundi(Corp.FIXED * 100), _shares(id)]
 	var i: int = await host._pick_list(c.iname(id), t, ["값 정하기 · 지금 %s" % Corp.PRICE[int(f["price"].get(id, 0))], "사장 세우기 · 지금 %s" % c.person(f["head"].get(id, "")).get("name", "없음"),
-		"외국 기술 들여오기 · %s" % Corp.money(c.tech_cost(id)), "출혈 경쟁 걸기 · 네 계절 동안 이익을 깎아 상대의 손님을 빼앗는다"])
+		"외국 기술 들여오기 · %s" % Corp.money(c.tech_cost(id)), "출혈 경쟁 걸기 · 4계절 동안 이익을 깎아 상대의 손님을 빼앗는다"])
 	match i:
 		0:
 			var j: int = await host._choose("값 정하기", "싸게 팔면 손님이 늘고 이익률이 6%p 줄어듭니다. 비싸게 팔면 그 반대입니다.", ["싸게", "보통", "비싸게"])
@@ -678,7 +678,7 @@ func _on_rivals() -> void:
 	if why != "":
 		_done({"ok": false, "msg": why})
 		return
-	var k: int = await host._pick_list("인수전 · %s %s" % [r["name"], c.iname(bs[j])], "쓸 수 있는 돈 %s. 거절당하면 여섯 계절 동안 다시 묻지 못합니다." % Corp.money(c.means(c.firm())),
+	var k: int = await host._pick_list("인수전 · %s %s" % [r["name"], c.iname(bs[j])], "쓸 수 있는 돈 %s. 거절당하면 6계절 동안 다시 묻지 못합니다." % Corp.money(c.means(c.firm())),
 		range(3).map(func(lv): return "%s · %s · 성공 %s" % [Corp.BID[lv][1], Corp.money(c.bid_price(r["id"], bs[j], lv)), _pct(c.bid_chance(r["id"], bs[j], lv))]))
 	if k >= 0:
 		_done(c.act_bid(r["id"], bs[j], k), "horn")
@@ -876,9 +876,9 @@ func _on_family() -> void:
 		labels.append("%s%s %s %s%s%s" % ["　".repeat(x[1]), "└" if x[1] > 0 else "", p["name"], ("%d세" % c.age(p)) if p["alive"] else "† %d–%d" % [int(p["born"]), int(p["died"])],
 			" · " + ", ".join(tag) if not tag.is_empty() else "", "\n%s%s" % ["　".repeat(x[1] + 1) + Corp.stat_line(p), ("   우애 %d" % p["bond"] if p["id"] != f["chair"] else "") + ("\n" + "　".repeat(x[1] + 1) + CorpKin.line(score[0]) if not score.is_empty() else "")] if p["alive"] and c.age(p) >= 15 else ""])
 	# 어린이 그림은 열 살 남짓이라 여섯 살이 안 된 아이는 글만 둔다
-	labels.append("회장 자리를 물려준다 · 후계자가 서른을 넘어야 한다 (결재 1)")
+	labels.append("회장 자리를 물려준다 · 후계자가 30살을 넘어야 한다 (결재 1)")
 	if c.year() >= 2000:
-		labels.append("아이를 입양한다 · %s, 네 살에서 열한 살 (결재 1)" % Corp.money(c.adopt_cost()))
+		labels.append("아이를 입양한다 · %s, 4살에서 11살 (결재 1)" % Corp.money(c.adopt_cost()))
 	var i: int = await host._pick_list("%s씨 가문" % f["surname"], "사람을 누르면 혼인, 경영 수업, 후계를 정할 수 있습니다. 네 점수가 비슷하고 우애가 낮은 형제는 회장이 세상을 떠났을 때 지분을 다투거나 사업을 들고 갈라설 수 있습니다.", labels, ps.map(func(x): return portrait(x[0]) if c.age(x[0]) >= 6 else ""))
 	if i < 0:
 		return
@@ -913,7 +913,7 @@ func _on_family() -> void:
 			_done(c.act_mentor(p["id"]))
 		2:
 			if c.age(p) < Corp.ADULT:
-				_done({"ok": false, "msg": "스무 살이 되어야 일을 맡길 수 있다."})
+				_done({"ok": false, "msg": "20살이 되어야 일을 맡길 수 있다."})
 				return
 			var bs := c.businesses(f)
 			var j: int = await host._pick_list("어느 사업을 맡길까요?", Corp.stat_line(p), bs.map(func(b): return "%s · 지금 사장 %s" % [c.iname(b), c.person(f["head"].get(b, "")).get("name", "없음")]))

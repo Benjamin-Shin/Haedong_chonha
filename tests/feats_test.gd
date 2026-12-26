@@ -202,7 +202,7 @@ func _clan() -> void:
 	_check(G.feats.has("slave_minister") and not G.feats.has("minister"), "노비에서 재상까지. 열 해가 안 된 재상은 따로 세지 않는다")
 	_to(G.start_year + 100)
 	Feats.check(G)
-	_check(G.feats.has("clan_100") and G.feats.has("minister") and not G.feats.has("clan_300") and Feats.got()["clan_100"]["who"] == G.people[h]["name"], "백 년 가문, 주인공의 이름")
+	_check(G.feats.has("clan_100") and G.feats.has("minister") and not G.feats.has("clan_300") and Feats.got()["clan_100"]["who"] == G.people[h]["name"], "100년 가문, 주인공의 이름")
 	_check(not G.feats.has("hard_100"), "보통 난이도로는 모진 세월을 얻지 않는다")
 
 
@@ -268,7 +268,7 @@ func _screens() -> void:
 	list.select(0)
 	list.item_selected.emit(0)
 	await _frames()
-	_check(_texts(_open()).contains("백 년 가문") and _texts(_open()).contains("난이도 보통"), "얻은 업적과 난이도가 보인다")
+	_check(_texts(_open()).contains("100년 가문") and _texts(_open()).contains("난이도 보통"), "얻은 업적과 난이도가 보인다")
 	await _snap("window")
 	_check(Win.page("joseon").contains("숨은 업적") and not Win.page("joseon").contains("사도세자"), "숨은 업적은 내용을 가린다")
 	_open().hide()

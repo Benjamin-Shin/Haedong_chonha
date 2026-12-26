@@ -64,7 +64,7 @@ static func _show(host: Node, st: Dictionary) -> void:
 		var b := Button.new()
 		b.text = "양자를 들인다 · 금 %d" % Heirs.ADOPT_COST
 		b.disabled = not Heirs.can_adopt(Game)
-		b.tooltip_text = "자녀가 없고 서른 살이 넘으면 친척 아이를 양자로 들일 수 있다"
+		b.tooltip_text = "자녀가 없고 30살이 넘으면 친척 아이를 양자로 들일 수 있다"
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		b.pressed.connect(func(): act.call("adopt"))
 		box.add_child(b)
@@ -126,7 +126,7 @@ static func _detail(host: Node, right: VBoxContainer, id: String, ls: Array, act
 		right.add_child(_line(host, "성격 「%s」 · %s" % Heirs.TEMPERS[g["temper"]]))
 	var sc: Dictionary = g.get("school", {})
 	if not sc.is_empty() and not sc["done"]:
-		right.add_child(_line(host, "%s에게 %s을(를) 배우는 중. 열여섯 살에 %d 오른다." % [Game.people[sc["by"]]["name"] if Game.people.has(sc["by"]) else "스승", Bonds.STATS[int(sc["kind"])], Heirs.gain(int(sc["v"]))]))
+		right.add_child(_line(host, "%s에게 %s을(를) 배우는 중. 16살에 %d 오른다." % [Game.people[sc["by"]]["name"] if Game.people.has(sc["by"]) else "스승", Bonds.STATS[int(sc["kind"])], Heirs.gain(int(sc["v"]))]))
 	var r: Array = ls.filter(func(x): return x["id"] == id)
 	if not r.is_empty():
 		for i in 4:
@@ -138,7 +138,7 @@ static func _detail(host: Node, right: VBoxContainer, id: String, ls: Array, act
 	elif g.get("barred", false):
 		right.add_child(_line(host, "역적의 자손이라 길이 막혀 있습니다. 억울함을 풀면 다시 후보가 됩니다."))
 	elif n < Heirs.ADULT:
-		right.add_child(_line(host, "스무 살이 되면 후보가 됩니다."))
+		right.add_child(_line(host, "20살이 되면 후보가 됩니다."))
 	if Heirs.passed(Game, id):
 		var w: Array = ls.filter(func(x): return x["id"] == Heirs.named(Game))
 		if not w.is_empty():
@@ -196,6 +196,6 @@ static func _school(host: Node, id: String) -> String:
 static func _adopt(host: Node) -> String:
 	var ls := Heirs.adoptees(Game)
 	var opts: Array = ls.map(func(g): return "%s · %d세 · 능력 %d" % [g["name"], Game.age(g), g["s"].reduce(func(m, v): return m + v, 0) / 5])
-	opts.append("먼 친족의 아이를 찾는다 · 일곱 살에서 열세 살")
+	opts.append("먼 친족의 아이를 찾는다 · 7살에서 13살")
 	var i: int = await host._pick_list("양자", "누구를 양자로 맞을까요? 금 %d이(가) 듭니다." % Heirs.ADOPT_COST, opts)
 	return "" if i < 0 else Heirs.adopt(Game, "" if i == ls.size() else ls[i]["id"])
