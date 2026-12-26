@@ -3681,6 +3681,11 @@ func save_game(left := false) -> bool:
 	f.store_string(JSON.stringify(data))
 	return true
 
+## 저장된 판이 이미 끝났는가 (멸망, 대 끊김). 이어 하면 결말만 다시 보여 준다
+func saved_over(from: String = SAVE_PATH) -> bool:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(from)) if FileAccess.file_exists(from) else null
+	return d is Dictionary and d.get("over", false)
+
 func load_game(from: String = SAVE_PATH) -> bool:
 	if not FileAccess.file_exists(from):
 		return false

@@ -578,7 +578,7 @@ func _show_title(force_bg: String = "") -> void:
 	v.add_child(eb)
 	if FileAccess.file_exists(Game.SAVE_PATH) and not corp:
 		var lb = Button.new()
-		lb.text = "저장된 게임 이어하기"
+		lb.text = "끝난 게임의 결말 보기" if Game.saved_over() else "저장된 게임 이어하기"
 		Art.set_icon(lb, "save")
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():

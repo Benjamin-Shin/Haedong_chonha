@@ -162,7 +162,7 @@ static func _end(game, medal: int) -> void:
 	var d := def(tr["id"])
 	tr["on"] = false
 	tr["medal"] = medal
-	tr["y"] = game.year()
+	tr["y"] = mini(game.year(), game.end_year) if game is Corp else game.year()   # 마지막 겨울을 넘긴 판의 t는 이듬해 봄이다
 	tr["told"] = false
 	var r := rec(d["id"])
 	if medal == 0:

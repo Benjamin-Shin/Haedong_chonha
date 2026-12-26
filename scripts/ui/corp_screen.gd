@@ -48,7 +48,7 @@ static func title_cards(h: Node, grid: GridContainer) -> void:
 	var info := Corp.saved_info()
 	if not info.is_empty():
 		var lb := Button.new()
-		lb.text = "저장된 기업 이어하기 · %s, %s" % [info["name"], info["when"]]
+		lb.text = ("끝난 기업의 결말 보기 · %s, %s" if info["over"] else "저장된 기업 이어하기 · %s, %s") % [info["name"], info["when"]]
 		Art.set_icon(lb, "save")
 		lb.custom_minimum_size = Vector2(0, 44)
 		lb.pressed.connect(func():
