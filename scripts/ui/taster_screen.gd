@@ -8,7 +8,7 @@ static func menu(host: Node, box: VBoxContainer) -> void:
 	var d := Taster.trial()
 	var card := PanelContainer.new()
 	card.add_theme_stylebox_override("panel", UITheme.box(Color(0.08, 0.06, 0.045, 0.86), UITheme.LINE, 1, 4, 18))
-	var text: RichTextLabel = host._text("[font_size=22][color=#f6e7c4]%s[/color][/font_size]\n[color=#b9aa92]%s · 웹 맛보기판[/color]\n\n%s\n\n[color=#e8b64a]목표[/color]  %s\n\n[color=#b9aa92]컴퓨터의 크롬이나 엣지에서 마우스로 하는 것이 좋습니다. 하던 판은 이 브라우저에 저절로 저장됩니다.[/color]" % [d["name"], d["who"], d["desc"], d["goal_t"]])
+	var text: RichTextLabel = host._text("[font_size=22][color=#f6e7c4]%s[/color][/font_size]\n[color=#b9aa92]%s · 웹 맛보기판[/color]\n\n%s\n\n[color=#e8b64a]목표[/color]  %s\n\n[color=#b9aa92]컴퓨터의 크롬이나 엣지에서 마우스로 하는 것이 좋습니다. %s[/color]" % [d["name"], d["who"], d["desc"], d["goal_t"], _save_note()])
 	text.custom_minimum_size = Vector2(520, 0)
 	card.add_child(text)
 	box.add_child(card)
@@ -52,3 +52,10 @@ static func ask(host: Node, title: String, text: String) -> String:
 			_:
 				return "title"
 	return "title"
+
+
+## 게임을 가두어 띄우는 사이트에서는 브라우저가 저장소를 막는다. 그때는 저장된다고 말하지 않는다
+static func _save_note() -> String:
+	if OS.is_userfs_persistent():
+		return "하던 판은 이 브라우저에 저절로 저장됩니다."
+	return "여기서는 저장되지 않아, 새로 고치거나 창을 닫으면 하던 판이 사라집니다."
