@@ -1308,7 +1308,7 @@ func act_retire() -> Dictionary:
 	var f := firm()
 	var h := person(f["heir"])
 	if h.is_empty() or not h["alive"] or age(h) < 30:
-		return _r(false, "서른이 넘은 후계자를 먼저 정해야 한다.")
+		return _r(false, "30살이 넘은 후계자를 먼저 정해야 한다.")
 	if ap <= 0:
 		return _r(false, "이번 계절의 결재를 다 썼다.")
 	_spend_ap()
@@ -1478,7 +1478,7 @@ func _yearly() -> void:
 				_chron(_birth_text(k, p)[1], "")
 				births.append({"id": k["id"], "parent": p["id"], "notes": [log_lines[-1], chron[-1]]})
 		if f["id"] == me and a == 19 and p["edu"] == "":
-			prompts.append({"kind": "edu", "title": "%s의 앞날" % p["name"], "text": "%s의 %s %s이(가) 스무 살을 앞두고 있습니다. 무엇을 배우게 할까요?" % [person(p["parent"]).get("name", ""), "딸" if p["sex"] == "f" else "아들", p["name"]],
+			prompts.append({"kind": "edu", "title": "%s의 앞날" % p["name"], "text": "%s의 %s %s이(가) 20살을 앞두고 있습니다. 무엇을 배우게 할까요?" % [person(p["parent"]).get("name", ""), "딸" if p["sex"] == "f" else "아들", p["name"]],
 				"options": ["유학을 보낸다 · 안목 +8, 협상 +4 (%s)" % money(scale() * 0.2), "공장 말단에서 시작하게 한다 · 추진 +6, 인망 +8", "국내 대학에서 경영을 배운다 · 경영 +7, 협상 +3"], "who": p["id"]})
 		elif f["id"] != me and p["spouse"] == "" and a >= 26 and a <= 42 and rng.randf() < 0.12:
 			p["spouse"] = _fullname("f" if p["sex"] == "m" else "m")

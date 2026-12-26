@@ -1292,7 +1292,7 @@ func _refresh_side() -> void:
 	_cmd("구휼\n군량 500", can and F["food"] >= 500, func(): _do(Game.cmd_relief(c), "relief"), "relief")
 	_cmd("재해 대비\n금 %d부터" % int(Woes.data()["works_cost"][0]), can and Woes.next_work(c) != "", func(): _on_works(c), "craft", "둑과 저수지, 구휼 창고, 의원을 짓는다. 명령 하나를 쓴다")
 	var block: Array = Game.recruit_block(c)
-	_cmd("징병\n" + ("천 명 금 %d" % Game.recruit_price(c) if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
+	_cmd("징병\n" + ("1천 명 금 %d" % Game.recruit_price(c) if block.is_empty() else block[0]), can and block.is_empty(), _on_recruit, "recruit", "" if block.is_empty() else block[1])
 	var tired: Array = Game.train_block(c)
 	_cmd("훈련\n" + ("계절에 한 번" if tired.is_empty() else tired[0]), can and tired.is_empty(), func(): _do(Game.cmd_train(c), "train"), "train",
 		"금이 들지 않는다. 명령 하나를 쓰고, 성마다 한 계절에 한 번만 할 수 있다" if tired.is_empty() else tired[1])

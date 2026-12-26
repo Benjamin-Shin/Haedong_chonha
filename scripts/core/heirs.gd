@@ -357,7 +357,7 @@ static func school(game, id: String, kind: int, by: String) -> String:
 	var v: int = game.people[by]["s"][kind]
 	game.people[id]["school"] = {"kind": kind, "by": by, "v": v, "done": false}
 	Bonds.add(game, id, by, 20)
-	return _say(game, "%s이(가) %s에게 배우기 시작했다. 열여섯 살이 되면 %s이(가) %d 오른다." % [game.people[id]["name"], game.people[by]["name"], Bonds.STATS[kind], gain(v)])
+	return _say(game, "%s이(가) %s에게 배우기 시작했다. 16살이 되면 %s이(가) %d 오른다." % [game.people[id]["name"], game.people[by]["name"], Bonds.STATS[kind], gain(v)])
 
 
 ## 스승을 붙일 수 있는 아이
@@ -476,7 +476,7 @@ static func yearly(game) -> void:
 			g["s"][k] = mini(99, int(g["s"][k]) + gain(int(sc["v"])))
 			_say(game, "%s의 배움이 끝났다. %s +%d." % [g["name"], Bonds.STATS[k], gain(int(sc["v"]))])
 		if g["father"] == game.hero and n == SCHOOL[0]:
-			_say(game, "%s이(가) 여섯 살이 되었다. 「후계」에서 스승을 붙일 수 있다." % g["name"], "info")
+			_say(game, "%s이(가) 6살이 되었다. 「후계」에서 스승을 붙일 수 있다." % g["name"], "info")
 
 
 static func _say(game, msg: String, kind: String = "good") -> String:

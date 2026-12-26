@@ -50,7 +50,7 @@ func _run() -> void:
 	Game.sync_fief()
 	var c: Dictionary = Game.cities[cap]
 	_check(c.has("store") and Game.recruit_block(c).is_empty(), "성주가 되면 성 창고가 열리고 징병할 수 있다")
-	_check("천 명 금 100" in _shown(main, cap), "할 수 있을 때는 드는 금을 보인다")
+	_check("1천 명 금 100" in _shown(main, cap), "할 수 있을 때는 드는 금을 보인다")
 
 	c["store"]["gold"] = 60
 	var b: Array = Game.recruit_block(c)
