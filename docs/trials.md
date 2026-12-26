@@ -1,6 +1,6 @@
 # 도전 모드와 스스로 거는 제약
 
-시작과 목표와 기한이 정해진 짧은 판 열 가지다. 목록은 `data/world/trials.json`, 판정은 `scripts/core/trials.gd`(`Trials`), 화면은 `scripts/ui/trial_window.gd`(`TrialWindow`)에 있다. 시작 화면 오른쪽 아래의 「도전」에서 연다.
+시작과 목표와 기한이 정해진 짧은 판 열 가지다. 목록은 `data/world/trials.json`, 판정은 `scripts/core/trials.gd`(`Trials`), 화면은 `scripts/ui/trial_window.gd`(`TrialWindow`)에 있다. 시작 화면 메뉴(ESC)의 「도전」에서 연다.
 
 ## 규칙
 
