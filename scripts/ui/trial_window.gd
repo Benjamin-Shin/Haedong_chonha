@@ -100,7 +100,8 @@ static func saved() -> Dictionary:
 # ───────────── 시작과 이어하기 ─────────────
 static func start(host: Node, id: String) -> void:
 	for p in [Trials.SAVE, Trials.CORP_SAVE]:
-		if FileAccess.file_exists(p):
+		# 브라우저는 파일을 뒤늦게 옮겨 담으므로, 그 사이에 지우면 저장이 어긋날 수 있다. 맛보기판은 아래에서 덮어쓴다
+		if FileAccess.file_exists(p) and not Taster.on():
 			DirAccess.remove_absolute(p)
 	var d := Trials.def(id)
 	host.sel_era = d["era"]
@@ -115,6 +116,8 @@ static func start(host: Node, id: String) -> void:
 		await host.get_tree().process_frame
 		await host.get_tree().process_frame
 		await Trials.start(Game, id)
+		if Taster.on():
+			Game.save_game()
 		wait.hide()
 		wait.queue_free()
 		host._ensure_map()
