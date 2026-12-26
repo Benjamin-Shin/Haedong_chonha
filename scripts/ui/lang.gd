@@ -8,7 +8,7 @@ func _ready() -> void:
 	I18n.game = Game
 	var cf := ConfigFile.new()
 	cf.load(Sfx.SETTINGS)
-	I18n.set_lang("ko" if I18n.testing() else str(cf.get_value("game", "language", I18n.system_lang())))
+	I18n.set_lang("ko" if I18n.testing() or Taster.on() else str(cf.get_value("game", "language", I18n.system_lang())))
 
 
 func choose(id: String) -> void:

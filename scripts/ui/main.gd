@@ -282,7 +282,7 @@ func _build_ui() -> void:
 	var log_col = VBoxContainer.new()
 	log_col.add_theme_constant_override("separation", 4)
 	log_panel.add_child(log_col)
-	crown_log_only = _load_crown_log_only()
+	crown_log_only = _load_crown_log_only() or Taster.on()     # 짧은 맛보기에서는 먼 나라 왕의 소식으로 흐름을 끊지 않는다
 	crown_cb = _crown_check("왕 교체는 로그로만 보기")
 	crown_cb.add_theme_font_size_override("font_size", 13)
 	log_col.add_child(crown_cb)
@@ -419,6 +419,7 @@ func _show_title(force_bg: String = "") -> void:
 	langs.offset_top = 16
 	langs.offset_right = -18
 	langs.offset_left = -18
+	langs.visible = not Taster.on()
 	title_screen.add_child(langs)
 	var t = Label.new()
 	t.text = "해동천하"
@@ -448,6 +449,9 @@ func _show_title(force_bg: String = "") -> void:
 	rule.color = Color("8a6a3a", 0.8) if ink_title else Color(GOLD, 0.6)
 	rule.custom_minimum_size = Vector2(0, 1)
 	v.add_child(rule)
+	if Taster.on():
+		TasterScreen.menu(self, v)     # 맛보기판은 고를 것이 없다 (docs/taster.md)
+		return
 	# 현대는 나라가 아니라 기업이 주인공이라 규칙과 화면이 따로 있다 (corp_screen.gd)
 	var corp: bool = GameData.era_def(sel_era).get("kind", "") == "corp"
 	if GameData.era_id != sel_era:
@@ -1013,6 +1017,9 @@ func rebuild_guide() -> void:
 func _go_home() -> void:
 	map_view.set_zoom(map_view.home_zoom())
 	map_view.focus(Game.capital(Game.player))
+	if Taster.on():      # 칠 성까지 한눈에 들어오게
+		map_view.set_zoom(map_view.home_zoom() * 0.72)
+		map_view.move_to((GameData.city_pos["sabi"] + GameData.city_pos["hanseong"]) / 2.0)
 
 
 # ───────────── 갱신 ─────────────
@@ -3036,8 +3043,9 @@ func _show_options(rows: Array) -> void:
 		box.add_child(_section("게임"))
 		for r in rows:
 			box.add_child(r)
-	box.add_child(_section("언어"))
-	box.add_child(Lang.row())
+	if not Taster.on():
+		box.add_child(_section("언어"))
+		box.add_child(Lang.row())
 	box.add_child(_section("소리"))
 	box.add_child(Sfx.settings_panel(230.0 if rows.is_empty() else 110.0))   # 놀이 중에는 줄이 더 많다
 	await _wait(_dialog("옵션", box, "닫기"))
@@ -3299,7 +3307,7 @@ func _show_whim() -> void:
 
 ## 나라의 목표: 세운 것마다 한 줄. 빈 자리가 있으면 정하는 단추를 둔다.
 func _goal_rows() -> void:
-	if not Game.facs.has(Game.player) or not Game.facs[Game.player]["alive"]:
+	if Taster.on() or not Game.facs.has(Game.player) or not Game.facs[Game.player]["alive"]:
 		return
 	var now: Dictionary = Game.goals["now"]
 	var free: Array = Goals.SPANS.filter(func(s): return not now.has(s) and not Goals.offers(Game, s).is_empty()) if Game.commands_nation() else []

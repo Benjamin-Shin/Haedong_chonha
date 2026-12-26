@@ -49,6 +49,8 @@ static func _menu(host: Node, save: Callable, saved: Array) -> String:
 	note.text = "싸우는 중에는 저장할 수 없습니다" if fight else ("저장했습니다" if saved[0] else "계절을 넘길 때마다 저절로 저장됩니다")
 	for x in [["save", "저장"], ["options", "옵션"], ["feats", "업적"], ["title", "초기 화면으로"], ["quit", "바탕화면으로"]]:
 		var id: String = x[0]
+		if Taster.on() and id in ["feats", "quit"]:
+			continue     # 브라우저에는 바탕화면이 없고, 업적은 본편의 것이다
 		var b := Button.new()
 		b.name = id
 		b.text = x[1]
