@@ -1,5 +1,5 @@
 extends Node
-## 언어 고르기(autoload Lang): 설정을 읽고 쓰고, 시작 화면과 옵션 창에 놓을 단추를 만든다. 번역은 scripts/core/i18n.gd.
+## 언어 고르기(autoload Lang): 설정을 읽고 쓰고, 옵션 창에 놓을 단추를 만든다. 번역은 scripts/core/i18n.gd.
 
 signal changed
 
@@ -23,7 +23,7 @@ func choose(id: String) -> void:
 
 
 ## 언어 이름 단추들. 언어 이름은 저마다의 말로 적고 번역하지 않는다.
-func row(small: bool = false) -> HBoxContainer:
+func row() -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	var group := ButtonGroup.new()
@@ -35,8 +35,6 @@ func row(small: bool = false) -> HBoxContainer:
 		b.toggle_mode = true
 		b.button_group = group
 		b.button_pressed = l[0] == I18n.lang
-		if small:
-			b.add_theme_font_size_override("font_size", 14)
 		b.pressed.connect(choose.bind(l[0]))
 		h.add_child(b)
 	return h

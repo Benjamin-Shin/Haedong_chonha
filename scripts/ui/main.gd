@@ -14,6 +14,7 @@ const GOLD := Color("e8b64a")
 
 var ui: Control
 var title_screen: Control
+var title_bg := ""       # 지금 시작 화면에 깔린 그림
 var hud: Control
 var top_info: Label
 var top_res: HBoxContainer
@@ -63,7 +64,7 @@ func _ready() -> void:
 	Lang.changed.connect(func():
 		map_view.queue_redraw()
 		if title_screen.visible:
-			_show_title()
+			_show_title(title_bg)     # 언어만 바꿨으니 그림은 그대로 둔다
 		elif not gone_modern():
 			_refresh())
 	Game.battle_ui = _on_battle
@@ -357,6 +358,7 @@ func _show_title(force_bg: String = "") -> void:
 	elif not force_bg in bgs:
 		force_bg = ""
 	var bg_path: String = (force_bg if force_bg != "" else bgs.pick_random()) if not bgs.is_empty() else ""
+	title_bg = bg_path
 	var bg_tex: Texture2D = Art.tex(bg_path) if bg_path != "" else null
 	if bg_tex != null:
 		var bg = TextureRect.new()
@@ -412,14 +414,18 @@ func _show_title(force_bg: String = "") -> void:
 		hanja.free()
 	else:
 		v.add_child(hanja)
-	# 언어 단추는 메뉴를 밀어 내리지 않게 오른쪽 위 구석에 따로 놓는다
-	var langs := Lang.row(true)
-	langs.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	langs.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	langs.offset_top = 16
-	langs.offset_right = -18
-	langs.offset_left = -18
-	title_screen.add_child(langs)
+	# 도전, 업적, 창작마당, 옵션(언어), 끄기는 ESC 메뉴에 있다. ESC를 모르는 사람도 열 수 있게 오른쪽 위에 단추를 하나 둔다
+	var menu_b := Button.new()
+	menu_b.text = "메뉴 (ESC)"
+	menu_b.tooltip_text = GameMenu.TITLE_TIP
+	menu_b.add_theme_font_size_override("font_size", 14)
+	menu_b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	menu_b.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	menu_b.offset_top = 16
+	menu_b.offset_right = -18
+	menu_b.offset_left = -18
+	menu_b.pressed.connect(_on_title_menu)
+	title_screen.add_child(menu_b)
 	var t = Label.new()
 	t.text = "해동천하"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -570,55 +576,6 @@ func _show_title(force_bg: String = "") -> void:
 	eb.custom_minimum_size = Vector2(0, 40)
 	eb.pressed.connect(_on_encyclopedia)
 	v.add_child(eb)
-	var sb2 = Button.new()
-	sb2.text = "옵션"
-	sb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	sb2.offset_left = -270
-	sb2.offset_right = -160
-	sb2.offset_top = -62
-	sb2.offset_bottom = -20
-	sb2.pressed.connect(func(): _show_options([]))
-	title_screen.add_child(sb2)
-	var mb2 = Button.new()
-	mb2.text = "창작마당"
-	mb2.tooltip_text = "플레이어가 만든 인물, 사건, 그림, 곡을 켜고 끕니다."
-	mb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	mb2.offset_left = -430
-	mb2.offset_right = -280
-	mb2.offset_top = -62
-	mb2.offset_bottom = -20
-	mb2.pressed.connect(func():
-		await ModWindow.open(self)
-		_show_title(force_bg if force_bg != "" else bg_path))
-	title_screen.add_child(mb2)
-	var fb = Button.new()
-	fb.text = "업적"
-	fb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	fb.offset_left = -560
-	fb.offset_right = -440
-	fb.offset_top = -62
-	fb.offset_bottom = -20
-	fb.pressed.connect(func(): FeatsWindow.open(self))
-	title_screen.add_child(fb)
-	var cb2 = Button.new()
-	cb2.text = "도전"
-	cb2.tooltip_text = "시작과 목표와 기한이 정해진 짧은 판"
-	cb2.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	cb2.offset_left = -690
-	cb2.offset_right = -570
-	cb2.offset_top = -62
-	cb2.offset_bottom = -20
-	cb2.pressed.connect(func(): TrialWindow.open(self))
-	title_screen.add_child(cb2)
-	var qb = Button.new()
-	qb.text = "게임 종료"
-	qb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	qb.offset_left = -150
-	qb.offset_right = -20
-	qb.offset_top = -62
-	qb.offset_bottom = -20
-	qb.pressed.connect(func(): GameMenu.quit.call())     # 놀이를 시작하기 전이라 묻지 않고 끈다
-	title_screen.add_child(qb)
 	if FileAccess.file_exists(Game.SAVE_PATH) and not corp:
 		var lb = Button.new()
 		lb.text = "저장된 게임 이어하기"
@@ -2538,7 +2495,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_on_talents(Game.player if selected == "" else Game.cities[selected]["f"])
 		return
-	# 현대, 싸움, 시작 화면에서는 hud가 꺼져 있다
+	if event.is_action_pressed("ui_cancel") and title_screen.visible:
+		get_viewport().set_input_as_handled()
+		_on_title_menu()
+		return
+	# 현대와 싸움에서는 hud가 꺼져 있다
 	if not event.is_action_pressed("ui_cancel") or not hud.visible:
 		return
 	get_viewport().set_input_as_handled()
@@ -3053,6 +3014,12 @@ func _on_menu() -> void:
 		sel_era = Game.era_id
 		_drop_options()          # 이 판에서 더해진 세력과 가상 설정을 시작 화면에 남기지 않는다
 		_show_title()
+
+
+## 시작 화면의 ESC 메뉴
+func _on_title_menu() -> void:
+	if GameMenu.can_open(self):
+		GameMenu.open_title(self)
 
 
 func _on_help() -> void:
