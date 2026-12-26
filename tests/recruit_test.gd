@@ -57,7 +57,8 @@ func _run() -> void:
 	_check(b.size() == 2 and b[0] == "금 부족" and "성 창고" in b[1] and "재산" in b[1], "성 창고의 금이 모자라면 재산이 많아도 안 된다")
 	_check(Game.cmd_recruit(c, 1000) == "", "그때는 정말 징병되지 않는다")
 	var said := _shown(main, cap)
-	_check("징병\n금 부족" in said and "징병할 수 없음: 성 창고" in said, "버튼과 패널에 까닭이 보인다")
+	var btn: Button = main.spots["cmd:recruit"]
+	_check("징병\n금 부족" in said and btn.disabled and btn.tooltip_text == b[1], "단추에 짧은 까닭이, 풍선말에 자세한 까닭이 보인다")
 
 	c["store"]["gold"] = 1000
 	c["used"] = Game.max_act(c)
